@@ -1825,7 +1825,7 @@ msgstr "{stage} · все още без кандидатстване"
 
 #: src/features/homepage/header.tsx
 msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star Reactive Resume on GitHub, # stars}}"
-msgstr "{stars, plural, one {Отбележете Reactive Resume със звезда в GitHub, # звезда} other {Отбележете Reactive Resume със звезда в GitHub, # звезди}}"
+msgstr "{stars, plural, one {Отбележете Agent4Jobs Resume със звезда в GitHub, # звезда} other {Отбележете Agent4Jobs Resume със звезда в GitHub, # звезди}}"
 
 #: src/features/documents/page-navigation.tsx
 msgid "{start}–{end} of {total}"
@@ -1983,10 +1983,6 @@ msgstr "{words} от {shownLimit} думи"
 msgid "+{extra} more"
 msgstr "+{extra} повече"
 
-#: src/features/homepage/hero.tsx
-msgid "+13 pts activation"
-msgstr "+13 точки активиране"
-
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "<0>?</0> opens this list on any page."
 msgstr "<0>?</0> отваря този списък на всяка страница."
@@ -2057,6 +2053,10 @@ msgstr "10-минутна версия"
 msgid "10–11 recommended"
 msgstr "Препоръчва се 10–11"
 
+#: src/features/homepage/sheet.tsx
+msgid "1998 – Present"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
 msgstr "2 коментара, и двата приключени"
@@ -2086,6 +2086,10 @@ msgstr "2013 – 2017"
 msgid "2017 – 2021"
 msgstr "2017 – 2021"
 
+#: src/features/homepage/sheet.tsx
+msgid "2019 – Present"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
@@ -2106,10 +2110,6 @@ msgstr "3 подкрепени · 1 частично · 1 липсващо"
 msgid "30 days"
 msgstr "30 дни"
 
-#: src/features/homepage/hero.tsx
-msgid "40% faster reviews"
-msgstr "40% по-бързи прегледи"
-
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 кратки отговора на въпросите, които хората задават, преди да започнат. За всичко друго питайте в <0>Discord</0>."
@@ -2128,7 +2128,7 @@ msgstr "A приема, а R отхвърля фокусираната реда�
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "Резервно копие на това писмо. Импортира обратно в Reactive Resume като писмо."
+msgstr "Резервно копие на това писмо. Импортира обратно в Agent4Jobs Resume като писмо."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2144,7 +2144,7 @@ msgstr "Удобна дължина и се побира на една стра�
 
 #: src/features/resume/share/download-tab.tsx
 msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "Пълно резервно копие. Импортира се обратно в Reactive Resume."
+msgstr "Пълно резервно копие. Импортира се обратно в Agent4Jobs Resume."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2457,7 +2457,7 @@ msgstr "Около 90 секунди на глас"
 
 #: src/features/settings/root.tsx
 msgid "About Reactive Resume"
-msgstr "За Reactive Resume"
+msgstr "За Agent4Jobs Resume"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -2528,7 +2528,6 @@ msgid "Access your account through the API, including reading, changing and dele
 msgstr "Достъп до акаунта ви чрез API, включително четене, промяна и изтриване на документите и кандидатурите ви."
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Достъпност"
@@ -3055,12 +3054,21 @@ msgstr "След първия ви преглед тук ще се появи л
 msgid "Against your requirements"
 msgstr "Спрямо вашите изисквания"
 
+#: src/features/homepage/hero.tsx
+msgid "Agent4Jobs Resume"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
 #: src/routes/dashboard/settings/route.tsx
 msgid "AI"
 msgstr "AI"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "AI agents"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -3144,7 +3152,6 @@ msgstr "Чернова с помощта на AI"
 msgid "Albanian"
 msgstr "Албански"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Alex Morgan"
 msgstr "Alex Morgan"
@@ -3878,6 +3885,14 @@ msgstr "Асистент (вашият ключ)"
 msgid "Assistant conversations"
 msgstr "Разговори с асистент"
 
+#: src/features/homepage/prepare.tsx
+msgid "At IT services I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
+msgstr ""
+
+#: src/features/homepage/remember.tsx
+msgid "At IT services, most new teams stalled before they finished setup."
+msgstr ""
+
 #: src/dialogs/auth/change-password.tsx
 msgid "At least 8 characters, and different from the current one."
 msgstr "Поне 8 знака и различна от текущата."
@@ -3888,14 +3903,6 @@ msgstr "Поне 8 знака и различна от текущата."
 #: src/features/auth/pages/reset-password.tsx
 msgid "At least 8 characters."
 msgstr "Поне 8 знака."
-
-#: src/features/homepage/prepare.tsx
-msgid "At Northwind Labs I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
-msgstr "В Northwind Labs ръководих проучването за редизайна на онбординга. Интервюирах 14 клиенти, открих три точки на отпадане и пуснахме по-кратка настройка. Активирането се повиши от 31% на 44%."
-
-#: src/features/homepage/remember.tsx
-msgid "At Northwind Labs, most new teams stalled before they finished setup."
-msgstr "В Northwind Labs повечето нови екипи засядаха, преди да завършат настройката."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/footer.tsx
@@ -4014,7 +4021,6 @@ msgid "Azerbaijani"
 msgstr "Азербайджански"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Бакалавърска степен, комуникационен дизайн"
@@ -4134,10 +4140,6 @@ msgstr "Странична лента"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Bar accent"
 msgstr "Акцент с лента"
-
-#: src/features/homepage/hero.tsx
-msgid "Barista, 2012"
-msgstr "Бариста, 2012 г"
 
 #. placeholder {0}: formatMoney(i18n.locale, offer.currency, offer.base ?? 0)
 #. placeholder {1}: periodLabel(offer.period)
@@ -5178,6 +5180,16 @@ msgstr "Щракнете върху нещо на страницата, за д�
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "ID на клиента"
+
+#: src/features/homepage/sheet.tsx
+msgid "Client workstation setup, troubleshooting and user assistance."
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "Client workstation technician"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -6324,7 +6336,7 @@ msgstr "Не можах да предложа тези редакции: {0}"
 
 #: src/libs/error-message.ts
 msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "Няма връзка с Reactive Resume. Проверете интернет връзката си и опитайте отново."
+msgstr "Няма връзка с Agent4Jobs Resume. Проверете интернет връзката си и опитайте отново."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -7205,6 +7217,11 @@ msgstr "Датите няма да се четат"
 msgid "Dates, headings, email, phone and links, checked for the forms parsers expect."
 msgstr "Дати, заглавия, имейл, телефон и връзки, проверени за формите, които анализаторите очакват."
 
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Davide Savo"
+msgstr ""
+
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
 msgstr "Уважаеми {name},"
@@ -7487,7 +7504,6 @@ msgid "Design system trade-offs"
 msgstr "Компромиси в дизайн системата"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Дизайн системи"
@@ -8122,7 +8138,7 @@ msgstr "Редактиране на интервю..."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Edit it in Reactive Resume"
-msgstr "Редактирайте го в Reactive Resume"
+msgstr "Редактирайте го в Agent4Jobs Resume"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -8360,6 +8376,10 @@ msgstr "английски (роден)"
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Английски (Обединено кралство)"
+
+#: src/features/homepage/sheet.tsx
+msgid "English (working)"
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
@@ -8615,7 +8635,7 @@ msgstr "Точно минимумът"
 
 #: src/features/homepage/sections.tsx
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
-msgstr "Обменяйте мнения за автобиографии, задавайте въпроси и помогнете да оформим Reactive Resume заедно с общността."
+msgstr "Обменяйте мнения за автобиографии, задавайте въпроси и помогнете да оформим Agent4Jobs Resume заедно с общността."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8863,10 +8883,6 @@ msgstr "Fieldnote"
 msgid "Fieldnote · Remote, EU"
 msgstr "Fieldnote · Дистанционно, EU"
 
-#: src/features/homepage/hero.tsx
-msgid "Figma"
-msgstr "Figma"
-
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
@@ -8978,6 +8994,10 @@ msgstr "Фински"
 msgid "First run"
 msgstr "Първо изпълнение"
 
+#: src/features/homepage/sheet.tsx
+msgid "First-level support for users and workstations, on site and remotely."
+msgstr ""
+
 #: src/features/ai/usage.tsx
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -9030,8 +9050,8 @@ msgid "Fix these in the file, or leave their columns out"
 msgstr "Поправете ги във файла или изключете колоните им"
 
 #: src/features/homepage/remember.tsx
-msgid "Fixing onboarding drop-off at Northwind Labs"
-msgstr "Намаляване на отпадането при онбординга в Northwind Labs"
+msgid "Fixing onboarding drop-off at IT services"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -9216,7 +9236,7 @@ msgstr "За портали и рекрутъри, които искат Word. �
 
 #: src/features/auth/email-text.ts
 msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "От съображения за сигурност използвайте само връзки от имейли, изпратени от Reactive Resume."
+msgstr "От съображения за сигурност използвайте само връзки от имейли, изпратени от Agent4Jobs Resume."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9294,11 +9314,11 @@ msgstr "Намерено за „{0}“ · обявата е проверена 
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Откритите връзки към обяви се прочитат от Reactive Resume и от сайтовете, които се четат."
+msgstr "Откритите връзки към обяви се прочитат от Agent4Jobs Resume и от сайтовете, които се четат."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Откритите връзки към обяви се прочитат от Reactive Resume и, когато е необходимо, от {reader} и сайтовете, които се четат. Четецът може да начисли такса."
+msgstr "Откритите връзки към обяви се прочитат от Agent4Jobs Resume и, когато е необходимо, от {reader} и сайтовете, които се четат. Четецът може да начисли такса."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
@@ -9490,6 +9510,15 @@ msgstr "Генерирайте нови кодове"
 msgid "Generating PDF…"
 msgstr "Генериране на PDF…"
 
+#: src/features/homepage/hero.tsx
+msgid "Genoa"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Genoa, Italy"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "German"
 msgstr "Немски"
@@ -9578,7 +9607,7 @@ msgstr "Отидете към таблото"
 #: src/features/feedback/review-page.tsx
 #: src/features/resume/share/web-page-text.ts
 msgid "Go to Reactive Resume"
-msgstr "Към Reactive Resume"
+msgstr "Към Agent4Jobs Resume"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9594,7 +9623,7 @@ msgstr "Става активна на {0}, когато публикувате.
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
 msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "Успех там. Reactive Resume остава безплатен, защото хората правят чипове."
+msgstr "Успех там. Agent4Jobs Resume остава безплатен, защото хората правят чипове."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -9729,6 +9758,25 @@ msgstr "се чу обратно"
 #: src/libs/locale.ts
 msgid "Hebrew"
 msgstr "Иврит"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Help desk"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/tailor.tsx
+msgid "Help Desk Specialist"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "Help Desk, first level"
+msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "Help me prepare for a first call"
@@ -10441,7 +10489,7 @@ msgstr "Включено ли е дялово участие в офертата
 
 #: src/features/homepage/faq.tsx
 msgid "Is Reactive Resume really free?"
-msgstr "Reactive Resume наистина ли е безплатен?"
+msgstr "Agent4Jobs Resume наистина ли е безплатен?"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -10546,9 +10594,36 @@ msgstr "Може да е преместена или вече не същест�
 msgid "It reads the posting, your notes and what you sent, and knows you are on {tabName}."
 msgstr "Чете обявата, бележките ви и това, което сте изпратили, и знае, че сте в {tabName}."
 
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "IT sector since 1998"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+msgid "IT services"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "IT services · Genoa"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "It stops opening at once. Comments already left are kept. You can make a new link anytime."
 msgstr "Спира да се отваря веднага. Оставените коментари се запазват. Можете да направите нова връзка по всяко време."
+
+#: src/features/homepage/check.tsx
+msgid "IT support"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "IT support · Genoa"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+msgid "IT technician in the sector since 1998, now working in first-level help desk. I build open-source projects with AI agents."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "It will show on the application's timeline and on the calendar."
@@ -10565,6 +10640,14 @@ msgstr "Премахва се от тази кандидатура. След т�
 #: src/libs/locale.ts
 msgid "Italian"
 msgstr "Италиански"
+
+#: src/features/homepage/sheet.tsx
+msgid "Italian (native)"
+msgstr ""
+
+#: src/features/homepage/hero.tsx
+msgid "Italian, native"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Italic"
@@ -11118,10 +11201,7 @@ msgstr "Оформление"
 msgid "Lead across functions"
 msgstr "Ръководене между отделите"
 
-#: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Lead Product Designer"
 msgstr "Водещ продуктов дизайнер"
 
@@ -11417,11 +11497,11 @@ msgstr "Свържете факт, за да упражните тази ист�
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a Reactive Resume (recommended)"
-msgstr "Свържете Reactive Resume (препоръчително)"
+msgstr "Свържете Agent4Jobs Resume (препоръчително)"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "Свържете автобиография от Reactive Resume, за да проверите съответствие с всяко изискване и да я адаптирате."
+msgstr "Свържете автобиография от Agent4Jobs Resume, за да проверите съответствие с всяко изискване и да я адаптирате."
 
 #: src/features/resume/editor/write/custom-fields.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -11552,10 +11632,13 @@ msgid "Links you've already shared keep working for 30 days, then stop. Share th
 msgstr "Връзките, които вече сте споделили, работят още 30 дни и спират. Споделете новите преди това."
 
 #: src/features/homepage/hero.tsx
-msgid "Lisbon"
-msgstr "Lisbon"
+msgid "Linux"
+msgstr ""
 
-#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Linux and Omarchy"
+msgstr ""
+
 #: src/features/homepage/sheet.tsx
 msgid "Lisbon, Portugal"
 msgstr "Lisbon, Portugal"
@@ -11818,11 +11901,11 @@ msgstr "{0} от {1} са направени публични. Писмата н
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Made with Reactive Resume"
-msgstr "Създадено с Reactive Resume"
+msgstr "Създадено с Agent4Jobs Resume"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Made with Reactive Resume, free and open source"
-msgstr "Направено с Reactive Resume, безплатно и с отворен код"
+msgstr "Направено с Agent4Jobs Resume, безплатно и с отворен код"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12316,8 +12399,8 @@ msgid "Most entries have no dates."
 msgstr "Повечето записи нямат дати."
 
 #: src/features/homepage/remember.tsx
-msgid "Most new teams at Northwind Labs stalled during setup and never reached activation."
-msgstr "Повечето нови екипи в Northwind Labs засядаха при настройката и така и не стигаха до активиране."
+msgid "Most new teams at IT services stalled during setup and never reached activation."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -12789,8 +12872,8 @@ msgid "New stage color"
 msgstr "Цвят на новия етап"
 
 #: src/features/homepage/remember.tsx
-msgid "New teams at Northwind were stalling in setup; most never got through."
-msgstr "Новите екипи в Northwind засядаха при настройката; повечето така и не я завършваха."
+msgid "New teams at IT services were stalling in setup; most never got through."
+msgstr ""
 
 #: src/features/career/workspace/saved.tsx
 msgid "Newest first"
@@ -13347,12 +13430,7 @@ msgstr "нормална плътност"
 msgid "normal margins"
 msgstr "нормални граници"
 
-#: src/features/homepage/check.tsx
-msgid "Northwind Labs"
-msgstr "Northwind Labs"
-
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Northwind Labs · Lisbon"
 msgstr "Northwind Labs · Lisbon"
 
@@ -13865,6 +13943,10 @@ msgstr "Дните в офиса не са посочени"
 msgid "Offline · saved on this device"
 msgstr "Офлайн · запазено на това устройство"
 
+#: src/features/homepage/hero.tsx
+msgid "Omarchy"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
 msgstr "Включено · код от приложението за удостоверяване при вход"
@@ -14195,6 +14277,11 @@ msgstr "Отворете изпратената версия"
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "Отворете Споделяне"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Open source"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14578,13 +14665,7 @@ msgstr "Абзац"
 msgid "paragraph {n}"
 msgstr "параграф {n}"
 
-#: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
-msgid "Parcel & Co."
-msgstr "Parcel & Co."
-
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
@@ -14761,7 +14842,7 @@ msgstr "PDF, JSON и LinkedIn файловете се импортират на 
 
 #: src/features/homepage/faq.tsx
 msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word (DOCX), Markdown и JSON. Експортирането на JSON импортира обратно във всеки Reactive Resume, включително този, който хоствате сами, така че вашите данни никога не са заключени."
+msgstr "PDF, Word (DOCX), Markdown и JSON. Експортирането на JSON импортира обратно във всеки Agent4Jobs Resume, включително този, който хоствате сами, така че вашите данни никога не са заключени."
 
 #: src/features/documents/drop-to-import.tsx
 #: src/features/documents/import/import-page.tsx
@@ -15043,6 +15124,10 @@ msgstr "Термини от обявата във вашето резюме"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Posting text"
 msgstr "Текст на обявата"
+
+#: src/features/homepage/hero.tsx
+msgid "Practical solutions"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/career/workspace/practise.tsx
@@ -15382,9 +15467,7 @@ msgstr "Частно. Само вие можете да го видите."
 msgid "Product"
 msgstr "Продукт"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Product Designer"
 msgstr "Продуктов дизайнер"
 
@@ -15445,10 +15528,6 @@ msgstr "нива с лента за напредък"
 msgid "Projects"
 msgstr "Проекти"
 
-#: src/features/homepage/hero.tsx
-msgid "Promoted to lead, 2021"
-msgstr "Повишен до лидер, 2021 г"
-
 #: src/features/career/workspace/fit.tsx
 msgid "Propose a resume bullet"
 msgstr "Предложи точка за автобиографията"
@@ -15474,7 +15553,6 @@ msgid "Protect your resume with a password"
 msgstr "Защитете автобиографията си с парола"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Прототипиране"
@@ -15692,13 +15770,13 @@ msgid "Re-export with fonts embedded, then open the file and check that the text
 msgstr "Експортирайте отново с вградени шрифтове, след което отворете файла и проверете дали текстът се копира чисто."
 
 #: src/features/homepage/prepare.tsx
-msgid "Re: Senior Product Designer"
-msgstr "Re: Старши продуктов дизайнер"
+msgid "Re: Help Desk Specialist"
+msgstr ""
 
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
 msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
+msgstr "Agent4Jobs Resume {__APP_VERSION__} · MIT"
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
@@ -15706,7 +15784,7 @@ msgstr "Reactive Resume е с отворен код под лиценза MIT. A
 
 #: src/features/settings/preferences.tsx
 msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume се превежда от доброволци."
+msgstr "Agent4Jobs Resume се превежда от доброволци."
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -17144,6 +17222,10 @@ msgstr "Позиции, места, заплащане и начини на ра
 msgid "Romanian"
 msgstr "Румънски"
 
+#: src/features/homepage/sheet.tsx
+msgid "Romanian (basic)"
+msgstr ""
+
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -18169,9 +18251,7 @@ msgctxt "Template style tag"
 msgid "Senior"
 msgstr "Старши"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/tailor.tsx
 msgid "Senior Product Designer"
 msgstr "Старши продуктов дизайнер"
 
@@ -18428,10 +18508,6 @@ msgstr "Разработих <0>достъпни</0> процеси за пла�
 msgid "Shipped checkout flows that meet WCAG 2.1 AA."
 msgstr "Пуснах процеси за плащане, отговарящи на WCAG 2.1 AA."
 
-#: src/features/homepage/hero.tsx
-msgid "Shipped checkout for iOS"
-msgstr "Изпратено плащане за iOS"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
 msgstr "Кратко и директно. Добре, ако обявата за работа изисква краткост."
@@ -18484,7 +18560,7 @@ msgstr "Покажете"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Show “Made with Reactive Resume”"
-msgstr "Показване на „Създадено с Reactive Resume“"
+msgstr "Показване на „Създадено с Agent4Jobs Resume“"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18780,6 +18856,10 @@ msgstr "Прост"
 msgid "since {0}"
 msgstr "от {0}"
 
+#: src/features/homepage/hero.tsx
+msgid "Since 1998"
+msgstr ""
+
 #: src/features/applications/next-step.ts
 msgid "Since today"
 msgstr "От днес"
@@ -18838,10 +18918,6 @@ msgstr "Ситуация, действие, резултат"
 #: src/features/career/career-page.tsx
 msgid "Situation, task, action, result and reflection"
 msgstr "Ситуация, задача, действие, резултат и размисъл"
-
-#: src/features/homepage/hero.tsx
-msgid "Six product teams"
-msgstr "Шест продуктови екипа"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
@@ -19033,10 +19109,6 @@ msgstr "Испански"
 msgid "Spanish (B2)"
 msgstr "испански (B2)"
 
-#: src/features/homepage/hero.tsx
-msgid "Spanish, B2"
-msgstr "Испански, B2"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Speak"
 msgstr "Говорене"
@@ -19168,7 +19240,7 @@ msgstr "Стандартни заглавия на секции"
 
 #: src/features/homepage/header.tsx
 msgid "Star Reactive Resume on GitHub"
-msgstr "Звезда Reactive Resume на GitHub"
+msgstr "Звезда Agent4Jobs Resume на GitHub"
 
 #: src/features/homepage/sections.tsx
 msgid "Stars on GitHub"
@@ -19603,6 +19675,10 @@ msgstr "Синхронизирани промени, направени друг
 msgid "System"
 msgstr "Операционна система"
 
+#: src/features/homepage/hero.tsx
+msgid "Systems and support"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Systems file you under the name at the top of the page."
 msgstr "Системите ви архивират под името в горната част на страницата."
@@ -19610,6 +19686,14 @@ msgstr "Системите ви архивират под името в горн
 #: src/features/resume/editor/check/issues.ts
 msgid "Systems look for an experience section. Projects or volunteering can show the same history."
 msgstr "Системите търсят раздел за опит. Проектите или доброволчеството могат да покажат същата история."
+
+#: src/features/homepage/sheet.tsx
+msgid "Systems support and practical problem solving for end users."
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+msgid "Systems, support and AI agents"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "T"
@@ -19929,8 +20013,8 @@ msgid "Thank you for keeping it free."
 msgstr "Благодарим ви, че го поддържате безплатно."
 
 #: src/features/homepage/remember.tsx
-msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
-msgstr "Благодаря, Sam. Ето един: в Northwind Labs ръководих редизайна на онбординга – от 14 интервюта с клиенти до по-кратка настройка."
+msgid "Thanks, Sam. Here’s one: at IT services I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
 
 #. placeholder {0}: still.user.email
 #: src/features/auth/pages/reset-password.tsx
@@ -20830,7 +20914,7 @@ msgstr "Този файл не е четимо изображение. Избе�
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "This file type can't be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)."
-msgstr "Този тип файл не може да бъде импортиран. Използвайте PDF, Word, Reactive Resume или JSON Resume файл или LinkedIn експорт (.zip)."
+msgstr "Този тип файл не може да бъде импортиран. Използвайте PDF, Word, Agent4Jobs Resume или JSON Resume файл или LinkedIn експорт (.zip)."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -20862,7 +20946,7 @@ msgstr "Това не е обичаен размер на страница за 
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "This JSON isn't a Reactive Resume or JSON Resume file."
-msgstr "Този JSON не е файл Reactive Resume или JSON Resume."
+msgstr "Този JSON не е файл Agent4Jobs Resume или JSON Resume."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
@@ -21361,7 +21445,7 @@ msgstr "Проследете работата, за която кандидат�
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
-msgstr "Проследено с Reactive Resume"
+msgstr "Проследено с Agent4Jobs Resume"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21437,6 +21521,10 @@ msgstr "Кошчето вече беше празно"
 #: src/features/career/shared.tsx
 msgid "Trimming words"
 msgstr "Съкращаване на думи"
+
+#: src/features/homepage/hero.tsx
+msgid "Troubleshooting"
+msgstr ""
 
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Trust this device for 30 days"
@@ -21629,7 +21717,7 @@ msgstr "Две оферти, всяка в собствена валута и п
 
 #: src/features/auth/layout.tsx
 msgid "Two resumes made with Reactive Resume"
-msgstr "Две автобиографии, създадени с Reactive Resume"
+msgstr "Две автобиографии, създадени с Agent4Jobs Resume"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -21795,7 +21883,6 @@ msgid "Undo resume change"
 msgstr "Отмяна на промяната на автобиографията"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22219,6 +22306,10 @@ msgstr "Използва се само когато го включите в п�
 msgid "Used when {connectedProvider} can't read a page · no account needed"
 msgstr "Използва се, когато {connectedProvider} не може да прочете страница · не е нужен акаунт"
 
+#: src/features/homepage/hero.tsx
+msgid "User assistance"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
@@ -22519,10 +22610,6 @@ msgstr "Беше: {0}"
 #: src/features/documents/import/import-page.tsx
 msgid "Ways in without AI"
 msgstr "Начини без AI"
-
-#: src/features/homepage/hero.tsx
-msgid "WCAG 2.1 AA"
-msgstr "WCAG 2.1 AA"
 
 #. Password reset email. appName: Reactive Resume
 #: src/features/auth/email-text.ts
@@ -23192,6 +23279,11 @@ msgstr "Работи без AI и без ново проучване"
 msgid "Works without your password, if you added one"
 msgstr "Работи без паролата ви, ако сте добавили такава"
 
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Workstations"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Worth asking"
 msgstr "Струва си да попитате"
@@ -23385,7 +23477,7 @@ msgstr "Да. Всяка работа, която проследявате, по
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "да Импортирайте PDF, LinkedIn експортиране на данни, JSON Resume файл или Reactive Resume експортиране, след което продължете от мястото, където сте спрели. С настроен доставчик на AI документите Word също работят."
+msgstr "да Импортирайте PDF, LinkedIn експортиране на данни, JSON Resume файл или Agent4Jobs Resume експортиране, след което продължете от мястото, където сте спрели. С настроен доставчик на AI документите Word също работят."
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."

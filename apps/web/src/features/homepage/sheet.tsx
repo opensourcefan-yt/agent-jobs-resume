@@ -162,7 +162,7 @@ function Keyword({ id, children }: KeywordProps) {
 	);
 }
 
-export function ProfileSummary() {
+function AlexProfileSummary() {
 	return (
 		<Trans>
 			Product designer with nine years of experience building <Keyword id="a">design systems</Keyword> and research-led
@@ -171,7 +171,7 @@ export function ProfileSummary() {
 	);
 }
 
-export function ResearchBullet() {
+function AlexResearchBullet() {
 	return (
 		<Trans>
 			Led <Keyword id="b">user research</Keyword> for the onboarding redesign; activation rose from 31% to 44%.
@@ -179,7 +179,7 @@ export function ResearchBullet() {
 	);
 }
 
-export function AccessibilityBullet() {
+function AlexAccessibilityBullet() {
 	return (
 		<Trans>
 			Shipped <Keyword id="c">accessible</Keyword> checkout flows for web and iOS, meeting WCAG 2.1 AA.
@@ -188,8 +188,19 @@ export function AccessibilityBullet() {
 }
 
 /** The rewritten line the assistant suggests in Write, and the line the page carries everywhere else. */
-export const designSystemBullet = () =>
+const alexDesignSystemBullet = () =>
 	t`Built a shared design system used by six product teams, cutting UI review time by 40%.`;
+
+export function ProfileSummary() {
+	return <>{t`IT technician in the sector since 1998, now working in first-level help desk. I build open-source projects with AI agents.`}</>;
+}
+export function ResearchBullet() {
+	return <>{t`Client workstation setup, troubleshooting and user assistance.`}</>;
+}
+export function AccessibilityBullet() {
+	return <>{t`Systems support and practical problem solving for end users.`}</>;
+}
+export const designSystemBullet = () => t`First-level support for users and workstations, on site and remotely.`;
 
 type HeadingProps = {
 	template: SheetTemplate;
@@ -214,10 +225,11 @@ function Heading({ template, children, tick }: HeadingProps) {
 	);
 }
 
-type SheetProps = { template?: SheetTemplate };
+type SheetProps = { template?: SheetTemplate; person?: "alex" | "davide" };
 
 /** Alex Morgan's resume, as a page. Decorative: the scenes' own copy says what it shows. */
-export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetProps) {
+export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = "davide" }: SheetProps) {
+	const davide = person === "davide";
 	return (
 		<div
 			aria-hidden="true"
@@ -229,18 +241,18 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 					style={{ alignItems: template.align, ...template.header }}
 				>
 					<span className="leading-none" style={template.title}>
-						{t`Alex Morgan`}
+						{davide ? t`Davide Savo` : t`Alex Morgan`}
 					</span>
 					<span className="text-[2.3cqw] font-medium" style={{ color: template.subtitleColor }}>
-						{t`Senior Product Designer`}
+						{davide ? t`Help Desk Specialist` : t`Senior Product Designer`}
 					</span>
 					<span
 						className="flex flex-wrap gap-x-[3cqw] gap-y-[.4cqw] text-[1.6cqw] opacity-78"
 						style={{ justifyContent: template.align }}
 					>
-						<span>alex@morgan.design</span>
-						<span>{t`Lisbon, Portugal`}</span>
-						<span>morgan.design</span>
+						<span>{davide ? "opensourcefan.yt@gmail.com" : "alex@morgan.design"}</span>
+						<span>{davide ? t`Genoa, Italy` : t`Lisbon, Portugal`}</span>
+						<span>{davide ? "github.com/opensourcefan-yt" : "morgan.design"}</span>
 					</span>
 				</header>
 
@@ -251,7 +263,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 								{t`Profile`}
 							</Heading>
 							<p>
-								<ProfileSummary />
+								{davide ? <ProfileSummary /> : <AlexProfileSummary />}
 							</p>
 						</section>
 
@@ -262,20 +274,20 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 							<div className="flex flex-col gap-[1.8cqw]">
 								<div>
 									<div className="flex justify-between gap-[2cqw]">
-										<b className="font-semibold">{t`Lead Product Designer`}</b>
-										<span className="whitespace-nowrap opacity-70">{t`2021 – Present`}</span>
+										<b className="font-semibold">{davide ? t`Help Desk, first level` : t`Lead Product Designer`}</b>
+										<span className="whitespace-nowrap opacity-70">{davide ? t`2019 – Present` : t`2021 – Present`}</span>
 									</div>
-									<div className="opacity-78">{t`Northwind Labs · Lisbon`}</div>
+									<div className="opacity-78">{davide ? t`IT services · Genoa` : t`Northwind Labs · Lisbon`}</div>
 									<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
-										<li>{designSystemBullet()}</li>
+										<li>{davide ? designSystemBullet() : alexDesignSystemBullet()}</li>
 										<li>
-											<ResearchBullet />
+											{davide ? <ResearchBullet /> : <AlexResearchBullet />}
 										</li>
 									</ul>
 								</div>
 								<div>
 									<div className="flex justify-between gap-[2cqw]">
-										<b className="font-semibold">{t`Product Designer`}</b>
+										<b className="font-semibold">{davide ? t`Client workstation technician` : t`Product Designer`}</b>
 										<span className="grid justify-items-end whitespace-nowrap">
 											<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0)))]">{t`2017 – 2021`}</span>
 											<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
@@ -283,10 +295,10 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 											</span>
 										</span>
 									</div>
-									<div className="opacity-78">{t`Parcel & Co. · Porto`}</div>
+									<div className="opacity-78">{davide ? t`IT support · Genoa` : t`Parcel & Co. · Porto`}</div>
 									<ul className="mt-[.6cqw] list-disc ps-[2.2cqw]">
 										<li>
-											<AccessibilityBullet />
+											{davide ? <AccessibilityBullet /> : <AlexAccessibilityBullet />}
 										</li>
 									</ul>
 								</div>
@@ -298,10 +310,10 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 								{t`Education`}
 							</Heading>
 							<div className="flex justify-between gap-[2cqw]">
-								<b className="font-semibold">{t`BA, Communication Design`}</b>
-								<span className="whitespace-nowrap opacity-70">{t`2013 – 2017`}</span>
+								<b className="font-semibold">{davide ? t`IT sector since 1998` : t`BA, Communication Design`}</b>
+								<span className="whitespace-nowrap opacity-70">{davide ? t`1998 – Present` : t`2013 – 2017`}</span>
 							</div>
-							<div className="opacity-78">{t`University of Porto`}</div>
+							<div className="opacity-78">{davide ? t`Systems, support and AI agents` : t`University of Porto`}</div>
 						</section>
 					</div>
 
@@ -311,11 +323,11 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 								{t`Skills`}
 							</Heading>
 							<div className="flex flex-col gap-[.3cqw]">
-								<span>{t`Design systems`}</span>
-								<span>{t`User research`}</span>
-								<span>{t`Accessibility`}</span>
-								<span>{t`Prototyping`}</span>
-								<span>{t`Figma, HTML and CSS`}</span>
+								<span>{davide ? t`Help desk` : t`Design systems`}</span>
+								<span>{davide ? t`Workstations` : t`User research`}</span>
+								<span>{davide ? t`Linux and Omarchy` : t`Accessibility`}</span>
+								<span>{davide ? t`AI agents` : t`Prototyping`}</span>
+								<span>{davide ? t`Open source` : t`Figma, HTML and CSS`}</span>
 								<span className="block max-h-[calc(var(--kwd,0)*3em)] overflow-hidden opacity-[var(--kwd,0)]">
 									<Keyword id="d">{t`Cross-functional leadership`}</Keyword>
 								</span>
@@ -326,9 +338,9 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate }: SheetPr
 								{t`Languages`}
 							</Heading>
 							<div className="flex flex-col gap-[.3cqw]">
-								<span>{t`English (native)`}</span>
-								<span>{t`Portuguese (native)`}</span>
-								<span>{t`Spanish (B2)`}</span>
+								<span>{davide ? t`Italian (native)` : t`English (native)`}</span>
+								<span>{davide ? t`Romanian (basic)` : t`Portuguese (native)`}</span>
+								<span>{davide ? t`English (working)` : t`Spanish (B2)`}</span>
 							</div>
 						</section>
 					</div>
