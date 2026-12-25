@@ -51,7 +51,7 @@ const getColumns = (story: boolean): { id: string; title: string; links: FooterL
 			{ label: t`Subreddit`, href: "https://reddit.com/r/reactiveresume" },
 			{ label: t`Translations`, href: "https://crowdin.com/project/reactive-resume" },
 			{ label: t`Contact`, href: "mailto:amruth@rxresu.me" },
-			{ label: "LinkedIn", href: "https://www.linkedin.com/company/reactive-resume" },
+			{ label: "LinkedIn", href: "https://www.linkedin.com/in/david-one" },
 			{ label: "DavideAsBuyMe · X", href: "https://x.com/DavideAsBuyMe" },
 			{ label: t`Report a bug`, href: `${githubUrl}/issues` },
 		],
