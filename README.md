@@ -1,14 +1,14 @@
 <div align="center">
-  <a href="https://rxresu.me">
-    <img src="apps/web/public/opengraph/banner.jpg" alt="Reactive Resume" />
+  <a href="https://agent4jobs.vercel.app">
+    <img src="apps/web/public/opengraph/banner.jpg" alt="Agent4Jobs Resume" />
   </a>
 
-  <h1>Reactive Resume</h1>
+  <h1>Agent4Jobs Resume</h1>
 
-  <p>Reactive Resume is a free and open-source resume builder for writing resumes and cover letters, checking your work, and tracking job applications.</p>
+  <p>Agent4Jobs Resume is a free and open-source resume builder for writing resumes and cover letters, checking your work, and tracking job applications.</p>
 
   <p>
-    <a href="https://rxresu.me"><strong>Get Started</strong></a>
+    <a href="https://agent4jobs.vercel.app"><strong>Get Started</strong></a>
     ·
     <a href="https://docs.rxresu.me"><strong>Learn More</strong></a>
   </p>
@@ -19,9 +19,9 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/github/package-json/v/reactive-resume/reactive-resume?style=flat-square" alt="Reactive Resume Version">
-    <img src="https://img.shields.io/github/stars/reactive-resume/reactive-resume?style=flat-square" alt="GitHub Stars">
-    <img src="https://img.shields.io/github/license/reactive-resume/reactive-resume?style=flat-square" alt="License" />
+    <img src="https://img.shields.io/github/package-json/v/opensourcefan-yt/agent-jobs-resume?style=flat-square" alt="Agent4Jobs Resume Version">
+    <img src="https://img.shields.io/github/stars/opensourcefan-yt/agent-jobs-resume?style=flat-square" alt="GitHub Stars">
+    <img src="https://img.shields.io/github/license/opensourcefan-yt/agent-jobs-resume?style=flat-square" alt="License" />
     <img src="https://img.shields.io/docker/pulls/amruthpillai/reactive-resume?style=flat-square" alt="Docker Pulls" />
     <a href="https://discord.gg/u9pAd3za9t"><img src="https://img.shields.io/discord/1173518977851473940?style=flat-square&label=discord" alt="Discord" /></a>
     <a href="https://crowdin.com/project/reactive-resume"><img src="https://badges.crowdin.net/reactive-resume/localized.svg?style=flat-square" alt="Crowdin" /></a>
@@ -72,7 +72,7 @@ Create a free account, import an existing resume or start fresh, and see the fin
 
 You own your data. The codebase is open source under the MIT license, with no tracking, no ads, and no paid tier. Optional AI features use a provider you connect; hosting and provider usage may have their own costs.
 
-![Reactive Resume v6 editor with Write, Design, and Check modes and a live PDF preview](docs/images/getting-started/editor-overview.webp)
+![Agent4Jobs Resume editor with Write, Design, and Check modes and a live PDF preview](docs/images/getting-started/editor-overview.webp)
 
 ## Build a better resume, together
 
@@ -107,7 +107,7 @@ Feedback comes from fellow community members. Remove contact details and other p
 - Readability checks with findings pinned to the relevant lines
 - Job-posting keyword matching and a view of the text hiring software reads
 - Checks on the exported PDF, plus an optional AI writing review
-- A public [ATS checker](https://rxresu.me/ats-checker) that reads PDFs in your browser without an account
+- A public [ATS checker](https://agent4jobs.vercel.app/ats-checker) that reads PDFs in your browser without an account
 
 **Documents and Cover Letters**
 
@@ -235,12 +235,12 @@ Feedback comes from fellow community members. Remove contact details and other p
 
 ## Quick Start
 
-Use the [hosted app](https://rxresu.me) to start writing, or build this checkout locally with Docker and Docker Compose:
+Use the [hosted app](https://agent4jobs.vercel.app) to start writing, or build this checkout locally with Docker and Docker Compose:
 
 ```bash
 # Clone the repository
-git clone --depth=1 https://github.com/reactive-resume/reactive-resume.git reactive-resume
-cd reactive-resume
+git clone --depth=1 https://github.com/opensourcefan-yt/agent-jobs-resume.git agent-jobs-resume
+cd agent-jobs-resume
 
 # Create your local configuration
 cp .env.example .env
@@ -295,7 +295,7 @@ The full documentation lives at [docs.rxresu.me](https://docs.rxresu.me):
 
 ## Self-Hosting
 
-Reactive Resume runs the same application everywhere: PostgreSQL for data, plus storage for uploads. Pick the option that fits how much you want to manage.
+Agent4Jobs Resume runs the same application everywhere: PostgreSQL for data, plus storage for uploads. Pick the option that fits how much you want to manage.
 
 | Option                                          | Best for                                      | Guide                                                                                                               |
 | ----------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -318,7 +318,7 @@ See the [Hostinger guide](https://docs.rxresu.me/self-hosting/hostinger) for wha
 
 ### Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Freactive-resume%2Freactive-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fdocs.rxresu.me%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fopensourcefan-yt%2Fagent-jobs-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fdocs.rxresu.me%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
 
 Vercel provisions Neon PostgreSQL, private Blob storage, and Upstash Redis through its deployment wizard. Supply two persistent secrets and use the **Services** framework preset. Static assets run in the frontend service, and Hono serves the application routes and APIs from the backend service. See the [Vercel guide](https://docs.rxresu.me/self-hosting/vercel) for setup, limits, and optional SMTP/OAuth configuration.
 
@@ -382,11 +382,11 @@ Other ways to support:
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=reactive-resume%2Freactive-resume&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=opensourcefan-yt%2Fagent-jobs-resume&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=reactive-resume/reactive-resume&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=reactive-resume/reactive-resume&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=reactive-resume/reactive-resume&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=opensourcefan-yt/agent-jobs-resume&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=opensourcefan-yt/agent-jobs-resume&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=opensourcefan-yt/agent-jobs-resume&type=date&legend=top-left" />
  </picture>
 </a>
 
