@@ -1825,7 +1825,7 @@ msgstr "{stage} · هنوز درخواست نداده‌اید"
 
 #: src/features/homepage/header.tsx
 msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star Reactive Resume on GitHub, # stars}}"
-msgstr "{stars, plural, one {به Reactive Resume در GitHub ستاره بدهید، # ستاره} other {به Reactive Resume در GitHub ستاره بدهید، # ستاره}}"
+msgstr "{stars, plural, one {به Agent4Jobs Resume در GitHub ستاره بدهید، # ستاره} other {به Agent4Jobs Resume در GitHub ستاره بدهید، # ستاره}}"
 
 #: src/features/documents/page-navigation.tsx
 msgid "{start}–{end} of {total}"
@@ -1983,10 +1983,6 @@ msgstr "{words} از {shownLimit} کلمه"
 msgid "+{extra} more"
 msgstr "+{extra} بیشتر"
 
-#: src/features/homepage/hero.tsx
-msgid "+13 pts activation"
-msgstr "فعال سازی +۱۳ امتیاز"
-
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "<0>?</0> opens this list on any page."
 msgstr "<0>?</0> این فهرست را در هر صفحه‌ای باز می‌کند."
@@ -2057,6 +2053,10 @@ msgstr "نسخهٔ ۱۰ دقیقه‌ای"
 msgid "10–11 recommended"
 msgstr "۱۰-۱۱ توصیه می شود"
 
+#: src/features/homepage/sheet.tsx
+msgid "1998 – Present"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
 msgstr "۲ نظر، هر دو انجام شد"
@@ -2086,6 +2086,10 @@ msgstr "2013 – 2017"
 msgid "2017 – 2021"
 msgstr "2017 – 2021"
 
+#: src/features/homepage/sheet.tsx
+msgid "2019 – Present"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
@@ -2106,10 +2110,6 @@ msgstr "۳ مستند · ۱ تا حدی · ۱ بدون شاهد"
 msgid "30 days"
 msgstr "۳۰ روز"
 
-#: src/features/homepage/hero.tsx
-msgid "40% faster reviews"
-msgstr "۴۰٪ بررسی سریعتر"
-
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "۹ پاسخ کوتاه به پرسش‌هایی که افراد پیش از شروع می‌پرسند. هر پرسش دیگری دارید، در <0>Discord</0> بپرسید."
@@ -2128,7 +2128,7 @@ msgstr "A می پذیرد و R ویرایش متمرکز را رد می کند. 
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "یک نسخه پشتیبان از این نامه به صورت نامه ای به Reactive Resume باز می گردد."
+msgstr "یک نسخه پشتیبان از این نامه به صورت نامه ای به Agent4Jobs Resume باز می گردد."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2144,7 +2144,7 @@ msgstr "طول راحت، و در یک صفحه قرار می گیرد."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "یک پشتیبان کامل. دوباره در Reactive Resume وارد می‌شود."
+msgstr "یک پشتیبان کامل. دوباره در Agent4Jobs Resume وارد می‌شود."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2457,7 +2457,7 @@ msgstr "حدود ۹۰ ثانیه هنگام گفتن"
 
 #: src/features/settings/root.tsx
 msgid "About Reactive Resume"
-msgstr "دربارهٔ Reactive Resume"
+msgstr "دربارهٔ Agent4Jobs Resume"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -2528,7 +2528,6 @@ msgid "Access your account through the API, including reading, changing and dele
 msgstr "دسترسی به حساب شما از طریق API، از جمله خواندن، تغییر و حذف اسناد و درخواست‌های شما."
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "دسترس‌پذیری"
@@ -3055,12 +3054,21 @@ msgstr "پس از نخستین بازبینی شما، برنامه‌ای سب�
 msgid "Against your requirements"
 msgstr "در برابر الزامات شما"
 
+#: src/features/homepage/hero.tsx
+msgid "Agent4Jobs Resume"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
 #: src/routes/dashboard/settings/route.tsx
 msgid "AI"
 msgstr "هوش مصنوعی"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "AI agents"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -3144,7 +3152,6 @@ msgstr "پیش‌نویس با کمک هوش مصنوعی"
 msgid "Albanian"
 msgstr "آلبانیایی"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Alex Morgan"
 msgstr "Alex Morgan"
@@ -3878,6 +3885,14 @@ msgstr "دستیار (کلید شما)"
 msgid "Assistant conversations"
 msgstr "مکالمات دستیار"
 
+#: src/features/homepage/prepare.tsx
+msgid "At IT services I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
+msgstr ""
+
+#: src/features/homepage/remember.tsx
+msgid "At IT services, most new teams stalled before they finished setup."
+msgstr ""
+
 #: src/dialogs/auth/change-password.tsx
 msgid "At least 8 characters, and different from the current one."
 msgstr "دست‌کم ۸ نویسه و متفاوت با رمز فعلی."
@@ -3888,14 +3903,6 @@ msgstr "دست‌کم ۸ نویسه و متفاوت با رمز فعلی."
 #: src/features/auth/pages/reset-password.tsx
 msgid "At least 8 characters."
 msgstr "حداقل ۸ کاراکتر."
-
-#: src/features/homepage/prepare.tsx
-msgid "At Northwind Labs I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
-msgstr "در Northwind Labs پژوهش بازطراحی تجربهٔ شروع کار را رهبری کردم. با ۱۴ مشتری مصاحبه کردم، سه نقطهٔ ریزش پیدا کردم و راه‌اندازی کوتاه‌تری عرضه کردیم. نرخ فعال‌سازی از ۳۱٪ به ۴۴٪ رسید."
-
-#: src/features/homepage/remember.tsx
-msgid "At Northwind Labs, most new teams stalled before they finished setup."
-msgstr "در Northwind Labs، بیشتر تیم‌های جدید پیش از تکمیل راه‌اندازی متوقف می‌شدند."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/footer.tsx
@@ -4014,7 +4021,6 @@ msgid "Azerbaijani"
 msgstr "آذربایجانی"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "کارشناسی، طراحی ارتباطات"
@@ -4134,10 +4140,6 @@ msgstr "نوار کناری"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Bar accent"
 msgstr "تأکید میله‌ای"
-
-#: src/features/homepage/hero.tsx
-msgid "Barista, 2012"
-msgstr "باریستا، 2012"
 
 #. placeholder {0}: formatMoney(i18n.locale, offer.currency, offer.base ?? 0)
 #. placeholder {1}: periodLabel(offer.period)
@@ -5178,6 +5180,16 @@ msgstr "برای استایل کردن روی هر چیزی در صفحه کلی
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "شناسه مشتری"
+
+#: src/features/homepage/sheet.tsx
+msgid "Client workstation setup, troubleshooting and user assistance."
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "Client workstation technician"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -6324,7 +6336,7 @@ msgstr "نمی‌توانم این ویرایش‌ها را پیشنهاد کن�
 
 #: src/libs/error-message.ts
 msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "اتصال به Reactive Resume ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید."
+msgstr "اتصال به Agent4Jobs Resume ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -7205,6 +7217,11 @@ msgstr "تاریخ ها خوانده نمی شود"
 msgid "Dates, headings, email, phone and links, checked for the forms parsers expect."
 msgstr "تاریخ‌ها، سرعنوان‌ها، ایمیل، تلفن و لینک‌ها، بررسی‌شده برای قالب‌هایی که تجزیه‌گرها انتظار دارند."
 
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Davide Savo"
+msgstr ""
+
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
 msgstr "{name} عزیز،"
@@ -7487,7 +7504,6 @@ msgid "Design system trade-offs"
 msgstr "بده‌بستان‌های سیستم طراحی"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "سیستم‌های طراحی"
@@ -8122,7 +8138,7 @@ msgstr "ویرایش مصاحبه…"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Edit it in Reactive Resume"
-msgstr "در Reactive Resume ویرایشش کنید"
+msgstr "در Agent4Jobs Resume ویرایشش کنید"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -8360,6 +8376,10 @@ msgstr "انگلیسی (بومی)"
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "انگلیسی (بریتانیا)"
+
+#: src/features/homepage/sheet.tsx
+msgid "English (working)"
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
@@ -8615,7 +8635,7 @@ msgstr "دقیقاً حداقل"
 
 #: src/features/homepage/sections.tsx
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
-msgstr "درباره رزومه‌ها بازخورد ردوبدل کنید، سؤال بپرسید و همراه با جامعه به شکل‌دادن Reactive Resume کمک کنید."
+msgstr "درباره رزومه‌ها بازخورد ردوبدل کنید، سؤال بپرسید و همراه با جامعه به شکل‌دادن Agent4Jobs Resume کمک کنید."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8863,10 +8883,6 @@ msgstr "Fieldnote"
 msgid "Fieldnote · Remote, EU"
 msgstr "Fieldnote · از راه دور، اتحادیه اروپا"
 
-#: src/features/homepage/hero.tsx
-msgid "Figma"
-msgstr "Figma"
-
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
@@ -8978,6 +8994,10 @@ msgstr "فنلاندی"
 msgid "First run"
 msgstr "نخستین اجرا"
 
+#: src/features/homepage/sheet.tsx
+msgid "First-level support for users and workstations, on site and remotely."
+msgstr ""
+
 #: src/features/ai/usage.tsx
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -9030,8 +9050,8 @@ msgid "Fix these in the file, or leave their columns out"
 msgstr "این‌ها را در فایل اصلاح کنید یا ستون‌هایشان را کنار بگذارید"
 
 #: src/features/homepage/remember.tsx
-msgid "Fixing onboarding drop-off at Northwind Labs"
-msgstr "رفع ریزش در تجربهٔ شروع کار Northwind Labs"
+msgid "Fixing onboarding drop-off at IT services"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -9216,7 +9236,7 @@ msgstr "برای پورتال‌ها و استخدام‌کنندگانی که W
 
 #: src/features/auth/email-text.ts
 msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "برای امنیت، فقط از لینک‌های ایمیل‌هایی که Reactive Resume فرستاده استفاده کنید."
+msgstr "برای امنیت، فقط از لینک‌های ایمیل‌هایی که Agent4Jobs Resume فرستاده استفاده کنید."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9294,11 +9314,11 @@ msgstr "پیدا‌شده برای «{0}» · آگهی بررسی‌شده {1}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Resume و سایت‌های خوانده‌شده می‌خوانند."
+msgstr "لینک‌های آگهیِ پیدا‌شده را Agent4Jobs Resume و سایت‌های خوانده‌شده می‌خوانند."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Resume و در صورت نیاز {reader} و سایت‌های خوانده‌شده می‌خوانند. ممکن است خواننده هزینه بگیرد."
+msgstr "لینک‌های آگهیِ پیدا‌شده را Agent4Jobs Resume و در صورت نیاز {reader} و سایت‌های خوانده‌شده می‌خوانند. ممکن است خواننده هزینه بگیرد."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
@@ -9490,6 +9510,15 @@ msgstr "ساخت کدهای جدید"
 msgid "Generating PDF…"
 msgstr "در حال ساخت PDF…"
 
+#: src/features/homepage/hero.tsx
+msgid "Genoa"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Genoa, Italy"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "German"
 msgstr "آلمانی"
@@ -9578,7 +9607,7 @@ msgstr "رفتن به داشبورد"
 #: src/features/feedback/review-page.tsx
 #: src/features/resume/share/web-page-text.ts
 msgid "Go to Reactive Resume"
-msgstr "رفتن به Reactive Resume"
+msgstr "رفتن به Agent4Jobs Resume"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9594,7 +9623,7 @@ msgstr "وقتی منتشر کنید، در {0} در دسترس قرار می‌
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
 msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "موفق باشید آنجا Reactive Resume رایگان می ماند زیرا مردم وارد می شوند."
+msgstr "موفق باشید آنجا Agent4Jobs Resume رایگان می ماند زیرا مردم وارد می شوند."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -9729,6 +9758,25 @@ msgstr "شنیده شد"
 #: src/libs/locale.ts
 msgid "Hebrew"
 msgstr "عبری"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Help desk"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/tailor.tsx
+msgid "Help Desk Specialist"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "Help Desk, first level"
+msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "Help me prepare for a first call"
@@ -10441,7 +10489,7 @@ msgstr "آیا سهام بخشی از پیشنهاد است؟"
 
 #: src/features/homepage/faq.tsx
 msgid "Is Reactive Resume really free?"
-msgstr "آیا Reactive Resume واقعا رایگان است؟"
+msgstr "آیا Agent4Jobs Resume واقعا رایگان است؟"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -10546,9 +10594,36 @@ msgstr "ممکن است جابه‌جا شده باشد یا دیگر وجود �
 msgid "It reads the posting, your notes and what you sent, and knows you are on {tabName}."
 msgstr "آگهی شغلی، یادداشت‌های شما و آنچه فرستادید را می‌خواند و می‌داند در {tabName} هستید."
 
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "IT sector since 1998"
+msgstr ""
+
+#: src/features/homepage/check.tsx
+msgid "IT services"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "IT services · Genoa"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "It stops opening at once. Comments already left are kept. You can make a new link anytime."
 msgstr "بازشدنش فوراً متوقف می‌شود. نظرات پیشین نگه داشته می‌شوند. هر زمان بخواهید می‌توانید لینک جدید بسازید."
+
+#: src/features/homepage/check.tsx
+msgid "IT support"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "IT support · Genoa"
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+msgid "IT technician in the sector since 1998, now working in first-level help desk. I build open-source projects with AI agents."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "It will show on the application's timeline and on the calendar."
@@ -10565,6 +10640,14 @@ msgstr "از این درخواست شغلی حذف می‌شود. سپس برا�
 #: src/libs/locale.ts
 msgid "Italian"
 msgstr "ایتالیایی"
+
+#: src/features/homepage/sheet.tsx
+msgid "Italian (native)"
+msgstr ""
+
+#: src/features/homepage/hero.tsx
+msgid "Italian, native"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Italic"
@@ -11118,10 +11201,7 @@ msgstr "چیدمان"
 msgid "Lead across functions"
 msgstr "رهبری میان‌بخشی"
 
-#: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Lead Product Designer"
 msgstr "طراح اصلی محصول"
 
@@ -11417,11 +11497,11 @@ msgstr "برای تمرین این داستان، یک واقعیت را پیو�
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a Reactive Resume (recommended)"
-msgstr "پیوند دادن Reactive Resume (توصیه‌شده)"
+msgstr "پیوند دادن Agent4Jobs Resume (توصیه‌شده)"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "یک رزومهٔ Reactive Resume لینک کنید تا بررسی تناسب با هر نیازمندی و تطبیق ممکن شود."
+msgstr "یک رزومهٔ Agent4Jobs Resume لینک کنید تا بررسی تناسب با هر نیازمندی و تطبیق ممکن شود."
 
 #: src/features/resume/editor/write/custom-fields.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -11552,10 +11632,13 @@ msgid "Links you've already shared keep working for 30 days, then stop. Share th
 msgstr "لینک‌هایی که قبلاً هم‌رسان کرده‌اید ۳۰ روز کار می‌کنند و بعد می‌ایستند. قبل از آن، لینک‌های جدید را هم‌رسان کنید."
 
 #: src/features/homepage/hero.tsx
-msgid "Lisbon"
-msgstr "Lisbon"
+msgid "Linux"
+msgstr ""
 
-#: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Linux and Omarchy"
+msgstr ""
+
 #: src/features/homepage/sheet.tsx
 msgid "Lisbon, Portugal"
 msgstr "Lisbon, Portugal"
@@ -11818,11 +11901,11 @@ msgstr "{0} از {1} عمومی شد. نامه‌ها لینک عمومی ندا
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Made with Reactive Resume"
-msgstr "ساخته‌شده با Reactive Resume"
+msgstr "ساخته‌شده با Agent4Jobs Resume"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Made with Reactive Resume, free and open source"
-msgstr "ساخته شده با Reactive Resume، رایگان و منبع باز"
+msgstr "ساخته شده با Agent4Jobs Resume، رایگان و منبع باز"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12316,8 +12399,8 @@ msgid "Most entries have no dates."
 msgstr "بیشتر ورودی‌ها تاریخ ندارند."
 
 #: src/features/homepage/remember.tsx
-msgid "Most new teams at Northwind Labs stalled during setup and never reached activation."
-msgstr "بیشتر تیم‌های جدید در Northwind Labs در مرحلهٔ راه‌اندازی متوقف می‌شدند و هرگز به فعال‌سازی نمی‌رسیدند."
+msgid "Most new teams at IT services stalled during setup and never reached activation."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -12789,8 +12872,8 @@ msgid "New stage color"
 msgstr "رنگ مرحلهٔ جدید"
 
 #: src/features/homepage/remember.tsx
-msgid "New teams at Northwind were stalling in setup; most never got through."
-msgstr "تیم‌های جدید در Northwind در راه‌اندازی گیر می‌کردند؛ بیشترشان هرگز آن را به پایان نمی‌رساندند."
+msgid "New teams at IT services were stalling in setup; most never got through."
+msgstr ""
 
 #: src/features/career/workspace/saved.tsx
 msgid "Newest first"
@@ -13347,12 +13430,7 @@ msgstr "تراکم عادی"
 msgid "normal margins"
 msgstr "حاشیه های عادی"
 
-#: src/features/homepage/check.tsx
-msgid "Northwind Labs"
-msgstr "Northwind Labs"
-
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Northwind Labs · Lisbon"
 msgstr "Northwind Labs · Lisbon"
 
@@ -13865,6 +13943,10 @@ msgstr "روزهای حضور در دفتر ذکر نشده"
 msgid "Offline · saved on this device"
 msgstr "آفلاین · در این دستگاه ذخیره شده است"
 
+#: src/features/homepage/hero.tsx
+msgid "Omarchy"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
 msgstr "روشن · کدی از برنامهٔ احراز هویت هنگام ورود"
@@ -14195,6 +14277,11 @@ msgstr "باز کردن نسخهٔ ارسال‌شده"
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "باز کردن «اشتراک‌گذاری»"
+
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Open source"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14578,13 +14665,7 @@ msgstr "پاراگراف"
 msgid "paragraph {n}"
 msgstr "پاراگراف {n}"
 
-#: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
-msgid "Parcel & Co."
-msgstr "Parcel & Co."
-
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
@@ -14761,7 +14842,7 @@ msgstr "فایل‌های PDF، JSON و LinkedIn بدون آن روی همین �
 
 #: src/features/homepage/faq.tsx
 msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF، Word (DOCX)، Markdown و JSON. صادرات JSON به هر Reactive Resume، از جمله یکی که خودتان میزبانی می‌کنید، دوباره وارد می‌شود، بنابراین داده‌های شما هرگز در آن قفل نمی‌شوند."
+msgstr "PDF، Word (DOCX)، Markdown و JSON. صادرات JSON به هر Agent4Jobs Resume، از جمله یکی که خودتان میزبانی می‌کنید، دوباره وارد می‌شود، بنابراین داده‌های شما هرگز در آن قفل نمی‌شوند."
 
 #: src/features/documents/drop-to-import.tsx
 #: src/features/documents/import/import-page.tsx
@@ -15043,6 +15124,10 @@ msgstr "شرایط ثبت شغل در رزومه شما"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Posting text"
 msgstr "متن آگهی شغلی"
+
+#: src/features/homepage/hero.tsx
+msgid "Practical solutions"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/career/workspace/practise.tsx
@@ -15382,9 +15467,7 @@ msgstr "خصوصی. فقط شما می توانید آن را ببینید."
 msgid "Product"
 msgstr "محصول"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "Product Designer"
 msgstr "طراح محصول"
 
@@ -15445,10 +15528,6 @@ msgstr "سطح‌های نوار پیشرفت"
 msgid "Projects"
 msgstr "پروژه‌ها"
 
-#: src/features/homepage/hero.tsx
-msgid "Promoted to lead, 2021"
-msgstr "ارتقاء به رهبری، 2021"
-
 #: src/features/career/workspace/fit.tsx
 msgid "Propose a resume bullet"
 msgstr "پیشنهاد یک مورد برای رزومه"
@@ -15474,7 +15553,6 @@ msgid "Protect your resume with a password"
 msgstr "از رزومهٔ خود با رمز عبور محافظت کنید"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "نمونه‌سازی"
@@ -15692,13 +15770,13 @@ msgid "Re-export with fonts embedded, then open the file and check that the text
 msgstr "با فونت‌های جاسازی‌شده دوباره خروجی بگیرید، سپس فایل را باز کنید و بررسی کنید متن به‌درستی کپی می‌شود."
 
 #: src/features/homepage/prepare.tsx
-msgid "Re: Senior Product Designer"
-msgstr "Re: طراح ارشد محصول"
+msgid "Re: Help Desk Specialist"
+msgstr ""
 
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
 msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
+msgstr "Agent4Jobs Resume {__APP_VERSION__} · MIT"
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
@@ -15706,7 +15784,7 @@ msgstr "Reactive Resume متن‌باز و تحت مجوز MIT است. Amruth Pi
 
 #: src/features/settings/preferences.tsx
 msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume را داوطلبان ترجمه می‌کنند."
+msgstr "Agent4Jobs Resume را داوطلبان ترجمه می‌کنند."
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -17144,6 +17222,10 @@ msgstr "موقعیت‌ها، مکان‌ها، حقوق و شیوه‌های ک
 msgid "Romanian"
 msgstr "رومانیایی"
 
+#: src/features/homepage/sheet.tsx
+msgid "Romanian (basic)"
+msgstr ""
+
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -18169,9 +18251,7 @@ msgctxt "Template style tag"
 msgid "Senior"
 msgstr "ارشد"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/tailor.tsx
 msgid "Senior Product Designer"
 msgstr "طراح ارشد محصول"
 
@@ -18428,10 +18508,6 @@ msgstr "فرایندهای پرداخت <0>دسترس‌پذیر</0> را برا
 msgid "Shipped checkout flows that meet WCAG 2.1 AA."
 msgstr "جریان‌های پرداختی عرضه کردم که با WCAG 2.1 AA سازگارند."
 
-#: src/features/homepage/hero.tsx
-msgid "Shipped checkout for iOS"
-msgstr "تسویه حساب برای iOS ارسال شد"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
 msgstr "کوتاه و مستقیم. اگر آگهی شغلی اختصار بخواهد خوب است."
@@ -18484,7 +18560,7 @@ msgstr "نمایش"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Show “Made with Reactive Resume”"
-msgstr "نمایش «ساخته‌شده با Reactive Resume»"
+msgstr "نمایش «ساخته‌شده با Agent4Jobs Resume»"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18780,6 +18856,10 @@ msgstr "ساده"
 msgid "since {0}"
 msgstr "از {0}"
 
+#: src/features/homepage/hero.tsx
+msgid "Since 1998"
+msgstr ""
+
 #: src/features/applications/next-step.ts
 msgid "Since today"
 msgstr "از امروز"
@@ -18838,10 +18918,6 @@ msgstr "موقعیت، اقدام، نتیجه"
 #: src/features/career/career-page.tsx
 msgid "Situation, task, action, result and reflection"
 msgstr "موقعیت، وظیفه، اقدام، نتیجه و تأمل"
-
-#: src/features/homepage/hero.tsx
-msgid "Six product teams"
-msgstr "شش تیم محصول"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
@@ -19033,10 +19109,6 @@ msgstr "اسپانیایی"
 msgid "Spanish (B2)"
 msgstr "اسپانیایی (B2)"
 
-#: src/features/homepage/hero.tsx
-msgid "Spanish, B2"
-msgstr "اسپانیایی، B2"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Speak"
 msgstr "گفتن"
@@ -19168,7 +19240,7 @@ msgstr "سرفصل های بخش استاندارد"
 
 #: src/features/homepage/header.tsx
 msgid "Star Reactive Resume on GitHub"
-msgstr "ستاره Reactive Resume در GitHub"
+msgstr "ستاره Agent4Jobs Resume در GitHub"
 
 #: src/features/homepage/sections.tsx
 msgid "Stars on GitHub"
@@ -19603,6 +19675,10 @@ msgstr "تغییراتی که در جای دیگری ایجاد شده بود ه
 msgid "System"
 msgstr "سیستم عامل"
 
+#: src/features/homepage/hero.tsx
+msgid "Systems and support"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Systems file you under the name at the top of the page."
 msgstr "Systems شما را با نامی در بالای صفحه تشکیل می دهد."
@@ -19610,6 +19686,14 @@ msgstr "Systems شما را با نامی در بالای صفحه تشکیل م
 #: src/features/resume/editor/check/issues.ts
 msgid "Systems look for an experience section. Projects or volunteering can show the same history."
 msgstr "سیستم ها به دنبال بخش تجربه هستند. پروژه ها یا کار داوطلبانه می تواند تاریخچه مشابهی را نشان دهد."
+
+#: src/features/homepage/sheet.tsx
+msgid "Systems support and practical problem solving for end users."
+msgstr ""
+
+#: src/features/homepage/sheet.tsx
+msgid "Systems, support and AI agents"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "T"
@@ -19929,8 +20013,8 @@ msgid "Thank you for keeping it free."
 msgstr "ممنون از اینکه آن را رایگان نگه داشتید."
 
 #: src/features/homepage/remember.tsx
-msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
-msgstr "ممنون، Sam. یک نمونه: در Northwind Labs بازطراحی تجربهٔ شروع کار را رهبری کردم، از ۱۴ مصاحبه با مشتریان تا یک راه‌اندازی کوتاه‌تر."
+msgid "Thanks, Sam. Here’s one: at IT services I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
 
 #. placeholder {0}: still.user.email
 #: src/features/auth/pages/reset-password.tsx
@@ -20830,7 +20914,7 @@ msgstr "این فایل تصویر خوانایی نیست. یک عکس PNG، JP
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "This file type can't be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)."
-msgstr "این نوع فایل را نمی توان وارد کرد. از یک فایل PDF، Word، Reactive Resume یا JSON Resume یا یک فایل صادراتی LinkedIn (.zip) استفاده کنید."
+msgstr "این نوع فایل را نمی توان وارد کرد. از یک فایل PDF، Word، Agent4Jobs Resume یا JSON Resume یا یک فایل صادراتی LinkedIn (.zip) استفاده کنید."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -20862,7 +20946,7 @@ msgstr "این اندازهٔ صفحهٔ رایجی برای رزومه نیست
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "This JSON isn't a Reactive Resume or JSON Resume file."
-msgstr "این JSON فایل Reactive Resume یا JSON Resume نیست."
+msgstr "این JSON فایل Agent4Jobs Resume یا JSON Resume نیست."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
@@ -21361,7 +21445,7 @@ msgstr "شغلی را که برایش درخواست می‌دهید پیگیر�
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
-msgstr "ردیابی‌شده با Reactive Resume"
+msgstr "ردیابی‌شده با Agent4Jobs Resume"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21437,6 +21521,10 @@ msgstr "سطل زباله از قبل خالی بود"
 #: src/features/career/shared.tsx
 msgid "Trimming words"
 msgstr "در حال کوتاه کردن کلمات"
+
+#: src/features/homepage/hero.tsx
+msgid "Troubleshooting"
+msgstr ""
 
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Trust this device for 30 days"
@@ -21629,7 +21717,7 @@ msgstr "دو پیشنهاد، هر کدام با واحد پول و دورهٔ �
 
 #: src/features/auth/layout.tsx
 msgid "Two resumes made with Reactive Resume"
-msgstr "دو رزومهٔ ساخته‌شده با Reactive Resume"
+msgstr "دو رزومهٔ ساخته‌شده با Agent4Jobs Resume"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -21795,7 +21883,6 @@ msgid "Undo resume change"
 msgstr "لغو تغییر رزومه"
 
 #: src/features/homepage/check.tsx
-#: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22219,6 +22306,10 @@ msgstr "فقط وقتی استفاده می‌شود که آن را در بست�
 msgid "Used when {connectedProvider} can't read a page · no account needed"
 msgstr "وقتی {connectedProvider} نتواند صفحه‌ای را بخواند استفاده می‌شود · بدون نیاز به حساب"
 
+#: src/features/homepage/hero.tsx
+msgid "User assistance"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
@@ -22519,10 +22610,6 @@ msgstr "قبلاً: {0}"
 #: src/features/documents/import/import-page.tsx
 msgid "Ways in without AI"
 msgstr "راه‌های ورود بدون هوش مصنوعی"
-
-#: src/features/homepage/hero.tsx
-msgid "WCAG 2.1 AA"
-msgstr "WCAG 2.1 AA"
 
 #. Password reset email. appName: Reactive Resume
 #: src/features/auth/email-text.ts
@@ -23192,6 +23279,11 @@ msgstr "بدون هوش مصنوعی یا پژوهش تازه کار می‌کن
 msgid "Works without your password, if you added one"
 msgstr "بدون رمز عبور شما کار می‌کند، اگر آن را اضافه کرده باشید"
 
+#: src/features/homepage/hero.tsx
+#: src/features/homepage/sheet.tsx
+msgid "Workstations"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Worth asking"
 msgstr "ارزش پرسیدن دارد"
@@ -23385,7 +23477,7 @@ msgstr "بله. هر شغلی که پیگیری می‌کنید فضای کار�
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "بله. یک PDF، یک صادرات داده LinkedIn، یک فایل JSON Resume یا یک صادرات Reactive Resume وارد کنید، سپس از جایی که متوقف شد ادامه دهید. با راه اندازی یک ارائه دهنده هوش مصنوعی، اسناد Word نیز کار می کنند."
+msgstr "بله. یک PDF، یک صادرات داده LinkedIn، یک فایل JSON Resume یا یک صادرات Agent4Jobs Resume وارد کنید، سپس از جایی که متوقف شد ادامه دهید. با راه اندازی یک ارائه دهنده هوش مصنوعی، اسناد Word نیز کار می کنند."
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
