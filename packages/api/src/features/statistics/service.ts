@@ -4,7 +4,7 @@ import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
 import { getCached, getCachedCount } from "./cache";
 
-const GITHUB_API_URL = "https://api.github.com/repos/reactive-resume/reactive-resume";
+const GITHUB_API_URL = "https://api.github.com/repos/opensourcefan-yt/agent-jobs-resume";
 const GITHUB_REQUEST_TIMEOUT_MS = 5_000;
 const GITHUB_REQUEST_MAX_ATTEMPTS = 2;
 
