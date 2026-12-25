@@ -10,7 +10,7 @@ import { LanguageDoorway, type LanguagePickerProps } from "./sections";
 import { labelClass } from "./ui";
 import { useTheme } from "@/features/theme/provider";
 
-const githubUrl = "https://github.com/reactive-resume/reactive-resume";
+const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
 // On touch, each link is a 44px row; the column gap closes so the columns don't grow.
 const linkClass =
@@ -52,7 +52,7 @@ const getColumns = (story: boolean): { id: string; title: string; links: FooterL
 			{ label: t`Translations`, href: "https://crowdin.com/project/reactive-resume" },
 			{ label: t`Contact`, href: "mailto:amruth@rxresu.me" },
 			{ label: "LinkedIn", href: "https://www.linkedin.com/company/reactive-resume" },
-			{ label: "Amruth Pillai · X", href: "https://x.com/KingOKings" },
+			{ label: "DavideAsBuyMe · X", href: "https://x.com/DavideAsBuyMe" },
 			{ label: t`Report a bug`, href: `${githubUrl}/issues` },
 		],
 	},

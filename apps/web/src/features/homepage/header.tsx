@@ -9,7 +9,7 @@ import { useStarCount } from "./statistics";
 import { CtaLink, SignInLink } from "./ui";
 import { useTheme } from "@/features/theme/provider";
 
-const githubUrl = "https://github.com/reactive-resume/reactive-resume";
+const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 
 const getStoryScenes = () => [
 	{ scene: SCENE.write, label: t`Write` },

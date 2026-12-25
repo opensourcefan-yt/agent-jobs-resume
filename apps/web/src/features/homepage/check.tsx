@@ -27,11 +27,11 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 	return (
 		<>
 			<div>
-				<span className={field}>name</span> <span className="text-[2.6cqw]">{t`Alex Morgan`}</span>
+				<span className={field}>name</span> <span className="text-[2.6cqw]">{t`Davide Savo`}</span>
 				<br />
-				<span className={field}>title</span> {t`Senior Product Designer`}
+				<span className={field}>title</span> {t`Help Desk Specialist`}
 				<br />
-				<span className={field}>email</span> alex@morgan.design <span className={field}>loc</span> {t`Lisbon, Portugal`}{" "}
+				<span className={field}>email</span> opensourcefan.yt@gmail.com <span className={field}>loc</span> {t`Genoa, Italy`}{" "}
 				<span className={field}>url</span> morgan.design
 			</div>
 			<div>
@@ -42,12 +42,12 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 			<div>
 				{section(t`Experience`, 2)}
 				<br />
-				<span className={field}>role</span> {t`Lead Product Designer`} <span className={field}>org</span>{" "}
-				{t`Northwind Labs`}
+				<span className={field}>role</span> {t`Help Desk, first level`} <span className={field}>org</span>{" "}
+				{t`IT services`}
 				<br />
 				<span className={field}>dates</span> {t`2021 – Present`}
 				<span className="block truncate">· {designSystemBullet()}</span>
-				<span className={field}>role</span> {t`Product Designer`} <span className={field}>org</span> {t`Parcel & Co.`}
+				<span className={field}>role</span> {t`Client workstation technician`} <span className={field}>org</span> {t`IT support`}
 				<br />
 				<span className={field}>dates</span>{" "}
 				<span data-park className={fixed ? "text-[oklch(0.86_0.12_150)]" : "text-[oklch(0.85_0.13_85)]"}>

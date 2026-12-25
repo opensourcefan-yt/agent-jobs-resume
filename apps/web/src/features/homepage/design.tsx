@@ -22,11 +22,13 @@ const SHEET_COLUMNS = 7;
 const STACK_CELL = SHEET_COLUMNS + Math.floor(SHEET_COLUMNS / 2);
 const sheetCells = (() => {
 	const names = [...templateSchema.options];
-	return Array.from({ length: Math.max(SHEET_COLUMNS * 3, names.length + 1) }, (_, index) => ({
-		index,
-		template: index === STACK_CELL ? null : (names.shift() ?? null),
-		rise: 30 + ((index * 37) % 60),
-	}));
+	return Array.from({ length: Math.max(SHEET_COLUMNS * 3, names.length + 1) }, (_, index) => {
+		const template = index === STACK_CELL || index === STACK_CELL + 1 ? null : (names.shift() ?? null);
+		// Davide's page is the centred default; Alex's original page keeps the first free cell,
+		// so the grid shows 18 templates + Davide + Alex = 20 sheets and one empty cell.
+		const alex = index === STACK_CELL + 1;
+		return { index, template, alex, rise: 30 + ((index * 37) % 60) };
+	});
 })();
 
 /** "No. 02 · Sidebar": a look's place in the stack and its name. */
@@ -124,10 +126,18 @@ export function Design() {
 								key={cell.index}
 								className={cn(
 									"relative aspect-[612/792] [transform:translateY(calc((1-var(--z))*var(--rise)))] will-change-transform [transition:transform_.5s_var(--ease)]",
-									!cell.template && "invisible",
+									!cell.template && !cell.alex && "invisible",
 								)}
 								style={{ "--rise": `${cell.rise}px` } as CSSProperties}
 							>
+								{cell.alex && (
+									<>
+										<Sheet person="alex" />
+										<span className={cn(pageLabel, "absolute start-0 top-[calc(100%+10px)]")}>
+											Alex Morgan
+										</span>
+									</>
+								)}
 								{cell.template && (
 									<>
 										<img
