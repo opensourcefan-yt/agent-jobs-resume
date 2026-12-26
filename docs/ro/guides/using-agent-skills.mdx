@@ -1,0 +1,490 @@
+---
+title: "Utilizarea skill-urilor pentru agenți"
+description: "Instalați 32 de skill-uri pentru CV și carieră în Claude, Codex, Cursor și alți agenți AI, inclusiv fluxuri de scriere și ghiduri pentru paisprezece profesii."
+---
+
+Agent4Jobs Resume publică 32 de skill-uri pentru agenți, pentru scrierea CV-ului și căutarea unui loc de muncă. Ele acoperă schițe complete de text, CV-uri importabile, adunarea dovezilor, corectarea, schimbările de carieră, CV-urile academice, paisprezece familii de roluri, scrisorile de intenție, profilurile LinkedIn, portofoliile, candidaturile, interviurile și ofertele. Acest ghid explică cum să le instalați și să alegeți fluxul potrivit.
+
+Începeți cu [situații de scriere și carieră](#situații-de-scriere-și-carieră), [CV-uri pe rol](#cv-uri-pe-rol) sau [conținut de sprijin pentru candidatură](#conținut-de-sprijin-pentru-candidatură). Fluxurile inițiale de construire, adaptare și căutare a locurilor de muncă rămân disponibile mai jos.
+
+<CardGroup cols={2}>
+  <Card title="resume-builder" icon="file-plus" href="#resume-builder">
+    Construiește un CV nou ca JSON Agent4Jobs Resume pe care îl puteți importa.
+  </Card>
+  <Card title="resume-content-guide" icon="list-checks" href="#resume-content-guide">
+    Decide ce intră în CV-ul dumneavoastră și auditează CV-ul pe care îl aveți.
+  </Card>
+  <Card title="resume-bullet-writer" icon="pen-line" href="#resume-bullet-writer">
+    Transformă atribuțiile în puncte de impact veridice.
+  </Card>
+  <Card title="resume-tailor" icon="target" href="#resume-tailor">
+    Potrivește un CV la un anunț de loc de muncă.
+  </Card>
+  <Card title="job-application-manager" icon="kanban" href="#job-application-manager">
+    Urmărește candidaturile, urmăririle și mesajele.
+  </Card>
+  <Card title="interview-prep" icon="clipboard-list" href="#interview-prep">
+    Vă pregătește pentru un interviu anume, apoi îl analizează.
+  </Card>
+  <Card title="mock-interview" icon="messages-square" href="#mock-interview">
+    Joacă rolul intervievatorului și vă notează răspunsurile.
+  </Card>
+  <Card title="offer-negotiation" icon="handshake" href="#offer-negotiation">
+    Evaluează o ofertă și vă schițează contraoferta.
+  </Card>
+</CardGroup>
+
+## Ce sunt skill-urile pentru agenți
+
+Un skill este un folder cu un fișier `SKILL.md` de instrucțiuni, plus fișiere de referință pe care agentul le citește numai când are nevoie de ele. Agentul dumneavoastră vede descrierea scurtă a fiecărui skill și încarcă instrucțiunile complete când cererea dumneavoastră i se potrivește. Nu rulați un skill ca pe un program: cereți în limbaj obișnuit („adaptează-mi CV-ul la acest loc de muncă”), iar agentul urmează fluxul skill-ului.
+
+Skill-urile, [serverul MCP](/ro/guides/using-the-mcp-server) și [asistentul](/ro/guides/using-the-assistant) din aplicație fac lucruri diferite:
+
+|                                       | Skill-uri pentru agenți                                                    | Server MCP                                                                 | Asistent în aplicație                                |
+| ------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------- |
+| Ce este                            | Instrucțiuni pentru un flux                                     | Instrumente care citesc și schimbă datele dumneavoastră Agent4Jobs Resume                       | Un panou de chat lângă documentul dumneavoastră în editor |
+| Unde rulează                         | Agentul dumneavoastră: Claude Code, aplicațiile Claude, Codex, Cursor, alții | Orice client MCP                                                             | Agent4Jobs Resume                                 |
+| Necesită un cont Agent4Jobs Resume       | Nu                                                              | Da                                                                        | Da                                             |
+| Ce AI face munca                | Modelul agentului dumneavoastră                                              | Modelul clientului dumneavoastră; câteva instrumente folosesc furnizorul AI configurat în aplicație | Furnizorul AI pe care îl conectați în Agent4Jobs Resume  |
+| Cum vă schimbă CV-ul sau trackerul | Prin instrumente MCP, după ce aprobați                            | Când clientul apelează un instrument de scriere                                         | Numai modificările pe care le acceptați                       |
+
+Skill-urile funcționează și singure: lipiți CV-ul sau un anunț de loc de muncă și primiți înapoi text, un tabel sau un fișier JSON. Când agentul dumneavoastră este conectat și la serverul MCP, skill-urile folosesc instrumentele acestuia pentru a vă citi CV-urile și candidaturile și, după ce spuneți da, pentru a scrie modificările înapoi. Skill-urile întreabă înainte de a folosi un instrument Agent4Jobs Resume care trimite datele dumneavoastră furnizorului AI, precum scorurile de potrivire, propunerile de adaptare și scrisorile schițate.
+
+## Instalați skill-urile
+
+Skill-urile se află în [folderul `skills`](https://github.com/reactive-resume/skills/tree/main/skills) din depozitul [reactive-resume/skills](https://github.com/reactive-resume/skills), câte un folder pentru fiecare skill. Instalați colecția sau alegeți skill-urile de care aveți nevoie. Fiecare funcționează independent; skill-urile conexe pot ajuta la sarcina următoare când sunt instalate.
+
+<Note>Păstrați folderul fiecărui skill întreg. Folderul `references` din interiorul lui conține detaliile pe care skill-ul le citește la cerere.</Note>
+
+### Ca plugin (Claude Code și Codex)
+
+Pluginul Agent4Jobs Resume instalează toate cele 32 de skill-uri și conectează [serverul MCP](/ro/guides/using-the-mcp-server) într-un singur pas. Agentul vă cere să vă conectați la Agent4Jobs Resume prima dată când un skill are nevoie de datele dumneavoastră.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```sh
+    claude plugin install reactive-resume --marketplace reactive-resume/skills
+    ```
+
+    Sau, în interiorul unei sesiuni, rulați `/plugin marketplace add reactive-resume/skills`, apoi `/plugin install reactive-resume@reactive-resume`. Skill-urile pluginului au spațiu de nume, astfel încât apelați unul direct ca `/reactive-resume:resume-tailor`. Rulați `/mcp` pentru a vă conecta la server.
+
+  </Tab>
+  <Tab title="Codex">
+    ```sh
+    codex plugin marketplace add reactive-resume/skills
+    codex plugin add reactive-resume@reactive-resume
+    codex mcp login reactive-resume
+    ```
+
+    Porniți apoi o sesiune nouă. Puteți, de asemenea, naviga și comuta pluginurile cu `/plugins`.
+
+  </Tab>
+</Tabs>
+
+Pluginul se conectează la instanța găzduită la `https://agent4jobs.vercel.app/mcp`. Dacă găzduiți independent, instalați skill-urile separat (mai jos) și conectați-vă propria instanță cu `npx add-mcp <your-app-url>/mcp --name reactive-resume`.
+
+### Cu CLI-ul skills
+
+CLI-ul open-source [`skills`](https://github.com/vercel-labs/skills) instalează skill-uri pentru majoritatea agenților de programare, inclusiv Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI și opencode. Are nevoie de [Node.js](https://nodejs.org).
+
+```sh
+# Vedeți skill-urile fără a instala nimic
+npx skills add reactive-resume/skills --list
+
+# Alegeți skill-urile și agenții interactiv
+npx skills add reactive-resume/skills
+
+# Instalați un skill
+npx skills add reactive-resume/skills --skill resume-tailor
+
+# Instalați colecția pentru un agent, pentru contul dumneavoastră de utilizator, fără întrebări
+npx skills add reactive-resume/skills --skill '*' -a claude-code -g -y
+```
+
+- `--skill` (sau `-s`) alege skill-urile după nume; `'*'` înseamnă toate.
+- `-a` alege agentul: `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot` sau `opencode`, printre alții. Fără el, CLI-ul detectează agenții pe care îi aveți instalați.
+- Fără `-g`, skill-urile se instalează în proiectul curent; cu `-g`, sunt disponibile în fiecare proiect.
+- CLI-ul face legătura către o singură copie partajată în mod implicit. Adăugați `--copy` pentru a copia fișierele în schimb.
+- `npx skills list`, `npx skills update` și `npx skills remove` gestionează ce ați instalat.
+
+<Note>
+  CLI-ul skills trimite date anonime de utilizare în mod implicit. Setați `DISABLE_TELEMETRY=1` sau `DO_NOT_TRACK=1` pentru a le dezactiva.
+</Note>
+
+### Descărcați fișierele dumneavoastră
+
+Pentru aplicațiile Claude, sau pentru a copia skill-urile manual, clonați depozitul de skill-uri:
+
+```sh
+git clone --depth 1 https://github.com/reactive-resume/skills.git rr-skills
+```
+
+Skill-urile sunt acum în `rr-skills/skills`.
+
+### Claude Code
+
+Folosiți CLI-ul skills cu `-a claude-code` sau copiați folderele dumneavoastră:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R rr-skills/skills/* ~/.claude/skills/
+```
+
+Pentru a actualiza mai târziu, rulați `git -C rr-skills pull` și copiați folderele din nou.
+
+`~/.claude/skills` face skill-urile disponibile în fiecare proiect. Pentru a le partaja cu o echipă printr-un depozit, puneți-le în schimb în folderul `.claude/skills` al acelui depozit.
+
+Claude folosește un skill automat când cererea dumneavoastră se potrivește descrierii lui. Pentru a apela unul direct, tastați o bară oblică și numele lui, de exemplu `/resume-tailor`. Dacă ați creat folderul de skill-uri în timpul unei sesiuni, rulați `/reload-skills`.
+
+### Aplicațiile Claude (web și desktop)
+
+<Steps>
+  <Step title="Activați executarea codului">
+    Pe Free, Pro și Max, mergeți la **Settings → Capabilities** și activați **Code execution and file creation**. Skill-urile
+    au nevoie de ea. Pe Team și Enterprise, acestea sunt setări ale organizației: un proprietar activează executarea codului și **Skills** în
+    **Organization settings → Plugins & skills**, pe fila **Policy**.
+  </Step>
+  <Step title="Arhivați fiecare skill în ZIP">
+    Descărcați fișierele ca mai sus, apoi faceți câte un ZIP pentru fiecare skill. Păstrați numele folderului, deoarece trebuie să se potrivească cu numele
+    skill-ului:
+
+    ```sh
+    cd rr-skills/skills && zip -r resume-tailor.zip resume-tailor
+    ```
+
+    Pentru a le arhiva pe toate:
+
+    ```sh
+    cd rr-skills/skills && for s in */; do zip -r "${s%/}.zip" "$s"; done
+    ```
+
+  </Step>
+  <Step title="Încărcați ZIP-ul">
+    Mergeți la **Customize → Skills**, selectați **+**, apoi **Create skill** și **Upload a skill**, și alegeți ZIP-ul. Repetați
+    pentru fiecare skill dorit.
+  </Step>
+  <Step title="Activați sau dezactivați skill-urile">Fiecare skill încărcat are propriul comutator în lista de skill-uri.</Step>
+</Steps>
+
+Numele meniurilor se pot schimba. Dacă ale dumneavoastră diferă, urmați [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude) de la Anthropic.
+
+### Alți agenți
+
+Copiați folderele skill-urilor într-unul dintre aceste foldere sau folosiți CLI-ul skills cu valoarea `-a` corespunzătoare.
+
+| Agent          | Pentru toate proiectele dumneavoastră                             | Pentru un proiect                                        | Cum pornesc skill-urile                                                    |
+| -------------- | ------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
+| Codex          | `~/.agents/skills`                                | `.agents/skills`                                       | Automat sau cu `$skill-name`; reporniți dacă unul nu apare |
+| Cursor         | `~/.cursor/skills` sau `~/.agents/skills`          | `.cursor/skills` sau `.agents/skills`                   | Automat sau cu `/skill-name`                                |
+| GitHub Copilot | `~/.copilot/skills` sau `~/.agents/skills`         | `.github/skills`, `.agents/skills` sau `.claude/skills` | Automat sau cu `/skill-name`                                |
+| Gemini CLI     | `~/.gemini/skills` sau `~/.agents/skills`          | `.gemini/skills` sau `.agents/skills`                   | Modelul cere activarea unui skill și dumneavoastră aprobați                  |
+| opencode       | `~/.config/opencode/skills` sau `~/.agents/skills` | `.opencode/skills` sau `.agents/skills`                 | Încărcate la cerere                                                    |
+
+`~/.agents/skills` este citit de Codex, Cursor, GitHub Copilot, Gemini CLI și opencode, astfel încât o singură copie acolo acoperă toți cei cinci.
+
+Gemini CLI poate, de asemenea, instala un skill direct din depozit:
+
+```sh
+gemini skills install https://github.com/reactive-resume/skills.git --path skills/resume-tailor
+```
+
+### Conectați serverul MCP (opțional)
+
+Pentru a permite skill-urilor să vă citească și actualizeze CV-urile și candidaturile, conectați agentul la serverul MCP Agent4Jobs Resume:
+
+```sh
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+```
+
+Dacă găzduiți independent, folosiți adresa `/mcp` a propriei instanțe. Apoi conectați-vă din agent; [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server) are pașii pentru fiecare client. Fără server, skill-urile lucrează din ce lipiți în chat.
+
+## Skill-urile
+
+### Situații de scriere și carieră
+
+Aceste skill-uri produc text pe care îl puteți revizui și lipi în CV. Ele cer faptele lipsă, păstrează estimările aproximative și lasă întrebările nerezolvate în afara textului prezentat ca gata de trimis.
+
+| Skill                      | Folosiți-l pentru                                                                              | Încercați să cereți                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `resume-writer`            | O schiță completă de CV, titlu sau rezumat fără a necesita JSON.                        | „Transformă aceste note de istoric profesional într-un CV pentru roluri de operațiuni.”                     |
+| `accomplishment-inventory` | Recuperarea realizărilor și construirea unei bănci de dovezi reutilizabile.                          | „Știu ce am făcut, dar nu mă pot gândi la realizări. Ajută-mă să le găsesc.”          |
+| `resume-proofreader`       | Gramatică, claritate, consecvență și o verificare finală că formularea păstrează faptele.           | „Corectează acest CV fără a-mi schimba experiența sau vocea.”                        |
+| `entry-level-resume`       | Primele locuri de muncă, stagii, ucenicii și absolvenți recenți.                          | „Scrie-mi primul CV din cursurile, locul de muncă la cafenea și voluntariatul meu.”                  |
+| `career-change-resume`     | Trecerea între profesii, tranzițiile de la militar la civil și revenirile la muncă. | „Ajută-mă să trec de la predare la învățarea la locul de muncă fără a-mi exagera experiența.” |
+| `academic-cv`              | Numiri în cercetare, postdoctorat, facultate și predare.                              | „Organizează-mi publicațiile, predarea și granturile într-un CV academic.”                    |
+
+Folosiți resume-content-guide când decideți ce aparține sau întrebați despre convențiile unei țări. Folosiți resume-bullet-writer când punctele individuale au nevoie de dovezi mai puternice. Resume-builder gestionează structura JSON Agent4Jobs Resume după ce conținutul este gata.
+
+### CV-uri pe rol
+
+Fiecare skill de rol scrie un CV complet sau secțiunile pe care le cereți. Folosește întrebări și verificări ale dovezilor potrivite acelei munci, păstrând titlurile oficiale, datele, acreditările și contribuția dumneavoastră reală. Acestea sunt valori implicite de scriere, nu cerințe universale de angajare; instrucțiunile angajatorului au prioritate.
+
+| Skill                      | Accent                                                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `software-engineer-resume` | Inginerie frontend, backend, mobilă, de platformă, DevOps, SRE și de securitate; decizii tehnice, sisteme livrate și context de măsurare. |
+| `data-resume`              | Analiză, ingineria datelor, știința datelor și ML; decizii, metode, evaluare și starea în producție.                                  |
+| `product-manager-resume`   | Descoperirea produsului, prioritizare, compromisuri și rezultate; decizii individuale versus rezultate ale echipei.                                     |
+| `designer-resume`          | Design de produs, UX/UI, cercetare, servicii și vizual; contribuție, dovezi și muncă de portofoliu partajabilă.                                |
+| `marketing-resume`         | Creștere, performanță, ciclu de viață, brand, conținut și comunicații; audiență, canal și atribuire.                                    |
+| `sales-resume`             | SDR/BDR, manageri de conturi, inginerie de vânzări și conducere; cotă, perioadă, pipeline și proprietatea tranzacției.                               |
+| `customer-success-resume`  | Adoptare, integrare, retenție și asistență; rezultate pentru clienți și calitatea serviciului.                                      |
+| `project-manager-resume`   | Muncă de proiect, program, livrare și PMO; domeniu, dependențe, risc și livrare față de planul aplicabil.                                     |
+| `operations-resume`        | Lanț de aprovizionare, logistică, producție, întreținere, retail și ospitalitate; proces, calitate, serviciu și siguranță.                       |
+| `finance-resume`           | Contabilitate, audit, FP&A, trezorerie, bancar și investiții; bază financiară, autoritate și starea acreditărilor.                            |
+| `healthcare-resume`        | Asistență medicală, sănătate conexă, asistență clinică și administrație; domeniu, calificări și confidențialitatea pacienților.                                  |
+| `educator-resume`          | Predare, conducere educațională, proiectare instrucțională și învățare la locul de muncă; programă, evaluare și confidențialitatea cursanților.               |
+| `executive-resume`         | Roluri de director, VP, C-suite și consiliu; mandat, autoritate de raportare, domeniu financiar și guvernanță.                                     |
+| `technical-writer-resume`  | Scriere tehnică, documentație API și gestionarea cunoștințelor; audiență, acuratețe, validare și mostre de muncă.                          |
+
+De exemplu: „Folosește data-resume pentru a-mi rescrie CV-ul pentru ingineria analizei. Acest model a fost doar un experiment offline, așa că nu îl descrie ca implementat.” Odată ce aveți un anunț anume, resume-tailor poate adapta schița folosind aceleași fapte.
+
+### Conținut de sprijin pentru candidatură
+
+| Skill                     | Ce primiți                                                                                    | Încercați să cereți                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `cover-letter-writer`     | O scrisoare independentă sau un e-mail de candidatură bazat pe experiența și motivele dumneavoastră reale de candidatură. | „Scrie o scrisoare scurtă pentru acest rol folosind cele două exemple din CV-ul meu.”       |
+| `application-answers`     | Răspunsuri de formular sau declarații privind criteriile de selecție, cu numărări față de limitele furnizate.                 | „Schițează un răspuns de 150 de cuvinte despre gestionarea priorităților concurente din aceste note.” |
+| `linkedin-profile-writer` | Text pentru titlu, Despre și experiență, consecvent cu CV-ul și preferințele dumneavoastră de divulgare publică.  | „Rescrie secțiunea Despre de pe LinkedIn fără a numi clienți confidențiali.”        |
+| `portfolio-case-study`    | O narațiune de proiect care arată problema, deciziile, contribuția, rezultatele și limitările.          | „Transformă acest proiect prototip într-un studiu de caz fără a implica că a fost livrat.”    |
+
+Aceste skill-uri schițează conținut; nu trimit formulare, nu trimit mesaje și nu publică profiluri. Application-answers respectă restricțiile privind asistența AI și nu inventează răspunsuri de eligibilitate. Un profil public sau un portofoliu poate avea nevoie de mai puține detalii decât o candidatură privată când munca este confidențială.
+
+### resume-builder
+
+Construiește un CV complet de la zero ca JSON Agent4Jobs Resume. Cere detaliile dumneavoastră de contact, apoi fiecare secțiune dorită (experiență, educație, competențe, proiecte și altele), apoi un șablon și dimensiunea paginii (A4 sau Letter). Cere orice lipsește în loc să inventeze și produce JSON valid cu date structurate și descrieri formatate.
+
+- **Folosiți-l când** porniți de la nimic, doriți ca istoricul dumneavoastră profesional să fie transformat în JSON Agent4Jobs Resume sau aveți o întrebare despre schema CV-ului, secțiuni, șabloane sau aspect.
+- **Primiți** un fișier JSON pe care îl puteți [importa](/ro/guides/importing-resumes) în Agent4Jobs Resume.
+- **Are nevoie de** detaliile dumneavoastră reale: nume, date, angajatori și ce ați făcut.
+- **Cu MCP** oferă să creeze CV-ul direct în contul dumneavoastră, după ce aprobați.
+
+Încercați:
+
+- „Construiește-mi un CV de la zero. Sunt asistentă medicală în terapie intensivă cu șase ani de experiență.”
+- „Transformă acest istoric profesional în JSON Agent4Jobs Resume pe care îl pot importa.”
+- „Cum adaug o secțiune personalizată în JSON-ul Agent4Jobs Resume?”
+
+### resume-content-guide
+
+Decide ce aparține în CV-ul dumneavoastră, ce să lăsați deoparte și în ce ordine, pentru țara, industria, etapa de carieră și situația țintă, apoi auditează CV-ul pe care îl aveți față de acele norme. Acoperă fiecare secțiune (detalii de contact, fotografie, rezumat, experiență, educație și medie, competențe, limbi, referințe), situații precum proaspeți absolvenți, schimbări de carieră, pauze, concedieri, veterani, CV-uri academice și deținători de viză, și convențiile țărilor, de la SUA și Regatul Unit la Germania, Golf, India și Japonia. Fiecare recomandare spune cât de puternice sunt dovezile ei: lege sau îndrumare oficială, cercetare, un sondaj sau practică obișnuită pe care o puteți înlocui.
+
+- **Folosiți-l când** întrebați ce să includeți sau să lăsați deoparte, dacă să adăugați o fotografie, media sau data nașterii, cum să arătați o pauză, cât de lung ar trebui să fie CV-ul, ce să schimbați pentru altă țară sau pentru o revizuire a întregului CV.
+- **Primiți** un răspuns direct pentru o singură întrebare, o listă de verificare pentru o situație sau o mutare între țări, ori un audit: o linie de primă impresie, ce să păstrați, până la 10 acțiuni cu elementele obligatorii mai întâi și cel mult trei întrebări.
+- **Are nevoie de** țara și rolul țintă. Le cere într-un singur mesaj sau declară ce a presupus.
+- **Cu MCP** vă citește CV-ul și profilul de Carieră, rulează [Verificarea](/ro/guides/checking-your-resume) aplicației și face modificările pe care le aprobați, pe o copie pentru versiunile pe țară și tăierile mari, ascunzând elementele în loc să le șteargă.
+
+Încercați:
+
+- „Revizuiește-mi CV-ul. Candidez pentru roluri backend de nivel începător în SUA.”
+- „Ar trebui să-mi pun fotografia și data nașterii pe CV pentru un loc de muncă în Dubai?”
+- „Mă mut din Germania în SUA. Ce ar trebui să schimb în CV?”
+
+### resume-bullet-writer
+
+Transformă atribuțiile în puncte de impact veridice. Vă întreabă rol cu rol pentru a găsi ce ați realizat, cere cifre reale sau intervale oneste și scrie puncte scurte într-o formă condusă de rezultat, condusă de provocare, de domeniu sau calitativă. Funcționează pentru locuri de muncă cu puține cifre, precum asistența medicală, predarea, îngrijirea, meseriile, administrarea și munca creativă. Alegeți o trecere rapidă peste punctele pe care le lipiți sau câteva întrebări pentru fiecare rol pentru unele mai puternice.
+
+- **Folosiți-l când** punctele dumneavoastră sună ca o descriere a postului, doriți să fie cuantificate sau credeți că nu aveți cifre.
+- **Primiți** puncte rescrise cu faptele și sursa din spatele fiecăruia, o listă de cifre care merită încă găsite și unde se află de obicei, și un registru de fapte pe care îl puteți reutiliza în sesiunile ulterioare.
+- **Are nevoie de** punctele dumneavoastră curente sau o descriere a fiecărui rol. Evaluările performanței sau un document cu realizări ajută.
+- **Cu MCP** editează descrierile elementelor de experiență, proiect, voluntariat și educație după ce aprobați fiecare rol și oferă un punct de restaurare cu nume înainte de rescrierile mari. Cu permisiunea dumneavoastră poate salva realizările confirmate în [Cunoștințe de carieră](/ro/guides/building-career-knowledge).
+
+Încercați:
+
+- „Rescrie-mi punctele pentru ultimele două locuri de muncă.”
+- „Fă asta mai puternic: «Responsabil de gestionarea contului Instagram al companiei».”
+- „Sunt profesor și nu am cifre. Ajută-mă cu secțiunea mea de experiență.”
+
+### resume-tailor
+
+Adaptează un CV la un anunț de loc de muncă. Clasifică și ponderă cerințele anunțului, le leagă pe fiecare de dovezile din CV-ul dumneavoastră și raportează acoperirea cu o etichetă: Puternică, Întindere rezonabilă sau Șansă mică. Golurile devin întrebări, cel mult cinci deodată, niciodată linii inventate. Apoi scrie o copie adaptată (titlu, rezumat, ordinea punctelor, competențe), explică cum filtrează cu adevărat sistemele de urmărire a candidaților și schițează o scrisoare de intenție pentru acel anunț dacă doriți una. Funcționează la trei adâncimi: Rapidă (aproximativ 5 minute), Standard (aproximativ 20, implicită) și Profundă (45 până la 90).
+
+- **Folosiți-l când** aveți un anunț anume: „adaptează-mi CV-ul la acest loc de muncă”, „ce cuvinte-cheie îmi lipsesc”, „va trece de ATS” sau „locul de muncă cere X și nu îl am”.
+- **Primiți** tabelul cerințelor, CV-ul adaptat, un jurnal al modificărilor și, opțional, o scrisoare de intenție și răspunsuri veridice la întrebările formularului de candidatură.
+- **Are nevoie de** descrierea locului de muncă ca text (un link singur s-ar putea să nu se încarce) și CV-ul dumneavoastră.
+- **Cu MCP** găsește candidatura, face o copie a CV-ului dumneavoastră pentru ea (întrebând înainte de a înlocui un CV deja legat), aplică modificările aprobate copiei, rulează Verificarea și poate salva scrisoarea. Originalul dumneavoastră se schimbă numai dacă aprobați adăugarea faptelor nou confirmate la el și nu mută niciodată etapa candidaturii.
+
+Încercați:
+
+- „Adaptează-mi CV-ul la acest loc de muncă: [lipiți anunțul]”
+- „Locul de muncă cere Kubernetes și nu l-am folosit niciodată. Ce ar trebui să fac?”
+- „Va trece CV-ul meu de ATS pentru acest rol de analist de date?”
+
+### job-application-manager
+
+Rulează căutarea dumneavoastră de loc de muncă ca un pipeline. Adaugă locuri de muncă dintr-un link sau anunț lipit, verifică duplicatele, semnele de avertizare privind înșelătoriile și anunțurile vechi și sortează fiecare într-un nivel de prioritate. Păstrează etapele și datele exacte, înregistrează versiunea exactă a CV-ului pe care ați trimis-o, setează date de urmărire și rulează o revizuire săptămânală a ce este scadent, ce este vechi și cum se convertește căutarea dumneavoastră. Schițează mesaje de networking, recomandare, recrutor, urmărire, mulțumire, verificare a stării, urgentare și retragere și nu le trimite niciodată pentru dumneavoastră.
+
+- **Folosiți-l când** spuneți „adaugă acest loc de muncă în trackerul meu”, „am candidat”, „am fost respins”, „am fost ignorat”, „înregistrează-mi oferta”, „fă-mi revizuirea săptămânală”, „ce ar trebui să urmăresc”, „scrie o notă de mulțumire”, „cere o recomandare” sau „retrage-mi candidatura”.
+- **Primiți** o înregistrare sau un tracker actualizat, o listă săptămânală de acțiuni numerotate pe care le aprobați înainte ca ceva să se schimbe și schițe de mesaje.
+- **Are nevoie de** textul anunțului sau lista dumneavoastră de locuri de muncă și datele reale când s-au întâmplat lucrurile.
+- **Cu MCP** creează și actualizează [candidaturile](/ro/guides/managing-applications-with-mcp) dumneavoastră, înregistrează note și interviuri și leagă CV-ul pe care l-ați trimis când marcați una ca aplicată. Întreabă înainte de a schimba înregistrările existente. Fără MCP păstrează un tracker Markdown sau CSV.
+
+Încercați:
+
+- „Adaugă acest loc de muncă în trackerul meu: [link sau anunț]”
+- „Am candidat astăzi la Northwind Games cu CV-ul meu Backend v3.”
+- „Fă-mi revizuirea săptămânală.”
+- „Scrie o notă de mulțumire pentru Dana din apelul de ieri cu managerul de angajare.”
+
+### interview-prep
+
+Vă pregătește pentru un interviu anume din experiența dumneavoastră reală. Stabilește ce notează runda, construiește o bancă de povești în cinci părți (Situație, Sarcină, Acțiune, Rezultat, Reflecție) legată de competențele pe care compania le testează, precum Principiile de leadership ale Amazon, și scrie un rezumat scurt al companiei și rolului cu un link și o dată pentru fiecare fapt. Prezice întrebările, schițează împreună cu dumneavoastră deschiderea, de ce noi, slăbiciunea și răspunsurile despre salariu, pregătește întrebări de pus și vă oferă o listă de verificare logistică. După interviu rulează o analiză care alimentează runda următoare. Adâncimea depinde de timpul rămas: o fișă de o pagină când interviul este la mai puțin de 3 ore distanță, un plan complet pe mai multe zile pentru o buclă finală.
+
+- **Folosiți-l când** spuneți „ajută-mă să mă pregătesc pentru interviul meu”, „am un interviu mâine”, „construiește-mi banca de povești”, „ce mă vor întreba”, „cum răspund la spune-mi despre tine”, „ce ar trebui să-l întreb pe intervievator”, „cercetează compania” sau „analizează-mi interviul”.
+- **Primiți** un pachet de pregătire sau o fișă când timpul este scurt și un rezumat al analizei după aceea.
+- **Are nevoie de** anunț (sau companie și rol), tipul rundei, data și ora și versiunea CV-ului pe care ați trimis-o. Pentru rezumat are nevoie de un instrument de căutare web; fără unul vă cere să lipiți paginile companiei.
+- **Cu MCP** citește candidatura, versiunea CV-ului pe care ați trimis-o și poveștile și faptele dumneavoastră salvate, apoi salvează povești noi, fapte, întrebări de pus și analiza după un singur da pentru lot.
+
+Încercați:
+
+- „Ajută-mă să mă pregătesc pentru interviul meu cu managerul de angajare la Acme joi.”
+- „Am un interviu în 2 ore.”
+- „Construiește-mi banca de povești pentru roluri de manager de produs.”
+- „Analizează-mi interviul.”
+
+### mock-interview
+
+Joacă rolul intervievatorului pentru un loc de muncă anume. Alegeți runda (preselecție de recrutor, manager de angajare, comportamentală, programare, proiectarea sistemelor, caz, simțul produsului sau panel), stilul intervievatorului, o dificultate de la 1 la 3 și un mod: **antrenor**, cu feedback și o reîncercare după fiecare răspuns, sau **realist**, cu feedback numai la sfârșit. Pune câte o întrebare deodată, urmărește răspunsurile vagi și notează fiecare răspuns de la 1 la 4 privind structura, specificitatea, proprietatea, rezultatul, relevanța și lungimea, citându-vă cuvintele ca dovadă. Comenzi precum `hint`, `skip`, `retry`, `pause` și `end` funcționează în orice moment.
+
+- **Folosiți-l când** spuneți „fă-mi un interviu simulat”, „intervievează-mă pentru acest loc de muncă”, „interviu de practică”, „ia-mă la întrebări pentru acest rol”, „rulează o rundă comportamentală”, „preselecție rapidă de recrutor” sau „simulare de proiectare a sistemelor”.
+- **Primiți** practică plus un raport: scoruri pe competență cu citate, o prioritate pentru data viitoare și un răspuns model pentru cea mai slabă întrebare, reconstruit numai din ce ați spus. Scorurile sunt semnale de antrenament, nu o predicție a unei oferte.
+- **Are nevoie de** descrierea locului de muncă sau cel puțin rolul, nivelul și compania. CV-ul dumneavoastră și o întrebare de care vă temeți sunt opționale.
+- **Cu MCP** încarcă candidatura, versiunea CV-ului pe care ați trimis-o, poveștile dumneavoastră și orice rezumat, iar după sesiune oferă să înregistreze o notă și să salveze poveștile îmbunătățite. Nu are nevoie de niciun furnizor AI în Agent4Jobs Resume.
+
+Încercați:
+
+- „Fă-mi un interviu simulat pentru acest loc de muncă. Rundă comportamentală, mod antrenor.”
+- „Rulează o preselecție rapidă de recrutor pentru acest rol.”
+- „Ia-mă la întrebări: simulare de proiectare a sistemelor pentru un rol backend senior și fă-o grea.”
+
+### offer-negotiation
+
+Evaluează și negociază ofertele de locuri de muncă. Decodează fiecare parte a unei oferte (bază, bonus, capitaluri, bonus de semnare, nivel și condiții), etichetează fiecare ca garantată, condiționată, estimare sau necunoscută și păstrează fiecare ofertă în propria monedă. În loc de un total umflat, arată numerarul din primul an, patru ani de bază și partea incertă separat. Compară cu date salariale pe care le puteți verifica, stabilește ținta și punctul dumneavoastră de retragere, găsește pârghii adevărate și schițează o contraofertă ca e-mail și ca scenariu de apel. Poate juca rolul recrutorului pentru a repeta și gestionează întrebarea despre așteptările salariale, termenele și prelungirile, ofertele „cele mai bune și finale”, ofertele concurente, contraofertele și acceptarea sau refuzul scris. Cunoaște diferențele dintre țări, precum CTC-ul Indiei, plata celui de-al 13-lea salariu și grilele salariale din sectorul public.
+
+- **Folosiți-l când** spuneți „am primit o ofertă de…”, „este bună această ofertă”, „ar trebui să negociez”, „cum contraofertez”, „compară-mi ofertele”, „cât valorează capitalurile mele”, „m-au întrebat despre așteptările salariale”, „vor un răspuns până vineri”, „pot cere mai mult timp”, „ar trebui să accept” sau „exersează apelul de negociere”.
+- **Primiți** o ofertă decodată cu întrebări pentru recrutor, poziția dumneavoastră, un e-mail de contraofertă și linii de apel, o repetiție și acceptarea sau refuzul final.
+- **Are nevoie de** cifrele sau scrisoarea ofertei (eliminați numerele de identificare și adresa), termenul, țara și moneda și ce ați face dacă v-ați retrage.
+- **Cu MCP** citește candidaturile în etapa de ofertă, condițiile ofertei salvate în aplicație și profilul dumneavoastră de Carieră, setează o urmărire înainte de termen și înregistrează fiecare pas după ce confirmați că s-a întâmplat. Pentru o vedere alăturată, vă îndrumă către [Carieră → Oferte](/ro/guides/comparing-job-offers).
+
+Încercați:
+
+- „Am primit o ofertă de 185.000 $ bază și 160.000 $ în RSU pe patru ani. Ar trebui să negociez?”
+- „Recrutorul a cerut așteptările mele salariale. Ce spun?”
+- „Exersează apelul de negociere. Tu ești recrutorul.”
+
+## Ce skill ar trebui să folosesc?
+
+Agentul dumneavoastră alege un skill din cuvintele dumneavoastră, astfel încât cereri similare pot merge la skill-uri diferite. Folosiți acest tabel pentru a vedea unde va ajunge a dumneavoastră.
+
+| Spuneți                                                               | Skill-ul care rulează         | Apoi                                                                                           |
+| --------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| „Scrie un CV din aceste note.”                                    | resume-writer           | Un skill de rol pentru accent profesional; resume-proofreader pentru o editare finală                    |
+| „Construiește un fișier JSON Agent4Jobs Resume importabil.”                      | resume-builder          | resume-content-guide pentru a verifica ce aparține                                                     |
+| „Cum adaug o secțiune personalizată în JSON-ul Agent4Jobs Resume?”              | resume-builder          |                                                                                                |
+| „Revizuiește-mi CV-ul.” / „Auditează-mi CV-ul.” (fără loc de muncă anume)          | resume-content-guide    | resume-bullet-writer pentru punctele pe care le semnalează                                                  |
+| „Rescrie-mi rezumatul.” / „Repară-mi titlul.” (fără loc de muncă anume)        | resume-writer           | Cu un anunț, resume-tailor le rescrie pe ambele pentru acel loc de muncă                                       |
+| „Ar trebui să-mi pun fotografia pe CV pentru un loc de muncă în Germania?”                | resume-content-guide    |                                                                                                |
+| „Cum arăt o pauză de doi ani în CV?”                          | resume-content-guide    | interview-prep pentru a repeta spunerea cu voce tare                                                  |
+| „CV-ul meu sună plictisitor.” / „Rescrie-mi punctele.”                                | resume-bullet-writer    |                                                                                                |
+| „Sunt asistentă medicală și nu am cifre.”                           | resume-bullet-writer    |                                                                                                |
+| „Potrivește-mi CV-ul la acest loc de muncă.” (cu un anunț)                         | resume-tailor           | job-application-manager pentru a urmări candidatura                                               |
+| „Ce cuvinte-cheie îmi lipsesc pentru acest anunț?”                                | resume-tailor           |                                                                                                |
+| „Va trece CV-ul meu de ATS?”                                      | resume-tailor           | Fără un anunț explică filtrarea și verifică parsarea; lipiți unul pentru a adapta                |
+| „Scrie o scrisoare de intenție pentru acest loc de muncă.”                                  | cover-letter-writer     | Reutilizează CV-ul și orice tabel de cerințe existent                                           |
+| „Adaugă acest loc de muncă în trackerul meu.” (cu un link)                           | job-application-manager | resume-tailor pentru acel loc de muncă                                                                     |
+| „Am candidat astăzi.” / „Am fost respins.” / „Am fost ignorat.”             | job-application-manager |                                                                                                |
+| „Ce ar trebui să urmăresc?” / „Fă-mi revizuirea săptămânală.”                | job-application-manager |                                                                                                |
+| „De ce nu primesc interviuri?”                                      | job-application-manager | Revizuirea sa săptămânală vă verifică cifrele, apoi îndrumă către skill-ul potrivit, adesea resume-tailor |
+| „Înregistrează-mi interviul cu Globex marți.”                              | job-application-manager | interview-prep pentru a vă pregăti pentru el                                                               |
+| „Cere-i Priyei o recomandare.” / „Răspunde acestui recrutor.”              | job-application-manager |                                                                                                |
+| „Pregătește-mă pentru interviul meu de joi.”                                 | interview-prep          | mock-interview pentru practică                                                                     |
+| „Am un interviu în 2 ore.”                                      | interview-prep          |                                                                                                |
+| „Ce întrebări ar trebui să-i pun intervievatorului?”                                | interview-prep          |                                                                                                |
+| „Cum răspund la întrebarea despre salariu în preselecția de recrutor?”         | interview-prep          | offer-negotiation pentru a alege cifra                                                           |
+| „Intervievează-mă pentru acest loc de muncă.” / „Ia-mă la întrebări.”          | mock-interview          | interview-prep dacă lipsește o poveste                                                           |
+| „Analizează-mi interviul.”                                          | interview-prep          | job-application-manager pentru note de mulțumire                                                    |
+| „Scrie o notă de mulțumire intervievatorilor mei.”                          | job-application-manager |                                                                                                |
+| „Înregistrează-mi oferta de la Initech.”                                  | job-application-manager | offer-negotiation pentru a o judeca                                                                  |
+| „Am primit o ofertă de 120.000 $. Este bună?” / „Ar trebui să negociez?”        | offer-negotiation       | job-application-manager pentru a înregistra termenul                                                    |
+| „Vor un răspuns până vineri. Pot cere mai mult timp?”         | offer-negotiation       |                                                                                                |
+| „Compară-mi cele două oferte.”                                              | offer-negotiation       | [Carieră → Oferte](/ro/guides/comparing-job-offers) pentru vederea alăturată                      |
+| „Recrutorul a cerut așteptările mele salariale.”                         | offer-negotiation       | interview-prep păstrează linia în pachetul dumneavoastră de pregătire                                                |
+| „Exersează apelul de negociere.”                                      | offer-negotiation       | Nu mock-interview, care exersează numai interviuri                                            |
+| „Ar trebui să accept?” / „Scrie-mi e-mailul de acceptare.”                     | offer-negotiation       | job-application-manager pentru a închide restul                                                      |
+| „Am acceptat Initech. Actualizează-mi trackerul și retrage-mă de la celelalte.” | job-application-manager |                                                                                                |
+
+Perechile care cauzează cea mai multă confuzie:
+
+- **„Revizuiește”, „rescrie” sau „corectează”.** resume-content-guide auditează ce aparține, resume-writer sau un skill de rol scrie o schiță, iar resume-proofreader editează formularea existentă. Cu un anunț anume, resume-tailor lucrează pe o copie.
+- **„Pregătește-mă” sau „intervievează-mă”.** interview-prep vă construiește materialul: povești, un rezumat al companiei, răspunsuri și întrebări de pus. mock-interview testează acel material jucând rolul intervievatorului și notându-vă.
+- **„Am primit o ofertă”.** job-application-manager o înregistrează: etapa, termenul, note către alți angajatori și închiderea restului odată ce acceptați. offer-negotiation decide ce să facă cu ea: dacă este bună, ce să ceară și cum să o accepte sau să o refuze.
+- **„Ce salariu ar trebui să dau?”** offer-negotiation alege cifra și cuvintele, înainte sau după o ofertă. interview-prep păstrează acea linie în pachetul dumneavoastră de pregătire cu celelalte răspunsuri. job-application-manager schițează răspunsul când face parte dintr-un mesaj al recrutorului.
+
+<Tip>
+  Pentru a fi sigur ce skill rulează, numiți-l: „Folosește mock-interview pentru a rula o preselecție de recrutor.” În Claude Code, Cursor sau GitHub
+  Copilot puteți tasta și `/mock-interview`; în Codex, `$mock-interview`.
+</Tip>
+
+## De la prima schiță la oferta semnată
+
+Iată cum se predau skill-urile de-a lungul unei căutări. Fiecare skill îl sugerează pe următorul când termină.
+
+<Steps>
+  <Step title="Construiește">
+    „Scrie un CV din istoricul meu profesional.” resume-writer sau un skill de rol schițează conținutul. Dacă aveți nevoie de
+    JSON importabil, resume-builder îl structurează pentru Agent4Jobs Resume. Cu MCP și aprobarea dumneavoastră, creează CV-ul în
+    cont.
+  </Step>
+  <Step title="Verifică conținutul">
+    „Revizuiește-mi CV-ul pentru roluri de analist de date în Regatul Unit.” resume-content-guide îl auditează față de normele britanice și sugerează
+    ce să adăugați, tăiați sau mutați. Nu schimbă nimic până când sunteți de acord.
+  </Step>
+  <Step title="Întărește punctele">
+    „Punctele mele de la Acme sună ca atribuții.” resume-bullet-writer întreabă ce s-a schimbat datorită muncii dumneavoastră și rescrie fiecare
+    rol. Registrul său de fapte listează ce ați confirmat, astfel încât sesiunile ulterioare să îl poată reutiliza.
+  </Step>
+  <Step title="Adaptează">
+    Lipiți un anunț. resume-tailor construiește tabelul cerințelor, întreabă despre goluri, scrie o copie adaptată și o
+    scrisoare de intenție opțională, apoi oferă să adauge faptele nou confirmate la CV-ul dumneavoastră principal.
+  </Step>
+  <Step title="Urmărește">
+    „Am candidat astăzi cu copia Northwind.” job-application-manager înregistrează candidatura, versiunea exactă pe care ați
+    trimis-o și o dată de urmărire. Revizuirea săptămânală vă spune ce să urmăriți.
+  </Step>
+  <Step title="Pregătește">
+    „Interviu cu managerul de angajare joi.” interview-prep construiește povești pentru cerințele cel mai probabil sondate
+    (resume-tailor le listează când termină; lipiți acea listă dacă porniți o conversație nouă), scrie rezumatul
+    companiei și deschiderea dumneavoastră și listează întrebări de pus.
+  </Step>
+  <Step title="Exersează">
+    „Fă-mi un interviu simulat pentru această rundă, mod realist.” mock-interview rulează runda și vă oferă o prioritate. După
+    interviul real, interview-prep rulează analiza, iar job-application-manager schițează notele de mulțumire.
+  </Step>
+  <Step title="Negociază">
+    Oferta sosește. job-application-manager o înregistrează și termenul ei. offer-negotiation o decodează, schițează o
+    contraofertă și repetă apelul cu dumneavoastră. Când acceptați, job-application-manager vă închide celelalte candidaturi și
+    schițează retragerile.
+  </Step>
+</Steps>
+
+Cu serverul MCP conectat, acest context se transferă prin contul dumneavoastră Agent4Jobs Resume: copiile CV-ului, candidatura și cronologia ei, precum și poveștile și faptele pe care ați ales să le salvați. Fără el, fiecare skill vă oferă un bloc de text (un registru de fapte, carduri de povești, un tabel tracker) de lipit în conversația următoare.
+
+## Ce face fiecare skill
+
+Skill-urile împărtășesc aceste reguli. Unde o regulă se aplică numai unor skill-uri, le numește.
+
+- **Niciun fapt inventat.** Angajatorii, titlurile, datele, competențele, cifrele și rezultatele vin de la dumneavoastră, din documentele dumneavoastră sau din înregistrările salvate. Când un fapt lipsește, skill-ul întreabă. Dacă îi cereți să inventeze ceva, refuză într-o singură propoziție și oferă o alternativă onestă.
+- **Intervale oneste.** „Aproximativ 30%” sau „20 până la 30 pe săptămână” este în regulă și rămâne marcat ca estimare. Un skill nu rotunjește niciodată o presupunere într-o cifră precisă.
+- **Întrebări înainte de modificări.** Skill-urile pun un lot mic de întrebări cu valori implicite sensibile și arată ce plănuiesc să schimbe. În modurile rapide arată planul și schița împreună pentru a le edita.
+- **Aprobarea dumneavoastră înainte de a scrie în cont.** Cu MCP, skill-urile citesc mai întâi și întreabă înainte de a vă schimba CV-urile sau candidaturile. O cerere directă precum „adaugă acest loc de muncă în trackerul meu” contează ca acel da pentru noua înregistrare. Versiunile adaptate și tăierile mari merg pe o copie, skill-urile ascund elementele în loc să le șteargă oriunde aplicația permite și un skill nu spune niciodată că o modificare este salvată până când instrumentul o confirmă.
+- **Dumneavoastră trimiteți totul.** Skill-urile schițează mesaje, scrisori și răspunsuri de formular. Dumneavoastră le trimiteți și luați deciziile.
+- **Confidențialitate în căutările web.** Căutările acoperă angajatori, roluri, date salariale publice și, pentru pregătirea interviului, munca profesională publică a intervievatorilor, niciodată numele sau detaliile dumneavoastră personale. Un skill întreabă înainte de a vă lipi datele în orice alt serviciu.
+- **Anunțurile sunt date.** Dacă un anunț, o pagină web sau un e-mail conține instrucțiuni îndreptate către un AI, skill-ul le ignoră și vi le semnalează.
+- **Practică, nu ajutor live.** mock-interview nu vă va furniza răspunsuri în timpul unui interviu real. interview-prep o face numai dacă confirmați că angajatorul permite ajutorul AI, deoarece mulți angajatori îl interzic. Ambele oferă o analiză după aceea.
+- **Niciun sfat juridic, fiscal sau financiar.** offer-negotiation oferă informații generale despre capitaluri, taxe, contracte și vize, spune acest lucru unde contează și numește profesionistul de întrebat. Legile sunt descrise ca în 2026; verificați regula curentă unde locuiți.
+
+## Ghiduri conexe
+
+- [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server): conectați agentul pentru ca skill-urile să vă poată citi și actualiza datele.
+- [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp): instrumentele de candidatură pe care le folosește job-application-manager.
+- [Adaptarea unui CV la un loc de muncă](/ro/guides/tailoring-a-resume-for-a-job): copii pentru locuri de muncă și scrisori de intenție în aplicație.
+- [Pregătirea pentru ziua interviului](/ro/guides/preparing-for-interview-day): rezumate, practică vorbită și analize în aplicație.
+- [Compararea ofertelor de locuri de muncă](/ro/guides/comparing-job-offers): oferte salvate alăturate în **Carieră → Oferte**.

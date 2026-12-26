@@ -1,0 +1,226 @@
+---
+title: "Utilizarea API-ului patch"
+description: "Schimbați câmpuri individuale ale unui Agent4Jobs Resume cu JSON Patch (RFC 6902): adăugați, eliminați, înlocuiți și mutați elemente, setați date și evitați suprascrierea modificărilor."
+---
+
+Endpointul patch vă permite să faceți modificări mici, țintite, conținutului unui CV fără a trimite întregul document. Trimiteți o listă de operațiuni [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902), iar serverul le aplică împreună și returnează CV-ul actualizat. Acesta este același mecanism pe care îl folosește instrumentul `apply_resume_patch` al serverului MCP.
+
+## Înainte de a începe
+
+- Creați o cheie API și încercați o primă cerere, așa cum este descris în [Utilizarea API-ului](/ro/guides/using-the-api).
+- Găsiți ID-ul CV-ului cu `GET /api/openapi/resumes`, apoi obțineți conținutul său curent cu `GET /api/openapi/resumes/{id}`. Căile din operațiunile dumneavoastră indică în obiectul `data` al acelui răspuns.
+- Păstrați [schema JSON Agent4Jobs Resume](/ro/guides/json-resume-schema) la îndemână. Listează fiecare câmp, tipul său și ce câmpuri are nevoie un element nou.
+
+## Alegeți PATCH sau PUT
+
+| Doriți să                                                   | Folosiți                             |
+| ------------------------------------------------------------- | ------------------------------- |
+| Schimbați un câmp, precum titlul sau numele unei companii      | `PATCH /resumes/{id}`           |
+| Adăugați, eliminați sau reordonați elemente într-o secțiune                   | `PATCH /resumes/{id}`           |
+| Schimbați șablonul, culorile, fonturile sau aspectul                  | `PATCH /resumes/{id}`           |
+| Redenumiți CV-ul, schimbați-i slugul sau etichetele ori faceți-l public | `PUT /resumes/{id}`             |
+| Înlocuiți întregul conținut al CV-ului deodată                      | `PUT /resumes/{id}` cu `data` |
+
+PATCH schimbă numai `data` CV-ului. Numele, slugul, etichetele și setarea publică se află în afara `data`, așa că schimbați-le cu `PUT`, care actualizează numai câmpurile pe care le trimiteți.
+
+## Trimiteți un patch
+
+```http
+PATCH /api/openapi/resumes/{id}
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+```
+
+Corpul conține operațiunile și, opțional, versiunea CV-ului pe care le-ați bazat:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }]
+}
+```
+
+| Câmp               | Obligatoriu | Descriere                                                                                                                                                                        |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operations`        | Da      | Cel puțin o operațiune JSON Patch. Rulează în ordine.                                                                                                                              |
+| `expectedUpdatedAt` | Nu       | `updatedAt` al CV-ului când l-ați citit. Dacă CV-ul s-a schimbat între timp, patch-ul este respins cu `409`. Vedeți [Evitați suprascrierea altor modificări](#evitați-suprascrierea-altor-modificări). |
+
+Fiecare operațiune are aceste proprietăți:
+
+| Proprietate | Obligatoriu                        | Descriere                                                                                                             |
+| -------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `op`     | Da                             | `add`, `remove`, `replace`, `move`, `copy` sau `test`                                                                    |
+| `path`   | Da                             | Un [JSON Pointer (RFC 6901)](https://datatracker.ietf.org/doc/html/rfc6901) în datele CV-ului, precum `/basics/name` |
+| `value`  | Pentru `add`, `replace` și `test` | Valoarea de scris sau comparat                                                                                           |
+| `from`   | Pentru `move` și `copy`           | Un JSON Pointer către sursă                                                                                            |
+
+Un patch reușit returnează `200` cu CV-ul actualizat complet, inclusiv noul său `updatedAt`.
+
+## Exemple
+
+### Înlocuiți câmpurile de bază
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      { "op": "replace", "path": "/basics/name", "value": "David Kowalski" },
+      { "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }
+    ]
+  }'
+```
+
+### Adăugați un element de experiență
+
+Un element nou trebuie să fie un articol complet: includeți fiecare câmp obligatoriu al acelui tip de articol, un `id` unic (un UUID) și `"hidden": false`. Setați datele sale în `dates` și lăsați `period` gol; serverul îl completează.
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      {
+        "op": "add",
+        "path": "/sections/experience/items/0",
+        "value": {
+          "id": "019a0000-0000-7000-8000-000000000001",
+          "hidden": false,
+          "company": "Northwind Games",
+          "position": "Senior Gameplay Engineer",
+          "location": "Remote",
+          "period": "",
+          "dates": { "start": "2024-01", "end": null, "present": true },
+          "website": { "url": "", "label": "" },
+          "description": "<p>Leading the combat systems team.</p>",
+          "roles": []
+        }
+      }
+    ]
+  }'
+```
+
+Un index numeric inserează la acea poziție (`0` pune elementul primul). Indexul special `-` adaugă la sfârșit, ca în `/sections/skills/items/-`.
+
+### Eliminați un element
+
+Eliminați a doua competență:
+
+```json
+{ "operations": [{ "op": "remove", "path": "/sections/skills/items/1" }] }
+```
+
+### Mutați un element în interiorul unei secțiuni
+
+Mutați primul element de experiență la a treia poziție:
+
+```json
+{ "operations": [{ "op": "move", "from": "/sections/experience/items/0", "path": "/sections/experience/items/2" }] }
+```
+
+### Schimbați designul
+
+Comutați șablonul și culoarea principală:
+
+```json
+{
+  "operations": [
+    { "op": "replace", "path": "/metadata/template", "value": "bronzor" },
+    { "op": "replace", "path": "/metadata/design/colors/primary", "value": "rgba(37, 99, 235, 1)" }
+  ]
+}
+```
+
+### Ascundeți o secțiune
+
+```json
+{ "operations": [{ "op": "replace", "path": "/sections/interests/hidden", "value": true }] }
+```
+
+## Date
+
+Elementele de experiență (și rolurile sale), educație, proiecte și voluntariat, precum și premiile, certificările și publicațiile, au un obiect structurat `dates`:
+
+```json
+"dates": { "start": "2022-03", "end": null, "present": true }
+```
+
+| Câmp     | Valoare                                                                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Un an (`"2022"`) sau un an și lună (`"2022-03"`) sau `null`. Elementele cu o singură dată (premii, certificări, publicații) folosesc numai `start`. |
+| `end`     | Un an sau an și lună sau `null` cât timp elementul este în curs sau pentru date unice.                                                          |
+| `present` | `true` când elementul este în curs. Se tipărește ca „Present” în limba CV-ului.                                                           |
+| `raw`     | Opțional. Text personalizat de dată sau text importat care nu a putut fi citit exact. Se tipărește cum este scris, indiferent de formatul datei.                  |
+
+**Scrieți `dates`, nu textul.** Fiecare element are și un câmp text, `period` (intervale) sau `date` (date unice). La fiecare salvare, serverul rescrie acel text din `dates`, în limba și formatul datei CV-ului (`/metadata/page/dateFormat`: `short`, `long`, `numeric` sau `iso`). Un patch care schimbă numai `period` sau `date` este suprascris, iar CV-ul își păstrează datele vechi.
+
+Pentru a schimba datele unui element, înlocuiți întregul obiect:
+
+```json
+{
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/sections/experience/items/0/dates",
+      "value": { "start": "2021", "end": "2024-06", "present": false }
+    }
+  ]
+}
+```
+
+Cu formatul de dată `long`, `period` al acelui element devine „2021 – iunie 2024”. Un element trimis fără `dates` (de exemplu dintr-un export mai vechi) le primește citite din textul său.
+
+## Evitați suprascrierea altor modificări
+
+Cineva ar putea edita CV-ul în browser între citirea și scrierea dumneavoastră. Două instrumente vă protejează:
+
+**`expectedUpdatedAt`** respinge întregul patch dacă CV-ul s-a schimbat după ce l-ați citit. Trimiteți valoarea `updatedAt` din ultima citire:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Lead Game Developer" }]
+}
+```
+
+Dacă CV-ul a avansat, primiți `409` cu codul `RESUME_VERSION_CONFLICT` și `updatedAt` curent în `data`. Citiți CV-ul din nou, reconstruiți operațiunile și reîncercați.
+
+**`test`** verifică o valoare înainte ca celelalte operațiuni să ruleze. Dacă nu se potrivește, nimic nu este aplicat:
+
+```json
+{
+  "operations": [
+    { "op": "test", "path": "/basics/name", "value": "David Kowalski" },
+    { "op": "replace", "path": "/basics/name", "value": "Dave Kowalski" }
+  ]
+}
+```
+
+## Ce se întâmplă când un patch este aplicat
+
+- **Totul sau nimic.** Operațiunile rulează în ordine în interiorul unei singure tranzacții. Dacă orice operațiune eșuează sau rezultatul nu se potrivește schemei CV-ului, niciuna nu este salvată.
+- **Validare.** CV-ul patch-uit trebuie să treacă aceeași validare ca orice altă salvare. De exemplu, `/metadata/template` trebuie să fie unul dintre șabloanele disponibile. Câmpurile text bogat precum `description` și `/summary/content` sunt șiruri HTML, așa că trimiteți HTML (`<p>…</p>`) mai degrabă decât text simplu sau Markdown.
+- **Istoric.** Fiecare patch reușit salvează o versiune în istoricul CV-ului. Apare ca **Editare AI**, descrisă ca „de la asistent sau API”, și puteți restaura o versiune anterioară din editor. Vedeți [Anularea modificărilor și istoricul versiunilor](/ro/guides/undoing-changes-and-version-history).
+- **Scrisorile de intenție părăsesc CV-ul.** Dacă un patch adaugă o secțiune de tip `cover-letter`, serverul salvează scrisoarea ei ca scrisoare de intenție separată legată de CV și elimină secțiunea. Gestionați scrisorile cu endpointurile `/cover-letters` în schimb.
+- **CV-urile publice se actualizează imediat.** Dacă CV-ul este public, modificarea este vizibilă pe pagina sa publică imediat.
+
+## Erori
+
+| Stare | Cod                       | Cauză                                                                                                                                                                                                                                     |
+| ------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `BAD_REQUEST`              | Corpul este malformat, de exemplu `operations` este gol sau unei operațiuni îi lipsește `value` sau `from`.                                                                                                                                         |
+| `400`  | `INVALID_PATCH_OPERATIONS` | O operațiune țintește o cale care nu există, un `test` a eșuat sau rezultatul nu se potrivește schemei. `data` conține `index` eșuat, `operation` și un `code` precum `TEST_OPERATION_FAILED` sau `OPERATION_PATH_UNRESOLVABLE`. |
+| `401`  | `UNAUTHORIZED`             | Cheia API lipsește, este revocată sau expirată.                                                                                                                                                                                               |
+| `404`  | `NOT_FOUND`                | CV-ul nu există sau aparține altcuiva.                                                                                                                                                                                      |
+| `409`  | `RESUME_VERSION_CONFLICT`  | CV-ul s-a schimbat după `expectedUpdatedAt`.                                                                                                                                                                                             |
+| `403`  | `RESUME_LOCKED`            | CV-ul este blocat. Deblocați-l cu `POST /resumes/{id}/lock` și `{ "isLocked": false }` sau în aplicație.                                                                                                                                |
+
+<Note>Scrierile CV-ului blocat returnează HTTP `403` cu codul `RESUME_LOCKED`. Deblocați CV-ul înainte de a reîncerca.</Note>
+
+## Ghiduri conexe
+
+- [Utilizarea API-ului](/ro/guides/using-the-api): chei, autentificare și celelalte endpointuri.
+- [Schema JSON Agent4Jobs Resume](/ro/guides/json-resume-schema): fiecare cale și tip de valoare pe care îl puteți patch-ui.
+- [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server): permiteți unui client AI să scrie aceste patch-uri pentru dumneavoastră.

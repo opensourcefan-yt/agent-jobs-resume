@@ -1,0 +1,350 @@
+---
+title: "Configurarea dezvoltării"
+description: "Rulează Agent4Jobs Resume local cu Node.js 26, pnpm și Docker, apoi folosește comenzile de zi cu zi pentru baza de date, teste, linting și cereri de extragere."
+---
+
+Acest ghid te duce de la o clonă proaspătă la o copie locală funcțională a Agent4Jobs Resume, apoi acoperă comenzile pe care le vei folosi lucrând la el. Pentru modul în care este organizat codul, citește [Arhitectura proiectului](/ro/contributing/architecture).
+
+## Înainte de a începe
+
+Ai nevoie de:
+
+- **[Node.js](https://nodejs.org/) 26.** Versiunea este fixată în `.nvmrc` și în câmpul rădăcină `engines`, așa că `nvm use` sau `fnm use` o preia.
+- **[pnpm](https://pnpm.io/installation) 12.** Folosește versiunea exactă din câmpul rădăcină `packageManager`. pnpm comută automat la acea versiune când îl rulezi în interiorul depozitului.
+- **[Docker](https://docs.docker.com/get-docker/) cu Docker Compose** pentru PostgreSQL, Redis și stocarea compatibilă S3. Pornește mai întâi daemonul Docker.
+- **[Git](https://git-scm.com/).**
+
+## Configurează-ți checkout-ul
+
+Rulează fiecare comandă din rădăcina depozitului decât dacă un pas spune altfel.
+
+<Steps>
+  <Step title="Clonează depozitul">
+    ```bash
+    git clone --filter=blob:none https://github.com/reactive-resume/reactive-resume.git
+    cd reactive-resume
+    ```
+
+    `--filter=blob:none` descarcă întregul istoric al confirmărilor, dar doar fișierele curente, ceea ce menține clona aproape de 130 MB în loc de peste 2 GB. Git preia versiuni mai vechi ale fișierelor când o comandă precum `git blame` sau `git checkout` are nevoie de ele.
+
+  </Step>
+
+    <Step title="Instalează dependențele">
+      ```bash
+      pnpm install --frozen-lockfile
+      ```
+
+      Instalarea configurează și hook-urile Git [Vite+](https://viteplus.dev/guide/commit-hooks) descrise în [Confirmări și cereri de extragere](#confirmări-și-cereri-de-extragere).
+    </Step>
+
+    <Step title="Pornește serviciile de infrastructură">
+      Folosești un volum de bază de date existent? Verifică versiunea majoră în execuție cu
+      `docker compose -f compose.dev.yml exec postgres postgres --version` înainte de a recrea serviciul.
+      Păstrează acea versiune majoră în `compose.dev.yml` (de exemplu, `postgres:18` pentru un volum PostgreSQL 18).
+      Volumele noi folosesc PostgreSQL 19. Vezi [actualizarea unei baze de date existente](/ro/self-hosting/docker#construiește-din-depozit).
+
+      ```bash
+      docker compose -f compose.dev.yml up -d postgres redis seaweedfs seaweedfs_create_bucket
+      docker compose -f compose.dev.yml ps
+      ```
+
+      Asta pornește:
+
+      | Serviciu | Scop | Port |
+      | --- | --- | --- |
+      | `postgres` | Baza de date | `5432` |
+      | `redis` | Opțional: limite de rată partajate, răspunsuri ale asistentului reluabile, evenimente live ale CV-ului și deduplicarea vizualizărilor | `6379` |
+      | `seaweedfs` | Stocare compatibilă S3 pentru încărcări | `8333` |
+      | `seaweedfs_create_bucket` | Creează containerul `reactive-resume`, apoi iese | — |
+
+      Așteaptă până când `ps` arată serviciile ca sănătoase. Generarea PDF rulează pe motorul Forme în WebAssembly, așa că nu ai nevoie de un container Chromium sau Browserless.
+    </Step>
+
+    <Step title="Creează-ți fișierul de mediu">
+      Copiază șablonul doar dacă nu ai încă un `.env.local`:
+
+      ```bash
+      test -e .env.local || cp .env.example .env.local
+      ```
+
+      Șablonul folosește nume de gazdă de container. Deoarece aplicația rulează pe mașina ta, schimbă aceste valori în `.env.local` la `localhost`:
+
+      ```dotenv
+      APP_URL=http://localhost:3000
+      DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+      S3_ENDPOINT=http://localhost:8333
+      REDIS_URL=redis://localhost:6379
+      ```
+
+      Apoi generează secretele:
+
+      ```bash
+      openssl rand -hex 32   # lipește ieșirea în AUTH_SECRET
+      openssl rand -hex 32   # lipește ieșirea în ENCRYPTION_SECRET
+      ```
+
+      `AUTH_SECRET` este necesar. `ENCRYPTION_SECRET` (cel puțin 32 de caractere) este necesar doar pentru furnizorii AI salvați și asistent, dar este cel mai ușor să-l setezi acum. Redis este opțional; cu el, răspunsurile asistentului supraviețuiesc unei reîncărcări a paginii, iar limitele de rată sunt partajate între procesele serverului. Fiecare variabilă este descrisă în [Variabile de mediu](/ro/self-hosting/environment-variables).
+
+      <Tip>
+        Lucrezi la ceva care nu are nevoie de încărcări? Pornește doar `postgres` și setează `STORAGE_BACKEND=local`. Fișierele merg apoi în folderul `data/` din checkout-ul tău.
+      </Tip>
+    </Step>
+
+    <Step title="Pornește aplicația">
+      ```bash
+      pnpm dev
+      ```
+
+      Deschide [http://localhost:3000](http://localhost:3000). Serverul aplică migrațiile bazei de date la pornire, așa că o bază de date proaspătă este gata de îndată ce aplicația se încarcă.
+    </Step>
+
+    <Step title="Creează un cont local">
+      Selectează **Înregistrează-te** și creează un cont. Fără setări SMTP, aplicația nu trimite e-mail: linkurile de verificare și de resetare a parolei sunt tipărite în terminalul care rulează `pnpm dev`. Copiază linkul de acolo în browserul tău.
+    </Step>
+
+</Steps>
+
+### Ce rulează `pnpm dev`
+
+`pnpm dev` încarcă `.env.local` prin dotenvx și pornește trei procese cu `vp run`:
+
+| Proces        | Adresă                                 | Note                                                                                             |
+| -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Vite (aplicația web) | `http://localhost:3000` (`PORT`)        | Reîncărcare la cald. Redirecționează `/api`, `/mcp`, `/uploads`, `/.well-known` și `/schema.json` către server. |
+| Hono (server)  | `http://localhost:3001` (`SERVER_PORT`) | Repornește la schimbare prin `tsx watch`.                                                           |
+| Previzualizare e-mail  | `http://localhost:3002`                 | Previzualizează șabloanele de e-mail din `packages/email`.                                                 |
+
+Folosește `pnpm dev:web` pentru a porni doar Vite. Apelurile API au încă nevoie de un server în execuție.
+
+## Comenzi de zi cu zi
+
+[Vite+](https://viteplus.dev/) furnizează CLI-ul local proiectului `vp` pentru builduri și servere de dezvoltare Vite, Vitest, Oxlint, Oxfmt și programarea și memorarea în cache a sarcinilor spațiului de lucru. `pnpm exec vp` folosește CLI-ul local fixat. `vp pack` (tsdown) împachetează serverul și pluginul DeepSeek. `vite.config.ts` din rădăcină deține lintul, formatarea și verificările fișierelor pregătite. Spațiile de lucru individuale definesc sarcini de build în `vite.config.ts` al lor și setări Vitest în `vitest.config.ts`. Testele Expo rulează cu Jest prin `vp run`.
+
+Păstrează împreună versiunea fixată de catalog `vite-plus` și suprascrierea `vite`. Suprascrierea `vitest` și `@vitest/coverage-v8` trebuie să se potrivească cu versiunea Vitest inclusă în Vite+ (`pnpm exec vp toolchain vitest`). Pachetul de extensie Vite Plus folosește aceleași instrumente și configurație rădăcină ca scripturile și hook-urile.
+
+Verificările de tip folosesc [tsrs](https://github.com/oxc-project/tsrs), un port Rust experimental al TypeScript. Versiunea fixată suportă macOS arm64 și Linux x64/arm64 (GNU/musl); binarele Windows și Intel macOS nu sunt publicate. Setările existente de strictețe `tsconfig.json` și `--noEmit` rămân în vigoare. TypeScript rămâne instalat pentru instrumentele care îi consumă API-ul și pentru editoare; această migrare nu comută serverele de limbă ale editorului.
+
+| Comandă                          | Ce face                                                                                                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                       | Pornește aplicația web, serverul și previzualizarea e-mailului                                                                           |
+| `pnpm dev:web`                   | Pornește doar aplicația web                                                                                                 |
+| `pnpm build`                     | Construiește aplicația web și serverul pentru producție (regenerează mai întâi traducerile PDF)                                       |
+| `NODE_ENV=production pnpm start` | Rulează serverul construit pe `PORT`. Citește variabilele exportate sau `.env` din rădăcină, nu `.env.local`.                      |
+| `pnpm typecheck`                 | Verifică tipurile fiecărui spațiu de lucru cu `tsrs`                                                                                 |
+| `pnpm test`                      | Rulează testele spațiului de lucru cu Vitest și Expo Jest                                                                          |
+| `pnpm test:e2e`                  | Rulează testele de browser Playwright (vezi [Teste în browser](#teste-în-browser))                                                 |
+| `pnpm lint`                      | Verifică codul cu Oxlint; erorile și avertismentele fac comanda să eșueze                                                           |
+| `pnpm lint:agent`                | Aceeași verificare lint cu diagnostice compacte pentru agenți de codare                                                              |
+| `pnpm format:check`              | Verifică formatarea, ordinea importurilor și ordinea claselor Tailwind fără a schimba fișiere                                        |
+| `pnpm lint:fix`                  | Aplică corecții lint sigure                                                                                                  |
+| `pnpm format`                    | Formatează fișierele și sortează importurile/clasele Tailwind cu Oxfmt                                                              |
+| `pnpm check`                     | **Schimbă fișiere:** regenerează traducerile PDF, aplică corecții lint sigure, formatează, apoi verifică constatările lint rămase |
+| `pnpm check:boundaries`          | Verifică regulile de limite ale pachetelor                                                                                           |
+| `pnpm knip`                      | Găsește fișiere, exporturi și dependențe nefolosite                                                                           |
+| `pnpm lingui:extract`            | Extrage șiruri UI noi în `apps/web/locales/*.po`                                                                    |
+| `pnpm docs:gen`                  | Regenerează specificația OpenAPI                                                                                            |
+
+Preferă comenzi limitate la pachet în timp ce lucrezi. Numele pachetelor provin din fiecare `package.json`: aplicațiile sunt `web` și `server`, iar pachetele partajate sunt `@reactive-resume/<name>`.
+
+```bash
+pnpm exec vp run --cache web#typecheck
+pnpm exec vp run @reactive-resume/pdf#test
+pnpm exec vp lint --deny-warnings apps/web/src/features/resume
+pnpm exec vp fmt --check apps/web/src/features/resume
+```
+
+## Lucrează cu baza de date
+
+| Comandă            | Ce face                                                                |
+| ------------------ | --------------------------------------------------------------------------- |
+| `pnpm db:generate` | Generează o migrare din schimbările schemei                                    |
+| `pnpm db:migrate`  | Aplică migrațiile în așteptare fără a porni aplicația                           |
+| `pnpm db:studio`   | Deschide Drizzle Studio la [local.drizzle.studio](https://local.drizzle.studio) |
+
+Toate cele trei comenzi rădăcină încarcă `.env.local`. Folosește `pnpm db:migrate` pentru actualizări. Verifică istoricul instantaneelor cu
+Drizzle Kit și rulează același cod de migrare ca pornirea serverului. Apelarea directă a `drizzle-kit migrate` ocolește
+pasul de compatibilitate pentru migrarea redenumită `rx110_create_request` și poate rejuca instrucțiunea sa `CREATE TABLE`.
+
+Pentru a schimba schema:
+
+1. Editează tabelele în `packages/db/src/schema/*`.
+2. Rulează `pnpm db:generate`. Migrarea este scrisă în folderul rădăcină `migrations/`.
+3. Citește SQL-ul generat, apoi aplică-l cu `pnpm db:migrate` sau repornind `pnpm dev`.
+
+<Warning>
+  Revizuiește fiecare migrare generată înainte de a o aplica. Nu reseta baza de date și nu șterge volume Docker pentru a ocoli
+  o eroare de configurare; găsește în schimb cauza.
+</Warning>
+
+## Rulează testele
+
+### Teste unitare și de integrare
+
+Testele rulează prin `vp test` folosind [Vitest](https://vitest.dev/) și stau lângă codul pe care îl acoperă ca `*.test.ts(x)` sau `*.spec.ts(x)`. Importă API-urile de test din `vite-plus/test`. Cele mai multe pachete rulează în Node; `packages/ui` folosește `happy-dom`.
+
+Testele de text ale exportului PDF necesită `pdftotext` al Poppler pentru a citi text Unicode logic, inclusiv intervale `/ActualText` pentru scrieri modelate și emoji. Instalează-l cu `brew install poppler` pe macOS sau `sudo apt-get install poppler-utils` pe Debian/Ubuntu. CI îl instalează înainte de a rula suitele unitare.
+
+```bash
+# Un pachet
+pnpm exec vp run @reactive-resume/pdf#test
+
+# Un fișier (calea este relativă la pachet)
+pnpm exec vp run @reactive-resume/pdf#test src/templates/shared/filtering.test.ts
+
+# Un test după nume
+pnpm --filter @reactive-resume/pdf exec vp test run src/templates/shared/filtering.test.ts -t "filterItems"
+
+# Acoperire (V8, scrisă în folderul coverage/ al pachetului)
+pnpm exec vp run @reactive-resume/pdf#test:coverage
+```
+
+Treci căile fișierelor direct după `test`. Un `--` suplimentar împiedică Vitest să filtreze rularea. Cele mai multe scripturi de test folosesc `--passWithNoTests`, așa că o rulare verde cu zero teste nu dovedește nimic despre schimbarea ta.
+
+#### Suite de integrare cu baza de date
+
+Unele suite rulează pe o bază de date PostgreSQL reală și se sar singure când variabilele lor de bază de date lipsesc. Cu PostgreSQL în execuție din `compose.dev.yml`, rulează-le prin `pnpm test:db`:
+
+```bash
+pnpm test:db exec -- vp run @reactive-resume/api#test   # un pachet
+pnpm test:db exec -- vp run test                                 # fiecare pachet
+pnpm test:db down                                              # elimină bazele de date de test ale acestui checkout
+```
+
+`pnpm test:db exec` creează două baze de date numite după directorul checkout-ului tău, aplică migrațiile în așteptare ambelor și rulează comanda cu variabilele pe care le setează jobul unitar CI: `COVER_LETTER_TEST_DATABASE_URL`, `INTEGRATIONS_TEST_DATABASE_URL`, `OAUTH_TEST_DATABASE_URL`, secretele și steagurile fixe de test și `REQUIRE_DB_TESTS=1`. Cu `REQUIRE_DB_TESTS=1`, o variabilă de bază de date lipsă face rularea să eșueze în loc să sară suitele, așa că o rulare verde înseamnă că ele au rulat. Worktree-urile separate primesc baze de date separate.
+
+| Comandă                      | Ce face                                                       |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `pnpm test:db up`            | Creează bazele de date de test ale acestui checkout și aplică migrațiile         |
+| `pnpm test:db env`           | Tipărește rânduri `export` pentru aceleași variabile, pentru `eval` într-un shell |
+| `pnpm test:db exec -- <cmd>` | Rulează `up`, apoi comanda cu acele variabile setate                |
+| `pnpm test:db down`          | Elimină bazele de date de test și de teste de browser ale acestui checkout               |
+
+Comenzile gestionează doar baze de date pe un server local. Setează `TEST_DB_ADMIN_URL` dacă a ta nu este la `postgresql://postgres:postgres@localhost:5432/postgres`; utilizatorul său are nevoie de permisiunea `CREATE DATABASE`, pe care o folosește și suita de migrare. Pentru a seta tu însuți variabilele în schimb, urmează jobul unitar CI din `.github/workflows/ci.yml`: dă suitelor OAuth propria lor bază de date, deoarece scriu chei de semnare, și nu îndrepta niciodată variabilele de test către o bază de date cu date reale.
+
+### Teste în browser
+
+Testele de la un capăt la altul folosesc [Playwright](https://playwright.dev/) și trăiesc în `tests/e2e/specs`, cu accesorii în `tests/e2e/fixtures`. Acoperă înregistrarea și autentificarea, editarea secțiunilor și salvarea automată, exportul și importul JSON, distribuirea publică cu statistici și parole, consimțământul OAuth pentru clienții MCP și asistentul pe un furnizor AI scriptat.
+
+Cu PostgreSQL în execuție din `compose.dev.yml`, rulează-le cu `pnpm test:e2e:local`:
+
+```bash
+pnpm exec vp exec -- playwright install chromium                    # o dată
+
+pnpm test:e2e:local --build                              # construiește, apoi rulează fiecare specificație
+pnpm test:e2e:local tests/e2e/specs/auth.spec.ts         # o specificație, pe buildul existent
+pnpm test:e2e:local --ui                                 # UI-ul interactiv al Playwright
+```
+
+Comanda configurează jobul de browser CI pentru acest checkout: o bază de date migrată numită după directorul checkout-ului, stocare locală de fișiere în folderul temporar al sistemului, un port liber și aceleași secrete și steaguri fixe ca CI, inclusiv `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true` pentru specificațiile asistentului. Playwright pornește serverul **construit** (`node apps/server/dist/index.mjs`) în modul producție, așa că treci `--build` după schimbarea codului aplicației; fără un build, comanda se oprește și spune asta. Alte argumente merg la `playwright test`. Playwright rulează Chromium fără reîncercări.
+
+Pentru a rula Playwright direct, exportă variabilele jobului de browser CI pe o bază de date de unică folosință, apoi rulează `pnpm db:migrate`, `pnpm build` și `pnpm test:e2e`. Aceste scripturi nu încarcă `.env.local`. Playwright reutilizează un server care rulează deja pe `PORT`, așa că alege un port pe care nu îl folosește niciun alt checkout. Vezi `tests/e2e/README.md` pentru detalii.
+
+<Note>
+  Păstrează steagurile nesigure AI și de redirecționare OAuth pentru instalațiile de test izolate. Ele relaxează protecțiile SSRF și de redirecționare.
+</Note>
+
+## Adaugă text traductibil
+
+Aplicația web folosește [Lingui](https://lingui.dev/). Învelește fiecare șir vizibil utilizatorului într-un macro:
+
+```tsx
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
+
+const label = t`Download PDF`;
+
+<Trans>Your resume is ready.</Trans>;
+```
+
+Apoi rulează `pnpm lingui:extract`. Actualizează cataloagele web în `apps/web/locales/*.po`, cataloagele mobile în `apps/mobile/locales/*.po` (însămânțând intrările goale din traducerile web potrivite) și regenerează catalogul de titluri de secțiune PDF. Completează și revizuiește traducerile afectate în ambele aplicații înainte de lansare; depozitul nu are niciun flux de lucru automat de sincronizare Crowdin. Vezi [Contribuirea traducerilor](/ro/contributing/translations).
+
+## Stilul codului
+
+- TypeScript este strict, inclusiv `exactOptionalPropertyTypes` și `noUncheckedIndexedAccess`. Pachetele verifică tipurile cu `tsrs --noEmit`.
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) verifică codul, inclusiv regulile native React Compiler și de accesibilitate. [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) formatează cu taburi, ghilimele duble și rânduri de 120 de coloane. Sortează importurile în grupuri tip, Node, test, extern, spațiu de lucru și local și sortează clasele Tailwind în `clsx`, `cva` și `cn`. Importurile cu efecte secundare își păstrează ordinea. Instalează extensia de editor Oxc recomandată pentru corecții și formatare la salvare.
+- Configurează regulile lint în blocul lint al `vite.config.ts` din rădăcină și formatarea în blocul său `fmt`. Fișierele generate și accesoriile CSS sensibile la octeți rămân excluse. Dublurile de test asincrone sunt scutite de `require-await`; funcțiile sursă îl cer încă. Adaptorul de accesorii Playwright este scutit de `rules-of-hooks`, deoarece apelul său invers `use` aparține Playwright. Declarațiile CSS sunt formatate, dar Oxlint nu le verifică.
+- [`@shadcn/lint`](https://github.com/shadcn-ui/lint) este înregistrat cu Oxlint. Regulile sistemului de design sunt opționale; adaugă regulile alese de tine în blocul lint al `vite.config.ts` din rădăcină, limitate la `apps/web` și `packages/ui`. Fișierele `components.json` existente identifică exporturile componentelor partajate și tema Tailwind. Vezi [regulile](https://github.com/shadcn-ui/lint#rules) și [exemplele de configurație](https://github.com/shadcn-ui/lint/blob/main/docs/design-systems.md) sale.
+- Componentele React cu proprietăți explicite folosesc un tip de proprietăți numit, precum `type FooProps = {...}` cu `function Foo(props: FooProps)`.
+
+## Confirmări și cereri de extragere
+
+Instalarea dependențelor configurează hook-urile Git. Rulează `pnpm exec vp hooks status` pentru a verifica dispecerul sau `pnpm exec vp hooks enable` pentru a-l instala.
+
+- **Înainte de fiecare confirmare**, Vite+ verifică marcajele de conflict și verifică documentele agenților, apoi rulează Oxlint și Oxfmt pe fișierele pregătite. Pregătește corecțiile și respinge avertismentele lint rămase.
+- **La fiecare mesaj de confirmare**, commitlint impune [Conventional Commits](https://www.conventionalcommits.org/), precum `fix(pdf): keep the timeline dot round` sau `docs: update the development guide`.
+
+Înainte de a deschide o cerere de extragere:
+
+1. Rulează verificările de tip și testele pentru pachetele pe care le-ai schimbat, plus `pnpm lint` și `pnpm format:check`.
+2. Rulează `pnpm check:boundaries` dacă ai schimbat importuri, exporturi sau contracte partajate.
+3. Rulează `pnpm build` dacă ai schimbat comportamentul de runtime sau de împachetare.
+4. Păstrează cererea de extragere concentrată. Descrie problema, noul comportament și verificările pe care le-ai rulat și leagă [problema GitHub](https://github.com/reactive-resume/reactive-resume/issues) aferentă.
+
+Cererile de extragere rulează fluxul de lucru **CI** (`.github/workflows/ci.yml`) cu patru verificări paralele:
+
+| Job                            | Ce verifică                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Rulează testele unitare                 | Teste unitare pentru fiecare spațiu de lucru, verificări de tip ale pachetelor afectate și limitele pachetelor. Concurența testelor se adaptează la executor.   |
+| Rulează testele de browser              | Un build de producție și teste de browser Playwright. Lucrătorii de browser se adaptează la executor.                                         |
+| Verifică compatibilitatea Vercel     | Construiește artefactul Vercel offline și verifică Function-ul backend. Vezi [Verificări de implementare](/ro/contributing/deployment-checks). |
+| Verifică compatibilitatea Cloudflare | Verifică buildul Cloudflare și rulează teste pe runtime-ul local Workers fără acreditări cloud                        |
+
+Fluxul de lucru separat **autofix.ci** (`autofix.yml`) rulează `pnpm knip --fix` și `pnpm check`, apoi împinge orice corecții pe ramura ta. Serviciul autofix.ci cere propriul său nume de flux de lucru.
+
+Confirmările noi la o cerere de extragere anulează rulările CI și autofix înlocuite ale acesteia. Fluxurile de lucru de publicare Docker și de lansare mobilă rulează separat.
+
+Păstrează acreditările și datele personale ale CV-ului în afara codului, jurnalelor, accesoriilor de test, problemelor și cererilor de extragere.
+
+## Lista de verificare a documentației de lansare
+
+Alături de intrarea în jurnalul de modificări a lansării:
+
+1. Revizuiește ecranele schimbate de lansare și actualizează ghidurile lor pentru utilizatori, inclusiv numele controalelor și navigarea.
+2. Refotografiază capturile de ecran ale ghidurilor afectate pe sursa lansării, cu oameni și companii fictive. Inspectează fiecare imagine, apoi potrivește legenda și textul ei alternativ cu ce arată de fapt.
+3. Rulează `pnpm docs:check` și revizuiește avertismentele sale pentru posibilă abatere a etichetelor UI, pagini sau imagini lipsă, linkuri de titlu rupte și imagini nereferențiate. Verificarea nu verifică capturile de ecran și nu înlocuiește o parcurgere a produsului.
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Portul 3000 sau 3001 este deja în uz">
+    Oprește celălalt proces sau setează valori diferite pentru `PORT` și `SERVER_PORT` în `.env.local` și schimbă `APP_URL` pentru a se potrivi. Păstrează portul `3002` liber pentru previzualizarea e-mailului.
+  </Accordion>
+
+    <Accordion title="Conexiunea la baza de date este refuzată">
+      Verifică că containerele sunt sănătoase cu `docker compose -f compose.dev.yml ps`. Codul de pe mașina ta se conectează la `localhost`; codul din interiorul unui container folosește numele serviciului, precum `postgres`.
+    </Accordion>
+
+    <Accordion title="Încărcările eșuează cu erori S3">
+      Citește jurnalele de stocare:
+
+      ```bash
+      docker compose -f compose.dev.yml logs seaweedfs seaweedfs_create_bucket
+      ```
+
+      Verifică că `S3_ENDPOINT` este `http://localhost:8333` și că containerul există. Dacă nu ai nevoie de S3, setează `STORAGE_BACKEND=local`.
+    </Accordion>
+
+    <Accordion title="Erori de tip despre rute după tragerea sau adăugarea unei rute">
+      `apps/web/src/routeTree.gen.ts` este generat. Pornește `pnpm dev` (sau rulează `pnpm build`) pentru a-l regenera și nu-l edita niciodată manual.
+    </Accordion>
+
+    <Accordion title="Furnizorii AI sunt indisponibili">
+      Furnizorii AI salvați și asistentul au nevoie de `ENCRYPTION_SECRET` (cel puțin 32 de caractere). Setează-l în `.env.local` și repornește `pnpm dev`.
+    </Accordion>
+
+    <Accordion title="O dependență de server eșuează să se încarce pe Vercel">
+      Dependențele de server CommonJS trebuie împachetate. Adaugă pachetul și dependențele sale la `bundledInteropPackages` în `apps/server/vite.config.ts`. Vezi [Verificări de implementare](/ro/contributing/deployment-checks).
+    </Accordion>
+
+</AccordionGroup>
+
+## Pașii următori
+
+<CardGroup cols={2}>
+  <Card title="Arhitectura proiectului" icon="sitemap" href="/ro/contributing/architecture">
+    Află unde trăiește fiecare parte a codului și unde aparține codul nou.
+  </Card>
+  <Card title="Depozitul GitHub" icon="github" href="https://github.com/reactive-resume/reactive-resume">
+    Răsfoiește sursa, deschide probleme și trimite cereri de extragere.
+  </Card>
+</CardGroup>

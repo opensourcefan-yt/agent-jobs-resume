@@ -1,0 +1,52 @@
+---
+title: "Constructor de CV-uri axat pe confidențialitate"
+description: "Cum îți protejează Agent4Jobs Resume datele CV-ului: privat implicit, linkuri protejate cu parolă, verificări ATS în browser, propriul tău furnizor AI și găzduire autonomă."
+---
+
+Agent4Jobs Resume este un constructor de CV-uri axat pe confidențialitate. Documentele tale sunt private până când alegi să le distribui, AI rulează doar când conectezi propriul tău furnizor, iar codul este open source, așa că poți verifica tu însuți aceste afirmații sau îți poți rula propria instanță.
+
+## Privat implicit
+
+- **Documentele rămân în contul tău.** Nimeni altcineva nu îți poate vedea CV-urile sau scrisorile de intenție. Un CV devine vizibil doar când îl publici în **Distribuie**. Scrisorile de intenție nu au link public.
+- **Motoarele de căutare sunt alegerea ta.** Paginile web cer motoarelor de căutare să nu le listeze decât dacă activezi **Afișează în motoarele de căutare** pentru acel CV.
+- **Datele de contact pot rămâne ascunse.** Ascunde-ți e-mailul, telefonul și locația de pe pagină, din PDF-ul ei și din rezultatele căutării.
+- **Linkurile pot cere o parolă.** Adaugă una în Distribuie și dezactivează linkul în orice moment pentru a opri accesul imediat.
+- **Notițele private rămân private.** Notițele pe care le păstrezi pe un CV nu apar niciodată pe pagină, în PDF sau pe linkul public. Secțiunile și intrările ascunse sunt eliminate și ele de pe linkul public.
+
+## Verificări care nu părăsesc niciodată browserul tău
+
+[Verificatorul ATS](/ro/guides/using-the-ats-checker) public îți citește PDF-ul în browser. Fișierul nu este încărcat și nu ai nevoie de un cont. În editor, scorul, problemele și potrivirea cu locul de muncă din modul Verificare rulează și ele fără a-ți trimite CV-ul unui serviciu AI.
+
+## AI doar în condițiile tale
+
+Agent4Jobs Resume nu include un model AI încorporat. Funcțiile AI rulează doar după ce conectezi un furnizor ales de tine în **Setări → AI**, folosind propria ta cheie, iar textul tău merge doar la acel furnizor când folosești o funcție AI. Fără un furnizor, importurile PDF sunt citite în browserul tău. Elimină cheia în orice moment pentru a dezactiva AI.
+
+## Securitatea contului și datele tale
+
+Protejează-ți contul cu [autentificare cu doi factori](/ro/guides/setting-up-two-factor-authentication) sau [chei de acces](/ro/guides/setting-up-passkeys). Poți [exporta toate datele tale](/ro/guides/exporting-your-data) ca zip în orice moment, iar ștergerea contului îți elimină definitiv documentele și candidaturile.
+
+## Control deplin cu găzduirea autonomă
+
+Dacă trebuie să decizi unde sunt stocate datele, cine se poate autentifica și cu ce servicii vorbește, rulează propria ta instanță. Sursa este pe [GitHub](https://github.com/reactive-resume/reactive-resume), iar instanțele găzduite autonom pot folosi propria ta bază de date, stocare de fișiere, server de e-mail și furnizor de autentificare unică.
+
+<Info>
+  Serviciul găzduit la agent4jobs.vercel.app este acoperit de [Politica sa de confidențialitate](/ro/legal/privacy-policy). Dacă găzduiești autonom, ești
+  responsabil pentru modul în care implementarea ta stochează și gestionează datele.
+</Info>
+
+## Pașii următori
+
+<CardGroup cols={2}>
+  <Card title="Distribuirea CV-ului tău ca pagină web" icon="share" href="/ro/guides/sharing-your-resume-publicly">
+    Controlează adresa, parola și descărcările.
+  </Card>
+  <Card title="Conectează un furnizor AI" icon="plug" href="/ro/guides/using-ai">
+    Vezi ce este trimis furnizorului tău și când.
+  </Card>
+  <Card title="Găzduire autonomă cu Docker" icon="docker" href="/ro/self-hosting/docker">
+    Rulează Agent4Jobs Resume pe propria ta infrastructură.
+  </Card>
+  <Card title="Autentificare unică" icon="key" href="/ro/self-hosting/sso">
+    Folosește furnizorul de identitate al organizației tale.
+  </Card>
+</CardGroup>

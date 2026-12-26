@@ -1,0 +1,82 @@
+---
+title: "Exportarea datelor dumneavoastră"
+description: "Descărcați înregistrările contului, istoricul documentelor și fișierele încărcate referite într-o singură arhivă zip, cu un manifest care enumeră fișierele omise."
+---
+
+**Exportați totul** descarcă documentele, candidaturile la locuri de muncă și datele de Carieră într-un singur zip, inclusiv istoricul versiunilor și fișierele încărcate referite. Verificați manifestul fișierelor pentru omisiuni. Folosiți arhiva ca copie de rezervă, pentru a păstra o înregistrare înainte de [ștergerea contului](/ro/guides/deleting-your-account) sau pentru a vă duce datele în altă parte.
+
+## Descărcați arhiva
+
+<Steps>
+  <Step title="Deschideți Datele dumneavoastră">
+    Selectați numele dumneavoastră în partea de jos a barei laterale, apoi **Setări**. Pe pagina **Cont**, derulați la
+    **Datele dumneavoastră**.
+  </Step>
+
+  <Step title="Selectați Exportați">
+    Lângă **Exportați totul**, selectați **Exportați**. Browserul dumneavoastră descarcă un fișier numit `reactive-resume-` urmat de data de azi, de exemplu `reactive-resume-2026-09-30.zip`.
+    Cât timp arhiva se pregătește, **Anulați** oprește exportul.
+  </Step>
+</Steps>
+
+<Frame caption="Comenzile contului și datele dumneavoastră">
+  <img
+    src="/images/guides/exporting-your-data/your-data-section.webp"
+    alt="Setările contului pentru fictivul Alex Morgan"
+  />
+</Frame>
+
+## Ce se află în zip
+
+| Fișier                     | Conținut                                                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account.json`             | Numele, e-mailul, numele de utilizator, adresa fotografiei, fusul orar, limba interfeței, dacă e-mailul dumneavoastră este verificat și când a fost creat și actualizat contul. |
+| `application-profile.json` | Profilul dumneavoastră privat salvat de candidatură, răspunsurile explicite necunoscute, referințele, data ultimei actualizări și revizia, când există un profil. |
+| `applications.json`        | Fiecare candidatură la un loc de muncă, cu starea, detaliile locului de muncă, notele, contactele, urmăririle și activitatea ei.                            |
+| `application-stages.json`  | Etapele dumneavoastră de candidatură: nume, culori, ordine, ce contează fiecare și etapele eliminate pe care istoricul anterior le mai numește.               |
+| `resumes/`                 | Un fișier JSON pentru fiecare CV, inclusiv cele din coșul de gunoi. Fiecare conține numele CV-ului, adresa publică, etichetele, setările de distribuire și conținutul complet al CV-ului. |
+| `document-versions.json`   | Istoricele salvate ale CV-urilor și scrisorilor, inclusiv versiunile numite ale pachetelor pentru formularele angajatorului. Acestea sunt înregistrări, nu importuri automate de istoric. |
+| `versions/resumes/`        | O înregistrare JSON de istoric pentru fiecare versiune salvată de CV, grupată după ID-ul documentului. Instantaneul rămâne în forma lui originală.            |
+| `versions/letters/`        | O înregistrare JSON de istoric pentru fiecare versiune salvată de scrisoare, grupată după ID-ul documentului.                                                |
+| `letters/`                 | Un fișier JSON pentru fiecare scrisoare de intenție.                                                                                                        |
+| `career.json`              | Datele dumneavoastră de Carieră: preferințe, fapte, povești, răspunsuri, rezultate salvate, programe, notificări, roluri și conversații cu antrenorul (detalii mai jos). |
+| `ai-content-reports.json`  | Răspunsurile AI pe care le-ați raportat.                                                                                                                    |
+| `feedback.json`            | Linkurile dumneavoastră de feedback, instantaneele documentelor, comentariile și evenimentele.                                                              |
+| `uploads/`                 | Octeții stocați ai fotografiilor și atașamentelor referite de înregistrările exportate, inclusiv istoricul documentelor și atașamentele conversațiilor live, în limitele de mai jos. |
+| `upload-manifest.json`     | Căile de stocare incluse și numărul de octeți, limitele de export și calea și motivul pentru fiecare fișier sărit.                                           |
+
+În `applications.json`, `appliedAt` este completat chiar și pentru un loc de muncă pe care doar l-ați salvat: începe ca data la care l-ați salvat. `status` este etapa curentă. `submittedAt` este primul moment de trimitere înregistrat sau `null` când nu este înregistrată nicio trimitere. Rămâne setat dacă readuceți mai târziu locul de muncă la Salvat sau îl închideți. Aceasta înregistrează ce ați urmărit în Agent4Jobs Resume; nu confirmă livrarea către un angajator. Exporturile de server mai vechi pot omite `submittedAt`; un câmp lipsă nu dovedește că nu ați candidat niciodată.
+
+`career.json` conține preferințele dumneavoastră, faptele și istoricul lor de sursă/corecție, poveștile, răspunsurile reutilizabile revizuite, cu referințe de domeniu, sursă și revizie a dovezilor, răspunsurile spațiului de lucru și starea listei de verificare, rezultatele salvate, programele, notificările, rolurile descoperite, transcrierile vocale și conversațiile de carieră cu metadatele atașamentelor. Fișierele atașamentelor live referite sunt salvate separat sub `uploads/`. Înregistrările vocale brute nu sunt reținute sau exportate.
+
+Include și `aiRequests` (încercările de cerere înregistrate, acțiunea, eticheta conexiunii, tipul furnizorului, modelul cerut și marcajul temporal) și `writingReviews` (revizuirile salvate ale formulării și referințele lor de sursă). CV-urile, scrisorile salvate și istoricul lor includ referințe private de operațiune care leagă aceste înregistrări, cum ar fi cererile AI din spatele unui import PDF sau Word revizuit; JSON-ul portabil al CV-ului și al scrisorii le omite. Înregistrările de folosire nu conțin prompturi, acreditări, URL-uri de punct final al furnizorului, numere de tokenuri sau estimări de cost. Ștergerea unei conexiuni salvate păstrează aceste înregistrări istorice; ștergerea contului le elimină.
+
+Fiecare fișier de CV și scrisoare este numit după document plus un ID unic, astfel încât două documente cu același nume să nu se suprascrie unul pe altul.
+
+Arhiva nu include parola, cheile de acces, codurile de verificare în doi pași, cheile API sau cheile furnizorului AI dumneavoastră. JSON-ul documentului își păstrează adresele originale ale imaginilor; `upload-manifest.json` mapează fișierele stocate incluse la căile lor din arhivă. Adresele externe de imagini rămân referințe: exportul nu descarcă niciodată fișiere de pe alt site web. Fișierele nereferite și atașamentele conversațiilor șterse sunt excluse, inclusiv octeții rămași în urmă după o curățare eșuată.
+
+## Verificați acoperirea fișierelor înainte de a șterge un cont
+
+Exportul citește cel mult **500 de fișiere stocate referite**, inclusiv încercările eșuate. Fiecare fișier poate avea până la **8 MiB**, cu **16 MiB de octeți încărcați** în total. Arhiva completă poate conține până la **64 MiB înainte de compresie** și **50.000 de intrări**, inclusiv înregistrările documentelor și ale istoricului. Aceste limite mențin pregătirea mărginită pe serverele web, native și auto-găzduite.
+
+Fișierele lipsă, ilizibile, prea mari, din afara contului dumneavoastră, de la o adresă externă de stocare sau dincolo de bugetul de citire ori de octeți apar în `upload-manifest.json` cu un motiv. Referințele învechite la fișiere de conversație sunt marcate `not-live-attachment` și nu sunt citite niciodată. Dacă fișierele au fost sărite, aplicația arată și un avertisment după descărcare sau distribuire. O arhivă care depășește limita ei generală de dimensiune sau de intrări eșuează vizibil, în loc să descarce un set parțial de înregistrări. Exporturile individuale de documente conțin doar acel CV sau acea scrisoare; ele omit candidaturile, datele de Carieră, feedbackul și rapoartele de conținut AI. Păstrați copii ale tuturor înregistrărilor de care aveți nevoie înainte de a vă șterge contul. Dacă arhiva completă eșuează, nu tratați exporturile individuale ca o copie de rezervă completă a contului.
+
+Deschideți manifestul înainte de a vă șterge contul. Păstrați separat orice fișiere sărite. Octeții fișierelor incluse și înregistrările de versiune rămân lizibile după ștergerea contului; adresele la distanță pot înceta să funcționeze. Restaurarea unui document individual nu încarcă din nou automat fotografiile sau atașamentele arhivate: selectați acele fișiere manual acolo unde este nevoie.
+
+Un server mai vechi poate exporta în continuare arhiva JSON originală. Dacă aplicația avertizează că serverul exportă doar referințe la fișiere, actualizați serverul înainte de a vă baza pe arhivă pentru a păstra fișierele încărcate.
+
+<Tip>
+  Pentru a restaura un CV sau o scrisoare, extrageți arhiva și importați fișierul JSON individual din `resumes/` sau
+  `letters/`. Conținutul și designul CV-ului sunt restaurate ca document nou; setările contului, setările de
+  distribuire ale documentului și linkurile candidaturilor nu sunt restaurate. Întregul zip este o copie de rezervă a
+  contului, nu un fișier de import în masă. Puteți descărca și un singur CV ca **JSON** din săgeata de lângă **Descarcă
+  PDF-ul**. Consultați [Importarea CV-urilor](/ro/guides/importing-resumes).
+</Tip>
+
+Pe mobilul nativ, **Exportați totul** distribuie același zip, cu aceleași fișiere, astfel încât îl puteți extrage și importa CV-uri și scrisori individuale în același mod. **Exportați profilul salvat** sub **Profil → Gestionați profilul** distribuie doar acea înregistrare. Exporturile profilului privat nu se importă într-un CV. Aceste fișiere conțin informații personale; alegeți-le destinația în mod deliberat. Fișierele temporare de export mobil sunt eliminate la următorul export, la ștergerea profilului, la pornirea aplicației, la deconectare sau la expirarea sesiunii. Și autentificarea în alt cont le șterge. Copiile salvate de un destinatar al distribuirii rămân în afara aplicației. Exportul contului prin MCP păstrează doar referințele la fișiere și exclude profilul privat de candidatură și octeții încărcați. Folosiți Setări → Cont → Exportați totul pentru arhiva completă sau Setări → Profil de candidatură pe web pentru profilul privat.
+
+## Ghiduri conexe
+
+- [Descărcarea CV-ului](/ro/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown și JSON pentru un singur CV.
+- [Importarea CV-urilor](/ro/guides/importing-resumes): aduceți un fișier CV în Agent4Jobs Resume.
+- [Ștergerea contului](/ro/guides/deleting-your-account): eliminați-vă contul și tot ce se află în el.

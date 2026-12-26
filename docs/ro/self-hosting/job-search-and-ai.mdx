@@ -1,0 +1,246 @@
+---
+title: "Căutare de joburi și AI"
+description: "Configurează o conexiune opțională Firecrawl, Tavily sau Exa și un furnizor AI fără să blochezi salvarea manuală a joburilor."
+---
+
+Utilizatorii pot salva descrieri de joburi lipite, citi linkuri publice acceptate și pregăti CV-uri manual, fără să adauge
+conturi API. Acest ghid adaugă căutare opțională după cuvinte-cheie, citire îmbunătățită a paginilor și asistență AI la o implementare funcțională
+[Docker](/ro/self-hosting/docker), [Kubernetes](/ro/self-hosting/kubernetes) sau [Vercel](/ro/self-hosting/vercel).
+
+| Serviciu                  | Ce face                                                                      | Necesar pentru                                  |
+| ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------- |
+| Cititor încorporat          | Citește pagini publice acceptate.                                                     | Activ fără credențiale.                   |
+| Firecrawl, Tavily sau Exa | O conexiune selectată furnizează căutare și citire îmbunătățită.                     | Căutare opțională după cuvinte-cheie și citire îmbunătățită. |
+| SearXNG                  | Caută pe web pentru Agent4Jobs Resume direct sau pentru Firecrawl-ul tău auto-găzduit. | Backend alternativ opțional de căutare.          |
+| Furnizor AI              | Extrage rolul, compania, salariul, cerințele și alte detalii din textul anunțului. | Extragere AI și alte funcții AI.          |
+
+Agent4Jobs Resume apelează separat serviciul web selectat, SearXNG și furnizorul AI. Căutarea web a Asistentului
+necesită o conexiune configurată Firecrawl, Tavily sau Exa ori un URL de căutare SearXNG. Fără oricare, asistentul poate
+citi URL-uri publice furnizate cu cititorul încorporat sau lucra din text lipit.
+
+## 1. Alege servicii partajate sau chei personale
+
+Pentru acces web partajat, setează un furnizor și o cheie pe serverul Agent4Jobs Resume:
+
+```dotenv
+WEB_ACCESS_PROVIDER="tavily" # firecrawl, tavily or exa
+WEB_ACCESS_API_KEY="replace-with-your-provider-key"
+```
+
+**Setări → AI → Acces web** spune apoi **Furnizat de server**, iar schimbările conexiunii personale sunt
+dezactivate. Utilizarea plătită este taxată contului partajat. Conexiunile personale existente rămân stocate și devin disponibile
+din nou dacă elimini configurația partajată. AI are propria sa configurație existentă partajată/personală.
+
+Pentru a permite utilizatorilor să-și aducă în schimb propriile chei, lasă variabilele serverului acelei integrări nesetate și configurează
+`ENCRYPTION_SECRET` cu cel puțin 32 de caractere, diferit de `AUTH_SECRET`. Utilizatorii aleg **Conectează un serviciu**,
+selectează Firecrawl, Tavily sau Exa și salvează o cheie. Înlocuirea conexiunii înlocuiește vechea cheie; furnizorii nefolosiți nu
+păstrează chei. Conexiunile personale folosesc întotdeauna endpointurile oficiale cloud. URL-urile personalizate Firecrawl aparțin doar
+configurației operatorului. Configurația partajată nu are nevoie de `ENCRYPTION_SECRET`.
+
+Poți amesteca aceste alegeri, precum acces web partajat cu chei AI personale. Vezi
+[referința de mediu](/ro/self-hosting/environment-variables#ai-și-redis) pentru toate setările.
+
+## 2. Conectează Firecrawl
+
+Urmează [ghidul oficial de auto-găzduire Firecrawl](https://docs.firecrawl.dev/contributing/self-host) pentru a implementa
+API-ul și serviciile sale de suport. Folosește versiunea și fișierele Compose recomandate acolo. Agent4Jobs Resume se conectează la
+acel serviciu prin HTTP.
+
+Adaugă conexiunea la mediul **Agent4Jobs Resume**:
+
+```dotenv
+# Replace with the address reachable from the Agent4Jobs Resume server.
+WEB_ACCESS_PROVIDER="firecrawl"
+WEB_ACCESS_API_URL="http://firecrawl-api:3002"
+# Set only if your Firecrawl deployment requires a bearer key.
+# WEB_ACCESS_API_KEY="replace-with-your-firecrawl-key"
+```
+
+Folosește URL-ul de bază al API-ului fără `/v2`. Un URL singur activează global un serviciu auto-găzduit fără cheie. Păstrează un astfel de serviciu
+privat și urmează [îndrumarea de producție](https://docs.firecrawl.dev/contributing/self-host#before-production) a Firecrawl.
+Păstrează-i protecțiile împotriva URL-urilor de destinație private, redirecționărilor nesigure și legării DNS activate; URL-urile anunțurilor de angajare
+în Agent4Jobs Resume trebuie să îndrepte către destinații HTTPS publice.
+
+Pentru Firecrawl Cloud, folosește [pornirea sa rapidă](https://docs.firecrawl.dev/introduction) pentru a obține o cheie, setează doar
+`WEB_ACCESS_PROVIDER="firecrawl"` și `WEB_ACCESS_API_KEY` și lasă `WEB_ACCESS_API_URL` nesetat. Cererile merg apoi la
+`https://api.firecrawl.dev`. Tavily și Exa folosesc endpointuri oficiale fixe și necesită o cheie. Furnizarea propriului lor URL API
+este respinsă. Configurația incompletă a accesului web eșuează pornirea.
+
+### Rețea de containere și dezvoltare locală
+
+`firecrawl-api` de mai sus este un alias de rețea de exemplu. Înlocuiește-l cu numele sau aliasul real al serviciului tău. Containerele din
+proiecte Compose separate au nevoie de o [rețea externă partajată](https://docs.docker.com/compose/how-tos/networking/#use-an-existing-external-network).
+În interiorul unui container, `localhost` indică acel container; folosește portul containerului serviciului pe o rețea partajată.
+Pe Kubernetes sau altă platformă, folosește o adresă accesibilă de pe serverul Agent4Jobs Resume.
+
+Pentru dezvoltarea locală rulată pe gazdă, publică portul containerului `3002` al Firecrawl ca port gazdă `3102`, pentru a evita previzualizarea e-mailului
+Agent4Jobs Resume pe `3002`. Adaugă `WEB_ACCESS_PROVIDER="firecrawl"` și
+`WEB_ACCESS_API_URL="http://localhost:3102"` la `.env.local` al Agent4Jobs Resume.
+
+## 3. Caută prin SearXNG (opțional)
+
+SearXNG poate servi căutarea web în două moduri: Agent4Jobs Resume îl poate interoga direct sau Firecrawl-ul tău auto-găzduit îl poate folosi
+ca backend de căutare. Oricum, implementează SearXNG folosind [ghidul său oficial de instalare în container](https://docs.searxng.org/admin/installation-docker.html).
+În `settings.yml` al său, adaugă `json` la lista existentă `search.formats`, păstrând alte setări de căutare:
+
+```yaml
+search:
+  formats:
+    - html
+    - json
+```
+
+[Referința setărilor de căutare](https://docs.searxng.org/admin/settings/settings_search.html) documentează aceste formate.
+
+### Caută direct din Agent4Jobs Resume
+
+Adaugă următoarele la mediul **Agent4Jobs Resume**, folosind o adresă accesibilă de pe serverul Agent4Jobs Resume:
+
+```dotenv
+WEB_SEARCH_SEARXNG_URL="http://searxng:8080"
+```
+
+Folosește URL-ul de bază fără `/search`; Agent4Jobs Resume îl adaugă și solicită JSON. Fiecare căutare web merge apoi la SearXNG
+pentru toți utilizatorii, indiferent dacă au sau nu o conexiune web. Conexiunile `WEB_ACCESS_*` partajate și personale continuă să funcționeze
+lângă el. Fiecare țară de căutare a unui utilizator devine o cerere SearXNG. Serverul folosește limba probabilă a acelei țări
+în `language`, precum `en-AU`, `ja-JP` sau `pt-BR`, pentru Candidaturi, asistent, descoperire și teste de conexiune.
+Limba interfeței nu schimbă acest semnal de țară. Motoarele care onorează locale-ul favorizează acea țară.
+O căutare fără țară nu trimite niciun `language`, așa că SearXNG folosește propriul implicit.
+
+SearXNG doar caută. Citirea unei pagini folosește în continuare conexiunea Firecrawl, Tavily sau Exa a utilizatorului sau serverului, apoi
+cititorul încorporat. Unele site-uri de joburi blochează preluările simple, așa că păstrează o conexiune de furnizor pentru citire dacă utilizatorii tăi se bazează
+pe acele site-uri. **Testează conexiunea** testează apoi căutarea împotriva SearXNG și citirea împotriva acelei conexiuni.
+
+SearXNG poate returna HTTP 200 chiar și când motoarele eșuează. Răspunsurile goale care conțin `unresponsive_engines` sunt raportate
+ca eșecuri de căutare, inclusiv în **Testează conexiunea**. Rezultatele utile de la motoarele funcționale sunt păstrate, iar un răspuns gol curat
+înseamnă în continuare niciun rezultat. Verifică jurnalele SearXNG și câmpul `unresponsive_engines` când diagnostichezi eșecurile.
+
+### Caută prin Firecrawl auto-găzduit
+
+Adaugă următoarele la mediul **Firecrawl**, folosind o adresă accesibilă de pe API-ul și lucrătorii săi:
+
+```dotenv
+SEARXNG_ENDPOINT="http://searxng:8080"
+# Optional filters; leave unset to use your SearXNG defaults.
+# SEARXNG_ENGINES="google,bing"
+# SEARXNG_CATEGORIES="general"
+```
+
+Înlocuiește `searxng` cu numele serviciului tău sau aliasul de rețea. Folosește URL-ul de bază fără `/search`: Firecrawl adaugă acea
+cale și solicită JSON, așa cum este arătat în [adaptorul său SearXNG](https://github.com/firecrawl/firecrawl/blob/v2.11.162/apps/api/src/search/v2/searxng.ts).
+Aceste variabile aparțin Firecrawl, nu Agent4Jobs Resume.
+
+### Verifică ieșirea JSON
+
+Repornește SearXNG după schimbarea setărilor, apoi repornește Agent4Jobs Resume sau recreează serviciile Firecrawl după schimbarea
+mediului lor. Pentru a verifica ieșirea JSON, rulează aceasta de pe o gazdă sau container care poate ajunge la SearXNG, înlocuind
+adresa după nevoie:
+
+```bash
+curl --get 'http://searxng:8080/search' \
+  --data-urlencode 'q=software engineer jobs' \
+  --data-urlencode 'format=json'
+```
+
+Așteaptă-te la un răspuns JSON cu un tablou `results`. Ieșirea JSON dezactivată returnează `403`; instanțele publice o dezactivează adesea.
+Vezi [API-ul de căutare SearXNG](https://docs.searxng.org/dev/search_api.html).
+
+## 4. Conectează OpenAI sau alt furnizor AI
+
+Pentru OpenAI, urmează [pornirea rapidă a API-ului său](https://developers.openai.com/api/docs/quickstart), creează o cheie în
+[panoul API](https://platform.openai.com/api-keys) și activează facturarea API. Utilizarea API este
+[facturată separat de abonamentele ChatGPT](https://help.openai.com/en/articles/9039756-managing-billing-settings-on-the-chatgpt-web-and-api-platform).
+
+Setează aceste variabile pe **Agent4Jobs Resume**:
+
+```dotenv
+AI_PROVIDER="openai"
+AI_MODEL="gpt-5-mini"
+AI_API_KEY="replace-with-your-openai-api-key"
+```
+
+`gpt-5-mini` este un exemplu; alege un model pe care contul tău API îl poate folosi. Verifică
+[documentația sa de model](https://developers.openai.com/api/docs/models/gpt-5-mini) pentru funcțiile acceptate. Asistentul Agent4Jobs
+Resume are nevoie de un model acceptat cu apelare de instrumente. Lasă `AI_BASE_URL` nesetat
+pentru endpointul implicit OpenAI. Aplicația citește `AI_API_KEY`, nu `OPENAI_API_KEY`.
+
+Alți [furnizori acceptați](/ro/guides/using-ai#furnizori-acceptați) folosesc aceleași variabile partajate cu identificatorul și modelul lor de furnizor. Un gateway compatibil OpenAI are nevoie și de `AI_BASE_URL`. Pentru un model local, vezi
+[configurarea Ollama](/ro/self-hosting/examples#folosește-un-model-ai-local-cu-ollama) și
+[referința de mediu AI](/ro/self-hosting/environment-variables#ai-și-redis). Endpointurile AI locale sau private au nevoie de
+`FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`; activează-l doar unde ai încredere în fiecare utilizator. Serverele Ollama și compatibile OpenAI, precum LM Studio, pot omite `AI_API_KEY`.
+
+Cheia AI aparține Agent4Jobs Resume pentru acest flux. Serviciile web primesc interogări de căutare și URL-uri publice selectate;
+nu au nevoie de cheia furnizorului AI sau datele CV-ului candidatului.
+
+## 5. Aplică setările și verifică fluxul
+
+Pentru [configurarea ghidului Docker](/ro/self-hosting/docker), pune variabilele Agent4Jobs Resume în `.env` și rulează
+`docker compose up -d reactive-resume`. Serviciul Compose al depozitului sursă se numește în schimb `reactive_resume`.
+Pentru dezvoltarea locală, editează `.env.local` și repornește `pnpm dev`. Pe alte platforme, actualizează mediul serverului
+și repornește-l sau reimplementează-l. Păstrează cheile în configurația serverului sau stocarea secretelor, niciodată în variabilele de construcție ale browserului.
+
+1. Deschide **Setări → AI → Acces web**. Cititorul încorporat ar trebui să arate **Activ**. Serviciul web selectat
+   ar trebui să-și arate furnizorul și proprietatea.
+2. Dă clic pe **Testează conexiunea**. Căutarea și citirea sunt testate separat; o rezervă încorporată nu poate face aceasta să treacă.
+3. Deschide **Candidaturi**, introdu cuvinte-cheie de căutare, alege un rezultat și verifică rolul, compania și descrierea păstrată.
+4. Salvează jobul ca **Salvat**, pregătește un CV selectat sau o copie și confirmă **Marchează ca aplicat** după trimitere.
+5. Încearcă un URL public de anunț și text lipit. Citirea eșuată ar trebui să păstreze schița și să ofere recuperarea prin text lipit.
+
+`/api/health` verifică baza de date, stocarea și Redis configurat; nu verifică aceste integrări. Dacă un pas eșuează:
+
+| Simptom                       | Verifică                                                                                                                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nicio căutare după cuvinte-cheie             | Configurează o conexiune partajată, salvează o cheie personală în Acces web sau setează `WEB_SEARCH_SEARXNG_URL`.                                                                                                                  |
+| Accesul îmbunătățit eșuează         | Testează căutarea și citirea separat. Verifică credențialele furnizorului, cota și suportul serviciului. Pentru Firecrawl, verifică și adresa sa de rețea și [ghidul de auto-găzduire](https://docs.firecrawl.dev/contributing/self-host). |
+| SearXNG returnează HTML sau `403` | Activează JSON și verifică regulile proxy/acces față de [API-ul său de căutare](https://docs.searxng.org/dev/search_api.html).                                                                                                      |
+| Extragerea AI eșuează           | Verifică facturarea furnizorului, cheia și accesul la model; verifică toate [variabilele AI](/ro/self-hosting/environment-variables#ai-și-redis) necesare.                                                                                   |
+
+Eșecurile de citire pot recurge la cititorul încorporat, așa că un import URL reușit singur nu dovedește că serviciul extern
+a fost folosit. Chitanța relativă de citire denumește gazda sursă păstrată, nu serviciul de recuperare, și nu
+certifică prospețimea angajatorului. Folosește testul independent de conexiune pentru a verifica serviciul configurat.
+
+## Copii de siguranță ale credențialelor
+
+Conexiunile personale stochează chei criptate în `web_access_credentials`. Păstrează `ENCRYPTION_SECRET` împreună cu copia de siguranță
+PostgreSQL, astfel încât cheile restaurate să poată fi decriptate. Verifică conexiunile restaurate într-o instalare de unică folosință
+înainte să actualizezi instalarea live. API-ul Firecrawl retras, aliasurile de mediu și tabelul de credențiale sunt
+eliminate; toți furnizorii folosesc `/integrations/web-access` și variabilele `WEB_ACCESS_*`.
+
+## Verificare live opțională a conexiunii
+
+Folosește un cont de test dedicat întreținătorului și selectează fiecare furnizor independent în Acces web (sau configurația partajată a serverului).
+Cheia sa API autentifică această comandă; cheia serviciului web rămâne în setările criptate sau configurația serverului.
+Verificarea efectuează o căutare publică și o citire a `https://example.com/`, fără rezervă:
+
+```sh
+APP_URL="http://localhost:3000" WEB_ACCESS_SMOKE_API_KEY="test-account-api-key" \
+  node tooling/web-access/smoke.mjs tavily
+```
+
+Repetă cu `firecrawl` și `exa` după selectarea conexiunii potrivite. Aceste apeluri folosesc cota furnizorului. Testele simulate
+stabilesc comportamentul aplicației; un furnizor live este verificat doar când această comandă reușește cu credențiale reale de test.
+Nu înregistra credențiale sau ieșire shell care le conține.
+
+## Programe de carieră
+
+Aceeași conexiune web acceptă [descoperirea automată a rolurilor](/ro/guides/finding-roles-automatically). Utilizatorii activează un program de căutare în **Astăzi**. Informările pentru interviu folosesc AI separat, iar utilizatorii trebuie să-și activeze și programul de pregătire. Munca rulează pe server în timp ce browserul este închis.
+
+Node.js și Docker rulează programatorul în serverul de lungă durată. Vercel folosește configurația cron înregistrată și necesită `CRON_SECRET`; Cloudflare folosește declanșatorul său Cron. Verifică limitele platformei și verifică un memento scadent într-o instalare de test dedicată. Vezi [Operarea muncii programate](/ro/contributing/career-platform#operează-munca-programată) pentru detalii de configurare, livrare și reîncercare.
+
+Copiile opționale prin e-mail necesită un e-mail de utilizator verificat, opțiune explicită a utilizatorului și SMTP funcțional. Rezultatele în aplicație rămân disponibile în Astăzi. O verificare de sănătate reușită nu stabilește că programele sau conexiunile furnizorilor funcționează.
+
+## Context de descoperire și căutări recurente
+
+Sugestiile AI de roluri sunt opționale și separate de recuperare. Preferințele necesită un furnizor testat selectat explicit și CV optat și/sau Cunoștințe partajate active. Sugestiile sunt schițe nesalvate până când utilizatorul le verifică și le folosește; niciun profil de candidatură sau bibliotecă de răspunsuri nu este inclus. Programele de descoperire trimit doar interogarea lor salvată și țările curente de căutare către serviciul de căutare configurat. Nu au nevoie de un furnizor AI.
+
+Activarea descoperirii necesită căutare web disponibilă. Un program întrerupt își poate păstra interogarea în timp ce furnizorul este indisponibil. Rezultatele în aplicație și notificările de eșec apar în Astăzi; copiile prin e-mail necesită e-mail verificat și SMTP. Descoperirea programată nu trimite nicio notificare push și nu aplică niciodată pentru un job. Fusurile orare salvate ale programului rămân fixe când preferințele contului se schimbă. Rulările repetate păstrează ora locală între schimbările orei de vară și combină aparițiile ratate într-o singură rulare. Configurația singură nu dovedește că rulătorul livrează ticăituri.
+
+Coloana aditivă `career_opportunity.discovery_source` înregistrează momentul verificării reușite a anunțului și interogarea pentru rezultate noi sau reverificate. Null înseamnă că proveniența istorică este necunoscută. Exportul contului include aceste metadate, iar ștergerea contului le cascadează cu oportunitățile. Aceste metadate nu certifică disponibilitatea curentă, data publicării, completitudinea sau succesul angajării. Aplică migrările înainte să implementezi noul backend și pachet mobil.
+
+## Capturare în browser și distribuiri native
+
+Ajutorul de browser este implicit agent4jobs.vercel.app. Înainte să transferi un anunț, deschide **Setările serverului**, introdu originea ta HTTPS fără cale și alege **Folosește acest server**. Verifică destinația în partea de jos a ferestrei pop-up. **Verifică jobul în Candidaturi** deschide formularul tău normal autentificat de verificare. Nu stochează nicio cheie API sau token OAuth și nu are nevoie de serviciu backend suplimentar, listă de permisiuni CORS, permisiune amplă de gazdă sau cont de scraping. Servește `capture-helper.zip` construit alături de resursele web pentru browserele Chromium. Firefox necesită un [pachet separat](/ro/guides/adding-an-application#instalați-extensia) semnat de Mozilla pentru instalare permanentă. Construiește din sursă cu `pnpm exec vp run @reactive-resume/tooling#capture:build`; construcția web normală îl include. HTTP localhost este acceptat doar pentru dezvoltare.
+
+Utilizatorii pot deconecta ajutorul și reconecta la altă instalare. Distribuirea mobilă nativă folosește selectorul existent de server al aplicației și autentificarea OAuth; nu ia niciodată un server de destinație dintr-un anunț al angajatorului. Țintele native de primire necesită noi binare din magazinele de aplicații pe ambele platforme. iOS păstrează textul brut în grupul privat al aplicației, îl face disponibil pentru verificare timp de 15 minute, aruncă textul expirat la următoarea activare, încheie extensia normal și necesită ca utilizatorul să redeschidă aplicația. Deconectează-te sau schimbă serverul pentru a-i șterge textul în așteptare și contextul conexiunii. Nicio cale de capturare nu transferă cookie-uri de browser sau credențiale de sesiune. Vezi [capturare și verificare](/ro/guides/adding-an-application#capturați-din-browserul-dvs).
+
+Capturarea, verificarea și salvarea manuală nu necesită niciun furnizor AI. Pe web, **Citește-l** trimite anunțul la conexiunea AI a utilizatorului. Pentru un link public, **Citește pagina fără AI** folosește doar cititorul web. În aplicația nativă, acțiunile corespunzătoare sunt **Citește cu AI** și **Citește anunțul**. Descrierile salvate rămân date sursă de neîncredere în prompturile AI din aval. Nicio nouă înregistrare de capturare în baza de date sau setare de păstrare nu este introdusă; exportul existent al contului și ștergerea contului acoperă anunțurile salvate.

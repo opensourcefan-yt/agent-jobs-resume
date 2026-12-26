@@ -1,0 +1,57 @@
+---
+title: "Constructor de CV-uri cu AI"
+description: "Folosește Agent4Jobs Resume ca un constructor de CV-uri cu AI: conectează-ți propriul furnizor OpenAI, Anthropic, Gemini, Ollama sau altul pentru a redacta, revizui și adapta CV-uri."
+---
+
+Agent4Jobs Resume este un constructor de CV-uri cu AI care folosește propriul tău furnizor AI. Conectezi un furnizor și o cheie în **Setări → AI**, iar asistentul, revizuirea scrierii, schițele de scrisori de intenție și importurile de fișiere trec toate prin el. Tot restul din Agent4Jobs Resume funcționează fără AI.
+
+## Ce poate face AI în Agent4Jobs Resume
+
+Odată ce un furnizor este conectat, AI apare în aceste locuri:
+
+- **Asistentul.** Deschide-l din bara editorului sau cu <kbd>⌘</kbd> <kbd>J</kbd> pe un Mac. Citește CV-ul sau scrisoarea de intenție pe care o ai deschisă și răspunde într-un panou lateral. Când vrea să schimbe ceva, propune modificări pe care le revizuiești înainte de a le accepta sau respinge. Modificările de text pot fi acceptate una câte una; schimbările de câmpuri, intrări sau secțiuni sunt acceptate ca un singur set. Poți atașa fișiere și îți poate pune o întrebare de clarificare înainte de a scrie.
+- **Revizuirea scrierii în Verificare.** Fila **Scriere** din modul Verificare trimite textul CV-ului tău furnizorului și revine cu rescrieri sugerate pentru punctele slabe.
+- **Adaptarea pentru un loc de muncă.** Dintr-o candidatură salvată, **Adaptează un CV** face o copie a CV-ului tău legată de acel loc de muncă. Asistentul și Verificarea lucrează apoi pe anunțul acestuia, așa că poți cere schimbări orientate spre acel rol.
+- **Schițe de scrisori de intenție.** Într-o scrisoare de intenție nouă, **Ciornă din anunțul de locuri de muncă** scrie o primă schiță din candidatura legată și din CV-ul tău. Fără o candidatură, **Schiță din CV-ul dvs** redactează doar din CV-ul tău. Apoi editezi schița.
+- **Importarea fișierelor.** Fișierele Word au nevoie de un furnizor pentru a fi importate. Pentru un PDF, alegi de fiecare dată: citește-l fără AI, chiar și când un furnizor este conectat, sau citește-l cu AI pentru un import mai fidel al coloanelor și tabelelor, ceea ce trimite fișierul furnizorului tău.
+
+Verificările CV-ului din modul Verificare (scor de lizibilitate, probleme, potrivire cu locul de muncă) și [verificatorul ATS](/ro/guides/using-the-ats-checker) public rulează fără AI.
+
+## Adu-ți propriul furnizor
+
+Agent4Jobs Resume nu vinde credite AI și nu rulează un model pentru tine. Tu alegi furnizorul, modelul și cheia. **Setări → AI** listează 16 opțiuni: OpenAI, Anthropic, Google Gemini, Vercel AI Gateway, OpenRouter, Mistral, Cohere, xAI, Groq, DeepSeek, Together AI, Fireworks AI, Cerebras, Perplexity, Ollama și orice endpoint compatibil OpenAI (cum ar fi un model pe care îl rulezi tu însuți).
+
+Asta înseamnă:
+
+- Furnizorul tău te facturează direct pentru ce folosești, la prețurile lui.
+- Textul CV-ului tău merge doar la furnizorul ales de tine, cu cheia ta, și doar când folosești o funcție AI.
+- Poți schimba furnizorii sau elimina cheia în orice moment.
+
+## Când să folosești AI
+
+AI ajută cel mai mult odată ce ai conținut real de la care să pornești: un CV existent, un anunț de angajare sau notițe aproximative despre experiența ta. Cere asistentului să strângă un rezumat, să rescrie punctele în jurul rezultatelor sau să verifice o schiță față de un anunț, apoi revizuiește fiecare modificare propusă înainte de a o accepta.
+
+## Când să nu folosești AI
+
+Sari peste funcțiile AI dacă nu vrei ca conținutul CV-ului tău să fie trimis unui furnizor terț sau dacă instanța ta nu a configurat AI (serverele găzduite autonom au nevoie de un secret de criptare și de Redis pentru furnizorii salvați și asistent). Nu trimite niciodată rezultatul AI unui angajator fără să-l citești: ești responsabil pentru fiecare afirmație din CV-ul tău.
+
+<Warning>
+  Revizuiește fiecare sugestie AI înainte de a o accepta. Modelele pot inventa detalii, date sau numere care nu sunt adevărate.
+</Warning>
+
+## Pașii următori
+
+<CardGroup cols={2}>
+  <Card title="Conectează un furnizor AI" icon="plug" href="/ro/guides/using-ai">
+    Adaugă furnizorul și cheia în Setări, apoi testează conexiunea.
+  </Card>
+  <Card title="Folosește asistentul" icon="sparkles" href="/ro/guides/using-the-assistant">
+    Cere schimbări și acceptă sau respinge fiecare modificare propusă.
+  </Card>
+  <Card title="Verifică-ți CV-ul" icon="list-check" href="/ro/guides/checking-your-resume">
+    Obține un scor de lizibilitate, probleme și o revizuire AI a scrierii.
+  </Card>
+  <Card title="Adaptează un CV pentru un loc de muncă" icon="bullseye" href="/ro/guides/tailoring-a-resume-for-a-job">
+    Pornește o copie adaptată sau o scrisoare de intenție dintr-o candidatură salvată.
+  </Card>
+</CardGroup>

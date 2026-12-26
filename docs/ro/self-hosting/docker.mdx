@@ -1,0 +1,401 @@
+---
+title: "Auto-găzduire cu Docker"
+description: "Rulează propriul server Agent4Jobs Resume cu Docker Compose și PostgreSQL: configurează, creează primul cont, verifică sănătatea, actualizează și fă copii de siguranță."
+---
+
+Acest ghid configurează propriul tău server Agent4Jobs Resume cu Docker Compose. Ajungi cu două containere, aplicația și o
+bază de date PostgreSQL, accesibile la o adresă pe care o alegi. Este aceeași aplicație care rulează la `https://agent4jobs.vercel.app`, iar datele tale rămân pe
+hardware-ul tău.
+
+## Înainte să începi
+
+Ai nevoie de:
+
+- O gazdă Linux, macOS sau Windows cu Docker Engine și pluginul Docker Compose (sau Docker Desktop).
+- Cel puțin 1 vCPU și 1 GB de memorie pentru aplicație. Permite 2 GB când PostgreSQL rulează pe aceeași gazdă.
+- Spațiu pe disc pentru baza de date și fotografiile încărcate. 10 GB este mult pentru început.
+- Pentru orice dincolo de un test pe propria mașină: un nume de domeniu și un proxy invers care îl servește prin HTTPS. Vezi
+  [Exemple de implementare](/ro/self-hosting/examples) pentru Traefik, Caddy și nginx.
+
+## Cum se potrivesc piesele
+
+Imaginea oficială rulează un singur proces Node.js pe portul `3000`. Servește aplicația web, API-ul, serverul MCP și
+fișierele încărcate de la o singură adresă. PDF-urile sunt randate de aplicația însăși, în browser sau pe server, așa că nu există
+niciun serviciu separat de imprimare.
+
+| Serviciu                      | Necesar | Scop                                                                                                                                 |
+| ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL                   | Da      | Stochează conturi, CV-uri, scrisori de intenție și candidaturi. Rulează ca propriul container sau bază de date gestionată.                                |
+| Stocarea încărcărilor               | Da      | Un folder montat la `/app/data` sau, în schimb, un bucket compatibil S3.                                                                    |
+| Server SMTP                  | Nu       | Trimite e-mailuri de verificare și de resetare a parolei. Fără el, niciun e-mail nu este trimis, așa că niciuna nu poate fi încheiată.                                |
+| Redis                        | Nu       | Împărtășește starea între mai multe procese ale aplicației și permite răspunsurilor Asistentului să supraviețuiască unei reîncărcări a paginii.                                            |
+| Firecrawl și un furnizor AI | Nu       | Activează căutarea de joburi după cuvinte-cheie, citește URL-urile anunțurilor și extrage detaliile candidaturii. Vezi [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai). |
+
+Imaginea este publicată în două registre cu aceleași etichete:
+
+- Docker Hub: `amruthpillai/reactive-resume`
+- GitHub Container Registry: `ghcr.io/reactive-resume/reactive-resume`
+
+| Etichetă                    | Conținut                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `latest`               | Cea mai nouă versiune.                                                                               |
+| `v6`, `v6.0`, `v6.0.0` | O versiune majoră, minoră sau exactă. Fixează `v6` pentru a obține corectări fără să sari la următoarea versiune majoră. |
+| `nightly`              | Ramura `main` curentă. Doar pentru testare.                                                      |
+
+Imaginile sunt construite pentru `linux/amd64` și `linux/arm64`, așa că rulează pe majoritatea serverelor, Apple silicon și un Raspberry
+Pi 4 sau mai nou care rulează un sistem de operare pe 64 de biți.
+
+## Configurează cu Docker Compose
+
+<Steps>
+  <Step title="Creează un folder pentru instanța ta">
+    ```bash
+    mkdir reactive-resume && cd reactive-resume
+    ```
+
+    Pașii următori creează două fișiere în el: `.env` pentru setări și `compose.yml` pentru containere.
+
+  </Step>
+
+  <Step title="Creează fișierul .env">
+    Creează `.env` cu cele trei setări necesare:
+
+    ```bash .env
+    # The address people will use to reach your instance.
+    APP_URL="http://localhost:3000"
+
+    # "postgres" is the database service name in compose.yml.
+    POSTGRES_PASSWORD="replace-with-a-database-password"
+    DATABASE_URL="postgresql://postgres:replace-with-a-database-password@postgres:5432/postgres"
+
+    # Generate with: openssl rand -hex 32
+    AUTH_SECRET=""
+    ```
+
+    Generează o valoare pentru `AUTH_SECRET` și o parolă pentru baza de date și lipește-le. Folosește aceeași parolă în
+    `POSTGRES_PASSWORD` și `DATABASE_URL`.
+
+    <CodeGroup>
+    ```bash Linux și macOS
+    openssl rand -hex 32
+    ```
+
+    ```powershell Windows
+    # PowerShell 7 or newer
+    [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower()
+    ```
+    </CodeGroup>
+
+    Dacă vei servi instanța de pe un domeniu, setează acum `APP_URL` la acea adresă, de exemplu
+    `https://resume.example.com`. Fiecare altă setare este opțională;
+    [referința variabilelor de mediu](/ro/self-hosting/environment-variables) le listează pe toate.
+
+  </Step>
+
+  <Step title="Creează compose.yml">
+    ```yaml compose.yml
+    services:
+      postgres:
+        image: postgres:19
+        restart: unless-stopped
+        environment:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        volumes:
+          - postgres_data:/var/lib/postgresql
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+
+      reactive-resume:
+        image: amruthpillai/reactive-resume:latest
+        restart: unless-stopped
+        ports:
+          - "3000:3000"
+        env_file: .env
+        volumes:
+          - reactive_resume_data:/app/data
+        depends_on:
+          postgres:
+            condition: service_healthy
+
+    volumes:
+      postgres_data:
+      reactive_resume_data:
+    ```
+
+    PostgreSQL este accesibil doar din containerul aplicației, niciodată din exterior. Încărcările trăiesc în
+    volumul `reactive_resume_data`, așa că supraviețuiesc când containerul este recreat. Imaginea are o verificare de sănătate încorporată,
+    așa că Compose raportează aplicația ca `healthy` odată ce este gata.
+
+    <Tip>
+      Pentru a folosi GitHub Container Registry în loc de Docker Hub, schimbă imaginea în
+      `ghcr.io/reactive-resume/reactive-resume:latest`.
+    </Tip>
+
+  </Step>
+
+  <Step title="Pornește containerele">
+    ```bash
+    docker compose up -d --wait --wait-timeout 180
+    ```
+
+    La prima pornire, aplicația își creează tabelele bazei de date. Opțiunea `--wait` așteaptă ca PostgreSQL și aplicația să
+    devină sănătoase, cu un timeout de 180 de secunde. Când reușește, deschide-ți `APP_URL` (în acest exemplu,
+    `http://localhost:3000`).
+
+    Dacă pornirea eșuează sau expiră, verifică starea serviciului și jurnalele recente ale aplicației:
+
+    ```bash
+    docker compose ps
+    docker compose logs --tail=50 reactive-resume
+    ```
+
+  </Step>
+
+  <Step title="Creează-ți contul">
+    Deschide-ți `APP_URL` într-un browser și creează un cont; vezi [Crearea unui cont](/ro/guides/creating-an-account).
+
+    Ești autentificat imediat. Agent4Jobs Resume trimite și un e-mail de verificare, dar nu trebuie să-l deschizi pentru a
+    folosi aplicația. Fără setări SMTP, e-mailul nu este trimis și adresa rămâne neverificată; jurnalul aplicației înregistrează
+    doar destinatarul și subiectul, niciodată linkul. Vezi [E-mail](/ro/self-hosting/environment-variables#e-mail) pentru ce
+    dezactivează asta.
+
+  </Step>
+</Steps>
+
+Instanța ta rulează. În continuare, ai putea dori să:
+
+- **O păstrezi privată.** După ce propriul tău cont există, adaugă `FLAG_DISABLE_SIGNUPS="true"` la `.env` și rulează
+  `docker compose up -d`. Nimeni altcineva nu se poate înregistra; conturile existente continuă să funcționeze.
+- **Auto-găzduiești fonturile CV-ului.** Setează `FONT_MIRROR_URL` după pregătirea unei oglinzi statice de fonturi. Vezi [Oglindirea fonturilor](/ro/self-hosting/fonts) pentru configurarea Docker, acoperirea clienților și verificare.
+- **Trimiți e-mailuri reale.** Adaugă setările `SMTP_*` din [referință](/ro/self-hosting/environment-variables#e-mail).
+- **Activezi căutarea de joburi și AI.** Conectează servicii partajate Firecrawl și AI sau activează cheile personale cu
+  `ENCRYPTION_SECRET`. Vezi [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai).
+- **O servești prin HTTPS.** Pune un proxy invers în față și setează `APP_URL` la adresa publică `https://`. Vezi
+  [Exemple de implementare](/ro/self-hosting/examples). Setează `TRUSTED_PROXIES` la adresa privată de socket a acelui proxy (de
+  exemplu, `TRUSTED_PROXIES="172.30.107.2"` doar când i-ai atribuit acea adresă), astfel încât vizitatorii să nu împărtășească o singură
+  limită de rată bazată pe IP. Păstrează portul `3000` privat și urmează regulile exemplelor pentru anteturile redirecționate.
+
+<Warning>
+  `APP_URL` trebuie să corespundă exact adresei din bara de adrese a browserului, inclusiv `https://`. Dacă nu o face, redirecționările de autentificare
+  merg în locul greșit și cookie-urile de sesiune nu rămân.
+</Warning>
+
+## Ce se întâmplă la pornire
+
+De fiecare dată când containerul aplicației pornește, el:
+
+1. Aplică orice migrări noi ale bazei de date. Mai multe containere care pornesc odată își iau rândul, așa că doar unul migrează.
+2. Compară schema bazei de date cu ce așteaptă migrările. O nepotrivire este înregistrată în jurnal; setează `STRICT_SCHEMA_CHECK=true`
+   pentru a opri în schimb.
+3. Cu stocare locală, verifică dacă `/app/data` (sau `LOCAL_STORAGE_PATH`) este scriibil și se oprește dacă nu este.
+4. Începe să servească pe `PORT`.
+
+Dacă pasul 1 sau 3 eșuează, containerul iese cu motivul în jurnalul său. Acesta este aproape întotdeauna un `DATABASE_URL` greșit, o
+bază de date care nu este încă accesibilă sau un folder de stocare în care containerul nu poate scrie.
+
+## Verifică endpointul de sănătate
+
+`GET /api/health` raportează dacă aplicația poate ajunge la baza sa de date, stocare și, când este configurat, Redis. Răspunde
+`200` când totul este sănătos și `503` când orice verificare eșuează. Verificarea de sănătate încorporată a imaginii îl apelează la fiecare 30 de
+secunde.
+
+```bash
+curl http://localhost:3000/api/health
+```
+
+```json
+{
+  "service": "reactive-resume",
+  "version": "6.0.0",
+  "status": "healthy",
+  "timestamp": "2026-09-30T09:00:00.000Z",
+  "uptime": "3600.12s",
+  "database": { "status": "healthy", "latencyMs": 2 },
+  "storage": {
+    "type": "local",
+    "status": "healthy",
+    "message": "Local filesystem storage is accessible and has read/write permission.",
+    "latencyMs": 1
+  }
+}
+```
+
+Câmpul `redis` apare doar când `REDIS_URL` este setat. Când o verificare eșuează, intrarea sa arată `"status": "unhealthy"`
+și jurnalul aplicației are detaliile. Fiecare verificare expiră după 1,5 secunde.
+
+Folosește acest endpoint pentru verificări de pregătire ale echilibratorului de sarcină sau orchestratorului. Repornirea aplicației nu corectează o întrerupere a bazei de date sau
+stocării, așa că evită să-l folosești pentru a ucide containere.
+
+## Actualizează-ți instanța
+
+<Steps>
+  <Step title="Fă mai întâi o copie de siguranță">
+    Fă o copie de siguranță a bazei de date și a încărcărilor înainte de fiecare actualizare. Vezi [Fă o copie de siguranță a datelor tale](#fă-o-copie-de-siguranță-a-datelor-tale).
+  </Step>
+
+<Step title="Preia noua imagine">```bash docker compose pull reactive-resume ```</Step>
+
+  <Step title="Recreează containerul aplicației">
+    ```bash
+    docker compose up -d reactive-resume
+    docker compose logs -f reactive-resume
+    ```
+
+    Noua versiune își aplică migrările la pornire. PostgreSQL continuă să ruleze.
+
+  </Step>
+</Steps>
+
+<Warning>
+  Prima pornire după ce migrarea `rx110_create_request` a fost redenumită își actualizează intrarea în registrul Drizzle
+  automat. Dacă hash-ul SQL înregistrat diferă, pornirea se oprește. Compară migrarea cu versiunea originală înainte
+  să reîncerci. După o actualizare reușită, repornirea unei imagini mai vechi care folosește vechiul nume de migrare poate relua `CREATE
+  TABLE`. Pentru a reveni peste această schimbare, restaurează copia de siguranță potrivită de dinainte de actualizare, cu imaginea mai veche.
+</Warning>
+
+Actualizezi de la v5? Citește mai întâi [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6). Acoperă o comandă unică pentru CV-urile
+care folosesc încă vechiul editor de stiluri.
+
+PostgreSQL este actualizat separat. Preluarea unei noi imagini a aplicației nu schimbă niciodată versiunea majoră a serverului bazei de date. Pentru a trece
+la o nouă versiune majoră PostgreSQL, exportă baza de date, pornește noua versiune cu un volum gol și restaurează.
+
+## Fă o copie de siguranță a datelor tale
+
+Datele tale trăiesc în două locuri. Fă o copie de siguranță a ambelor, după un program, și testează că le poți restaura.
+
+- **Baza de date.** Export-o cu `pg_dump`:
+
+  ```bash
+  docker compose exec -T postgres pg_dump -U postgres -d postgres --format=custom > reactive-resume.dump
+  ```
+
+  Restaurează într-o bază de date goală cu `pg_restore`:
+
+  ```bash
+  docker compose exec -T postgres pg_restore -U postgres -d postgres --clean --if-exists < reactive-resume.dump
+  ```
+
+- **Încărcările.** Cu stocare locală, copiază conținutul volumului `reactive_resume_data` (sau folderul tău montat prin bind).
+  Cu S3, activează versionarea sau replicarea bucketului la furnizorul tău.
+
+Păstrează și o copie a `.env`-ului tău. Fără același `AUTH_SECRET` și `ENCRYPTION_SECRET`, o instanță restaurată deconectează
+pe toată lumea, rupe autentificarea cu doi factori și pierde cheile AI și Firecrawl salvate.
+
+## Construiește din depozit
+
+Propriul `compose.yml` al depozitului construiește imaginea din sursă și pornește și Redis și SeaweedFS (stocare compatibilă
+S3). Citește mai întâi `.env.example` și apoi `.env`-ul tău.
+
+```bash
+git clone --depth=1 https://github.com/reactive-resume/reactive-resume.git
+cd reactive-resume
+cp .env.example .env    # then set APP_URL, AUTH_SECRET and ENCRYPTION_SECRET
+docker compose up -d --build
+```
+
+<Warning>
+  Înainte de a înlocui un fișier Compose existent, verifică versiunea **în execuție** a bazei de date cu `docker compose exec postgres
+  postgres --version` și [fă o copie de siguranță a bazei de date](#fă-o-copie-de-siguranță-a-datelor-tale). Depozitul fixează PostgreSQL 19 pentru instalările
+  noi. Dacă volumul tău folosește deja PostgreSQL 18, păstrează `image: postgres:18` în serviciul `postgres` înainte
+  să-l pornești din nou. Dacă serviciul este oprit, verifică mai întâi fișierul `PG_VERSION` al volumului existent sau înregistrările tale de implementare.
+  Schimbarea unei etichete de imagine nu migrează o bază de date. Urmează [ghidul de actualizare
+  PostgreSQL](https://www.postgresql.org/docs/current/upgrading.html) pentru o actualizare majoră planificată.
+</Warning>
+
+Pentru a actualiza, preia cel mai nou cod și reconstruiește doar serviciul aplicației:
+
+```bash
+git pull
+docker compose up -d --build --no-deps reactive_resume
+```
+
+<Note>
+  PostgreSQL și SeaweedFS folosesc parole implicite în acest fișier, așa că le păstrează pe rețeaua Docker și nu își
+  publică porturile. Pentru a ajunge la ele de pe gazdă, decomentează intrările lor `ports`, care se leagă doar la `127.0.0.1`. În
+  producție, serverul refuză să pornească cât timp `AUTH_SECRET` sau `ENCRYPTION_SECRET` are încă valoarea sa de exemplu din
+  `.env.example`.
+</Note>
+
+## Unraid, Synology și alte platforme homelab
+
+Nu există niciun șablon oficial de aplicație. Folosește setările generice de container ale platformei tale:
+
+- Creează două containere: unul din `amruthpillai/reactive-resume:latest` și unul din `postgres:19`. Oferă-i lui PostgreSQL propriul
+  volum persistent la `/var/lib/postgresql`.
+- Pune ambele containere pe aceeași rețea privată și folosește numele containerului PostgreSQL ca gazdă în
+  `DATABASE_URL`.
+- Mapează portul de container `3000` al aplicației la orice port liber al gazdei.
+- Mapează un folder persistent la `/app/data`. Aplicația rulează ca utilizatorul `node` (UID 1000), așa că acel utilizator trebuie să poată
+  scrie în el.
+- Setează `APP_URL`, `DATABASE_URL` și `AUTH_SECRET` ca variabile de mediu.
+
+<Note>
+  În interiorul containerului aplicației, `localhost` înseamnă containerul aplicației însuși. Nu ajunge niciodată la o bază de date dintr-un alt
+  container, așa că nu folosi `localhost` în `DATABASE_URL`.
+</Note>
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Containerul aplicației continuă să repornească">
+    Citește jurnalul cu `docker compose logs reactive-resume`. Ultimele rânduri denumesc problema:
+
+    - `Invalid environment variables`: o variabilă necesară lipsește sau este malformată. Mesajul o denumește.
+    - `Database migrations failed` sau `ECONNREFUSED`: `DATABASE_URL` este greșit sau PostgreSQL nu este accesibil. Verifică
+      numele gazdei, parola (codifică URL caracterele speciale) și că PostgreSQL este sănătos.
+    - `Local storage path is not writable`: folderul montat la `/app/data` nu este scriibil de UID 1000. Corectează-i
+      proprietarul sau folosește un volum denumit.
+
+  </Accordion>
+
+<Accordion title="Autentificarea revine în buclă la pagina de autentificare">
+  `APP_URL` nu corespunde adresei pe care o folosești sau ești pe `https://` în timp ce `APP_URL` spune `http://`. Setează
+  `APP_URL` la adresa publică exactă și rulează `docker compose up -d`.
+</Accordion>
+
+<Accordion title="E-mailurile de verificare sau de resetare a parolei nu ajung niciodată">
+  E-mailurile sunt trimise doar când `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` și `SMTP_FROM` sunt toate setate. Până atunci nimic nu este
+  trimis, iar jurnalul aplicației arată doar destinatarul și subiectul fiecărui e-mail. Dacă sunt setate, verifică `SMTP_PORT` și
+  `SMTP_SECURE` față de setările furnizorului tău. O trimitere eșuată înregistrează `There was an error sending mail.` fără
+  cauză, pentru că erorile SMTP pot conține credențiale.
+</Accordion>
+
+<Accordion title="/api/health returnează 503">
+  Uită-te la care intrare spune `unhealthy`. Pentru `storage`, verifică montarea `/app/data` sau setările tale S3. Pentru `redis`,
+  verifică că Redis rulează și `REDIS_URL` este corect.
+</Accordion>
+
+<Accordion title="Fotografiile încărcate dispar după o actualizare">
+  Nimic persistent nu a fost montat la `/app/data`, așa că încărcările au trăit în interiorul vechiului container. Montează un volum acolo, ca în
+  exemplul de mai sus. Fotografiile încărcate înainte de schimbare sunt pierdute.
+</Accordion>
+
+<Accordion title="Eroare S3: getaddrinfo ENOTFOUND bucket.endpoint">
+  Aplicația folosește adrese găzduite virtual, care pun numele bucketului în fața endpointului. MinIO, SeaweedFS și
+  majoritatea serviciilor auto-găzduite au nevoie de adrese în stil cale. Setează `S3_FORCE_PATH_STYLE="true"`.
+</Accordion>
+
+<Accordion title="Asistentul spune că nu este configurat pe acest server">
+  Configurează un furnizor AI partajat sau setează `ENCRYPTION_SECRET` la cel puțin 32 de caractere, astfel încât utilizatorii să poată salva furnizori
+  personali. Recreează containerul, apoi verifică [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai).
+</Accordion>
+
+  <Accordion title="Descărcarea PDF eșuează în browser">
+    Editorul randează PDF-uri în browser cu WebAssembly. Dacă adaugi propria Politică de Securitate a Conținutului la proxy,
+    permite `'wasm-unsafe-eval'` în `script-src`. Verifică și extensiile browserului care blochează descărcările.
+  </Accordion>
+</AccordionGroup>
+
+## Pagini conexe
+
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare setare, cu valori implicite.
+- [Exemple de implementare](/ro/self-hosting/examples): proxy-uri inverse, stocare S3, Redis și AI local.
+- [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai): Firecrawl, SearXNG și furnizori AI partajați sau personali.
+- [Auto-găzduire cu Kubernetes](/ro/self-hosting/kubernetes): aceeași configurare ca manifeste Kubernetes.
+- [Auto-găzduire pe Hostinger](/ro/self-hosting/hostinger): o implementare cu 1 clic a aceleiași stive pe un VPS Hostinger.
+- [Verificarea stării serviciului](/ro/guides/checking-service-status): starea instanței găzduite.

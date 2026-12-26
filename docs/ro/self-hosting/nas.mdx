@@ -1,0 +1,32 @@
+---
+title: "Auto-găzduire pe NAS-ul tău"
+description: "Ghiduri ale comunității pentru rularea Agent4Jobs Resume v6 pe un NAS Synology sau UGREEN cu Docker."
+---
+
+Lixandru Marius Bogdan ([@mariushosting](https://github.com/mariushosting)) a scris ghiduri pas cu pas pentru rularea
+Agent4Jobs Resume v6 pe un NAS Synology sau UGREEN. Ambele ghiduri implementează o stivă Docker Compose prin Dockhand, cu
+aplicația, PostgreSQL 19 și SeaweedFS pentru stocarea fișierelor, configurează HTTPS printr-un proxy invers, trimit e-mail prin Gmail SMTP
+și se încheie prin dezactivarea înregistrărilor noi. Mulțumim, Marius, pentru scrierea și întreținerea lor.
+
+<CardGroup cols={2}>
+  <Card
+    title="NAS Synology"
+    icon="hard-drive"
+    href="https://mariushosting.com/how-to-install-reactive-resume-v6-on-your-synology-nas/"
+  >
+    HTTPS prin proxy-ul invers DSM, cu un certificat `synology.me`.
+  </Card>
+  <Card
+    title="NAS UGREEN"
+    icon="hard-drive"
+    href="https://mariushosting.com/how-to-install-reactive-resume-v6-on-your-ugreen-nas/"
+  >
+    HTTPS prin Nginx Proxy Manager, cu un nume de gazdă DNS dinamic No-IP.
+  </Card>
+</CardGroup>
+
+<Note>
+  Aceste ghiduri sunt întreținute de autorul lor pe mariushosting.com, nu de proiectul Agent4Jobs Resume. Dacă un pas
+  diferă de [Auto-găzduire cu Docker](/ro/self-hosting/docker) sau [Variabile de
+  mediu](/ro/self-hosting/environment-variables), acele pagini descriu versiunea curentă.
+</Note>

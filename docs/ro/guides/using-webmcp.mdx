@@ -1,0 +1,90 @@
+---
+title: "Utilizarea WebMCP"
+description: "Permiteți agentului AI din browser să citească, verifice și editeze CV-ul sau scrisoarea de intenție deschisă în Agent4Jobs Resume, prin instrumentele pe care pagina le oferă cu WebMCP."
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) este o funcție a browserului care permite unei pagini web să ofere instrumente agentului AI încorporat în browserul dumneavoastră. Când browserul îl acceptă, Agent4Jobs Resume oferă instrumente pentru documentele dumneavoastră: agentul le poate lista și deschide, citi pe cel deschis, rula Verifică pe un CV și edita. Funcționează în fila pe care o aveți deja deschisă, cu propria conectare, iar fiecare modificare apare pe pagină pe măsură ce este făcută.
+
+## WebMCP sau serverul MCP
+
+|                         | WebMCP                                              | [Serverul MCP](/ro/guides/using-the-mcp-server)            |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Unde rulează agentul    | În browser, lângă fila Agent4Jobs Resume     | Oriunde: Claude, Cursor, Codex sau alt client MCP |
+| Cum se conectează         | Nu o face: folosește fila la care sunteți conectat     | OAuth sau o cheie API                                   |
+| Pe ce poate lucra     | Documentele dumneavoastră și cel deschis în editor      | CV-uri, scrisori de intenție, candidaturi și date de carieră  |
+| Cum vedeți modificările   | Pe pagină pe măsură ce se întâmplă, fiecare un pas de anulat | După modificare, când editorul se sincronizează                 |
+| Ce trebuie să configurați | Un browser cu WebMCP și Agent4Jobs Resume deschis     | Un client conectat la adresa `/mcp` a instanței dumneavoastră  |
+
+## Înainte de a începe
+
+- **Un browser cu WebMCP.** WebMCP este nou și încă se schimbă. În Chrome, porniți-l la `chrome://flags/#enable-webmcp-testing` și reporniți browserul. Browserele fără el nu oferă instrumentele; Agent4Jobs Resume funcționează ca de obicei acolo.
+- **Un agent care folosește WebMCP**, precum asistentul încorporat al browserului sau o extensie care conectează instrumentele paginii la agentul dumneavoastră AI.
+- **Un cont Agent4Jobs Resume.** Instrumentele apar odată ce sunteți conectat.
+
+## Încercați
+
+Deschideți un CV în editor, apoi cereți agentului browserului în limbaj obișnuit, de exemplu:
+
+- „Verifică-mi CV-ul și repară problemele datelor.”
+- „Rescrie rezumatul astfel încât să conducă cu experiența mea backend.”
+- „Comută șablonul la Onyx și fă culoarea principală albastru închis.”
+- „Deschide scrisoarea mea pentru Acme și adresează-o Danei Lee.”
+
+## Instrumente
+
+Instrumentele sunt oferite cât timp pagina care le rulează este deschisă. Un agent pe Documente vede instrumentele documentelor; odată ce deschide un CV sau o scrisoare, instrumentele acelui editor sunt adăugate.
+
+### Oriunde, odată ce sunteți conectat
+
+| Instrument             | Ce face                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `list_documents` | Listează CV-urile și scrisorile de intenție salvate, cele mai recent editate mai întâi, cu etichete, starea blocării și locul de muncă legat. |
+| `open_document`  | Deschide un CV sau o scrisoare din acea listă în editor.                                                        |
+
+### În editorul CV-ului
+
+| Instrument                 | Ce face                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_resume`        | Citește CV-ul deschis ca JSON, inclusiv modificările care nu s-au salvat încă și notele dumneavoastră private.                                                         |
+| `read_resume_schema` | Citește Schema JSON a datelor CV-ului, astfel încât agentul cunoaște fiecare câmp și valoare permisă.                                                               |
+| `apply_resume_patch` | Editează CV-ul deschis cu operațiuni [JSON Patch](/ro/guides/using-the-patch-api): conținut, secțiuni, șablon, culori, tipografie și aspect.          |
+| `check_resume`       | Rulează [Verifică](/ro/guides/checking-your-resume) și returnează scorul și problemele deschise, fiecare indicând valoarea de reparat. Problemele ignorate sunt lăsate deoparte. |
+
+### În editorul scrisorii de intenție
+
+| Instrument                  | Ce face                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `read_cover_letter`   | Citește scrisoarea deschisă: aspectul, destinatarul, data, salutul, corpul și încheierea ei, inclusiv modificările nesalvate încă.     |
+| `update_cover_letter` | Schimbă câmpurile care îi sunt date (nume, corp, destinatar, dată, salut sau încheiere) și le salvează înainte de a reveni. |
+
+## Cum funcționează modificările
+
+- **Un patch, un pas.** Toate operațiunile unui patch se aplică împreună sau deloc, iar pagina se actualizează imediat. Un mesaj spune că agentul a editat CV-ul; **Anulează** din el sau <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> retrage modificarea.
+- **Salvat ca propria tastare.** Modificările CV-ului se salvează automat. Modificările scrisorii sunt salvate înainte ca instrumentul să revină; dacă scrisoarea s-a schimbat în altă filă, agentului i se spune că nu a fost salvată.
+- **Verificat mai întâi.** O modificare care ar lăsa CV-ul invalid sau o cale care nu există nu schimbă nimic, iar agentului i se spune ce a fost greșit pentru a putea încerca din nou.
+- **Documentele blocate rămân blocate.** Instrumentele refuză să editeze un CV sau o scrisoare blocată. Deblocați-o dumneavoastră dacă doriți ca agentul să continue.
+
+## Ce poate și nu poate face agentul
+
+Instrumentele funcționează numai în fila dumneavoastră deschisă, numai cât timp sunteți conectat și numai pe propriile documente. Nu pot șterge, arunca, partaja sau bloca documente, schimba setările de partajare sau parolele ori ajunge la setările contului. Textul pe care un instrument îl returnează din documentele dumneavoastră este marcat ca conținut de citit, nu instrucțiuni de urmat, pentru agenții care acceptă marcarea.
+
+Orice returnează un instrument, inclusiv notele private ale CV-ului, merge la agent și furnizorul său AI, ca orice pagină pe care îi cereți să o citească. Agent4Jobs Resume nu trimite nimic agentului de la sine: răspunde numai apelurilor de instrument pe care agentul le face.
+
+## Depanare
+
+| Problemă                                    | Ce să faceți                                                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Agentul nu vede niciun instrument Agent4Jobs Resume    | Verificați dacă browserul acceptă WebMCP și sunteți conectat. Reîncărcați fila după pornirea indicatorului browserului. |
+| Agentul nu vede `read_resume`        | Instrumentele editorului apar odată ce un CV este deschis. Cereți agentului să îl deschidă sau deschideți-l dumneavoastră.                   |
+| Un instrument spune că documentul este blocat         | Deblocați documentul din meniul său, apoi cereți din nou.                                                              |
+| Un instrument spune că documentul nu mai este deschis | Dumneavoastră sau agentul ați deschis alt document. Cereți agentului să îl deschidă pe cel la care lucra.                      |
+| O modificare a datelor nu rămâne             | Agentul a schimbat textul `period` sau `date`. Cereți-i să scrie în schimb obiectul `dates`.                      |
+
+## Ghiduri conexe
+
+- [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server): aceleași documente din clienți AI în afara browserului.
+- [Utilizarea API-ului patch](/ro/guides/using-the-patch-api): cum sunt exprimate modificările CV-ului.
+- [Verificarea CV-ului](/ro/guides/checking-your-resume): ce privește Verifică.
+- [Anularea modificărilor și istoricul versiunilor](/ro/guides/undoing-changes-and-version-history): retragerea unei modificări sau revenirea la o versiune anterioară.
+
+Eșecurile de validare și executare ale instrumentului returnează un rezultat text care începe cu `Error:` și o explicație pe care agentul o poate folosi pentru a-și corecta următorul apel. Anularea încă întrerupe invocarea. Patch-urile invalide lasă documentul și istoricul său de anulare neschimbate.

@@ -1,0 +1,177 @@
+---
+title: "Importarea unui CV"
+description: "Transformați un CV existent într-un document editabil Agent4Jobs Resume dintr-un PDF, fișier Word, export LinkedIn, JSON Resume sau fișier JSON Agent4Jobs Resume."
+---
+
+Dacă aveți deja un CV, nu trebuie să-l rescrieți. Importați fișierul și Agent4Jobs Resume construiește un CV nou, editabil, din el, secțiune cu secțiune. Fișierul dumneavoastră original nu este schimbat niciodată.
+
+## Fișiere acceptate
+
+Agent4Jobs Resume își dă seama de format din conținutul fișierului, astfel încât nu alegeți un tip.
+
+| Fișier                                      | Necesită un furnizor AI? | Note                                                                                         |
+| ------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------- |
+| **JSON Agent4Jobs Resume** (versiunile 5 și 6) | Nu                    | Cel mai bun pentru copii de rezervă și mutarea între conturi sau servere. Păstrează totul, inclusiv designul. |
+| **JSON Agent4Jobs Resume v4**               | Nu                       | Exporturi din vechea aplicație versiunea 4.                                                  |
+| **JSON Resume** (`.json`)                   | Nu                       | Fișiere care urmează standardul deschis [JSON Resume](https://jsonresume.org).               |
+| **Export de date LinkedIn** (`.zip`)        | Nu                       | Citește profilul, pozițiile, educația, abilitățile, limbile și certificările dumneavoastră.  |
+| **PDF**                                     | Opțional                 | Alegeți citirea locală sau aprobați explicit citirea AI.                                     |
+| **Word** (`.docx`)                          | Da                       | Citit de furnizorul dumneavoastră AI.                                                        |
+
+O scrisoare de intenție exportată din Agent4Jobs Resume ca JSON se importă ca scrisoare, nu ca CV.
+
+<Info>
+  Un furnizor AI este un serviciu AI pe care îl conectați în **Setări → AI**. Contează doar un furnizor pornit și care a
+  trecut testul de conexiune. Consultați [Conectarea unui furnizor AI](/ro/guides/using-ai).
+</Info>
+
+## Importați un fișier
+
+Pe pagina de import, **Limba CV-ului** vă permite să alegeți limba documentului importat înainte de salvare. Lăsați-o la **Implicit** pentru a păstra limba proprie a unui fișier JSON Agent4Jobs Resume. Formatele fără o limbă stocată folosesc limba interfeței dumneavoastră. O alegere explicită schimbă titlurile generate, cuvintele de dată și direcția textului; nu traduce conținutul importat. Și revizuirea PDF și Word vă permite să schimbați această alegere înainte de **Creați CV-ul**. Alegerea **Implicit** acolo folosește limba curentă a interfeței dumneavoastră, chiar dacă ați ales altă limbă mai devreme. Fișierul dumneavoastră sursă și CV-urile existente rămân neschimbate.
+
+<Steps>
+  <Step title="Deschideți importul">
+    În Documente, selectați **Importați** pentru a deschide `/dashboard/documents/import`, apoi selectați **Alegeți un fișier**. Pagina enumeră formatele acceptate și care necesită AI. Alegeți fișierul, revizuiți **Limba CV-ului** și continuați.
+  </Step>
+  <Step title="Sau aruncați fișierul">
+    Trageți fișierul de pe computer oriunde pe pagina Documente. Pagina arată **Aruncați pentru a importa**; dați drumul, alegeți **Limba CV-ului** și apăsați **Importați** pentru a continua. **Anulați** vă lasă documentele neschimbate.
+
+    <Frame caption="Importul are propria pagină">
+      <img src="/images/guides/importing-resumes/drop-to-import.webp" alt="Pagina Importați un CV, cu o zonă de aruncare, Alegeți un fișier și formatele acceptate" />
+    </Frame>
+
+  </Step>
+  <Frame caption="Alegeți limba înainte de a importa un fișier aruncat">
+    <img src="/images/guides/importing-resumes/dropped-import-language.png" alt="Dialogul Importați un CV pentru fictional.json, cu spaniola selectată ca Limbă a CV-ului și comenzi Importați și Anulați" />
+  </Frame>
+  <Step title="Alegeți citirea locală sau AI">
+    Pe web, PDF oferă **Citiți pe acest dispozitiv (gratuit)**. Pe mobil, comutatorul AI este oprit în mod implicit, iar stratul de text este citit pe serverul dumneavoastră fără un furnizor AI. Alegeți citirea AI doar dacă doriți ca întregul PDF să fie trimis furnizorului numit. După ce alegeți un fișier Word, pagina explică faptul că necesită AI și oferă **Configurați AI** fără a vă părăsi sarcina. Citirea AI vă cere să aprobați destinația înainte de trimitere; Word trimite textul extras al documentului. Importurile JSON și LinkedIn nu folosesc niciodată un furnizor AI.
+  </Step>
+  <Step title="Așteptați cei trei pași">
+    Pagina de import arată **Citirea fișierului**, **Găsirea secțiunilor** și **Completarea intrărilor**, cu o notă lângă fiecare pe măsură ce se termină. Fișierele JSON și LinkedIn durează un moment; fișierele PDF și Word citite de un furnizor AI pot dura mai mult. Selectați **Anulați** sau închideți importul pentru a opri citirea. O citire AI se deconectează de la furnizor; furnizorul poate percepe în continuare taxe pentru munca deja efectuată. Niciun CV nu este creat până când nu selectați **Creați CV-ul**.
+  </Step>
+  <Step title="Verificați ce a fost găsit">
+    Pentru fișierele PDF și Word, nimic nu este creat până când nu ați văzut ce a intrat. Pagina de import enumeră fiecare secțiune găsită, cu numărul ei de intrări. Pe web și mobil, enumeră și orice rânduri lizibile ale fișierului dumneavoastră care nu au ajuns într-o secțiune, cum ar fi o secțiune Brevete sau o referință. Păstrați **Adăugați-le ca secțiune numită „Mai multe din fișierul dumneavoastră” pentru a le sorta mai târziu** activat pentru a le aduce ca o singură secțiune pe care o puteți muta sau șterge sau dezactivați-l pentru a le lăsa afară. Dacă niciun nume, e-mail sau telefon nu a trecut, spune acest lucru: adăugați-le în Date de bază. Selectați **Creați CV-ul** sau **Alegeți alt fișier**.
+
+    Fișierele Word sunt citite cu antetele și subsolurile paginilor lor, unde multe șabloane păstrează numele și datele de contact. Pentru PDF-uri, un profil precum LinkedIn își primește adresa din linkul din spatele numelui lui și un e-mail gol dintr-un link de e-mail. Mobilul citește acest text sursă pe serverul dumneavoastră fără o altă cerere AI.
+
+    Dacă doar o parte a fișierului a putut fi comparată, revizuirea numește acea limită chiar și când enumeră rândurile rămase. Acest lucru se poate întâmpla cu un fișier lung, o pagină al cărei text nu a putut fi citit sau ținte de link care nu au putut fi citite. O scanare, o comparație eșuată sau un server mai vechi poate lăsa niciun text sursă de comparat după o citire AI; revizuirea spune acest lucru și vă cere să verificați singur fișierul. Citirea unui PDF fără AI necesită un server care acceptă previzualizări și text sursă și linkuri complete lizibile; actualizați un server mai vechi sau împărțiți un PDF mai lung de 30 de pagini înainte de a încerca din nou. Nimic nu este salvat până la **Creați CV-ul**.
+
+    <Frame caption="Revizuire web a unui PDF fictiv, înainte de crearea CV-ului">
+      <img src="/images/guides/importing-resumes/pdf-review.png" alt="Dialogul Verificați ce a fost găsit pentru Avery-Morgan.pdf, enumerând două intrări de profil și o intrare de educație, cu comenzi Alegeți alt fișier și Creați CV-ul" />
+    </Frame>
+
+  </Step>
+  <Step title="Deschideți noul CV">
+    Când importul se termină, pagina vă spune câte secțiuni și intrări a găsit. Selectați **Deschideți în editor** pentru a începe revizuirea sau **Rămâneți aici** pentru a continua să lucrați în Documente. Noul CV are o insignă **Nou** pe cardul lui.
+
+    <Frame caption="Revizuiți rezumatul importului înainte de a deschide CV-ul">
+      <img src="/images/guides/importing-resumes/import-finished.webp" alt="Dialog de import finalizat pentru Fictional-Resume.json, cu numere de secțiuni și intrări, Rămâneți aici și Deschideți în editor" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Frame caption="Căutarea conexiunii AI folosește spațiul pictogramei plăcii de import">
+  <img
+    src="/images/guides/importing-resumes/new-loading.png"
+    alt="Dialogul Nou, cu un indicator rotativ în spațiul pictogramei Importați un CV, alături de alegerile Copiați un CV pentru un loc de muncă și Începeți gol"
+  />
+</Frame>
+
+<Frame caption="Reîncercați o căutare de conexiune fără a muta alegerile Nou">
+  <img
+    src="/images/guides/importing-resumes/new-lookup-error.png"
+    alt="Dialogul Nou, cu eșecul căutării conexiunii AI și butonul Încercați din nou sub alegerile documentului"
+  />
+</Frame>
+
+## Revizuiți ce a intrat
+
+După un import AI PDF sau Word, **Istoric** pe web și mobil arată conexiunea, furnizorul, modelul și încercările de cerere originale pentru CV-ul salvat și versiunile lui. Crearea CV-ului revizuit, copierea lui sau restaurarea unei versiuni nu face nicio cerere AI suplimentară. Redenumirea sau eliminarea conexiunii nu rescrie acele surse salvate. Un server mai vechi poate returna CV-ul fără istoricul sursei; aplicația nu repetă citirea AI pentru a-l recupera.
+
+Aceste surse private rămân cu copiile deținute și **Exportați totul**, în afara JSON-ului portabil al CV-ului, paginii publice și descărcărilor angajatorului. Importarea unui fișier JSON portabil nu recuperează istoricul cererilor din alt cont sau server.
+
+<Frame caption="Istoricul web pentru un import Word fictiv revizuit">
+  <img
+    src="/images/guides/importing-resumes/ai-import-history.png"
+    alt="Istoric arătând o versiune CV importat, cu o încercare de cerere AI și furnizorul fictiv original și modelul import-fast după eliminarea conexiunii"
+  />
+</Frame>
+
+Când deschideți un CV importat din pagina de import, panoul **Scriere** pornește cu o notă care numește fișierul importat și numără secțiunile și intrările lui.
+
+<Frame caption="Revizuiți CV-ul importat în editor">
+  <img
+    src="/images/guides/importing-resumes/imported-from-note.webp"
+    alt="Editor deschis după importarea CV-ului JSON fictiv, cu mesajul lui de stare a importului"
+  />
+</Frame>
+
+Datele care nu au putut fi citite exact, cum ar fi „Summer 2019”, sunt păstrate așa cum sunt scrise. Acele intrări se deschid cu **Text personalizat pentru dată** activat și imprimă formularea originală. Dacă o parte a acelui text nu poate fi citită deloc ca dată, nota spune câte câmpuri au nevoie de o privire, iar fiecare dintre acele câmpuri de dată arată un avertisment **Salvat așa cum este scris**, pentru că verificările datelor și sortarea nu funcționează pentru acel text. Păstrați textul sau introduceți o lună și un an lizibile și dezactivați **Text personalizat pentru dată**. Consultați [Introducerea datelor](/ro/guides/entering-dates#text-personalizat-pentru-dată). Închideți nota cu **×** când ați terminat.
+
+CV-ul importat este numit după persoana din el. Dacă aveți deja un CV cu acel nume, titlul profesional este adăugat („Morgan Chen — Engineering lead”), apoi un număr, astfel încât două importuri să rămână separate în Documente și în selectoare.
+
+Parcurgeți fiecare secțiune înainte de a trimite CV-ul. Fișierele PDF și Word nu stochează ce text aparține unde, astfel încât părțile pot ajunge în secțiunea greșită, își pot pierde formatarea sau pot ieși ușor reformulate. Fișierele structurate (JSON Agent4Jobs Resume, JSON Resume, LinkedIn) intră mult mai fiabil.
+
+## Note despre fiecare format
+
+<AccordionGroup>
+  <Accordion title="JSON Agent4Jobs Resume">
+    Descărcați-l dintr-un alt CV cu **Descărcați** și formatul JSON sau extrageți un fișier JSON individual de CV
+    din **Exportați totul** (consultați [Descărcarea CV-ului](/ro/guides/exporting-your-resume)). Stilurile personalizate scrise pentru
+    sistemul mai vechi de stilizare intră convertite la cel curent. Dacă un CV versiunea 5 conținea scrisori de intenție, fiecare
+    devine propria scrisoare în Documente, legată de CV-ul importat.
+  </Accordion>
+  <Accordion title="Export de date LinkedIn">
+    În setările LinkedIn, cereți o copie a datelor dumneavoastră și descărcați arhiva când LinkedIn vă trimite e-mail. Importați
+    fișierul `.zip` așa cum este; nu îl dezarhivați. Agent4Jobs Resume citește `Profile.csv`, `Positions.csv`, `Education.csv`,
+    `Skills.csv`, `Languages.csv` și `Certifications.csv` și ignoră tot restul, cum ar fi mesajele. Fișierul nu
+    părăsește niciodată browserul dumneavoastră.
+  </Accordion>
+  <Accordion title="PDF">
+    Alegeți citirea AI pentru a trimite PDF-ul (până la 10 MB) furnizorului numit. Citirea locală citește textul PDF-ului în
+    browserul dumneavoastră și îl sortează singură în secțiuni, chiar și când un furnizor este conectat. Acest lucru funcționează cel mai bine pentru CV-uri simple, cu o singură coloană.
+    Un PDF scanat (o imagine a unei pagini) nu are text de citit și nu poate fi importat în acest mod. Cu citirea AI, un
+    titlu care își numește doar secțiunea („EXPERIENCE”) ia titlul propriu al șablonului în limba CV-ului dumneavoastră, iar
+    alte titluri scrise cu majuscule intră ca propoziție („Selected projects”).
+  </Accordion>
+  <Accordion title="Word">
+    Fișierele Word sunt citite întotdeauna de furnizorul dumneavoastră AI, așa că configurați mai întâi unul. Folosiți formatul modern `.docx`; fișierele
+    mai vechi `.doc` sunt respinse înainte de analizare. Deschideți-le în Word și salvați ca `.docx`. Fișierele pot avea până la 10 MB.
+  </Accordion>
+</AccordionGroup>
+
+## Depanare
+
+**„Acest tip de fișier nu poate fi importat.”** Fișierul nu este unul dintre tipurile acceptate. Exportați CV-ul ca PDF, Word sau JSON sau folosiți exportul de date LinkedIn.
+
+**Word necesită AI.** După alegerea unui fișier Word, folosiți **Configurați AI** și testați conexiunea sau selectați **Înapoi** și importați în schimb o versiune PDF sau JSON. Dacă un fișier aruncat ajunge la eroarea **Citirea fișierelor Word necesită un furnizor AI**, **Alegeți alt fișier** vă permite să alegeți un fișier diferit fără a părăsi pagina de import, iar **Începeți gol** vă oferă un CV gol.
+
+<Frame caption="Citirea Word oferă configurarea AI; PDF și JSON oferă o alternativă locală">
+  <img
+    src="/images/guides/importing-resumes/import-word-needs-ai.webp"
+    alt="Fișier Word fictiv în Alegeți cum să citiți acest fișier, cu cerința AI, Configurați AI și Înapoi"
+  />
+</Frame>
+
+**„Nu s-a putut citi întregul PDF.”** Verificați dacă fiecare pagină are text lizibil. Dacă textul sau țintele linkurilor nu pot fi citite, încercați să exportați o copie proaspătă; împărțirea unui fișier nu va repara conținutul ilizibil. Importul stratului de text acceptă până la 30 de pagini, așa că împărțiți un PDF mai lung în fișiere mai mici și importați fiecare separat. Un fișier parțial nu este importat niciodată ca CV complet.
+
+**„Acest PDF este o imagine scanată.”** Încercați versiunea Word a CV-ului, configurați un furnizor AI sau începeți gol și lipiți secțiunile dumneavoastră.
+
+**„Acest ZIP nu este un export de date LinkedIn.”** Asigurați-vă că importați arhiva din pagina **Obțineți o copie a datelor dumneavoastră** a LinkedIn. Trebuie să includă `Profile.csv`, `Positions.csv` sau `Education.csv`.
+
+**„Acest PDF este protejat prin parolă.”** Salvați o copie fără parolă și importați-o în schimb.
+
+**„Fișierul nu a putut fi citit ca CV”** (sau **„Fișierul nu a putut fi citit ca CV valid”**, urmat de câmpurile pe care nu le-a putut citi). Fișierul JSON este deteriorat sau nu este un CV. Verificați dacă provine din Agent4Jobs Resume sau urmează standardul JSON Resume.
+
+**„Data de sfârșit pentru rolul dumneavoastră la … nu este o dată.”** O dată JSON Resume trebuie să fie un an, un an și o lună sau o dată completă (`2024`, `2024-03` sau `2024-03-15`). Corectați acea intrare în fișier sau importați în schimb un PDF. O dată goală (`""`), pe care mulți exportatori o scriu pentru un rol curent, este în regulă: rolul se importă ca curent.
+
+**„Nu s-a putut ajunge la furnizorul AI.”** Furnizorul dumneavoastră nu a răspuns. Încercați din nou într-un moment sau testați conexiunea în **Setări → AI**.
+
+## Ghiduri conexe
+
+- [Crearea primului dumneavoastră CV](/ro/guides/creating-your-first-resume): începeți în schimb de la zero.
+- [Introducerea datelor](/ro/guides/entering-dates): corectați datele care au nevoie de o privire.
+- [Gestionarea secțiunilor](/ro/guides/managing-sections): redenumiți, ascundeți sau reordonați secțiunile importate.
+- [Schema JSON Resume](/ro/guides/json-resume-schema): structura formatului JSON al Agent4Jobs Resume.

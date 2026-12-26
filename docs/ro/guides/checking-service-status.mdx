@@ -1,0 +1,63 @@
+---
+title: "Verificarea stării serviciului"
+description: "Aflați dacă agent4jobs.vercel.app funcționează, vedeți timpul său recent de funcționare și învățați ce să faceți atunci când Agent4Jobs Resume este lent sau inaccesibil."
+---
+
+Dacă agent4jobs.vercel.app nu se încarcă, este lent sau ceva care funcționează în mod normal continuă să eșueze, verificați mai întâi pagina de stare. Ea vă spune dacă problema este de partea noastră sau a dvs.
+
+## Verificați pagina de stare
+
+Deschideți [status.agent4jobs.vercel.app](https://status.agent4jobs.vercel.app). Pagina arată:
+
+- Dacă serviciul este **Online** chiar acum și de cât timp.
+- Timpul de funcționare pentru ultimele 24 de ore, ultimele 7 zile și fiecare lună recentă.
+- Când a verificat ultima dată. Serviciul este verificat în fiecare minut din mai multe locații din întreaga lume.
+
+<Card title="Starea Agent4Jobs Resume" icon="signal" href="https://status.agent4jobs.vercel.app">
+  Timp de funcționare live și recent pentru agent4jobs.vercel.app.
+</Card>
+
+## Dacă serviciul este căzut sau lent
+
+<Steps>
+  <Step title="Confirmați pe pagina de stare">
+    Dacă pagina de stare arată o problemă, este de partea noastră. Nu trebuie să mai faceți nimic altceva.
+  </Step>
+  <Step title="Așteptați și încercați din nou">
+    Majoritatea întreruperilor și încetinirilor sunt scurte. Încercați din nou peste câteva minute. Documentele dvs. sunt în siguranță pe server cât timp este
+    indisponibil.
+  </Step>
+  <Step title="Căutați anunțuri">
+    Întreruperile mai lungi și întreținerea planificată sunt anunțate pe [GitHub](https://github.com/reactive-resume/reactive-resume)
+    și pe [serverul Discord](https://discord.gg/aSyA5ZSxpb).
+  </Step>
+</Steps>
+
+## Dacă pagina de stare spune că totul este în regulă
+
+Problema este probabil între dispozitivul dvs. și serviciu. Încercați acestea în ordine:
+
+1. Reîncărcați pagina.
+2. Verificați conexiunea dvs. la internet deschizând alt site.
+3. Deschideți agent4jobs.vercel.app într-o fereastră privată. Dacă funcționează acolo, o extensie a browserului, precum un blocator de reclame sau de scripturi, ar putea
+   sta în cale.
+4. Încercați un alt browser sau dispozitiv.
+
+Dacă vă pierdeți conexiunea în timp ce editați, editorul spune acest lucru sub numele documentului și vă păstrează modificările pe acest
+dispozitiv. Ele sunt trimise de îndată ce sunteți din nou online. Descărcarea și partajarea sunt indisponibile până atunci.
+
+Tot blocat? Întrebați în [GitHub Discussions](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a).
+Dacă puteți reproduce o eroare, [deschideți o problemă](https://github.com/reactive-resume/reactive-resume/issues).
+
+## Dacă rulați propria copie
+
+Pagina de stare acoperă doar agent4jobs.vercel.app. O copie autogăzduită își raportează propria sănătate la `/api/health` pe adresa dvs., de
+exemplu `https://resume.example.com/api/health`. Returnează `healthy` atunci când baza de date, stocarea fișierelor și (dacă îl folosiți)
+Redis funcționează și o eroare HTTP `503` atunci când oricare dintre ele eșuează. Consultați [Autogăzduire cu Docker](/ro/self-hosting/docker) pentru configurare și
+verificări de sănătate.
+
+## Ajutați la menținerea serviciului în funcțiune
+
+Agent4Jobs Resume este gratuit și nu are reclame sau investitori. Costurile serverului sunt plătite din donații, așa că perioadele aglomerate îl pot încetini în continuare. Dacă Agent4Jobs Resume vă ajută, luați în considerare
+[donarea pe Open Collective](https://opencollective.com/reactive-resume/donate). Dacă aveți nevoie de disponibilitate garantată,
+puteți [găzdui propria copie](/ro/self-hosting/docker).

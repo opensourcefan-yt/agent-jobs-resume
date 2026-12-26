@@ -1,0 +1,115 @@
+---
+title: "Personalizarea tipografiei"
+description: "Alegeți fonturile corpului și titlurilor, dimensiunile, greutățile și înălțimea liniei pentru CV-ul dvs. și setați densitatea paginii."
+---
+
+Categoria **Tipografie** din Design controlează fonturile corpului și titlurilor, dimensiunile, greutățile și înălțimea liniei. **Pagină** controlează densitatea și spațierea.
+
+## Alegeți fonturile dvs.
+
+<Steps>
+  <Step title="Deschideți Tipografie">
+    În editor, selectați **Design** (sau apăsați <kbd>2</kbd>), apoi deschideți **Tipografie**.
+  </Step>
+  <Step title="Alegeți un font pentru corp">
+    Sub **Corp**, deschideți **Font** și căutați după nume. Lista este alfabetică și fiecare font apare în propriul
+    caracter tipografic. Selectați unul pentru a-l aplica.
+  </Step>
+  <Step title="Alegeți un font pentru titluri">Faceți același lucru sub **Titluri**.</Step>
+</Steps>
+
+<Frame caption="Setați separat fonturile corpului și titlurilor">
+  <img
+    src="/images/guides/customizing-typography/type-group.webp"
+    alt="Tipografie cu controale de font, greutate, dimensiune, înălțime a liniei și Silabare pentru Corp și Titluri"
+  />
+</Frame>
+
+## Setați dimensiunea textului
+
+Setați **Dimensiunea** sub **Corp** și **Titluri** separat. Fiecare acceptă de la 6 la 24 pt, în pași de 0,1 pt. Textul corpului în jur de 10–11 pt se citește confortabil pe ecran și pe hârtie.
+
+<Tip>
+  Tragerea unui glisor contează ca o singură modificare, așa că un singur <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> pe Windows
+  și Linux) anulează întreaga tragere.
+</Tip>
+
+## Alegeți o densitate
+
+În **Design → Pagină**, **Densitatea** setează înălțimea liniei textului corpului dvs. și spațierea verticală în și între înregistrări:
+
+| Densitate | Înălțimea liniei | Spațiere verticală |
+| --- | --- | --- |
+| **Compactă** | 1,35 | 4 pt |
+| **Normală** | 1,5 | 6 pt |
+| **Spațioasă** | 1,65 | 8 pt |
+
+Dacă setați o înălțime a liniei corpului sau o spațiere care nu se potrivește unei presetări, nicio densitate nu este selectată.
+
+<Note>
+  Operatorii de autogăzduire pot [servi toate fonturile catalogului din propria oglindă](/ro/self-hosting/fonts) pentru previzualizări, exporturi
+  PDF și pagini publice de CV.
+</Note>
+
+## Folosiți orice font
+
+<Steps>
+  <Step title="Deschideți editorul de fonturi">Deschideți **Design → Tipografie**.</Step>
+  <Step title="Alegeți un font pentru corp">
+    Deschideți **Font** sub **Corp** și tastați o parte din numele unui font pentru a căuta. Fiecare font este arătat în propriul caracter tipografic.
+    Alegeți unul pentru a-l aplica.
+  </Step>
+  <Step title="Alegeți un font pentru titluri">Faceți același lucru sub **Titluri**.</Step>
+</Steps>
+
+<Frame caption="Căutați fonturi după nume">
+  <img
+    src="/images/guides/customizing-typography/font-family-search.webp"
+    alt="Tipografie avansată cu căutarea familiei de fonturi filtrată la rezultate Merriweather"
+  />
+</Frame>
+
+Lista conține Google Fonts plus fonturile standard PDF Helvetica, Courier și Times-Roman. Fonturile pentru text chinez, japonez, coreean, arab, ebraic, thailandez, scripturi indice (precum Devanagari, Bengali, Tamil și Telugu), amharic, khmer, georgian și armean sunt incluse, iar caracterele lipsă revin la un font Noto potrivit, așa că se tipăresc în continuare.
+
+Instanțele autogăzduite pot servi aceste fonturi din propria [oglindă de fonturi](/ro/self-hosting/fonts). Dacă acea oglindă conține doar un subset al catalogului, operatorul ei trebuie să adauge o familie lipsă înainte ca ea să poată fi exportată.
+
+Dacă niciunul dintre fonturile disponibile nu poate desena un caracter, PDF-ul arată un semn de întrebare și lasă loc pentru el, așa că textul următor rămâne lizibil. Avertismentul de export numește caracterul lipsă. Textul dvs. salvat rămâne neschimbat, așa că puteți alege alt font sau edita caracterul și exporta din nou.
+
+<Frame caption="Un simbol indisponibil se tipărește ca semn de întrebare, fără a suprapune textul următor">
+  <img
+    src="/images/guides/customizing-typography/font-replacement.png"
+    alt="CV fictiv Avery Morgan cu trei semne de întrebare în locul simbolurilor indisponibile și text lizibil după ele"
+  />
+</Frame>
+
+### Setări exacte de tipografie
+
+**Design → Tipografie** are aceleași câmpuri pentru **Corp** și **Titluri**, plus un comutator **Silabare** pentru ambele:
+
+<Frame caption="Setați separat fonturile corpului și titlurilor">
+  <img
+    src="/images/guides/customizing-typography/advanced-typography.webp"
+    alt="Tipografie cu controale de font, greutate, dimensiune, înălțime a liniei și Silabare pentru Corp și Titluri"
+  />
+</Frame>
+
+| Câmp | Ce face |
+| --- | --- |
+| **Font** | Fontul, din lista completă. Alegerea unei familii noi alege greutățile obișnuită și aldine ale corpului, de preferință 400 și 700 atunci când sunt disponibile, sau o greutate pentru titluri, de preferință 600. |
+| **Greutăți** (corp) / **Greutate** (titluri) | Ce greutăți să folosiți, dintre cele pe care le oferă fontul. Textul corpului poate folosi mai multe (de exemplu 400 pentru obișnuit și 700 pentru aldine). |
+| **Dimensiune** | Orice dimensiune de la 6 la 24 pt, în pași de 0,1 pt. |
+| **Înălțimea liniei** | Un multiplu al dimensiunii fontului, de la 0,5 la 4. |
+| **Silabare** (un comutator pentru tot textul) | Rupe cuvintele lungi între silabe, folosind limba setată în **Pagină**. Utilă pentru limbile cu cuvinte compuse lungi, precum germana. |
+
+Dimensiunile sunt stocate separat pentru textul corpului și titluri; schimbarea uneia nu o schimbă pe cealaltă.
+
+<Note>
+  Scrisorile de intenție își păstrează propriile controale Tipografie în modul Design. Consultați [Scrierea unei scrisori de
+  intenție](/ro/guides/writing-a-cover-letter).
+</Note>
+
+## Ghiduri înrudite
+
+- [Alegerea culorilor](/ro/guides/choosing-colors): setați culoarea de accent pe care o folosesc titlurile.
+- [Încadrarea conținutului pe o pagină](/ro/guides/fitting-content-on-a-page): folosiți dimensiunea și densitatea pentru a încăpea paginile dvs.
+- [Aplicarea stilurilor personalizate](/ro/applying-custom-styles): schimbați stilurile pe care Design nu le acoperă, cu CSS.

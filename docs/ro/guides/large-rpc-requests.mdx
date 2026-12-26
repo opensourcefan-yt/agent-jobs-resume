@@ -1,0 +1,99 @@
+---
+title: "Cereri RPC mari"
+description: "Referință pentru protocolul cu corp în etape care permite cererilor RPC mai mari decât limita de cerere de 4,5 MB a Vercel să ajungă la o instalare Agent4Jobs Resume."
+---
+
+Vercel limitează corpul cererii unei Funcții la 4,5 MB. Pe o instalare Agent4Jobs Resume găzduită pe Vercel, cererile RPC mai mari, cum ar fi încărcările mari de fișiere sau atașamentele asistentului, sunt mai întâi încărcate în stocarea privată Blob. Serverul restabilește apoi cererea originală și o rulează cu autentificarea, validarea și limitele obișnuite.
+
+Aplicația web face aceasta pentru tine: pune în etape orice corp de cerere RPC de 3 MiB sau mai mult și trimite corpurile mai mici direct. Ai nevoie de această pagină doar dacă scrii propriul client pentru `/api/rpc` față de o instalare Vercel.
+
+## Domeniu de aplicare
+
+| Element             | Valoare                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Se aplică la        | Doar `POST /api/rpc/...`                                                                                                                                                                                                                                |
+| Nu se aplică la     | API-ul REST (`/api/openapi`) și MCP (`/mcp`). Corpurile lor rămân supuse limitei de 4,5 MB pe Vercel.                                                                                                                                                   |
+| Disponibil pe       | Instalări care rulează pe Vercel cu stocare Blob (`STORAGE_BACKEND=blob`, implicitul acolo). Oriunde altundeva, pasul de pregătire returnează `404` și trimiți cererea direct. Punerea în etape are nevoie și de Redis; fără el, pasul de pregătire returnează `503`. |
+| Dimensiune maximă în etape | 160 MiB de octeți de cerere serializați, inclusiv base64 și încadrarea RPC                                                                                                                                                                       |
+| Durate de viață     | URL de încărcare: 5 minute. Referință de punere în etape: 10 minute.                                                                                                                                                                                    |
+| Număr de utilizări  | Una. Referința este consumată de îndată ce o cerere de finalizare trece verificările de utilizator și de cale, indiferent dacă apelul RPC reușește sau eșuează apoi.                                                                                    |
+| Limită de rată      | 30 de cereri de pregătire pe utilizator pe minut                                                                                                                                                                                                       |
+
+## Protocol
+
+### 1. Pregătire
+
+Spune serverului ce urmează să trimiți.
+
+```http
+POST /api/storage/stage
+Content-Type: application/json
+x-api-key: YOUR_API_KEY
+
+{ "path": "/api/rpc/storage/uploadFile", "contentType": "multipart/form-data; boundary=...", "size": 10485861 }
+```
+
+| Câmp          | Tip     | Descriere                                                                          |
+| ------------- | ------- | ---------------------------------------------------------------------------------- |
+| `path`        | string  | Calea și șirul de interogare ale cererii RPC originale. Trebuie să înceapă cu `/api/rpc`. |
+| `contentType` | string  | Antetul `Content-Type` al cererii originale, inclusiv orice limită multipart.      |
+| `size`        | integer | Lungimea exactă în octeți a corpului original serializat. Cel mult 167.772.160 (160 MiB). |
+
+Autentifică-te cu un antet `x-api-key`, un token purtător OAuth sau un cookie de sesiune. Dacă cererea poartă un antet `Origin`, acesta trebuie să corespundă originii proprii a instalării.
+
+Răspuns `200`:
+
+```json
+{ "id": "3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44", "url": "https://..." }
+```
+
+Dacă primești `404`, instalarea nu pune corpuri în etape (de exemplu, rulează în Docker). Trimite cererea originală neschimbată și sari peste punerea în etape și pentru cererile ulterioare.
+
+### 2. Încărcare
+
+Încarcă octeții exacți ai corpului la URL-ul de la pasul 1.
+
+```http
+PUT <url from step 1>
+Content-Type: application/octet-stream
+
+<exact serialized body bytes>
+```
+
+Nu trimite acreditările tale Agent4Jobs Resume la acest URL. Corpul trebuie să aibă exact `size` octeți, trimiși ca `application/octet-stream`.
+
+### 3. Finalizare
+
+Trimite cererea originală cu un corp gol și referința de punere în etape în antetul `x-resume-staged-body`:
+
+```http
+POST /api/rpc/storage/uploadFile
+x-api-key: YOUR_API_KEY
+x-resume-staged-body: 3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44
+```
+
+Folosește aceeași `path` (inclusiv șirul de interogare) și același utilizator ca la pasul 1. Serverul înlocuiește corpul cu octeții puși în etape, setează `Content-Type` la `contentType` stocat, șterge obiectul pus în etape și returnează răspunsul RPC normal.
+
+## Erori
+
+| Stare | Pas               | Cauză                                                                                                                         |
+| ----- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `400` | Pregătire         | JSON invalid, o `path` în afara `/api/rpc` sau pe altă origine ori `size` peste maxim.                                        |
+| `400` | Finalizare        | Referință malformată, o metodă alta decât `POST`, punerea în etape indisponibilă pe această instalare sau obiectul pus în etape lipsește. |
+| `401` | Pregătire, finalizare | Neautentificat sau antetul `Origin` nu corespunde.                                                                        |
+| `403` | Finalizare        | Referința aparține altui utilizator sau altei căi.                                                                            |
+| `404` | Pregătire         | Punerea în etape nu este disponibilă pe această instalare.                                                                    |
+| `409` | Finalizare        | O cerere paralelă a folosit deja referința.                                                                                   |
+| `410` | Finalizare        | Referința a expirat sau a fost deja folosită.                                                                                 |
+| `413` | Finalizare        | Numărul de octeți încărcați diferă de `size`.                                                                                 |
+| `429` | Pregătire         | Limită de rată depășită.                                                                                                      |
+| `503` | Pregătire         | Redis nu este disponibil.                                                                                                     |
+
+Un `404` la pregătire face aplicația web să trimită RPC-ul direct. Alte răspunsuri de pregătire nereușite și răspunsurile nereușite de încărcare a octeților se opresc înainte de finalizare și arată o eroare tradusă cu starea HTTP. Dacă o cerere eșuează înainte să sosească un răspuns, nu este disponibilă nicio stare HTTP.
+
+O referință nu poate fi reîncercată. Dacă un răspuns de finalizare se pierde, verifică dacă modificarea a fost salvată înainte să pui cererea în etape și să o trimiți din nou.
+
+## Pagini înrudite
+
+- [Folosirea API-ului](/ro/guides/using-the-api): API-ul REST, pe care majoritatea integrărilor ar trebui să îl folosească.
+- [Implementarea pe Vercel](/ro/self-hosting/vercel): cerințe de găzduire, inclusiv stocarea Blob și Redis.

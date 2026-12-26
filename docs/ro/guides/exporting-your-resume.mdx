@@ -1,0 +1,125 @@
+---
+title: "Descărcarea CV-ului"
+description: "Descărcați CV-ul ca PDF cu un clic sau ca Word, OpenDocument, Markdown ori JSON din meniul de descărcare. Aflați ce format să folosiți și cum să imprimați."
+---
+
+Când o candidatură la un loc de muncă cere un fișier, descărcați CV-ul din editor. Un PDF necesită un clic. Fișierele Word, OpenDocument, Markdown și JSON sunt cu un pas mai departe, în meniul de descărcare.
+
+## Alegeți un format
+
+| Format                    | Folosiți-l pentru                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **PDF** (`.pdf`)          | Candidaturi la locuri de muncă și e-mailuri către recrutori. Arată exact ca pagina din editor.                                                               |
+| **Word** (`.docx`)        | Portaluri de locuri de muncă sau recrutori care cer un document Word. Aranjarea este simplificată, astfel încât nu va corespunde exact PDF-ului.              |
+| **OpenDocument** (`.odt`) | LibreOffice, OpenOffice și alte editoare open-source. Aranjarea este simplificată, ca la Word.                                                                |
+| **Markdown** (`.md`)      | Text simplu cu titluri, pentru lipire în formulare de candidatură, note sau instrumente AI. Consultați [Exportarea unui CV în Markdown](/ro/guides/exporting-resume-to-markdown). |
+| **JSON** (`.json`)        | O copie de rezervă completă a CV-ului, pe care o puteți importa înapoi în Agent4Jobs Resume mai târziu.                                                      |
+
+Dacă nu sunteți sigur, alegeți PDF. Este formatul pe care îl așteaptă majoritatea angajatorilor.
+
+## Descărcați un PDF
+
+În bara editorului, selectați **Descarcă PDF-ul** sau apăsați <kbd>⌘</kbd> <kbd>P</kbd> (<kbd>Ctrl</kbd> <kbd>P</kbd> pe Windows și Linux). Butonul arată **Se pregătește…** cât timp fișierul este creat, apoi browserul dumneavoastră îl salvează.
+
+<Frame caption="Descarcă PDF-ul și săgeata pentru alte formate">
+  <img
+    src="/images/guides/exporting-your-resume/download-pdf-button.webp"
+    alt="Bară a editorului cu moduri, Anula, Refaceți, Istoric, Asistent și butonul împărțit Descarcă PDF-ul"
+  />
+</Frame>
+
+Fișierul este numit după numele complet de pe CV-ul dumneavoastră, urmat de cuvântul pentru CV în limba CV-ului (Design → Pagină → Limbă), cum ar fi `David-Kowalski-Resume.pdf` sau `David-Kowalski-Lebenslauf.pdf`. Dacă CV-ul nu are încă un nume, este folosit numele documentului.
+
+<Note>
+  În editor, <kbd>⌘</kbd> <kbd>P</kbd> descarcă PDF-ul în loc să deschidă dialogul de imprimare al browserului. Pentru a
+  imprima, folosiți **Imprimare** în meniul de descărcare (consultați [Imprimați CV-ul](#imprimați-cv-ul)).
+</Note>
+
+## Descărcați alt format
+
+<Steps>
+  <Step title="Deschideți meniul de descărcare">
+    Selectați săgeata de lângă **Descarcă PDF-ul** (**Mai multe formate de descărcare**) sau apăsați <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd>). Meniul de descărcare se deschide.
+
+    Săgeata își păstrează eticheta **Mai multe formate de descărcare** și pe ecranele mai înguste.
+
+  </Step>
+  <Step title="Alegeți un format">
+    Fiecare opțiune spune pentru ce este cea mai bună. Revizuiți numele fișierului înainte de a selecta un format.
+  </Step>
+  <Step title="Verificați numele fișierului">
+    Câmpul **Nume de fișier** arată numele pe care îl vor vedea recrutorii. Schimbați-l dacă doriți; extensia este adăugată pentru dumneavoastră. Caracterele pe care computerele nu le permit în numele de fișiere, cum ar fi `/` sau `:`, sunt eliminate pe măsură ce scrieți.
+  </Step>
+  <Step title="Descărcați">
+    Selectați **PDF**, **Word**, **OpenDocument**, **Markdown** sau **JSON** pentru a descărca acel format. Un mesaj confirmă numele fișierului odată ce este salvat.
+  </Step>
+</Steps>
+
+Câteva lucruri pe care le puteți vedea în acest meniu:
+
+- **Verificare are _n_ lucruri de revizuit. Puteți descărca în continuare.** Modul Verificare a găsit probleme în CV-ul dumneavoastră. Ele nu blochează niciodată o descărcare; selectați **Revizuiți** pentru a le vedea mai întâi.
+- **Descărcați și scrisoarea de intenție pentru _companie_** apare când acest CV aparține unei candidaturi la un loc de muncă ce are o scrisoare de intenție. Bifați-l pentru a obține ambele fișiere dintr-odată, în același format.
+- Dacă un fișier Word, OpenDocument, Markdown sau JSON nu poate fi creat, un mesaj spune acest lucru. Selectați **Încercați din nou** sau **Descărcați PDF în schimb**.
+
+## Ce conține fiecare fișier
+
+Evidențierile de text și fundalurile codului inline apar în previzualizarea paginii și în fișierele PDF, Word și OpenDocument.
+JSON le păstrează formatarea originală pentru reimport. Markdown păstrează textul fără culori de fundal.
+
+- **PDF** păstrează șablonul, fonturile, culorile, aranjarea și întreruperile de pagină. Secțiunile și intrările ascunse sunt lăsate afară.
+- **Word** păstrează conținutul, titlurile și listele dumneavoastră într-un document editabil. Detaliile vizuale precum coloanele, culorile și pictogramele sunt simplificate, fotografia dumneavoastră nu este inclusă, iar conținutul ascuns este lăsat afară. Intrările urmează setarea dumneavoastră **Ordinea rândurilor**, dar nu aranjările sau accentele antetelor; consultați [Schimbarea aspectului intrărilor](/ro/guides/changing-how-entries-look).
+- **OpenDocument** păstrează conținutul dumneavoastră într-un document editabil, simplificat, salvat ca standardul deschis `.odt` pentru LibreOffice, OpenOffice și alte editoare open-source. Urmează **Ordinea rândurilor** fără aranjările sau accentele antetelor intrărilor. Fotografia dumneavoastră nu este inclusă.
+- **Markdown** păstrează titlurile, listele, linkurile, textul îngroșat și cursiv. Lasă afară conținutul ascuns și tot designul vizual.
+- **JSON** păstrează totul: fiecare secțiune și intrare, inclusiv cele ascunse, setările dumneavoastră de design și notele private. Pentru a-l restaura, selectați **Importați** în Documente și alegeți fișierul. Importul creează un CV nou; nu suprascrie unul.
+
+<Warning>
+  Un fișier JSON include notele dumneavoastră private și intrările ascunse. Tratați-l ca o copie de rezervă pentru
+  dumneavoastră, nu ca un fișier de trimis angajatorilor.
+</Warning>
+
+## Imprimați CV-ul
+
+<Steps>
+  <Step title="Deschideți meniul de descărcare">În bara editorului, selectați săgeata de lângă **Descarcă PDF-ul**.</Step>
+  <Step title="Selectați Imprimare">
+    Selectați **Imprimare**. Agent4Jobs Resume pregătește același PDF pe care l-ați descărca și deschide dialogul de
+    imprimare al browserului. Dacă browserul blochează acest lucru, PDF-ul se deschide într-o filă nouă, ca să-l puteți
+    imprima de acolo.
+  </Step>
+</Steps>
+
+<Frame caption="Alegeți un format sau imprimați din meniul de descărcare">
+  <img
+    src="/images/guides/exporting-your-resume/document-menu-print.webp"
+    alt="Meniu de descărcare cu Nume de fișier, PDF, Word, OpenDocument, Markdown, JSON și Imprimare"
+  />
+</Frame>
+
+Imprimarea folosește PDF-ul, astfel încât tipărirea corespunde fișierului pe care îl primesc recrutorii.
+
+## Descărcări de către vizitatori
+
+Dacă CV-ul dumneavoastră are un link public, vizitatorii pot descărca PDF-ul de pe pagina publică, cu excepția cazului în care dezactivați **Vizitatorii pot descărca PDF-ul**. Ei pot descărca și un fișier Word editabil dacă activați **Vizitatorii pot descărca Word**, care este dezactivat în mod implicit. Aceste descărcări apar în statisticile dumneavoastră. Consultați [Distribuirea CV-ului ca pagină web](/ro/guides/sharing-your-resume-publicly).
+
+Fișierele publice PDF și Word urmează setările de confidențialitate a contactelor ale paginii web. Exporturile dumneavoastră proprii din editor vă păstrează datele de contact, așa că verificați fișierul înainte de a-l trimite. Ca proprietar autentificat, puteți descărca propriul PDF fără a introduce parola linkului public, chiar și când descărcările vizitatorilor sunt dezactivate.
+
+## Exportați din aplicația nativă
+
+Selectați **Descarcă** în editor pentru a deschide **Descărcare și istoric**, apoi alegeți **Formatul fișierului** și revizuiți **Nume de fișier**.
+Pentru PDF, selectați **Distribuiți PDF**; foaia de distribuire a sistemului vă permite să trimiteți fișierul sau să-l salvați la un furnizor de stocare. Celelalte
+formate și scrisorile de intenție legate necesită o conexiune. Un PDF local poate fi creat offline dacă fonturile și imaginile lui sunt
+deja în cache. **Distribuie** este un mod separat al editorului pentru publicarea unei pagini web.
+
+<Note>
+  Pe site-ul web, **Descarcă PDF-ul**, **Distribuie** și scurtăturile lor sunt indisponibile cât timp sunteți offline.
+  Ele revin când revine conexiunea dumneavoastră. Exportul PDF local al aplicației native are suportul offline descris
+  mai sus.
+</Note>
+
+## Ghiduri conexe
+
+- [Exportarea unui CV în Markdown](/ro/guides/exporting-resume-to-markdown): cum arată fișierul Markdown și unde este util.
+- [Scrierea unei scrisori de intenție](/ro/guides/writing-a-cover-letter): scrisorile au propriul meniu de descărcare pe site-ul web.
+- [Potrivirea conținutului pe o pagină](/ro/guides/fitting-content-on-a-page): ordonați întreruperile de pagină înainte de a descărca.
+- [Exportarea datelor dumneavoastră](/ro/guides/exporting-your-data): descărcați totul din cont dintr-odată.
+- [Importarea CV-urilor](/ro/guides/importing-resumes): aduceți o copie de rezervă JSON înapoi în Agent4Jobs Resume.

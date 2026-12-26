@@ -1,0 +1,128 @@
+---
+title: "Auto-găzduire pe Hostinger"
+description: "Implementează Agent4Jobs Resume pe un VPS Hostinger cu un clic, apoi adaugă e-mail, propriul domeniu și limite de înregistrare."
+---
+
+Hostinger oferă un șablon Agent4Jobs Resume gata făcut pe planurile sale VPS. Configurează containerele Docker,
+baza de date, stocarea fișierelor și HTTPS pentru tine, astfel încât să obții propriul server Agent4Jobs Resume fără să scrii un fișier Compose.
+Planurile cu șablonul încep de la 6,49 $/lună.
+
+<a href="https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857">
+  <img src="https://assets.hostinger.com/vps/deploy.svg" alt="Implementează pe Hostinger" width="148" height="32" />
+</a>
+
+<Note>
+  Hostinger sponsorizează Agent4Jobs Resume, iar linkurile Hostinger de pe această pagină sunt linkuri de partener. Hostinger construiește și
+  întreține șablonul. Dacă preferi să configurezi totul tu însuți, urmează [Auto-găzduire cu
+  Docker](/ro/self-hosting/docker); rulează aceeași aplicație.
+</Note>
+
+## Ce configurează șablonul
+
+Șablonul implementează un proiect Docker Compose cu cinci containere:
+
+| Container            | Scop                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| Agent4Jobs Resume      | Aplicația, din imaginea `amruthpillai/reactive-resume:latest`.                             |
+| PostgreSQL 16        | Stochează conturi, CV-uri, scrisori de intenție și candidaturi.                                  |
+| SeaweedFS            | Stocare compatibilă S3 pentru fotografiile și fișierele încărcate.                                     |
+| Configurarea bucketului         | O sarcină unică ce creează bucketul de stocare, apoi iese.                                 |
+| Browserless (Chrome) | Un browser headless. Agent4Jobs Resume v6 randează singur PDF-urile și nu folosește acest container. |
+
+Baza de date și stocarea rulează pe VPS-ul tău lângă aplicație, nu ca servicii gestionate separate. Redis nu este inclus; un
+singur container de aplicație nu are nevoie de el. Vezi [Cum se potrivesc piesele](/ro/self-hosting/docker#cum-se-potrivesc-piesele) pentru ce face fiecare
+serviciu.
+
+Secretele și alte setări necesare sunt generate pentru tine când proiectul este creat. Aplicația este servită la o
+adresă precum `https://<project>.srvXXXX.hstgr.cloud`, cu un certificat HTTPS de la Let's Encrypt configurat de un proxy Traefik
+pe VPS.
+
+## Implementează
+
+<Steps>
+  <Step title="Alege un plan">
+    Deschide [șablonul Agent4Jobs Resume pe
+    Hostinger](https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857), alege un plan VPS și încheie
+    plata.
+  </Step>
+  <Step title="Lasă Hostinger să configureze serverul">
+    Hostinger creează VPS-ul, instalează Docker și pornește proiectul Agent4Jobs Resume. Prima pornire aplică și
+    migrările bazei de date, așa că acordă-i câteva minute.
+  </Step>
+  <Step title="Deschide-ți instanța">
+    Deschide proiectul în Docker Manager al Hostinger și selectează adresa sa (`https://<project>.srvXXXX.hstgr.cloud`).
+  </Step>
+  <Step title="Creează-ți contul">
+    Înregistrează-te cu adresa ta de e-mail; vezi [Crearea unui cont](/ro/guides/creating-an-account). Ești autentificat
+    imediat. Până adaugi setările SMTP, e-mailurile de verificare nu sunt trimise și adresa rămâne neverificată; linkul nu este
+    niciodată înregistrat în jurnal.
+  </Step>
+</Steps>
+
+## Încheie configurarea
+
+Șablonul lasă câteva lucruri pe care să le configurezi. Fiecare este o variabilă de mediu pe containerul Agent4Jobs Resume.
+Schimbă-le în setările proiectului din Docker Manager sau prin SSH, editând fișierul Compose al proiectului
+și rulând `docker compose up -d` în folderul său. Aplicația repornește cu noile valori.
+
+- **Păstreaz-o privată.** După ce propriul tău cont există, setează `FLAG_DISABLE_SIGNUPS="true"`. Nimeni altcineva nu se poate înregistra;
+  conturile existente continuă să funcționeze.
+- **Trimite e-mailuri reale.** Adaugă setările `SMTP_*` din [referință](/ro/self-hosting/environment-variables#e-mail), astfel încât
+  e-mailurile de verificare și de resetare a parolei să ajungă în căsuța ta poștală.
+- **Folosește propriul domeniu.** Îndreaptă o înregistrare DNS pentru domeniu către VPS-ul tău, adaugă domeniul la setările de proxy ale proiectului
+  și setează `APP_URL` la noua adresă `https://`.
+- **Autentifică-te cu Google, GitHub sau SSO.** Adaugă setările furnizorului din [Autentificare unică (SSO)](/ro/self-hosting/sso).
+- **Activează căutarea de joburi și AI.** Conectează servicii partajate Firecrawl și AI sau lasă utilizatorii să-și salveze propriile chei AI. Vezi
+  [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai).
+
+<Warning>
+  `APP_URL` trebuie să corespundă exact adresei din bara de adrese a browserului, inclusiv `https://`. Dacă nu o face, redirecționările de autentificare
+  merg în locul greșit și cookie-urile de sesiune nu rămân.
+</Warning>
+
+## Actualizează-ți instanța
+
+Șablonul rulează imaginea `latest`, care urmărește cea mai nouă versiune Agent4Jobs Resume. Hostinger nu actualizează un
+proiect după ce este implementat, așa că preluarea unei versiuni noi depinde de tine:
+
+<Steps>
+  <Step title="Fă mai întâi o copie de siguranță">
+    Fă o copie de siguranță a bazei de date și a încărcărilor înainte de fiecare actualizare. Vezi [Fă o copie de siguranță a datelor tale](#fă-o-copie-de-siguranță-a-datelor-tale).
+  </Step>
+  <Step title="Preia noua imagine și recreează aplicația">
+    Reimplementează proiectul din Docker Manager sau, prin SSH, rulează aceasta în folderul proiectului:
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    ```
+
+    Noua versiune își aplică migrările bazei de date la pornire.
+
+  </Step>
+</Steps>
+
+Actualizezi de la v5? Citește mai întâi [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6).
+
+## Fă o copie de siguranță a datelor tale
+
+Planurile VPS Hostinger includ copii de siguranță săptămânale ale întregului server. Pentru copii de siguranță pe care le poți restaura singure sau la
+altă gazdă, exportă baza de date și copiază încărcările așa cum este descris în [Fă o copie de siguranță a datelor
+tale](/ro/self-hosting/docker#fă-o-copie-de-siguranță-a-datelor-tale). Păstrează și o copie a secretelor generate: fără același
+`AUTH_SECRET`, o instanță restaurată deconectează pe toată lumea.
+
+## Depanare
+
+Verifică jurnalul containerului aplicației în Docker Manager sau rulează `docker compose logs` în folderul proiectului. Majoritatea problemelor,
+precum buclele de autentificare sau e-mailurile lipsă, sunt acoperite în [depanarea ghidului
+Docker](/ro/self-hosting/docker#depanare). `GET /api/health` la adresa ta raportează dacă aplicația poate
+ajunge la baza sa de date și stocare; vezi [Verifică endpointul de sănătate](/ro/self-hosting/docker#verifică-endpointul-de-sănătate).
+
+Pentru probleme cu VPS-ul însuși sau cu șablonul, contactează suportul Hostinger.
+
+## Pagini conexe
+
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): aceeași configurare, făcută manual.
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare setare, cu valori implicite.
+- [Autentificare unică (SSO)](/ro/self-hosting/sso): autentificare Google, GitHub și OpenID Connect.
+- [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai): Firecrawl, SearXNG și furnizori AI partajați sau personali.

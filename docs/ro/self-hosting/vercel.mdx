@@ -1,0 +1,201 @@
+---
+title: "Auto-găzduire pe Vercel"
+description: "Implementează Agent4Jobs Resume pe Vercel ca două servicii Vercel, cu PostgreSQL Neon, Blob Vercel privat și Redis Upstash aprovizionate de vrăjitor."
+---
+
+Acest ghid implementează Agent4Jobs Resume în propriul tău proiect Vercel cu vrăjitorul **Implementează cu Vercel**. Vrăjitorul conectează o bază de date, stocare de fișiere și Redis pentru tine; tu furnizezi două secrete. Folosește-l când dorești o implementare gestionată fără să rulezi servere. Dacă preferi să rulezi containere, vezi [Auto-găzduire cu Docker](/ro/self-hosting/docker). Ambele rulează aceeași aplicație și format de date.
+
+## Cum este așezată implementarea
+
+`vercel.json` al depozitului definește două [servicii Vercel](https://vercel.com/docs/services) într-un proiect:
+
+| Serviciu    | Sursă        | Ce face                                                                                                                                        |
+| ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `frontend` | `apps/web`    | Servește aplicația web construită (`apps/web/dist`) de pe CDN-ul Vercel.                                                                                       |
+| `backend`  | `apps/server` | Rulează serverul Hono într-o singură funcție Node.js (buget de 300 de secunde). Punctul său de intrare, `apps/server/vercel.mjs`, reexportă adaptorul pe care construcția îl emite. |
+
+Rescrierile de nivel superior decid ce serviciu răspunde unei cereri. Sunt verificate în ordine, iar prima potrivire câștigă:
+
+1. `/api/*`, `/uploads/*`, `/mcp`, `/.well-known/*` și `/index.html`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/schema.json` merg la `backend`.
+2. Orice altă cale al cărei ultim segment are o extensie de fișier (`/assets/app.js`, `/favicon.ico`) merge la `frontend`.
+3. Tot restul, inclusiv fiecare adresă de pagină precum `/dashboard` sau `/alex/resume`, merge la `backend`, care returnează carcasa HTML cu metadatele potrivite.
+
+Păstrează rescrierile înregistrate în `vercel.json`. Ele înlocuiesc o rezervă SPA, așa că nu adăuga una.
+
+Configurația programează și munca de carieră o dată pe minut. Aceasta necesită Vercel Pro sau Enterprise; implementările Hobby trebuie să schimbe programul cron la `0 0 * * *` înainte de implementare. Ticăiturile zilnice întârzie mementourile sensibile la timp și pregătirea. Vezi [limitele Cron Vercel](https://vercel.com/docs/cron-jobs/usage-and-pricing).
+
+## Înainte să începi
+
+Ai nevoie de:
+
+- Un cont Vercel și un cont GitHub.
+- Două secrete aleatorii independente, `AUTH_SECRET` și `ENCRYPTION_SECRET`. Generează fiecare separat:
+
+  ```bash
+  openssl rand -hex 32
+  ```
+
+  Păstrează ambele într-un manager de parole. Trebuie să rămână aceleași pe viața instalării: `AUTH_SECRET` semnează sesiunile și tokenurile, iar `ENCRYPTION_SECRET` criptează cheile furnizorului AI pe care oamenii le salvează. Pierderea `ENCRYPTION_SECRET` face acele chei ilizibile.
+
+Vrăjitorul conectează trei servicii Vercel Marketplace:
+
+| Serviciu                   | Folosit pentru                                                                               |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| PostgreSQL Neon           | Datele aplicației                                                                       |
+| Blob Vercel (**privat**) | Fotografii, fișiere încărcate și atașamente ale asistentului                                    |
+| Redis Upstash             | Limite partajate de rată, actualizări live ale documentelor și răspunsuri ale asistentului care supraviețuiesc unei reîncărcări |
+
+Cotele și utilizarea permisă depind de planurile tale Vercel, Neon și Upstash. Verifică [limitele funcțiilor Vercel](https://vercel.com/docs/functions/limitations), [Neon](https://vercel.com/marketplace/neon) și [Upstash](https://vercel.com/marketplace/upstash/upstash-kv) înainte să alegi un plan și oprește trecerile automate plătite la planuri superioare dacă dorești să rămâi în interiorul unei alocații gratuite.
+
+<Note>
+  Asistentul oprește lucrul la un răspuns după patru minute. Aceasta păstrează răspunsul, plus salvarea și curățarea, în interiorul
+  limitei de cinci minute a funcției Vercel Hobby. Limita se aplică fiecărui mesaj, nu întregii conversații, iar
+  Docker folosește aceeași limită.
+</Note>
+
+## Implementează
+
+<Steps>
+  <Step title="Pornește vrăjitorul">
+    Selectează butonul:
+
+    [![Implementează cu Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Freactive-resume%2Freactive-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fagent4jobs.mintlify.site%2Fro%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
+
+  </Step>
+
+<Step title="Alege domeniul Git">
+  Pe Hobby, selectează **contul tău personal GitHub**. Depozitele private deținute de o organizație GitHub au nevoie de Vercel
+  Pro.
+</Step>
+
+<Step title="Conectează serviciile">
+  Aprobă Neon, Upstash și Blob. Setează accesul Blob la **privat**. Alege regiuni apropiate una de alta și de regiunea funcției
+  (`iad1` implicit).
+</Step>
+
+<Step title="Introdu secretele">Lipește `AUTH_SECRET` și `ENCRYPTION_SECRET`.</Step>
+
+  <Step title="Implementează">
+    Setează **Presetarea cadrului** la **Servicii**. Păstrează rădăcina proiectului la rădăcina depozitului și păstrează `vercel.json` înregistrat. Nu selecta subdirectorul `apps/web`.
+
+    Construcția `backend` compilează ambele aplicații, apoi rulează `apps/server/dist/prepare-deployment.mjs`, care verifică configurația și aplică migrările bazei de date înainte ca implementarea să devină live. Nu rulezi tu însuți migrările.
+
+  </Step>
+</Steps>
+
+<Warning>
+  Nu lipi `.env.example` al Docker în Vercel. URL-urile sale locale și setările S3 selectează serviciile greșite, iar
+  construcția refuză orice stocare alta decât Blob.
+</Warning>
+
+## Verifică implementarea
+
+1. Deschide `https://<your-project>.vercel.app/api/health`. `database`, `storage` și `redis` ar trebui să raporteze fiecare `"status": "healthy"`, iar `version` arată versiunea pe care ai implementat-o. O bază de date Neon adormită poate eșua prima verificare; reîncearcă o dată.
+2. Deschide domeniul de producție și creează un cont.
+3. Opțional: pentru a folosi funcțiile AI, fiecare persoană își adaugă propriul furnizor sub **Setări → AI**.
+4. Opțional: configurează SMTP pentru e-mailurile de verificare și de resetare a parolei. Fără SMTP, niciun e-mail nu este trimis; jurnalele funcției arată doar destinatarul și subiectul fiecărui e-mail.
+5. Opțional: adaugă Google, GitHub, LinkedIn sau propriul tău furnizor de identitate. Vezi [Autentificare unică (SSO)](/ro/self-hosting/sso) pentru URL-urile de apel invers.
+
+## Munca de carieră programată
+
+Setează un `CRON_SECRET` aleatoriu separat (cel puțin 16 caractere) în mediul **Producție** și reimplementează. Generează-l cu `openssl rand -hex 32`. Vercel Cron trimite automat `GET /api/career/run` cu `Authorization: Bearer <CRON_SECRET>`; nu este necesar niciun serviciu cron separat. Fără acest token, programarea este indisponibilă, iar rulătorul HTTP este închis. Cron rulează pe implementările de producție.
+
+Utilizatorii își activează propriile căutări, sarcini de pregătire și mementouri. Verifică un memento scadent după implementare; vezi [programarea carierei](/ro/contributing/career-platform#operează-munca-programată) pentru limitele de livrare și reîncercare.
+
+## Folosește un domeniu personalizat
+
+1. Adaugă domeniul la proiectul Vercel.
+2. Setează `APP_URL` la originea completă, de exemplu `https://resume.example.com`.
+3. Actualizează URL-ul de apel invers al fiecărui furnizor OAuth pe care l-ai configurat.
+4. Reimplementează.
+
+Schimbarea domeniului nu mută fișierele stocate. Ele rămân sub același `DEPLOYMENT_NAMESPACE`.
+
+## Actualizează implementarea
+
+Reimplementează același proiect, de exemplu sincronizându-ți forkul. Păstrează serviciile și secretele sale conectate neschimbate.
+
+- Migrările rulează în pasul de construcție, niciodată în funcția de execuție. Un blocaj consultativ al bazei de date serializează implementările concurente.
+- Revenirea la o implementare mai veche nu revine schema bazei de date. Restaurează o copie de siguranță a bazei de date sau urmează notele de revenire din ghidul de actualizare al versiunii.
+
+<Warning>
+  Proiectele create înainte ca Agent4Jobs Resume să folosească serviciile Vercel (v5.3 și mai vechi) trebuie să comute înainte să implementeze v6.
+  Deschide **Setări → Construcție și implementare**, setează **Presetarea cadrului** la **Servicii**, salvează, apoi reimplementează. Vercel
+  construiește configurația `services` doar cu această presetare. Citește [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6)
+  înainte să reimplementezi.
+</Warning>
+
+## Implementări de previzualizare
+
+Construcțiile de previzualizare refuză să ruleze migrări implicit, astfel încât codul de previzualizare de neîncredere să nu poată schimba baza ta de date de producție. Construcția eșuează cu „Preview deployment needs an isolated database” până când optezi.
+
+Pentru a activa previzualizările:
+
+1. Conectează resurse separate Neon, Upstash și Blob la mediul **Previzualizare**.
+2. Setează `ALLOW_PREVIEW_MIGRATIONS=true` doar pentru **Previzualizare**.
+
+Un spațiu de nume de stocare nu izolează rândurile bazei de date. Nu conecta niciodată baza de date de producție la mediul de previzualizare.
+
+## Fă o copie de siguranță a datelor tale
+
+Fă o copie de siguranță a bazei de date Neon și a stocării Blob. Stochează `AUTH_SECRET` și `ENCRYPTION_SECRET` separat de acele copii de siguranță.
+
+Mutarea între Docker și Vercel nu copiază baza de date sau fișierele. Migrează-le pe amândouă tu însuți.
+
+## Construiește local
+
+O construcție locală Vercel aplică migrări, așa că ruleaz-o doar împotriva unei baze de date izolate.
+
+```bash
+vercel pull --environment production
+APP_URL=https://your-project.vercel.app vercel build --prod
+```
+
+Înlocuiește mai întâi valorile sensibile preluate cu unele doar locale. CLI-ul nu are niciun nume de gazdă de implementare înainte de publicare, așa că `APP_URL` este necesar aici; construcțiile cloud îl setează automat.
+
+## Variabile specifice Vercel
+
+Pe Vercel, serverul citește variabilele pe care integrările Marketplace le injectează. O variabilă pe care o setezi explicit câștigă întotdeauna în fața acestor rezerve. Pentru tot restul (SMTP, furnizori OAuth, indicatori de funcție), vezi [Variabile de mediu](/ro/self-hosting/environment-variables).
+
+| Variabilă                   | Necesar | Comportament pe Vercel                                                                                                                                                                                                      |
+| -------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_SECRET`              | Da      | Semnează sesiunile și tokenurile. Păstrează-l constant.                                                                                                                                                                            |
+| `ENCRYPTION_SECRET`        | Da      | Cel puțin 32 de caractere. Criptează cheile salvate ale furnizorului AI. Construcția eșuează fără el.                                                                                                                                    |
+| `APP_URL`                  | Nu       | Origine publică. Implicit domeniul de producție (`VERCEL_PROJECT_PRODUCTION_URL`) în Producție și domeniul implementării în Previzualizare. Setează-l pentru un domeniu personalizat.                                                   |
+| `DATABASE_URL`             | Injectat | Conexiune de execuție pusă în comun. Recurge la `POSTGRES_URL`.                                                                                                                                                                |
+| `DATABASE_MIGRATION_URL`   | Nu       | Conexiune directă pentru migrări. Recurge la `DATABASE_URL_UNPOOLED`, apoi `POSTGRES_URL_NON_POOLING`, apoi `DATABASE_URL`.                                                                                          |
+| `DATABASE_POOL_MAX`        | Nu       | Conexiuni maxime la baza de date per instanță de funcție. Implicit `10`.                                                                                                                                                       |
+| `REDIS_URL`                | Injectat | URL Redis TCP/TLS. Recurge la `KV_URL` al Upstash. Credențialele REST singure nu funcționează. Construcția eșuează fără Redis.                                                                                                  |
+| `STORAGE_BACKEND`          | Nu       | Se rezolvă la `blob` pe Vercel. Construcția eșuează cu orice altă valoare, așa că elimină orice variabile `S3_*`.                                                                                                                     |
+| `BLOB_READ_WRITE_TOKEN`    | Injectat | Furnizat de stocarea Blob conectată. `BLOB_STORE_ID` cu OIDC Vercel funcționează și el.                                                                                                                                      |
+| `DEPLOYMENT_NAMESPACE`     | Nu       | Prefix pentru obiectele Blob și cheile Redis. Implicit `production` sau URL-ul ramurii în Previzualizare. Păstrează-l constant odată ce fișierele există. Setează valori diferite dacă două instalări împărtășesc o stocare Blob sau o bază de date Redis. |
+| `ALLOW_PREVIEW_MIGRATIONS` | Nu       | Setează la `true` doar în Previzualizare, după ce conectezi resurse izolate de previzualizare.                                                                                                                                            |
+
+## Limite de încărcare
+
+Vercel limitează corpurile cererilor funcției la 4,5 MB. Aplicația web trimite cereri mai mari prin etapizare Blob privată, așa că limitele proprii ale aplicației se aplică în continuare:
+
+- Încărcări (fotografii și fișiere): 10 MB per fișier.
+- Atașamente ale asistentului: 25 MiB per fișier și 100 MiB per conversație.
+
+Obiectele Blob nu sunt niciodată publice. Serverul servește fotografiile publice și verifică el însuși accesul la fișierele private. Clienții API care trimit cereri RPC mari trebuie să urmeze protocolul [cererilor RPC mari](/ro/guides/large-rpc-requests). Corpurile cererilor REST (`/api/openapi`) și MCP rămân supuse limitei de 4,5 MB.
+
+## Depanare
+
+| Simptom                                                                 | Corectare                                                                                                                                |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Implementarea nu se construiește ca servicii                                | Setează **Presetarea cadrului** la **Servicii** sub **Setări → Construcție și implementare**, apoi reimplementează.                                 |
+| Construcția eșuează cu „Vercel requires private Blob storage”             | Conectează o stocare Blob privată și elimină orice variabile `S3_*` și orice valoare `STORAGE_BACKEND` alta decât `blob`.                    |
+| Construcția eșuează cu „Vercel requires Redis and ENCRYPTION_SECRET”      | Conectează Redis Upstash la mediu și setează `ENCRYPTION_SECRET`.                                                              |
+| O construcție de previzualizare refuză să migreze                                      | Conectează resurse izolate de previzualizare, apoi setează `ALLOW_PREVIEW_MIGRATIONS=true` pentru Previzualizare.                                          |
+| Paginile returnează 404 sau conținutul greșit                                   | Verifică dacă rădăcina proiectului este rădăcina depozitului și `vercel.json` este neschimbat. Nu adăuga o rescriere de rezervă SPA.              |
+| O încărcare mare returnează `413`                                            | Folosește aplicația web sau protocolul [cererilor RPC mari](/ro/guides/large-rpc-requests). Vercel Pro nu ridică limita corpului cererii. |
+| Răspunsurile asistentului nu se reiau după o reîncărcare sau **Oprește** nu funcționează | Verifică URL-ul TLS Upstash, cota Upstash rămasă și că fiecare mediu folosește `DEPLOYMENT_NAMESPACE` așteptat.       |
+| Autentificarea redirecționează la alt nume de gazdă                                   | Setează `APP_URL` la domeniul pe care îl folosești și reimplementează.                                                                                  |
+| Fișierele lipsesc după o schimbare de configurație                          | Restaurează `DEPLOYMENT_NAMESPACE` original și conexiunea Blob.                                                                   |
+
+## Pagini conexe
+
+- [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6): ce se schimbă când o instalare existentă trece la v6.
+- [Autentificare unică (SSO)](/ro/self-hosting/sso): autentifică-te prin propriul furnizor de identitate.
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare variabilă pe care serverul o citește.

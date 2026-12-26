@@ -1,0 +1,316 @@
+---
+title: "Utilizarea API-ului"
+description: "Creați o cheie API Agent4Jobs Resume, trimiteți cereri REST autentificate pentru a vă citi și edita CV-urile și revocați cheile de care nu mai aveți nevoie."
+---
+
+API-ul REST Agent4Jobs Resume permite scripturilor, extensiilor și automatizărilor dumneavoastră să vă citească și schimbe documentele și candidaturile. Vă autentificați cu o cheie API pe care o creați în Setări. Acest ghid vă conduce prin crearea unei chei, efectuarea primei cereri și revocarea cheii când ați terminat.
+
+## Înainte de a începe
+
+- Aveți nevoie de un cont Agent4Jobs Resume. Exemplele folosesc instanța găzduită la `https://agent4jobs.vercel.app`. Dacă găzduiți independent, înlocuiți-o cu propria adresă.
+- O cheie API acționează ca dumneavoastră, cu accesul pe care îl alegeți la crearea ei. O cheie **Numai citire** vă poate citi întregul cont; o cheie **Citire, scriere și ștergere** îl poate și schimba și șterge. Oricine are o cheie o poate folosi, așa că tratați-o ca pe o parolă.
+
+## Creați o cheie API
+
+<Steps>
+  <Step title="Deschideți setările pentru dezvoltatori">
+    Selectați numele dumneavoastră din partea de jos a barei laterale pentru a deschide **Setări**, apoi deschideți **Dezvoltator**. Puteți apăsa și <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> pe Windows și Linux) și tasta „API keys”.
+  </Step>
+  <Step title="Porniți o cheie nouă">
+    În secțiunea **Chei API**, selectați **Cheie nouă**.
+  </Step>
+  <Step title="Dați un nume cheii, alegeți accesul și expirarea ei">
+    Sub **Pentru ce este?**, introduceți un nume care vă amintește unde este folosită cheia, precum „Resume sync script”. Sub **Acces**, alegeți **Numai citire**, cu excepția cazului în care instrumentul trebuie să vă schimbe documentele; **Citire, scriere și ștergere** îi permite să le și schimbe și șteargă. Sub **Expiră**, alegeți **30 de zile**, **90 de zile** sau **Niciodată**, apoi selectați **Creează cheia**. Dacă v-ați conectat cu mai mult de o zi în urmă, vi se cere mai întâi să vă conectați din nou.
+
+    <Frame caption="Alegeți accesul și expirarea unei chei">
+      <img src="/images/guides/using-the-api/new-api-key-dialog.webp" alt="Dialogul Cheie API nouă cu Pentru ce este, Numai citire sau Citire, scriere și ștergere și alegeri de expirare" />
+    </Frame>
+
+  </Step>
+  <Step title="Copiați cheia">
+    Selectați **Copiază**, stocați cheia undeva sigur (un manager de parole sau stocarea secretelor implementării dumneavoastră), apoi selectați **Gata**. Cheile noi încep cu `rr_`, astfel încât scanerele de secrete pot observa una care se scurge într-un depozit. Trimiteți cheia în antetul `x-api-key`. Pentru un client MCP, **Copiază configurația MCP** copiază o intrare de server gata de lipit, cu adresa acestei instanțe și cheia în antetul ei.
+
+    <Frame caption="Copiați o cheie nouă o singură dată; valoarea exemplu ascunsă">
+      <img src="/images/guides/using-the-api/api-key-shown-once.webp" alt="Dialogul Cheie API nouă cu valoarea cheii unice ascunsă pentru exemplu, Copiază, un memento de a o trimite în antetul x-api-key, Copiază configurația MCP și Gata" />
+    </Frame>
+
+    <Warning>
+      Agent4Jobs Resume afișează cheia o singură dată. Dacă o pierdeți, revocați-o și creați una nouă.
+    </Warning>
+
+  </Step>
+</Steps>
+
+Cheile dumneavoastră sunt listate în tabelul **Chei API** cu accesul lor (**Numai citire** sau **Acces complet**), data creării fiecăreia, data ultimei utilizări și când expiră. Aplicația mobilă afișează aceleași detalii sub **Setări → Cont → Chei API**. Cheile expirate dispar din listă și încetează să funcționeze.
+
+<Frame caption="Cheile API se află în Dezvoltator">
+  <img
+    src="/images/guides/using-the-api/api-keys-section.webp"
+    alt="Chei API în setările pentru dezvoltatori cu două chei fictive și accesul și expirarea lor"
+  />
+</Frame>
+
+## Setări publice de partajare
+
+Controalele de partajare aparțin metadatelor CV-ului, în afara obiectului `data` al CV-ului:
+
+| Câmp                 | Semnificație                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPublic`            | Publică sau retrage pagina web. Publicarea unei pagini care nu era publică face CV-ul principal când contul nu are niciun CV principal și cererea nu setează `isPrimary`. |
+| `showDownloadButtons` | Permite vizitatorilor să descarce PDF-ul public. Proprietarul păstrează accesul de descărcare.                                                                                                          |
+| `allowWordDownload`   | Permite vizitatorilor să descarce fișierul Word public. Implicit `false`.                                                                                                                |
+| `showInSearchEngines` | Optează un CV publicat, neprotejat prin parolă, pentru indexarea în căutare. Implicit `false`.                                                                                            |
+| `hideContactDetails`  | Redactează câmpurile dedicate de contact din reprezentările publice. Implicit `false`.                                                                                                    |
+| `isPrimary`           | Selectează CV-ul contului pentru `/<username>` și domeniul său verificat. Numai un CV publicat poate deveni principal.                                                                   |
+
+Valorile `slug` noi sau schimbate trebuie să aibă 1–64 de caractere: litere latine a–z și cifre separate prin cratime unice.
+O valoare invalidă returnează `INVALID_SLUG` (HTTP 400). Citirile și actualizările care păstrează un slug moștenit neschimbat rămân
+acceptate. Redenumirile păstrează o adresă veche timp de 30 de zile.
+
+Un slug generat la creare după această modificare urmează numele CV-ului cât timp CV-ul nu a fost niciodată publicat: o
+redenumire sau noul titlu al unui CV gol îl mută, fără redirecționare, deoarece nimănui nu i-a fost trimis. Publicarea CV-ului
+sau setarea `slug` păstrează slugul de atunci încolo. Slugurile generate sar peste adresele de la care vechea adresă a altui CV încă
+redirecționează. Un titlu sau nume fără caractere scriibile (de exemplu text numai CJK sau numai emoji) păstrează
+adresa neutră `resume` sau următorul `resume-N` liber.
+
+Slugurile generate înainte de această modificare nu urmează niciodată numele. Redenumirea unui astfel de CV îi păstrează adresa.
+
+Operațiunile autentificate cu domenii personalizate se află sub `/api/openapi`: `GET /custom-domain`, `PUT /custom-domain` cu
+`{ "hostname": "resume.example.com" }`, `POST /custom-domain/verify` și `DELETE /custom-domain`.
+Starea include ținta DNS, numele/valoarea TXT de proprietate, starea verificării și ora ultimei verificări. Aceste rute
+returnează `PRECONDITION_FAILED` (HTTP 412) când operatorul nu a activat domeniile personalizate. Folosiți
+fila Referință API pentru schemele complete de cerere și răspuns și
+[Domenii de partajare](/ro/self-hosting/sharing-domains) pentru cerințele prealabile ale serverului.
+
+Citirile publice ale CV-ului, paginile și PDF-urile impun vizibilitatea și accesul prin parolă și omit conținutul ascuns și
+notele private. Proprietarul conectat este scutit de propria provocare publică de parolă. PDF-urile vizitatorilor impun și setarea de descărcare. Descărcarea fișierului și înregistrarea unei descărcări explicite a vizitatorului sunt operațiuni separate;
+obținerea unui PDF singură nu înregistrează un eveniment de descărcare.
+
+Linkurile de previzualizare generate de proprietar sunt o modalitate separată, temporară, de a revizui redarea publică înainte de publicare.
+Oricine deține acel link de previzualizare îl poate deschide în timpul duratei sale de 15 minute, așa că păstrați-l privat.
+
+## Faceți prima cerere
+
+API-ul REST se află sub `/api/openapi` pe instanța dumneavoastră. Trimiteți cheia în antetul `x-api-key`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Răspunsul este o matrice JSON a CV-urilor dumneavoastră, fără conținutul lor complet:
+
+```json
+[
+  {
+    "id": "01a0efa5-6529-745e-950a-521ef5b8afc7",
+    "name": "Game Developer Resume",
+    "slug": "game-developer-resume",
+    "tags": ["games"],
+    "isPublic": false,
+    "showDownloadButtons": true,
+    "isLocked": false,
+    "createdAt": "2026-09-30T00:09:49.101Z",
+    "updatedAt": "2026-09-30T00:09:49.101Z"
+  }
+]
+```
+
+Obțineți un CV cu datele sale complete, folosind un ID din listă:
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/01a0efa5-6529-745e-950a-521ef5b8afc7" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Pentru corpurile cererilor, trimiteți JSON cu `Content-Type: application/json`. De exemplu, creați un CV umplut cu conținut exemplu:
+
+```bash
+curl -X POST "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Product Designer Resume", "tags": ["design"], "withSampleData": true }'
+```
+
+Răspunsul este ID-ul noului CV ca șir JSON.
+
+<Tip>
+  Pentru a schimba câteva câmpuri într-un CV fără a trimite întregul document, folosiți [JSON Patch](/ro/guides/using-the-patch-api).
+</Tip>
+
+## Găsiți endpointul de care aveți nevoie
+
+Fiecare endpoint, cu parametrii, corpul cererii și răspunsurile sale, este listat în fila **Referință API** a acestor documente. Propria instanță servește și documentul OpenAPI lizibil de mașină la `/api/openapi/spec.json` (de exemplu `https://agent4jobs.vercel.app/api/openapi/spec.json`). Folosiți specificația din versiunea pe care o rulați când generați un client.
+
+| Zonă          | Căi                                   | Ce puteți face                                                                                                                                        |
+| ------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CV-uri       | `/resumes`, `/resumes/{id}`             | Listați, citiți, creați, importați, actualizați, patch-uiți, blocați, duplicați, mutați în Coș, setați o parolă de partajare, descărcați un PDF, citiți istoricul versiunilor și statisticile |
+| Scrisori de intenție | `/cover-letters`                        | Listați, citiți, creați, actualizați, duplicați, exportați și importați scrisori, restaurați versiuni, reîmprospătați designul lor dintr-un CV                                 |
+| Documente     | `/documents`                            | Lucrați între CV-uri și scrisori: redenumiți, etichetați, blocați, legați de o candidatură, mutați în Coș, restaurați sau ștergeți documente selectate, goliți Coșul           |
+| Candidaturi  | `/applications`                         | Urmăriți candidaturile: etape, note, interviuri, PDF-uri atașate, modificări în bloc, import, statistici                                                     |
+| AI            | `/ai-providers`, `/ai`, `/agent`        | Gestionați furnizorii AI, rulați instrumente AI precum importul CV-ului din PDF, lucrați cu conversațiile asistentului                                               |
+| Cont       | `/auth/account/export`, `/auth/account` | Exportați datele contului, ștergeți contul                                                                                                          |
+
+Fluxurile suplimentare ale aplicației au endpointuri REST:
+
+| Flux                                                                                | Endpoint                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Importuri PDF, JSON Resume, Agent4Jobs Resume v4/curent, LinkedIn                          | `POST /resumes/file-imports`                                                     |
+| Previzualizare import PDF fără salvare                                                       | `POST /resumes/file-previews`                                                    |
+| Exporturi PDF, Word, OpenDocument, Markdown și JSON                                      | `GET /resumes/{id}/exports/{format}`, `GET /cover-letters/{id}/exports/{format}` |
+| Redări PDF ale datelor CV-ului sau scrisorii de intenție pe care le trimiteți, salvate sau nu                       | `POST /resumes/pdf-renders`, `POST /cover-letters/pdf-renders`                   |
+| Verificări ale conținutului editorului și potrivirea termenilor locului de muncă                                             | `GET /resumes/{id}/checks`, `POST /resumes/{id}/job-matches`                     |
+| Verificator public al lizibilității PDF                                                          | `POST /pdf-checks`                                                               |
+| Încărcări și ștergere de fișiere                                                               | `POST /files`, `DELETE /files`                                                   |
+| Setări de integrare a căutării web și teste de conexiune                                    | `/integrations/web-access`                                                       |
+| Conectare, sesiuni, profil, parole, autentificare în doi factori, passkey-uri și chei API | `/api/auth/*` (în afara `/api/openapi`)                                           |
+
+Fluxurile de autentificare folosesc API-ul HTTP nativ al Better Auth și propriul contract de erori. Instanța dumneavoastră publică specificația lor la `/api/auth/open-api/generate-schema`; folosiți acea specificație pentru metodele de autentificare activate. Interacțiunile browserului precum zoomul, dialogurile de tipărire și anularea locală nu necesită endpointuri separate de server: folosiți modificările documentelor, versiunile și exporturile pentru fluxurile de date corespunzătoare.
+
+`GET /api/health` (în afara `/api/openapi`) raportează dacă instanța și baza ei de date și stocarea sunt sănătoase. Nu are nevoie de cheie.
+
+## Importuri și exporturi
+
+Importurile de fișiere acceptă un formular multipart. Formatul este unul dintre `PDF`, `REACTIVE_RESUME`, `REACTIVE_RESUME_V4`, `JSON_RESUME` sau `LINKEDIN`; dimensiunea maximă a fișierului este 10 MiB. Importurile PDF citesc stratul de text fără AI. Pentru a previzualiza un PDF fără a-l salva, trimiteți-l ca `file` la `POST /resumes/file-previews`. Răspunsul include `data`, `source.lines` și `source.links`. Cititorul verifică până la 30 de pagini. Dacă citește numai o parte a fișierului, `source.partial` este `true`, iar `data` este `null`. Un PDF fără linii lizibile returnează și el `null` pentru `data`. Parsarea PDF și Word asistată de AI rămâne disponibilă sub `/ai/pdf-parses` și `/ai/docx-parses`; salvați datele rezultate prin `/resumes/imports`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/file-imports" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -F "format=JSON_RESUME" -F "file=@resume.json"
+
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/RESUME_ID/exports/docx" \
+  -H "x-api-key: YOUR_API_KEY" -o resume.docx
+```
+
+Exporturile acceptă `pdf`, `docx`, `odt`, `md` sau `json` și returnează un fișier descărcabil. Ele impun proprietatea documentului. Redările PDF iau `data` CV-ului sau o `letter` de intenție (cu `words` opțional pentru a-i localiza saluturile) într-un corp JSON de cel mult 4 MiB, returnează PDF-ul și nu stochează nimic. Verificatorul public acceptă un `file` multipart (PDF, maximum 25 MB) și text opțional `jobDescription`. Nu stochează nimic, examinează cel mult 30 de pagini și raportează trunchierea sau verificările sărite. Parsarea are un termen de 45 de secunde. Limitele cererilor furnizorului de găzduire se aplică în continuare.
+
+## Paginare și actualizări parțiale
+
+Endpointurile de colecție acceptă `limit` (1–100) și `offset` (bazat pe zero). Pentru răspunsurile matrice existente, omiterea ambelor păstrează matricea completă pentru compatibilitate. Furnizarea numai a `offset` selectează o dimensiune a paginii de 20. Antetul `X-Total-Count` raportează totalul înainte de tăiere; răspunsurile paginate includ și `X-Limit` și `X-Offset`. Lista scrisorilor de intenție își păstrează răspunsul existent `{ items, total }` și paginarea implicită.
+
+Candidaturile expun și `GET /applications/summary` pentru vederile listă. Acceptă aceiași parametri `status`, `tags`, `limit` și `offset` ca `GET /applications`, dar returnează numai câmpuri ușoare de listă și activitate de etapă/interviu; descrierile locurilor de muncă, notele, cerințele, metadatele AI și câmpurile documentelor încărcate sunt omise. Folosiți `GET /applications/{id}` când aveți nevoie de detaliile complete ale unei candidaturi. Răspunsul inițial `/applications` rămâne neschimbat pentru integrările care au nevoie de obiectul complet al candidaturii.
+
+Setați `includeInitialDetails` (0–6) pentru a atașa obiecte `initialDetail` complete pentru primele câteva candidaturi în ordinea implicită a listelor web și mobilă. O valoare N include uniunea primelor N rânduri ale fiecărui client, astfel încât cel mult 2N rânduri primesc detalii complete; candidaturile închise sunt excluse cu excepția cazului în care sunt selectate explicit cu `status`. Omiteți parametrul pentru a păstra răspunsul complet ușor.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \
+  -H "x-api-key: YOUR_API_KEY" -i
+```
+
+Folosiți `PATCH` pentru actualizări parțiale ale candidaturilor, interviurilor, intrărilor cronologiei și scrisorilor de intenție. Conținutul CV-ului folosește JSON Patch la `/resumes/{id}`; metadatele folosesc `PATCH /resumes/{id}/metadata`. Căile orientate pe resurse precum `/resumes/{id}/copies` și `/documents/{type}/{id}/trash` sunt preferate pentru integrările noi. Rutele existente bazate pe verbe, rutele parțiale `PUT`, formele răspunsurilor și valorile enum rămân acceptate.
+
+Schițele scrisorilor de intenție ale candidaturilor la `POST /applications/{id}/ai/message-drafts` păstrează `text` și `coverLetterId` și adaugă `reviewRequired: true`, `aiOperationIds` înregistrate și `aiUsage`. Corpul noii scrisori legate rămâne gol: arătați textul pentru aprobare înainte de a-l salva cu `PATCH /cover-letters/{coverLetterId}`, `expectedRevision` curent al scrisorii și acele ID-uri de operațiune. Convertiți textul simplu aprobat în paragrafe HTML escapate pentru `content`. Nu tratați ID-ul returnat ca acceptare a textului generat. Modul de urmărire returnează în continuare text fără a crea sau trimite o scrisoare.
+
+`POST /applications/{id}/ai/tailored-resumes` păstrează `resumeId` și `name`, dar conținutul generat este acum în așteptarea revizuirii. Creează o copie privată neschimbată folosind regulile normale de copiere pentru loc de muncă, apoi apelează asistentul existent cu CV-ul și anunțul, fără note private, Cunoștințe sau acces web. `reviewRequired: true` identifică acea limită. `conversation` conține propunerile canonice în așteptare sau întrebările de clarificare și referințele lor inițiale de model/cerere. Deschideți `/builder/{resumeId}?assistant={conversation.thread.id}` pentru a le revizui în aplicație sau folosiți patch-ul păzit existent al CV-ului și chitanțele propunerilor după aprobare explicită. Candidaturile salvate se pot lega de copie; legăturile documentelor trimise sunt păstrate. Un răspuns eșuat returnează `generationStatus: "interrupted"` cu copia neschimbată și orice conversație disponibilă. O cerere anulată poate lăsa și ea acea copie în Documente. Citiți înainte de a reîncerca; repetarea acestei operațiuni poate crea altă copie. Crearea sau acceptarea unei propuneri nu trimite niciodată o candidatură.
+
+## Reîncercări
+
+Operațiunile care schimbă starea nu implementează `Idempotency-Key`. Tratați mutațiile ca nesigure de reîncercat automat, inclusiv cererile care au expirat: modificarea s-ar putea să se fi întâmplat deja. Citiți resursa curentă înainte de a decide dacă repetați o scriere. Repetarea operațiunilor de creare, copiere, import sau AI poate crea duplicate sau atrage taxe ale furnizorului.
+
+Două creări iau un `newId` opțional, un UUID pe care îl alegeți: crearea unei candidaturi și copierea unui CV pentru un loc de muncă. Repetarea aceleiași cereri cu același `newId` returnează ce a salvat prima, fără a o salva din nou. Același `newId` cu o cerere diferită, unul deja folosit de un CV sau o candidatură, sau unul a cărui copie sau loc de muncă a fost șters între timp sau mutat în Coș returnează `409` (`CONFLICT`) și nu schimbă nimic.
+
+Mutările în bloc `PATCH /applications` iau `expectedStages` opțional: etapa fiecărei candidaturi și ID-ul ultimei ei schimbări de etapă, când ați ales mutarea. O candidatură care s-a schimbat între timp este lăsată cum este. Răspunsul listează etapa fiecărei candidaturi mutate așa cum a fost salvată, cu ultima ei schimbare de etapă, de trimis ca etapă așteptată a unei mutări ulterioare. Marcarea unei candidaturi ca aplicată (`POST /career/workspace/{applicationId}/submit`) și aplicarea modificărilor unui mesaj (`POST /career/saved/{id}/apply`) răspund la fel, cu `stages`. Când `expectedStages` poartă un ID de schimbare de etapă, culoarul nu este comparat: o mutare numai de culoar adaugă o schimbare de etapă, iar mutarea candidaturilor unei etape eliminate la înlocuirea ei nu este o mutare.
+
+## Metode de autentificare
+
+API-ul acceptă trei tipuri de date de autentificare:
+
+1. `x-api-key: <key>`: o cheie API din Setări. Folosiți-o pentru scripturi și servere.
+2. `Authorization: Bearer <token>`: un token de acces OAuth, pe care clienții MCP îl obțin când îi conectați cu OAuth. Vedeți [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server).
+3. Cookie-ul de sesiune al unui browser conectat.
+
+Clienții OAuth trebuie să trimită `resource=<instance origin>` (de exemplu `resource=https://agent4jobs.vercel.app`) la cererile de autorizare, schimb de token și reîmprospătare. Descoperiți resursa exactă la `/.well-known/oauth-protected-resource`. Autorizarea fără `resource` este refuzată cu `invalid_target` înainte de conectare. Eroarea merge la adresa de redirecționare a clientului când clientul este activat și adresa se potrivește exact cu înregistrarea sa; altfel serverul răspunde direct `400`. Conturile oaspete trebuie să creeze un cont înainte de conectare.
+
+Trimiteți o singură dată de autentificare. Când sunt prezente mai multe, serverul încearcă cheia API, tokenul bearer, apoi cookie-ul de sesiune, folosind prima dată de autentificare validă. Cererile autentificate prin cookie cu un `Origin` străin sau metadate de preluare cross-site sunt respinse; cheile API explicite și tokenurile bearer nu se bazează pe cookie-urile browserului.
+
+Ștergerea contului (`DELETE /auth/account`) necesită o sesiune de browser; cheile API și tokenurile OAuth primesc `403 FORBIDDEN`. Ștergeți contul în **Setări → Cont**.
+
+O cerere privată fără date de autentificare valide primește `401` cu codul `UNAUTHORIZED`. Operațiunile publice sunt marcate cu `security: []` în specificația OpenAPI. CV-urile publice impun în continuare vizibilitatea, starea în coș și parolele de partajare și redactează datele private.
+
+Înlocuirea sau eliminarea unui atașament PDF existent al candidaturii necesită `api:delete` pe lângă `api:write`. Integrările numai-scriere pot atașa primul fișier, dar nu pot șterge unul anterior înlocuindu-l.
+
+Răspunsurile de date REST folosesc `Cache-Control: no-store`. Imaginile de profil încărcate sunt publice; alte fișiere încărcate necesită datele de autentificare ale proprietarului, inclusiv cererile condiționate de descărcare. Atașamentele asistentului nu sunt expuse prin URL-ul încărcărilor. URL-urile de fișiere necunoscute și neautorizate returnează `404`.
+
+## Limite
+
+| Limită                                                                                           | Valoare                                                         |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Cereri pe cheie API                                                                            | 1.000 pe oră                                                |
+| Modificări ale unui CV, document sau candidatură (creare, actualizare, patch, blocare, duplicare, ștergere) | 300 pe minut                                                |
+| Descărcări PDF ale unui CV (`GET /resumes/{id}/pdf`)                                           | 5 pe minut                                                  |
+| Descărcări PDF pentru toate CV-urile dumneavoastră                                                           | 30 pe minut                                                 |
+| Redări PDF pe cont (`/resumes/pdf-renders`, `/cover-letters/pdf-renders`)                  | 60 pe minut                                                 |
+| Verificări publice PDF pe adresă de client                                                            | 5 pe minut                                                  |
+| Dimensiunea corpului cererii REST (înainte de limitele specifice endpointului)                                        | 40 MiB                                                        |
+| Cereri AI pe cont (transcrierea vocală și vorbirea contează separat)                       | 20 pe minut                                                 |
+| Dimensiunea corpului cererii pe instalările Vercel                                                       | 4,5 MB (vedeți [Cereri RPC mari](/ro/guides/large-rpc-requests)) |
+
+Limitele procedurilor se aplică în producție. Când atingeți o limită, API-ul răspunde cu `429`. Pe o instalare găzduită independent, `FLAG_DISABLE_API_RATE_LIMIT` dezactivează limita pe cheie împreună cu limitele de conectare; limitele procedurilor se dezactivează și ele (vedeți [Variabile de mediu](/ro/self-hosting/environment-variables)).
+
+## Erori
+
+Erorile revin ca JSON cu un `code` lizibil de mașină, `status` HTTP și un `message`. Erorile de validare includ și câmpurile eșuate în `data.issues`.
+
+```json
+{ "defined": false, "code": "NOT_FOUND", "status": 404, "message": "Not Found" }
+```
+
+Ramificați pe `code` mai degrabă decât pe textul mesajului. Intrarea invalidă folosește `400`, autentificarea lipsă `401`, acțiunile interzise `403`, resursele lipsă sau inaccesibile `404`, conflictele `409`, cererile supradimensionate `413`, limitele de rată `429`, iar eșecurile neașteptate `500`. Eșecurile neașteptate nu expun detaliile interne ale excepțiilor.
+
+## Revocați o cheie
+
+<Steps>
+  <Step title="Găsiți cheia">
+    Deschideți **Setări**, apoi **Dezvoltator**. În tabelul **Chei API**, găsiți cheia pe care doriți să o opriți.
+  </Step>
+  <Step title="Revocați-o">
+    Selectați **Revocă**. Cheia încetează să funcționeze imediat, iar un mesaj confirmă ce cheie ați revocat.
+
+    <Frame caption="Revocați o cheie de care nu mai aveți nevoie">
+      <img src="/images/guides/using-the-api/revoke-key-undo-toast.webp" alt="Mesaj de revocare a cheii API cu Anulează pentru cheia fictivă Resume sync script, cu altă cheie încă listată în setările curente cu navigare independentă Profil" />
+    </Frame>
+
+  </Step>
+  <Step title="Anulați dacă ați revocat cheia greșită">
+    Selectați **Anulează** în mesaj pentru a reporni cheia. Când mesajul se închide, cheia este ștearsă definitiv.
+  </Step>
+</Steps>
+
+## Endpointul RPC
+
+Aplicația web vorbește cu serverul prin oRPC la `/api/rpc`, folosind aceleași proceduri, autorizare și validare ca API-ul REST. Folosește formatul propriu de fir al oRPC, iar numele procedurilor sale urmează codul sursă al aplicației mai degrabă decât un contract publicat. Pentru integrări, folosiți API-ul REST sub `/api/openapi`, care are o specificație documentată, generată.
+
+## Modificări față de v5
+
+Dacă ați construit față de API-ul v5, verificați aceste modificări:
+
+- **Date structurate.** Elementele datate au un obiect `dates` (`start`, `end`, `present`). Câmpurile text `period` și `date` sunt încă returnate, dar serverul le rescrie din `dates` la fiecare salvare, astfel încât scrierea numai a textului nu are efect. Vedeți [Utilizarea API-ului patch](/ro/guides/using-the-patch-api#date).
+- **Scrisorile de intenție sunt propriile documente.** CV-urile nu mai conțin scrisori de intenție. Folosiți endpointurile `/cover-letters`. Dacă trimiteți un CV care conține încă o secțiune de scrisoare de intenție (de exemplu un export vechi), serverul salvează fiecare scrisoare ca scrisoare de intenție separată și elimină secțiunea din CV.
+- **Legătura candidaturii.** `GET /resumes/{id}` include `applicationId` pentru un CV adaptat. Coșul și denumirea automată rămân gestionate prin API-ul documentelor.
+- **Niciun PDF al scrisorii de intenție din CV-uri.** `GET /resumes/{id}/pdf` acceptă numai `target=resume` (sau nicio țintă). Linkurile vechi semnate de descărcare care cer o scrisoare de intenție returnează `404`.
+- **Ștergerea mută în Coș.** `DELETE /resumes/{id}` și `DELETE /cover-letters/{id}` mută documentul în Coș timp de 30 de zile. Folosiți endpointurile `/documents/restore` și `/documents/purge` pentru a-l readuce sau șterge imediat.
+- **Etapele candidaturii.** Etapa `rejected` și indicatorul `archived` au dispărut. Închideți o candidatură cu etapa `closed` și un `closedReason` (`not-selected`, `withdrew`, `accepted-other` sau `no-response`).
+- **Versiunile CV-ului.** Versiunile au un `kind` și un `name` opțional în loc de o etichetă text liber.
+
+Cei care găzduiesc independent și actualizează o instalare pot citi [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6).
+
+## Ghiduri conexe
+
+<CardGroup cols={2}>
+  <Card title="Utilizarea API-ului patch" href="/ro/guides/using-the-patch-api">
+    Schimbați câmpuri individuale ale unui CV cu JSON Patch.
+  </Card>
+  <Card title="Utilizarea serverului MCP" href="/ro/guides/using-the-mcp-server">
+    Permiteți clienților AI precum Claude sau Cursor să lucreze cu documentele dumneavoastră.
+  </Card>
+  <Card title="Schema JSON Agent4Jobs Resume" href="/ro/guides/json-resume-schema">
+    Structura datelor CV-ului, pentru validare și generare de cod.
+  </Card>
+  <Card title="Cereri RPC mari" href="/ro/guides/large-rpc-requests">
+    Cum ajung corpurile mari de cerere la instalările Vercel.
+  </Card>
+</CardGroup>
+
+Evenimentele de etapă pot include un `writeSequence` atribuit de server. Înregistrează ordinea scrierii independent de data editabilă `at`; evenimentele mai vechi îl pot omite. Răspunsurile `stages` ale trimiterii în carieră și aplicării mesajului recunosc numai etapa scrisă de acel apel. Repetările acceptate returnează o matrice goală, astfel încât nu pot recunoaște o mutare ulterioară de pe alt dispozitiv. Reîncărcați înainte de a face altă mutare după un răspuns pierdut.
+
+`POST /applications/{id}/ai/prepare` returnează o revizuire care conține propuneri canonice în așteptare ale asistentului, o schiță canonică nesalvată de scrisoare și schițe pentru până la cinci întrebări de formular lipite (2.000 de caractere fiecare). Aprobați prin scrierile păzite existente ale CV-ului/scrisorii/spațiului de lucru. `POST /applications/{id}/ai/evidence-proposal` necesită un fapt activ de Cunoștințe deținut, mapat explicit la dovezile Potrivirii. Aceste rute nu trimit niciodată candidaturi. Rezultatele numerice ale scorului de potrivire își păstrează contractul întreg cu ID-uri aditive de operațiune și proveniența cererii furnizorului/modelului; revizuirea calitativă a Potrivirii rămâne separată.

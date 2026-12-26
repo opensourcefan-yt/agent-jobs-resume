@@ -1,0 +1,120 @@
+---
+title: "Configurarea verificării în doi pași"
+description: "Activează verificarea în doi pași în Agent4Jobs Resume cu o aplicație de autentificare, salvează-ți codurile de rezervă și dezactiveaz-o din nou când ai nevoie."
+---
+
+Verificarea în doi pași (numită și autentificare cu doi factori sau 2FA) adaugă o a doua verificare când te autentifici: după parola ta, introduci un cod de 6 cifre dintr-o aplicație de autentificare de pe telefonul sau computerul tău. Cineva care îți află parola tot nu poate intra fără ea.
+
+În aplicația nativă, selectează **Setări → Cont → Verificare în doi pași** pentru a-i deschide secțiunea în browserul autentificat din aplicație. [Folosește același cont ca aplicația](/ro/guides/updating-your-profile#gestionați-securitatea-conectării-în-aplicația-nativă).
+
+## Înainte să începi
+
+- Instalează o aplicație de autentificare, cum ar fi Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden sau Authy.
+- Contul tău are nevoie de o parolă. Dacă te-ai înregistrat cu un cont social, rândul **Verificare în doi pași** îți cere să [setezi o parolă](/ro/guides/updating-your-profile#schimbați-parola).
+
+## Activează verificarea în doi pași
+
+<Steps>
+  <Step title="Deschide Autentificare și securitate">
+    Selectează-ți numele în partea de jos a barei laterale pentru a deschide **Setări**. Pe pagina **Cont**, găsește **Verificare în doi pași** sub **Autentificare și securitate**.
+  </Step>
+
+  <Step title="Activează comutatorul și introdu-ți parola">
+    Dialogul **Activează verificarea în doi pași** îți cere **Parola**. Introdu-o și selectează **Continuă**.
+
+    <Frame caption="Începe verificarea în doi pași">
+      <img src="/images/guides/setting-up-two-factor-authentication/enter-password.webp" alt="Confirmarea parolei înainte de configurarea verificării în doi pași" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Salvează-ți codurile de rezervă">
+    **Salvează-ți codurile de rezervă** arată 10 coduri de unică folosință, în majuscule și cifre care nu seamănă între ele. Selectează **Descarcă codurile** pentru a le salva ca fișier text sau **Copiază codurile** pentru a le lipi undeva în siguranță, cum ar fi managerul tău de parole. Apoi selectează **Continuă**.
+
+    <Frame caption="Salvează-ți codurile de rezervă; secretele exemplu sunt ascunse">
+      <img src="/images/guides/setting-up-two-factor-authentication/backup-codes.webp" alt="Dialogul Salvează-ți codurile de rezervă, cu zece valori de cod exemplu ascunse, Descarcă codurile, Copiază codurile și Continuă" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Adaugă Agent4Jobs Resume în aplicația ta de autentificare">
+    În **Configurează-ți aplicația de autentificare**, scanează codul QR cu aplicația ta. Dacă nu îl poți scana, folosește cheia de sub **Nu poți scana? Introdu această cheie în aplicație**: este arătată în grupuri de patru, iar butonul de copiere de lângă ea copiază întreaga cheie.
+
+    <Frame caption="Scanează sau copiază secretul tău de autentificare; secretele exemplu sunt ascunse">
+      <img src="/images/guides/setting-up-two-factor-authentication/scan-qr-code.webp" alt="Dialogul de configurare a autentificatorului, cu un cod QR ascuns deasupra unei chei secrete ascunse, Copiază secretul, șase casete de cod, Anulează și Continuă" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Introdu codul de 6 cifre">
+    Tastează codul pe care aplicația ta îl arată pentru Agent4Jobs Resume; prima casetă are deja focusul. Dialogul îl verifică de îndată ce codul este complet sau poți selecta **Continuă**. Un cod greșit este șters ca să poți tasta următorul. Un cod acceptat activează verificarea în doi pași și închide dialogul.
+  </Step>
+</Steps>
+
+Comutatorul arată acum că verificarea în doi pași este activată. De la următoarea ta autentificare, Agent4Jobs Resume cere un cod după parola ta.
+
+<Frame caption="Verificare în doi pași activată">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/two-step-verification-on.webp"
+    alt="Setările contului cu verificarea în doi pași activată și navigare independentă Profil"
+  />
+</Frame>
+
+<Warning>
+  Salvează codurile de rezervă înainte să continui la pasul autentificatorului. Sunt arătate doar o dată. Verificarea în doi pași
+  rămâne dezactivată până când codul tău de autentificare este acceptat. Dacă îți pierzi mai târziu aplicația de autentificare și nu ai coduri de rezervă,
+  nu te poți autentifica cu parola ta.
+</Warning>
+
+## Autentifică-te cu un cod
+
+După parola ta, introdu codul din aplicația ta pe pagina **Verificare în doi pași**. Dacă nu ai aplicația, selectează **Ai pierdut accesul la autentificator?** și introdu un cod de rezervă. Fiecare cod de rezervă funcționează o dată. Vezi [Autentificarea](/ro/guides/signing-in#introdu-un-cod-în-doi-pași) pentru detalii.
+
+Autentificarea cu o [cheie de acces](/ro/guides/setting-up-passkeys) sau un cont social conectat nu cere un cod.
+
+## Fă coduri de rezervă noi
+
+Dacă ți-ai epuizat codurile de rezervă sau le-ai pierdut, fă un set nou cât timp încă te poți autentifica. Cât timp verificarea în doi pași este activată, **Autentificare și securitate** arată un rând **Coduri de rezervă**.
+
+<Steps>
+  <Step title="Selectează Coduri noi">
+    Lângă **Coduri de rezervă**, selectează **Coduri noi**.
+  </Step>
+
+<Step title="Confirmă cu parola ta">
+  În **Coduri de rezervă noi**, introdu-ți **Parola** și selectează **Generează coduri noi**. Selectează **Păstrează-mi codurile** pentru a-ți lăsa
+  codurile curente neschimbate.
+</Step>
+
+  <Step title="Salvează noile coduri">
+    Selectează **Descarcă codurile** sau **Copiază codurile**, apoi **Gata**. Noile coduri sunt arătate doar o dată.
+  </Step>
+</Steps>
+
+Noul set îl înlocuiește pe cel vechi. Codurile de rezervă pe care le-ai salvat înainte încetează să funcționeze.
+
+## Dezactivează verificarea în doi pași
+
+<Steps>
+  <Step title="Dezactivează comutatorul">
+    În **Autentificare și securitate**, dezactivează **Verificare în doi pași**.
+  </Step>
+
+  <Step title="Confirmă cu parola ta">
+    În **Dezactivezi verificarea în doi pași?**, introdu-ți **Parola** și selectează **Dezactivează verificarea în doi pași**.
+  </Step>
+</Steps>
+
+<Frame caption="Dezactivarea verificării în doi pași are nevoie de parola ta">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/disable-dialog.webp"
+    alt="Dialogul Dezactivează verificarea în doi pași, cu un câmp Parolă gol și buton de confirmare"
+  />
+</Frame>
+
+Pentru a te muta pe un telefon nou, dezactivează și activează din nou verificarea în doi pași, apoi scanează noul cod QR pe noul dispozitiv. Vechiile tale coduri și codurile de rezervă încetează să funcționeze.
+
+## Ghiduri înrudite
+
+- [Configurarea cheilor de acces](/ro/guides/setting-up-passkeys): o autentificare mai rapidă, care este și rezistentă la phishing.
+- [Actualizarea detaliilor contului tău](/ro/guides/updating-your-profile#schimbați-parola): schimbă sau setează-ți parola.

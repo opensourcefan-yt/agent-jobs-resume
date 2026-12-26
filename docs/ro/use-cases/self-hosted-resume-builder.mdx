@@ -1,0 +1,52 @@
+---
+title: "Constructor de CV-uri găzduit autonom"
+description: "Rulează Agent4Jobs Resume pe propriul tău server cu Docker, Kubernetes sau Vercel: PostgreSQL, stocare locală sau S3, autentificare unică și întregul set de funcții v6."
+---
+
+Poți rula Agent4Jobs Resume pe propria ta infrastructură în loc să folosești [agent4jobs.vercel.app](https://agent4jobs.vercel.app). O instanță găzduită autonom are aceleași funcții ca aplicația găzduită: CV-uri, scrisori de intenție, modul Verificare, linkuri publice, urmărirea candidaturilor, asistentul AI, API și serverul MCP.
+
+## Când găzduirea autonomă este o potrivire bună
+
+Găzduiește autonom când trebuie să controlezi unde trăiesc datele, cine se poate autentifica și cu ce servicii externe vorbește aplicația. Motive obișnuite sunt o companie sau o școală care vrea propriul instrument de CV-uri, reguli stricte de rezidență a datelor sau un server personal pe care îl rulezi deja.
+
+Dacă ai nevoie doar de un CV pentru tine, aplicația găzduită înseamnă mai puțină muncă.
+
+## De ce are nevoie o implementare
+
+Imaginea de producție rulează un singur proces Node.js pe portul 3000 care servește aplicația, API și serverul MCP. În jurul ei ai nevoie de:
+
+- **PostgreSQL** pentru conturi, documente și candidaturi. Migrațiile bazei de date rulează automat când pornește serverul.
+- **Stocare de fișiere** pentru fotografii și încărcări: un folder local, orice serviciu compatibil S3 sau Vercel Blob.
+- **SMTP** pentru e-mailurile contului. Fără el, nu este trimis niciun e-mail, așa că resetarea parolei, verificarea e-mailului și schimbările de e-mail nu funcționează (serverul înregistrează doar destinatarul și subiectul fiecărui e-mail). Este în regulă pentru testare.
+- **Opțional: Redis și un secret de criptare.** Ambele sunt necesare pentru furnizorii AI salvați și asistent. Funcțiile de bază ale CV-ului funcționează fără ele.
+- **Opțional: autentificare unică** prin Google, GitHub, LinkedIn sau un furnizor OpenID Connect personalizat.
+
+Randarea PDF-urilor nu are nevoie de niciun serviciu suplimentar: nu există niciun browser headless de rulat.
+
+## Moduri de implementare
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/ro/self-hosting/docker">
+    Calea principală: Docker Compose cu PostgreSQL.
+  </Card>
+  <Card title="Kubernetes" icon="dharmachakra" href="/ro/self-hosting/kubernetes">
+    Rulează aceeași imagine într-un cluster.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/ro/self-hosting/vercel">
+    Implementează frontend-ul și backend-ul ca Vercel Services.
+  </Card>
+  <Card title="Exemple" icon="layer-group" href="/ro/self-hosting/examples">
+    Configurații gata făcute cu proxy-uri inverse și stocare.
+  </Card>
+</CardGroup>
+
+Fiecare setare este listată în [Variabile de mediu](/ro/self-hosting/environment-variables). Pentru furnizorii de autentificare, vezi [Autentificare unică](/ro/self-hosting/sso).
+
+## Actualizarea unei instanțe existente
+
+Rulezi deja v5? Citește [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6) înainte de a trage noua imagine. Acoperă ce se schimbă în baza de date, API și serverul MCP. Pentru instanțele v4 mai vechi, vezi [Migrarea de la v4](/ro/self-hosting/migration).
+
+<Tip>
+  Când urmezi exemplele API, MCP sau de distribuire din aceste documente, înlocuiește `https://agent4jobs.vercel.app` cu adresa propriei tale
+  instanțe.
+</Tip>

@@ -1,0 +1,155 @@
+---
+title: "Anularea modificărilor și istoricul versiunilor"
+description: "Anulați modificările recente în editorul Agent4Jobs Resume, salvați versiuni cu nume și previzualizați sau restaurați o versiune anterioară a unui CV sau a unei scrisori de intenție."
+---
+
+Agent4Jobs Resume vă oferă două căi de întoarcere. **Anulează** inversează ultimele modificări cât timp CV-ul este deschis. **Istoric**
+păstrează versiuni salvate ale documentului pe server, astfel încât să puteți privi CV-ul de ieri, sau pe cel trimis unei
+companii, și să îl aduceți înapoi.
+
+## Anulare și refacere
+
+În editorul de CV, anularea revine prin modificările dumneavoastră: tastare, adăugarea sau ștergerea elementelor, mutarea secțiunilor,
+modificări de șablon și design, stiluri personalizate și modificări acceptate de la Asistent.
+
+| Acțiune | Mac                                        | Windows și Linux                                                             |
+| ------ | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Anulează   | <kbd>⌘</kbd> <kbd>Z</kbd>                  | <kbd>Ctrl</kbd> <kbd>Z</kbd>                                                  |
+| Refă   | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> sau <kbd>Ctrl</kbd> <kbd>Y</kbd> |
+
+Aceste scurtături anulează modificările la nivelul întregului CV atunci când cursorul nu se află într-un câmp de text. În interiorul unui câmp, ele anulează tastarea
+din acel câmp. Faceți mai întâi clic în afara câmpului pentru a anula o modificare precum schimbarea șablonului.
+
+Butoanele **Anulează** și **Refă** (săgeți curbate) din bara editorului parcurg întotdeauna istoricul la nivelul întregului CV, chiar și
+în timp ce tastați într-un câmp, unde scurtăturile anulează în schimb tastarea din acel câmp. În aplicația mobilă ele se află în
+bara de sus a fiecărei file. Sunt estompate atunci când nu există nimic de anulat sau refăcut.
+
+Multe acțiuni afișează, de asemenea, un mesaj cu un buton **Anulează** imediat după ce le efectuați, de exemplu ștergerea unui element,
+schimbarea șablonului, **Potrivește pe o pagină** sau **Resetează valorile implicite de design**. Acel buton retrage numai acea acțiune.
+Dacă ați modificat ceva între timp, nu anulează modificarea mai nouă: un element sau o secțiune ștersă, ori o secțiune golită,
+revine unde era, iar pentru alte acțiuni mesajul vă spune să folosiți Anulează pentru a reveni prin modificări.
+
+Cum se comportă anularea:
+
+- **Tastarea se grupează într-un singur pas.** Modificările aceluiași câmp făcute la mai puțin de o secundă distanță se anulează împreună, astfel încât o anulare
+  elimină o frază, nu o literă.
+- **Până la 200 de pași** sunt păstrați.
+- **Anularea durează cât timp CV-ul este deschis.** Reîncărcarea paginii sau redeschiderea CV-ului începe un istoric de anulare nou.
+  La fel se întâmplă la restaurarea unei versiuni sau la sosirea unei modificări din altă parte, precum altă filă sau un client API.
+
+Editorul scrisorii de intenție are și el **Anulează** și **Refă** în bara sa de editor. Acestea restaurează modificările la nivelul întregii scrisori; scurtăturile din interiorul unui câmp de text anulează tastarea din acel câmp.
+
+O sugestie **Îmbunătățește** acceptată este un pas separat. Anulează și Refă restaurează referințele cererii sale împreună cu formularea,
+inclusiv o sugestie acceptată a cărei formulare este neschimbată. Sursele anterioare de import sau de schiță a scrisorii rămân atașate.
+Aceste acțiuni nu trimit o altă cerere AI; utilizarea săptămânală include în continuare încercarea inițială.
+
+<Tip>
+  Modificările care nu au putut fi salvate, de exemplu pentru că ați rămas offline sau ați închis fila, sunt păstrate pe dispozitivul dumneavoastră. Data
+  viitoare când deschideți CV-ul, ele revin și sunt salvate, iar editorul vă spune că le-a restaurat.
+</Tip>
+
+## Deschideți Istoricul
+
+Pe o fereastră de lățime desktop, selectați pictograma **Istoric** (un ceas) din bara editorului, lângă pictograma Asistentului.
+Istoricul ia locul panoului curent, menținând documentul vizibil. Pe o fereastră mai îngustă sau pe un telefon, selectați
+numele CV-ului din stânga sus pentru a deschide meniul documentului, apoi **Istoric**.
+
+<Frame caption="Istoricul ia locul panoului curent">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-tab.webp"
+    alt="Panoul Istoric cu sesiuni de editare, versiunea numită Before the summary rewrite și versiuni trimise lângă CV-ul lui Alex Morgan"
+  />
+</Frame>
+
+Fiecare versiune afișează un titlu, când a fost salvată (de exemplu „Astăzi 14:02”, „Ieri 09:15” sau o dată) și cum a fost
+salvată. Istoricul afișează cele mai recente 100 de versiuni.
+
+## Ce se salvează automat
+
+Nu trebuie să salvați nimic pentru ca Istoricul să funcționeze. Versiunile sunt adăugate atunci când:
+
+| Titlu în Istoric           | Salvat atunci când                                                                                                                                                                                              | Păstrat                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Creat** / **Importat** | Creați sau importați CV-ul.                                                                                                                                                                        | Până când ștergeți CV-ul |
+| **Sesiune de editare**        | Editați. Fiecare vizită în editor păstrează o versiune cu starea ei cea mai recentă, reîmprospătată cel mult o dată la două minute.                                                                                        | 90 de zile                     |
+| **Editare AI**                | O modificare sosește prin API, de exemplu de la un client MCP sau alt instrument AI conectat la contul dumneavoastră. Modificările acceptate de la Asistent în editor contează ca parte a sesiunii dumneavoastră de editare. | 90 de zile                     |
+| **Trimis către** _companie_      | O candidatură legată de acest CV trece prima dată la **Aplicat**, **Preselecție**, **Interviu** sau **Ofertă**.                                                                                             | Până când ștergeți CV-ul |
+| **Înainte de restaurare**         | Chiar înainte de a restaura o versiune.                                                                                                                                                                      | Până când ștergeți CV-ul |
+| **A restaurat o versiune**     | Imediat după ce restaurați o versiune.                                                                                                                                                                      | 90 de zile                     |
+| _Numele dumneavoastră_                | Salvați o versiune cu nume.                                                                                                                                                                               | Până când o ștergeți         |
+
+Atât CV-urile, cât și scrisorile de intenție au Istoric. Versiunile unei scrisori funcționează la fel; apar numai tipurile care se aplică
+scrisorilor.
+
+## Salvați o versiune cu nume
+
+Dați un nume unei versiuni înainte de o modificare importantă sau când trimiteți CV-ul undeva, astfel încât să fie ușor de găsit mai târziu.
+
+<Steps>
+  <Step title="Deschideți Istoricul">Selectați pictograma **Istoric** sau deschideți meniul cu numele documentului și alegeți **Istoric**.</Step>
+  <Step title="Tastați un nume">
+    În **Numește CV-ul așa cum este acum**, tastați un nume scurt precum „Trimis la Lumen” sau „Înainte de adaptare” (până la 80
+    de caractere).
+  </Step>
+  <Step title="Salvați">
+    Selectați **Salvează versiunea**. Versiunea apare în cronologie cu o pictogramă de marcaj și detaliul „cu nume”.
+  </Step>
+</Steps>
+
+Pentru a redenumi sau șterge o versiune cu nume, indicați-o, selectați **⋯**, apoi alegeți **Redenumește…** sau **Șterge**. Numai versiunile cu nume
+pot fi redenumite sau șterse; celelalte sunt păstrate atât timp cât spune tabelul de mai sus.
+
+## Previzualizați și restaurați o versiune
+
+<Steps>
+  <Step title="Selectați o versiune">
+    Selectați orice versiune din cronologie. Pagina afișează acea versiune, doar pentru citire, iar o bară din partea de sus a Istoricului spune
+    ce versiune vizualizați.
+  </Step>
+  <Step title="Restaurați-o sau reveniți">
+    Selectați **Restaurează această versiune** pentru a o face CV-ul dumneavoastră curent sau **Înapoi la acum** pentru a o părăsi. Închiderea panoului
+    vă readuce, de asemenea, la acum.
+  </Step>
+</Steps>
+
+<Frame caption="Previzualizați o versiune cu nume fără a o restaura">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-viewing-a-named-version.webp"
+    alt="Editor de CV care vizualizează versiunea numită Before the summary rewrite, cu controale de restaurare și revenire"
+  />
+</Frame>
+
+Restaurarea nu aruncă niciodată nimic. Înainte de a înlocui CV-ul, Agent4Jobs Resume salvează starea curentă ca
+**Înainte de restaurare**, apoi adaugă **A restaurat o versiune** după ea. Pentru a anula o restaurare, restaurați **Înainte de restaurare**.
+
+Când restaurați o versiune cu nume, ambele intrări poartă numele ei, precum **Înainte de restaurarea „Trimis la Lumen”** și
+**A restaurat „Trimis la Lumen”**, iar confirmarea spune ce versiune a revenit.
+
+<Frame caption="Restaurarea salvează mai întâi starea anterioară">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-after-restoring.webp"
+    alt="Cronologia Istoricului după restaurarea unei versiuni cu nume, inclusiv intrările Înainte de restaurare și A restaurat o versiune"
+  />
+</Frame>
+
+<Note>
+  Restaurarea șterge istoricul de anulare al editorului, astfel încât <kbd>⌘</kbd> <kbd>Z</kbd> nu o poate inversa. Folosiți **Înainte de restaurare**
+  în schimb. Un CV blocat nu poate fi suprascris prin restaurare; selectați mai întâi **Deblochează editarea** din meniul documentului.
+</Note>
+
+O versiune conține întregul CV: conținut, design, stiluri personalizate și note private. Setările linkului său public nu fac
+parte din ea.
+
+Pentru importurile AI din PDF și Word, **Istoricul** afișează, de asemenea, furnizorul, modelul și încercările de cerere inițiale ale versiunii salvate, pe web și mobil. Copiile și punctele de restaurare păstrează sursele asociate acelui conținut. Versiunile mai vechi fără surse înregistrate arată că istoricul cererilor nu este disponibil; asta nu înseamnă că nu a fost folosit AI. Restaurarea sau copierea nu rulează niciodată modelul din nou. Sursele cererilor rămân private și sunt incluse în **Exportă totul**, nu în CV-urile publice sau descărcările pentru angajatori.
+
+<Accordion title="Copii de recuperare în browser">
+  Dacă salvarea unui CV eșuează, o copie de recuperare poate rămâne în acest browser până la șapte zile. Deconectarea reușită sau
+  ștergerea contului șterge aceste copii, instantaneele de contact salvate și schițele de carieră din stocarea browserului. Salvați sau exportați
+  munca neterminată înainte de deconectare. Versiunile salvate pe server urmează regulile de păstrare ale Istoricului de mai sus.
+</Accordion>
+
+## Ghiduri conexe
+
+- [Urmărirea candidaturilor](/ro/guides/tracking-job-applications): candidaturile păstrează versiunea exactă pe care ați trimis-o.
+- [Utilizarea Asistentului](/ro/guides/using-the-assistant): modificările acceptate pot fi anulate ca orice altă modificare.
+- [Scurtături de tastatură](/ro/guides/keyboard-shortcuts): fiecare scurtătură a editorului într-un singur loc.

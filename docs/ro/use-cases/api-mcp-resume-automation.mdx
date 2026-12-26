@@ -1,0 +1,59 @@
+---
+title: "Automatizarea CV-urilor prin API și MCP"
+description: "Automatizează CV-uri, scrisori de intenție și candidaturi în Agent4Jobs Resume cu chei API, endpoint-urile OpenAPI, Patch API și serverul MCP."
+---
+
+Agent4Jobs Resume are un API autentificat și un server MCP, așa că scripturile, integrările și clienții AI precum Claude sau Cursor pot lucra cu documentele și candidaturile tale. Ambele folosesc aceleași date ale contului pe care le vezi în aplicație.
+
+## Ce poți automatiza
+
+Prin API și serverul MCP, un client care acționează ca tine poate:
+
+- **CV-uri:** listează, citește, creează, importă, duplică, corectează, blochează, șterge, descarcă ca PDF și citește statisticile de distribuire.
+- **Scrisori de intenție:** listează, citește, creează, actualizează, duplică, exportă, importă și șterge.
+- **Candidaturi:** creează și actualizează candidaturi, le mută prin etape, adaugă notițe și interviuri, editează cronologia activității, atașează documentele trimise, actualizează în masă sau șterge și importă rânduri dintr-o foaie de calcul.
+- **Acțiuni orientate spre locul de muncă:** completează o candidatură dintr-un anunț de angajare, punctează un CV față de acesta, creează o copie de CV adaptată și redactează un mesaj, cum ar fi unul de urmărire.
+
+Acțiunile orientate spre locul de muncă folosesc propriul tău furnizor AI, conectat în **Setări → AI**.
+
+## API sau MCP?
+
+Folosește **API** pentru scripturi, servicii și integrări pe care le scrii tu însuți. Este descris de o specificație OpenAPI și sunt suportate cererile mari.
+
+Folosește **serverul MCP** când vrei ca un client AI care vorbește Model Context Protocol să citească și să editeze CV-urile tale prin instrumente gata făcute. Adresa de lipit în clientul tău este afișată sub **Server MCP** în **Setări → Dezvoltator**.
+
+Pentru modificări țintite ale CV-ului, preferă Patch API (operații JSON Patch) în locul înlocuirii întregului CV. Schimbă doar câmpurile pe care le numești, așa că este mai puțin probabil să suprascrie ceva din greșeală.
+
+## Autentificare
+
+Creează o cheie API în **Setări → Dezvoltator → Chei API**. Cheile acționează ca tine, cu accesul pe care îl alegi. Cheile noi pornesc la **Acces numai în citire**; alege **Citiți, scrieți și ștergeți** doar când fluxul tău de lucru trebuie să schimbe date. Alegi o expirare de **30 de zile**, **90 de zile** sau **Niciodată**, cheia este afișată o singură dată și o poți revoca în orice moment. Clienții MCP care suportă OAuth se pot autentifica fără cheie.
+
+Dacă găzduiești autonom, înlocuiește `https://agent4jobs.vercel.app` cu adresa propriei tale instanțe în fiecare exemplu API și MCP.
+
+<Info>
+  Schimbările automate sunt schimbări reale în contul tău. Încearcă un flux de lucru nou mai întâi pe un duplicat al unui CV și folosește
+  Istoricul din editor pentru a reveni dacă ceva merge prost.
+</Info>
+
+## Când să nu folosești automatizarea
+
+Pentru a edita un singur CV manual, a alege un șablon sau a verifica aspectul, editorul este mai rapid. Automatizarea merită când repeți aceeași schimbare pe multe documente, ții candidaturile sincronizate cu alt instrument sau vrei ca un client AI să tasteze pentru tine.
+
+## Pașii următori
+
+<CardGroup cols={2}>
+  <Card title="Folosește API" icon="code" href="/ro/guides/using-the-api">
+    Creează o cheie și fă prima ta cerere.
+  </Card>
+  <Card title="Folosește Patch API" icon="pen-to-square" href="/ro/guides/using-the-patch-api">
+    Schimbă câmpuri specifice ale CV-ului cu JSON Patch.
+  </Card>
+  <Card title="Folosește serverul MCP" icon="robot" href="/ro/guides/using-the-mcp-server">
+    Conectează Claude, Cursor sau alt client MCP.
+  </Card>
+  <Card title="Gestionează candidaturile cu MCP" icon="briefcase" href="/ro/guides/managing-applications-with-mcp">
+    Urmărește candidaturile dintr-un client AI.
+  </Card>
+</CardGroup>
+
+Pentru forma datelor CV-ului, vezi [schema JSON Resume](/ro/guides/json-resume-schema). Pentru sarcini utile mari, vezi [Cererile RPC mari](/ro/guides/large-rpc-requests).

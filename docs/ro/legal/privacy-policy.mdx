@@ -1,0 +1,266 @@
+---
+title: "Politica de confidențialitate"
+description: "Cum gestionează serviciul găzduit Agent4Jobs Resume datele tale personale, informațiile contului, fișierele încărcate, cookie-urile, analizele și tipărirea PDF."
+---
+
+## Prezentare generală
+
+Această Politică de confidențialitate explică cum **Agent4Jobs Resume** („Serviciul”) colectează, folosește, stochează și partajează informații atunci când îl folosești.
+
+Agent4Jobs Resume este open-source și poate fi operat în moduri diferite (de exemplu, de serviciul găzduit oficial sau de o organizație/implementare găzduită autonom). Operatorul de date specific pentru utilizarea ta depinde de cine operează instanța pe care o folosești.
+
+- **Operatorul Serviciului**: Davide Savo
+- **Contact**: opensourcefan.yt+agent4jobs@gmail.com
+- **URL-ul Serviciului**: https://agent4jobs.vercel.app
+- **Data intrării în vigoare**: 2026-12-23
+- **Ultima actualizare**: 2026-12-23
+
+Dacă găzduiești autonom, **tu** ești Operatorul Serviciului și responsabil pentru conformitate (inclusiv configurarea corespunzătoare a livrării e-mailurilor, stocării și înregistrării în jurnal).
+
+<Note>
+  **Notă pentru implementările găzduite autonom:** Dacă folosești serviciul găzduit oficial la <code>agent4jobs.vercel.app</code>,
+  contactul de asistență publicat al proiectului este <code>opensourcefan.yt+agent4jobs@gmail.com</code>. Înlocuiește substituenții de mai sus cu detaliile corecte
+  ale operatorului pentru implementarea ta dacă găzduiești autonom.
+</Note>
+
+---
+
+## Ce face Serviciul
+
+Agent4Jobs Resume este un constructor de CV-uri care îți permite să:
+
+- Creezi și editezi CV-uri și scrisori de intenție într-un editor bazat pe browser
+- Stochezi documente într-un cont, faci opțional un CV public și îl distribui printr-un link
+- Exporți CV-uri și scrisori de intenție (de exemplu, în PDF, DOCX, Markdown sau JSON)
+- Urmărești candidaturi, inclusiv notițe, contacte, interviuri și documentele pe care le-ai trimis
+- Încarci fișiere precum fotografii de profil (și alte resurse folosite într-un CV)
+- Conectezi opțional propriul tău furnizor AI (de exemplu, OpenAI, Anthropic, Google Gemini sau alt furnizor suportat) pentru a folosi funcții AI precum asistentul
+- Conectezi opțional agenți și aplicații AI (de exemplu, Claude, ChatGPT, Codex sau Cursor) la contul tău prin serverul MCP sau API-ul Serviciului
+
+---
+
+## Informațiile pe care le colectăm
+
+### Informațiile contului
+
+Când creezi un cont sau te autentifici, Serviciul stochează:
+
+- **Identitate și profil**: nume, adresă de e-mail, nume de utilizator/nume de utilizator afișat, imagine de profil opțională
+- **Starea autentificării**: dacă e-mailul este verificat; dacă autentificarea cu doi factori este activată
+
+Dacă folosești autentificarea socială (de exemplu, Google, GitHub, LinkedIn sau un furnizor OAuth personalizat), Serviciul stochează identificatorii și tokenurile necesare pentru a lega și menține acea autentificare.
+
+### Date de autentificare și securitate
+
+Pentru a-ți menține contul în siguranță și a te ține autentificat, Serviciul stochează:
+
+- **Date de sesiune**: token de sesiune, expirarea sesiunii și (dacă este furnizată) adresa IP și agentul utilizator
+- **Date de verificare**: valori folosite pentru verificarea e-mailului, resetarea parolei sau fluxurile de schimbare a e-mailului
+- **Autentificare cu doi factori**: un secret 2FA și coduri de rezervă (dacă activezi 2FA)
+- **Chei de acces** (dacă le folosești): cheie publică, ID de acreditare, metadate ale dispozitivului, contoare și câmpuri aferente
+
+Operatorul Serviciului poate trimite și **e-mailuri tranzacționale** (de exemplu, resetarea parolei sau verificarea e-mailului). În funcție de implementare, aceste e-mailuri pot fi livrate printr-un furnizor de e-mail sau (în dezvoltare/testare) linkurile pot fi înregistrate în ieșirea serverului.
+
+### Conținutul CV-urilor și scrisorilor de intenție
+
+Când creezi sau imporți un CV sau o scrisoare de intenție, Serviciul stochează datele pe care le furnizezi, care pot include date personale precum:
+
+- Date de contact, locație, rezumat
+- Angajare, educație, proiecte, linkuri și alte secțiuni ale CV-ului
+- Textul scrisorii de intenție și detaliile destinatarului
+- Orice alt conținut pe care îl adaugi (inclusiv text formatat și notițe private)
+
+CV-urile pot avea și metadate precum etichete, un slug, vizibilitate (public/privat) și o parolă opțională a CV-ului (dacă protejezi un CV cu parolă). Serviciul păstrează și un istoric al versiunilor documentelor tale, astfel încât să poți restaura versiuni anterioare.
+
+### Candidaturi
+
+Dacă folosești urmărirea candidaturilor, Serviciul stochează detaliile candidaturii pe care le introduci sau le imporți, precum compania, rolul, detaliile anunțului de angajare, etapele, interviurile, notițele, contactele și ce CV sau scrisoare de intenție ai trimis.
+
+### Accesul public la CV și statisticile
+
+Dacă publici un CV, alți utilizatori îl pot accesa prin linkul său public. Serviciul poate menține și statistici simple precum:
+
+- Numărul de vizualizări și numărul de descărcări, inclusiv totaluri zilnice
+- Marcaje temporale ale ultimei vizualizări/descărcări
+
+### Fișiere încărcate (de exemplu, fotografii de profil)
+
+Dacă încarci fișiere, Serviciul le stochează fie:
+
+- Pe **sistemul de fișiere local** al serverului (implicit: sub un director `data/`), sau
+- În **stocare de obiecte compatibilă S3**, dacă este configurată de Operatorul Serviciului, sau
+- În stocarea **Vercel Blob**, când Serviciul rulează pe Vercel
+
+În funcție de configurație, fișierele încărcate pot fi accesibile public (de exemplu, unele configurații S3 pot avea implicit acces public de citire pentru obiectele încărcate). Operatorul Serviciului este responsabil pentru alegerea controalelor de acces corespunzătoare pentru încărcări.
+
+### Chei API create în Serviciu
+
+Dacă Operatorul Serviciului activează funcționalitatea cheilor API, Serviciul poate stoca:
+
+- Metadate ale cheii API și contoare de limitare a ratei
+- O formă hash a cheii API, folosită pentru a o verifica
+
+### Agenți și aplicații AI conectate
+
+Dacă conectezi un agent sau o aplicație AI la contul tău (de exemplu, Claude, ChatGPT, Codex, Cursor sau pluginul Agent4Jobs Resume) prin serverul MCP sau API-ul Serviciului, Serviciul stochează:
+
+- Detaliile de înregistrare ale aplicației, precum numele și adresele sale de redirecționare
+- Consimțământul tău pentru acea aplicație, permisiunile (domeniile) pe care le-ai acordat și tokenurile necesare pentru a menține conexiunea funcțională
+- Contoare de limitare a ratei pentru cererile făcute prin conexiune
+
+### Preferințe și setări doar locale
+
+Unele setări sunt stocate pe dispozitivul tău:
+
+- **Cookie-uri**: preferințe UI precum `theme` și `locale`
+- **Stocare locală**: o parte din starea de pe partea clientului, precum preferințe de vizualizare și schițe nesalvate
+
+Aceste valori doar locale sunt stocate în browserul tău și nu sunt neapărat transmise Operatorului Serviciului decât dacă alegi să folosești funcțiile aferente.
+
+---
+
+## Extensia de browser Agent4Jobs Resume
+
+Când deschizi extensia **Agent4Jobs Resume**, aceasta citește adresa filei active, metadatele anunțului de angajare și orice text vizibil pe care îl selectezi. Fereastra pop-up previzualizează anunțul local. Stochează doar preferința ta de server în stocarea extensiei. Revenirea la agent4jobs.vercel.app șterge acea preferință.
+
+Alegerea **Revizuiește locul de muncă în Candidaturi** sau **Revizuiește doar linkul** deschide site-ul Agent4Jobs Resume selectat de tine cu detaliile pe care alegi să le incluzi. Aplicația elimină anunțul din bara de adrese, dar istoricul browserului local sau sincronizat poate păstra URL-ul. Locurile de muncă salvate urmează regulile de păstrare și ștergere ale contului serviciului selectat de tine. Extensia nu trimite istoricul tău de navigare unui serviciu de analiză și nu îți vinde datele.
+
+**Completarea unui formular** este opțională. Când alegi un pachet de candidatură, extensia citește fișierul local. Doar după ce aprobi completarea plasează răspunsurile suportate, datele de contact și atașamentele pe pagina exactă a angajatorului pe care ai revizuit-o. Acea pagină poate citi acele valori imediat, chiar înainte de a trimite. Se aplică politica de confidențialitate a operatorului ei. Închiderea ferestrei pop-up șterge pachetul din memorie. Descărcarea originală rămâne pe dispozitivul tău până când o elimini.
+
+---
+
+## Aplicația nativă iOS și Android
+
+Aplicația mobilă se conectează la serverul Agent4Jobs Resume pe care îl selectezi. Datele contului, documentele, candidaturile, încărcările și cererile AI merg la acel server; un server găzduit autonom are propriul operator și propriile practici privind datele. Această politică descrie serviciul găzduit oficial, nu fiecare instalare găzduită autonom.
+
+Aplicația stochează tokenurile de autentificare în stocarea sigură a sistemului de operare. Stocarea privată a aplicației deține preferințe, schițe nesalvate și documente, fonturi, imagini și exporturi în cache. Previzualizările PDF și exporturile PDF se randează pe dispozitivul tău. Alte exporturi și verificări de documente pot trimite conținut serverului selectat de tine. Încărcarea imaginilor și fonturilor de la distanță face și ea cereri de rețea către gazdele lor.
+
+Înainte de o operațiune AI, aplicația identifică serverul și furnizorul selectat și cere permisiunea de a partaja datele necesare pentru acea operațiune. Refuzul blochează acea operațiune. Activarea unui program automatizat de carieră autorizează procesarea sa recurentă cât timp programul rămâne activat; dezactivează-l pentru a opri rulările viitoare.
+
+Selectarea fotografiilor folosește selectorul sistemului. Accesul la cameră este opțional și folosit când alegi să faci o fotografie de profil. Practica de interviu cere acces la microfon când înregistrezi un răspuns. Dacă alegi transcrierea, înregistrarea este încărcată prin serverul tău la furnizorul de transcriere selectat de tine; vorbirea generată își trimite textul prin serverul tău la furnizorul de vorbire selectat de tine. Aceste funcții nu sunt recunoaștere vocală pe dispozitiv. Setarea Păstrează audio controlează păstrarea locală a înregistrării, nu păstrarea de către serverul sau furnizorul tău.
+
+Mementourile opționale folosesc notificări locale ale sistemului de operare. Aplicația nu se înregistrează pentru notificări push de la distanță. Poți gestiona permisiunile pentru cameră, microfon și notificări în setările dispozitivului tău.
+
+Poți raporta conținut nesigur generat de AI în interiorul aplicației, inclusiv prin **Setări → AI → Raportează conținut AI**. Un raport stochează doar conținutul pe care alegi să-l trimiți, categoria sa, explicația ta, identificatorul contului tău și marcajele temporale de revizuire pe serverul selectat de tine, pentru revizuirea privată a operatorului. Rapoartele nu sunt trimise unui furnizor AI. Sunt incluse în exportul contului tău și șterse odată cu contul tău sau pot fi eliminate mai devreme de operator după revizuire.
+
+Vizualizatorul nativ de CV-uri partajate îți permite și să raportezi un CV partajat operatorului serverului tău și să blochezi autorul său. Formularul de raport începe cu URL-ul public al CV-ului; doar ce trimiți este stocat în condițiile de raportare de mai sus. Preferințele privind autorii blocați rămân pe dispozitivul tău, limitate la contul și serverul tău. Blocarea ascunde CV-urile partajate ale acelui autor în vizualizatorul nativ; nu elimină conținutul lor de pe site sau de pe alte dispozitive. Deschide un link blocat și alege **Deblochează autorul** pentru a restaura accesul.
+
+Pentru a-ți șterge contul, deschide **Setări → Cont → Șterge contul**. Aplicația deschide confirmarea de ștergere bazată pe browser a serverului selectat de tine; este posibil să fie nevoie să te autentifici din nou. Confirmarea ștergerii elimină contul și datele asociate în condițiile de păstrare de mai jos. Eliminarea aplicației de pe dispozitivul tău nu îți șterge contul.
+
+---
+
+## Cum folosim informațiile
+
+Folosim informațiile de mai sus pentru a:
+
+- Furniza și opera Serviciul (acces la cont, editarea CV-urilor, stocare, distribuire)
+- Autentifica utilizatorii și preveni abuzul/frauda (sesiuni, jurnale/metadate de securitate)
+- Genera PDF-uri, previzualizări și alte exporturi pe care le ceri
+- Menține funcționalitatea de bază precum localizarea și preferințele de temă
+- Furniza asistență și răspunde cererilor utilizatorilor (dacă contactezi Operatorul Serviciului)
+
+---
+
+## Cookie-uri și tehnologii similare
+
+Serviciul folosește cookie-uri în principal pentru funcționalitate:
+
+- **Cookie-uri de autentificare**: pentru a te ține autentificat
+- **Cookie-uri de preferință**: temă (`theme`) și limbă (`locale`)
+
+Serviciul nu include publicitate comportamentală încorporată sau analize ale terților în mod implicit. (De exemplu, telemetria încorporată a stratului de autentificare este dezactivată în această bază de cod.)
+
+---
+
+## Partajarea și terții
+
+Partajăm informații doar după cum este necesar pentru a furniza Serviciul:
+
+### Generarea PDF
+
+Când descarci un PDF din editor, Serviciul randează documentul direct în browserul tău folosind motorul PDF Forme, care rulează în browserul tău ca WebAssembly. Conținutul CV-ului este procesat local pe dispozitivul tău în acest scop. Când un vizitator descarcă PDF-ul unui CV public sau când un PDF este cerut prin API, serverul propriu al Serviciului îl randează cu același motor. Niciun serviciu terț de „imprimare” sau browser headless nu este implicat în niciun caz.
+
+### Furnizori de stocare (opțional)
+
+Dacă este configurat, fișierele încărcate pot fi stocate la un furnizor compatibil S3 sau în Vercel Blob. În acel caz, furnizorul de stocare procesează și stochează datele fișierelor în numele Operatorului Serviciului.
+
+### Furnizori OAuth (opțional)
+
+Dacă te autentifici prin OAuth (Google/GitHub/LinkedIn/personalizat), acei furnizori primesc cereri de autentificare și returnează informații de profil (precum e-mail/nume) Serviciului, după cum permit setările furnizorului tău.
+
+### Agenți și aplicații AI pe care le conectezi (opțional)
+
+Când conectezi un agent sau o aplicație AI la contul tău și îi aprobi accesul, aceasta poate citi și schimba datele pe care le acoperă permisiunile sale: profilul tău (nume, adresă de e-mail și nume de utilizator), CV-uri, scrisori de intenție, candidaturi (inclusiv contacte, notițe și interviuri), istoricul versiunilor, statisticile documentelor și informațiile de carieră salvate precum fapte, povești și oferte. Serviciul trimite aceste date aplicației doar când aplicația le cere în numele tău.
+
+Odată ce datele ajung la aplicație, sunt procesate de furnizorul acelei aplicații (de exemplu, Anthropic pentru Claude sau OpenAI pentru ChatGPT și Codex) în condițiile și politica de confidențialitate proprii ale acelui furnizor, nu aceasta. Operatorul Serviciului nu controlează cum le stochează sau le folosesc acei furnizori. Serviciul nu vinde aceste date și nu le folosește pentru publicitate.
+
+Poți vedea și revoca aplicațiile conectate în orice moment în **Setări → Dezvoltator → Aplicații conectate**. Revocarea accesului invalidează tokenurile de acces și de reîmprospătare existente ale aplicației.
+
+### Pagini de anunțuri de angajare (opțional)
+
+Când ceri Serviciului să completeze o candidatură dintr-un link de anunț de angajare, Serviciul preia acea pagină publică. Dacă tu sau Operatorul Serviciului configurați un furnizor de acces web (Firecrawl, Tavily sau Exa), linkul sau termenii tăi de căutare sunt trimiși acelui furnizor pentru a citi sau căuta pagina.
+
+### Furnizori AI (opțional, furnizați de utilizator)
+
+Dacă activezi funcțiile AI și furnizezi propria ta cheie API, Serviciul stochează setările furnizorului tău și stochează cheia API criptată. Când folosești funcțiile AI, Serviciul trimite prompturi, conținutul relevant al documentului și orice fișiere pe care le atașezi furnizorului AI selectat de tine (de exemplu, OpenAI, Anthropic sau Google Gemini), în funcție de utilizarea ta a acelor funcții și de politicile furnizorului. Serviciul stochează conversațiile tale cu asistentul, atașamentele și schimbările propuse în contul tău până când le ștergi sau îți ștergi contul.
+
+---
+
+## Păstrarea datelor
+
+Păstrarea depinde de configurația Operatorului Serviciului și de acțiunile tale.
+
+Ca bază:
+
+- Datele contului și CV-urile sunt păstrate până când le ștergi (sau contul tău este șters).
+- Datele de sesiune și securitate pot fi păstrate după cum este necesar pentru autentificare și securitate.
+- Fișierele încărcate sunt păstrate până la ștergere (de exemplu, când elimini o fotografie sau ștergi un CV/cont).
+- Înregistrările, consimțămintele și tokenurile aplicațiilor conectate sunt păstrate până când revoci accesul, tokenurile expiră sau contul tău este șters.
+- Documentele pe care le muți în Coșul de gunoi sunt șterse definitiv după 30 de zile, decât dacă le restaurezi sau le ștergi mai devreme.
+
+Operatorul Serviciului poate păstra și copii de rezervă și jurnale pentru perioade limitate.
+
+---
+
+## Securitate
+
+Luăm măsuri rezonabile pentru a proteja datele (autentificare, controale de acces și separarea stocării). Nicio metodă de transmitere sau stocare nu este 100% sigură; ar trebui să folosești parole puternice și să activezi 2FA/cheile de acces acolo unde sunt disponibile.
+
+Dacă găzduiești autonom, ești responsabil pentru:
+
+- Securizarea infrastructurii, bazei de date și containerelor tale de stocare
+- Folosirea HTTPS și a setărilor sigure de cookie-uri
+- Configurarea controalelor de acces pentru stocarea de obiecte (și evitarea accesului public neintenționat)
+
+---
+
+## Transferuri internaționale
+
+Dacă Operatorul Serviciului (sau furnizorii săi) stochează sau procesează date în alte țări, informațiile tale pot fi transferate internațional. Operatorul Serviciului este responsabil pentru furnizarea garanțiilor corespunzătoare acolo unde legea o cere.
+
+---
+
+## Alegerile și drepturile tale
+
+În funcție de locația ta, poți avea drepturi de acces, corectare, ștergere, export sau restricționare a procesării datelor tale personale. Poți exercita adesea aceste drepturi direct în Serviciu (de exemplu, editând sau ștergând CV-uri) sau contactând Operatorul Serviciului.
+
+---
+
+## Confidențialitatea copiilor
+
+Serviciul nu este destinat copiilor sub vârsta de 13 ani (sau vârsta minimă cerută în jurisdicția ta). Dacă crezi că un copil a furnizat date personale, contactează Operatorul Serviciului.
+
+---
+
+## Schimbări ale acestei Politici
+
+Putem actualiza această Politică de confidențialitate din când în când. Schimbările vor fi postate pe această pagină cu o dată de intrare în vigoare actualizată.
+
+---
+
+## Contact
+
+Pentru cereri sau întrebări privind confidențialitatea, contactează:
+
+- **Operatorul Serviciului**: Davide Savo
+- **E-mail**: opensourcefan.yt+agent4jobs@gmail.com

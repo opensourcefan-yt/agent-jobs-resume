@@ -1,0 +1,216 @@
+---
+title: "Adăugarea unei candidaturi"
+description: "Salvați un post dintr-un link, un anunț lipit sau o căutare opțională după cuvinte-cheie, apoi pregătiți un CV sau înregistrați ce ați trimis deja."
+---
+
+Salvați un post de îndată ce găsiți unul care vă place sau înregistrați o candidatură pe care ați trimis-o deja. Lipiți linkul postului sau textul anunțului, verificați rolul și compania și salvați-l. Un anunț salvat dă [Verificării](/ro/guides/checking-your-resume), [asistentului](/ro/guides/using-the-assistant) și [scrisorii dvs. de intenție](/ro/guides/writing-a-cover-letter) context pentru acest post.
+
+Salvarea unui post și pregătirea manuală a unui CV funcționează fără o conexiune AI sau un cont web extern.
+
+## Adăugați o candidatură
+
+<Steps>
+  <Step title="Deschideți dialogul Salvați un post">
+    În **Candidaturi**, selectați **Salvați un post**. Puteți apăsa și <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd>{" "}
+    pe Windows și Linux) și rula **Salvați postul**.
+  </Step>
+  <Step title="Lipiți linkul postului sau anunțul">
+    În **Link sau textul anunțului**, introduceți un URL sub **Linkul postului** sau lipiți textul anunțului. Cu o conexiune AI,
+    **Citește** trimite anunțul furnizorului numit. Pentru un link public, alegeți **Opțiuni de citire → Citiți pagina
+    fără AI** pentru a sări pasul AI. Fără o conexiune AI, căutați **Citiți pagina fără AI** sub link.
+    Puteți completa și detaliile și salva fără a citi linkul. Dacă închideți dialogul înainte de a salva, schița dvs.
+    rămâne în aceeași filă.
+
+    După citire, verificați detaliile găsite sau urmați avertismentul dacă pagina era goală sau nu a putut fi citită.
+
+  </Step>
+  <Step title="Verificați rolul și compania">
+    Citirea ar putea completa **Rolul**, **Compania**, **Locația** și **Salariul**. Corectați orice a fost găsit și completați
+    dvs. câmpurile lipsă. Doar **Rolul** și **Compania** sunt obligatorii. Când AI a citit anunțul, **Arată ce cere**
+    enumeră cerințele pe care le-a găsit.
+
+    Fără o conexiune AI, textul anunțului lipit a cărui primă linie numește rolul și compania, precum
+    `Director of Engineering — Northwind Labs (Berlin, hybrid)`, completează **Rolul** și **Compania** din acea linie. O
+    locație în paranteze și liniile etichetate `Location:` sau `Salary:` completează și acele câmpuri. Formularul spune **A completat
+    rolul și compania din prima linie a anunțului. Verificați-le înainte de a salva.** Câmpurile pe care le-ați tastat dvs. nu sunt niciodată
+    înlocuite.
+
+  </Step>
+  <Step title="Alegeți o etapă">
+    **Salvat** este implicită. Alegeți **Aplicat** doar dacă ați trimis deja; veți fi întrebat ce CV și scrisoare ați trimis. Dacă ați candidat înainte la această companie, formularul enumeră acele candidaturi anterioare și modul în care s-a încheiat fiecare, ca memento.
+  </Step>
+  <Step title="Adăugați-l">
+    Selectați **Salvați postul** pentru a deschide pagina candidaturii. Alegeți **Candidați** sub **Lucrați la ea** pentru a pregăti documente. Copiați acolo un CV de bază pentru acest post, pentru a păstra originalul neschimbat. Consultați [Adaptarea unui CV pentru un post](/ro/guides/tailoring-a-resume-for-a-job).
+  </Step>
+</Steps>
+
+Pe Android și iPhone, **Candidaturi → Salvați postul** deschide aceeași alegere de pregătire după ce verificați anunțul. Sub **Mai multe detalii**, **CV** vă permite să schimbați sursa. **Salvați și pregătiți CV-ul** copiază CV-ul selectat pentru postul salvat și deschide **Scriere**; cu o conexiune AI utilizabilă, deschide și sugestiile de pregătire ale asistentului. Nimic nu este generat până când nu alegeți o sugestie. Fără un CV, pasul existent de copiere vă permite să importați sau să creați unul. Dacă copierea eșuează după ce postul este salvat, acel pas se deschide pentru același post salvat, așa că puteți continua. Părăsirea unui formular nativ nesalvat încă întreabă înainte de a-l arunca. Când adăugați un post în interiorul altui selector de documente, **Salvați postul** întoarce postul acelui selector.
+
+## Capturați din browserul dvs.
+
+Pe Chrome, Edge, Brave sau Firefox pentru desktop, folosiți extensia **Agent4Jobs Resume** pentru a previzualiza un anunț cât timp navigați. Dvs. alegeți ce merge la Candidaturi și confirmați salvarea acolo.
+
+### Instalați extensia
+
+**Chrome, Edge și Brave**
+
+1. În **Candidaturi → Salvați un post → Căutați anunțuri**, selectați **ajutorul pentru browser**. Pentru agent4jobs.vercel.app, puteți și [descărca ZIP-ul direct](https://agent4jobs.vercel.app/capture-helper.zip).
+2. Dezarhivați-l într-un folder pe care îl veți păstra. Deschideți `chrome://extensions`, `edge://extensions` sau `brave://extensions`, activați **Modul dezvoltator**, alegeți **Încărcați despachetat** și selectați folderul care conține `manifest.json`.
+   **Firefox 142 sau mai recent**
+
+Firefox are nevoie de propriul supliment semnat pentru instalare permanentă. ZIP-ul Chromium de mai sus este pentru alte browsere. Pentru a testa temporar o versiune Firefox, deschideți `about:debugging#/runtime/this-firefox`, alegeți **Încărcați supliment temporar** și selectați `reactive-resume-firefox.zip`. Firefox îl elimină la repornire. La instalare, Firefox enumeră conținutul site-ului și activitatea de navigare, deoarece extensia poate transfera o descriere a postului și linkul ei. Permisiunea de a partaja informații personale este separată și necesară doar pentru **Completați un formular**.
+
+### Alegeți serverul dvs.
+
+Fixați extensia în bara de instrumente a browserului. Autentificați-vă la Agent4Jobs Resume în același browser înainte de a începe. Dacă rulați propriul server, deschideți **Setările serverului** în extensie, introduceți adresa ei HTTPS și alegeți **Folosiți acest server**. Verificați destinația în partea de jos a ferestrei pop-up.
+
+### Salvați un anunț
+
+Deschideți un post și faceți clic pe extensie. Ea caută un singur anunț structurat pe acea pagină. Dacă ați evidențiat text, acea selecție are prioritate. Extindeți orice detalii ascunse ale postului înainte de a selecta. Extensia sare textul ascuns și notele editabile. Nu revine niciodată la copierea întregii pagini.
+
+<Frame caption="Previzualizarea unui post fictiv înainte de a deschide Candidaturi">
+  <img
+    src="/images/guides/career/browser-helper.png"
+    alt="Fereastră pop-up Agent4Jobs Resume arătând un rol de designer senior de produs la Lumen Workshop, descrierea editabilă a postului, linkul opțional al postului și butonul Verificați postul în Candidaturi"
+    width="388"
+  />
+</Frame>
+
+- **Verificați ce merge cu postul.** Editați descrierea sau alegeți **Restabiliți originalul**. Selectați domeniul pentru a inspecta linkul. Debifați **Includeți linkul postului** pentru a trimite doar detaliile anunțului. Extensia elimină parametrii cunoscuți de urmărire și sesiune și lasă deoparte linkurile cu parametri de interogare nerecunoscuți.
+- **Dacă previzualizarea este goală**, evidențiați descrierea postului și redeschideți extensia, lipiți textul sau alegeți **Verificați doar linkul** atunci când este disponibil. O primă linie precum „Designer — Lumen Workshop (Berlin)” ajută la completarea rolului, companiei și locației. Verificați un avertisment dacă textul depășește 20.000 de caractere.
+- **Selectați Verificați postul în Candidaturi**. Verificați rolul, compania, locația, descrierea și linkul, apoi alegeți **Salvați postul**. Dacă urmăriți deja postul, deschideți candidatura existentă sau actualizați detaliile anunțului ei. Etapa, notele și documentele trimise rămân intacte. Deschideți **Candidați** pentru a pregăti candidatura.
+
+Extensia reține doar preferința dvs. de server. **Comutați înapoi la agent4jobs.vercel.app** o elimină. Nu introduceți niciodată parole, cookie-uri sau chei API în extensie. Deschiderea previzualizării nu face nicio cerere AI. Predarea folosește un fragment URL pe care aplicația îl elimină, deși browserul dvs. ar putea păstra o copie în istoricul local sau sincronizat. Închiderea ferestrei pop-up aruncă editările pe care nu le-ați transferat. O redirecționare completă de autentificare poate arunca verificarea, așa că autentificați-vă mai întâi.
+
+<Frame caption="Un anunț fictiv Lumen Workshop capturat, corectat înainte de salvare">
+  <img
+    src="/images/guides/career/posting-capture.png"
+    alt="Verificare Salvați un post arătând rolul fictiv Lumen Workshop, descrierea capturată editabilă și locația, înainte de salvare"
+  />
+</Frame>
+
+## Importați o partajare mobilă
+
+În aplicația nativă curentă iOS sau Android, conectați-vă la instalarea dvs. folosind fluxul existent de autentificare **Alt server**. Folosiți acțiunea **Partajați** a browserului și selectați **Agent4Jobs Resume**. Partajați un URL sau textul anunțului pe care l-ați selectat în mod deliberat. Pe iOS, alegeți **Păstrați pentru verificare, apoi redeschideți aplicația**, întoarceți-vă la ecranul principal și redeschideți singur Agent4Jobs Resume în termen de 15 minute. Extensia de partajare se termină normal; nu lansează aplicația. Deschideți aplicația și autentificați-vă înainte de a partaja; după o zi fără a o deschide, deschideți-o din nou înainte de a partaja. Pe Android, selectarea Agent4Jobs Resume deschide verificarea direct. Verificați instalarea de destinație și textul importat. Pentru un URL public, selectați **Citiți anunțul** pentru a citi fără AI, **Citiți cu AI** pentru a folosi furnizorul dvs. sau completați detaliile manual. Salvați doar după corectarea detaliilor. Controalele de duplicat funcționează ca mai sus. Dacă verificarea duplicatului este indisponibilă pe un server autogăzduit mai vechi, salvarea rămâne disponibilă. Verificați manual Candidaturile înainte de a salva sau actualizați serverul pentru a activa detectarea duplicatelor.
+
+Browserele mobile aleg ce expune foaia lor de partajare. Multe trimit doar un URL, fără titlul paginii, descrierea sau conținutul paginii autentificate. Aplicația primește doar sarcina partajată; nu poate citi sesiunea browserului. Pentru un anunț doar de sesiune, selectați și partajați textul lui sau lipiți-l în **Candidaturi → Salvați postul**. Fișierele și anunțurile multiple nu sunt acceptate. O nouă versiune din magazin este necesară pentru ținta nativă de primire; binarele mai vechi păstrează importul URL/lipire.
+
+Schimbarea serverului sau deconectarea deconectează aplicația nativă prin controalele ei existente de cont. Schițele capturate sunt în domeniul contului și șterse la schimbările de identitate. Pe iOS, textul brut în așteptare rămâne în grupul privat al aplicației până la verificarea o singură dată, anulare sau schimbarea contului/serverului. După 15 minute nu mai este disponibil pentru verificare și este eliminat la următoarea activare a aplicației. Închiderea verificării îl aruncă. O descriere tăiată arată un avertisment și păstrează metadatele sursei incomplete atunci când este salvată. Nicio captură nu creează o înregistrare separată pe server: câmpurile anunțului salvat folosesc fluxurile existente de candidatură, export al contului și ștergere a contului.
+
+## Găsiți un anunț cu căutarea după cuvinte-cheie
+
+Dacă căutarea este disponibilă pe instalarea dvs., dialogul **Salvați un post** arată și **Căutați anunțuri**. Căutarea are nevoie de o conexiune **Acces web** configurată sau de căutare furnizată de server; un furnizor AI singur nu o activează. Verificați **Setări → AI → Acces web** sau întrebați administratorul dacă serverul furnizează căutare. Puteți lipi întotdeauna un link sau un anunț în schimb.
+
+<Steps>
+  <Step title="Căutați un rol">
+    Introduceți un rol, o companie sau o locație sub **Căutați anunțuri**, apoi selectați **Căutați**. Căutarea rulează doar atunci când
+    selectați butonul sau apăsați Enter în acel câmp.
+  </Step>
+  <Step title="Alegeți un anunț">
+    Verificați titlul și descrierea rezultatului. **Vedeți anunțul** deschide pagina sursă într-o filă nouă. Selectați **Folosiți anunțul**
+    pentru a pune adresa lui în **Linkul postului**. Aceasta șterge orice rol, companie, locație și salariu deja în dialog; nu
+    citește și nu salvează anunțul.
+  </Step>
+  <Step title="Citiți și verificați">
+    Alegeți **Citește** pentru a folosi conexiunea dvs. AI sau **Citiți pagina fără AI** doar pentru pagina publică. Verificați
+    **Descrierea salvată**, rolul, compania, locația și salariul. Corectați orice erori. Dacă pagina nu poate fi citită, lipiți
+    textul în **Descriere lipită**.
+  </Step>
+  <Step title="Salvați postul">
+    Alegeți etapa potrivită, apoi selectați **Salvați postul** sau **Înregistrați candidatura**, așa cum este descris mai sus. Rezultatele căutării
+    nu sunt salvate ca candidaturi până când nu alegeți să salvați.
+  </Step>
+</Steps>
+
+Căutarea trimite termenii dvs. serviciului de căutare web configurat. Citirea unui link public contactează site-ul anunțului prin cititorul web configurat sau încorporat. Pe web, **Citește** trimite și anunțul conexiunii dvs. AI. Salvarea unui post nu trimite o candidatură.
+
+Dacă căutarea eșuează sau nu găsește nimic util, schimbați cuvintele-cheie sau lipiți direct un link de anunț. Pentru căutările care rulează după un program, consultați [Găsirea rolurilor automat](/ro/guides/finding-roles-automatically).
+
+Eșecurile căutării numesc o cheie respinsă, o cotă epuizată, o limită temporară de cereri sau un serviciu indisponibil. O conexiune personală oferă **Configurați accesul web** pe loc: reparați-o fără a vă părăsi interogarea, anunțul sau câmpurile editate. Eșecurile de cheie respinsă și cotă rămân vizibile după reîncărcare. Pentru o limită de cereri, așteptați înainte de a încerca din nou. Dacă serverul dvs. furnizează căutare, cereți administratorului lui să repare serviciul; controalele personale de cheie nu îl pot schimba.
+
+<Frame caption="Recuperarea căutării web păstrează interogarea fictivă și oferă repararea conexiunii personale pe loc.">
+  <img
+    src="/images/guides/career/search-key-recovery.png"
+    alt="Dialog web Salvați un post cu un avertisment de cheie Firecrawl respinsă, butonul Configurați accesul web și interogarea fictivă de căutare păstrată"
+  />
+</Frame>
+
+După o cheie respinsă sau o cotă epuizată, **Reîncercați cu _numele conexiunii_** apare atunci când conexiunea dvs. AI implicită testată acceptă căutarea nativă și serverul dvs. acceptă rezerva. Conexiunile directe OpenAI, Anthropic și Google Gemini sunt acceptate; punctele finale personalizate și gateway-urile compatibile sunt excluse, iar modelele individuale pot încă refuza. Verificați conexiunea numită, modelul, domeniul de date doar-interogare și posibilele taxe, apoi aprobați această operațiune. Refuzul vă păstrează interogarea și controalele de recuperare. O reîncercare reușită returnează linkuri de surse preluate, fără a marca conexiunea web eșuată ca gata.
+
+<Frame caption="O reîncercare aprobată explicit returnează un anunț fictiv, păstrând câmpurile postului scrise. Aceasta este interfața web.">
+  <img
+    src="/images/guides/career/search-native-retry.png"
+    alt="Salvați un post arată Reîncercați cu conexiunea fictivă de căutare, un rezultat fictiv de inginer de design preluat și câmpurile păstrate Inginer de accesibilitate și Studio fictiv"
+  />
+</Frame>
+
+Anunțurile lipite și citirea linkurilor publice rămân disponibile cât timp căutarea are nevoie de atenție. Citirea linkurilor publice poate reveni la cititorul încorporat. Căutarea după cuvinte-cheie folosește serviciul de căutare configurat; nu comută în tăcere la căutarea unui furnizor AI.
+
+## Ce este citit dintr-un anunț
+
+După o citire reușită a linkului, **Descrierea salvată** arată un timp relativ de citire și gazda păstrată de cititor,
+precum **Citit acum 3 minute de la jobs.example.test**. Timpul se actualizează cât timp verificarea este deschisă. El spune când aplicația
+a citit pagina, nu când angajatorul a actualizat-o ultima dată; angajatorul ar fi putut schimba sau închide anunțul între timp.
+**Vedeți anunțul** păstrează acea chitanță după salvare, chiar dacă editați mai târziu linkul candidaturii. Anunțurile salvate mai vechi
+fără o gazdă păstrată arată eticheta generică a paginii anunțului; timpii de citire lipsă sau invalizi nu devin niciodată o citire pretinsă.
+Descrierile lipite rămân etichetate **Descriere lipită**.
+
+<Frame caption="Un anunț fictiv citit, verificat înainte de salvare. Chitanța numește gazda sursă păstrată și timpul scurs.">
+  <img
+    src="/images/guides/career/posting-read-review.png"
+    alt="Verificare Salvați un post pentru Lumen Workshop arătând Citit acum 3 minute de la jobs.example.test și un avertisment că angajatorul ar fi putut schimba anunțul"
+  />
+</Frame>
+
+<Frame caption="Chitanța de citire păstrată rămâne cu descrierea salvată. Editarea linkului postului nu îi reetichetează sursa.">
+  <img
+    src="/images/guides/career/posting-read-saved.png"
+    alt="Anunț fictiv Lumen Workshop salvat, arătând linkul lui editat și chitanța originală de citire jobs.example.test"
+  />
+</Frame>
+
+Pe web, **Citește** folosește [conexiunea dvs. AI](/ro/guides/using-ai). Pentru a citi un link public fără a trimite anunțul unui furnizor AI, folosiți **Opțiuni de citire → Citiți pagina fără AI**. Dacă nicio conexiune AI nu este disponibilă, alegeți **Citiți pagina fără AI** sub link. Aplicația verifică dacă serverul acceptă această opțiune înainte de a citi. Dacă verificarea eșuează, reîncercați, actualizați serverul sau completați detaliile manual.
+
+| Lipiți | Fără AI | Cu AI |
+| --- | --- | --- |
+| Un link de post | Citește textul paginii și ar putea completa rolul, compania și locația din detalii structurate ale postului. | Ar putea completa și salariul și enumera cerințele postului. |
+| Textul anunțului | Păstrează textul. Verificați orice detalii completate din prima linie. | Ar putea completa rolul, compania, locația, salariul și cerințele. |
+
+Textul lipit este salvat până la 20.000 de caractere. Un link își păstrează adresa originală; descrierea lui rămâne goală până când îl citiți sau lipiți text. O **Descriere salvată** lungă derulează în interiorul propriei casete, așa că rolul, compania și butoanele de salvare rămân accesibile.
+
+<Frame caption="Textul lung lipit și descrierea salvată derulează fiecare în interiorul propriei casete. Rolul, compania și Salvați postul rămân accesibile sub ele.">
+  <img
+    src="/images/guides/adding-an-application/long-description.png"
+    alt="Dialog Salvați un post cu un anunț lung într-o casetă de text derulabilă, un avertisment de descriere tăiată și începutul câmpului separat Descriere salvată"
+  />
+</Frame>
+Verificați **Descrierea salvată** după citire. Dacă este tăiată sau incompletă, lipiți textul lipsă în câmp înainte de
+a pregăti CV-ul dvs. Linkul original este păstrat. Detaliile sursei, precum timpul preluării, apar atunci când sunt disponibile și
+nu garantează că anunțul este curent.
+
+Când o pagină publică date structurate ale postului, propriul titlu și compania ei sunt păstrate peste orice sugerează un model, iar întreruperile de linie scăpate din descrierea ei sunt decodate. Titlul exact al angajatorului este ceea ce folosesc sistemul lor de candidatură și e-mailurile. Formularele de candidatură, butoanele și selectoarele lor și textul standard de egalitate de șanse sau veterani sunt lăsate în afara descrierii salvate; textul propriu al rolului este păstrat.
+
+Îmbogățirea AI este opțională. Dacă eșuează, descrierea preluată este păstrată, așa că puteți completa câmpurile manual. Când ați lipit dvs. textul anunțului și AI nu l-a putut citi, textul rămâne în **Linkul postului sau textul anunțului** și este salvat de acolo; nicio a doua casetă **Descriere salvată** nu apare. O stare explică eșecul. În dialogul web, acțiunile de salvare rămân în partea de jos cât timp derulați câmpurile.
+
+<Note>
+  Doar paginile publice HTTP(S) pot fi citite. Dacă o pagină cere autentificare sau nu poate fi preluată, lipiți descrierea ei în
+  **Descriere lipită**, completați rolul și compania și salvați. Linkul original rămâne cu postul.
+</Note>
+
+## Adăugați mai multe detalii
+
+Dialogul de adăugare păstrează lucrurile scurte în mod intenționat. Odată ce candidatura este salvată, propria ei pagină se deschide. Rândurile ei **Detalii** deschid o foaie laterală pentru salariu, sursă, persoane, etichete, note și urmăriri. Pentru a edita totul într-un singur formular, inclusiv linkul anunțului, locația și CV-ul legat, deschideți meniul **⋯** al candidaturii și selectați **Editați detaliile…**. Consultați [Gestionarea unei candidaturi](/ro/guides/managing-an-application).
+
+## Alte modalități de a adăuga candidaturi
+
+- **Dintr-o foaie de calcul**: importați multe deodată dintr-un fișier CSV în aplicația web sau mobilă nativă. Verificați potrivirile coloanelor și sumarul înainte de a importa. Consultați [Importarea candidaturilor din CSV](/ro/guides/importing-applications-from-csv).
+- **Dintr-un client AI**: creați candidaturi prin MCP. Consultați [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp).
+
+## Pași următori
+
+- [Gestionarea unei candidaturi](/ro/guides/managing-an-application): mutați-o prin etape și păstrați note.
+- [Adaptarea unui CV pentru un post](/ro/guides/tailoring-a-resume-for-a-job): faceți o versiune a CV-ului dvs. pentru acest anunț.
+
+## Recitiți un anunț
+
+Pe web, citirea altui anunț înlocuiește valorile din citirea anterioară. Câmpurile pe care le-ați tastat sau șters în mod deliberat rămân ale dvs., inclusiv editările făcute cât timp citirea rulează. Aceleași alegeri de citire se aplică de fiecare dată. Folosiți **Citiți pagina fără AI** pentru un link public dacă doriți să săriți pasul AI. Puteți și lipi anunțul sau introduce rolul și compania manual.

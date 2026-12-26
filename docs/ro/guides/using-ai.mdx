@@ -1,0 +1,343 @@
+---
+title: "Conectarea unui furnizor AI"
+description: "Adăugați propria cheie de furnizor AI în Agent4Jobs Resume, testați conexiunea și alegeți ce furnizor folosesc asistentul și celelalte funcții AI."
+---
+
+Agent4Jobs Resume nu include un model AI propriu. Pentru a folosi asistentul, importurile AI, schițarea și celelalte funcții AI, conectați un furnizor precum OpenAI, Anthropic sau Google Gemini. Tot restul aplicației funcționează fără AI.
+
+Pe o instanță găzduită independent, administratorul poate [configura un furnizor partajat](/ro/self-hosting/job-search-and-ai).
+Setările arată apoi că AI este activat global, iar controalele personale ale furnizorului sunt ascunse. Puteți folosi funcțiile AI
+fără a introduce propria cheie. Pașii de mai jos se aplică atunci când furnizorii personali sunt disponibili.
+
+## Înainte de a începe
+
+- Obțineți o cheie API din panoul furnizorului dumneavoastră. Plătiți furnizorul direct pentru ce folosiți. Serverele locale Ollama și compatibile OpenAI, precum LM Studio, se pot conecta fără cheie.
+- Știți ce model doriți să folosiți, precum `gpt-6-luna` sau `claude-haiku-5-5`. Agent4Jobs Resume sugerează o valoare implicită pentru fiecare furnizor, dar contul dumneavoastră s-ar putea să nu aibă acces la fiecare model.
+
+Setările personale **AI** afișează un memento de facturare înainte și după ce conectați un furnizor. Furnizorul dumneavoastră vă poate taxa contul pentru cererile făcute cu cheia API, conform planului său. Conexiunile gestionate de server afișează în schimb **Gestionat de serverul dumneavoastră**.
+
+## Adăugați un furnizor
+
+<Steps>
+  <Step title="Deschideți setările AI">
+    Selectați numele dumneavoastră din partea de jos a barei laterale pentru a deschide **Setări**, apoi alegeți **AI**. Puteți merge și direct la `https://agent4jobs.vercel.app/dashboard/settings/ai`. Instanțele găzduite independent folosesc propria adresă.
+  </Step>
+  <Step title="Începeți adăugarea unui furnizor">
+    Sub **Conexiuni**, selectați **Adaugă o conexiune**.
+  </Step>
+  <Step title="Alegeți furnizorul și completați câmpurile">
+    Alegeți furnizorul din lista **Furnizor**. Agent4Jobs Resume sugerează **Modelul** său obișnuit. Folosiți **Obține o cheie API** pentru a deschide setările de cheie ale acelui furnizor, apoi lipiți cheia în **Cheie API**. Schimbarea furnizorilor șterge cheia tastată. Schimbați modelul dacă doriți altul.
+
+    Pentru un furnizor numit, extindeți **Nume și URL de bază** numai când doriți un **Nume** sau un **URL de bază** personalizat. O adresă personalizată existentă este afișată când editați conexiunea. Pentru ambii furnizori compatibili OpenAI, **URL de bază (obligatoriu)** rămâne vizibil. Introduceți o adresă `http://` sau `https://`; o adresă invalidă sau lipsă primește o explicație în linie și nu poate fi salvată. Serverul verifică separat ce adrese permite.
+
+    <Frame caption="Adăugați o conexiune AI într-un singur dialog">
+      <img src="/images/guides/using-ai/add-provider-dialog.webp" alt="Dialogul Adaugă o conexiune cu furnizor, cheie, model, modele pentru sarcini, nume și URL de bază, și Salvează și testează" />
+    </Frame>
+
+  </Step>
+  <Step title="Salvați și testați">
+    Selectați **Salvează și testează**. Agent4Jobs Resume salvează furnizorul, apoi îi trimite o cerere minusculă pentru a verifica dacă cheia, adresa și fiecare model configurat funcționează. Dacă testul trece, dialogul se închide și furnizorul este gata de utilizare.
+  </Step>
+</Steps>
+
+Dacă testul eșuează, dialogul explică cauza și recuperarea în limba dumneavoastră. Reîncercarea **Salvează și testează** actualizează aceeași conexiune salvată. Puteți, de asemenea, să îl închideți și să folosiți **Editează** mai târziu.
+
+După prima conexiune reușită în setări, **AI este gata** oferă cinci pași următori pe web și mobil:
+
+- **Îmbunătățește linia selectată**: alegeți un CV, apoi selectați textul pe care doriți să îl îmbunătățiți în Scrie.
+- **Revizuiește scrierea**: alegeți un CV și deschideți verificarea Scrierii sale.
+- **Verifică potrivirea**: alegeți o candidatură și deschideți Potrivire.
+- **Scrisoare de intenție nouă**: deschideți crearea scrisorii, cu un CV opțional.
+- **Întreabă antrenorul**: deschideți antrenorul de Carieră.
+
+Dacă nu aveți încă CV-uri sau candidaturi, selectoarele oferă să creați un CV sau să salvați un loc de muncă. Deschiderea unui pas următor nu generează text și nu vă trimite documentele către AI. Fiecare acțiune AI cere în continuare aprobare înainte de trimitere. Puteți respinge aceste sugestii; adăugarea altei conexiuni funcționale nu le afișează din nou. Configurarea deschisă dintr-o sarcină de editare sau antrenament vă menține în acea sarcină.
+
+<Frame caption="Alegeți ce să faceți după conectarea primului furnizor AI">
+  <img
+    src="/images/guides/using-ai/first-connection-next-steps.png"
+    alt="AI este gata oferă Îmbunătățește linia selectată, Revizuiește scrierea, Verifică potrivirea, Scrisoare de intenție nouă și Întreabă antrenorul, cu un buton de respingere"
+  />
+</Frame>
+
+### Câmpurile
+
+| Câmp             | Ce să introduceți                                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Furnizor**      | Compania sau serviciul care rulează modelul.                                                                                                                                             |
+| **Cheie API**       | Cheia din panoul furnizorului dumneavoastră. Obligatorie cu excepția Ollama și a serviciilor compatibile OpenAI, unde o puteți lăsa goală pentru un server local care nu necesită autentificare. |
+| **Model**         | Numele modelului exact cum îl scrie furnizorul dumneavoastră. Obligatoriu.                                                                                                                            |
+| **Model rapid**    | Opțional. Modelul pentru importul CV-ului, Îmbunătățește și citirea anunțurilor de locuri de muncă. Lăsați-l gol pentru a folosi **Modelul**.                                                                               |
+| **Model capabil** | Opțional. Modelul pentru asistent și schițele de scrisori. Lăsați-l gol pentru a folosi **Modelul**.                                                                                               |
+| **Nume**          | O etichetă pe care o veți recunoaște, precum „Work OpenAI”. Sub **Nume și URL de bază** pentru furnizorii numiți. Dacă îl lăsați gol, se folosește numele furnizorului.                                   |
+| **URL de bază**      | Adresa la care merg cererile. Sub **Nume și URL de bază** pentru furnizorii numiți; obligatoriu și vizibil pentru serviciile compatibile OpenAI. Schimbarea lui necesită din nou cheia API.                  |
+
+### Alegerea unui model
+
+Folosiți **Alege modelul**, săgeata de lângă **Model**, pentru a vedea alegerile încorporate chiar și când un model este deja selectat. **Recomandat** oferă sugestii pentru munca de zi cu zi și o alternativă **Mai capabilă**. **Toate modelele** conține alegerile încorporate suplimentare. Pe web, tastarea filtrează lista; pe mobil, selectorul are un câmp de căutare.
+
+OpenAI pornește cu `gpt-6-luna`, un model rapid, cu cost mai mic, pentru munca de zi cu zi. Valorile implicite sunt sugestii de pornire pentru conexiunile noi. Modelele salvate rămân cum le-ați setat până când le schimbați.
+
+<Frame caption="Alegeți un model încorporat sau introduceți propriul ID de model">
+  <img
+    src="/images/guides/using-ai/model-choices.webp"
+    alt="Selectorul de modele OpenAI cu grupurile Recomandat și Toate modelele"
+  />
+</Frame>
+
+Lista încorporată este selectată pentru text și utilizarea instrumentelor. Endpointul și planul dumneavoastră decid ce modele sunt disponibile. Puteți introduce orice ID de model pe care endpointul îl acceptă, inclusiv un model privat sau personalizat. Unii furnizori nu au sugestii încorporate; câmpul lor de model rămâne editabil. Verificați asistența pentru apelarea instrumentelor la furnizor când alegeți un model personalizat pentru asistent.
+
+### Modele pentru sarcini (opțional)
+
+Pentru cost mai mic fără a schimba modelul de zi cu zi, extindeți **Modele pentru sarcini** sub **Model** pe web sau mobil și alegeți:
+
+- Un **Model rapid** pentru importul CV-ului, Îmbunătățește și citirea anunțurilor de locuri de muncă.
+- Un **Model capabil** pentru asistent și schițele de scrisori.
+
+Lăsați oricare câmp gol pentru a folosi modelul de mai sus. O conexiune cu un singur model continuă, prin urmare, să funcționeze exact ca înainte, cu aceeași cheie, furnizor și aprobare. Modelele pentru sarcini folosesc aceeași conexiune; Agent4Jobs Resume nu trece niciodată la alt furnizor.
+
+**Salvează și testează** verifică fiecare model configurat. Dacă unul este indisponibil, conexiunea rămâne oprită până când îl corectați sau îl goliți, astfel încât un model neacceptat să nu fie niciodată folosit în tăcere. Schimbarea unui model pentru sarcini necesită și ea un test proaspăt și pune în pauză munca AI programată până când reactivați fiecare programare. Fiecare dialog de aprobare numește modelul care va primi acea acțiune.
+
+<Frame caption="Modele rapide și capabile opționale pe o singură conexiune testată">
+  <img
+    src="/images/guides/using-ai/task-models.webp"
+    alt="Dialogul de adăugare a furnizorului cu Modele pentru sarcini (opțional) extins, arătând câmpurile goale Model rapid și Model capabil deasupra Setărilor avansate restrânse"
+  />
+</Frame>
+
+### Furnizori acceptați
+
+Sugestiile favorizează modelele rapide, eficiente ca cost, pentru sarcinile AI de zi cu zi. Ele se aplică la adăugarea unui furnizor; modelele salvate rămân cum au fost selectate. Puteți introduce alt model disponibil contului dumneavoastră.
+
+| Furnizor                    | Model implicit                                        | URL de bază implicit                                   |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| OpenAI                      | `gpt-6-luna`                                         | `https://api.openai.com/v1`                        |
+| Anthropic Claude            | `claude-haiku-5-5`                                   | `https://api.anthropic.com/v1`                     |
+| Google Gemini               | `gemini-3.5-flash-lite`                              | `https://generativelanguage.googleapis.com/v1beta` |
+| Vercel AI Gateway           | `openai/gpt-6-luna`                                  | `https://ai-gateway.vercel.sh/v3/ai`               |
+| OpenRouter                  | `anthropic/claude-haiku-5.5`                         | `https://openrouter.ai/api/v1`                     |
+| Mistral AI                  | `mistral-small-latest`                               | `https://api.mistral.ai/v1`                        |
+| Cohere                      | `command-r7b-12-2024`                                | `https://api.cohere.com/v2`                        |
+| xAI Grok                    | `grok-4.3`                                           | `https://api.x.ai/v1`                              |
+| Groq                        | `openai/gpt-oss-20b`                                 | `https://api.groq.com/openai/v1`                   |
+| DeepSeek                    | `deepseek-flash`                                     | `https://api.deepseek.com/v1`                      |
+| Together.ai                 | `Qwen/Qwen3.8-Flash`                                 | `https://api.together.xyz/v1`                      |
+| Fireworks                   | `accounts/fireworks/models/deepseek-v4p1-flash-1017` | `https://api.fireworks.ai/inference/v1`            |
+| Cerebras                    | `qwen-3.8-27b`                                       | `https://api.cerebras.ai/v1`                       |
+| Perplexity                  | `sonar`                                              | `https://api.perplexity.ai`                        |
+| Ollama                      | `gpt-oss:20b-cloud`                                  | `https://ollama.com/api`                           |
+| Compatibil OpenAI           | niciunul, introduceți-l pe al dumneavoastră                                 | niciunul, introduceți-l pe al dumneavoastră                               |
+| Compatibil OpenAI Responses | niciunul, introduceți-l pe al dumneavoastră                                 | niciunul, introduceți-l pe al dumneavoastră                               |
+
+Ollama folosește implicit un model cloud pentru URL-ul său de bază găzduit. Pentru un server Ollama local, introduceți numele unui model instalat pe acel server și schimbați URL-ul de bază.
+
+Alegeți **Compatibil OpenAI** pentru un serviciu care acceptă Chat Completions (`/chat/completions`). Alegeți **Compatibil OpenAI Responses** când serviciul necesită API-ul Responses (`/responses`). Introduceți modelul și URL-ul de bază, precum `https://gateway.example.com/v1`. Agent4Jobs Resume adaugă calea endpointului. Lăsați cheia API goală numai dacă serviciul dumneavoastră acceptă cereri neautentificate.
+
+Pentru conexiunile Responses, țineți datele de autentificare, parametrii de interogare și fragmentele în afara URL-ului de bază. Agent4Jobs Resume trimite `store: false` cu fiecare cerere. Verificați politica proprie de păstrare a gateway-ului înainte de a vă distribui datele.
+
+URL-ul de bază trebuie să înceapă cu `https://` și să indice o adresă publică. Pe instanța găzduită, asta înseamnă că un model care rulează pe propriul computer (de exemplu, un Ollama local) nu poate fi conectat. Cei care găzduiesc independent pot permite adresele locale și `http://`; vedeți [Variabile de mediu](/ro/self-hosting/environment-variables).
+
+## Testați din nou un furnizor
+
+Fiecare furnizor salvat apare ca rând sub **Conexiuni**, arătându-și numele, modelul și ultimele patru caractere ale cheii. Când setați modele pentru sarcini, rândul arată și ce model folosesc sarcinile rapide și capabile. Rândul arată **Oprit** lângă nume când furnizorul nu este în uz.
+
+<Frame caption="Conexiunile dumneavoastră AI">
+  <img
+    src="/images/guides/using-ai/provider-row-connected.png"
+    alt="Setările AI cu conexiunea fictivă Work OpenAI"
+  />
+</Frame>
+
+Selectați **Testează** pe un rând pentru a-l verifica din nou. Rezultatul apare separat: **Conectat** cu timpul dus-întors (de exemplu, **Conectat · 420 ms**) sau o eroare care explică ce să verificați. Butonul revine la **Testează**, astfel încât îl puteți rula din nou. Un test eșuat face conexiunea indisponibilă. Un test trecut o face gata, cu excepția cazului în care ați oprit-o deliberat; **Testează** păstrează acea alegere. Porniți-o în **Editează** când doriți să o folosiți din nou.
+
+Un test eșuat afișează unul dintre aceste mesaje:
+
+| Mesaj                                                                                        | Ce să verificați                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cheia a fost respinsă. Verificați cheia și testați din nou.                                            | Furnizorul a răspuns cu 401 sau 403 sau nu a fost introdusă nicio cheie. Lipiți cheia din nou și confirmați că aparține acestui furnizor.                                                                                                                                                                      |
+| Modelul nu a fost disponibil sau nu a putut finaliza testul. Verificați-i numele sau încercați alt model. | Furnizorul a răspuns cu 404 sau nu cunoaște modelul. Verificați ID-ul modelului sau URL-ul de bază dacă l-ați schimbat.                                                                                                                                                                                |
+| Serviciul nu a putut fi atins. Verificați adresa și conexiunea, apoi încercați din nou.             | Serverul Agent4Jobs Resume nu s-a putut conecta la URL-ul de bază sau furnizorul nu a răspuns în 30 de secunde. Pe o instanță găzduită independent, serverul are nevoie de acces la rețea către furnizor; măriți [`AI_TEST_TIMEOUT_MS`](/ro/self-hosting/environment-variables#ai-și-redis) pentru modelele locale lente. |
+| Introduceți URL-ul de bază API al serviciului dumneavoastră și testați din nou.                                         | URL-ul de bază nu indică API-ul furnizorului. Folosiți URL-ul de bază API din documentația furnizorului dumneavoastră.                                                                                                                                                                                      |
+| Furnizorul a limitat această cerere. Așteptați și încercați din nou; verificați cota contului.               | Furnizorul a răspuns cu 429. Așteptați, apoi verificați cota și facturarea la furnizor.                                                                                                                                                                                                      |
+| Furnizorul a raportat o eroare de server. Încercați din nou mai târziu.                                         | Furnizorul a răspuns cu o eroare 5xx. Încercați din nou mai târziu.                                                                                                                                                                                                                                        |
+| Nu a răspuns. Verificați cheia, modelul și URL-ul de bază.                                   | Testul a eșuat din alt motiv. Verificați toate cele trei câmpuri și testați din nou.                                                                                                                                                                                                                      |
+
+Meniul **⋯** al fiecărui rând are **Șterge furnizorul**, astfel încât puteți elimina o conexiune fără a o deschide.
+
+## Editați, opriți sau ștergeți un furnizor
+
+Selectați **Editează** pe rândul unui furnizor.
+
+<Frame caption="Editați un furnizor salvat fără a-i expune cheia">
+  <img
+    src="/images/guides/using-ai/edit-provider-dialog.webp"
+    alt="Dialogul de editare a furnizorului pentru Fictional custom OpenAI cu câmpurile Avansate extinse, un URL de bază local personalizat și cheia salvată lăsată goală"
+  />
+</Frame>
+
+- **Schimbați cheia, modelul, modelele pentru sarcini, numele sau URL-ul de bază**, apoi selectați **Salvează și testează**. Lăsați **Cheia API** goală pentru a păstra cheia salvată. Schimbarea cheii, modelului, modelelor pentru sarcini sau URL-ului de bază oprește furnizorul până când noul test trece.
+- **Porniți-l sau opriți-l** cu **Folosește acest furnizor**. Numai un furnizor care a trecut testul poate fi pornit. Un furnizor oprit rămâne salvat, dar nu este oferit nicăieri în aplicație.
+- **Ștergeți-l** din meniul **⋯** al rândului sau din butonul **Șterge furnizorul** de sub **Editează**, apoi confirmați cu butonul roșu **Șterge furnizorul**. Alegeți **Păstrează furnizorul** pentru a-l păstra. Furnizorul și cheia sa stocată sunt eliminate numai după confirmare.
+
+<Frame caption="Confirmați înainte de a șterge un furnizor salvat">
+  <img
+    src="/images/guides/using-ai/provider-delete-confirmation.png"
+    alt="Confirmarea ștergerii furnizorului pentru Fictional working connection, cu Păstrează furnizorul și un buton roșu Șterge furnizorul"
+  />
+</Frame>
+
+<Warning>
+  Ștergerea unui furnizor nu poate fi anulată. Conversațiile își păstrează istoricul și modificările în așteptare, dar trimiterea se oprește până când
+  alegeți explicit altă destinație. Documentele și modificările deja acceptate nu sunt afectate.
+</Warning>
+
+## Vedeți utilizarea AI
+
+Deschideți **Setări → AI → Săptămâna aceasta**. Pe mobilul nativ, deschideți **Setări → Furnizori AI**. Raportul arată încercările de cerere înregistrate pentru contul dumneavoastră, grupate după conexiune, acțiune și modelul cerut. Selectați **Reîmprospătează utilizarea** pentru a citi cele mai recente totaluri. Săptămânile rulează de luni până duminică în fusul orar salvat al contului; raportul își arată datele și fusul orar.
+
+O încercare de cerere înseamnă un apel către transportul furnizorului după verificările de autorizare și context ale serverului. O reîncercare contează din nou. Dacă un asistent apelează un model, rulează un instrument, apoi apelează modelul din nou, acelea sunt două încercări. Fragmentele de flux și instrumentele care nu fac nicio cerere AI nu adaugă niciuna. O rezervă de căutare nativă a furnizorului face o cerere AI și contează ca încercare suplimentară. Copierea, salvarea sau redeschiderea unui rezultat, verificările deterministe, vorbirea browserului și acțiunile refuzate înainte de expediere nu adaugă niciuna. Testele de conexiune ale furnizorului și munca AI programată contează și ele. Căutarea obișnuită prin servicii web și citirea paginilor sunt în afara acestui raport AI. Reîncercările explicite de căutare AI la salvarea locului de muncă apar ca **Cercetare web**; rezervele de chat rămân sub acțiunea acelei conversații. Versiunile mai vechi ale aplicației grupează reîncercările independente de căutare AI sub **Asistent**.
+
+<Frame caption="Gestionați conexiunile AI și încercările de cerere">
+  <img
+    src="/images/guides/using-ai/weekly-ai-usage.png"
+    alt="Setările AI cu conexiunea fictivă Work OpenAI, încercările de cerere din Săptămâna aceasta, Accesul web și preferința de memorie"
+  />
+</Frame>
+
+Încercările de transport eșuate și anulate rămân în istoric. Aceste totaluri nu sunt facturarea furnizorului, numărări de tokeni, costuri sau dovada că furnizorul a primit o cerere. Serverul înregistrează o încercare înainte de I/O de rețea, astfel încât o întrerupere a serverului poate lăsa o încercare înregistrată netrimisă. Cererile anterioare nu sunt reconstruite când înregistrarea devine prima dată disponibilă.
+
+Rezultatele salvate din **Biblioteca** spațiului de lucru și revizuirile **Verifică → Scriere** arată numărul lor înregistrat de încercări, eticheta conexiunii, tipul furnizorului și modelul cerut. Schițele acceptate ale corpului scrisorii arată și ele sursele în editorul scrisorii și în Istoric. Selectarea anterioară a schiței, revizuirile și recuperarea păstrează referințele corespunzătoare. Sursele reutilizate ale răspunsurilor AI își păstrează genealogia înregistrată; salvarea sau reutilizarea lor nu face o altă cerere către furnizor. Rezultatele mai vechi spun **Istoricul cererilor AI indisponibil pentru acest rezultat.** în loc să ghicească un număr.
+
+Importurile AI din PDF și Word revizuite își păstrează sursele în **Istoricul** CV-ului pe web și mobil, inclusiv copiile deținute și versiunile salvate. Sursele rămân în afara JSON-ului portabil al CV-ului și descărcărilor pentru angajatori. Rezultatele de import de pe servere mai vechi s-ar putea să nu aibă sursă înregistrată; citirea lor din nou nu este automată. Vedeți [Importarea unui CV](/ro/guides/importing-resumes#revizuiți-ce-a-intrat).
+
+**Îmbunătățește** arată încercările înregistrate ale sugestiei revizuite, conexiunea și modelul inițiale. **Înlocuiește** păstrează acele surse cu CV-ul sau scrisoarea editată; **Păstrează-l pe al meu** lasă documentul neschimbat. Anulează și Refă poartă sursele cu formularea acceptată, inclusiv o sugestie cu formulare identică. Sursele anterioare de import sau schiță rămân. Salvarea, recuperarea, Anulează și Refă nu generează niciodată din nou; raportul săptămânal contează în continuare încercarea inițială dacă aruncați sau anulați rezultatul ei. Sugestiile de pe servere mai vechi rămân utilizabile cu istoric de cereri necunoscut.
+
+Acceptarea unei modificări a asistentului sau a unei rescrieri **Scriere** păstrează, de asemenea, sursele înregistrate ale rezultatului salvat cu documentul. Modificările în așteptare, respinse și învechite nu adaugă surse. Anulează restaurează conținutul și sursele anterioare; acceptarea din nou reutilizează rezultatul înregistrat. Dacă mai multe modificări acceptate împărtășesc un răspuns, anularea uneia singure păstrează sursa acelui răspuns pentru celelalte. Aceste acțiuni nu fac nicio cerere nouă către furnizor, iar înregistrările anterioare fără surse rămân necunoscute.
+
+<Frame caption="Istoricul păstrează sursa inițială a revizuirii Scriere acceptate după ce conexiunea ei fictivă este ștearsă.">
+  <img
+    src="/images/guides/using-ai/accepted-writing-sources.png"
+    alt="Istoricul CV-ului arătând o încercare de cerere AI de la Fictional Review AI, furnizor compatibil OpenAI, modelul review-main și versiunile salvate curentă și anterioară."
+  />
+</Frame>
+
+Redenumirea, schimbarea sau ștergerea unei conexiuni nu rescrie etichetele sau modelele ei istorice. Utilizarea rămâne lizibilă fără un furnizor AI activ. Exportul contului include istoricul utilizării, iar ștergerea contului îl elimină. Un server mai vechi fără raportare afișează un aviz de actualizare/reîncercare.
+
+## Ce furnizor este folosit
+
+Puteți salva mai mulți furnizori, de exemplu câte unul pentru fiecare cont sau câte unul pentru fiecare model.
+
+- Un furnizor este **implicitul** dumneavoastră, marcat **Implicit** în **Setări → AI**. Pentru a-l schimba, alegeți **Fă implicit** pe alt furnizor pornit și testat. Fiecare funcție AI unde nu alegeți un furnizor folosește implicitul.
+- Prima conexiune funcțională devine implicitul explicit. Utilizarea altei conexiuni într-o conversație nu îl schimbă. Dacă implicitul este indisponibil, alte acțiuni oferă cea mai veche conexiune funcțională și vă cer să aprobați acea destinație înainte de trimitere.
+- Conversațiile păstrează furnizorul cu care au început. Când încetează să funcționeze, istoricul și propunerile în așteptare rămân lizibile. Alegeți alt model și aprobați trimiterea mesajelor anterioare acolo înainte de a continua. Pregătirea programată folosește numai conexiunea ei selectată. Ștergerea sau oprirea acelei conexiuni ori schimbarea cheii, modelului sau adresei ei pune în pauză programările asociate și anulează munca în coadă. Alegeți o conexiune testată și aprobați-o când activați din nou programarea; nu trece niciodată automat la implicit. O cerere deja trimisă nu poate fi retrasă.
+- Actualizarea la programarea legată de destinatar pune în pauză o dată programările existente de pregătire a interviului. Revizuiți-le și activați-le din nou pentru a le aproba conexiunea. Dacă un administrator schimbă detaliile unei conexiuni gestionate de server, munca programată refuză acea destinație schimbată până când o aprobați din nou.
+- În **Folosește acest furnizor**, comutatorul arată rezultatul salvat al fiecărei modificări. Dacă pornirea sau oprirea eșuează, comutatorul rămâne cum a fost salvat, iar dialogul spune de ce.
+- Practica vocală folosește implicitul când furnizorul său oferă modele de vorbire, altfel alt furnizor care o face, altfel browserul dumneavoastră.
+- **Asistentul** vă permite să schimbați modelele din meniul de model din antetul său oricând. Vedeți [Utilizarea asistentului](/ro/guides/using-the-assistant).
+- **Verifică → Scriere** vă permite să alegeți furnizorul pentru fiecare revizuire.
+
+## Conectați-vă din asistent în schimb
+
+Dacă niciun furnizor nu este încă conectat, deschiderea asistentului în editor afișează **Conectează un furnizor AI** cu OpenAI, Anthropic și **Altul · Compatibil OpenAI**. Introduceți cheia și modelul acolo și selectați **Conectează**. Salvează și testează furnizorul la fel ca setările. Fiecare sarcină blocată are și **Configurează AI**, care deschide aceeași configurare fără a vă părăsi munca. Conexiunile salvate existente afișează controale de reparare în loc de textul de prima rulare. Pentru ceilalți furnizori, folosiți **AI**.
+
+Dacă căutarea conexiunii eșuează, reîncercați-o înainte de a configura alt furnizor. Conexiunile dumneavoastră salvate nu s-au schimbat. Programările de pregătire a interviului afișează o acțiune de reîncercare cât timp conexiunile sunt indisponibile; configurarea revine după o căutare reușită.
+
+![Pregătirea interviului își păstrează formularul și oferă Încearcă din nou când conexiunile AI nu pot fi încărcate](/images/guides/career/rx98-schedule-lookup-error.png)
+
+<Frame caption="Asistentul are nevoie de un furnizor; editarea manuală rămâne disponibilă">
+  <img
+    src="/images/guides/using-ai/assistant-connect-provider.webp"
+    alt="Alegeri de conexiune ale asistentului lângă editor, fără niciun furnizor AI conectat"
+  />
+</Frame>
+
+Sugestiile de furnizori și modele vin cu aplicația. Deschiderea setărilor nu cere logo-uri sau un catalog de la models.dev. Puteți introduce în continuare un ID de model personalizat.
+
+## Cum este stocată cheia dumneavoastră
+
+Cheia API personală este criptată pe serverul Agent4Jobs Resume cu AES-256-GCM înainte de a fi salvată și nu este niciodată afișată din nou. Setările arată întotdeauna numai ultimele patru caractere. Când o funcție are nevoie de cheie, serverul o decriptează doar suficient pentru a vă apela furnizorul.
+
+Instanțele găzduite independent criptează cheile cu variabila de mediu `ENCRYPTION_SECRET`. Până când este setată, **AI** afișează „Conexiunile AI nu sunt disponibile pe acest server până când ENCRYPTION_SECRET este setat.” Dacă secretul se schimbă mai târziu, cheile salvate nu mai pot fi decriptate. Eroarea vă cere să introduceți cheia din nou: deschideți **Setări → AI**, selectați **Editează** pe furnizor, lipiți cheia și selectați **Salvează și testează**.
+
+## Ce este trimis furnizorului dumneavoastră
+
+Cererile merg de la serverul Agent4Jobs Resume la furnizorul ales, folosind cheia dumneavoastră. Fiecare acțiune interactivă vă cere să aprobați furnizorul, modelul și datele ei înainte de trimitere. Anularea păstrează sarcina disponibilă. Modificările destinației cât timp aprobarea este deschisă necesită o altă aprobare. Cererile programate rulează numai după ce activați programarea. Fiecare acțiune își explică intrările și conexiunea:
+
+| Funcție                      | Ce este trimis                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asistent                    | Mesajul dumneavoastră, CV-ul sau scrisoarea deschisă (cu excepția cazului în care o eliminați din mesaj), anunțul locului de muncă și notele dumneavoastră despre candidatura legată (cu excepția cazului în care eliminați anunțul), atașamentele pe care le adăugați și mesajele anterioare din conversație. |
+| **Îmbunătățește linia selectată**    | Linia pe care o îmbunătățiți și restul acelui câmp.                                                                                                                                                                                         |
+| **Verifică → Scriere**          | Textul CV-ului dumneavoastră.                                                                                                                                                                                                                      |
+| Importarea unui fișier PDF sau Word | PDF: fișierul complet numai după alegerea citirii AI; citirea locală nu trimite nimic. Word: textul documentului extras după aprobare.                                                                                                             |
+| Schițarea unei scrisori            | CV-ul legat și anunțul locului de muncă al candidaturii.                                                                                                                                                                                          |
+| Adăugarea unei candidaturi        | Textul anunțului locului de muncă pe care îl lipiți sau importați dintr-un URL.                                                                                                                                                                                              |
+
+Cariera adaugă aceste utilizări:
+
+| Acțiune                            | Ce este trimis                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schițarea și revizuirea în spațiul de lucru     | Anunțul și detaliile candidaturii, interviul relevant, notele, documentele selectate trimise sau curente, faptele și poveștile utilizabile, preferințele și răspunsul sau mesajul revizuit. |
+| Antrenor de carieră                      | Mesajul dumneavoastră, mesajele anterioare și atașamentele din conversație, plus contextul candidaturii și Cunoștințelor pe care îl lăsați pornit. Cercetarea web este o opțiune separată.               |
+| Rezumat programat al interviului      | Contextul interviului și candidaturii folosit de Pregătirea interviului, prin conexiunea AI aleasă a programării.                                                                             |
+| Transcriere vocală               | Înregistrarea sau fișierul audio ales, către conexiunea de vorbire numită lângă acțiune.                                                                                                 |
+| Citirea cu voce tare a unei întrebări de practică | Textul întrebării, către conexiunea de vorbire selectată; vorbirea browserului poate fi folosită în schimb.                                                                                              |
+
+Acțiunile de text din spațiul de lucru folosesc conexiunea implicită. **Setările vocale** pot folosi altă conexiune capabilă de vorbire sau vorbirea browserului. Utilizarea vorbirii poate fi facturată separat de antrenamentul text. Descoperirea automată a rolurilor folosește conexiunea de căutare web; nu are nevoie de un model AI. Vedeți [Controale și date de carieră](/ro/guides/career-workspace-reference#contextul-antrenorului-și-acțiunile-ai).
+
+O conexiune directă OpenAI, Anthropic sau Google Gemini poate reîncerca căutarea după ce serviciul web îi respinge cheia sau își epuizează cota, dacă aprobați acea posibilitate în dialogul de partajare al operațiunii. Rezerva primește interogarea aprobată și țara de căutare, fără a adăuga context de document sau Cunoștințe. Poate adăuga cereri AI și taxe. Endpointurile personalizate și gateway-urile compatibile nu sunt presupuse a o accepta; modelele individuale pot încă refuza. Descoperirea programată continuă să-și folosească serviciul web.
+
+Dacă cercetarea web eșuează în Antrenor sau asistentul documentului, mesajul numește o cheie respinsă, cotă epuizată sau limită temporară de cereri. **Configurează accesul web** deschide repararea conexiunii personale fără a vă pierde mesajul netrimis. Un serviciu gestionat de server vă îndrumă în schimb către administratorul serverului. Dacă citirea îmbunătățită a paginii eșuează și cititorul încorporat reușește, mesajul spune ce cititor a fost folosit; o căutare funcțională a serverului rămâne separată de cititorul dumneavoastră personal de pagini.
+
+<Frame caption="Repararea unei chei de căutare web respinse în Antrenor; conversație fictivă">
+  <img
+    src="/images/guides/career/coach-web-recovery.png"
+    alt="Antrenorul numește o cheie de căutare web respinsă, oferă Configurează accesul web și păstrează următorul mesaj netrimis în editor."
+  />
+</Frame>
+
+Furnizorul dumneavoastră gestionează acele date conform propriilor condiții și politici de confidențialitate. Agent4Jobs Resume păstrează conversațiile asistentului și atașamentele lor în contul dumneavoastră până când ștergeți conversația.
+
+## Ghiduri conexe
+
+<CardGroup cols={2}>
+  <Card title="Utilizarea asistentului" href="/ro/guides/using-the-assistant">
+    Cereți modificări și revizuiți modificările pe care le propune.
+  </Card>
+  <Card title="Instrumentele asistentului" href="/ro/guides/ai-agent-tools">
+    Ce poate citi și face asistentul într-o conversație.
+  </Card>
+  <Card title="Verificarea CV-ului" href="/ro/guides/checking-your-resume">
+    Obțineți o revizuire AI a formulării dumneavoastră în modul Verifică.
+  </Card>
+  <Card title="Importarea CV-urilor" href="/ro/guides/importing-resumes">
+    Transformați un CV PDF sau Word existent într-unul editabil.
+  </Card>
+</CardGroup>
+
+<Frame caption="Un test trecut păstrează o alegere deliberată Oprit.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off.png"
+    alt="Furnizor compatibil fictiv conectat cu succes în timp ce Oprit și Implicit rămân vizibile, cu instrucțiuni de pornire în Editează."
+  />
+</Frame>
+
+<Frame caption="Controale de conexiune la lățime de telefon, în aspect deschis și întunecat.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-light.png"
+    alt="Controale de conexiune AI la lățime de telefon cu un furnizor Oprit după un test reușit."
+  />
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-dark.png"
+    alt="Aceleași controale de conexiune în aspect întunecat."
+  />
+</Frame>
+
+<Frame caption="O cheie respinsă păstrează Testează disponibil și explică ce să verificați.">
+  <img
+    src="/images/guides/using-ai/provider-error-phone.png"
+    alt="Listă de furnizori la lățime de telefon cu conexiunea implicită mai întâi și o cheie fictivă respinsă dedesubt, cu Testează încă disponibil."
+  />
+</Frame>
+
+Înainte de fiecare generare, serverul verifică din nou documentele selectate și Cunoștințele partajate, apoi verifică dacă conexiunea AI capturată este încă disponibilă. Un furnizor oprit sau șters, sau Cunoștințe excluse, înainte de acea autorizare împiedică cererea. Autorizarea eliberează blocările bazei de date înainte de a contacta furnizorul. O modificare comisă după autorizare poate concura cu o cerere deja autorizată; nu poate retrage datele deja trimise. Schimbarea implicitului nu redirecționează o cerere aprobată către altă conexiune.
+
+La actualizare, conturile fără un implicit explicit folosesc cel mai vechi furnizor funcțional. Asta poate schimba destinația folosită de clienții API și MCP moșteniți care urmau anterior furnizorul cel mai recent folosit. Alegeți un implicit explicit în setările AI pentru a păstra o destinație anume.

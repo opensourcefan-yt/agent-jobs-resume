@@ -1,0 +1,220 @@
+---
+title: "Auto-găzduiește fonturile CV-ului"
+description: "Servește fonturile CV-ului din propria ta oglindă în previzualizări, exporturi și pagini publice."
+---
+
+Setează `FONT_MIRROR_URL` pentru a servi toate fonturile din catalog de pe propria ta gazdă statică. Clienții web și mobili curenți,
+PDF-urile generate de server, previzualizările selectorului de fonturi, HTML-ul public al CV-ului și cardurile de previzualizare socială folosesc aceeași oglindă.
+Implementarea implicită continuă să folosească gazdele originale de fonturi.
+
+Oglinda este un director de fișiere pregătite. Randarea nu descarcă niciodată un fișier lipsă de la Google sau jsDelivr.
+Exportul PDF raportează fonturile lipsă; etichetele selectorului de fonturi și HTML-ul public pot recurge la fonturile sistemului când fișierele
+nu se pot încărca. Containerele fonturilor din catalog sunt verificate pentru tabelele necesare, offseturi valide și sume de control ale tabelelor înainte de memorarea în cache. Aceasta respinge
+fișierele trunchiate și rezervele HTML returnate cu HTTP 200; nu certifică fiecare tabel OpenType sau glifă.
+Tipografia CV-ului salvat nu este schimbată.
+
+## Pregătește fișierele
+
+Folosește o copie a sursei care corespunde versiunii implementate (Node 26 și pnpm-ul său fixat). Inspectează catalogul complet:
+
+```sh
+pnpm fonts:mirror --all --plan
+```
+
+Pregătește un director nou; instrumentul refuză să suprascrie un director existent:
+
+```sh
+pnpm fonts:mirror --all --out data/font-mirror-v1
+```
+
+Instrumentul descarcă previzualizarea, greutățile și italicele fiecărei familii selectate, copiază notificările originale de licență și
+scrie `manifest.json` cu URL-uri sursă, dimensiuni și sume de control SHA-256 doar după ce fiecare descărcare reușește. Patru
+fișiere se descarcă simultan; fiecare fișier are o limită de dimensiune și un timeout. Pregătește în timp ce ești online, apoi transferă
+întregul director, inclusiv `licenses/`, la gazda statică. Niciun fișier de font nu este adăugat imaginii aplicației.
+
+Pentru o instalare mai mică sau un test, selectează familii și limbi ale CV-ului:
+
+```sh
+pnpm fonts:mirror --family "Source Sans 3" --family "Computer Modern Bright" \
+  --locale en-US --locale zh-CN --locale ar-SA --out data/font-mirror-v1
+```
+
+Aceasta include familiile selectate și rezervele randatorului pentru punctuație, simboluri, emoji și limba solicitată. Un subset nu restricționează selectorul de fonturi: alegerea altei familii, importarea unui CV existent
+sau adăugarea altui sistem de scriere poate necesita fișiere suplimentare. Folosește `--all` pentru catalogul complet. Include toate
+familiile folosite de CV-urile și scrisorile tale și repetă pregătirea după schimbările catalogului la o actualizare.
+
+Dacă notificarea originală de licență a unui font nu poate fi localizată, pregătirea se oprește. Obține notificarea acelui font de la proiectul său
+din amonte și pune-o într-un director ca `<family>.txt`, apoi treci `--licenses <directory>`. Nicio licență nu este
+dedusă sau substituită. Un director de pregătire eșuat este incomplet; folosește un director nou pentru următoarea încercare.
+
+Gazda și calea sursei formează calea oglinzii, de exemplu:
+
+```text
+font-mirror-v1/
+├── fonts.gstatic.com/s/roboto/v51/…ttf
+├── cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+├── licenses/
+└── manifest.json
+```
+
+Păstrează numele fișierelor și majusculele directoarelor neschimbate. Servește octeții direct, fără autentificare sau redirecționări.
+
+## Configurează instanța
+
+```dotenv
+FONT_MIRROR_URL=https://fonts.example.com/resume
+```
+
+Această adresă trebuie să fie accesibilă atât din **browsere/dispozitive**, cât și de pe serverul aplicației. Un nume de serviciu Docker precum
+`http://fonts` nu este accesibil din browserul unui vizitator. Folosește HTTPS când aplicația folosește HTTPS și servește
+oglinda cu CORS care permite citiri de fonturi din aplicație, domeniile publice/personalizate ale CV-ului și previzualizările în sandbox.
+Deoarece fonturile sunt resurse publice, `Access-Control-Allow-Origin: *` este potrivit când nu sunt necesare credențiale.
+Setarea acceptă un URL HTTP(S) absolut cu o cale opțională, fără credențiale, interogare sau fragment.
+
+Pentru Docker, adaugă variabila la mediul aplicației și repornește/recreează containerul aplicației. Nu este necesară nicio reconstrucție a frontendului. Ca un exemplu de dezvoltare locală, expune un container nginx static pe portul 8080, cu folderul pregătit
+montat doar pentru citire la `/usr/share/nginx/html`. Folosește o configurație precum:
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    location / {
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+}
+```
+
+Setează `FONT_MIRROR_URL` la adresa accesibilă extern a acelui server, de exemplu
+`http://192.168.1.20:8080` pe o rețea de dezvoltare HTTP locală de încredere. Pentru producție, servește același director
+prin gazda ta statică HTTPS. Pe Vercel, setează variabila de mediu a backendului și reimplementează; oglinda rămâne
+pe gazda statică externă.
+
+`FONT_MIRROR_URL` are prioritate față de vechiul `WEB_FONT_BASE_URL`. Elimin-o și repornește pentru a reveni la
+comportamentul anterior al fonturilor. Configurația ajunge la clienții curenți prin endpointul public de indicatori; nu conține
+credențiale. Reîncarcă clienții web după schimbarea ei. Aplicația nativă arată PDF-uri pe care serverul le randează, așa că
+setarea serverului acoperă previzualizările și exporturile sale. Versiunile mobile instalate anterior nu înțeleg această
+setare și trebuie actualizate.
+
+Când înlocuiești octeții fonturilor, publică o cale de oglindă versionată (de exemplu `/resume/v2`) și actualizează setarea.
+Cache-urile de fonturi se cheiează după URL-ul rezolvat; suprascrierea unui fișier la același URL nu invalidează clienții în execuție.
+Păstrează calea anterioară a oglinzii disponibilă în timpul lansării, pentru clienții care folosesc încă configurația anterioară.
+
+## Verifică livrarea
+
+Începe cu cache-urile de fonturi/browser șterse. Blochează cererile către `fonts.gstatic.com`, `fonts.gstatic.cn` și
+`cdn.jsdelivr.net`, apoi deschide selectorul de fonturi, editează un CV, exportă PDF-ul său și vizitează pagina sa publică. Verifică
+cererile **încercate**, inclusiv eșecurile; doar oglinda ta configurată ar trebui să primească cereri de fonturi. Include
+îngroșat, italice, limbile CV-ului, săgeți și simboluri. Testează și o scrisoare și un client mobil.
+
+Elimină temporar un fișier oglindit necesar: generarea PDF ar trebui să raporteze o eroare de font, fără reîncercare la o
+gazdă originală de fonturi. Pune fișierul înapoi și reîncearcă. Preluările de fonturi din oglindă refuză redirecționările; CSP-ul de fonturi al HTML-ului public
+restricționează încărcările de fonturi la originile aplicației și oglinzii. Imaginile și serviciile AI opționale au propriul lor
+comportament de rețea: această setare controlează fonturile din catalog, nu fiecare resursă externă de pe un CV.
+
+## Oglinda veche de server Computer Modern
+
+Setează `WEB_FONT_BASE_URL` când dorești ca serverul Node.js să preia fișierele de font Computer Modern dintr-o
+oglindă pe care o controlezi. Ai nevoie de o instanță Agent4Jobs Resume în execuție și un server HTTP(S) care poate servi fișiere statice.
+
+<Warning>
+  Această setare nu face încărcarea fonturilor offline sau fără Google. Acoperă doar cinci familii Computer Modern în
+  PDF-urile generate de server. Celelalte familii din catalog, inclusiv fonturile de rezervă Noto, își păstrează URL-urile Google. Randarea PDF în browser
+  și previzualizările selectorului de fonturi își păstrează toate URL-urile originale, chiar și pentru fonturile Computer Modern.
+</Warning>
+
+### 1. Pregătește oglinda
+
+Copiază directorul `font/` din sursa `bitmaks/cm-web-fonts` folosită de
+`packages/fonts/src/webfontlist.json` al versiunii tale pe serverul tău de fișiere statice. Păstrează numele directoarelor, numele fișierelor și majusculele:
+
+```text
+cm/
+└── font/
+    ├── Bright/
+    ├── Concrete/
+    ├── Sans/
+    ├── Serif/
+    └── Typewriter/
+```
+
+Aceste directoare furnizează Computer Modern Bright, Concrete, Sans, Serif și Typewriter. Oglindește fiecare fișier de
+greutate și italic referențiat, nu doar fontul de previzualizare. Aplicația nu include aceste fișiere și nu îți populează oglinda.
+Păstrează notificările de licență din amonte împreună cu oglinda ta.
+
+De exemplu, cu un URL de bază de `https://fonts.example.com/cm`, acest URL original:
+
+```text
+https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+```
+
+devine:
+
+```text
+https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Folosește un URL HTTP(S) absolut fără șir de interogare sau fragment. Spațiile din jur și barele oblice finale sunt eliminate. Nu include
+segmentul `font/` în URL-ul de bază: rezolvatorul îl adaugă. Folosește o adresă accesibilă de pe serverul aplicației; în interiorul
+Docker, `localhost` se referă la containerul aplicației însuși. Oglinda trebuie să servească octeții fonturilor fără o pagină de autentificare.
+
+### 2. Configurează implementarea
+
+```dotenv
+WEB_FONT_BASE_URL="https://fonts.example.com/cm"
+```
+
+| Implementare      | Unde să o setezi                                                              | Aplică schimbarea                                                                      |
+| --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Docker Compose  | Fișierul `.env` al aplicației, încărcat prin `env_file`.                            | Rulează `docker compose up -d` pentru a recrea containerul aplicației. Nu este necesară nicio reconstrucție a imaginii. |
+| Kubernetes      | Secretul sau ConfigMap-ul de mediu al aplicației.                                   | Repornește implementarea aplicației, astfel încât noile poduri să o citească.                                   |
+| Copie a sursei | `.env` din rădăcină pentru serverul de producție sau `.env.local` pentru `pnpm dev`.       | Repornește serverul sau comanda de dezvoltare.                                            |
+| Vercel          | Variabilele de mediu ale proiectului pentru mediul de implementare intenționat. | Reimplementează backendul.                                                                 |
+
+Serverul validează URL-ul la pornire. O valoare nesetată sau goală păstrează URL-urile originale. Elimină variabila
+și repornește sau reimplementează pentru a reveni la CDN-ul implicit.
+
+Setează această valoare înainte de a porni serverul. Intrarea PDF a serverului o furnizează încărcătorului de fonturi; catalogul partajat de fonturi
+nu citește variabile de mediu. Această setare nu este expusă aplicației de browser Vite; reconstruirea
+aplicației web nu activează oglindirea în browser.
+Implementarea Cloudflare Workers nu este acoperită de această configurare a serverului Node.js.
+
+### 3. Verifică livrarea
+
+Din rețeaua serverului aplicației, solicită un fișier oglindit:
+
+```bash
+curl --fail --output /dev/null https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Apoi generează un PDF prin server pentru un CV care folosește Computer Modern Bright. Verifică jurnalele de acces ale oglinzii
+pentru cereri către `font/Bright/`. Repetă cu orice alte familii Computer Modern pe care le folosești. Un fișier de greutate sau italic lipsă
+poate eșua randarea PDF; oglinda nu este reîncercată împotriva CDN-ului original.
+
+Preluările de fonturi server-la-server nu necesită anteturi CORS. Dacă o altă aplicație de browser folosește și oglinda ta,
+configurează acea gazdă să permită originea sa și să servească tipul de conținut de font potrivit. Anteturile CORS singure nu
+activează această setare în aplicația de browser Agent4Jobs Resume.
+
+Cererile externe Google pot apărea în continuare pentru fonturile de rezervă pentru punctuație, simboluri, emoji sau limbă, chiar și când
+fonturile alese pentru titlu și corp sunt Computer Modern. Cererile de rețea ale browserului către gazdele originale de fonturi sunt
+de asemenea așteptate cu implementarea curentă.
+
+## Pagini conexe
+
+- [Variabile de mediu](/ro/self-hosting/environment-variables#oglinda-fonturilor): valoarea implicită a setării și constrângerile URL.
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): configurează containerul aplicației.
+- [Personalizarea tipografiei](/ro/guides/customizing-typography): alege fonturile pentru titlu și corp.
+
+## Test rapid din copia sursei
+
+Cu subsetul multilingv de exemplu pregătit și servit, rulează testul dedicat de browser împotriva bazei de date locale
+de unică folosință. Verifică indicatorii reali de execuție, descărcarea PDF din browser, exportul PDF de pe server și HTML-ul public, în timp ce
+blochează cererile browserului către gazdele originale de fonturi. Necesită Chromium, `pdftotext` al Poppler și PostgreSQL local,
+așa cum este descris în [Configurarea pentru dezvoltare](/ro/contributing/development):
+
+```sh
+FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts
+```
+
+Acest test pentru operator sare când `FONT_MIRROR_URL` este nesetat. Testele unitare acoperă rezolvarea implicită și oglindită,
+predarea worker/fir principal, comutarea serverului nativ, configurația offline, fonturile lipsă și redirecționările refuzate.

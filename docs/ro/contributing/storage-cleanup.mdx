@@ -1,0 +1,98 @@
+---
+title: "Joburi de curățare a stocării"
+description: "Inspectează și recuperează munca durabilă de ștergere din stocare pe o instalare găzduită autonom."
+---
+
+Acest ghid este pentru operatorii care găzduiesc autonom și contribuitorii care investighează ștergerea din stocare.
+
+Ștergerea definitivă a documentelor și conturilor scrie rânduri `storage_cleanup_job` în aceeași tranzacție de bază de date ca ștergerea rândului.
+Un rând rămâne până când prefixul său de stocare este verificat gol. Joburile sunt muncă internă de ștergere: nu sunt expuse în
+interfața produsului.
+
+## Ce rulează
+
+- Server Node: `startup/storage-cleanup.ts` în fiecare minut.
+- Vercel: cronul existent `/api/career/run` drenează și curățarea.
+- Cloudflare: handlerul programat rulează curățarea alături de executorul de carieră și așteaptă ambele înainte de a închide pool-ul.
+- Trecere imediate după ștergere sunt mărginite; reduc întârzierea, dar nu sunt garanția de durabilitate.
+
+Eșecurile curățării stocării nu blochează niciodată ștergerea documentului/contului. Jobul durabil este ținta reîncercării.
+
+## Semnale
+
+Programatoarele înregistrează un agregat sanitizat când rămâne curățare:
+
+```text
+[storage-cleanup] Cleanup work remains. See docs/contributing/storage-cleanup.mdx for inspection and requeue.
+{ completed, missing, failed, partial, abandoned }
+```
+
+Agregatul de mai sus nu conține nicio cheie de stocare, ID de proprietar sau eroare de furnizor. Inspectează tabelul direct când semnalul se repetă.
+
+## Inspectează
+
+Agregat mărginit, sigur de rulat în producție:
+
+```sql
+SELECT status, count(*)
+FROM storage_cleanup_job
+GROUP BY status
+ORDER BY status;
+```
+
+Detaliile joburilor sunt private: `id` poate conține un ID de proprietar, iar `last_error` poate conține căi sau identificatori ai furnizorului. Inspectează-le
+local; nu le lipi într-un canal de incidente. Eșecuri recente:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'pending'
+ORDER BY next_attempt_at
+LIMIT 50;
+```
+
+Joburi abandonate, pe care reîncercările automate nu le mai preiau:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'abandoned'
+ORDER BY updated_at
+LIMIT 50;
+```
+
+Aceeași restricție se aplică `owner_id` și `storage_key`, care conțin identificatori de cont și căi de stocare.
+
+## Recuperează
+
+După ce stocarea este din nou sănătoasă, repune în coadă joburile abandonate. Resetează încercările și tokenul de închiriere, astfel încât programatorul să facă o rulare
+mărginită nouă. Păstrează proprietarul și cheia neschimbate:
+
+```sql
+UPDATE storage_cleanup_job
+SET status = 'pending',
+    attempts = 0,
+    claim_token = NULL,
+    next_attempt_at = now(),
+    last_error = NULL
+WHERE status = 'abandoned';
+```
+
+Joburile în așteptare se reîncearcă automat. Pentru a reîncerca un job imediat într-un mediu controlat, setează `next_attempt_at`
+la `now()` în loc să-i resetezi încercările.
+
+Nu șterge niciodată un rând de curățare manual decât dacă prefixul său de stocare a fost verificat dispărut. Un rând este singura țintă
+de ștergere rămasă după o ștergere reușită din baza de date.
+
+## Ștergerea contului
+
+Ștergerea unui utilizator rulează un declanșator de bază de date care înlocuiește joburile mai înguste pentru acel proprietar cu un singur job `uploads/<owner-id>` în
+aceeași tranzacție. Tabelul nu are în mod intenționat nicio cheie externă de utilizator, așa că ștergerea contului nu poate elimina în cascadă ținta
+de ștergere. Ștergerile Better Auth/admin/oaspete și calea de ștergere a contului din produs folosesc toate acel declanșator.
+
+Publicarea încărcărilor deține același blocaj de proprietar ca ștergerea. O încărcare începută se termină înainte ca ștergerea să se poată confirma; o încărcare
+al cărei cont a dispărut deja este refuzată. Legarea oaspetelui exclude atât prefixele de ștergere în așteptare, cât și pe cele abandonate din instantaneul său de
+copiere, astfel încât fișierele șterse să nu poată scăpa în contul de destinație.
+
+Instanțele de server mai vechi nu iau aceste blocaje. În timpul unei actualizări, drenează încărcările lor active și cererile de legare a conturilor
+înainte de a porni noii lucrători de ștergere; o implementare cu versiuni mixte nu oferă această garanție de publicare.

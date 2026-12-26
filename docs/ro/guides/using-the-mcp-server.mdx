@@ -1,0 +1,344 @@
+---
+title: "Utilizarea serverului MCP"
+description: "Conectați Claude, Cursor, Codex sau orice client MCP la Agent4Jobs Resume cu OAuth sau o cheie API și vedeți fiecare instrument, prompt și resursă pe care le oferă."
+---
+
+Agent4Jobs Resume rulează un server [Model Context Protocol (MCP)](https://modelcontextprotocol.io), astfel încât clienții AI precum Claude, Cursor și Codex vă pot citi și edita CV-urile, scrisorile de intenție și candidaturile când le cereți în limbaj obișnuit. Acest ghid vă arată cum să conectați un client și listează tot ce oferă serverul.
+
+## Înainte de a începe
+
+- Aveți nevoie de un cont permanent Agent4Jobs Resume. Conturile oaspete trebuie să creeze un cont înainte de a conecta aplicații.
+- Clientul dumneavoastră MCP trebuie să accepte servere la distanță prin Streamable HTTP sau să poată rula puntea [`mcp-remote`](https://www.npmjs.com/package/mcp-remote).
+- Decideți cum se conectează clientul:
+  - **OAuth (recomandat).** Aprobați clientul în browser. Niciun secret nu este copiat nicăieri.
+  - **Cheie API.** Pentru clienții care nu pot face OAuth, dar pot trimite un antet personalizat. Creați mai întâi o cheie, așa cum este descris în [Utilizarea API-ului](/ro/guides/using-the-api).
+
+## Găsiți adresa serverului
+
+Adresa serverului este adresa instanței dumneavoastră urmată de `/mcp`. Pe instanța găzduită este `https://agent4jobs.vercel.app/mcp`. O puteți copia din **Setări** → **Dezvoltator**, în secțiunea **Server MCP**.
+
+<Frame caption="Cheile API, aplicațiile conectate și MCP se află în Dezvoltator">
+  <img
+    src="/images/guides/using-the-mcp-server/mcp-server-settings.webp"
+    alt="Setări Dezvoltator cu două chei API fictive, o aplicație Claude conectată și adresa MCP locală"
+  />
+</Frame>
+
+## Conectați-vă cu OAuth
+
+<Steps>
+  <Step title="Adăugați serverul la client">
+    Pentru agenții de programare, rulați:
+
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+    ```
+
+    Altfel, adăugați un server MCP la distanță cu adresa `https://agent4jobs.vercel.app/mcp` și fără antete. Pașii specifici clientului sunt în [Configurați clienții populari](#configurați-clienții-populari).
+
+  </Step>
+  <Step title="Conectați-vă la Agent4Jobs Resume">
+    Clientul dumneavoastră deschide o fereastră de browser. Dacă nu sunteți conectat, Agent4Jobs Resume vă cere mai întâi să vă conectați; pagina de conectare numește aplicația care așteaptă, de exemplu „Conectează-te pentru a conecta Claude”.
+  </Step>
+  <Step title="Aprobați conexiunea">
+    Verificați numele aplicației sub **Conectează o aplicație**, citiți ce va putea face și selectați **Permite accesul**. Selectați **Refuză accesul** dacă nu recunoașteți aplicația. O puteți deconecta oricând în **Setări → Dezvoltator**.
+
+    <Frame caption="Revizuiți accesul cerut înainte de a permite un client">
+      <img src="/images/guides/using-the-mcp-server/oauth-consent.webp" alt="Pagina de consimțământ Conectează o aplicație pentru clientul exemplu Docs cu permisiuni cerute de cont și acces offline, Refuză și Permite" />
+    </Frame>
+
+  </Step>
+  <Step title="Reveniți la client">
+    Browserul predă controlul înapoi clientului dumneavoastră, care poate folosi acum instrumentele Agent4Jobs Resume.
+  </Step>
+</Steps>
+
+## Conectați-vă cu o cheie API
+
+Dacă clientul dumneavoastră nu poate face OAuth, trimiteți cheia API în antetul `x-api-key`. Pentru agenții de programare, `add-mcp` scrie antetul pentru dumneavoastră:
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume --header "x-api-key: YOUR_API_KEY"
+```
+
+Pentru a edita configurația dumneavoastră:
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "url": "https://agent4jobs.vercel.app/mcp",
+      "headers": { "x-api-key": "YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Dacă clientul dumneavoastră rulează numai comenzi locale, folosiți `mcp-remote` ca punte. Are nevoie de o versiune curentă de [Node.js](https://nodejs.org):
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://agent4jobs.vercel.app/mcp", "--header", "x-api-key:YOUR_API_KEY"]
+    }
+  }
+}
+```
+
+<Warning>
+  O cheie API într-un fișier de configurare acordă permisiunile ei configurate. Alegeți acces numai pentru citire când modificările sunt inutile.
+  Păstrați fișierul privat și revocați cheia în Setări dacă se scurge.
+</Warning>
+
+O cheie sau conexiune numai pentru citire listează numai instrumentele care citesc, astfel încât clientul dumneavoastră să nu cheltuiască context pe instrumente pe care nu le poate folosi. Apelarea unui instrument care scrie oricum răspunde cu accesul de care are nevoie. Când creați o cheie, **Copiază configurația MCP** copiază intrarea de server de mai sus cu adresa acestei instanțe și cheia dumneavoastră completată.
+
+## Configurați clienții populari
+
+Pentru agenții de programare, CLI-ul open-source [`add-mcp`](https://github.com/neon-solutions/add-mcp) adaugă serverul la configurația fiecărui agent într-un singur pas. Are nevoie de [Node.js](https://nodejs.org), detectează agenții pe care îi folosiți și vă permite să alegeți:
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+```
+
+- `-a` alege un agent, de exemplu `-a claude-code -a cursor -a codex`. Acceptă [peste 20 de agenți](https://github.com/neon-solutions/add-mcp#supported-agents), inclusiv Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf și Zed.
+- Fără `-g`, adaugă serverul la configurația proiectului curent; cu `-g`, la configurația dumneavoastră de utilizator pentru fiecare proiect.
+- `-y` sare întrebările.
+
+Apoi conectați-vă din agent, așa cum este descris mai jos.
+
+<AccordionGroup>
+  <Accordion title="Claude (web, desktop și mobil)">
+    Adăugați un conector personalizat cu URL-ul `https://agent4jobs.vercel.app/mcp`, apoi conectați-l și aprobați accesul în browser. Vedeți ghidul Anthropic pentru [conectori personalizați](https://claude.com/docs/connectors/custom/remote-mcp).
+  </Accordion>
+  <Accordion title="Claude Code">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a claude-code -g
+    ```
+
+    Apoi rulați `/mcp` în interiorul Claude Code și alegeți **reactive-resume** pentru a vă conecta. Lăsați deoparte `-g` pentru a-l adăuga în schimb la `.mcp.json` al proiectului.
+
+  </Accordion>
+  <Accordion title="Cursor">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a cursor
+    ```
+
+    Asta adaugă serverul la `.cursor/mcp.json` în proiectul dumneavoastră; adăugați `-g` pentru `~/.cursor/mcp.json` și toate proiectele. Cursor oferă să vă conectați când se conectează prima dată; Agent4Jobs Resume acceptă callback-urile pe care Cursor le înregistrează, inclusiv `cursor://anysphere.cursor-mcp/oauth/callback`. Pentru a folosi în schimb o cheie API, adăugați `--header "x-api-key: YOUR_API_KEY"` sau adăugați `"headers": { "x-api-key": "YOUR_API_KEY" }` la intrarea serverului în `.cursor/mcp.json`. Alegeți permisiuni numai pentru citire, cu excepția cazului în care aveți nevoie de modificări. Vedeți [documentația MCP a Cursor](https://cursor.com/docs/context/mcp).
+
+  </Accordion>
+  <Accordion title="Codex">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a codex -g
+    codex mcp login reactive-resume
+    ```
+
+Asta adaugă serverul la `~/.codex/config.toml`. Pentru a folosi o cheie API în loc de conectare, adăugați `--header "x-api-key: YOUR_API_KEY"` și săriți peste `codex mcp login`.
+
+  </Accordion>
+  <Accordion title="Alți clienți">
+    Rulați `npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume` și alegeți agentul din listă. Dacă clientul dumneavoastră nu este listat, folosiți adresa serverului cu opțiunea sa MCP la distanță (Streamable HTTP). Dacă cere un transport, alegeți HTTP. Dacă nu poate face OAuth, trimiteți antetul `x-api-key`.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Găzduiți independent? Înlocuiți `https://agent4jobs.vercel.app` cu propria adresă peste tot pe această pagină, de exemplu
+  `https://resume.example.com/mcp`.
+</Note>
+
+## Încercați
+
+Cereți clientului ceva precum:
+
+- „Listează-mi CV-urile.”
+- „Schimbă titlul de pe CV-ul meu Game Developer în Senior Game Developer.”
+- „Adaugă Unreal Engine 5 la competențele mele cu nivelul Expert.”
+- „Fă o copie a CV-ului meu Game Developer pentru un rol de designer tehnic.”
+- „Revizuiește-mi CV-ul și dă-mi un scor.” (folosește promptul `review_resume`)
+
+Înainte de a edita, clientul citește CV-ul cu `read_resume`, apoi îl schimbă cu `apply_resume_patch`. Fiecare modificare pe care o face apare în istoricul CV-ului ca **Editare AI**, astfel încât puteți restaura o versiune anterioară. Vedeți [Anularea modificărilor și istoricul versiunilor](/ro/guides/undoing-changes-and-version-history).
+
+Pentru candidaturi, vedeți [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp).
+
+<Tip>
+  Pentru fluxuri ghidate precum adaptarea unui CV sau pregătirea pentru un interviu, instalați [skill-urile pentru
+  agenți](/ro/guides/using-agent-skills). Ele folosesc aceste instrumente când serverul este conectat.
+</Tip>
+
+## Instrumente
+
+Serverul păstrează cele 43 de nume inițiale de instrumente și adaugă instrumente derivate din API pentru fluxurile rămase. Fiecare anunță scheme de intrare/ieșire, rezultate structurate și adnotări MCP. Clienții ar trebui să folosească aceste indicii pentru a decide când să ceară confirmare; serverul impune independent autentificarea, permisiunile și proprietatea. Folosiți `tools/list` sau cardul serverului pentru catalogul curent.
+
+### CV-uri
+
+| Instrument                    | Ce face                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_resumes`          | Listează CV-urile dumneavoastră (ID, nume, slug, etichete, starea publică și blocată, date). Filtrați după `tags`, sortați după `lastUpdatedAt`, `createdAt` sau `name`.                      |
+| `list_resume_tags`      | Listează fiecare etichetă folosită în CV-urile dumneavoastră.                                                                                                                          |
+| `read_resume`           | Returnează datele complete, cu ID, nume și `updatedAt` în `structuredContent`.                                                                                           |
+| `download_resume_pdf`   | Returnează un link semnat de descărcare PDF care expiră în 10 minute.                                                                                                     |
+| `create_resume`         | Creează un CV cu un `name` și `slug`, gol sau cu conținut exemplu (`withSampleData`).                                                                        |
+| `import_resume`         | Creează un CV dintr-un obiect complet de date ale CV-ului, precum un export JSON.                                                                                            |
+| `duplicate_resume`      | Copiază un CV sub un `name` și `slug` noi.                                                                                                                     |
+| `apply_resume_patch`    | Schimbă conținutul cu JSON Patch; furnizați `expectedUpdatedAt` din `read_resume` pentru a respinge modificările învechite. Vedeți [Utilizarea API-ului patch](/ro/guides/using-the-patch-api).      |
+| `update_resume`         | Schimbă numele, slugul, etichetele sau setarea publică și returnează adresa publică. Pentru a seta o parolă de partajare, `api_resume_set_password` deschide CV-ul în editor. |
+| `delete_resume`         | Mută un CV în Coș, unde rămâne 30 de zile.                                                                                                               |
+| `lock_resume`           | Blochează un CV astfel încât să nu poată fi editat sau șters.                                                                                                                   |
+| `unlock_resume`         | Deblochează un CV.                                                                                                                                                  |
+| `get_resume_statistics` | Returnează numărările de vizualizări și descărcări și când CV-ul a fost vizualizat și descărcat ultima dată.                                                                              |
+
+### Scrisori de intenție
+
+| Instrument                         | Ce face                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `list_cover_letters`         | Listează scrisorile dumneavoastră de intenție. Filtrați după nume (`search`), `resumeId` sau `applicationId`.                                  |
+| `read_cover_letter`          | Returnează o scrisoare, inclusiv `revision` ei.                                                                        |
+| `create_cover_letter`        | Creează o scrisoare, opțional legată de un CV (pentru detaliile expeditorului și designul său) sau o candidatură.               |
+| `update_cover_letter`        | Schimbă textul, destinatarul, șablonul, limba, linkurile sau detaliile nelegate ale expeditorului unei scrisori. Are nevoie de `expectedRevision`. |
+| `refresh_cover_letter_style` | Copiază designul unui CV și, dacă este legată, detaliile expeditorului său. Păstrează textul și șablonul. Are nevoie de `expectedRevision`.  |
+| `duplicate_cover_letter`     | Copiază o scrisoare.                                                                                                     |
+| `delete_cover_letter`        | Mută o scrisoare în Coș timp de 30 de zile. Are nevoie de `expectedRevision`.                                                       |
+| `export_cover_letter`        | Returnează o scrisoare ca JSON versionat al scrisorii de intenție.                                                                     |
+| `import_cover_letter`        | Creează o scrisoare din JSON-ul scrisorii de intenție produs de `export_cover_letter`.                                           |
+
+### Candidaturi
+
+| Instrument                                | Ce face                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_applications`                 | Listează candidaturile dumneavoastră cu contacte, documente și cronologie. Filtrați după etapă (`status`), ID-ul etapei (`laneId`) sau `tags`.                  |
+| `read_application`                  | Returnează o candidatură completă.                                                                                                           |
+| `list_application_tags`             | Listează fiecare etichetă folosită în candidaturi.                                                                                                  |
+| `get_application_stats`             | Numără candidaturile după etapă și sursă.                                                                                                   |
+| `create_application`                | Creează o candidatură. `company` și `role` sunt obligatorii.                                                                                 |
+| `update_application`                | Schimbă câmpurile, mută etapa, editează contactele, urmărirea și etichetele sau leagă un CV și o scrisoare. Listele pe care le trimiteți le înlocuiesc pe cele vechi.    |
+| `add_application_note`              | Adaugă o notă la cronologia activității.                                                                                                      |
+| `add_application_interview`         | Programează un interviu (`screening`, `technical`, `behavioral`, `onsite` sau `other`).                                                      |
+| `update_application_interview`      | Reprogramează sau editează un interviu.                                                                                                         |
+| `update_application_timeline_entry` | Schimbă data unei intrări de etapă sau notă ori textul unei note.                                                                               |
+| `delete_application_timeline_entry` | Șterge o notă, un interviu sau o intrare de etapă mai veche.                                                                                      |
+| `delete_application`                | Mută o candidatură în Coș, păstrându-i cronologia și PDF-urile încărcate.                                                                     |
+| `bulk_update_applications`          | Mută mai multe candidaturi la o etapă sau le adaugă etichete.                                                                                |
+| `bulk_delete_applications`          | Mută până la 200 de candidaturi în Coș.                                                                                                     |
+| `import_applications`               | Creează până la 500 de candidaturi din rânduri parsate.                                                                                           |
+| `attach_application_document`       | Atașează un PDF folosind base64 inline mărginit sau o referință de stocare deținută (până la 10 MiB).                                                   |
+| `remove_application_document`       | Elimină un PDF atașat.                                                                                                                   |
+| `autofill_application_from_job`     | Citește un anunț de loc de muncă lipit cu furnizorul dumneavoastră AI și sugerează compania, rolul, locația și salariul.                                          |
+| `score_application_match`           | Notează CV-ul legat față de descrierea locului de muncă cu furnizorul dumneavoastră AI.                                                                |
+| `tailor_resume_for_application`     | Face o copie privată neschimbată a CV-ului legat și cere asistentului propuneri de adaptare pe care le revizuiți înainte ca ceva să fie aplicat. |
+| `draft_application_message`         | Schițează o scrisoare de intenție pentru revizuirea dumneavoastră (noua sa scrisoare legată pornește goală) sau o urmărire a recrutorului cu furnizorul dumneavoastră AI.                 |
+
+Ultimele patru instrumente trimit date furnizorului AI configurat în Agent4Jobs Resume și au nevoie de un furnizor implicit testat. Vedeți [Conectarea unui furnizor AI](/ro/guides/using-ai).
+
+### Fluxuri API suplimentare
+
+Instrumentele suplimentare folosesc `api_` urmat de calea routerului API în snake case. Intrările vin din aceleași contracte validate ca API-ul. Numele existente ale instrumentelor rămân disponibile.
+
+Listate unul câte unul, aceste instrumente alcătuiesc cea mai mare parte a `tools/list` al serverului. Instanțele găzduite independent pot seta `MCP_API_TOOLS="search"` pentru a le înlocui cu două instrumente: `api_search` găsește operațiuni după cuvinte-cheie și returnează schemele lor de intrare, iar `api_execute` rulează una după nume cu argumente validate. Fiecare operațiune rămâne disponibilă. `MCP_API_TOOLS="none"` le lasă afară complet; implicitul, `"all"`, listează fiecare.
+
+| Zonă                       | Exemple                                                                                       | Acoperire                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Istoricul și partajarea CV-ului | `api_resume_list_versions`, `api_resume_restore_version`, `api_resume_set_password`            | Listați/citiți/creați/redenumiți/ștergeți/restaurați versiuni; eliminarea parolei, disponibilitatea slugului, citiri publice și statistici zilnice   |
+| Istoricul și schițele scrisorii  | `api_cover_letters_get_version`, `api_cover_letters_draft`                                     | Toate acțiunile de versiune; variante schiță, mai scurtă și personală; instrumentul existent de actualizare acceptă câmpuri complete de stil             |
+| Biblioteca de documente           | `api_documents_list`, `api_documents_copy_for_job`, `api_documents_purge_expired`              | Numărări, nume, etichete, blocări, legături de candidatură, Coș, restaurare, ștergere permanentă și curățarea Coșului expirat               |
+| Fișiere și exporturi          | `api_rest_document_exports_resume`, `api_rest_document_exports_letter`, `api_rest_file_upload` | Exporturi PDF, DOCX, ODT, Markdown și JSON; încărcare/ștergere fișiere și importuri de fișiere acceptate                                  |
+| Verificări și AI              | `api_rest_check_resume`, `api_rest_check_pdf`, `api_rest_match_resume`, `api_ai_improve`       | Verificări deterministe și potrivire; parsare PDF/DOCX, revizuire calitativă, rescrieri de linii, căutare locuri de muncă și extragerea anunțului |
+| Asistent                  | `api_agent_threads_start`, `api_agent_messages_send`, `api_agent_attachments_create`           | Fire, mesaje, anulare, răspunsuri reluabile, starea modificărilor propuse și atașamente                                  |
+| Cont și instanță       | `api_auth_export_data`, `api_auth_delete_account`, `api_flags_get`                             | Exportul contului, predare browser pentru ștergerea contului, furnizori de autentificare activați și statistici ale platformei                      |
+| Integrări               | `api_ai_providers_list`, `api_web_access_status`                                               | Lista/testarea/ștergerea furnizorilor și starea/testarea/ștergerea conexiunii web; introducerea datelor de autentificare folosește predări browser                   |
+| Etapele candidaturii         | `api_applications_lanes_get`, `api_applications_lanes_create`, `api_applications_lanes_retire` | Citiți, adăugați, redenumiți, recolorați, reordonați și eliminați etape; listați candidaturile anterioare fără răspuns la o companie                  |
+
+Exporturile CV-ului și scrisorii returnează URL-uri REST autentificate. Descărcați cu datele de autentificare existente sau deschideți în browserul conectat. Cuvintele de localizare ale scrisorii sunt codificate în URL. Niciun fișier generat nu este copiat permanent în stocare de instrumentul de export.
+
+Listele folosesc implicit 20 de rezultate și acceptă `limit` (până la 100) și `offset`; continuați paginarea până când nu mai există rezultate. Rezultatele matrice folosesc `{ items: [...] }` în `structuredContent`. Rezultatele scalare folosesc `{ result: ... }`. Datele folosesc ISO 8601. Modificările CV-ului pot folosi concurența optimistă cu `expectedUpdatedAt`; modificările scrisorii necesită `expectedRevision`. După un conflict, recitiți înainte de a reîncerca.
+
+Listarea documentelor nu șterge niciodată Coșul expirat. Rulați `api_documents_purge_expired` explicit pentru a elimina permanent documentele aruncate cu mai mult de 30 de zile în urmă. Ștergerea permanentă individuală necesită mai întâi mutarea documentului în Coș.
+
+Pentru a acționa asupra mai multor documente aruncate într-un singur apel, folosiți `api_documents_restore_many` sau `api_documents_purge_many` cu până la 5.000 de documente. Ambele sar peste documentele active, deja șterse sau deținute de alt cont. `api_documents_empty_trash` șterge permanent fiecare document din Coș, nu numai cele listate.
+
+### Limite și referințe de fișiere
+
+Limita cererii JSON Streamable HTTP este 4 MiB. Base64 inline este limitat la 3 MiB de text codificat (aproximativ 2,25 MiB de octeți de fișier), lăsând spațiu pentru metadatele JSON. Fișierele mai mari folosesc un `storagePath` deținut returnat de încărcarea fișierului REST sau endpointul atașamentului asistentului:
+
+```json
+{
+  "file": {
+    "name": "resume.pdf",
+    "contentType": "application/pdf",
+    "storagePath": "uploads/YOUR_USER_ID/pictures/FILE_ID.pdf"
+  }
+}
+```
+
+Serverul citește stocarea direct și verifică prefixul contului și segmentele căii. URL-urile externe și fișierele altor utilizatori nu pot fi folosite ca referințe. API-ul validează în continuare tipul și dimensiunea fișierului fiecărei operațiuni: încărcările/importurile obișnuite și PDF-urile candidaturilor permit 10 MiB, verificarea PDF permite 25.000.000 de octeți, iar atașamentele asistentului permit 25 MiB. Încărcați atașamentele mai mari ale asistentului prin endpointul lor REST înainte de a le referenția. Atașamentele mici ale candidaturilor folosesc `fileName`, `contentType` și fie `dataBase64`, fie `storagePath`.
+
+### Fluxuri browser și streaming
+
+`open_account_settings` deschide contul, securitatea, AI, integrările pentru dezvoltatori, cheile API, aplicațiile conectate sau preferințele. Folosiți argumentul `page`, precum `{"page":"api-keys"}`; `section` și alte câmpuri necunoscute sunt respinse. Numele mai vechi de pagină `profile` și `authentication` funcționează în continuare. Crearea/actualizarea furnizorului și introducerea datelor de autentificare web returnează pagina lor autentificată de setări. `api_resume_set_password` returnează linkul editorului CV-ului, unde setați, schimbați sau eliminați parola sa de partajare, iar `api_resume_verify_password` returnează linkul unui CV public protejat prin parolă, unde un vizitator introduce parola. Ștergerea contului, schimbările parolei, passkey-urile, autentificarea în doi factori și datele de autentificare ale furnizorului necesită interacțiunea utilizatorului în acel browser. Preferințele browserului, anularea locală și selectarea documentelor rămân fluxuri browser; modificările durabile și istoricul sunt disponibile prin MCP.
+
+MCP este fără stare și acceptă cereri POST cu răspunsuri JSON. GET/DELETE returnează 405; nu există abonament SSE independent. Fluxurile schiță/mesaj sunt colectate până la 500.000 de caractere; `truncated` identifică răspunsurile mai lungi. Citiți firul asistentului pentru răspunsurile persistate. Pentru a urmări un CV pentru modificări, interogați `read_resume` și comparați `updatedAt`.
+
+SDK-ul instalat folosește negocierea sa acceptată a protocolului MCP 1.x, inclusiv `2025-11-25`. Revizuirile protocolului dincolo de aceea necesită o actualizare separată SDK/compatibilitate; acest server nu revendică asistență pentru versiuni viitoare netestate.
+
+Cererile browserului trebuie să folosească Originul aplicației configurat; clienții nativi omit în mod normal Originul. Răspunsurile sunt private și necache-uite. Limitele de rată cerere/utilizator completează limitele proprii ale fiecărei operațiuni API; descărcările PDF semnate împărtășesc limita rendererului cu exporturile REST.
+
+## Prompturi
+
+Prompturile sunt instrucțiuni gata făcute de la care clientul dumneavoastră poate porni. Fiecare ia un `id` de CV și include acel CV și schema.
+
+| Prompt           | Ce face                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `build_resume`   | Vă conduce prin construirea unui CV secțiune cu secțiune.                                                  |
+| `improve_resume` | Sugerează îmbunătățiri concrete ale formulării, impactului și structurii.                                         |
+| `review_resume`  | Oferă o critică structurată cu un tabel de scor și recomandări prioritizate, fără a schimba nimic. |
+
+## Resurse
+
+| URI                     | Conținut                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resume://_meta/schema` | Schema JSON a datelor CV-ului, listată în `resources/list` și servită și la `/schema.json`. Clienții o folosesc pentru a construi patch-uri valide; schemele instrumentelor indică spre ea în loc să o repete, pentru datele CV-ului și pentru stilul unei scrisori de intenție. Rezultatele instrumentelor rezumă și intrările cronologiei candidaturii, sursele anunțului și exportul contului; formele lor complete sunt în `/api/openapi/spec.json`. |
+| `resume://{id}`         | Datele complete ale unui CV ca JSON. Acesta este un șablon de resursă (`resources/templates/list`); găsiți ID-uri cu `list_resumes`.                                                                                                                                                                                                                                                                  |
+
+Instanța dumneavoastră publică și un card de server la `/.well-known/mcp/server-card.json` care rezumă instrumentele, prompturile și resursele, pentru clienții care descoperă servere fără a se conecta. Un catalog [Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/) la `/.well-known/ard.json` (servit și la mai vechiul `/.well-known/ai-catalog.json`) îndrumă registrele de agenți către acel card.
+
+## Cum funcționează autentificarea
+
+Această secțiune este pentru dezvoltatorii de clienți și cei care găzduiesc independent.
+
+- Serverul verifică mai întâi `x-api-key: <key>`, apoi `Authorization: Bearer <token>`. MCP nu acceptă niciodată cookie-urile de sesiune ale contului. Acreditările explicite invalide nu pot împrumuta o sesiune de browser.
+- O cerere fără niciuna primește `401` și un antet `WWW-Authenticate: Bearer resource_metadata="<instance>/.well-known/oauth-protected-resource"`. Clienții OAuth îl folosesc pentru a descoperi serverul de autorizare.
+- Metadatele serverului de autorizare sunt la `/.well-known/oauth-authorization-server`. Serverul de autorizare acceptă înregistrarea dinamică a clientului și PKCE cu `S256`.
+- Trimiteți `resource=<instance origin>` la cererile de autorizare, schimb de token și reîmprospătare. Metadatele rădăcină ale resursei protejate furnizează valoarea; `/mcp` este acceptat și el. Autorizarea fără `resource` este refuzată înainte de conectare: `redirect_uri` înregistrat al clientului primește `error=invalid_target` cu `state` și `iss` sau serverul răspunde `400 invalid_target` când clientul sau adresa de redirecționare nu se potrivește cu o înregistrare.
+- Înregistrarea dinamică acceptă callback-uri `https://` pe gazde publice, callback-uri `http://` pe `localhost`, `127.0.0.1` sau `[::1]` și callback-uri de aplicație pe o schemă personalizată cu gazdă și cale (`cursor://anysphere.cursor-mcp/oauth/callback`) sau forma domeniu invers (`com.example.app:/callback`). O înregistrare fără `application_type` care listează un callback loopback sau cu schemă personalizată este înregistrată ca `native`. Schemele script, fișier și interne browserului, datele de autentificare, fragmentele și gazdele `https://` de rețea privată sunt refuzate. Autorizarea necesită callback-ul înregistrat exact; numai un port loopback poate diferi.
+- Clienții OAuth noi pot cere `api:read`, `api:write` și `api:delete`. Ecranul de consimțământ descrie aceste permisiuni alături de domeniile de identitate. Granturile existente numai identitate și cheile moștenite fără declarații de permisiune păstrează accesul la întregul cont pentru compatibilitate.
+- Serverul verifică utilizatorul, clientul și grantul de consimțământ la fiecare cerere autentificată. Tokenurile cu `offline_access` supraviețuiesc sesiunii browserului care le-a aprobat; alte tokenuri rămân legate de sesiunea lor de conectare. Clienții dezactivați, conturile interzise și granturile revocate nu pot continua să folosească tokenurile semnate. Tokenurile DPoP legate de dovadă sunt respinse: acest endpoint acceptă tokenuri bearer obișnuite.
+- Revocarea unui token de reîmprospătare sau deconectarea în aplicație lasă tokenurile de acces JWT deja emise valide până la 1 oră. Revocarea consimțământului sub Aplicații conectate le blochează imediat.
+- Deconectați o conexiune sub Setări → Dezvoltator → Aplicații conectate. Revizuiți permisiunile sale numite și data conectării, selectați **Deconectează**, apoi confirmați aplicația numită. Un mesaj confirmă rezultatul. Asta nu poate fi anulat; reconectați-vă din aplicație pentru a o permite din nou. Pe mobil, **Setări → AI și dezvoltator → Aplicații conectate** listează aceleași conexiuni cu **Deconectează**; conectarea proprie a aplicației este marcată **(această aplicație)** și se deconectează din **Setări** în schimb. Deconectarea grantului aplicației invalidează tokenurile existente de acces și reîmprospătare. Furnizorul de autorizare nu acceptă revocarea unui JWT independent de grantul său.
+
+<Frame caption="Confirmarea unei deconectări numește aplicația și explică cum să vă reconectați">
+  <img
+    src="/images/guides/using-the-mcp-server/disconnect-app.png"
+    alt="Confirmarea Deconectează Example desktop assistant, explicând că accesul se oprește acum și reconectarea necesită conectarea din aplicație, cu acțiuni Anulează și Deconectează"
+  />
+</Frame>
+
+## Depanare
+
+| Problemă                                                       | Ce să faceți                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| „Unauthorized” și nicio fereastră de conectare                          | Clientul dumneavoastră nu acceptă OAuth MCP. Conectați-vă cu o cheie API.                                       |
+| Fereastra de conectare spune că cererea este invalidă sau a expirat | Porniți conexiunea din nou din client.                                                          |
+| `401` cu o cheie API                                         | Cheia este greșită, revocată sau expirată. Creați una nouă în **Setări** → **Dezvoltator**.               |
+| Un instrument spune că CV-ul este blocat                              | Deblocați-l în aplicație sau cereți clientului să ruleze `unlock_resume`.                                       |
+| Un instrument spune că un ID nu a fost găsit                                | Cereți clientului să listeze mai întâi CV-urile, scrisorile sau candidaturile pentru a obține ID-uri valide.                       |
+| O modificare a datelor nu rămâne                                | Clientul a schimbat textul `period` sau `date`. Cereți-i să scrie în schimb obiectul `dates`.           |
+| Un instrument respinge un fișier mare                                   | Încărcați prin endpointul REST fișier/atașament și treceți o referință de stocare deținută.                 |
+| O conexiune găzduită independent făcută înainte de o actualizare încetează să funcționeze | Eliminați serverul din client și adăugați-l din nou, astfel încât să se înregistreze proaspăt și să îl aprobați din nou. |
+
+## Ghiduri conexe
+
+- [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp): prompturi pentru urmărirea căutării locului de muncă dintr-un client AI.
+- [Utilizarea API-ului patch](/ro/guides/using-the-patch-api): cum sunt exprimate modificările CV-ului.
+- [Utilizarea API-ului](/ro/guides/using-the-api): chei API și API-ul REST.
+- [Utilizarea skill-urilor pentru agenți](/ro/guides/using-agent-skills): fluxuri ghidate care folosesc aceste instrumente.
+- [Utilizarea WebMCP](/ro/guides/using-webmcp): instrumente pentru agentul AI din browser, pe documentul pe care îl aveți deschis.

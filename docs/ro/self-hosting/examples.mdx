@@ -1,0 +1,525 @@
+---
+title: "Exemple de implementare"
+description: "Configurări gata de copiat pentru Agent4Jobs Resume auto-găzduit: Caddy, Traefik și nginx cu HTTPS, stocare S3, Redis, AI local cu Ollama și altele."
+---
+
+Fiecare secțiune de pe această pagină rezolvă o sarcină obișnuită de auto-găzduire și se bazează pe configurarea cu două containere din
+[Auto-găzduire cu Docker](/ro/self-hosting/docker). Înlocuiește `resume.example.com` cu propriul domeniu și păstrează
+fișierul `.env` din acel ghid, cu excepția cazului în care o secțiune spune altfel.
+
+## Ce are nevoie fiecare proxy invers
+
+Orice proxy ai folosi, configurează-l astfel încât:
+
+- **Întregul site să meargă la aplicație.** Aplicația servește pagini, API-ul (`/api/`), serverul MCP (`/mcp`), încărcări și
+  resurse de la o singură adresă. Nu diviza sau rescrie căile.
+- **`APP_URL` să fie adresa publică**, de exemplu `APP_URL="https://resume.example.com"`.
+- **Să ai încredere doar în adresa reală de socket a proxy-ului.** Setează `TRUSTED_PROXIES` pe aplicație la IP-ul privat al proxy-ului sau un
+  CIDR îngust delimitat. Altfel vizitatorii împărtășesc limitele bazate pe IP ale proxy-ului pentru autentificare și parola CV-ului. Serverul Node
+  parcurge `X-Forwarded-For` de la dreapta la stânga prin salturi de încredere; ignoră antetul de la colegi de neîncredere.
+- **Anteturile IP furnizate de client să fie înlocuite sau eliminate.** Aceste rețete pun proxy-ul direct la marginea internetului.
+  Caddy și Traefik folosesc gestionarea lor sigură implicită a anteturilor redirecționate; nginx suprascrie explicit `X-Forwarded-For`.
+  Nu activa încrederea nesigură în anteturile redirecționate a unui proxy. Un CDN sau alt proxy în față are nevoie de propria sa configurație restrânsă de
+  încredere; nu copia un interval de încredere pentru toate adresele.
+- **Răspunsurile în flux să nu fie memorate în buffer**, iar citirile inactive să fie permise cel puțin 5 minute. Răspunsurile Asistentului și
+  actualizările live se transmit de pe server, iar un singur răspuns al Asistentului poate dura până la 4 minute.
+- **Corpurile cererilor de cel puțin 50 MB să fie acceptate.** Oamenii pot atașa fișiere de până la 25 MB la Asistent, iar
+  browserul le trimite codificate base64, ceea ce le face cu aproximativ o treime mai mari.
+
+<Warning>
+  Odată ce un proxy este în față, nu publica portul `3000` al aplicației pe o interfață publică sau clienții pot ocoli HTTPS-ul
+  și controalele de acces ale proxy-ului. Elimină intrarea `ports` sau leagă-o la `127.0.0.1:3000:3000`.
+</Warning>
+
+Rețetele atribuie proxy-ului `172.30.107.2` pe o rețea Docker privată `172.30.107.0/24` și setează
+`TRUSTED_PROXIES="172.30.107.2"` pe aplicație. Alege o subrețea nefolosită pentru gazda ta; dacă o schimbi, schimbă toate cele trei
+valori împreună. Nu substitui un interval privat amplu. Vezi [Încrederea în proxy-ul invers](/ro/self-hosting/environment-variables#încrederea-în-proxy-ul-invers).
+
+## Caddy
+
+[Caddy](https://caddyserver.com/) obține și reînnoiește singur certificatele HTTPS și transmite răspunsurile fără setări suplimentare,
+așa că are nevoie de cea mai puțină configurație.
+
+```yaml compose.yml
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 172.30.107.2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  reactive-resume:
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+    volumes:
+      - reactive_resume_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  postgres_data:
+  reactive_resume_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+```text Caddyfile
+resume.example.com {
+	request_body {
+		max_size 50MB
+	}
+	reverse_proxy reactive-resume:3000 {
+		header_up -CF-Connecting-IP
+		header_up -CF-Connecting-IPv6
+		header_up -True-Client-IP
+	}
+}
+```
+
+Îndreaptă DNS-ul domeniului tău către server, setează `APP_URL="https://resume.example.com"` în `.env` și rulează
+`docker compose up -d`. Caddy înlocuiește orice antet `X-Forwarded-For` pe care un client îl trimite cu adresa reală a clientului, iar
+rândurile `header_up` elimină celelalte anteturi IP.
+
+## Traefik
+
+[Traefik](https://traefik.io/) își citește rutele din etichetele Docker și obține certificate de la Let's Encrypt.
+
+```yaml compose.yml lines expandable
+services:
+  traefik:
+    image: traefik:v3
+    restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 172.30.107.2
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  reactive-resume:
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+    volumes:
+      - reactive_resume_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.reactive-resume.rule=Host(`resume.example.com`)"
+      - "traefik.http.routers.reactive-resume.entrypoints=websecure"
+      - "traefik.http.routers.reactive-resume.tls.certresolver=letsencrypt"
+      - "traefik.http.services.reactive-resume.loadbalancer.server.port=3000"
+      # Drop client-supplied IP headers; Traefik sets X-Forwarded-For itself.
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.CF-Connecting-IP="
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.CF-Connecting-IPv6="
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.True-Client-IP="
+      - "traefik.http.routers.reactive-resume.middlewares=reactive-resume-ip"
+
+volumes:
+  traefik_letsencrypt:
+  postgres_data:
+  reactive_resume_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+Adaugă `ACME_EMAIL="you@example.com"` la `.env` pentru notificările Let's Encrypt. Traefik sare containerele a căror verificare de sănătate
+eșuează, așa că rutează către aplicație doar odată ce `/api/health` răspunde `200`.
+
+Acest exemplu servește un nume de gazdă al aplicației. Pentru a adăuga un alias scurt sau a permite utilizatorilor să-și conecteze propriile domenii, urmează
+[Domenii de distribuire](/ro/self-hosting/sharing-domains); domeniile personalizate au nevoie și de verificare DNS și furnizorul HTTP.
+
+## nginx
+
+Cu [nginx](https://nginx.org/) gestionezi singur certificatele, de exemplu cu
+[Certbot](https://certbot.eff.org/). Adaugă acest serviciu la fișierul compose din ghidul Docker și elimină
+intrarea `ports` din serviciul `reactive-resume`:
+
+```yaml compose.yml
+nginx:
+  image: nginx:stable-alpine
+  restart: unless-stopped
+  networks:
+    default:
+      ipv4_address: 172.30.107.2
+  ports:
+    - "80:80"
+    - "443:443"
+  volumes:
+    - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    - ./certs:/etc/nginx/certs:ro
+  depends_on:
+    - reactive-resume
+```
+
+Adaugă următoarele la serviciul aplicației și la nivelul superior al acelui fișier compose, respectiv. Aceasta fixează adresa privată a nginx
+și are încredere doar în acea adresă:
+
+```yaml compose.yml
+services:
+  reactive-resume:
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+```nginx nginx.conf lines expandable
+server {
+    listen 80;
+    server_name resume.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name resume.example.com;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # Assistant attachments can be up to 25 MB, sent base64-encoded.
+    client_max_body_size 50m;
+
+    location / {
+        proxy_pass http://reactive-resume:3000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Don't pass client-supplied IP headers on (an empty value removes them).
+        proxy_set_header CF-Connecting-IP   "";
+        proxy_set_header CF-Connecting-IPv6 "";
+        proxy_set_header True-Client-IP     "";
+
+        # Assistant replies and live updates stream; don't hold them back.
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}
+```
+
+## Folosește un server PostgreSQL existent
+
+Dacă rulezi deja PostgreSQL sau folosești o bază de date gestionată, lasă afară serviciul `postgres` și îndreaptă `DATABASE_URL`
+către serverul tău. Creează o bază de date goală și un utilizator care o deține; aplicația își creează tabelele la prima pornire.
+
+```bash .env
+DATABASE_URL="postgresql://reactive_resume:password@db.example.com:5432/reactive_resume?sslmode=verify-full"
+```
+
+- Folosește `sslmode=verify-full` (sau echivalentul furnizorului tău) ori de câte ori conexiunea părăsește gazda, astfel încât aplicația să verifice
+  certificatul serverului.
+- Dacă `DATABASE_URL` îndreaptă către un punător în comun de conexiuni, adaugă o conexiune directă în `DATABASE_MIGRATION_URL` pentru migrările
+  de pornire.
+- Nu expune niciodată PostgreSQL la internet fără TLS și un firewall.
+
+## Stochează încărcările în stocare compatibilă S3
+
+Stocarea S3 îți permite să renunți la volumul `/app/data` și este necesară dacă oamenii atașează fișiere în Asistent. Aplicația
+comută la S3 odată ce cheia de acces, cheia secretă și bucketul sunt toate setate. Bucketul poate rămâne privat: aplicația citește
+obiectele cu propriile credențiale și le servește ea însăși.
+
+<Tabs>
+  <Tab title="AWS S3">
+    ```bash .env
+    S3_ACCESS_KEY_ID="AKIA..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="my-reactive-resume"
+    S3_REGION="eu-central-1"
+    ```
+  </Tab>
+  <Tab title="Cloudflare R2">
+    ```bash .env
+    S3_ACCESS_KEY_ID="..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="reactive-resume"
+    S3_REGION="auto"
+    S3_ENDPOINT="https://<account-id>.r2.cloudflarestorage.com"
+    ```
+  </Tab>
+  <Tab title="MinIO sau SeaweedFS">
+    ```bash .env
+    S3_ACCESS_KEY_ID="..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="reactive-resume"
+    S3_ENDPOINT="http://minio:9000"
+    S3_FORCE_PATH_STYLE="true"
+    ```
+  </Tab>
+</Tabs>
+
+Bucketul trebuie să existe înainte ca aplicația să pornească. Verifică `/api/health`: intrarea sa `storage` ar trebui să arate `"type": "s3"` și
+`"status": "healthy"`. Fișierele deja în `/app/data` nu sunt mutate; copiază-le în bucket, păstrându-le căile, dacă
+comuți o instanță existentă.
+
+## Adaugă Redis și activează AI
+
+Furnizorii AI personali au nevoie de `ENCRYPTION_SECRET`; [configurația AI partajată](/ro/self-hosting/job-search-and-ai) nu.
+Redis este opțional pe un singur server, dar cu el un răspuns al Asistentului continuă să
+se transmită după o reîncărcare a paginii. Adaugă un serviciu Redis la fișierul tău compose:
+
+```yaml compose.yml
+redis:
+  image: redis:latest
+  restart: unless-stopped
+  command: redis-server --appendonly yes
+  volumes:
+    - redis_data:/data
+  healthcheck:
+    test: ["CMD", "redis-cli", "ping"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+```
+
+Adaugă `redis_data:` sub `volumes:` și adaugă `redis` la `depends_on` al aplicației cu `condition: service_healthy`. Apoi
+adaugă la `.env`:
+
+```bash .env
+# Generate with: openssl rand -hex 32. Keep it different from AUTH_SECRET.
+ENCRYPTION_SECRET="..."
+REDIS_URL="redis://redis:6379"
+```
+
+Rulează `docker compose up -d`. Oamenii își pot adăuga acum propriul furnizor AI; vezi [Conectarea unui furnizor AI](/ro/guides/using-ai)
+și [Utilizarea Asistentului](/ro/guides/using-the-assistant).
+
+<Note>
+  Redis conține răspunsuri ale Asistentului în flux, care includ mesajele oamenilor. Păstrează-l pe rețeaua Docker privată și
+  nu-i publica portul.
+</Note>
+
+## Folosește un model AI local cu Ollama
+
+Pentru a păstra cererile AI pe propriul hardware, rulează [Ollama](https://ollama.com/) lângă aplicație. Implicit, aplicația acceptă doar
+adrese publice `https://` ale furnizorilor, așa că activezi un indicator care le permite pe cele locale.
+
+<Warning>
+  `FLAG_ALLOW_UNSAFE_AI_BASE_URL` permite fiecărui utilizator să facă serverul tău să trimită cereri la orice adresă din rețeaua ta. Activează-l doar
+  pentru o instanță în care ai încredere în fiecare utilizator, precum un server personal sau de familie.
+</Warning>
+
+<Steps>
+  <Step title="Adaugă Ollama la compose.yml">
+    ```yaml compose.yml
+      ollama:
+        image: ollama/ollama
+        restart: unless-stopped
+        volumes:
+          - ollama_data:/root/.ollama
+    ```
+
+    Adaugă `ollama_data:` sub `volumes:`, pornește-l și descarcă un model:
+
+    ```bash
+    docker compose up -d ollama
+    docker compose exec ollama ollama pull llama3.1
+    ```
+
+  </Step>
+
+  <Step title="Permite adresele AI locale">
+    Adaugă la `.env`, lângă `ENCRYPTION_SECRET` din secțiunea anterioară:
+
+    ```bash .env
+    FLAG_ALLOW_UNSAFE_AI_BASE_URL="true"
+    # Local models can take a while to load on first use.
+    AI_TEST_TIMEOUT_MS="120000"
+    ```
+
+    Rulează `docker compose up -d` pentru a-l aplica.
+
+  </Step>
+
+  <Step title="Adaugă furnizorul în Agent4Jobs Resume">
+    Deschide **Setări**, apoi **AI** și selectează **Adaugă o conexiune**. Alege **Ollama** ca furnizor și
+    completează:
+
+    - **Cheie API**: lasă gol pentru un server Ollama local care nu necesită autentificare.
+    - **Model**: modelul pe care l-ai preluat, de exemplu `llama3.1`.
+    - **URL de bază**: extinde **Nume și URL de bază**, apoi introdu `http://ollama:11434/api`
+
+    Selectează **Salvează și testează**. Aplicația salvează furnizorul odată ce Ollama răspunde.
+
+    <Frame caption="Dialogul Adaugă furnizor configurat pentru un container Ollama pe aceeași rețea Docker">
+      <img src="/images/self-hosting/examples/add-provider-local-ollama.webp" alt="Dialog Adaugă furnizor cu Ollama Cloud selectat, modelul llama3.1, numele Home server Ollama și URL-ul de bază http://ollama:11434/api" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+Orice server cu un API compatibil OpenAI funcționează la fel: alege **Compatibil OpenAI** și introdu adresa sa, precum
+`http://llama-server:8080/v1`.
+
+## Rulează o instanță privată
+
+Pentru un server personal sau de echipă la care nimeni altcineva nu se poate alătura:
+
+1. Creează mai întâi propriul cont (și al echipei tale).
+2. Adaugă `FLAG_DISABLE_SIGNUPS="true"` la `.env` și rulează `docker compose up -d`.
+
+Noile înregistrări sunt apoi refuzate, prin e-mail și prin autentificare socială. Oamenii care au deja conturi se autentifică ca de obicei.
+
+Pentru a permite autentificarea doar prin furnizorul de identitate al companiei tale, configurează un furnizor OAuth personalizat (vezi
+[Autentificare unică](/ro/self-hosting/sso)), apoi adaugă `FLAG_DISABLE_EMAIL_AUTH="true"`. Aceasta elimină autentificarea cu e-mail și parolă,
+împreună cu resetările parolei.
+
+## Arată un CV la adresa ta rădăcină
+
+Pentru a-ți folosi instanța ca site personal de CV, setează `ROOT_RESUME_ID`. Vizitatorii la `/` văd apoi pagina publică a acelui CV
+în loc de pagina principală.
+
+<Steps>
+  <Step title="Fă CV-ul public">
+    În editor, selectează **Distribuie**, apoi **Publică**. Vezi
+    [Distribuirea CV-ului tău ca pagină web](/ro/guides/sharing-your-resume-publicly).
+  </Step>
+
+  <Step title="Copiază ID-ul CV-ului">
+    ID-ul este ultima parte a adresei editorului: `https://resume.example.com/builder/<resume-id>`.
+  </Step>
+
+  <Step title="Setează variabila și repornește">
+    ```bash .env
+    ROOT_RESUME_ID="<resume-id>"
+    ```
+
+    Rulează `docker compose up -d`.
+
+  </Step>
+</Steps>
+
+- Setările proprii ale CV-ului se aplică în continuare: o parolă îl protejează în continuare, iar **Vizitatorii pot descărca PDF-ul** controlează în continuare
+  butonul de descărcare. Adresa sa obișnuită `/<username>/<slug>` continuă să funcționeze.
+- Redenumirea adresei sau numelui de utilizator nu o rupe; ID-ul rămâne același.
+- Dacă CV-ul este șters sau linkul său public este oprit, `/` arată o pagină indisponibilă, chiar și ție.
+- Autentificarea și documentele tale rămân la adresele lor obișnuite. Pagina rădăcină urmează setarea **Arată în motoarele de căutare** a CV-ului.
+
+Elimină variabila sau las-o goală și repornește pentru a aduce înapoi pagina principală.
+
+## Rulează mai multe containere ale aplicației
+
+Pentru a rula mai mult de un container al aplicației, pentru disponibilitate ridicată sau Docker Swarm, fiecare container trebuie să împărtășească starea:
+
+- **Aceeași bază de date, `AUTH_SECRET` și `ENCRYPTION_SECRET`.**
+- **Redis**, setat în `REDIS_URL`, astfel încât limitele de rată, oprirea unui răspuns al Asistentului și actualizările live să funcționeze între containere.
+- **Stocare compatibilă S3** în loc de `/app/data`, astfel încât fiecare container să vadă aceleași încărcări.
+- **Același `DEPLOYMENT_NAMESPACE`** (implicitul, `default`, este în regulă) sau lasă-l nesetat peste tot.
+
+Migrările sunt sigure de pornit în paralel: containerele se așteaptă unul pe altul și doar unul aplică schimbări. Un serviciu Docker
+Swarm arată apoi astfel:
+
+```yaml compose-swarm.yml
+services:
+  reactive-resume:
+    image: amruthpillai/reactive-resume:v6
+    env_file: .env
+    networks:
+      - reactive_resume
+    deploy:
+      replicas: 2
+      update_config:
+        order: start-first
+        failure_action: rollback
+
+networks:
+  reactive_resume:
+    driver: overlay
+```
+
+Implementează-l cu `docker stack deploy -c compose-swarm.yml reactive-resume`, lângă serviciile tale PostgreSQL, Redis și S3,
+și rutează traficul către el cu proxy-ul tău.
+
+## Împărtășește-ți configurarea
+
+Ai o configurare funcțională care nu este acoperită aici, precum Podman, Portainer sau Cloudflare Tunnel?
+[Deschide o cerere de preluare](https://github.com/reactive-resume/reactive-resume) care o adaugă la această pagină. Include când
+cineva ar folosi-o, configurația completă și variabilele de mediu de care are nevoie.
+
+## Pagini conexe
+
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare setare, cu valori implicite.
+- [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai): conectează Firecrawl, SearXNG opțional și un furnizor AI.
+- [Auto-găzduire cu Kubernetes](/ro/self-hosting/kubernetes): aceeași configurare ca manifeste Kubernetes.
+- [Autentificare unică](/ro/self-hosting/sso): furnizori Google, GitHub, LinkedIn și OAuth personalizat.

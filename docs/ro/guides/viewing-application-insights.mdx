@@ -1,0 +1,64 @@
+---
+title: "Vizualizarea analizelor candidaturilor"
+description: "Vedeți cât de departe ajung candidaturile, cât de des și cât de repede răspund oamenii, dacă CV-urile adaptate se descurcă mai bine și exportați o imagine a pipeline-ului căutării locului de muncă."
+---
+
+Vederea **Analize** transformă candidaturile dumneavoastră în câteva cifre și grafice simple. Folosiți-o pentru a observa unde lucrurile se blochează, de exemplu multe candidaturi, dar puține răspunsuri, și pentru a vedea dacă adaptarea CV-ului dă roade.
+
+Pentru a o deschide, mergeți la **Candidaturi** și selectați fila **Analize**. Fără filtre, Analize numără toate candidaturile, inclusiv cele închise. Căutarea și **Are nevoie de dumneavoastră** îngustează fiecare grafic și total de sursă la candidaturile potrivite. Opriți **Are nevoie de dumneavoastră** și ștergeți căutarea pentru a reveni la cifrele complete ale contului.
+
+<Info>
+  Analize apare odată ce cel puțin o candidatură a ajuns la **Aplicat**. Până atunci vedeți în schimb un mesaj scurt.
+</Info>
+
+## Citiți graficele
+
+<Frame caption="Revizuiți istoricul candidaturilor în Analize">
+  <img
+    src="/images/guides/viewing-application-insights/insights-funnel-and-reply-figures.webp"
+    alt="Analize ale candidaturilor pentru personajul fictiv, cu cifre de pipeline și răspunsuri"
+  />
+</Frame>
+
+Etapele dumneavoastră proprii contează ca etapa standard căreia îi aparțin (vedeți [Personalizarea etapelor candidaturii](/ro/guides/customizing-application-stages)), astfel încât redenumirea sau reordonarea lor nu schimbă aceste cifre. Pâlnia și imaginea pipeline-ului etichetează fiecare etapă cu numele pe care l-ați dat etapei sale implicite, precum **Apel recrutor** pentru un **Preselecție** redenumit.
+
+- **Cât de departe ajung candidaturile**: Pentru fiecare etapă de la **Aplicat** la **Ofertă**, numărul de candidaturi care au ajuns vreodată la ea. Asta folosește istoricul etapelor fiecărei candidaturi, astfel încât o candidatură care a ajuns la **Interviu** și a fost închisă ulterior contează încă pentru **Aplicat**, **Preselecție** și **Interviu**.
+- **a primit răspuns**: Ponderea candidaturilor trimise care au primit un răspuns. Un răspuns înseamnă că candidatura a trecut la **Preselecție** sau mai târziu ori a fost închisă ca **Neselectat**.
+- **mediana până la primul răspuns**: Numărul tipic de zile dintre trimiterea unei candidaturi și acel prim răspuns. Necesită o dată cunoscută de trimitere și un răspuns separat, datat, în **Activitate**. O etapă ulterioară importată cu dată necunoscută contează încă ca răspuns, dar nu contribuie cu timp de răspuns. Un răspuns real înregistrat în ziua trimiterii contează ca zero zile. Editați datele Activității când știți ce s-a întâmplat.
+- **CV adaptat vs. CV de bază**: Compară candidaturile trimise cu un CV făcut pentru acel loc de muncă (cu **Adaptează un CV** sau **Copie pentru un loc de muncă…**) cu cele trimise cu alt CV. Numără numai candidaturile cu CV legat. Cu mai puțin de 10 dintre acelea, vă amintește că cifrele sunt mici.
+
+## Imaginea pipeline-ului
+
+**Unde au mers candidaturile dumneavoastră** desenează pipeline-ul ca un flux de la **Salvat** la **Ofertă**. Numărul de deasupra fiecărei bare este câte dintre candidaturile dumneavoastră curente, neînchise, sunt la acea etapă sau dincolo, iar procentul de sub el este câte au reușit să treacă de etapa anterioară. Linia de sus arată câte candidaturi sunt active, cu candidaturile închise numărate separat. Barele folosesc aceleași culori ale etapelor ca panoul și lista, pe suprafața proprie a paginii, astfel încât imaginea aparține aplicației atât în tema deschisă, cât și în cea întunecată. Etichetele etapelor sunt numele pe care le-ați dat etapelor.
+
+<Frame caption="Revizuiți istoricul candidaturilor în Analize">
+  <img
+    src="/images/guides/viewing-application-insights/insights-pipeline-chart.webp"
+    alt="Analize ale candidaturilor pentru personajul fictiv, cu cifre de pipeline și răspunsuri"
+  />
+</Frame>
+
+Selectați **Exportă PNG** pentru a descărca imaginea ca `pipeline-flow.png`, o imagine de înaltă rezoluție cu un mic marcaj Agent4Jobs Resume în colț. Exportul rezolvă culorile etapelor și suprafața din tema pe care o folosiți, astfel încât imaginea rămâne lizibilă indiferent dacă exportați în deschis sau întunecat. Este făcută pentru partajare, de exemplu cu un mentor sau antrenor de carieră.
+
+<Note>
+  Imaginea pipeline-ului numără numai candidaturile care nu sunt închise, în timp ce **Cât de departe ajung candidaturile** le include pe cele închise.
+  De aceea cifrele lor pot diferi.
+</Note>
+
+## Activitatea săptămânală și sursele
+
+<Frame caption="Revizuiți istoricul candidaturilor în Analize">
+  <img
+    src="/images/guides/viewing-application-insights/insights-weekly-and-source-charts.webp"
+    alt="Analize ale candidaturilor pentru personajul fictiv, cu cifre de pipeline și răspunsuri"
+  />
+</Frame>
+
+- **Candidaturi în timp**: Câte candidaturi ați trimis în fiecare săptămână în ultimele 8 săptămâni, datate după prima lor dată înregistrată **Aplicat**. Importurile fără dată cunoscută de trimitere sunt lăsate în afara totalurilor săptămânale. Candidaturile care s-au închis ulterior contează încă; locurile de muncă care nu au ajuns niciodată la **Aplicat** nu.
+- **De unde vin candidaturile**: Câte candidaturi au fiecare **Sursă**, precum LinkedIn sau Recomandare. Completați sursa pe fiecare candidatură pentru a face asta util. Candidaturile fără sursă nu sunt afișate.
+
+## Ghiduri conexe
+
+- [Gestionarea unei candidaturi](/ro/guides/managing-an-application): reparați datele etapelor și sursele pentru ca cifrele să fie corecte.
+- [Adaptarea unui CV la un loc de muncă](/ro/guides/tailoring-a-resume-for-a-job): faceți copii adaptate pentru a compara cu CV-ul de bază.
+- [Urmărirea candidaturilor](/ro/guides/tracking-job-applications): celelalte vederi.

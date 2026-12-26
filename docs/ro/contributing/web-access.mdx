@@ -1,0 +1,53 @@
+---
+title: "Adaptoare de acces web"
+description: "Contracte partajate de căutare și citire, proprietatea furnizorilor, siguranță și verificări de contribuție."
+---
+
+Candidaturile și Asistentul partajează `searchWeb` și `readPage` în
+`packages/api/src/features/web-access/`. Păstrează recuperarea generică acolo; parsarea JobPosting și sufixul de interogare `job posting`
+aparțin Candidaturilor. Toți cei trei furnizori folosesc transportul JSON partajat și mărginit, cu răspunsuri validate.
+Selectează un adaptor după discriminantul furnizorului, fără un registru de pluginuri sau distribuire către furnizori plătiți.
+
+## Contract partajat
+
+Ambele funcții primesc un `WebAccessConnection` rezolvat de server, ID-ul utilizatorului autentificat și un semnal
+opțional de întrerupere. Căutarea returnează URL-ul public, titlul și un fragment opțional. Citirea returnează conținut mărginit, format, URL-urile cerute
+și rezolvate, timpul de recuperare, timpul de preluare al furnizorului când este furnizat, metoda, trunchierea și completitudinea. HTML-ul opțional
+rămâne pe server pentru parserul JobPosting. Primirea conținutului acum nu dovedește că a fost preluat de la
+origine acum, iar HTTP 200 nu dovedește o descriere completă a locului de muncă.
+
+Rezolvă conexiunea selectată per cerere sau rulare a asistentului prin `webAccessService`. Nu accepta niciodată acreditări,
+ID-uri de utilizator, anteturi arbitrare sau URL-uri de furnizor din intrările instrumentelor modelului. Conexiunile personale au endpoint-uri oficiale fixe;
+doar configurația Firecrawl controlată de operator acceptă un URL de serviciu personalizat.
+
+## Siguranță și comportament
+
+Limita partajată deține limitele de rată, termenul limită de la un capăt la altul, validarea țintelor publice și rezultatele mărginite. Păstrează
+verificările DNS, adrese private și redirecționări în cititorul încorporat. Cititoarele externe au nevoie de protecții echivalente în
+serviciile lor, deoarece o verificare inițială a URL-ului nu poate impune comportamentul de rețea al unui cititor de la distanță. Anularea și
+URL-urile nesigure se opresc imediat. Eșecurile recuperabile de citire externă pot folosi cititorul încorporat în același buget;
+căutarea nu se schimbă niciodată în tăcere la alt furnizor plătit.
+
+Transportul HTTP partajat raportează `401`/`403` ca eșec de autentificare, `402` ca cotă epuizată și `429` ca limită temporară de cereri. Corpurile de eroare ale furnizorilor sunt aruncate. O limită de cereri nu marchează acreditările salvate ca invalide. Clienții de căutare reîmprospătează starea salvată după un eșec și oferă repararea conexiunii personale pe loc; căutarea furnizată de operator numește în schimb recuperarea de către administrator.
+
+Proprietarii partajați de chat web/nativ reîmprospătează starea web la finalizare și eșec în contul solicitant. Mesajele Coach și ale documentelor decodează eșecurile înregistrate ale instrumentelor web și rezultatele de rezervă ale cititorului încorporat; proza modelului nu poate crea un aviz de reparare. Un eșec al cititorului personal rămâne separat de un serviciu de căutare al operatorului funcțional. Repararea păstrează schița nesalvată a compozitorului.
+
+Respinge rezultatele malformate, goale și de provocare a accesului. Pentru Tavily, folosește extracția Markdown completă fără reordonare
+bazată pe interogare și inspectează eșecurile per URL chiar și când starea HTTP este 200. Pentru Exa, cere textul paginii și controalele actuale de prospețime
+în locul `livecrawl` învechit, evidențierilor sau rezumatelor. Păstrează răspunsurile de căutare mici și citește o pagină selectată
+doar când este cerută. Conținutul de la distanță este date neîncrezătoare, inclusiv în ieșirea instrumentelor asistentului.
+
+Testele de conexiune apelează `probeWebAccess`, care sondează independent căutarea și citirea furnizorului fără rezervă
+încorporată. Interogările de stare nu apelează furnizorii. Jurnalele pot conține furnizorul, operațiunea, durata, categoria sigură de eșec
+și rezultatul rezervei; nu trebuie să conțină niciodată chei, pagini brute sau conținut privat de CV.
+
+## Verificări de contribuție
+
+Extinde testele HTTP simulate partajate, bazate pe tabele, pentru mapare, eșecuri per URL, eșecuri de autentificare/cotă,
+rezultate malformate/goale, expirare, limite de răspuns și întrerupere. Păstrează testele încorporate URL/DNS/redirecționare și de rezervă.
+Verificările de integrare a acreditărilor folosesc `INTEGRATIONS_TEST_DATABASE_URL` cu scheme izolate într-o bază de date de unică folosință.
+Rulează verificările de tip afectate, lintul care nu modifică, limitele pachetelor și verificările de build de producție/serverless.
+
+Rulează separat [verificarea live opțională a conexiunii](/ro/self-hosting/job-search-and-ai#verificare-live-opțională-a-conexiunii) pentru
+fiecare furnizor suportat, cu acreditări de test ale întreținătorului. Înregistrează ce verificări live au trecut și care au fost indisponibile;
+verificările simulate nu verifică un cont plătit, o cotă sau o implementare de serviciu de la distanță.

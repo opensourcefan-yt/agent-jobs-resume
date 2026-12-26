@@ -1,0 +1,256 @@
+---
+title: "Autentificare unică (SSO)"
+description: "Permite oamenilor să se autentifice în Agent4Jobs Resume auto-găzduit prin Authentik, Authelia, Keycloak sau orice furnizor de identitate OpenID Connect ori OAuth 2.0."
+---
+
+Acest ghid conectează un Agent4Jobs Resume auto-găzduit la propriul tău furnizor de identitate, astfel încât oamenii să se autentifice cu contul companiei sau homelab. Funcționează cu orice furnizor OpenID Connect (OIDC) și cu furnizori OAuth 2.0 simpli care expun un endpoint de informații despre utilizator. Îl configurezi cu variabile de mediu și o repornire; nu există nimic de configurat în aplicație.
+
+<Info>Aceasta este pentru instalări auto-găzduite. Pe [agent4jobs.vercel.app](https://agent4jobs.vercel.app), folosește opțiunile de autentificare încorporate.</Info>
+
+## Înainte să începi
+
+Ai nevoie de:
+
+- Acces de administrator la furnizorul tău de identitate, astfel încât să poți înregistra o aplicație (client).
+- Adresa publică a instalării tale, setată ca `APP_URL`, de exemplu `https://resume.example.com`. Fiecare URL de apel invers este construit din ea.
+- Un furnizor care returnează o adresă de e-mail pentru fiecare utilizator. Agent4Jobs Resume identifică conturile prin e-mail și refuză autentificările fără unul.
+
+## Înregistrează Agent4Jobs Resume la furnizorul tău
+
+Creează un client OAuth 2.0 / OIDC confidențial la furnizorul tău cu aceste setări:
+
+| Setare                     | Valoare                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| URI de redirecționare (URL de apel invers) | `{APP_URL}/api/auth/callback/custom`, de exemplu `https://resume.example.com/api/auth/callback/custom` |
+| Tip de acordare                  | Cod de autorizare                                                                                      |
+| Domenii                      | `openid profile email`                                                                                  |
+
+Copiază ID-ul clientului și secretul clientului. Apelul invers trebuie să corespundă exact, inclusiv `https`, portul și absența unei bare oblice finale.
+
+<Warning>
+  Actualizezi de la o versiune înainte de v5.2.8? Calea apelului invers s-a schimbat de la `/api/auth/oauth2/callback/custom` la
+  `/api/auth/callback/custom`. Actualizează URI-ul de redirecționare la furnizorul tău sau autentificarea eșuează după actualizare.
+</Warning>
+
+## Configurează variabilele de mediu
+
+Setează credențialele clientului și un mod de a găsi endpointurile furnizorului, apoi repornește Agent4Jobs Resume.
+
+<Tabs>
+  <Tab title="Descoperire OIDC (recomandat)">
+    Majoritatea furnizorilor moderni publică un document de descoperire. Îndreaptă Agent4Jobs Resume către el și citește de acolo endpointurile de autorizare, token și informații despre utilizator.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://sso.example.com/.well-known/openid-configuration"
+    ```
+
+  </Tab>
+  <Tab title="Endpointuri manuale">
+    Pentru furnizorii fără descoperire, setează toate cele trei URL-uri de endpoint.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_AUTHORIZATION_URL="https://sso.example.com/oauth/authorize"
+    OAUTH_TOKEN_URL="https://sso.example.com/oauth/token"
+    OAUTH_USER_INFO_URL="https://sso.example.com/oauth/userinfo"
+    ```
+
+  </Tab>
+</Tabs>
+
+| Variabilă                                                            | Necesar               | Descriere                                                              |
+| ------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------ |
+| `OAUTH_CLIENT_ID`                                                   | Da                    | ID-ul clientului de la furnizorul tău.                                            |
+| `OAUTH_CLIENT_SECRET`                                               | Da                    | Secretul clientului de la furnizorul tău.                                        |
+| `OAUTH_DISCOVERY_URL`                                               | Una dintre cele două metode | URL-ul `/.well-known/openid-configuration` al furnizorului.                  |
+| `OAUTH_AUTHORIZATION_URL`, `OAUTH_TOKEN_URL`, `OAUTH_USER_INFO_URL` | Una dintre cele două metode | Toate trei, când furnizorul nu are document de descoperire.                  |
+| `OAUTH_PROVIDER_NAME`                                               | Nu                     | Eticheta de pe butonul de autentificare și în **Setări**. Implicit `Custom OAuth`. |
+| `OAUTH_SCOPES`                                                      | Nu                     | Domenii separate prin spații. Implicit `openid profile email`.                  |
+
+Toate URL-urile trebuie să folosească `http` sau `https`. Pe Docker, repornește containerul după schimbarea `.env`; pe Vercel, adaugă variabilele la proiect și reimplementează.
+
+<Note>
+  Butonul de autentificare apare doar când `OAUTH_CLIENT_ID` și `OAUTH_CLIENT_SECRET` sunt setate împreună cu
+  `OAUTH_DISCOVERY_URL` sau toate cele trei URL-uri manuale de endpoint. Dacă lipsește, verifică acea configurație și repornește
+  serverul.
+</Note>
+
+## Verifică dacă funcționează
+
+1. Deschide pagina de autentificare a instalării tale. Sub **sau continuă cu**, un buton cu o pictogramă cheie arată `OAUTH_PROVIDER_NAME` al tău.
+2. Selectează-l, autentifică-te la furnizorul tău și aprobă accesul. Ajungi la **Astăzi**.
+3. În **Setări → Cont**, secțiunea **Autentificare și securitate** listează furnizorul tău ca **Conectat**.
+
+Oamenii care au deja un cont pot adăuga sau elimina SSO din același loc cu **Conectează** și **Deconectează**. Vezi [Legarea conturilor sociale](/ro/guides/linking-social-accounts).
+
+## Cum sunt mapate profilurile
+
+Când cineva se autentifică pentru prima dată, Agent4Jobs Resume îi creează contul din profilul furnizorului:
+
+| Câmp Agent4Jobs Resume | Luat din, în ordine                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| E-mail (necesar)      | `email`                                                                                       |
+| Nume                  | `name`, apoi `preferred_username`, apoi partea e-mailului dinaintea `@`                      |
+| Nume de utilizator              | `preferred_username`, apoi partea e-mailului dinaintea `@`. Un număr este adăugat dacă este luat. |
+| Fotografie               | `image`, apoi `picture`, apoi `avatar_url`                                                    |
+
+Dacă e-mailul aparține deja unui cont, autentificarea este legată de acel cont, care își păstrează numele și numele de utilizator. Aceasta funcționează doar când adresa de e-mail a acelui cont este verificată în Agent4Jobs Resume, protejând un cont existent de o potrivire de e-mail neverificată. Dacă nu este (obișnuit pe instalările fără SMTP, unde e-mailurile de verificare nu ajung niciodată), autentificarea se oprește cu o eroare „account not linked”. Verifică e-mailul contului existent înainte să încerci din nou SSO sau autentifică-te în acel cont și conectează furnizorul în **Setări → Cont**.
+
+## Fă SSO singura cale de intrare
+
+Doi indicatori de funcție transformă Agent4Jobs Resume într-o instalare doar-SSO:
+
+| Variabilă                       | Efect                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `FLAG_DISABLE_EMAIL_AUTH=true` | Ascunde autentificarea și înregistrarea cu e-mail și parolă.                                         |
+| `FLAG_DISABLE_SIGNUPS=true`    | Blochează conturile noi prin fiecare metodă, inclusiv SSO. Utilizatorii existenți se pot autentifica în continuare. |
+
+Setează doar `FLAG_DISABLE_EMAIL_AUTH` dacă oamenii noi ar trebui să primească în continuare un cont la prima lor autentificare SSO.
+
+## Exemple de furnizori
+
+Înlocuiește numele de gazdă cu ale tale. URI-ul de redirecționare este întotdeauna `{APP_URL}/api/auth/callback/custom`.
+
+<AccordionGroup>
+  <Accordion title="Authentik">
+    1. În interfața de administrare, deschide **Aplicații → Furnizori** și creează un **Furnizor OAuth2/OpenID**. Setează **Tipul clientului** la **Confidențial** și adaugă URI-ul de redirecționare.
+    2. Deschide **Aplicații → Aplicații**, creează o aplicație cu slugul `reactive-resume` și selectează furnizorul.
+    3. Copiază ID-ul clientului și secretul de la furnizor.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authentik"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/application/o/reactive-resume/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Authelia">
+    Adaugă un client la `configuration.yml` al Authelia. Stochează acolo un secret hashuit, generat cu `authelia crypto hash generate pbkdf2 --variant sha512`.
+
+    ```yaml
+    identity_providers:
+      oidc:
+        clients:
+          - client_id: reactive-resume
+            client_name: Agent4Jobs Resume
+            client_secret: "the-hashed-secret"
+            public: false
+            authorization_policy: two_factor
+            redirect_uris:
+              - https://resume.example.com/api/auth/callback/custom
+            scopes:
+              - openid
+              - profile
+              - email
+            token_endpoint_auth_method: client_secret_post
+    ```
+
+    Oferă-i lui Agent4Jobs Resume secretul **în text simplu**, nu hash-ul:
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authelia"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="the-plain-text-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Keycloak">
+    1. În domeniul tău, deschide **Clienți → Creează client** și setează **ID-ul clientului** la `reactive-resume`.
+    2. Activează **Autentificarea clientului** și păstrează **Fluxul standard** activat.
+    3. Adaugă URI-ul de redirecționare sub **URI-uri valide de redirecționare**.
+    4. Copiază secretul din fila **Credențiale**.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Keycloak"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://keycloak.example.com/realms/myrealm/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+</AccordionGroup>
+
+## Furnizori încorporați
+
+Autentificarea Google, GitHub și LinkedIn se activează fiecare când ambele lor variabile sunt setate și poate rula alături de propriul tău furnizor:
+
+| Furnizor | Variabile                                      | URL de apel invers                           |
+| -------- | ---------------------------------------------- | -------------------------------------- |
+| Google   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | `{APP_URL}/api/auth/callback/google`   |
+| GitHub   | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`     | `{APP_URL}/api/auth/callback/github`   |
+| LinkedIn | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | `{APP_URL}/api/auth/callback/linkedin` |
+
+## Actualizarea unei instalări care folosește descoperirea OIDC
+
+De la v5.2.8, conturile legate sunt identificate prin emitentul pe care furnizorul tău îl anunță. Migrarea bazei de date care a introdus aceasta nu poate cunoaște emitentul tău, așa că a completat conturile SSO existente cu substituentul `local:oauth:custom`. Dacă ai folosit `OAUTH_DISCOVERY_URL` înainte de v5.2.8, rulează aceasta o dată după actualizare, cu valoarea `issuer` din documentul tău de descoperire:
+
+```sql
+UPDATE account SET issuer = 'https://auth.example.com/realms/main' WHERE provider_id = 'custom';
+```
+
+Fără ea, utilizatorii existenți care se autentifică prin furnizorul tău nu se mai potrivesc cu contul lor. Nicio dată nu este pierdută. Instalările care folosesc cele trei URL-uri manuale au deja valoarea potrivită și nu au nevoie de nimic.
+
+## URL-uri și proxy-uri inverse
+
+- Setează `APP_URL` la adresa publică exactă pe care oamenii o folosesc, cu `https` în producție. URL-urile de apel invers, cookie-urile sigure și originile de încredere vin toate din ea.
+- Doar originea `APP_URL` (plus `localhost` și `127.0.0.1` pe portul 3000) este de încredere. Alte domenii care îndreaptă către aceeași instalare nu sunt.
+- În spatele unui proxy invers, treci anteturile `Host` și `X-Forwarded-Proto` neschimbate.
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Furnizorul nu a returnat o adresă de e-mail">
+    Autentificarea eșuează, iar serverul înregistrează „OAuth Provider provider did not return an email address”. Include
+    domeniul `email`, asigură-te că furnizorul tău eliberează revendicarea e-mailului și verifică dacă utilizatorul are o adresă de e-mail la
+    furnizor.
+  </Accordion>
+  <Accordion title="Nepotrivire a URI-ului de redirecționare">
+    Apelul invers înregistrat la furnizorul tău trebuie să egaleze exact `{APP_URL}/api/auth/callback/custom`. Caută o
+    bară oblică finală, `http` în loc de `https`, un port diferit sau un nume de gazdă diferit.
+  </Accordion>
+  <Accordion title="Autentificarea reușește la furnizor, dar ajungi pe o pagină de eroare sau nu ești autentificat">
+    Apelurile inverse eșuate deschid pagina `/auth/error` a aplicației. Cea mai obișnuită cauză este un `APP_URL` care nu corespunde
+    adresei publice reale, de exemplu `http://` în spatele unui proxy TLS. Setează `APP_URL` la adresa canonică `https` și
+    repornește.
+  </Accordion>
+  <Accordion title="Butonul SSO nu apare">
+    Atât `OAUTH_CLIENT_ID`, cât și `OAUTH_CLIENT_SECRET` trebuie setate și negole. Repornește după schimbarea lor.
+  </Accordion>
+  <Accordion title='Autentificarea eșuează cu „account not linked"'>
+    Un cont cu același e-mail există deja, iar adresa sa de e-mail nu este verificată în Agent4Jobs Resume. Persoana
+    își poate verifica e-mailul (aceasta are nevoie de SMTP) și încerca din nou. Conturile create prin SSO sunt întotdeauna tratate ca verificate.
+  </Accordion>
+  <Accordion title="Utilizatorii existenți primesc un cont nou, gol sau nu se pot autentifica după o actualizare">
+    Dacă folosești `OAUTH_DISCOVERY_URL` și ai actualizat de dinainte de v5.2.8, rulează actualizarea emitentului din [Actualizarea unei instalări
+    care folosește descoperirea OIDC](#actualizarea-unei-instalări-care-folosește-descoperirea-oidc).
+  </Accordion>
+  <Accordion title="URI-ul de redirecționare al unui client MCP sau API este respins">
+    Aceasta este o funcție diferită: Agent4Jobs Resume este atunci serverul OAuth, pentru instrumentele care se conectează la el. Înregistrarea dinamică a clientului
+    acceptă originea propriei tale aplicații, apeluri inverse locale loopback, apeluri inverse publice `https://` și scheme de aplicații desktop
+    precum `cursor://anysphere.cursor-mcp/oauth/callback`. Instalările private de încredere care au nevoie de alte
+    URI-uri de redirecționare, precum gazde din rețeaua privată, pot seta `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`. Schemele de script și fișier
+    rămân refuzate chiar și atunci. Nu o activa pe instalări publice sau partajate.
+  </Accordion>
+</AccordionGroup>
+
+## Listă de verificare a securității
+
+- Folosește `https` atât pentru Agent4Jobs Resume, cât și pentru furnizorul tău.
+- Păstrează `OAUTH_CLIENT_SECRET`, `AUTH_SECRET` și `BETTER_AUTH_API_KEY` în afara controlului versiunilor. Rotirea `AUTH_SECRET` deconectează pe toată lumea.
+- Înregistrează URI-ul exact de redirecționare; evită caracterele wildcard.
+- Solicită doar domeniile implicite; Agent4Jobs Resume nu are nevoie de nimic mai mult.
+
+## Pagini conexe
+
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare variabilă pe care serverul o citește.
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): unde să pui aceste variabile într-o configurare cu containere.
+- [Auto-găzduire pe Vercel](/ro/self-hosting/vercel): adăugarea variabilelor la un proiect Vercel.

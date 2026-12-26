@@ -1,0 +1,492 @@
+---
+title: "Aplicarea stilurilor personalizate"
+description: "Scrie reguli CSS care schimbă aspectul PDF-ului CV-ului tău: alege un element de pe pagină, stilizează-l și află ce acceptă motorul PDF."
+---
+
+Stilurile personalizate îți permit să schimbi detalii pe care controalele Design nu le acoperă, precum culoarea unei înregistrări, spațierea
+dintre abilități sau o bordură sub fiecare titlu de secțiune. Le scrii într-un limbaj asemănător CSS, numit Semantic CSS,
+și se aplică PDF-ului: previzualizării paginii, descărcărilor PDF și CV-ului tău public. Exporturile DOCX și Markdown
+nu le folosesc.
+
+Încearcă mai întâi controalele obișnuite **Design** (șablon, înregistrări, tip, culoare, pagină și layout). Ele acoperă majoritatea schimbărilor și
+continuă să funcționeze când schimbi șablonul. Apelează la stilurile personalizate când dorești ceva specific.
+
+## Înainte să începi
+
+- Stilurile personalizate sunt pentru fiecare CV. Fiecare CV are propria foaie de stil.
+- Editorul raportează limitele fatale ale foii de stil. Declarațiile sau selectoarele neacceptate pot fi totuși omise;
+  limitările motorului sunt listate lângă editor. Dacă nu vezi nicio schimbare pe pagină, verifică acele limite. Vezi [Când o regulă nu are efect](#când-o-regulă-nu-are-efect).
+- Stilurile personalizate nu pot adăuga conținut, încărca fonturi sau imagini ori schimba ce conține o secțiune. Ele doar restilizează ce se află
+  deja pe pagină.
+
+## Deschide editorul foii de stil
+
+<Steps>
+  <Step title="Treci la Design">
+    Deschide-ți CV-ul și selectează **Design** în partea de sus a editorului sau apasă <kbd>2</kbd> când nu tastezi într-un
+    câmp.
+  </Step>
+  <Step title="Deschide CSS personalizat">
+    Selectează **CSS personalizat** în lista de categorii Design. Editorul foii de stil înlocuiește lista din panou.
+  </Step>
+</Steps>
+
+<Frame caption="CSS personalizat are propria categorie Design">
+  <img
+    src="/images/guides/applying-custom-styles/custom-styles-editor.webp"
+    alt="Editor CSS personalizat cu Formatare, Mod concentrare, ținte acceptate și Șterge CSS personalizat"
+  />
+</Frame>
+
+Pe site-ul pentru telefon, deschide **Design → CSS personalizat**. Aplicațiile native păstrează stilurile personalizate în **Pagină → Avansat**.
+
+<Note>
+  **Resetează designul la valorile implicite** nu îți atinge stilurile personalizate. Resetează aspectul (fonturi, culori, spațiere) și păstrează
+  foaia ta de stil, dimensiunea hârtiei, limba, formatul datei și layoutul secțiunilor.
+</Note>
+
+## Stilizează o secțiune sau o înregistrare
+
+Cel mai rapid mod de a începe este să alegi de pe pagină lucrul pe care vrei să-l schimbi.
+
+<Steps>
+  <Step title="Dă clic pe el pe pagină">
+    Cu editorul de stiluri personalizate deschis, dă clic pe antetul CV-ului, pe o înregistrare (de exemplu un job sub Experiență) sau pe o
+    secțiune fără înregistrări (precum Sumar) de pe pagină.
+  </Step>
+  <Step title="Tastează-ți declarațiile">
+    Editorul adaugă o regulă pentru acesta la sfârșitul foii tale de stil, cu un comentariu care denumește ce ai ales, și pune
+    cursorul în interiorul regulii. Tastează declarațiile pe care le dorești, de exemplu `color: #0f766e;`.
+  </Step>
+  <Step title="Verifică pagina">
+    Pagina se actualizează pe măsură ce tastezi. Cât timp cursorul tău este în interiorul unei reguli, tot ce stilizează regula este conturat cu o
+    linie întreruptă pe pagină.
+  </Step>
+</Steps>
+
+<Frame caption="CSS personalizat are propria categorie Design">
+  <img
+    src="/images/guides/applying-custom-styles/pick-an-entry-on-the-page.webp"
+    alt="Editor CSS personalizat cu Formatare, Mod concentrare, ținte acceptate și Șterge CSS personalizat"
+  />
+</Frame>
+
+O regulă aleasă arată astfel:
+
+```css
+/* Education › University of Washington */
+section[id="education"] item[id="019bef5a-93e4-7746-ad39-48455f6cef9e"] {
+  color: #0f766e;
+}
+```
+
+Dacă foaia de stil are deja o regulă cu exact acel selector, dând clic pe element cursorul tău se mută în regula existentă
+în loc să adauge alta.
+
+Regulile create astfel folosesc ID-ul înregistrării, așa că afectează doar acea înregistrare din acest CV. Pentru a stiliza fiecare înregistrare de un
+anume tip, folosește în schimb tipul secțiunii (vezi [Vizează partea potrivită a CV-ului tău](#vizează-partea-potrivită-a-cv-ului-tău)).
+
+## Găsește o înregistrare după nume
+
+Poți adăuga selectorul unei înregistrări și fără să dai clic pe pagină. Acolo unde merge un selector (în afara oricărui `{ }`), începe
+să tastezi o parte din titlul înregistrării, precum `Senior`. Sugestiile includ secțiunile și înregistrările potrivite, afișate ca
+„Secțiune › Înregistrare”. Alege una pentru a-i insera selectorul.
+
+<Frame caption="Găsește o înregistrare după nume și alege-i selectorul">
+  <img
+    src="/images/guides/applying-custom-styles/find-an-entry-by-name.webp"
+    alt="Editor Semantic CSS cu Senior tastat și completare automată care oferă Experience > Senior Game Developer și alte înregistrări potrivite"
+  />
+</Frame>
+
+Completarea automată sugerează și nume de elemente și atribute în selectoare, nume de proprietăți în interiorul unei reguli și valori după
+două puncte, inclusiv propriile tale variabile și variabilele doar pentru citire `--resume-*`. Apasă <kbd>Ctrl</kbd>
+
+<kbd>Space</kbd> pentru a deschide sugestiile fără să tastezi.
+
+Câteva ajutoare suplimentare ale editorului:
+
+- **Treci cu cursorul** peste un nume de element, o proprietate sau o variabilă `--resume-*` pentru a vedea o scurtă descriere.
+- **Mostrele de culoare** apar după valorile de culoare. Dă clic pe una pentru a alege o culoare din presetări sau dintr-un selector personalizat; valoarea
+  din CSS-ul tău se schimbă odată cu ea.
+- **Caută** cu <kbd>⌘</kbd> <kbd>F</kbd> (<kbd>Ctrl</kbd> <kbd>F</kbd> pe Windows și Linux).
+
+## Folosește bara de instrumente a editorului
+
+| Buton                                          | Ce face                                                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Anulează modificarea CV-ului** / **Refă modificarea CV-ului** | Merge înapoi sau înainte prin modificările CV-ului tău.                                                                                  |
+| **Copiază foaia de stil**                             | Copiază întreaga foaie de stil în clipboardul tău.                                                                                        |
+| **Formatează foaia de stil**                           | Aranjează indentarea și spațierea.                                                                                                       |
+| **Deschide modul concentrare**                             | Deschide editorul într-un panou lateral mai mare intitulat **Foaie de stil Semantic CSS**. Selectează **Ieși din modul concentrare** sau închide panoul pentru a te întoarce. |
+
+În timp ce tastezi în editorul foii de stil, <kbd>⌘</kbd> <kbd>Z</kbd> și <kbd>⌘</kbd> <kbd>Shift</kbd>
+
+<kbd>Z</kbd> folosesc istoricul local de text al editorului. Butoanele din bara de instrumente folosesc istoricul partajat al CV-ului tău, așa că pot și
+inversa o schimbare de șablon sau o altă modificare a CV-ului. Vezi [Anularea modificărilor și istoricul
+versiunilor](/ro/guides/undoing-changes-and-version-history).
+
+Foaia ta de stil se salvează automat împreună cu restul CV-ului și face parte din fiecare versiune salvată în **Istoric**.
+
+## Când o regulă nu are efect
+
+Erori fatale ale foii de stil apar deasupra editorului. Pentru reguli individuale, motorul PDF aplică ce înțelege și omite restul: o
+declarație neacceptată este omisă singură, iar o regulă cu un selector invalid este omisă în întregime. Dacă o schimbare
+nu se arată:
+
+1. **Verifică dacă selectorul se potrivește cu ceva.** Pune cursorul în interiorul regulii. Dacă nimic nu este conturat pe pagină,
+   selectorul nu se potrivește cu nimic. Verifică ortografia (numele sunt cu litere mici și sensibile la majuscule), valorile atributelor și dacă
+   șablonul curent are acea parte.
+2. **Verifică dacă proprietatea este acceptată** pentru acel element. Vezi [proprietățile](#proprietăți) și
+   [limitele motorului](#limitele-motorului) de mai jos. De exemplu, `background-color` funcționează pe containere precum `section` și
+   `header`, dar nu pe elemente de text precum `field`.
+3. **Simplifică.** Redu regula la un selector și o declarație, confirmă că funcționează, apoi adaugă mai mult.
+4. **Verifică mesajul de limită.** Mai mult de 128 KB, 1.024 de reguli, 8.192 de declarații, 64 de selectoare într-o regulă sau patru blocuri media imbricate face întreaga foaie de stil inutilizabilă; editorul raportează acest lucru.
+
+<Warning>
+  Verifică PDF-ul descărcat înainte să trimiți sau să distribui un CV cu stiluri personalizate. Întreruperile de pagină și detaliile specifice șablonului
+  pot face o regulă să arate diferit de ce ai intenționat.
+</Warning>
+
+### Limitele motorului
+
+Motorul PDF acceptă acestea fără eroare, dar nu le desenează:
+
+- Rotația (`transform: rotate(...)`). Setările fotografiei nu au niciun control Rotație cât timp motorului PDF îi lipsește suportul.
+- Bordurile întrerupte și punctate. Se desenează ca linii continue.
+- Procentele pentru padding, margin, goluri și dimensiuni de font. Procentele funcționează doar pentru `width`, `height`, formele lor `min-` și
+  `max-`, `flex-basis`, `left` și `right`.
+- `z-index`, `max-lines`, `text-indent`, `vertical-align`, `object-position` și `-resume-min-presence-ahead`.
+
+Două limite de text se aplică indiferent dacă folosești sau nu stiluri personalizate: rândurile de la dreapta la stânga sunt așezate de la stânga la dreapta și apoi
+aliniate la dreapta, iar caracterele din afara intervalului de bază, precum majoritatea emoji-urilor, nu se desenează.
+
+## Copiază stilurile în alt CV
+
+Tipurile de secțiune, numele elementelor și numele câmpurilor funcționează în orice CV. Regulile care folosesc `id`-ul unei înregistrări se potrivesc doar cu acea
+înregistrare, iar părțile de șablon există doar în șablonul lor.
+
+1. În CV-ul sursă, selectează **Copiază foaia de stil**.
+2. În celălalt CV, deschide **Design → CSS personalizat** și lipește.
+3. Elimină sau rescrie regulile cu selectoare `item[id=...]` și regulile pentru părți de șablon pentru un alt șablon.
+4. Verifică pagina și PDF-ul descărcat.
+
+## Referință
+
+### Vizează partea potrivită a CV-ului tău
+
+Selectoarele Semantic CSS descriu conținutul CV-ului, nu layoutul intern al unui șablon. Numele elementelor și numele atributelor
+sunt cu litere mici și sensibile la majuscule.
+
+**Structura CV-ului**
+
+| Element           | Vizează                                              | Utilizare tipică                                             |
+| ----------------- | ---------------------------------------------------- | ------------------------------------------------------- |
+| `resume`          | Întregul CV                                     | Limitează o regulă la un șablon.                           |
+| `page`            | O pagină de layout creată și paginile ei de depășire      | Setează o dimensiune de pagină sau o culoare de fundal.                    |
+| `region`          | Zona de antet, principală, bară laterală sau evidențiată a unei pagini | Stilizează o zonă de layout.                                    |
+| `header`          | Antetul CV-ului                                    | Stilizează zona numelui și a contactului.                        |
+| `section`         | O secțiune                                            | Vizează un tip sau o plasare de secțiune.                     |
+| `section-heading` | Titlul unei secțiuni                                    | Schimbă tipul titlului sau adaugă o linie sub el.             |
+| `section-items`   | Înregistrările dintr-o secțiune                             | Ajustează layoutul înregistrărilor și golurile.                           |
+| `item`            | O înregistrare                                            | Spațiază sau ține împreună un job, un proiect sau o înregistrare similară. |
+| `item-header`     | Rândul de sus al unei înregistrări                                   | Aliniază titlul, compania, datele sau detalii similare.     |
+
+**Conținutul antetului și al înregistrărilor**
+
+| Element                        | Vizează                                             |
+| ------------------------------ | --------------------------------------------------- |
+| `picture`                      | Fotografia de profil.                                |
+| `name`, `headline`             | Numele și titlul din antet.                |
+| `contact-list`, `contact-item` | Detaliile de contact din antet.               |
+| `combined-text`                | O valoare pe care șablonul o construiește din mai multe câmpuri.    |
+| `field`                        | Un câmp denumit, precum o funcție, o companie sau o dată. |
+| `link`                         | Un link.                                             |
+| `icon`, `level`                | O pictogramă sau un indicator de nivel de abilitate ori limbă.    |
+
+**Text îmbogățit și liste**
+
+| Element                                                                  | Vizează                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `rich-text`, `rich-heading`, `blockquote`, `paragraph`                   | Blocuri de text formatat în descrieri și sumar.                   |
+| `list`, `list-item`, `list-marker`, `list-item-content`                  | O listă, un rând de listă, marcatorul sau numărul său și textul său.                |
+| `strong`, `emphasis`, `underline`, `strike`, `code`, `text-span`, `mark` | Formatare inline.                                                       |
+| `hard-break`, `horizontal-rule`                                          | O întrerupere de rând sau o linie orizontală.                                         |
+| `template-part`                                                          | Un detaliu specific șablonului. Protejează-l întotdeauna cu un șablon (vezi mai jos). |
+
+### Îngustează un selector cu atribute
+
+| Atribut     | Folosește-l cu                                               | Exemplu                              |
+| ------------- | --------------------------------------------------------- | ------------------------------------ |
+| `type`        | `section`, `icon`                                         | `section[type="experience"]`         |
+| `placement`   | `region`, `section`                                       | `region[placement="sidebar"]`        |
+| `region`      | `region`, `header`                                        | `region[region="featured"]`          |
+| `origin`      | `section`                                                 | `section[origin="main"]`             |
+| `part`        | `region`, `section`, `contact-item`, `item-header`        | `region[part~="sidebar-background"]` |
+| `template`    | `resume`                                                  | `resume[template="azurill"]`         |
+| `name`        | `field`, `contact-item`, `combined-text`, `template-part` | `field[name="position"]`             |
+| `level`       | `rich-heading`                                            | `rich-heading[level="2"]`            |
+| `direction`   | `list-item-content`                                       | `list-item-content[direction="rtl"]` |
+| `page-number` | `page`                                                    | `page[page-number="1"]`              |
+| `id`          | Orice element care are unul                                  | `section[id="projects"]`             |
+| `role`        | Orice element cu roluri                                    | `field[role~="secondary-text"]`      |
+
+Potrivitorii de atribute `=`, `~=`, `^=` și `*=` sunt acceptați. `#projects` este prescurtare pentru `[id="projects"]` când ID-ul
+este un cuvânt simplu (ID-urile de secțiune precum `experience` sunt; ID-urile de înregistrare nu sunt, așa că folosește `item[id="..."]`).
+
+Selectoarele pot fi combinate cu virgule și cu combinatorii descendent (spațiu), copil (`>`), frate următor (`+`) și
+frate ulterior (`~`). Pseudo-clase acceptate: `:root`, `:first-child`, `:last-child`, `:only-child`,
+`:nth-child()`, `:nth-of-type()`, `:is()`, `:where()` și `:not()`. `:nth-of-type` numără elementele de același fel,
+așa că `item:nth-of-type(1)` este prima înregistrare.
+
+```css
+section[type="experience"] > section-heading {
+  border-bottom: 1pt solid #0f766e;
+}
+
+region[placement="sidebar"] {
+  background-color: #f8fafc;
+  padding: 18pt;
+}
+
+section[type="experience"] item:nth-of-type(1) {
+  margin-bottom: 12pt;
+}
+```
+
+Pentru a schimba fundalul celei de-a doua pagini în **Layout**, folosește:
+
+```css
+page[page-number="2"] {
+  background-color: var(--resume-primary-color);
+}
+```
+
+Fundalul acoperă întreaga pagină, inclusiv marginile ei. `page-number` numără paginile din **Layout**, nu
+paginile fizice PDF: dacă o pagină creată depășește, paginile ei de continuare generate folosesc același fundal.
+
+### Refolosește setările tale Design
+
+Setările tale Design sunt disponibile ca variabile doar pentru citire `--resume-*`. Definește-ți propriile variabile în `:root` și
+refolosește valorile CV-ului, astfel încât stilurile tale să urmeze când schimbi o culoare sau o dimensiune în Design.
+
+```css
+:root {
+  --accent: var(--resume-primary-color);
+  --rule: #cbd5e1;
+}
+
+section-heading {
+  color: var(--accent);
+  border-bottom: 1pt solid var(--rule);
+  letter-spacing: 0.4pt;
+}
+```
+
+Nu atribui o valoare unei variabile `--resume-*`; creează-ți una proprie, precum `--accent`, în schimb.
+
+| Setare Design  | Variabile doar pentru citire                                                                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Culori          | `--resume-primary-color`, `--resume-text-color`, `--resume-background-color`                                                                                                                                                                                |
+| Tip            | `--resume-body-font-size`, `--resume-body-line-height`, `--resume-heading-font-size`, `--resume-heading-line-height`                                                                                                                                        |
+| Pagină și layout | `--resume-page-gap-x`, `--resume-page-gap-y`, `--resume-page-margin-x`, `--resume-page-margin-y`, `--resume-page-width`, `--resume-page-height`, `--resume-sidebar-width`                                                                                   |
+| Fotografie         | `--resume-picture-size`, `--resume-picture-rotation`, `--resume-picture-aspect-ratio`, `--resume-picture-border-radius`, `--resume-picture-border-width`, `--resume-picture-border-color`, `--resume-picture-shadow-width`, `--resume-picture-shadow-color` |
+
+Folosește `pt` pentru dimensiuni previzibile într-un PDF. Lungimile acceptă și `px`, `in`, `mm`, `cm`, `em` și `rem`, și `%` unde
+[limitele motorului](#limitele-motorului) o permit. `inherit` și `initial` funcționează ca valori, iar `!important` este respectat.
+`line-height` primește un număr sau un procent (un multiplu al dimensiunii fontului textului) ori o lungime precum `14pt`.
+
+### Proprietăți
+
+| Scop             | Proprietăți                                                                                                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text             | `color`, `font-size`, `font-style`, `font-weight`, `letter-spacing`, `line-height`, `text-align`, `text-decoration`, `text-transform`, `text-overflow`, `direction`                    |
+| Spațiere și dimensiune | `margin`, `padding` (și formele lor laterale), `gap`, `row-gap`, `column-gap`, `width`, `height`, `min-width`, `max-width`, `min-height`, `max-height`, `aspect-ratio`                    |
+| Layout           | `display` (`flex` sau `none`), `flex`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-self`, `order`, `position`, `top`, `right`, `bottom`, `left`, `overflow` |
+| Aspect             | `background-color`, `border` (și formele sale laterale, de lățime, stil, culoare și rază), `opacity`, `transform`, `transform-origin`                                                          |
+| Fotografie          | `object-fit`, `-resume-shadow-color`, `-resume-shadow-width`                                                                                                                           |
+| Întreruperi de pagină      | `break-before`, `break-inside`, `orphans`, `widows`, `size` (doar pe `page`)                                                                                                           |
+
+`background-color` și bordurile se aplică elementelor container (precum `header`, `section`, `item`, `region`), nu
+elementelor de text. `display: none` ascunde un element care este deja acolo; pentru a elimina conținut, ascunde-l în **Scriere** în schimb,
+astfel încât să fie lăsat și în afara exporturilor.
+
+Proprietățile de text moștenite precum `color`, `font-size`, `font-weight` și `text-align` se aplică containerelor precum
+`section` și `item-header`. Textul din interiorul containerului moștenește valoarea, cu excepția cazului în care o regulă pe un descendent o suprascrie.
+Motorul foii de stil rezolvă și `text-indent` pe containere. Randatorul PDF îl ignoră așa cum este descris în
+[limitele motorului](#limitele-motorului). Proprietățile nemoștenite precum `text-decoration` și `text-overflow` se aplică doar
+elementelor de text.
+
+Fundalurile trebuie să fie culori plate. Degradeurile precum `linear-gradient(...)` nu sunt acceptate:
+
+```css
+header {
+  background-color: #1e293b;
+}
+```
+
+### Stilizează detalii comune
+
+Rânduri de listă, marcatori și text:
+
+```css
+rich-text list-item {
+  gap: 4pt;
+}
+
+list-marker {
+  color: var(--resume-primary-color);
+}
+
+list-item-content {
+  line-height: 1.35;
+}
+```
+
+Spațiul dintre pictogramele de nivel ale unei abilități (`gap` funcționează și el; `row-gap` nu schimbă acest rând unic):
+
+```css
+section[type="skills"] level {
+  column-gap: 4pt;
+}
+```
+
+Câmpuri denumite în interiorul înregistrărilor:
+
+```css
+section[type="experience"] field[name="position"] {
+  font-weight: 600;
+}
+
+section[type="experience"] field[name="company"] {
+  color: var(--resume-primary-color);
+}
+```
+
+Fiecare tip de secțiune are propriile nume de câmpuri. Un câmp este pe pagină doar când înregistrarea are o valoare pentru el.
+
+| Tip de secțiune     | Nume de câmpuri                                                              |
+| ---------------- | ------------------------------------------------------------------------ |
+| `summary`        | `content`                                                                |
+| `profiles`       | `network`, `username`                                                    |
+| `experience`     | `company`, `position`, `location`, `period`, `description`               |
+| `education`      | `school`, `area`, `degree`, `grade`, `location`, `period`, `description` |
+| `projects`       | `name`, `period`, `description`                                          |
+| `skills`         | `name`, `proficiency`, `keywords`                                        |
+| `languages`      | `language`, `fluency`                                                    |
+| `interests`      | `name`, `keywords`                                                       |
+| `awards`         | `title`, `date`, `awarder`, `description`                                |
+| `certifications` | `title`, `date`, `issuer`, `description`                                 |
+| `publications`   | `title`, `date`, `publisher`, `description`                              |
+| `volunteer`      | `organization`, `location`, `period`, `description`                      |
+| `references`     | `name`, `position`, `phone`, `description`                               |
+
+De exemplu, pentru a opri numele abilităților să se imprime îngroșat:
+
+```css
+section[type="skills"] field[name="name"] {
+  font-weight: normal;
+}
+```
+
+În antet, fiecare `contact-item` are un `name` de `email`, `phone`, `location`, `website` sau `custom` (pentru câmpuri
+personalizate), așa că `contact-item[name="email"]` vizează adresa de e-mail.
+
+Pictogramele apar în elementele de contact, titlurile secțiunilor, anteturile înregistrărilor (la abilități, profiluri și interese) și nivelurile de abilitate sau
+limbă. Acceptă `color`, `opacity` și `font-size`, care setează dimensiunea pictogramei:
+
+```css
+header icon {
+  color: var(--resume-primary-color);
+}
+
+section-heading icon {
+  font-size: 12pt;
+}
+```
+
+`display: none` nu se aplică pictogramelor. Pentru a le ascunde, folosește în schimb setările de pictograme din **Design → Pagină** (vezi
+[Selectarea formatului paginii](/ro/guides/selecting-page-format#arată-sau-ascunde-pictogramele-și-sublinierile-linkurilor)).
+
+### Controlează întreruperile de pagină și dimensiunea paginii
+
+Începe o secțiune pe o pagină nouă, ține înregistrările întregi sau setează o dimensiune personalizată de pagină. Verifică PDF-ul descărcat după fiecare
+schimbare.
+
+```css
+page {
+  size: 210mm 297mm;
+}
+
+section[type="projects"] {
+  break-before: page;
+}
+
+item {
+  break-inside: avoid;
+}
+```
+
+`size` primește `A4`, `letter` sau o lățime și o înălțime. Se aplică doar lui `page` și nu poate fi în interiorul `@media`.
+
+Interogările `@media` folosesc dimensiunile paginii PDF, nu fereastra browserului tău. Caracteristicile acceptate sunt `width`, `min-width`,
+`max-width`, `height`, `min-height`, `max-height` și `orientation` (`portrait` sau `landscape`).
+
+```css
+@media (max-width: 600pt) {
+  region[placement="sidebar"] {
+    padding: 12pt;
+  }
+}
+```
+
+### Părți specifice șablonului
+
+Unele șabloane expun detalii suplimentare pe care altele nu le au. Protejează întotdeauna aceste reguli cu `resume[template="..."]`, astfel încât
+să nu se aplice accidental după o schimbare de șablon.
+
+```css
+resume[template="azurill"] template-part[name="timeline-line"] {
+  background-color: #94a3b8;
+}
+```
+
+| Șablon  | Selectoare                                                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Azurill   | `template-part[name="timeline-content"]`, `template-part[name="timeline-dot"]`, `template-part[name="timeline-line"]`, `template-part[name="timeline-marker"]` |
+| Bronzor   | `section[part~="interleaved-section-row"]`                                                                                                                     |
+| Chikorita | `template-part[name="contact-row-primary"]`, `template-part[name="contact-row-secondary"]`                                                                     |
+| Ditgar    | `template-part[name="featured-summary"]`, `item-header[part~="item-header-border"]`, `region[part~="sidebar-background"]`                                      |
+| Ditto     | `template-part[name="contact-offset"]`, `template-part[name="header-band"]`, `template-part[name="picture-anchor"]`                                            |
+| Gengar    | `template-part[name="featured-summary"]`, `region[part~="sidebar-background"]`                                                                                 |
+| Glalie    | `template-part[name="sidebar-background"]`                                                                                                                     |
+| Leafish   | `template-part[name="header-body"]`, `template-part[name="header-contact-band"]`, `template-part[name="header-intro"]`                                         |
+| Pikachu   | `template-part[name="header-divider"]`                                                                                                                         |
+| Rhyhorn   | `template-part[name="contact-item-content"]`, `contact-item[part~="contact-item-last"]`                                                                        |
+| Scizor    | `template-part[name="header-name-rule"]`                                                                                                                       |
+| Smeargle  | `template-part[name="featured-summary"]`                                                                                                                       |
+
+Kakuna, Lapras, Meowth, Onyx și Porygon nu au părți specifice șablonului.
+
+Fiecare șablon are și `template-part[name="item-header-row"]`: rândul cu titlul și data în înregistrările Premii,
+Certificări, Proiecte și Publicații. Nu are nevoie de o protecție de șablon.
+
+Când **Design → Înregistrări → Layout antet** este **Un rând**, fiecare șablon are și părțile acelui antet pe un rând în
+înregistrările Experiență, Educație și Voluntariat: `template-part[name="inline-item-header-leading"]`,
+`template-part[name="inline-item-header-middle"]` și `template-part[name="inline-item-header-trailing"]`, plus
+`template-part[name="education-grade-row"]` pentru notă și locație sub un antet Educație. Ele există doar în
+secțiunile care folosesc antetul pe un rând, nu în bara laterală sau în secțiunile cu mai mult de o coloană. Stilurile personalizate câștigă în continuare
+în fața setărilor **Înregistrări**, așa că o regulă pe `item-header` poate restiliza sau elimina accentul.
+
+### Neacceptat
+
+Clase, pseudo-elemente (`::before`, `::after`), CSS Grid, `@import`, `@font-face` și alte at-rules în afară de
+`@media`, `url()` și orice fișier extern, degradeuri, umbre generale de casetă, filtre, animații și tranziții. Folosește
+controalele Design pentru fonturi, fotografie și schimbări mai ample de layout.
+
+## Ghiduri conexe
+
+- [Alegerea unui șablon](/ro/guides/choosing-a-template): un alt șablon te poate duce în cea mai mare parte a drumului fără CSS.
+- [Personalizarea tipografiei](/ro/guides/customizing-typography): fonturi, dimensiuni și înălțimea rândului din Design.
+- [Aranjarea layoutului](/ro/guides/arranging-the-layout): coloane, bară laterală și întreruperi de pagină fără CSS.
+- [Anularea modificărilor și istoricul versiunilor](/ro/guides/undoing-changes-and-version-history): revino la o foaie de stil care a funcționat.

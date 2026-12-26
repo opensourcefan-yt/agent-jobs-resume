@@ -1,0 +1,76 @@
+---
+title: "Instrumentele asistentului"
+description: "Referință pentru instrumentele pe care asistentul Agent4Jobs Resume le poate apela: citirea documentului și a atașamentelor dvs., propunerea de editări, punerea de întrebări și căutarea pe web."
+---
+
+Asistentul lucrează printr-un set mic și fix de instrumente. Nu le apelați niciodată dvs. înșivă: asistentul alege unul atunci când cererea dvs. are nevoie de el, iar conversația arată o linie scurtă de stare pentru fiecare pas. Această pagină enumeră fiecare instrument, ce face și când este disponibil.
+
+<Frame caption="Pașii instrumentelor apar deasupra editărilor care așteaptă verificarea dvs.">
+  <img
+    src="/images/guides/ai-agent-tools/tool-status-in-conversation.webp"
+    alt="Conversație cu asistentul, cu Citește CV-ul bifat și o editare propusă neacceptată de la furnizorul local de exemplu"
+  />
+</Frame>
+
+## Instrumente
+
+| Instrument | Ce face | Afișat în conversație ca | Disponibil când |
+| --- | --- | --- | --- |
+| `read_resume` | Citește CV-ul deschis: textul său vizibil și câmpurile/înregistrările structurate, plus fiecare pasaj pe care o editare îl poate viza (fiecare paragraf al sumarului, fiecare punct sau paragraf al descrierii unei înregistrări), fiecare cu un ID. Secțiunile și înregistrările ascunse sunt lăsate deoparte. | **Citește CV-ul** | Sunteți într-un CV și cipul documentului este inclus în mesajul dvs. |
+| `read_letter` | Citește corpul scrisorii de intenție deschise, expeditorul și destinatarul, plus textul CV-ului de care este legată, dacă există. Salutul și încheierea nu sunt editabile prin asistent. | **Citește scrisoarea** | Sunteți într-o scrisoare și cipul documentului este inclus în mesajul dvs. |
+| `propose_edits` | Propune până la 24 de modificări tipizate ale CV-ului: text, câmpuri acceptate, înregistrări sau secțiuni. Seturile pentru scrisori conțin până la 12 editări ale corpului. Fiecare modificare are un motiv. Nimic nu se schimbă până nu acceptați. | **Pregătește editări…**, apoi cardul editărilor propuse | La fel ca instrumentul de citire. |
+| `ask_user_question` | Vă pune o întrebare scurtă, cu până la patru răspunsuri sugerate, înainte ca asistentul să continue. | Un card albastru cu întrebare | Întotdeauna. |
+| `read_attachment` | Citește un fișier atașat unui mesaj. Fișierele text, Markdown, JSON și Word (`.docx`) își returnează conținutul (până la 40.000 de caractere). | **Citește atașamentul** | Întotdeauna; util doar când mesajul are atașamente. |
+| `search_web` | Caută cu SearXNG-ul serverului dvs. atunci când operatorul a configurat unul, altfel cu conexiunea web Firecrawl, Tavily sau Exa selectată de dvs. | **Caută pe web…**, apoi **A căutat pe web** și **Surse** | Serverul are SearXNG sau este configurată o conexiune web opțională. |
+| `read_page` | Citește un URL public furnizat cu cititorul selectat de dvs., revenind la cititorul încorporat atunci când citirea îmbunătățită eșuează. | **Citește pagina…**, apoi **A citit pagina**, cu avertismente de tăiere atunci când sunt detectate | Disponibil cu instrumentele personalizate de document ale asistentului, inclusiv fără o conexiune web. |
+
+## Cum sunt plasate editările
+
+Sugestiile doar de text vizează paragrafe sau puncte prin ID-urile returnate de instrumentul de citire. Câmpurile, înregistrările și secțiunile CV-ului folosesc propriile ținte vizibile. Un set care implică modificări structurale este verificat și acceptat împreună, ca un singur pas pe care îl puteți anula; editările doar de text pot fi acceptate individual. Consultați [Utilizarea asistentului](/ro/guides/using-the-assistant#revizuiți-modificările-propuse).
+
+Sumarul, secțiunile și înregistrările ascunse sunt excluse din vizualizarea documentului de către asistent și nu pot fi vizate de propunerile sale. Instantaneele complete ale candidaturii rămân în spațiul dvs. de stocare pentru documente/conversații, pentru verificare, controale de învechire și Anulare; ele nu sunt trimise furnizorului dvs. de AI. Modelul primește vizualizarea de citire vizibilă și o confirmare de pregătire/stare. Textul anterior al utilizatorului/asistentului și faptele pe care le-ați împărtășit deja rămân contextul conversației.
+
+Creați sau deschideți o scrisoare de intenție prin **Documente**, apoi folosiți asistentul ei pentru scrisori. O scrisoare de intenție este un document separat; asistentul pentru CV nu o poate crea ca secțiune a CV-ului.
+
+Dacă dvs. sau o altă modificare editați un pasaj după ce asistentul l-a citit, editarea nu mai poate fi plasată. Cardul spune atunci, de exemplu, „1 modificare nu a putut fi pregătită. Salvați cele mai recente modificări și întrebați din nou sau deschideți Scriere pentru a o edita direct.” Editările acceptate rămân **Aplicat** atunci când le rafinați formularea. **Învechit: textul s-a schimbat între timp.** se aplică unei propuneri al cărei pasaj original nu mai poate fi plasat.
+
+Asistentul este instruit să rescrie doar ceea ce documentul dvs. spune deja: nu adaugă angajatori, titluri, date, numere, abilități sau realizări care nu se află în document sau în conversație. Când un anunț de angajare cere ceva ce documentul dvs. nu menționează, folosește mai întâi `ask_user_question` și redactează doar din răspunsul dvs.
+
+## Ce mai vede asistentul
+
+Pe lângă ceea ce returnează instrumentele, fiecare mesaj poate include:
+
+- **Anunțul de angajare**: rolul, compania, descrierea postului (sau lista cerințelor sale) și notele dvs. din candidatura legată. Un CV folosește candidatura pentru care a fost făcut sau, altfel, candidatura actualizată cel mai recent de care este legat. O scrisoare folosește doar candidatura pentru care a fost făcută. Eliminarea cipului anunțului îl lasă deoparte.
+- **Atașamente**: imaginile, PDF-urile și audio MP3 sau WAV sunt transmise direct modelului, atunci când furnizorul le acceptă. Alte tipuri sunt enumerate doar după nume.
+- **Conversația de până acum**: mesajele anterioare, rezultatele instrumentelor și răspunsurile dvs.
+
+## Suport pentru căutarea web
+
+Căutarea prin `search_web` provine de la SearXNG-ul serverului atunci când operatorul a configurat unul, altfel de la o conexiune **Acces web** selectată, indiferent de furnizorul de AI pe care îl folosiți. Este oferit un singur mecanism de căutare per răspuns. Citirea unui link furnizat folosește `read_page`; citirea încorporată nu are nevoie de un cont web comercial.
+
+După aprobarea explicită a partajării, `search_web` poate reîncerca un eșec de autentificare sau de cotă prin căutarea nativă a conexiunii directe OpenAI, Anthropic sau Google Gemini selectate. Sunt folosite aceeași interogare aprobată și aceeași țară, fără context suplimentar de document sau Cunoștințe. Doar sursele URL preluate devin rezultate; linkurile din proza generată nu devin. Modelele pot refuza căutarea nativă, iar punctele finale personalizate sau gateway-urile compatibile sunt excluse. Cererile de rezervă AI sunt incluse în [Utilizarea AI](/ro/guides/using-ai#vedeți-utilizarea-ai). Alte eșecuri și anularea nu o declanșează.
+
+Fără o conexiune web, asistentul poate alege `read_page` pentru a prelua un URL public furnizat cu cititorul încorporat. Dacă pagina nu poate fi citită, lipiți textul relevant. Modelul AI nu preia conținutul paginii doar dintr-un URL.
+
+Lista surselor combină rezultatele reușite de căutare/citire, deduplică linkurile și supraviețuiește redeschiderii conversației. Linkurile inventate în textul răspunsului nu sunt adăugate ca surse preluate. Instrumentele web eșuate sau întrerupte arată acel rezultat; ele nu arată o căutare reușită. Conversațiile existente păstrează dovezile surselor din căutările native istorice.
+
+## Limite
+
+| Limită | Valoare |
+| --- | --- |
+| Modificări per set de propuneri pentru CV | 24 |
+| Editări ale corpului per set de propuneri pentru scrisoare | 12 |
+| Pași ai instrumentelor per răspuns | 30 |
+| Apeluri personalizate combinate de căutare/citire per răspuns | 6 |
+| Text al paginii returnat modelului | 20.000 de caractere; tăierea este raportată |
+| Lungimea unui răspuns | Aproximativ 4 minute, apoi „Limită de timp atinsă. Progresul dvs. este salvat. Cereți-mi să continui.” |
+| Atașamente per mesaj | 10 |
+| Dimensiune per atașament | 25 MB |
+| Atașamente per conversație | 100 MB în total (1 GB în toate conversațiile) |
+| Text citit dintr-un atașament | 40.000 de caractere |
+
+Oprirea unui răspuns anulează căutarea și citirea în așteptare, precum și cererea către model.
+
+## Verificarea lansării
+
+Folosiți [verificarea conexiunii live](/ro/self-hosting/job-search-and-ai#verificare-live-opțională-a-conexiunii) împotriva unei instalări de test dedicate, pentru a verifica căutarea și citirea cu fiecare serviciu web configurat. Verificările SDK simulate acoperă serializarea punctului final al asistentului și a instrumentelor-funcție; ele nu dovedesc contul live sau accesul la model al unui întreținător.

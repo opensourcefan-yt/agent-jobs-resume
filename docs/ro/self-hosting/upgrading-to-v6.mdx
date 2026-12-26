@@ -1,0 +1,285 @@
+---
+title: "Migrarea de la v5"
+description: "Actualizează o instalare Agent4Jobs Resume v5 auto-găzduită la v6: fă o copie de siguranță, rulează migrările de pornire, convertește stilurile vechi și verifică schimbările API și MCP."
+---
+
+Agent4Jobs Resume v6 este o reproiectare completă. Pentru oamenii care îl folosesc, aproape totul arată diferit; pentru tine ca operator, actualizarea este o actualizare normală de imagine sau implementare, cu câteva lucruri de planificat. Această pagină parcurge actualizarea și listează ce se schimbă în baza de date, rute, API și serverul MCP. Pentru schimbările orientate spre utilizator, vezi [Ce este nou în v6](/ro/guides/whats-new-in-v6).
+
+Această pagină este pentru instalările deja pe v5. Vii de la v4? Urmează mai întâi [Migrarea de la v4](/ro/self-hosting/migration).
+
+## La ce să te aștepți
+
+- **Migrările rulează la pornire**, ca în v5. O migrare v6 adaugă coloane și tabele, mută date și elimină două coloane vechi. Nu rulezi nimic manual.
+- **v5 nu poate rula împotriva bazei de date actualizate.** Migrarea v6 elimină coloane pe care v5 le citește, așa că oprește fiecare instanță v5 înainte să pornească prima instanță v6. Nu există nicio actualizare rulantă mixtă v5 și v6.
+- **Scrisorile de intenție părăsesc CV-urile.** Fiecare scrisoare stocată în interiorul unui CV devine o scrisoare salvată proprie.
+- **Stilurile vechiului editor de stiluri au nevoie de o conversie manuală unică**, cu un script pe care îl rulezi tu însuți. Nimic nu le convertește automat.
+- **Noile variabile de mediu opționale** configurează AI-ul serverului și accesul web. Setările existente v5.3 continuă să funcționeze. Proxy-urile inverse au nevoie de `TRUSTED_PROXIES` pentru a păstra limitele de autentificare per vizitator; `REDIS_URL` este acum opțional pentru asistent în afara Vercel.
+- **Proiectele Vercel trebuie să comute la presetarea de cadru Servicii** înainte să implementeze v6.
+
+## Înainte să actualizezi
+
+<Steps>
+  <Step title="Fă o copie de siguranță a bazei de date și fișierelor">
+    Fă o copie de siguranță completă PostgreSQL (de exemplu cu `pg_dump`) și fă o copie de siguranță a încărcărilor tale: directorul local de stocare,
+    bucketul S3 sau stocarea Blob. Verifică dacă poți restaura copia de siguranță. O copie de siguranță este cea mai simplă cale înapoi dacă
+    ceva merge greșit; vezi [Revino la v5](#revino-la-v5).
+  </Step>
+  <Step title="Verifică-ți integrările">
+    Dacă scripturi, automatizări sau clienți AI folosesc API-ul sau serverul MCP, citește [Schimbări API](#schimbări-api) și [Schimbări MCP](#schimbări-mcp).
+    Unele câmpuri și instrumente au fost eliminate.
+  </Step>
+  <Step title="Planifică o scurtă întrerupere">
+    Migrările se încheie de obicei în secunde, dar migrarea scrisorilor scanează fiecare CV. Pe instalări mari, permite
+    câteva minute și actualizează când traficul este scăzut.
+  </Step>
+</Steps>
+
+## Actualizează
+
+<Tabs>
+  <Tab title="Docker">
+    Schimbă eticheta imaginii la versiunea v6 (`v6`, o versiune specifică precum `v6.0.0` sau `latest`), apoi recreează containerul:
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    docker compose logs -f reactive-resume
+    ```
+
+    Folosește propriul nume de serviciu dacă nu este `reactive-resume`. Urmărește jurnalul pentru `Running database migrations...` urmat de `Database migrations completed`. Serverul începe să servească doar după aceea.
+
+    Construiești în schimb din `compose.yml` al depozitului? Vezi [Auto-găzduire cu Docker](/ro/self-hosting/docker) pentru comanda de construcție.
+
+  </Tab>
+  <Tab title="Kubernetes">
+    Scalează implementarea v5 la zero sau setează strategia de actualizare a implementării la `Recreate`, astfel încât niciun pod v5 să nu ruleze lângă un pod v6. Apoi schimbă eticheta imaginii și aplică. Primul pod v6 ia un blocaj consultativ al bazei de date și aplică migrările; celelalte poduri îl așteaptă.
+
+    Vezi [Auto-găzduire cu Kubernetes](/ro/self-hosting/kubernetes) pentru manifeste.
+
+  </Tab>
+  <Tab title="Vercel">
+    1. În proiectul Vercel, deschide **Setări → Construcție și implementare**, setează **Presetarea cadrului** la **Servicii** și salvează.
+    2. Sincronizează-ți forkul cu versiunea v6 și reimplementează.
+
+    Migrările rulează în pasul de construcție, înainte ca noua implementare să primească trafic. Nu promova ulterior o implementare v5 mai veche; nu poate rula împotriva bazei de date migrate. Vezi [Auto-găzduire pe Vercel](/ro/self-hosting/vercel).
+
+  </Tab>
+</Tabs>
+
+## Verifică actualizarea
+
+1. Deschide `/api/health`. `status` ar trebui să fie `healthy`, iar `version` ar trebui să înceapă cu `6`.
+2. Autentifică-te. Ajungi la **Astăzi**. Deschide **Documente** pentru CV-uri și scrisori de intenție.
+3. Dacă un CV conținea o scrisoare de intenție, acea scrisoare apare acum în **Documente** ca document propriu, denumit după CV.
+4. Dacă jurnalul serverului arată `Database schema verification failed`, citește [Verificarea schemei](#verificarea-schemei).
+
+## Convertește stilurile din vechiul editor de stiluri
+
+Înainte ca Stilurile personalizate să devină CSS, v5 avea un editor vizual de stiluri care își stoca propriile reguli de stil. v6 nu mai randează acele reguli. Până le convertești, CV-urile și scrisorile care le folosesc încă se imprimă cu aspectul implicit al șablonului lor.
+
+Conversia rescrie foaia de stil a fiecărui document afectat ca Stiluri personalizate (CSS) care reproduce vechiul aspect. Rulează doar când o pornești, lucrează în patru tabele (`resume`, `resume_version`, `cover_letter`, `cover_letter_version`) și schimbă doar foaia de stil: vechile reguli rămân în date. Fișierele importate mai târziu din exporturi JSON vechi sunt convertite în browser pe măsură ce sunt importate, așa că nu au nevoie de script.
+
+Scriptul este `apps/server/dist/migrate-legacy-styles.mjs`, inclus în imaginea Docker. Se conectează cu `DATABASE_URL` al serverului.
+
+<Steps>
+  <Step title="Rulare uscată">
+    Convertește fiecare rând afectat în memorie și imprimă numărători. Nimic nu este scris.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs
+    ```
+
+  </Step>
+  <Step title="Convertește, cu un fișier de copie de siguranță">
+    Fiecare foaie de stil pe care o înlocuiește este adăugată la fișierul de copie de siguranță (un obiect JSON per rând) înainte ca rândul său să fie scris. Pune fișierul pe stocare persistentă, precum volumul `/app/data`.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --apply --backup /app/data/legacy-styles-backup.ndjson
+    ```
+
+    Este sigur să-l rulezi din nou, de exemplu după o întrerupere: rândurile convertite sunt omise. Poți refolosi același fișier de copie de siguranță sau începe unul nou.
+
+  </Step>
+  <Step title="Anulează, dacă este nevoie">
+    Pune înapoi foile de stil înregistrate în fișierul de copie de siguranță, cu excepția documentelor a căror foaie de stil a fost editată de atunci.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --restore /app/data/legacy-styles-backup.ndjson
+    ```
+
+  </Step>
+</Steps>
+
+Fiecare rulare se încheie cu un rezumat per tabel:
+
+| Numărătoare        | Semnificație                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| `candidates` | Rânduri care folosesc încă vechile reguli de stil.                                                      |
+| `migrated`   | Rânduri convertite (sau, într-o rulare uscată, rânduri care ar fi).                                        |
+| `changed`    | Rânduri editate în timp ce scriptul rula. Au fost lăsate în pace; rulează scriptul din nou pentru a le prelua. |
+| `failed`     | Rânduri ale căror date nu au putut fi citite. Au fost lăsate așa cum sunt, iar jurnalul denumește fiecare.     |
+
+Pe Kubernetes, rulează aceleași comenzi cu `kubectl exec deploy/<your-deployment> -- node apps/server/dist/migrate-legacy-styles.mjs ...`. Pe Vercel nu există container: dintr-o copie a aceleiași versiuni, pune variabilele de producție în `.env` din rădăcină (de exemplu cu `vercel env pull .env --environment production`), setează `DATABASE_URL` la conexiunea directă, fără punere în comun, rulează `pnpm install` și `pnpm build --filter=server`, apoi rulează scriptul cu `node`.
+
+## Verifică volumele vechi PostgreSQL
+
+Unele exemple Compose v5 montau PostgreSQL 17 la `/var/lib/postgresql`. Cu excepția cazului în care ai schimbat explicit `PGDATA`, PostgreSQL 17 își stochează baza de date la `/var/lib/postgresql/data`, așa că Docker a creat un volum anonim acolo în loc să folosească montarea părinte. Vezi [îndrumarea oficială privind volumul imaginii PostgreSQL](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+
+Înainte să recreezi acel container, inspectează-i montările și fă o copie de siguranță logică a bazei de date din instanța în execuție. Păstrează vechiul container și volumele sale până ai restaurat și verificat copia de siguranță. Nu rula `docker compose down -v` și nu șterge volumele anonime în timpul actualizării.
+
+PostgreSQL 18 schimbă așezarea implicită a datelor. Schimbarea singură a etichetei imaginii nu migrează o bază de date PostgreSQL 17; restaurează copia de siguranță logică într-un volum PostgreSQL 18 proaspăt sau urmează procedura acceptată de actualizare a versiunii majore PostgreSQL.
+
+## Ce schimbă migrările
+
+Migrările existente v5 rămân neschimbate. Schimbările v6 sunt consolidate în `20261001042749_v6_release`, generată din schema curentă cu conversiile de date v5 incluse o dată. Rulează sub un blocaj consultativ și livrează un `rollback.sql` alături de `migration.sql`.
+
+| Zonă            | Ce se schimbă                                                                                                                                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versiuni de CV | Adaugă `kind`, `name` și câmpuri de sesiune, completează felurile din vechile etichete, apoi elimină `label`.                                                                                                                                                   |
+| Linkuri publice    | Adaugă `resume_slug_redirect`, astfel încât linkurile publice redenumite să continue să funcționeze timp de 30 de zile.                                                                                                                                                                |
+| Documente       | Adaugă Coșul la CV-uri și scrisori, etichete și blocare la scrisori și linkuri de la CV-uri la candidaturi.                                                                                                                                       |
+| Candidaturi    | Adaugă etapa Închis și motivul, versiunile documentelor trimise și scorul Verificare, cerințele și proveniența anunțului. Convertește candidaturile respinse și arhivate o dată, le actualizează cronologia, leagă scrisorile neambigue, apoi elimină `archived`. |
+| Scrisori         | Adaugă câmpuri structurate ale destinatarului, linkuri live la detaliile și designul CV-ului și istoric al versiunilor. Salvează scrisorile încorporate în CV ca documente separate și le elimină secțiunile din CV-uri și layouturile paginilor.                                 |
+| Asistent       | Adaugă conversații despre scrisori și numărători ale modificărilor propuse și acceptate.                                                                                                                                                                   |
+| Acces web      | Creează `web_access_credentials` direct pentru conexiunile criptate per utilizator.                                                                                                                                                                 |
+
+### Actualizări de distribuire în v6.0.7
+
+Actualizarea de la o versiune v6 anterioară adaugă tabelul `custom_domain` și coloanele de CV
+`show_in_search_engines`, `hide_contact_details` și `is_primary`. Pornirea aplică această migrare suplimentară;
+fă o copie de siguranță proaspătă a bazei de date înainte să actualizezi. Linkurile publice existente și setările de descărcare rămân, în timp ce indexarea în căutare,
+ascunderea contactului și starea principală sunt implicit oprite.
+
+Linkurile publice deschid acum pagini web responsive, cu PDF ca descărcare separată. Noile adrese au o limită de 64 de caractere;
+adresele vechi neschimbate continuă să funcționeze. `APP_ALIAS_URL` este opțional, iar domeniile personalizate ale utilizatorilor necesită
+ambele variabile de domeniu plus un proxy invers configurat și certificate. Vezi
+[Domenii de distribuire](/ro/self-hosting/sharing-domains) pentru verificările și configurarea actualizării. Implementează backendul înainte să
+actualizezi clienții mobili care depind de aceste controale.
+
+### Scrisorile de intenție părăsesc CV-urile
+
+În v5, un CV putea conține scrisori de intenție ca secțiune. Migrarea v6 mută fiecare dintre ele, inclusiv cele ascunse, într-o scrisoare salvată:
+
+- Scrisoarea este denumită după CV și secțiune, de exemplu „Product Designer — Cover letter”.
+- Este legată de CV și își ia detaliile expeditorului și designul de la el, astfel încât să arate cum arăta în interiorul CV-ului.
+- Dacă un CV conținea exact o scrisoare și exact o candidatură folosea acel CV fără o scrisoare, scrisoarea devine scrisoarea acelei candidaturi.
+- Istoricul versiunilor CV-ului își păstrează versiunile mai vechi așa cum erau. Restaurarea uneia își salvează scrisorile din nou ca scrisori (o dată), în loc să le pună înapoi în CV.
+
+De atunci, orice CV care ajunge la server cu o secțiune de scrisoare de intenție, printr-o filă veche de browser, un fișier importat, o versiune restaurată sau un client API, are secțiunea transformată într-o scrisoare salvată în aceeași salvare. O scrisoare cu același text din aceeași secțiune nu este salvată de două ori.
+
+### Date structurate
+
+Datele de pe înregistrări (experiență și rolurile sale, educație, proiecte, voluntariat, premii, certificări și publicații) sunt acum stocate ca `dates` structurate: un an sau an-lună de început și sfârșit și dacă este în curs. Nicio migrare nu schimbă datele stocate pentru aceasta. În schimb, fiecare citire completează `dates` din vechiul text, iar fiecare salvare scrie textul (`period` sau `date`) din `dates`. Textul care nu a putut fi citit exact, precum „Summer 2016”, este păstrat ca text personalizat de dată și continuă să se imprime cum a fost tastat. Formatul datei este dedus din modul în care datele au fost tastate. Vezi [Introducerea datelor](/ro/guides/entering-dates).
+
+### Coș
+
+Ștergerea unui CV sau a unei scrisori o mută acum în Coș. Documentele aruncate la coș opresc distribuirea publică, iar adresa lor publică rămâne rezervată. Sunt șterse definitiv, cu fișierele lor, 30 de zile mai târziu. Nu există nicio sarcină programată pentru aceasta: se întâmplă data viitoare când proprietarul își deschide documentele, așa că stocarea este eliberată atunci. Vezi [Utilizarea Coșului](/ro/guides/using-the-trash).
+
+## Rute eliminate și redirecționate
+
+Aceste adrese v5 redirecționează la locul lor v6, astfel încât marcajele și linkurile vechi să continue să funcționeze prin versiunile 6.0. Actualizează orice linkuri pe care le controlezi.
+
+| Adresă v5                                                                                           | Merge acum la                                                                                               |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/dashboard/resumes`                                                                                 | `/dashboard/documents?type=resume` (etichetele, sortarea și vizualizarea listă se transferă)                                 |
+| `/dashboard/cover-letters`                                                                           | `/dashboard/documents?type=letter`                                                                        |
+| `/dashboard/settings/authentication`                                                                 | `/dashboard/settings/account`                                                                             |
+| `/dashboard/settings/integrations`, `/dashboard/settings/api-keys`, `/dashboard/settings/job-search` | `/dashboard/settings/ai`                                                                                  |
+| `/agent`                                                                                             | `/dashboard/documents`                                                                                    |
+| `/agent/new?resumeId=<id>`                                                                           | `/builder/<id>?assistant=new` (sau `/dashboard` fără un CV)                                          |
+| `/agent/<threadId>`                                                                                  | Documentul conversației în editor, cu asistentul deschis. `/dashboard` dacă documentul a dispărut. |
+
+Scrisorile de intenție se deschid acum în propriul editor la `/builder/letter/<id>`. Adresele API, MCP, de autentificare și publice de CV (`/<username>/<slug>`) sunt neschimbate.
+
+## Schimbări API
+
+Căile de bază, autentificarea și cheile API sunt neschimbate. Aceste schimbări pot afecta clienții existenți. [Referința API](/ro/guides/using-the-api) are lista completă.
+
+**Datele CV-ului**
+
+- Elementele datate poartă `dates` (`start`, `end`, `present` și `raw` pentru text personalizat de dată sau text care nu a putut fi citit). Scrie `dates`. Textul din `period` sau `date` este rescris din `dates` la fiecare salvare, așa că o schimbare doar a textului este suprascrisă. Elementele trimise fără `dates` le primesc din textul lor.
+- `metadata.page.dateFormat` (`short`, `long`, `numeric` sau `iso`) setează cum se imprimă datele.
+- CV-urile nu mai conțin secțiuni personalizate `cover-letter`. Orice trimiți sunt salvate ca scrisori și eliminate din CV.
+
+**CV-uri și documente**
+
+- `DELETE /resumes/{id}` și `DELETE /cover-letters/{id}` mută acum documentul în Coș. Noile endpointuri `documents` listează, redenumesc, etichetează, blochează, aruncă la coș, restaurează și șterg permanent (`/documents/purge`) CV-uri și scrisori împreună.
+- Crearea sau duplicarea unui CV nu mai are nevoie de un `slug`; unul este generat din nume. `GET /resumes/{resumeId}/slug-check` validează un slug (litere mici și numere unite prin liniuțe simple) și sugerează unul.
+- Intrările de versiune au `kind` și `name` în loc de `label`. Noile endpointuri obțin, creează (denumite), redenumesc și șterg versiuni de CV, iar scrisorile au același set sub `/cover-letters/{id}/versions`.
+- Descărcările PDF de CV acceptă doar CV-ul. Ținta `cover-letter` a dispărut, iar vechile linkuri semnate care o cer returnează `404`. Descarcă scrisorile prin `/cover-letters`.
+
+**Scrisori de intenție**
+
+- `POST /cover-letters/from-resume` (`copyEmbedded`) este eliminat, deoarece CV-urile nu mai conțin scrisori.
+- Scrisorile câștigă `layout`, `recipientName`, `recipientCompany`, `letterDate`, `senderLinked` și `designLinked` și un endpoint `draft` care redactează corpul scrisorii cu furnizorul AI al utilizatorului.
+
+**Candidaturi**
+
+- Etapa `rejected` și indicatorul `archived` au dispărut. Folosește `status: "closed"` cu `closedReason` (`not-selected`, `withdrew`, `accepted-other` sau `no-response`). Importul CSV citește în continuare `rejected` și `archived` din exporturi mai vechi ca închise.
+- Listarea candidaturilor returnează și cele închise; `includeArchived` este eliminat. Filtrează în schimb după `status`.
+- Noi endpointuri de interviu (`/applications/{id}/interviews`) și noi câmpuri pentru scrisoarea legată, ce a fost trimis (`sentResumeVersionId`, `sentCoverLetterVersionId`, `sentCheckScore`) și `requirements`.
+- Exportul datelor contului include acum candidaturile.
+
+**Asistent**
+
+- `POST /agent/threads/for-resume`, `POST /agent/threads/{id}/archive` și `POST /agent/actions/{id}/revert` sunt eliminate. Începe o conversație cu `POST /agent/threads`, trecând fie `resumeId`, fie `coverLetterId`.
+
+## Schimbări MCP
+
+- Eliminat: `copy_embedded_cover_letter`.
+- `download_resume_pdf` nu mai primește o `target`; returnează întotdeauna CV-ul.
+- `delete_resume` și `delete_cover_letter` mută acum documentul în Coș.
+- Adăugat: `add_application_interview` și `update_application_interview`.
+- `list_applications` nu mai primește `includeArchived`. `update_application` nu mai primește `archived` și acceptă `closedReason` cu etapa `closed`.
+- Căile de corecție ale CV-ului documentează noul câmp `dates`. Resursa schemei CV-ului, ca `/schema.json`, este acum generată din schema live.
+
+Vezi [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server) și [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp).
+
+## Variabile de mediu
+
+Variabilele existente rămân acceptate. Noile setări sunt opționale, cu excepția cazului în care implementarea ta folosește funcția corespunzătoare:
+
+- `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY` și `AI_BASE_URL` configurează un furnizor AI de server. Setează furnizorul, modelul și cheia împreună; serverele Ollama și compatibile OpenAI pot omite cheia. `openai-compatible` necesită și un URL de bază. Configurarea acestui furnizor partajat dezactivează furnizorii AI personali. Lasă-le nesetate pentru a continua să folosești furnizori configurați de utilizator.
+- `WEB_ACCESS_PROVIDER`, `WEB_ACCESS_API_KEY` și `WEB_ACCESS_API_URL` configurează accesul web al serverului. Furnizorii sunt Firecrawl, Tavily și Exa. Setează furnizorul și cheia împreună; doar Firecrawl acceptă un URL API personalizat, care poate fi fără cheie.
+- `TRUSTED_PROXIES` listează adrese IP sau CIDR-uri de proxy separate prin virgule. În spatele nginx, Caddy sau Traefik, include proxy-ul imediat și orice salturi intermediare de încredere. Proxy-ul trebuie să adauge sau să înlocuiască `X-Forwarded-For` cu adresa reală a clientului. Lasă-l nesetat pentru conexiuni directe. Nu include niciodată rețele publice de clienți: anteturile redirecționate sunt de încredere doar prin adresele de proxy configurate.
+- `FLAG_DISABLE_API_RATE_LIMIT` dezactivează acum toate limitele API și de autentificare, inclusiv exporturile PDF și cererile AI. Păstrează-l `false` pe instalările publice.
+- `REDIS_URL` este opțional pentru asistent. Fără Redis, răspunsurile nu se pot relua după o reîncărcare a paginii, iar **Oprește** ajunge doar la un răspuns care rulează pe același server. `ENCRYPTION_SECRET` este în continuare necesar pentru furnizorii AI și asistent. Vercel necesită în continuare Redis.
+- Construcția web produce acum și `apps/web/dist-prerender` (pagini de marketing localizate). Imaginea Docker îl include. Dacă construiești și implementezi tu însuți serverul, copiază-l lângă `apps/web/dist`; fără el, acele pagini se randează în browser în schimb.
+
+Vezi [Variabile de mediu](/ro/self-hosting/environment-variables) pentru lista completă.
+
+## Verificarea schemei
+
+După migrări, serverul compară baza de date live cu tabelele și coloanele pe care le așteaptă. Dacă ceva lipsește, de exemplu după o restaurare parțială, înregistrează `Database schema verification failed` și continuă să ruleze, ceea ce poate duce la erori mai târziu.
+
+Setează `STRICT_SCHEMA_CHECK=true` pentru a face pornirea să eșueze în schimb. Aceasta este o alegere bună pentru producție: o pornire eșuată este mai ușor de observat decât erorile în mijlocul zilei. Pentru a corecta deriva, restaurează o copie de siguranță consistentă sau recreează obiectele lipsă, apoi repornește.
+
+## Revino la v5
+
+Restaurarea copiei de siguranță pe care ai făcut-o înainte de actualizare este cea mai sigură cale înapoi și singura care anulează totul. Oprește mai întâi v6, restaurează baza de date (și fișierele, dacă s-au schimbat), apoi pornește v5.
+
+Dacă trebuie să păstrezi datele scrise de la actualizare, poți anula manual migrările cu care v5 nu poate trăi, înainte să pornești v5:
+
+1. Oprește fiecare instanță v6.
+2. Rulează scriptul consolidat de revenire cu `psql`:
+
+   ```bash
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/20261001042749_v6_release/rollback.sql
+   ```
+
+   Scriptul pune scrisorile înapoi în CV-urile din care au venit (o secțiune per CV per rulare; rulează-l din nou pentru un CV care a avut mai multe), restaurează `application.archived` și `resume_version.label` și transformă candidaturile închise înapoi în `rejected` sau arhivate. Elimină declanșatorul de scriere al etapei personalizate, astfel încât v5 să-și poată folosi valorile mai vechi de stare; definițiile etapelor și referințele rămân. Acești pași rulează într-o singură tranzacție.
+
+3. Pornește v5.
+
+Coloanele și tabelele adăugate de v6 rămân; v5 le ignoră. Scrisorile salvate din CV-uri rămân și ele, așa că în v5 fiecare apare atât în interiorul CV-ului său, cât și în biblioteca de scrisori de intenție. Documentele din Coș apar din nou în v5, pentru că v5 nu știe despre Coș. Dacă ai convertit stilurile vechi, foile de stil convertite rămân, iar `--restore` cu fișierul tău de copie de siguranță pune originalele înapoi.
+
+<Warning>
+  Scriptul de revenire nu schimbă registrul migrărilor, așa că migrarea v6 rămâne înregistrată ca aplicată. Actualizarea
+  aceleiași baze de date la v6 din nou nu o va rula din nou. Fă o copie de siguranță proaspătă și întreabă în [Discuțiile GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions) înainte să încerci.
+</Warning>
+
+## Pagini conexe
+
+- [Ce este nou în v6](/ro/guides/whats-new-in-v6): schimbările orientate spre utilizator.
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): actualizarea și copierea de siguranță a unei instalări cu containere.
+- [Stiluri personalizate](/ro/applying-custom-styles): cum arată stilurile convertite și cum să le editezi.

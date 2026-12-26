@@ -1,0 +1,407 @@
+---
+title: "Auto-găzduire cu Kubernetes"
+description: "Implementează Agent4Jobs Resume pe Kubernetes cu manifeste simple: PostgreSQL, un Secret, încărcări persistente, sonde de sănătate, Ingress, scalare și actualizări."
+---
+
+Acest ghid implementează Agent4Jobs Resume într-un cluster Kubernetes cu manifeste simple. Rezultatul corespunde
+[configurării Docker](/ro/self-hosting/docker): o implementare a aplicației care servește totul pe portul `3000`, o bază de date PostgreSQL separată
+și stocare persistentă pentru încărcări. Adaptează clasa de stocare și setările Ingress la clusterul tău.
+
+## Înainte să începi
+
+Ai nevoie de:
+
+- Un cluster cu acces `kubectl` și o StorageClass implicită pentru PersistentVolumeClaims.
+- Un controler Ingress și un mod de a emite certificate TLS, precum cert-manager.
+- Un nume DNS pentru instanța ta, de exemplu `resume.example.com`.
+- Aproximativ 250m CPU și 512 MiB de memorie pentru Podul aplicației, plus spațiu pentru PostgreSQL dacă rulează în cluster.
+
+Imaginea este `amruthpillai/reactive-resume` pe Docker Hub sau `ghcr.io/reactive-resume/reactive-resume` pe GitHub
+Container Registry, construită pentru `amd64` și `arm64`. Exemplele fixează eticheta `v6`, care primește corectări și funcții noi
+fără să treacă la următoarea versiune majoră.
+
+## Creează spațiul de nume și Secretul
+
+Salvează ambele manifeste. Secretul conține fiecare setare și este trecut aplicației ca variabile de mediu.
+
+```yaml namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reactive-resume
+```
+
+```yaml secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+type: Opaque
+stringData:
+  # The public HTTPS address people use. Must match the Ingress host.
+  APP_URL: "https://resume.example.com"
+  # "postgres" is the Service name from postgres.yaml.
+  DATABASE_URL: "postgresql://postgres:REPLACE_WITH_DATABASE_PASSWORD@postgres:5432/postgres"
+  # Read by the example PostgreSQL Deployment. Same password as in DATABASE_URL.
+  POSTGRES_PASSWORD: "REPLACE_WITH_DATABASE_PASSWORD"
+  # openssl rand -hex 32
+  AUTH_SECRET: "REPLACE_WITH_A_RANDOM_SECRET"
+  # Optional: turns on AI features. openssl rand -hex 32, different from AUTH_SECRET.
+  # ENCRYPTION_SECRET: ""
+  # Any other variable from the environment variable reference goes here too.
+```
+
+Generează secretele și parola bazei de date cu `openssl rand -hex 32` și lipește-le. Vezi
+[Variabile de mediu](/ro/self-hosting/environment-variables) pentru tot ce altceva poți adăuga, precum SMTP, S3 și
+autentificare unică.
+
+<Tip>
+  `stringData` păstrează exemplul lizibil, dar un Secret este doar codificat base64, nu criptat. Păstrează acest fișier în afara
+  controlului versiunilor. Pentru GitOps, folosește Sealed Secrets, SOPS sau External Secrets. Nu schimba niciodată `AUTH_SECRET` sau
+  `ENCRYPTION_SECRET` odată ce oamenii folosesc instanța.
+</Tip>
+
+## Rulează PostgreSQL
+
+Poți folosi o bază de date gestionată, un operator precum CloudNativePG sau această implementare minimă cu o singură instanță. Dacă îl
+folosești pe al tău, sari peste acest fișier și setează `DATABASE_URL` la el.
+
+```yaml postgres.yaml lines expandable
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: reactive-resume
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: reactive-resume
+spec:
+  replicas: 1
+  # Stop the old Pod before a new one mounts the same data.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:19
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: postgres
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: reactive-resume
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgres-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: reactive-resume
+spec:
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - port: 5432
+```
+
+- Păstrează acest Service ca ClusterIP. Nu expune PostgreSQL în afara clusterului.
+- `POSTGRES_PASSWORD` se aplică doar când baza de date este creată prima dată. Schimbarea lui mai târziu nu schimbă parola.
+- În interiorul clusterului, folosește numele Service ca gazdă în `DATABASE_URL`, niciodată `localhost`.
+
+## Implementează aplicația
+
+Acest fișier adaugă volumul încărcărilor, implementarea, un Service și un Ingress.
+
+```yaml reactive-resume.yaml lines expandable
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: reactive-resume-data
+  namespace: reactive-resume
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+spec:
+  replicas: 1
+  # The uploads volume is ReadWriteOnce, so the old Pod must stop first.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reactive-resume
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: reactive-resume
+    spec:
+      # The image runs as the non-root "node" user (UID and GID 1000).
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: reactive-resume
+          image: ghcr.io/reactive-resume/reactive-resume:v6
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: reactive-resume
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 6
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 6
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: reactive-resume-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+spec:
+  selector:
+    app.kubernetes.io/name: reactive-resume
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    # For ingress-nginx. Other controllers have equivalent settings.
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: resume.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: reactive-resume
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - resume.example.com
+      secretName: reactive-resume-tls
+```
+
+Înlocuiește `resume.example.com`, `ingressClassName` și `cluster-issuer` cu propriile valori și îndreaptă DNS-ul tău către
+controlerul Ingress. Adnotările permit Ingress să accepte atașamente ale Asistentului de până la 25 MB și să transmită răspunsuri
+care durează până la 4 minute; [Ce are nevoie fiecare proxy invers](/ro/self-hosting/examples#ce-are-nevoie-fiecare-proxy-invers)
+explică de ce. Acea secțiune acoperă și anteturile IP ale clientului: asigură-te că controlerul tău nu transmite anteturile
+`CF-Connecting-IP`, `CF-Connecting-IPv6` sau `True-Client-IP` trimise de clienți, sau aceștia pot ocoli
+limitele de rată per IP.
+
+## Aplică și verifică
+
+<Steps>
+  <Step title="Aplică manifestele">
+    ```bash
+    kubectl apply -f namespace.yaml
+    kubectl apply -f secret.yaml
+    kubectl apply -f postgres.yaml
+    kubectl -n reactive-resume rollout status deployment/postgres --timeout=300s
+    kubectl apply -f reactive-resume.yaml
+    kubectl -n reactive-resume rollout status deployment/reactive-resume --timeout=600s
+    ```
+
+    Podul aplicației devine `Ready` odată ce migrările sale de pornire se încheie și `/api/health` răspunde `200`. Urmărește cu
+    `kubectl -n reactive-resume logs -f deployment/reactive-resume`.
+
+  </Step>
+
+<Step title="Creează-ți contul">
+  Deschide-ți `APP_URL` și creează un cont. Ești autentificat imediat. Fără SMTP, e-mailul de verificare nu este
+  trimis și linkul său nu este înregistrat în jurnal, așa că adresa rămâne neverificată.
+</Step>
+
+  <Step title="Verifică dacă datele persistă">
+    Creează un CV dintr-un exemplu și încarcă o fotografie de profil. Apoi înlocuiește Podul:
+
+    ```bash
+    kubectl -n reactive-resume rollout restart deployment/reactive-resume
+    kubectl -n reactive-resume rollout status deployment/reactive-resume
+    ```
+
+    Reîncarcă pagina. CV-ul și fotografia ar trebui să fie încă acolo. Așteaptă-te la o scurtă întrerupere în timp ce o implementare cu o singură replică
+    repornește.
+
+  </Step>
+
+  <Step title="Închide înregistrările (opțional)">
+    Pentru o instanță privată, adaugă `FLAG_DISABLE_SIGNUPS: "true"` la `secret.yaml` după ce contul tău există, aplică-l
+    și repornește implementarea. Podurile citesc schimbările Secretului doar când pornesc.
+  </Step>
+</Steps>
+
+## Cum funcționează sondele
+
+- **Sonda de pornire** oferă primei porniri până la 5 minute pentru a rula migrările înainte ca alte sonde să înceapă.
+- **Sonda de pregătire** apelează `/api/health`, care verifică baza de date, stocarea și, când este configurat, Redis.
+  Răspunde `503` dacă oricare dintre ele eșuează, iar Kubernetes oprește trimiterea traficului către acel Pod până își revine.
+- În mod deliberat nu există nicio sondă de vitalitate pe `/api/health`. Repornirea aplicației nu corectează o întrerupere a bazei de date sau
+  stocării. Dacă procesul serverului însuși iese, Kubernetes repornește oricum containerul.
+
+Verificările stocării au un termen de 5 secunde implicit, inclusiv ambele cereri S3 PUT și DELETE. Pentru stocare mai lentă,
+setează `STORAGE_HEALTHCHECK_TIMEOUT_MS` (milisecunde) în Secretul aplicației. Setează `timeoutSeconds` (secunde) ale ambelor sonde
+peste acea durată (de exemplu, `STORAGE_HEALTHCHECK_TIMEOUT_MS=10000` și `timeoutSeconds: 11`). Verificările bazei de date și
+Redis își păstrează termenele de 1,5 secunde.
+
+Vezi [Verifică endpointul de sănătate](/ro/self-hosting/docker#verifică-endpointul-de-sănătate) pentru formatul răspunsului. Pentru a-l apela
+tu însuți:
+
+```bash
+kubectl -n reactive-resume port-forward service/reactive-resume 3000:80
+curl http://localhost:3000/api/health
+```
+
+## Rulează mai multe replici
+
+Exemplul rulează o replică pentru că încărcările trăiesc pe un volum `ReadWriteOnce`. Pentru a rula mai multe:
+
+1. Comută încărcările la stocare compatibilă S3: adaugă variabilele `S3_*` la Secret, apoi elimină PVC-ul, volumul și
+   montarea `/app/data`. Vezi [Stochează încărcările în stocare compatibilă S3](/ro/self-hosting/examples#stochează-încărcările-în-stocare-compatibilă-s3).
+2. Adaugă Redis și setează `REDIS_URL` în Secret, astfel încât limitele de rată, oprirea răspunsurilor Asistentului și actualizările live să funcționeze
+   între Poduri.
+3. Schimbă `strategy` în `RollingUpdate` și ridică `replicas`.
+
+Podurile care pornesc împreună sunt sigure: își iau rândul la migrări și doar unul aplică schimbări.
+
+## Actualizează aplicația
+
+1. Fă o copie de siguranță a bazei de date și a încărcărilor.
+2. Repornește implementarea pentru a prelua cea mai nouă imagine `v6`:
+
+   ```bash
+   kubectl -n reactive-resume rollout restart deployment/reactive-resume
+   kubectl -n reactive-resume rollout status deployment/reactive-resume
+   ```
+
+3. Verifică jurnalele în timp ce noua versiune își aplică migrările.
+
+Pentru implementări complet reproductibile, fixează o etichetă exactă precum `v6.0.0` (sau un digest de imagine), schimb-o în
+`reactive-resume.yaml` și rulează `kubectl apply -f reactive-resume.yaml`. Vii de la v5? Citește mai întâi
+[Migrarea de la v5](/ro/self-hosting/upgrading-to-v6).
+
+Fă o copie de siguranță a PostgreSQL și a încărcărilor (PVC-ul sau bucketul S3) după un program și păstrează o copie a Secretului. Actualizează
+PostgreSQL separat de aplicație, urmând procesul de actualizare al operatorului sau furnizorului tău.
+
+## Grafic Helm al comunității
+
+Un grafic Helm întreținut de comunitate este disponibil de la HelmForge:
+
+- Sursa graficului: [helmforgedev/charts](https://github.com/helmforgedev/charts/tree/main/charts/reactive-resume)
+- Documentație: [helmforge.dev](https://helmforge.dev/docs/charts/reactive-resume)
+
+<Warning>
+  Graficul Helm este întreținut în afara proiectului Agent4Jobs Resume. Raportează problemele graficului în depozitul HelmForge.
+  Verifică dacă acceptă v6 înainte să-l folosești; manifestele de mai sus funcționează fără el.
+</Warning>
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Podul aplicației este în CrashLoopBackOff">
+    Citește jurnalele cu `kubectl -n reactive-resume logs deployment/reactive-resume --previous`. `Invalid environment
+    variables` denumește o setare lipsă sau malformată. `Database migrations failed` înseamnă de obicei un
+    `DATABASE_URL` greșit sau PostgreSQL nu este gata. `Local storage path is not writable` înseamnă că volumul nu este scriibil de
+    UID 1000; păstrează `fsGroup: 1000` sau corectează permisiunile volumului.
+  </Accordion>
+
+<Accordion title="Podul nu devine niciodată Ready">
+  Redirecționează portul și apelează `/api/health`. Intrarea marcată `unhealthy` indică problema: baza de date, volumul încărcărilor
+  sau setările S3, ori Redis.
+</Accordion>
+
+<Accordion title="Autentificarea revine în buclă la pagina de autentificare">
+  `APP_URL` nu corespunde adresei din browser sau spune `http://` în timp ce folosești `https://`. Corectează-l în
+  Secret, aplică și repornește implementarea.
+</Accordion>
+
+  <Accordion title="Răspunsurile Asistentului se opresc la jumătate sau atașamentele eșuează să se încarce">
+    Ingress-ul memorează răspunsurile în buffer, expiră după 60 de secunde sau respinge corpuri mari. Aplică adnotările
+    din exemplu sau echivalentele controlerului tău.
+  </Accordion>
+</AccordionGroup>
+
+## Pagini conexe
+
+- [Variabile de mediu](/ro/self-hosting/environment-variables): fiecare setare pe care o poți pune în Secret.
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): aceeași configurare cu Docker Compose, plus copii de siguranță.
+- [Exemple de implementare](/ro/self-hosting/examples): stocare S3, Redis, AI local și instanțe private.

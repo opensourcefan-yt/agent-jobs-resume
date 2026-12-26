@@ -1,0 +1,188 @@
+---
+title: "Arhitectura proiectului"
+description: "Cum se potrivește monorepo-ul Agent4Jobs Resume: aplicațiile web, server și native, pachetele partajate, limitele de runtime și unde aparține codul nou."
+---
+
+Agent4Jobs Resume este un monorepo TypeScript gestionat cu spații de lucru pnpm și Vite+. Această pagină explică cum se potrivesc piesele, astfel încât să poți găsi codul din spatele unei funcții și să știi unde aparține o schimbare. Pentru a obține mai întâi un checkout funcțional, vezi [Configurarea dezvoltării](/ro/contributing/development).
+
+## Imaginea de ansamblu
+
+Există trei aplicații și un set de pachete partajate:
+
+- **`apps/web`** este o aplicație React 19 cu o singură pagină, randată pe client, construită cu Vite, TanStack Router, TanStack Query, Tailwind CSS și Lingui pentru traduceri.
+- **`apps/server`** este o aplicație Hono pe Node.js. Servește API, autentificarea, serverul MCP, încărcările, OpenAPI și aplicația web construită.
+- **`apps/mobile`** este o aplicație Expo / React Native pentru iOS și Android, cu navigare Expo Router; arată PDF-uri pe care serverul le randează.
+- **`packages/*`** dețin tot ce partajează aplicațiile: logica de afaceri API, autentificarea, accesul la baza de date, schemele, randarea și exportul documentelor și primitivele UI.
+
+Browserul și aplicația nativă vorbesc cu același server prin [oRPC](https://orpc.dev/) la `/api/rpc`. Browserul trimite cookie-uri de sesiune; clientul nativ trimite tokenul bearer al serverului autentificat. [Better Auth](https://www.better-auth.com/) gestionează autentificarea, sesiunile, cheile de acces, autentificarea cu doi factori, cheile API și furnizorul OAuth folosit de clienții MCP. [Drizzle](https://orm.drizzle.team/) vorbește cu PostgreSQL.
+
+```mermaid
+flowchart TD
+  Browser["Browser: SPA apps/web"] -->|"oRPC /api/rpc"| Server
+  Browser -->|"Forme (WebAssembly)"| BrowserPDF["PDF în browser"]
+  Mobile["Aplicație nativă: apps/mobile"] -->|"oRPC /api/rpc"| Server
+  MCPClient["Client MCP"] -->|"/mcp"| Server
+
+  subgraph Server["apps/server (Hono)"]
+    RPC["Handlere RPC și OpenAPI"]
+    AuthRoutes["/api/auth"]
+    MCP["packages/mcp"]
+  end
+
+  RPC --> API["Routerele de funcții packages/api"]
+  MCP --> API
+  AuthRoutes --> Auth["packages/auth (Better Auth)"]
+  API --> DB["packages/db (Drizzle)"] --> Postgres[("PostgreSQL")]
+  API --> Storage[("Disc local, S3 sau Vercel Blob")]
+  API --> Redis[("Redis (opțional)")]
+  API --> ServerPDF["@reactive-resume/pdf/server"]
+```
+
+### Cum rulează
+
+- **Dezvoltare.** `pnpm dev` pornește Vite pe `PORT` (implicit `3000`), serverul Hono pe `SERVER_PORT` (implicit `3001`) și previzualizarea șabloanelor de e-mail pe portul `3002`. Vite redirecționează `/api`, `/mcp`, `/uploads`, `/.well-known` și `/schema.json` către Hono, așa că deschizi întotdeauna `http://localhost:3000`.
+- **Docker.** Imaginea de producție rulează un singur proces Node.js pe portul `3000`. Hono montează rutele API, autentificare, MCP și statice, apoi servește aplicația web construită.
+- **Vercel.** Un singur proiect implementează două servicii: `frontend` servește buildul web static din CDN, iar `backend` rulează aceeași aplicație Hono într-o Function Node.js. Vezi [Verificări de implementare](/ro/contributing/deployment-checks).
+- **Aplicații native.** `pnpm dev:mobile` pornește Expo. Aplicația instalată se conectează la serverul său selectat; nu rulează serverul Hono sau baza de date pe dispozitiv. Păstrează contractele serverului compatibile înapoi, deoarece buildurile mai vechi ale aplicației rămân în uz.
+
+Nu există randare React pe server la momentul cererii. Buildul web prerandează pagina principală de marketing pentru fiecare locale, iar `apps/server/src/static/web.ts` servește învelișuri HTML cu metadate OpenGraph, canonice și JSON-LD injectate.
+
+### Ce se întâmplă la pornire
+
+Serverul verifică mediul, aplică migrațiile bazei de date și verifică schema migrată înainte de a inițializa autentificarea și de a accepta trafic. Cu `STRICT_SCHEMA_CHECK=true`, abaterea schemei oprește serverul; altfel înregistrează abaterea și continuă.
+
+## Harta spațiilor de lucru
+
+| Spațiu de lucru             | Ce deține                                                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`            | Rute (`src/routes`, bazate pe fișiere), funcții vizibile utilizatorului (`src/features`), previzualizarea PDF.js și vizualizatorul public, PWA și clientul oRPC din browser  |
+| `apps/server`         | Compoziția rutelor Hono (`src/http`), adaptoare RPC și OpenAPI, transportul MCP, handlere statice și de încărcare, SEO pentru învelișurile HTML și verificări la pornire |
+| `apps/mobile`         | Ecrane Expo Router (`app`), fluxuri de lucru native (`src/features`), schițe limitate la cont, clientul API cu token bearer și UI-ul dispozitivului                      |
+| `packages/api`        | Proceduri oRPC și logică de afaceri, un folder per funcție sub `src/features/*`                                                                     |
+| `packages/auth`       | Configurația Better Auth, ajutoare și tipuri                                                                                                         |
+| `packages/db`         | Clientul și schema Drizzle; migrațiile generate trăiesc în folderul rădăcină `migrations/`                                                                 |
+| `packages/env`        | Validarea mediului serverului; încarcă `.env` din rădăcină                                                                                                  |
+| `packages/schema`     | Scheme Zod pentru CV-uri, scrisori de intenție, candidaturi, pagini și șabloane                                                                            |
+| `packages/resume`     | Logică pură de CV fără dependențe de bază de date, HTTP sau DOM, precum ajutoare JSON Patch și pictograme de rețele sociale                                    |
+| `packages/pdf`        | Șabloane de CV (care așază și scrisorile de intenție), adaptorul Forme, rezolvarea fonturilor, suportul pentru stiluri personalizate și adaptoarele PDF pentru browser și server    |
+| `packages/docx`       | Export DOCX                                                                                                                                           |
+| `packages/odt`        | Export ODT                                                                                                                                            |
+| `packages/mcp`        | Instrumente, prompturi, resurse MCP și cardul serverului                                                                                                        |
+| `packages/ai`         | Tipuri de furnizori AI, prompturi și ajutoare orientate spre model                                                                                                  |
+| `packages/import`     | Importatori de CV-uri                                                                                                                                      |
+| `packages/ui`         | Primitive UI partajate și hook-uri în stilul Base UI / shadcn                                                                                          |
+| `packages/fonts`      | Metadate de fonturi                                                                                                                                         |
+| `packages/email`      | Transport și șabloane de e-mail                                                                                                                         |
+| `packages/utils`      | Ajutoare înguste transversale în spatele subcăilor explicite de export                                                                                           |
+| `packages/config`     | Configurație partajată TypeScript și de instrumente                                                                                                           |
+| `packages/dsh-plugin` | Un plugin construit și publicat separat care conectează o sesiune DeepSeek Harness la Agent4Jobs Resume prin MCP                                          |
+| `tooling`             | Scripturi doar pentru dezvoltare: catalogul de traduceri PDF, builduri de pictograme, testul de fum al implementării                                                                 |
+
+Pachetele interne sunt consumate ca sursă prin harta `exports` din fiecare `package.json`, care indică fișierele `src`. Nu te aștepta la un folder `dist` decât dacă un pachet construiește unul explicit.
+
+Versiunile partajate ale dependențelor trăiesc în catalogul pnpm implicit din `pnpm-workspace.yaml`; manifestele spațiilor de lucru folosesc `catalog:` pentru acele intervale. Aplicațiile și pachetele moștenesc setări stricte TypeScript din `packages/config/tsconfig.base.json`.
+
+Vite Task urmărește citirile de sursă și configurație pentru builduri și verificări de tip în cache și restaurează artefactele de build la o lovire. CI restaurează cache-ul Vite Task după instalarea dependențelor. Testele rulează proaspăt, inclusiv suitele care exercită PostgreSQL. CI verifică limitele pachetelor, verifică tipurile spațiilor de lucru schimbate și ale dependenților lor și rulează toate suitele unitare.
+
+## Unde merge codul nou
+
+| Schimbi                                | Pune-l aici                                                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| O pagină, un încărcător sau un flux de lucru al utilizatorului                | O rută în `apps/web/src/routes` plus folderul funcției în `apps/web/src/features/<area>`                               |
+| Un ecran nativ sau un flux de lucru al dispozitivului              | `apps/mobile/app` și `apps/mobile/src/features/<area>`; partajează comportamentul de domeniu prin pachetele spațiului de lucru                |
+| O procedură API autentificată sau o regulă de afaceri | `packages/api/src/features/<area>`                                                                                       |
+| Comportament pur al datelor CV-ului                       | `packages/resume`                                                                                                        |
+| Forma datelor CV-ului                        | `packages/schema` mai întâi, apoi DTO-urile API, importatorii, șabloanele PDF și formularele web care o folosesc                              |
+| Un șablon PDF sau un comportament de randare              | `packages/pdf`                                                                                                           |
+| Canvas sau UI de vizualizator PDF.js                      | `apps/web/src/features/resume` (niciodată `packages/pdf`)                                                                    |
+| Export DOCX                                     | `packages/docx`                                                                                                          |
+| Export ODT                                      | `packages/odt`                                                                                                           |
+| Un instrument, prompt sau resursă MCP                | `packages/mcp`                                                                                                           |
+| O primitivă UI generică sau un hook                  | `packages/ui`; UI-ul specific fluxului de lucru rămâne în funcția sa web                                                             |
+| O coloană sau un tabel de bază de date                      | `packages/db/src/schema/*`, apoi `pnpm db:generate`                                                                      |
+| O variabilă de mediu a serverului                   | `packages/env/src/server.ts`, `.env.example` și setările `cache.env` pentru orice sarcină de build a cărei ieșire depinde de ea |
+| Un script doar pentru dezvoltare                               | `tooling/`                                                                                                               |
+
+Un șablon nou atinge mai multe locuri: `packages/schema/src/templates.ts`, `packages/pdf/src/templates/index.ts`, sursa șablonului sub `packages/pdf/src/templates/<name>/` și imaginile de previzualizare sub `apps/web/public/templates/{jpg,pdf}`.
+
+Adaugă un ajutor la `packages/utils` doar când niciun pachet de domeniu nu este un proprietar mai bun. Comportamentul JSON Patch aparține `@reactive-resume/resume/patch`, iar constructorii DOCX aparțin `@reactive-resume/docx`.
+
+## Reguli de limite
+
+`pnpm check:boundaries` validează dependențele și importurile pachetelor:
+
+- Importă alte spații de lucru după numele pachetului și subcalea de export, precum `@reactive-resume/pdf/browser`. Nu ajunge niciodată în `src`-ul altui spațiu de lucru printr-o cale relativă, `@reactive-resume/*/src/*` sau un alias de cale TypeScript.
+- Harta etichetelor trăiește în `tooling/agents/workspace-boundaries.json`. `app:web` și `app:server` marchează aplicațiile. `runtime:server` marchează pachetele doar pentru server (API, autentificare, bază de date, mediu, e-mail, MCP), `runtime:browser` marchează UI-ul doar pentru browser, iar `runtime:universal` marchează pachetele de domeniu neutre față de mediu.
+- Aplicația nativă folosește `app:mobile`. Partajează scheme și logică de domeniu neutre față de mediu și importă routerul API doar ca tip; implementarea serverului și UI-ul doar pentru browser nu aparțin pachetului nativ.
+- Codul specific runtime-ului stă în spatele subcăilor explicite precum `@reactive-resume/pdf/browser`, `@reactive-resume/pdf/server` și `@reactive-resume/env/server`. Păstrează exporturile rădăcină neutre față de mediu decât dacă întregul pachet este doar pentru server.
+- Exporturile wildcard sunt rezervate bibliotecilor frunză cu o suprafață asemănătoare fișierelor: `@reactive-resume/ui/components/*`, `@reactive-resume/ui/hooks/*` și fișierele de model ale schemei. Tot restul folosește exporturi explicite.
+
+După ce schimbi un contract partajat, un export sau o cale de import, rulează `pnpm check:boundaries` și verifică consumatorii afectați.
+
+## Aplicația web
+
+`apps/web/src/routes` rămâne deținut de rute: fișierele de rută gestionează URL-ul, încărcătoarele, redirecționările și metadatele. Implementarea trăiește în `apps/web/src/features`, grupată pe zonă de produs: `documents`, `resume` (editor, previzualizare, export, distribuire, stiluri personalizate), `letters`, `applications`, `assistant`, `ats-checker`, `settings`, `command-palette`, `auth`, `homepage`, `theme`, `locale` și `user`.
+
+`apps/web/src/router.tsx` creează contextul routerului cu `queryClient`, `orpc`, `theme`, `locale`, `session` și `flags`. Citește-le din contextul rutei în loc să le preiei din nou. Nu edita niciodată `routeTree.gen.ts` manual; Vite îl regenerează când adaugi sau redenumești o rută.
+
+Clientul oRPC din `apps/web/src/libs/orpc/client.ts` apelează `/api/rpc` cu acreditări. Pe Vercel, `apps/web/src/libs/orpc/fetch.ts` pregătește corpurile mari de cerere prin stocarea Blob.
+
+Când adaugi o rută publică de marketing, actualizează și rezerva sa de server și gestionarea SEO în `apps/server/src/static/web.ts`. Rezerva de dezvoltare a Vite poate ascunde un 404 de producție.
+
+## API
+
+`packages/api/src/routers/index.ts` combină routerele de funcții (`resume`, `coverLetters`, `documents`, `applications`, `agent`, `ai`, `aiProviders`, `auth`, `storage`, `statistics`, `flags`) în contractul servit la `/api/rpc`. Fiecare folder de funcție își deține procedurile, serviciile, ajutoarele și testele.
+
+Folosește `protectedProcedure` din `packages/api/src/context.ts` pentru procedurile autentificate și verifică proprietatea resursei în interiorul logicii funcției. Cheile API, tokenurile bearer și cookie-urile se rezolvă toate prin aceeași cale de autentificare partajată; nu adăuga una separată.
+
+Păstrează ajutoarele în interiorul funcției care le folosește. Nu reintroduce foldere de strat tehnic precum `services/` sau `helpers/` la rădăcina pachetului.
+
+## Randarea PDF
+
+`packages/pdf` deține șabloanele partajate de CV și conversia lor în documente [Forme](https://www.formepdf.com/). Șabloanele sunt componente React construite din primitivele pachetului; `src/forme` le randează cu un mic reconciliator React. Browserul și serverul folosesc motorul WebAssembly al Forme pentru a așeza și desena pagini; aplicația nativă arată PDF-uri pe care serverul le randează din datele documentului pe care le trimite. Niciun Chromium, Browserless sau serviciu de tipărire nu este implicat.
+
+- `@reactive-resume/pdf/browser` creează PDF-uri în browser. Descărcarea și previzualizarea editorului îl folosesc.
+- `@reactive-resume/pdf/server` creează PDF-uri pe server, pentru descărcarea CV-ului public și exporturile API.
+- `packages/pdf/src/templates/shared/filtering.ts` deține filtrarea secțiunilor partajată de toate șabloanele. Excepțiile vizuale specifice șablonului rămân în folderul acelui șablon.
+- `packages/pdf/src/hooks/use-register-fonts.ts` rezolvă familiile de fonturi, greutățile și stivele de rezervă pentru alte scrieri.
+
+Titlurile implicite ale secțiunilor din PDF provin dintr-un catalog generat, `packages/pdf/src/section-title-catalog.json`, construit din traducerile aplicației web. Vezi [Contribuirea traducerilor](/ro/contributing/translations#actualizarea-cataloagelor-într-un-checkout).
+
+### Scrisori de intenție
+
+Aceleași șabloane așază și scrisorile de intenție. `createCoverLetterResumeData` din `@reactive-resume/resume/cover-letter` transformă o scrisoare în `ResumeData` pe care motorul de randare îl așteaptă și îl returnează: o pagină pe toată lățimea a cărei singură secțiune este secțiunea personalizată `cover-letter` a scrisorii, deținând `recipient` și `content` compuse. Compune-le mai întâi cu `composeCoverLetter`, care adaugă salutul, corpul și încheierea.
+
+`createResumePdfFile` din `@reactive-resume/pdf/server` ia apoi acele date și se rezolvă într-un `File` de tip `application/pdf`:
+
+```ts
+import { createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import { createResumePdfFile } from "@reactive-resume/pdf/server";
+
+const data = createCoverLetterResumeData({ name, recipient, content, style });
+const file = await createResumePdfFile({
+  data,
+  filename: "cover-letter.pdf",
+  renderOptions: { includeCoverLetterHeader: true },
+});
+```
+
+Un document doar cu scrisoare nu tipărește niciun antet de CV decât dacă `renderOptions.includeCoverLetterHeader` este setat, deoarece `shouldShowResumeHeader` vede că fiecare secțiune vizibilă de aspect este o scrisoare de intenție. Adaptorul de browser, `createResumePdfBlob` din `@reactive-resume/pdf/browser`, ia aceleași date și opțiuni. Pentru partea vizibilă utilizatorului, vezi [Scrierea unei scrisori de intenție](/ro/guides/writing-a-cover-letter).
+
+## Export DOCX
+
+`buildDocx(data, resolveTitle?)` din `packages/docx` returnează un `Blob`. Citește aceleași `ResumeData` și șablon ca PDF-ul și urmează același plan de aspect din `templateLayouts`, dar îl desenează cu modelul propriu al Word în loc de Forme:
+
+- O pagină pe toată lățimea nu tipărește nicio bară laterală, un șablon cu o coloană își tipărește secțiunile barei laterale după cele principale, iar un șablon cu două coloane cu secțiuni în bara laterală devine un tabel cu două coloane cu margini invizibile.
+- Fonturile provin din numele familiilor din `metadata.typography` (revenind la Calibri), nu din fonturile web descărcabile ale PDF-ului și stivele de rezervă pentru scrieri, așa că un font care îi lipsește cititorului se substituie pe mașina sa.
+- Dimensiunea paginii și marginile urmează `metadata.page`, dar paginile Word sunt fixe: CV-urile în formă liberă revin la A4.
+- Culorile provin din `metadata.design.colors`. Un șablon cu bară laterală își păstrează propriul tratament din `SIDEBAR_BACKGROUND`: `solid` o umple cu culoarea principală și inversează textul, `tint` o amestecă cu alb la 20%.
+
+## MCP
+
+`packages/mcp` implementează serverul MCP cu nume canonice de instrumente, fără prefix, precum `list_resumes`, `read_resume`, `apply_resume_patch`, `list_cover_letters` și `list_applications`. Procesul serverului îl importă din `@reactive-resume/mcp` și injectează un client router oRPC în proces, așa că instrumentele MCP rulează aceeași logică de afaceri ca aplicația web. MCP nu trebuie să importe niciodată cod din `apps/web`. Pentru partea vizibilă utilizatorului, vezi [Utilizarea serverului MCP](/ro/guides/using-the-mcp-server).
+
+## Pagini aferente
+
+- [Configurarea dezvoltării](/ro/contributing/development): rulează aplicația local și învață comenzile de zi cu zi.
+- [Verificări de implementare](/ro/contributing/deployment-checks): cum verifică CI buildul Vercel și cum să testezi cu fum o instalare.
+- [Contribuirea traducerilor](/ro/contributing/translations): glosarul, cataloagele web și native și revizuirea traducerilor.

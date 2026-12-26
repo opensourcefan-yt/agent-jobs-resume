@@ -1,0 +1,212 @@
+---
+title: "Gestionarea candidaturilor cu MCP"
+description: "Urmărește candidaturile la joburi dintr-un client AI conectat la Agent4Jobs Resume: adaugă roluri, mută etape, programează interviuri, atașează PDF-uri trimise și redactează scrisori."
+---
+
+Odată ce clientul tău AI este conectat la serverul MCP Agent4Jobs Resume, îți poți derula căutarea de job dintr-un chat: adaugă roluri pe care le găsești, mută candidaturi prin etapele lor, înregistrează notițe și interviuri, atașează PDF-urile pe care le-ai trimis și cere scoruri de potrivire sau CV-uri adaptate. Acest ghid îți oferă prompturi care funcționează bine și explică ce face fiecare în culise.
+
+## Înainte să începi
+
+- Conectează-ți clientul la serverul MCP cu OAuth sau o cheie API. Vezi [Folosirea serverului MCP](/ro/guides/using-the-mcp-server).
+- Cere clientului să își enumere instrumentele Agent4Jobs Resume. Ar trebui să vezi `list_applications`, `create_application`, `update_application` și celelalte instrumente pentru candidaturi.
+- Pentru scoruri de potrivire, CV-uri adaptate, scrisori redactate și completarea automată din anunțul de job, configurează și testează un furnizor AI implicit în Agent4Jobs Resume. Vezi [Conectarea unui furnizor AI](/ro/guides/using-ai). Aceste instrumente trimit CV-ul tău și descrierea postului acelui furnizor.
+
+## Cum sunt organizate candidaturile
+
+Fiecare candidatură stă într-o etapă: `saved`, `applied`, `screening`, `interview`, `offer` sau `closed`. Închiderea unei candidaturi ia un motiv: `accepted`, `not-selected`, `withdrew`, `accepted-other` sau `no-response`. Fiecare candidatură are și o cronologie a schimbărilor de etapă, notițelor și interviurilor, contacte opționale, etichete, o dată de urmărire, un CV și o scrisoare conectate, precum și PDF-urile de CV și de scrisoare de intenție pe care le-ai trimis.
+
+Dacă ai adăugat propriile etape, cum ar fi **Temă de făcut acasă** sau **Fără răspuns**, fiecare are un ID și contează ca una dintre acele șase. Clientul îți citește etapele cu `api_applications_lanes_get` și trece ID-ul unei etape ca `laneId` către `list_applications`, `create_application`, `update_application` sau `bulk_update_applications`. Mutarea la o etapă Închisă cu un rezultat prestabilit, cum ar fi **Fără răspuns**, nu are nevoie de un motiv. Vezi [Personalizarea etapelor candidaturii](/ro/guides/customizing-application-stages).
+
+Acestea sunt aceleași candidaturi pe care le vezi în vederile Listă, Tablă, Perspective și Calendar ale aplicației. Vezi [Urmărirea candidaturilor la joburi](/ro/guides/tracking-job-applications).
+
+## Verifică mai întâi pipeline-ul
+
+Începe fiecare sesiune punând clientul să citească ce este deja acolo. Aceasta îi dă ID-uri valide și îl oprește să creeze duplicate.
+
+```text
+Enumeră-mi candidaturile grupate după etapă. Pentru fiecare arată compania, rolul, etichetele, data de urmărire și CV-ul conectat.
+```
+
+```text
+Ce candidaturi au o dată de urmărire săptămâna aceasta?
+```
+
+```text
+Arată numărătorile pipeline-ului meu după etapă și după sursă.
+```
+
+Clientul folosește `list_applications` (care poate filtra după etapă și etichete), `read_application` și `get_application_stats`.
+
+## Adaugă candidaturi
+
+Când cunoști detaliile, cere candidatura direct. Doar `company` și `role` sunt obligatorii.
+
+```text
+Adaugă o candidatură pentru Senior Gameplay Engineer la Northwind Games. Etapă: saved. Locație: Remote. Sursă: LinkedIn. Etichete: unreal, senior. Conectează CV-ul meu Game Developer Resume.
+```
+
+Dacă ai un anunț de job, lipește-l și cere clientului să îl citească mai întâi. Instrumentul de completare automată lucrează pe text lipit; nu deschide linkuri.
+
+```text
+Citește acest anunț de job cu instrumentul de completare automată Agent4Jobs Resume, apoi salvează-l ca o candidatură în etapa saved, cu descrierea postului inclusă.
+
+[Lipește anunțul de job aici]
+```
+
+Pentru a aduce multe rânduri deodată, lipește-le și cere un import. `import_applications` ia până la 500 de rânduri per apel.
+
+```text
+Importă aceste rânduri ca candidaturi. Mapează "Rejected" la etapa closed cu motivul not-selected. Sari peste rândurile fără companie sau rol și spune-mi peste care ai sărit.
+
+Company,Role,Stage,Location,Source
+Northwind Games,Gameplay Engineer,applied,Remote,LinkedIn
+Blue Harbor Studio,Technical Designer,interview,Seattle,Referral
+```
+
+Pentru foi de calcul poți importa și un fișier CSV în aplicația web sau mobilă nativă. Vezi [Importarea candidaturilor din CSV](/ro/guides/importing-applications-from-csv).
+
+## Mută etape și adaugă notițe
+
+```text
+Mută candidatura mea Northwind Games la screening și adaugă o notiță: apelul cu recrutorul a mers bine, următorul pas este un interviu tehnic.
+```
+
+```text
+Închide candidatura Blue Harbor Studio cu motivul withdrew.
+```
+
+```text
+Adaugă recrutoarea Priya Shah (priya@example.com) ca contact la candidatura Northwind Games.
+```
+
+Clientul folosește `update_application` pentru etape, contacte, etichete și date de urmărire și `add_application_note` pentru notițe. Când `update_application` schimbă o listă cum ar fi contactele sau etichetele, lista pe care o trimite o înlocuiește pe cea veche, așa că un client atent citește mai întâi candidatura și trimite lista completă.
+
+Când o candidatură cu un CV conectat ajunge la **Candidatură trimisă** sau la o etapă ulterioară, Agent4Jobs Resume salvează acel CV, și scrisoarea conectată, ca o versiune trimisă numită după companie. Poți vedea mai târziu exact ce ai trimis.
+
+## Programează interviuri
+
+```text
+Programează un interviu tehnic de 45 de minute cu Northwind Games pe 8 octombrie la ora 15:00 Pacific, pe Google Meet.
+```
+
+```text
+Mută interviul Northwind Games pe 9 octombrie la aceeași oră.
+```
+
+```text
+Anulează interviul la fața locului cu Blue Harbor Studio.
+```
+
+Interviurile au un tip (`screening`, `technical`, `behavioral`, `onsite` sau `other`), o oră de început, o durată (60 de minute dacă nu spui) și o locație și notițe opționale. Apar în cronologia candidaturii și în calendarul Candidaturi. Clientul folosește `add_application_interview`, `update_application_interview` și, pentru anulare, `delete_application_timeline_entry`. Vezi [Programarea interviurilor](/ro/guides/scheduling-interviews).
+
+## Atașează ce ai trimis
+
+```text
+Atașează acest PDF ca CV-ul pe care l-am trimis la Northwind Games.
+```
+
+```text
+Elimină PDF-ul scrisorii de intenție din candidatura Blue Harbor Studio.
+```
+
+`attach_application_document` acceptă un PDF de CV și un PDF de scrisoare de intenție per candidatură, până la 10 MiB fiecare. `dataBase64` inline este limitat la 3 MiB de text codificat (aproximativ 2,25 MiB de octeți de fișier). Pentru un PDF mai mare, încarcă-l mai întâi sub contul tău și furnizează în schimb `storagePath` deținut de tine. Furnizează exact unul dintre `dataBase64` sau `storagePath`; URL-urile externe și fișierele altor utilizatori nu pot fi folosite. Vezi [Limite și referințe de fișiere](/ro/guides/using-the-mcp-server#limite-și-referințe-de-fișiere).
+
+Atașarea unui fișier nou îl înlocuiește pe cel vechi. Descărcarea unui PDF atașat necesită autentificare ca proprietar al lui, cu permisiune de citire; alte cereri primesc un răspuns 404. Atașarea unui fișier nu îl trimite niciodată unui angajator.
+
+Dacă clientul tău nu poate citi fișiere de pe computerul tău, atașează PDF-ul în aplicație în schimb. Vezi [Gestionarea unei candidaturi](/ro/guides/managing-an-application).
+
+## Folosește AI pe o candidatură
+
+Aceste instrumente au nevoie de un furnizor AI implicit testat. Punctarea și adaptarea au nevoie și de o descriere a postului și de un CV conectat la candidatură. Redactarea le folosește când sunt acolo.
+
+```text
+Punctează CV-ul meu conectat față de descrierea postului Northwind Games și enumeră cele mai mari lacune. Nu schimba nimic.
+```
+
+```text
+Fă o copie adaptată a CV-ului meu pentru candidatura Northwind Games.
+```
+
+```text
+Redactează o scrisoare de intenție pentru candidatura Northwind Games.
+```
+
+```text
+Redactează o scurtă urmărire către recrutorul de la Northwind Games, întrebând despre următorii pași.
+```
+
+| Instrument                      | Ce schimbă                                                                                                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `score_application_match`       | Salvează un nou scor de potrivire pe candidatură, înlocuindu-l pe cel anterior. Scorul este un ajutor de editare pentru găsirea lacunelor, nu o probabilitate de angajare sau o promisiune că un sistem de urmărire a candidaților acceptă CV-ul. |
+| `tailor_resume_for_application` | Creează o copie privată neschimbată și cere asistentului existent propuneri de adaptare în așteptare. Candidaturile salvate eligibile se conectează la copie; conexiunile documentelor trimise rămân intacte. Nimic generat nu este aplicat înainte de aprobare. |
+| `draft_application_message`     | În modul scrisoare de intenție, returnează text de ciornă pentru verificare și ID-ul unei noi scrisori conectate cu un corp gol. `reviewRequired: true` înseamnă că corpul nu a fost păstrat. În modul urmărire, returnează doar text. Nu trimite niciodată nimic. |
+| `autofill_application_from_job` | Returnează compania, rolul, locația și salariul sugerate dintr-un anunț lipit. Nu salvează nimic.                                                                                                                               |
+
+Adaptarea folosește aceiași proprietari de copie și de asistent ca aplicația. Păstrează `resumeId` și `name` și returnează `reviewRequired: true`, `generationStatus` și conversația. CV-ul și anunțul merg la modelul capabil al conexiunii tale; notițele private, Cunoștințele și accesul web rămân afară. Un răspuns finalizat poate propune modificări sau cere fapte lipsă. Dacă `generationStatus` este `interrupted`, copia neschimbată rămâne disponibilă: deschide-o și continuă orice conversație returnată în loc să repeți operațiunea de copiere. O cerere anulată poate fi creat și copia ei neschimbată; verifică-ți documentele înainte să încerci din nou. Copiile moștenesc limba și etichetele sursei.
+
+<Frame caption="O propunere în așteptare dintr-o conversație fictivă de adaptare pornită prin API, deschisă în asistentul existent. Copia rămâne neschimbată până la Acceptă.">
+  <img
+    src="/images/guides/career/mcp-tailoring-review.png"
+    alt="Propunere de rezumat care elimină Passionate dintr-o deschidere fictivă de dezvoltator de jocuri, cu un motiv și butoane Acceptă, Editează și Respinge."
+  />
+</Frame>
+
+Modificările ei propuse revin în așteptare, fiecare cu cerința anunțului pe care o abordează, citările asistentului și orice nu este susținut de nimic verificat, plus cerințele anunțului pe care le-a găsit, inclusiv lacunele. Fiecare set numește candidatura pentru a cărei copie este (`tailoredFor`), iar înregistrarea uneia ca acceptată pe orice alt CV este refuzată. Nimic nu se schimbă până nu aprobi: clientul tău AI aplică o modificare aprobată acelei copii cu `apply_resume_patch`, trecând `proposalApplications` și `proposalSafety`, așa că decizia este înregistrată în aceeași scriere. Dacă formularea curentă a modificării nu este ce scrie patch-ul sau adaptarea nu o permite pe acel CV, nu se scrie nimic. Un set structural (o modificare cu un `snapshot`) este aplicat întreg. Trimite `snapshot:<edit id>` ca valoare `proposalApplications` a lui; această chitanță mărginită identifică propunerea imuabilă chiar și când rezumatul ei de verificare este lung. Chitanțele de proză numesc `after` curent. Ambele permit rafinări ulterioare ale utilizatorului în aceeași salvare. Chitanțele mai vechi `true` necesită ca conținutul salvat să corespundă exact propunerii, inclusiv întregul `snapshot.after` pentru seturile structurale. Un CV cu modificări ale asistentului adaptate sau reformulate refuză schimbările de conținut care nu trimit `proposalSafety`. Ruta explicită `api_documents_copy_for_job` → `api_agent_threads_start` → `api_agent_messages_send` rămâne disponibilă când vrei să alegi fiecare pas.
+
+```text
+Copiază-mi CV-ul pentru candidatura Northwind Games și cere asistentului Agent4Jobs Resume să adapteze copia. Arată-mi fiecare modificare propusă cu cerința ei, citările și afirmațiile semnalate, precum și cerințele cu lacune. Aplică doar pe cele pe care le aprob.
+```
+
+Modul scrisoare de intenție folosește promptul de ciornă de scrisoare și regulile de limbă ale aplicației, trimițând anunțul și textul CV-ului conectat fără notițe private sau setări de design. Verifică `text` returnat în clientul tău AI. Doar după ce îl aprobi ar trebui clientul să citească revizia curentă a noii scrisori și să apeleze `update_cover_letter` cu corpul aprobat ca paragrafe HTML escapate, `expectedRevision` și `aiOperationIds` returnate. Acele referințe păstrează furnizorul/modelul original; salvarea textului aprobat nu face nicio nouă cerere către model. `coverLetterId` returnat nu înseamnă că corpul ciornei a fost acceptat. O ciornă eșuată nu creează nicio scrisoare. Modul urmărire nici nu creează o scrisoare, nici nu înregistrează un răspuns ca trimis.
+
+<Frame caption="După o salvare aprobată explicit, scrisoarea își păstrează conexiunea fictivă de ciornă și modelul chiar și după ce acea conexiune este ștearsă.">
+  <img
+    src="/images/guides/career/mcp-letter-reviewed-source.png"
+    alt="Corpul scrisorii cu un paragraf fictiv de servicii, o încercare de cerere AI de la Fictional MCP Letter AI folosind letter-capable și câmpurile ei de salut și de încheiere."
+  />
+</Frame>
+
+```text
+Redactează o scrisoare de intenție pentru Northwind Games. Arată-mi mai întâi textul returnat. Păstrează corpul scrisorii conectate gol până îl aprob, apoi salvează acea versiune cu sursele ei de cerere.
+```
+
+Citește orice scrie AI-ul înainte să îl folosești. Poți adapta CV-uri și scrie scrisori și din aplicație; vezi [Adaptarea unui CV pentru un job](/ro/guides/tailoring-a-resume-for-a-job).
+
+## Curățenie
+
+```text
+Găsește candidaturile care nu s-au schimbat în trei săptămâni și sugerează pe care să le urmăresc și pe care să le închid. Nu schimba încă nimic.
+```
+
+```text
+Adaugă eticheta follow-up la fiecare candidatură din etapa applied cu o dată de urmărire înainte de astăzi. Arată-mi mai întâi lista.
+```
+
+`bulk_update_applications` mută până la 200 de candidaturi la o etapă sau le adaugă etichete. `delete_application` și `bulk_delete_applications` mută candidaturile în Coșul de gunoi, cu cronologiile și PDF-urile lor încărcate. Rămân acolo 30 de zile, apoi sunt șterse permanent. Înainte de atunci, enumeră-le cu `api_applications_list_trash`, restaurează una cu `api_applications_restore` sau șterge una mai devreme cu `api_applications_purge`.
+
+## Instrucțiuni sugerate pentru client
+
+Adaugă aceasta la instrucțiunile de proiect sau de sesiune ale clientului tău, ca să îți gestioneze candidaturile cu grijă:
+
+```text
+Folosește Agent4Jobs Resume MCP pentru candidaturile la joburi. Apelează list_applications înainte să creezi o candidatură, ca să nu dublezi una. Înainte ca update_application să schimbe contactele sau etichetele, citește candidatura și trimite lista completă. Întreabă-mă înainte de delete_application, bulk_delete_applications, bulk_update_applications sau înlocuirea unui document atașat. Punctează sau adaptează doar când candidatura are o descriere a postului și nu descrie niciodată o scrisoare sau o urmărire redactată ca trimisă.
+```
+
+## Depanare
+
+| Problemă                                                 | Ce să faci                                                                                                                                                                                     |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clientul nu poate vedea instrumentele pentru candidaturi | Reconectează serverul și cere clientului să își reîmprospăteze instrumentele.                                                                                                                  |
+| Clientul creează duplicate                               | Cere-i să enumere mai întâi candidaturile și să potrivească după companie și rol înainte să creeze una.                                                                                        |
+| O schimbare de etapă la `rejected` sau o cerere de arhivare eșuează | Acelea nu mai există. Folosește etapa `closed` cu un motiv.                                                                                                                       |
+| Atașarea unui document eșuează                           | Folosește un PDF de până la 10 MiB. Base64 inline permite 3 MiB codificat (aproximativ 2,25 MiB de octeți de fișier); folosește un `storagePath` deținut pentru PDF-uri mai mari. Atașează din aplicație dacă clientul tău nu poate citi fișierul. |
+| Un PDF atașat returnează 404                             | Autentifică-te ca proprietar al fișierului, cu permisiune de citire. Adresa singură nu acordă acces unui browser deconectat sau altui cont.                                                     |
+| Punctarea, adaptarea sau redactarea eșuează              | Verifică dacă un furnizor AI implicit este configurat și testat. Pentru punctare și adaptare, verifică și dacă candidatura are o descriere a postului și un CV conectat.                        |
+
+## Ghiduri înrudite
+
+- [Folosirea serverului MCP](/ro/guides/using-the-mcp-server): conectarea unui client și lista completă de instrumente.
+- [Urmărirea candidaturilor la joburi](/ro/guides/tracking-job-applications): vederile Candidaturi din aplicație.
+- [Gestionarea unei candidaturi](/ro/guides/managing-an-application): foaia de detalii a candidaturii.
+
+`matchScore` numeric moștenit rămâne o evaluare de compatibilitate 0–100, distinctă de verificarea calitativă Potrivire din aplicație; nicio conversie numerică a Potrivirii nu este inventată. Trimite textul vizibil al CV-ului, mai degrabă decât notițe private sau setări de design. Rezultatele includ detalii aditive despre sursa cererii, salvate cu candidatura și păstrate după ștergerea conexiunii. O candidatură sau un CV schimbat invalidează un scor în desfășurare înainte să fie salvat.

@@ -1,0 +1,54 @@
+---
+title: "Accesarea versiunii anterioare"
+description: "CV-urile dvs. din v5 au fost transferate în Agent4Jobs Resume v6. Aflați cum să mutați CV-uri dintr-o copie v5 sau v4 în v6, exportând și importând JSON."
+---
+
+Agent4Jobs Resume v6 a înlocuit v5 pe agent4jobs.vercel.app. Această pagină explică ce s-a întâmplat cu munca dvs. din v5 și cum să aduceți CV-uri dintr-o copie mai veche de Agent4Jobs Resume (v5 sau v4) la care aveți încă acces.
+
+## Munca dvs. din v5 este deja în v6
+
+Dacă ați folosit v5 pe agent4jobs.vercel.app, nu trebuie să faceți nimic. Contul, CV-urile, scrisorile de intenție și candidaturile dvs. s-au mutat automat în v6. Autentificați-vă la [agent4jobs.vercel.app](https://agent4jobs.vercel.app) ca înainte, pentru a le găsi în **Documente** și **Candidaturi**.
+
+Câteva lucruri arată diferit după mutare:
+
+- Scrisorile de intenție care erau secțiuni în interiorul unui CV sunt acum scrisori separate în **Documente**, legate de acel CV.
+- Datele au fost convertite în luni și ani. Orice dată care nu a putut fi citită exact se tipărește în continuare așa cum ați scris-o.
+
+[Ce este nou în v6](/ro/guides/whats-new-in-v6) explică aceste schimbări și celelalte.
+
+## Mai este disponibilă v5?
+
+Nu există o copie găzduită de v5 pe care să vă puteți baza. Dacă aveți nevoie de un CV exact așa cum era în v5, cea mai bună opțiune este un fișier JSON descărcat anterior din v5 sau o copie v5 pe care o rulați dvs. sau organizația dvs.
+
+Persoanele care găzduiesc singure Agent4Jobs Resume pot continua să ruleze v5 fixând eticheta de imagine `v5` (de exemplu, `amruthpillai/reactive-resume:v5`) pe o bază de date care nu a fost actualizată. v5 nu este concepută să ruleze pe o bază de date pe care v6 a actualizat-o deja, așa că faceți mai întâi o copie de rezervă a bazei de date. Proprietarii de servere ar trebui să citească [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6) înainte de actualizare.
+
+## Mutați un CV din v5 în v6
+
+Dacă aveți acces la o copie v5, exportați fiecare CV de acolo și importați-l în v6.
+
+<Steps>
+  <Step title="Exportați CV-ul din v5">
+    În v5, deschideți CV-ul și descărcați-l ca **JSON**. Repetați pentru fiecare CV pe care doriți să îl păstrați.
+  </Step>
+  <Step title="Deschideți Import în v6">
+    Autentificați-vă la [agent4jobs.vercel.app](https://agent4jobs.vercel.app) (sau la adresa dvs.) și selectați **Import** în Documente.
+  </Step>
+  <Step title="Importați fișierul">
+    Selectați **Alegeți un fișier** și alegeți fișierul JSON. Agent4Jobs Resume recunoaște formatul și arată câte secțiuni și înregistrări a găsit. Selectați **Deschideți în editor**.
+  </Step>
+  <Step title="Verificați ce a fost importat">
+    Editorul vă spune ce a importat, inclusiv eventualele date de verificat. Dacă CV-ul conținea o scrisoare de intenție, aceasta este salvată ca scrisoare separată în **Documente**.
+  </Step>
+</Steps>
+
+Importul creează întotdeauna un CV nou. Nu îl înlocuiește niciodată pe unul pe care îl aveți deja, așa că comparați-le pe cele două înainte de a-l șterge pe vreunul. Pentru mai multe despre import, inclusiv alte tipuri de fișiere, consultați [Importarea CV-urilor](/ro/guides/importing-resumes).
+
+## CV-uri din v4
+
+Versiunea 4 are două versiuni vechime. La momentul scrierii, o copie ar putea fi încă accesibilă la [v4.agent4jobs.vercel.app](https://v4.agent4jobs.vercel.app), dar disponibilitatea ei nu este garantată. Dacă vă puteți autentifica acolo, deschideți fiecare CV, exportați-l ca JSON și importați-l în v6 așa cum este descris mai sus. v6 recunoaște automat fișierele v4.
+
+Proprietarii de servere care mută o instalare v4 autogăzduită ar trebui să urmeze mai întâi [Migrarea de la v4](/ro/self-hosting/migration), apoi [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6).
+
+## Dacă lipsește ceva
+
+Dacă un CV la care vă așteptați lipsește din v6, cereți ajutor în [GitHub Discussions](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a). Descrieți ce lipsește și aproximativ când l-ați editat ultima dată. Nu postați conținutul CV-ului, parole, linkuri de resetare sau alte detalii private.

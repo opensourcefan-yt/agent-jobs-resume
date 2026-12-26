@@ -1,0 +1,390 @@
+---
+title: "Variabile de mediu"
+description: "Fiecare variabilă de mediu pe care un server Agent4Jobs Resume auto-găzduit o citește: setări necesare, bază de date, autentificare, e-mail, stocare, AI, Redis și indicatori de funcție."
+---
+
+Agent4Jobs Resume este configurat în întregime prin variabile de mediu. Această pagină listează fiecare variabilă pe care serverul o citește,
+grupată după ce controlează. Doar trei sunt necesare: `APP_URL`, `DATABASE_URL` și `AUTH_SECRET`.
+
+Pentru o configurare funcțională, începe cu [Auto-găzduire cu Docker](/ro/self-hosting/docker) și revino aici când dorești să
+activezi o funcție opțională.
+
+## Cum sunt citite valorile
+
+- Serverul citește variabilele din mediul procesului său. Într-o copie a sursei încarcă și un fișier `.env` din
+  rădăcina spațiului de lucru. O variabilă deja setată în mediu câștigă întotdeauna în fața fișierului.
+- O valoare goală contează ca nesetată. `SMTP_HOST=""` este același lucru cu a nu seta deloc `SMTP_HOST`.
+- Valorile sunt validate la pornire. Dacă una lipsește sau este malformată, serverul se oprește și denumește variabila în jurnalele sale.
+- Variabilele booleene acceptă `true` sau `false`. `1`/`0`, `yes`/`no` și `on`/`off` funcționează și ele; orice altă valoare oprește
+  serverul.
+- Schimbările intră în vigoare după o repornire. Cu Docker Compose, rulează `docker compose up -d` pentru a recrea containerul cu
+  noul mediu.
+
+<Note>
+  PDF-urile sunt randate de aplicația însăși, așa că nu există niciun serviciu de imprimare de configurat. Variabilele v4 și v5 timpurii
+  `PRINTER_*`, `BROWSERLESS_*` și `CHROME_*` nu mai sunt citite; le poți elimina.
+</Note>
+
+## Necesare
+
+| Variabilă       | Descriere                                                                                                                                                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`      | Adresa publică pe care oamenii o folosesc pentru a ajunge la instanța ta, de exemplu `https://resume.example.com`. Trebuie să înceapă cu `http://` sau `https://`. Folosită pentru redirecționări de autentificare, apeluri inverse OAuth, linkuri în e-mailuri, linkuri publice de CV, previzualizări sociale și URL-uri de încărcare. Cu o adresă `https://`, cookie-urile de sesiune sunt marcate sigure. |
+| `DATABASE_URL` | Șir de conexiune PostgreSQL: `postgresql://USER:PASSWORD@HOST:5432/DATABASE`. Trebuie să înceapă cu `postgres://` sau `postgresql://`. Codifică URL caracterele speciale din parolă. Adaugă opțiuni ale furnizorului precum `?sslmode=require` când baza ta de date le necesită. |
+| `AUTH_SECRET`  | Secret folosit pentru a semna sesiunile și a cripta datele de autentificare. Generează unul cu `openssl rand -hex 32`. În producție trebuie să aibă cel puțin 32 de caractere, iar valoarea de exemplu din `.env.example` oprește serverul la pornire.                                                                                                    |
+
+<Warning>
+  Păstrează `AUTH_SECRET` același pe viața instanței tale. Schimbarea lui deconectează pe toată lumea și face datele criptate
+  cu el ilizibile, inclusiv secretele autentificării cu doi factori și cheile care semnează tokenurile de acces API și MCP.
+</Warning>
+
+## Server
+
+| Variabilă          | Implicit                   | Descriere                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`            | `3000`                    | Portul pe care serverul de producție ascultă. Imaginea oficială îl setează la `3000`. Dacă îl schimbi, actualizează maparea portului și verificarea sănătății pentru a corespunde.                                                                                                                                                                                                                     |
+| `NODE_ENV`        | `production` în imagine | Când este `production`, serverul ascultă pe `PORT` și activează limitarea ratei. Lasă-l cum îl setează imaginea.                                                                                                                                                                                                                                                             |
+| `SERVER_PORT`     | `3001`                    | Portul pe care serverul ascultă când `NODE_ENV` nu este `production`, ceea ce este configurarea de dezvoltare locală. Ignorat de imagine.                                                                                                                                                                                                                                            |
+| `ROOT_RESUME_ID`  | nesetat                     | Arată un CV public la `/` în loc de pagina principală. Vezi [Arată un CV la adresa ta rădăcină](/ro/self-hosting/examples#arată-un-cv-la-adresa-ta-rădăcină).                                                                                                                                                                                                      |
+| `TRUSTED_PROXIES` | gol (nu are încredere în niciunul)        | Adrese IPv4/IPv6 sau CIDR-uri separate prin virgule ale proxy-urilor tale inverse. Serverul Node acceptă `X-Forwarded-For` doar de la un coleg de socket de încredere, parcurge lanțul de la dreapta la stânga prin salturi de încredere și folosește prima adresă de neîncredere pentru limitele bazate pe IP. Lanțurile malformate recurg la adresa socketului. Vezi [Încrederea în proxy-ul invers](#încrederea-în-proxy-ul-invers). |
+| `APP_REVISION`    | nesetat                     | SHA opțional complet de commit Git: exact 40 de caractere hexazecimale mici. `/api/health` îl raportează ca `revision` sau `null` când este nesetat. Construcțiile oficiale Docker își încorporează SHA-ul sursă; construcțiile personalizate pot folosi argumentul de construcție Docker sau seta variabila de execuție. Acestea sunt metadate de implementare, nu o verificare de sănătate sau o suprascriere de versiune.                            |
+
+### Încrederea în proxy-ul invers
+
+Fără `TRUSTED_PROXIES`, serverul Node ignoră anteturile IP redirecționate. Vizitatorii din spatele unui proxy împărtășesc apoi limitele sale
+bazate pe IP, inclusiv încercările de autentificare și parola CV-ului public. Setează această variabilă la adresa reală a proxy-ului
+așa cum este văzută de aplicație, nu domeniul tău public, adresele vizitatorilor sau fiecare rețea privată.
+
+```dotenv
+# Example only: a proxy with this fixed address on a private Docker network.
+TRUSTED_PROXIES="172.30.107.2"
+# Multiple proxy hops can use comma-separated addresses or narrow CIDRs:
+# TRUSTED_PROXIES="172.30.107.2,fd00:107::2/128"
+```
+
+Păstrează aplicația inaccesibilă de pe internetul public, cu excepția prin proxy-ul tău. Proxy-ul trebuie să înlocuiască anteturile redirecționate furnizate de client
+sau să adauge corect adresa reală a colegului. Nu folosi niciodată `0.0.0.0/0` sau `::/0`: un client și-ar putea furniza
+propria identitate și ocoli limitele de rată. Dacă alt proxy sau CDN este în față, configurează și acea limită de încredere și
+ai încredere doar în adresele intermediare pe care le controlezi. Vercel și Cloudflare folosesc adaptoarele lor de implementare pentru a rezolva
+adresa clientului; această variabilă configurează calea bazată pe socket Node. Cloudron furnizează adresa proxy-ului său când
+nicio valoare explicită nu este setată. Vezi [exemplele sigure de proxy Docker](/ro/self-hosting/examples#ce-are-nevoie-fiecare-proxy-invers).
+
+## Al doilea domeniu și domenii personalizate
+
+Ambele sunt oprite cu excepția cazului în care sunt setate. Linkul scurt al fiecărui cont, `/<username>`, deschide CV-ul pe care proprietarul său l-a marcat **CV principal** în Distribuie, cu sau fără ele.
+
+| Variabilă                        | Implicit | Descriere                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_ALIAS_URL`                 | nesetat   | Un al doilea domeniu, precum `https://rx.cv`, care servește aceleași pagini publice ca `APP_URL`: CV-uri, linkuri scurte, pagina principală. Autentificarea și editorul redirecționează la `APP_URL`, iar motoarele de căutare sunt îndreptate acolo. Când este setat, Distribuie copiază linkurile pe acest domeniu. Îndreaptă domeniul către acest server.                                 |
+| `CUSTOM_DOMAIN_TARGET`          | nesetat   | Gazda către care oamenii își îndreaptă înregistrarea CNAME a propriului domeniu, precum `domains.example.com`. Trebuie să se rezolve către acest server.                                                                                                                                                                                                         |
+| `CUSTOM_DOMAIN_PROVIDER_SECRET` | nesetat   | Cel puțin 32 de caractere. Furnizorul HTTP al Traefik îl trimite într-un antet `X-Provider-Secret` pentru a citi `/api/internal/traefik?service=<service>&entryPoint=<entry point>&certResolver=<resolver>`, care returnează un router, și astfel un certificat, pentru fiecare domeniu verificat. Domeniile personalizate au nevoie atât de aceasta, cât și de `CUSTOM_DOMAIN_TARGET`. |
+| `OLACV_API_KEY`                 | nesetat   | Un token API OlaCV. Cu `FLAG_OLACV_SUGGESTION`, Distribuie verifică ce nume `.cv` sunt libere înainte să sugereze unul. Serverul apelează `https://ola.cv/api/v1/domains/check` doar cu numele candidate ale contului; tokenul nu ajunge niciodată în browser.                                                                            |
+
+Pentru DNS, HTTPS, rutarea aliasului și endpointul furnizorului domeniului personalizat, vezi
+[Domenii de distribuire](/ro/self-hosting/sharing-domains). Setarea variabilelor de domeniu nu creează rute de proxy sau certificate.
+
+## Oglinda fonturilor
+
+| Variabilă            | Implicit | Descriere                                                                                                                                                                                                                                |
+| ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `FONT_MIRROR_URL`   | nesetat   | URL de bază HTTP(S) public pentru toate fonturile din catalog în clienții web/mobili curenți, PDF-urile serverului și paginile publice de CV. Fără credențiale, interogare sau fragment. Are prioritate față de `WEB_FONT_BASE_URL`; vezi [Oglindirea fonturilor](/ro/self-hosting/fonts). |
+| `WEB_FONT_BASE_URL` | nesetat   | URL de bază HTTP(S) absolut pentru cele cinci familii Computer Modern în timpul randării PDF pe server, de exemplu `https://fonts.example.com/cm`. Fără șir de interogare sau fragment. Nesetat sau gol păstrează URL-urile originale.                         |
+
+Pentru vechiul `WEB_FONT_BASE_URL`, păstrează căile din amonte `font/<family>/<file>.woff` sub URL-ul său de bază. Setează variabila înainte ca serverul să pornească;
+repornește sau reimplementează după schimbări. Nu este necesară nicio reconstrucție web pentru această setare pe server.
+
+<Warning>
+  `WEB_FONT_BASE_URL` singur nu este expus aplicației de browser Vite. Randarea PDF în browser și previzualizările selectorului de fonturi folosesc în continuare
+  URL-urile lor originale. Familiile găzduite de Google și fonturile de rezervă nu sunt rescrise, inclusiv în timpul randării
+  pe server. Această setare nu oferă încărcare de fonturi offline sau fără Google.
+</Warning>
+
+Vezi [Auto-găzduiește fonturile CV-ului](/ro/self-hosting/fonts) pentru așezarea resurselor, setările de implementare și verificare.
+
+## Baza de date
+
+| Variabilă                 | Implicit        | Descriere                                                                                                                                                                                                    |
+| ------------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_MIGRATION_URL` | `DATABASE_URL` | Șir de conexiune separat pentru migrările care rulează la pornire. Setează-l când `DATABASE_URL` trece printr-un punător în comun de conexiuni (precum PgBouncer sau endpointul pus în comun al unui furnizor) care nu poate rula migrări. |
+| `DATABASE_POOL_MAX`      | `10`           | Numărul maxim de conexiuni la baza de date pe care fiecare proces al serverului le deschide, de la `1` la `100`.                                                                                                                           |
+| `STRICT_SCHEMA_CHECK`    | `false`        | După migrări, serverul compară schema live cu ce așteaptă migrările. Implicit, o nepotrivire este înregistrată în jurnal și serverul continuă să pornească. Setează `true` pentru a refuza în schimb pornirea.                   |
+
+## Autentificare
+
+| Variabilă                      | Implicit                  | Descriere                                                                                                                                                                                            |
+| ----------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BETTER_AUTH_API_KEY`         | nesetat                    | Conectează instanța la serviciul panou Better Auth. Majoritatea instanțelor îl lasă gol.                                                                                                             |
+| `OPENAI_APPS_CHALLENGE_TOKEN` | nesetat                    | Token de verificare a domeniului din portalul pluginului OpenAI, servit ca text simplu la `/.well-known/openai-apps-challenge`. Necesar doar pentru a publica serverul MCP al instanței tale ca plugin ChatGPT sau Codex. |
+| `BETTER_AUTH_INTERNAL_URL`    | `http://127.0.0.1:$PORT` | Adresa pe care serverul o folosește pentru a ajunge la el însuși când verifică tokenurile de acces OAuth de la clienții API și MCP. Setează-l doar dacă serverul nu poate ajunge la el însuși pe `127.0.0.1` la `PORT`.                         |
+
+### Autentificare socială
+
+Fiecare furnizor apare pe pagina de autentificare odată ce ambele sale variabile sunt setate. Vezi [Autentificare unică](/ro/self-hosting/sso)
+pentru URL-uri de apel invers și configurarea furnizorului.
+
+| Variabile                                      | Furnizor |
+| ---------------------------------------------- | -------- |
+| `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`       | Apple    |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | Google   |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`     | GitHub   |
+| `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn |
+
+Pentru Apple, folosește ID-ul tău de servicii ca `APPLE_CLIENT_ID` și un JWT semnat de secret al clientului ca `APPLE_CLIENT_SECRET`
+(nu cheia privată `.p8`). Înregistrează `APP_URL` urmat de `/api/auth/callback/apple` ca URL de întoarcere.
+Reînnoiește JWT-ul înainte să expire; Apple permite cel mult șase luni. Ambele variabile trebuie setate pentru a activa
+furnizorul și a avea încredere în originea apelului invers POST `https://appleid.apple.com` a Apple. Acest flux de browser nu are nevoie de
+un identificator de pachet al aplicației în Better Auth.
+
+### Linkuri ale aplicației native
+
+Fișierele de asociere sunt opționale. Lasă-le nesetate pentru a returna 404 de la endpointurile lor. Valorile sunt separate prin virgule;
+spațiile din jurul fiecărei valori sunt ignorate.
+
+| Variabilă                     | Descriere                                                                                                                                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MOBILE_IOS_APP_IDS`         | Identificatori de aplicație Apple, precum `ABCDE12345.me.rxresu` (`TEAMID.bundle.id`). Servește `/.well-known/apple-app-site-association` cu `applinks` și `webcredentials`.                    |
+| `MOBILE_ANDROID_PACKAGES`    | Nume de pachete Android, precum `me.rxresu`. Împreună cu amprentele de mai jos, servește `/.well-known/assetlinks.json`.                                                                      |
+| `MOBILE_ANDROID_CERT_SHA256` | Amprente de certificat SHA-256 separate prin două puncte (32 de perechi de octeți hexazecimali). Fiecare pachet listat are încredere în fiecare amprentă listată; include certificatul de semnare a aplicației Play pentru construcțiile Play. |
+
+Aplicația trebuie să-și configureze și domeniile asociate sau filtrele de intenție Android pentru gazda ta HTTPS. Linkurile acoperă
+`/auth/native-callback`, URL-urile publice de CV și `/builder/*`. `/auth/native-callback` oferă o rezervă când
+aplicația nu se deschide. Găzduirea singură a acestor fișiere nu verifică predarea dispozitivului.
+
+### Furnizor OAuth sau OpenID Connect personalizat
+
+Folosește-le pentru a te autentifica prin propriul furnizor de identitate, precum Authentik, Keycloak sau Authelia. Furnizorul este
+activat când ID-ul și secretul clientului sunt setate împreună cu fie un URL de descoperire, fie toate cele trei endpointuri manuale.
+URL-ul său de apel invers este `APP_URL` urmat de `/api/auth/callback/custom`.
+
+| Variabilă                  | Implicit                | Descriere                                                                                        |
+| ------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `OAUTH_PROVIDER_NAME`     | `Custom OAuth`         | Numele arătat pe butonul de autentificare.                                                                  |
+| `OAUTH_CLIENT_ID`         | nesetat                  | ID-ul clientului emis de furnizorul tău.                                                                 |
+| `OAUTH_CLIENT_SECRET`     | nesetat                  | Secretul clientului emis de furnizorul tău.                                                             |
+| `OAUTH_DISCOVERY_URL`     | nesetat                  | Adresa `.well-known/openid-configuration` a furnizorului. Preferată pentru furnizorii OpenID Connect. |
+| `OAUTH_AUTHORIZATION_URL` | nesetat                  | Endpoint de autorizare. Folosește-l cu următoarele două în loc de un URL de descoperire.                          |
+| `OAUTH_TOKEN_URL`         | nesetat                  | Endpoint de token.                                                                                    |
+| `OAUTH_USER_INFO_URL`     | nesetat                  | Endpoint de informații despre utilizator.                                                                                |
+| `OAUTH_SCOPES`            | `openid profile email` | Domenii separate prin spații de solicitat.                                                                 |
+
+## E-mail
+
+Agent4Jobs Resume trimite e-mail pentru verificarea contului, resetări ale parolei și schimbări de e-mail. Trimiterea se activează doar când
+`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` și `SMTP_FROM` sunt toate setate. Până atunci, e-mailurile nu sunt trimise. În producție,
+serverul înregistrează doar destinatarul și subiectul fiecărui e-mail, niciodată linkul său, pentru că linkul autentifică pe cineva. Așadar fără
+SMTP, resetarea parolei, verificarea e-mailului și schimbările de e-mail nu funcționează, iar cheile de acces (care au nevoie de un e-mail verificat)
+nu pot fi adăugate. Aplicația spune asta pe acele ecrane. În dezvoltare (`NODE_ENV` nu este `production`), întregul e-mail,
+inclusiv linkul, este imprimat în consola serverului. Fiecare e-mail iese în limba interfeței contului sau în engleză cât timp acea
+limbă nu are traducere pentru el.
+
+#### Recuperează un cont fără e-mail
+
+Dacă cineva este blocat pentru că și-a pierdut atât autentificatorul, cât și codurile de rezervă, poți opri
+verificarea în doi pași pentru contul său în baza de date, apoi îi poți cere să se autentifice cu parola și să o configureze
+din nou:
+
+```sql
+UPDATE "user" SET two_factor_enabled = false WHERE email = 'person@example.com';
+DELETE FROM two_factor WHERE user_id = (SELECT id FROM "user" WHERE email = 'person@example.com');
+-- Devices trusted for 30 days would otherwise skip the new second factor.
+DELETE FROM verification WHERE identifier LIKE 'trust-device-%' AND value = (SELECT id FROM "user" WHERE email = 'person@example.com');
+```
+
+O parolă uitată are nevoie de e-mailul de resetare, așa că configurează SMTP, chiar și temporar, pentru a-l trimite. Oamenii care se autentifică cu
+un cont social sau o cheie de acces pot adăuga o parolă în **Setări → Cont** fără una.
+
+| Variabilă      | Implicit | Descriere                                                                                                                                                                    |
+| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SMTP_HOST`   | nesetat   | Numele de gazdă al serverului SMTP.                                                                                                                                                          |
+| `SMTP_PORT`   | `587`   | Portul serverului SMTP.                                                                                                                                                              |
+| `SMTP_USER`   | nesetat   | Numele de utilizator SMTP.                                                                                                                                                                 |
+| `SMTP_PASS`   | nesetat   | Parola SMTP.                                                                                                                                                                 |
+| `SMTP_FROM`   | nesetat   | Adresa expeditorului, de exemplu `Agent4Jobs Resume <noreply@example.com>`.                                                                                                           |
+| `SMTP_SECURE` | `false` | `true` se conectează cu TLS de la început (de obicei portul `465`). `false` necesită o actualizare STARTTLS reușită și eșuează dacă serverul nu o acceptă (de obicei portul `587`). |
+
+## Stocare
+
+Încărcările precum fotografiile de profil, fișierele atașate candidaturilor și atașamentele Asistentului sunt stocate într-unul dintre trei
+backenduri.
+
+| Variabilă                         | Implicit                  | Descriere                                                                                                                                                                                                                 |
+| -------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `STORAGE_BACKEND`                | automat                | `local`, `s3`, `blob` sau `r2` (doar Workers). Când este nesetat: `r2` pe Cloudflare Workers; altfel `s3` dacă `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` și `S3_BUCKET` sunt toate setate, `blob` pe Vercel și `local` în altă parte.     |
+| `STORAGE_HEALTHCHECK_TIMEOUT_MS` | `5000`                   | Termenul total de verificare a stocării pentru `/api/health`, în milisecunde. Include ambele cereri S3 PUT și DELETE. Mărește-l pentru stocare mai lentă; setează timeoutul sondei tale externe mai mare decât această valoare.                             |
+| `LOCAL_STORAGE_PATH`             | `/app/data` în imagine | Folder pentru încărcări locale. Trebuie să fie o cale absolută. Într-o copie a sursei este implicit `data/` în depozit. Serverul verifică dacă este scriibil la pornire și refuză să pornească dacă nu este.                      |
+| `S3_ACCESS_KEY_ID`               | nesetat                    | Cheie de acces pentru S3 sau un serviciu compatibil S3.                                                                                                                                                                              |
+| `S3_SECRET_ACCESS_KEY`           | nesetat                    | Cheie secretă.                                                                                                                                                                                                                 |
+| `S3_BUCKET`                      | nesetat                    | Numele bucketului. Bucketul poate rămâne privat: aplicația citește obiectele cu propriile credențiale și le servește ea însăși.                                                                                                            |
+| `S3_REGION`                      | `us-east-1`              | Regiunea bucketului.                                                                                                                                                                                                              |
+| `S3_ENDPOINT`                    | AWS                      | Endpoint pentru servicii non-AWS, de exemplu `https://<account>.r2.cloudflarestorage.com` sau `http://seaweedfs:8333`.                                                                                                         |
+| `S3_FORCE_PATH_STYLE`            | `false`                  | `true` pentru adrese în stil cale (`https://endpoint/bucket`), de care MinIO și SeaweedFS au nevoie. `false` pentru adrese găzduite virtual (`https://bucket.endpoint`), folosite de AWS S3 și Cloudflare R2.                            |
+| `BLOB_READ_WRITE_TOKEN`          | nesetat                    | Token Blob Vercel. Pe Vercel este injectat când conectezi o stocare Blob.                                                                                                                                                  |
+| `BLOB_STORE_ID`                  | nesetat                    | ID-ul stocării Blob Vercel, când tokenul singur nu identifică stocarea.                                                                                                                                                     |
+| `DEPLOYMENT_NAMESPACE`           | `default`                | Prefix pentru cheile Redis și căile Blob, astfel încât mai multe instanțe să poată împărtăși o stocare Redis sau Blob fără să amestece datele. Doar litere, numere, `.`, `_` și `-`. Pe Vercel este `production` sau adresa ramurii pe previzualizări. |
+
+<Note>
+  Atașamentele Asistentului rămân private cu fiecare backend. Stocarea locală le scrie într-un spațiu de nume separat pe care rutele publice de
+  încărcare nu îl servesc niciodată. Încărcările generale de fișiere permit 10 MB; atașamentele Asistentului permit 25 MB per fișier.
+</Note>
+
+Comutarea backendurilor nu mută fișierele deja stocate. Copiază-le tu însuți înainte să comuți.
+
+## AI și Redis
+
+Pentru instrucțiuni de configurare și ghiduri oficiale ale furnizorilor, vezi [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai).
+
+Pentru a permite oamenilor să-și aducă propriile chei, setează `ENCRYPTION_SECRET`. Ei pot adăuga apoi furnizori în
+**Setări → AI**; vezi [Conectarea unui furnizor AI](/ro/guides/using-ai).
+
+Alternativ, configurează un furnizor partajat cu `AI_PROVIDER`, `AI_MODEL` și `AI_API_KEY` (cheia este opțională pentru
+serverele Ollama și compatibile OpenAI). Configurația serverului are prioritate față de furnizorii personali pentru fiecare funcție AI,
+inclusiv Asistentul. Setările arată că AI este activat global și ascund controalele furnizorului personal; API-ul
+respinge și schimbările furnizorului personal. Furnizorii personali existenți rămân stocați și devin disponibili din nou dacă
+elimini configurația serverului. Credențialele partajate rămân în mediu și nu necesită `ENCRYPTION_SECRET`.
+
+| Variabilă                   | Implicit          | Descriere                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ENCRYPTION_SECRET`        | nesetat            | Criptează cheile personale AI și de acces web. Cel puțin 32 de caractere; generează unul cu `openssl rand -hex 32` și păstrează-l diferit de `AUTH_SECRET`. O valoare mai scurtă oprește serverul la pornire. Necesar pentru salvarea cheilor personale.                                                                                                                            |
+| `AI_PROVIDER`              | nesetat            | Identificator de furnizor partajat, precum `openai`, `anthropic`, `gemini`, `ollama`, `openai-compatible` sau `openai-responses-compatible`. Folosește aceiași furnizori ca setările furnizorului personal.                                                                                                                                                                 |
+| `AI_MODEL`                 | nesetat            | Numele modelului partajat, precum `gpt-5-mini`. Necesar cu `AI_PROVIDER`.                                                                                                                                                                                                                                                                                           |
+| `AI_API_KEY`               | nesetat            | Cheia furnizorului partajat. Necesară cu `AI_PROVIDER`, cu excepția serverelor Ollama și compatibile OpenAI. Nu este returnată niciodată în browser.                                                                                                                                                                                                                               |
+| `AI_BASE_URL`              | implicitul furnizorului | Endpoint opțional al furnizorului partajat; necesar pentru `openai-compatible` și `openai-responses-compatible`. Endpointurile locale sau private au nevoie de `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`.                                                                                                                                                                                    |
+| `REDIS_URL`                | nesetat            | Șir de conexiune Redis, `redis://` sau `rediss://`. Opțional.                                                                                                                                                                                                                                                                                                   |
+| `AI_TEST_TIMEOUT_MS`       | `30000`          | Cât așteaptă **Salvează și testează** ca un furnizor să răspundă, în milisecunde. Ridică-l pentru modelele locale care se încarcă lent la prima utilizare.                                                                                                                                                                                                                            |
+| `AI_REQUEST_TIMEOUT_MS`    | `300000`         | Cât așteaptă o singură acțiune AI (importarea unui CV, revizuirea, îmbunătățirea, citirea unui anunț, verificarea potrivirii cu jobul) un furnizor, în milisecunde. Pregătirea unei candidaturi împărtășește o astfel de limită între toți pașii săi. Ridică-l pentru modele locale lente.                                                                                                         |
+| `AI_AGENT_STEP_TIMEOUT_MS` | `120000`         | Cât poate rula un singur pas de model al Asistentului, în milisecunde. Ridică-l pentru inferență locală lentă; este independent de `AI_REQUEST_TIMEOUT_MS`. Limitat la `300000`: Node oprește așteptarea unui furnizor care nu trimite nimic timp de cinci minute. Un proxy invers trebuie să aștepte cel puțin atât pentru datele transmise (exemplul nginx folosește `proxy_read_timeout 300s`). |
+| `AI_AGENT_RUN_TIMEOUT_MS`  | `240000`         | Cât poate rula un întreg răspuns al Asistentului, în milisecunde. Trebuie să fie cel puțin timeoutul pasului sau serverul nu pornește. Ridică-l când răspunsurile continuă să atingă mesajul „Time limit reached”. Limitat la `600000` auto-găzduit și `240000` pe Vercel.                                                                                                        |
+
+<Warning>
+  Schimbarea `ENCRYPTION_SECRET` face fiecare cheie AI și de acces web salvată ilizibilă. Oamenii trebuie apoi să-și introducă cheile
+  din nou.
+</Warning>
+
+Redis este opțional pe un singur server. Fără el, totul funcționează, cu aceste limite:
+
+- Un răspuns al Asistentului care este întrerupt de o reîncărcare a paginii nu poate fi reluat.
+- Limitele de rată, **Oprește** pe un răspuns al Asistentului în execuție și verificarea care numără fiecare vizualizare publică de CV o dată pe oră
+  sunt păstrate în memoria unui proces al serverului.
+- Actualizările live ale CV-ului recurg la PostgreSQL `LISTEN`/`NOTIFY`, împărtășind o singură conexiune per proces al serverului
+  între toate abonamentele active.
+
+Setează `REDIS_URL` când rulezi mai mult de un proces al serverului sau când dorești ca răspunsurile să supraviețuiască unei reîncărcări. Când Redis este
+configurat, [endpointul de sănătate](/ro/self-hosting/docker#verifică-endpointul-de-sănătate) îl verifică și pe el.
+
+Pentru autentificarea doar cu parolă (`redis-server --requirepass`), lasă numele de utilizator gol —
+`redis://:<password>@<host>` — sau folosește utilizatorul ACL încorporat, `redis://default:<password>@<host>`. Un nume de utilizator denumit
+funcționează doar când serverul are un utilizator ACL potrivit; altfel Redis răspunde `WRONGPASS invalid username-password
+pair`. Utilizatorii ACL fără parolă (`nopass`) păstrează o parolă explicit goală: `redis://<user>:@<host>`.
+
+Furnizorii AI salvați și conversațiile Asistentului sunt păstrate în PostgreSQL, așa că rămân disponibile fără Redis.
+
+## Programarea carierei
+
+| Variabilă      | Implicit | Descriere                                                                                                                                                                                                                                                                          |
+| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `CRON_SECRET` | nesetat   | Autentifică `GET` și `POST /api/career/run` cu `Authorization: Bearer <secret>`. Cel puțin 16 caractere; generează-l cu `openssl rand -hex 32`. Necesar pentru Vercel Cron sau un programator HTTP extern. Node.js/Docker și Cloudflare programează intern fără acest token. |
+
+Fără `CRON_SECRET`, rulătorul HTTP returnează `404`; un token purtător invalid returnează `401`. Pe Vercel, setează secretul în mediul de producție și reimplementează, astfel încât Vercel Cron să-l poată furniza. Utilizatorii trebuie în continuare să opteze pentru fiecare program. Vezi [Programarea carierei](/ro/contributing/career-platform#operează-munca-programată) pentru sincronizarea și verificarea implementării și [Auto-găzduire pe Vercel](/ro/self-hosting/vercel#munca-de-carieră-programată) pentru configurarea sa.
+
+## Acces web
+
+Cititorul încorporat este activ fără credențiale. Căutarea și citirea îmbunătățită folosesc o conexiune opțională:
+Firecrawl, Tavily sau Exa. Oamenii pot selecta un furnizor și salva o cheie personală în **Setări → AI →
+Acces web** când `ENCRYPTION_SECRET` este configurat. Conexiunile personale folosesc endpointurile oficiale cloud.
+
+Pentru un serviciu partajat, setează `WEB_ACCESS_PROVIDER` și `WEB_ACCESS_API_KEY`. Doar Firecrawl acceptă un
+`WEB_ACCESS_API_URL` personalizat, inclusiv un serviciu auto-găzduit fără cheie. Configurația serverului are prioritate, setările spun
+**Furnizat de server**, iar schimbările personale sunt respinse. Conexiunile personale stocate devin disponibile din nou
+când configurația partajată este eliminată. Conexiunile partajate nu necesită `ENCRYPTION_SECRET`.
+
+Configurația generică explicită câștigă în fața variabilelor vechi Firecrawl. Configurația generică incompletă, o cheie lipsă
+pentru Tavily/Exa sau un URL personalizat pentru acei furnizori oprește pornirea, în loc să aleagă silențios altă conexiune.
+
+| Variabilă                 | Implicit         | Descriere                                                                                                                                                                                              |
+| ------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEB_ACCESS_PROVIDER`    | nesetat           | Un furnizor selectat: `firecrawl`, `tavily` sau `exa`.                                                                                                                                                   |
+| `WEB_ACCESS_API_KEY`     | nesetat           | Cheia furnizorului partajat. Necesară cu excepția Firecrawl cu un URL personalizat explicit.                                                                                                                          |
+| `WEB_ACCESS_API_URL`     | Firecrawl Cloud | URL de bază Firecrawl opțional fără `/v2`, de exemplu `http://localhost:3102`. URL-urile private de serviciu sunt controlate de operator. Tavily și Exa folosesc întotdeauna endpointurile lor oficiale.                               |
+| `WEB_SEARCH_SEARXNG_URL` | nesetat           | URL de bază SearXNG opțional fără `/search`, de exemplu `http://searxng:8080`. Trimite fiecare căutare web acolo în loc de conexiunea web; citirea este neschimbată. URL-urile private de serviciu sunt controlate de operator. |
+
+`WEB_SEARCH_SEARXNG_URL` este independent de variabilele `WEB_ACCESS_*`, așa că conexiunile partajate și personale continuă să
+funcționeze lângă el. Când este setat, căutarea în Candidaturi, descoperirea rolurilor și căutarea web a asistentului merg la acea instanță SearXNG
+pentru fiecare utilizator, cu sau fără o conexiune web, iar instanța trebuie să listeze `json` în `search.formats`.
+Fiecare dintre țările de căutare ale unui utilizator este o cerere SearXNG, folosind limba și țara sa probabilă, precum `en-AU`,
+`ja-JP` sau `pt-BR`. Aceasta se aplică căutării anunțurilor, căutării asistentului, descoperirii în fundal și testului de conexiune,
+independent de limba interfeței. Citirea folosește în continuare conexiunea web, apoi cititorul încorporat, așa că site-urile care blochează preluările simple au nevoie în continuare de Firecrawl, Tavily sau Exa. Cu el setat, **Testează conexiunea** testează
+căutarea împotriva SearXNG și citirea împotriva conexiunii. Vezi
+[Caută direct din Agent4Jobs Resume](/ro/self-hosting/job-search-and-ai#caută-direct-din-agent4jobs-resume).
+
+Conexiunile activează căutarea după cuvinte-cheie în Candidaturi și instrumentele web ale asistentului. Importul URL folosește cititorul selectat, apoi
+recurge la cititorul încorporat la eșecuri recuperabile. Salvarea textului lipit și pregătirea manuală funcționează fără
+credențiale de acces web sau AI. Căutarea returnează până la cinci linkuri; alegerea unui rezultat nu creează o candidatură
+până când utilizatorul o verifică și o salvează.
+
+**Testează conexiunea** verifică căutarea și citirea îmbunătățită independent, fără rezerva cititorului. Randarea setărilor
+nu apelează servicii externe. Eșecurile de cotă și autentificare lasă fluxurile manuale disponibile.
+
+Vezi [Căutare de joburi și AI](/ro/self-hosting/job-search-and-ai) pentru configurarea conexiunii, implementarea Firecrawl, căutarea SearXNG opțională
+și îndrumarea pentru copii de siguranță. URL-urile paginilor publice rămân protejate împotriva destinațiilor private, redirecționărilor
+și legării DNS. Un cititor de la distanță trebuie să impună și el intern aceste protecții. Interogările de căutare și URL-urile selectate
+merg la serviciul ales; datele CV-ului și cheile AI nu.
+
+## Indicatori de funcție
+
+Toți indicatorii sunt implicit `false`.
+
+| Variabilă                               | Când este setat la `true`                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FLAG_DISABLE_SIGNUPS`                 | Niciun cont nou nu poate fi creat, prin e-mail, prin autentificare socială sau ca oaspete. Conturile existente continuă să funcționeze. Creează mai întâi propriul cont.                                                                                                                                                                                                                |
+| `FLAG_DISABLE_EMAIL_AUTH`              | Oprește autentificarea și înregistrarea cu e-mail și parolă, împreună cu parola uitată și resetarea parolei. Oamenii se autentifică doar cu furnizori sociali sau OAuth personalizați, așa că configurează mai întâi cel puțin unul.                                                                                                                                                             |
+| `FLAG_ENABLE_GUEST_LOGIN`              | Arată **Continuă ca oaspete** pe pagina de autentificare, astfel încât oamenii să poată construi și descărca un CV fără cont. Un oaspete care se înregistrează sau se autentifică mai târziu își păstrează CV-urile, scrisorile de intenție și candidaturile. Munca oaspetelui este pierdută dacă se deconectează mai întâi. Nu are efect cât timp `FLAG_DISABLE_SIGNUPS` este `true`.                                              |
+| `FLAG_DISABLE_IMAGE_PROCESSING`        | Stochează fotografiile încărcate așa cum sunt. În mod normal, fotografiile sunt redimensionate pentru a se potrivi în 800 × 800 de pixeli și salvate ca JPEG. Util pe hardware cu putere redusă, precum un Raspberry Pi.                                                                                                                                                                                    |
+| `FLAG_DISABLE_API_RATE_LIMIT`          | Oprește limitarea ratei API și autentificării, inclusiv autentificarea, înregistrarea, OAuth, cererile făcute cu chei API, exportul PDF și cererile AI. Destinat instalărilor de test.                                                                                                                                                                             |
+| `FLAG_ALLOW_UNSAFE_AI_BASE_URL`        | Permite furnizorilor AI să folosească adrese `http://` și adrese de rețea private sau locale, precum un server Ollama pe rețeaua ta. Fără el, URL-ul de bază al unui furnizor trebuie să fie `https://` public.                                                                                                                                                                 |
+| `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI` | Permite clienților MCP și OAuth care se înregistrează singuri să folosească orice adresă de redirecționare, inclusiv gazde private. Implicit, o redirecționare trebuie să meargă la adresa propriei tale instanțe, o adresă loopback `http://` (`localhost`, `127.0.0.1`, `::1`), o adresă publică `https://` sau schema proprie a unei aplicații desktop, precum `cursor://anysphere.cursor-mcp/oauth/callback`. |
+| `FLAG_OLACV_SUGGESTION`                | Sugerează înregistrarea unui domeniu `.cv` făcut din numele de utilizator sau numele contului la OlaCV oamenilor care nu au conectat un domeniu personalizat. Are nevoie ca domeniile personalizate să fie activate. Cu `OLACV_API_KEY`, doar un nume pe care OlaCV îl raportează ca liber și nu premium este sugerat, cu prețul său.                                                                              |
+
+<Warning>
+  Activează cei doi indicatori `FLAG_ALLOW_UNSAFE_*` doar pe o instanță în care ai încredere în fiecare utilizator. Pe o instanță partajată, un
+  URL de bază AI nesigur permite utilizatorilor să facă serverul tău să apeleze adrese interne de rețea, iar un URI de redirecționare nesigur poate fi folosit
+  pentru phishing sau pentru a fura tokenuri de acces.
+</Warning>
+
+## Aliasuri de implementare
+
+Pe Vercel (când `VERCEL=1`), serverul completează unele variabile din cele pe care integrările Vercel le injectează. O valoare
+pe care o setezi tu însuți câștigă întotdeauna.
+
+| Variabilă                 | Completat din                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| `APP_URL`                | `https://` plus `VERCEL_PROJECT_PRODUCTION_URL` în producție sau `VERCEL_URL` pe previzualizări |
+| `DATABASE_URL`           | `POSTGRES_URL`                                                                             |
+| `DATABASE_MIGRATION_URL` | `DATABASE_URL_UNPOOLED`, apoi `POSTGRES_URL_NON_POOLING`                                   |
+| `REDIS_URL`              | `KV_URL`                                                                                   |
+| `STORAGE_BACKEND`        | `blob`, cu excepția cazului în care credențialele S3 sunt setate                                                      |
+| `DEPLOYMENT_NAMESPACE`   | `production` sau `VERCEL_BRANCH_URL` pe previzualizări                                           |
+
+Construcțiile Vercel citesc și `ALLOW_PREVIEW_MIGRATIONS`: construcțiile de previzualizare refuză să ruleze migrări cu excepția cazului în care este `true`, astfel încât o
+previzualizare să nu poată schimba accidental baza ta de date de producție. Vezi [Auto-găzduire pe Vercel](/ro/self-hosting/vercel).
+
+## Doar dezvoltare și instrumente
+
+Acestea apar în `.env.example`, dar nu sunt folosite de un server în execuție:
+
+| Variabilă                                                                                      | Folosit de                                                                                                         |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `GOOGLE_CLOUD_API_KEY`                                                                        | Scriptul care regenerează lista de fonturi.                                                                      |
+| `CROWDIN_PROJECT_ID`, `CROWDIN_API_TOKEN`                                                     | Instrumente de sincronizare a traducerilor.                                                                                       |
+| `COVER_LETTER_TEST_DATABASE_URL`, `OAUTH_TEST_DATABASE_URL`, `INTEGRATIONS_TEST_DATABASE_URL` | Suite de teste care au nevoie de o bază de date de unică folosință. Testele credențialelor de integrare creează și elimină o schemă izolată. |
+
+Vezi [Configurarea pentru dezvoltare](/ro/contributing/development) pentru lucrul la cod.
+
+## Pagini conexe
+
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): o configurare completă cu PostgreSQL.
+- [Exemple de implementare](/ro/self-hosting/examples): proxy-uri inverse, stocare S3, Redis și AI local.
+- [Autentificare unică](/ro/self-hosting/sso): configurarea furnizorului pentru variabilele de autentificare.
+
+## Cloudflare Workers
+
+Setează `CLOUDFLARE=1` în Wrangler. Mediul de execuție folosește R2 nativ (`STORAGE_BACKEND=r2`), dezactivează procesarea nativă a imaginilor și primește conexiunea sa PostgreSQL prin legătura `HYPERDRIVE`. Păstrează `REDIS_URL` nesetat; Durable Objects SQLite oferă limite partajate, actualizări live și anulare. Vezi [Auto-găzduire pe Cloudflare](/ro/self-hosting/cloudflare) pentru legăturile, secretele, migrările și diferențele de mediu de execuție necesare.

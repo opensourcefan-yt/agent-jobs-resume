@@ -1,0 +1,148 @@
+---
+title: "Contribuirea traducerilor"
+description: "Ajută la traducerea aplicațiilor web și native: urmează glosarul, păstrează substituenții, revizuiește cataloagele și contribuie cu schimbări într-o cerere de extragere."
+---
+
+Agent4Jobs Resume este disponibil în peste 50 de limbi. Dacă vorbești o limbă alta decât engleza, poți ajuta oamenii să-și construiască CV-ul în ea revizuind traducerile interfeței. Aplicațiile web și nativă au cataloage separate, cu formulări partajate reutilizate acolo unde mesajele se potrivesc.
+
+## Cum ajung traducerile în aplicație
+
+1. Dezvoltatorii scriu șirurile interfeței în engleză. Extracția actualizează cataloagele sursă la `apps/web/locales/en-US.po` și `apps/mobile/locales/en-US.po`.
+2. Contribuitorii completează și revizuiesc cataloagele `.po` țintă. Extracția nativă copiază și traducerile web potrivite în intrările native goale; traducerile native existente rămân intacte.
+3. O cerere de extragere poartă cataloagele revizuite și orice fișiere de traducere PDF schimbate. Depozitul nu mai are un flux de lucru automat de sincronizare Crowdin: schimbările de pe Crowdin au nevoie de un întreținător care să le importe înainte de a ajunge în aplicație.
+4. Traducerile îmbinate sunt livrate cu o versiune ulterioară sau o actualizare mobilă compatibilă. O sugestie Crowdin sau o schimbare de catalog îmbinată singură nu înseamnă că aplicația implementată s-a actualizat.
+
+Aceleași traduceri etichetează și titlurile implicite ale secțiunilor în PDF-urile descărcate, precum „Experiență” și „Educație”, și cuvântul „Prezent” în intervalele de date.
+
+## Citește mai întâi glosarul
+
+Cea mai mare parte a interfeței este făcută din etichete scurte, autonome, precum `Board`, `Resume` sau `Check`. Fără o propoziție în jurul lor, este ușor să alegi sensul greșit. De exemplu, **Resume** este întotdeauna documentul, niciodată verbul „a relua”.
+
+[Glosarul](https://github.com/reactive-resume/reactive-resume/blob/main/GLOSSARY.md) explică ce înseamnă fiecare termen recurent în Agent4Jobs Resume, listează sensurile greșite pe care le-au folosit traducerile anterioare și numește termenii care rămân în engleză: numele produsului, numele tehnologiilor precum PDF, DOCX, JSON, API și MCP, numele furnizorilor AI și numele șabloanelor precum Azurill și Pikachu. Citește intrarea pentru un termen înainte de a-l traduce.
+
+## Sugerează traduceri pe Crowdin
+
+[Proiectul Agent4Jobs Resume pe Crowdin](https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales) rămâne legat din depozit. Înainte de a lucra acolo, coordonează-te cu un întreținător despre importarea schimbărilor tale: fostul flux de lucru automat de încărcare/descărcare nu mai este prezent. Pentru o contribuție care poate fi revizuită direct în depozit, folosește [Actualizarea cataloagelor într-un checkout](#actualizarea-cataloagelor-într-un-checkout).
+
+<Steps>
+  <Step title="Creează un cont Crowdin">
+    Înregistrează-te la [crowdin.com](https://crowdin.com/) cu e-mailul tău sau un cont existent precum GitHub sau Google. [Ghidul pentru traducători](https://support.crowdin.com/for-translators/) al Crowdin explică elementele de bază.
+  </Step>
+
+    <Step title="Alătură-te proiectului">
+      Deschide [proiectul Agent4Jobs Resume](https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales) și selectează **Join**.
+    </Step>
+
+    <Step title="Alege-ți limba">
+      Selectează-ți limba pe panoul proiectului pentru a vedea cât este deja tradus.
+    </Step>
+
+    <Step title="Tradu șirurile">
+      Deschide fișierul pentru a porni editorul Crowdin. Sursa engleză este pe o parte și traducerea ta pe cealaltă. Folosește memoria de traducere și sugestiile automate ca punct de pornire și votează pentru traducerile existente cu care ești de acord. Crowdin îți salvează munca pe parcurs.
+    </Step>
+
+</Steps>
+
+Dacă un șir este neclar, lasă un comentariu pe el în Crowdin. Poți căuta și codul sursă pentru textul englez pentru a vedea unde apare.
+
+## Ghiduri de traducere
+
+### Păstrează substituenții neschimbați
+
+Cuvintele din acolade sunt completate de aplicație. Păstrează-le exact cum sunt, dar mută-le oriunde are nevoie gramatica ta. De exemplu:
+
+```
+English: “{name}” moved to Trash
+German:  „{name}“ in den Papierkorb verschoben
+```
+
+Substituenții numerotați precum `{0}` vin adesea cu o notă în Crowdin, precum `placeholder {0}: application.role`, care îți spune ce este valoarea.
+
+### Păstrează etichetele numerotate în jurul acelorași cuvinte
+
+Etichetele precum `<0>` și `</0>` marchează textul care primește un link sau o evidențiere. Păstrează fiecare pereche și învelește cuvintele care poartă același sens în limba ta. De exemplu:
+
+```
+English: Have a resume already? <0>Import it</0>
+French:  Vous avez déjà un CV ? <0>Importez-le</0>
+```
+
+### Tradu fiecare formă de plural
+
+Unele șiruri se schimbă cu un număr. Folosesc acest tipar:
+
+```
+{0, plural, one {# application ready to import} other {# applications ready to import}}
+```
+
+Tradu textul din interiorul fiecărui set de acolade, păstrează `#` unde merge numărul și nu traduce cuvintele-cheie `plural`, `one` și `other`. Crowdin arată categoriile de plural de care are nevoie limba ta.
+
+### Fii consecvent
+
+- Alege un ton formal sau informal în funcție de ce este normal pentru software în limba ta și folosește-l peste tot. Butoanele și etichetele scurte evită adresarea către cititor acolo unde limba ta permite: germana folosește infinitivul („Lebenslauf vorbereiten”, nu „Bereiten Sie …” sau „Schreibe …”), rusa imperativul perfectiv sau infinitivul („Добавить”).
+- Acolo unde limba ta numește în mod normal acest document CV, folosește CV.
+- Reutilizează același cuvânt pentru un termen peste tot. Glosarul listează termenii care contează cel mai mult.
+
+## Cere o limbă nouă
+
+Verifică mai întâi localele configurate în `apps/web/lingui.config.ts` și `packages/utils/src/locale.ts`. Dacă limba ta nu este listată:
+
+1. Deschide o problemă nouă pe [GitHub](https://github.com/reactive-resume/reactive-resume/issues/new/choose).
+2. Intituleaz-o „Add [language name] translation”.
+3. Include numele limbii și codul său de locale, precum `ja-JP` pentru japoneză.
+
+Odată ce un întreținător adaugă configurația localei și îi extrage cataloagele, poți contribui cu traduceri pentru ambele aplicații. `zu-ZA` este rezervat pentru pseudo-localea generată folosită în testare; nu este un catalog de traducere zulu.
+
+## Actualizarea cataloagelor într-un checkout
+
+Această secțiune este pentru dezvoltatorii care lucrează în depozit.
+
+După ce adaugi sau schimbi șiruri vizibile utilizatorului cu macrouri Lingui, extrage cataloagele din rădăcina depozitului:
+
+```bash
+pnpm lingui:extract
+```
+
+Asta actualizează `apps/web/locales/*.po`, apoi `apps/mobile/locales/*.po`, însămânțează mesajele native goale din traducerile web potrivite și regenerează traducerile PDF. Extrage înainte de a construi sau de a rula un build de producție: pachetele de producție elimină textul sursă englez, așa că un mesaj lipsă din cataloage își arată ID-ul brut de mesaj. CI rulează `pnpm lingui:check` și eșuează când cataloagele oricărei aplicații diferă de ce ar scrie extracția.
+
+Completează traducerile active goale în cataloagele țintă afectate și revizuiește orice formulare schimbată. Dacă actualizezi traducerile web după extracția nativă, rulează din nou `pnpm exec vp exec --filter mobile -- node scripts/seed-locales.mjs` pentru a le copia în intrările native goale potrivite. Nu înlocuiește traducerile native existente, așa că revizuiește-le separat când formularea trebuie să se schimbe.
+
+Verifică că ambele cataloage conțin traduceri înainte de rezervă:
+
+```bash
+pnpm exec vp exec --filter web -- lingui check missing --mode catalog
+pnpm exec vp exec --filter mobile -- lingui check missing --mode catalog
+```
+
+O compilare reușită sau o rezervă engleză nu dovedește că un catalog țintă este complet. Urmează regulile de substituenți și plural de mai sus când rezolvi mesajele lipsă.
+
+Înainte de a deschide o cerere de extragere, compară-ți cataloagele cu ramura principală:
+
+```bash
+pnpm locales:diff
+```
+
+Eșuează când o traducere a fost golită sau când o traducere nouă sau schimbată elimină sau redenumește un substituent, un argument de plural sau o etichetă numerotată precum `<0>…</0>`. Listează și traducerile schimbate pentru revizuire și numără mesajele noi netraduse și eliminate. Treci `--base <ref>` pentru a compara cu o ramură alta decât `origin/main`. CI rulează aceeași verificare pe cererile de extragere care schimbă cataloagele.
+
+Apoi regenerează traducerile PDF:
+
+```bash
+pnpm pdf:translations
+```
+
+Asta produce două fișiere din cataloagele web:
+
+- `packages/pdf/src/section-title-catalog.json`: titluri implicite ale secțiunilor pentru PDF-uri.
+- `packages/schema/src/resume/present-labels.json`: cuvântul tradus pentru „Prezent” în intervalele de date.
+
+`pnpm check` și `pnpm build` le regenerează și ele. Confirmă fișierele generate împreună cu schimbările de catalog. Editează fișierele `.po`, niciodată JSON-ul; un test în `tooling/locales` eșuează când cele două se îndepărtează.
+
+Actualizează cataloagele sursă engleze extrăgând mesaje din cod, în loc să editezi textul extras manual. Cataloagele țintă pot fi editate și revizuite în depozit. Include atât schimbările de catalog web, cât și pe cele native acolo unde apare aceeași formulare vizibilă utilizatorului; nu înlocui traduceri neaferente.
+
+Pentru a adăuga o locale nouă, un întreținător îi adaugă codul la `locales` în `apps/web/lingui.config.ts`, la `localeSchema` în `packages/utils/src/locale.ts` și la `localeMap` în `apps/web/src/libs/locale.ts`, apoi extrage ambele aplicații. Configurația nativă își citește lista de locale din `localeSchema`.
+
+## Pagini aferente
+
+- [Schimbarea aspectului și a limbii](/ro/guides/changing-appearance-and-language): schimbă limba aplicației.
+- [Configurarea dezvoltării](/ro/contributing/development): rulează Agent4Jobs Resume local.
+- [Documentele pentru traducători Crowdin](https://support.crowdin.com/for-translators/): cum funcționează editorul Crowdin.

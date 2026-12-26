@@ -1,0 +1,164 @@
+---
+title: "Importarea candidaturilor din CSV"
+description: "Mutați candidaturile la locuri de muncă dintr-o foaie de calcul în Agent4Jobs Resume cu importul CSV, verificați cum sunt potrivite coloanele și exportați candidaturile înapoi în CSV."
+---
+
+Importați fișiere CSV în aplicația web sau mobilă nativă. Pentru a exporta lista candidaturilor în CSV, folosiți aplicația web.
+
+Dacă v-ați urmărit căutarea unui loc de muncă într-o foaie de calcul, o puteți aduce în **Candidaturi** dintr-o dată. Salvați foaia ca CSV, lipiți-o sau încărcați-o, verificați cum au fost potrivite coloanele și importați. Puteți exporta și candidaturile în CSV în orice moment.
+
+## Importați candidaturi
+
+<Steps>
+  <Step title="Deschideți Importați din CSV">
+    În **Candidaturi**, selectați **Mai multe** lângă **Salvați locul de muncă**, apoi **Importați CSV…**. Dacă nu aveți încă nicio candidatură,
+    selectați **Importați din CSV** pe pagina goală. În aplicația nativă, selectați **Importați din CSV** (pictograma de încărcare a fișierului)
+    în titlul Candidaturi; este disponibilă în Listă, Panou, Calendar și Analize.
+  </Step>
+  <Step title="Adăugați rândurile dumneavoastră">
+    Selectați **Încărcați .csv** pentru a alege un fișier sau lipiți rânduri în **Date CSV**. Primul rând trebuie să fie titlurile coloanelor.
+    Selectați **Folosiți exemplu** pentru a vedea un exemplu.
+  </Step>
+  <Step title="Verificați potrivirile coloanelor">
+    Sub **Coloane**, fiecare titlu din fișierul dumneavoastră indică câmpul în care merge. Agent4Jobs Resume potrivește automat
+    titlurile obișnuite. Schimbați orice potrivire cu meniul ei sau alegeți **Lăsați afară** pentru a sări o coloană. Odată ce rândurile sunt
+    încărcate, potrivirile coloanelor și rezumatul importului apar înaintea editorului compact **Date CSV** în ambele aplicații.
+  </Step>
+  <Step title="Revizuiți rezumatul">
+    Rezumatul spune câte candidaturi sunt pregătite de importat și câte rânduri sau contacte vor fi sărite. Valorile invalide de
+    etapă, dată a candidaturii, dată a etapei sau sursă a anunțului sunt enumerate pe rând; corectați-le sau alegeți Lăsați afară pentru
+    acea coloană înainte de import.
+  </Step>
+  <Step title="Importați">Selectați **Importați *n* candidaturi**. Ele sunt adăugate imediat la Candidaturile dumneavoastră.</Step>
+</Steps>
+
+<Frame caption="Revizuiți maparea coloanelor înainte de import">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-review.png"
+    alt="Revizuire CSV cu potriviri Companie, Rol, Etapă, Bandă și Categoria benzii deasupra editorului de date CSV"
+  />
+</Frame>
+
+<Frame caption="Revizuiți rezumatul pregătit înainte de import">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-ready.png"
+    alt="Revizuire CSV cu două candidaturi fictive pregătite de importat și alegeri pentru etapele Sesiune de programare în pereche și Revizuirea portofoliului"
+  />
+</Frame>
+
+<Frame caption="Corectați avertismentele CSV înainte de import">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-validation.png"
+    alt="Avertisment de revizuire CSV pentru un rând fictiv cu o etapă neacceptată și o dată invalidă a etapei"
+  />
+</Frame>
+
+## Pregătiți foaia de calcul
+
+Fiecare rând devine o candidatură. Doar **Companie** și **Rol** sunt obligatorii; rândurile cărora le lipsește oricare sunt sărite. Selectați **Descărcați-le** în rezumat pentru a obține rândurile sărite ca fișier CSV, corectați-le și importați-le din nou.
+
+Acestea sunt câmpurile la care puteți potrivi coloane, cu titlurile care se potrivesc automat (majusculele și spațiile suplimentare nu contează):
+
+| Câmp                                                                                        | Titluri potrivite automat                                              | Note                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Companie**                                                                                | Company, Employer, Organization                                        | Obligatoriu.                                                                                                                                                                                                                                                                                                                                                  |
+| **Rol**                                                                                     | Role, Title, Position, Job Title                                       | Obligatoriu.                                                                                                                                                                                                                                                                                                                                                  |
+| **Etapă**                                                                                   | Stage, Status                                                          | Una dintre `saved`, `applied`, `screening`, `interview`, `offer` sau `closed`. Și numele altor urmăritoare sunt citite: Wishlist ca Salvat, Phone Screen ca Triere, Interviewing ca Interviu; Rejected, Ghosted și Withdrawn ca Închis cu acel rezultat. Alte valori nevide blochează importul până la corectare sau lăsare afară. Rândurile fără etapă se importă ca **Salvat**. |
+| **Rezultat**                                                                                | Closed Reason                                                          | Pentru o candidatură închisă: `accepted`, `not-selected`, `withdrew`, `accepted-other` sau `no-response`. Ignorat pentru alte etape.                                                                                                                                                                                                                          |
+| **Data candidaturii**                                                                       | Applied Date, Application Date, Date Applied, Applied On               | Data la care ați trimis candidatura: `YYYY-MM-DD`, `10/15/2026`, `15/10/2026` sau `15.10.2026` (datele cu bară oblică ale unei coloane sunt zi-întâi când una dintre ele poate fi doar așa). Păstrată separat de data etapei ei curente. Datele invalide blochează importul.                                                                                   |
+| **Data etapei**                                                                             | Stage Date, Stage Entered At                                           | Data la care candidatura a intrat în etapa ei curentă, în aceleași formate. Nu poate fi înaintea datei candidaturii. Gol înseamnă necunoscut; pentru Aplicat, o dată a candidaturii furnizată datează și acea etapă. Datele necunoscute nu pornesc un ceas de așteptare sau un memento fără răspuns.                                                               |
+| **Locație**                                                                                 | Location                                                               |                                                                                                                                                                                                                                                                                                                                                               |
+| **Salariu**                                                                                 | Salary, Salary Range, Compensation                                     |                                                                                                                                                                                                                                                                                                                                                               |
+| **Sursă**                                                                                   | Source                                                                 | Apare în graficul surselor din Analize.                                                                                                                                                                                                                                                                                                                       |
+| **Link**                                                                                    | URL, Link, Job URL, Job Posting                                        | Adresa anunțului locului de muncă.                                                                                                                                                                                                                                                                                                                            |
+| **Note**                                                                                    | Notes, Note                                                            |                                                                                                                                                                                                                                                                                                                                                               |
+| **Etichete**                                                                                | Tags                                                                   | Separați etichetele cu virgule, punct și virgulă sau bare verticale, cum ar fi `remote;unity`.                                                                                                                                                                                                                                                                |
+| **Numele contactului**, **Rolul contactului**, **Eticheta contactului**, **E-mailul contactului**, **Telefonul contactului** | Contact Name, Contact Role, Contact Type, Contact Email, Contact Phone | Un contact pe rând.                                                                                                                                                                                                                                                                                                                                           |
+| **Arhivat (o închide)**                                                                     | Archived                                                               | Pentru fișierele exportate din versiuni mai vechi: `true` importă candidatura ca închisă.                                                                                                                                                                                                                                                                     |
+
+Un contact are nevoie de un nume, iar e-mailul lui trebuie să fie o adresă validă. Dacă nu, rezumatul îl numără ca sărit, iar candidatura se importă fără el.
+
+Iată un exemplu mic:
+
+```csv
+Company,Role,Stage,Application Date,Stage Date,Location,Source,Tags,Contact Name,Contact Email
+Orchard Lane Games,Gameplay Programmer,applied,2026-09-02,2026-09-02,Remote,LinkedIn,remote;unity,Nadia Brooks,nadia@orchardlane.example
+Silverpine Interactive,AI Programmer,screening,2026-08-24,2026-08-28,Stockholm,Referral,ai,,
+```
+
+O etapă importată fără dată apare ca **Importat · _etapă_** și **Neînregistrat** în Activitate pe web și mobil. O dată cunoscută a candidaturii rămâne în istoric ca **Aplicat**. Editați intrarea importată când îi cunoașteți data reală; Analizele folosesc apoi acea dată pentru momentul răspunsului.
+
+<Frame caption="Data trimiterii este păstrată, în timp ce data Ofertei rămâne necunoscută">
+  <img
+    src="/images/guides/career/imported-unknown-stage-date.png"
+    alt="Activitate pentru o candidatură fictivă care arată Importat · Ofertă cu Neînregistrat și Mutat la Aplicat pe 30 sep."
+  />
+</Frame>
+
+## Importați fișiere mari
+
+Până la 500 de candidaturi se importă o dată. Dacă fișierul dumneavoastră are mai multe, rezumatul spune câte au fost lăsate afară. Împărțiți fișierul și importați restul separat.
+
+<Tip>
+  După import, folosiți casetele vizualizării Listă pentru a eticheta, muta sau închide multe candidaturi dintr-odată. Consultați [Urmărirea
+  candidaturilor la locuri de muncă](/ro/guides/tracking-job-applications#acționarea-asupra-mai-multor-candidaturi-deodată).
+</Tip>
+
+## Exportați candidaturile în CSV
+
+Deschideți aplicația web pentru aceste comenzi de export.
+
+<Steps>
+  <Step title="Deschideți Exportați în CSV">Selectați **Mai multe**, apoi **Exportați CSV…**.</Step>
+  <Step title="Alegeți ce să exportați">
+    Sub **Candidaturi de exportat**, alegeți **Filtre curente** pentru a exporta candidaturile care corespund căutării dumneavoastră și setării **Arătați
+    închisele**. Candidaturile închise sunt incluse doar când **Arătați candidaturile închise** este activat. Alegeți **Toate
+    candidaturile (inclusiv închisele)** pentru a include fiecare candidatură, indiferent de acele setări.
+  </Step>
+  <Step title="Limitați după dată, dacă doriți">
+    Stabiliți **Data candidaturii de la** și **Data candidaturii până la** pentru a exporta doar candidaturile din acea perioadă. Lăsați-le
+    goale pentru a include fiecare dată. Candidaturile cu date de trimitere necunoscute sunt incluse doar când ambele limite de dată sunt
+    goale.
+  </Step>
+  <Step title="Descărcați">Verificați numărul de candidaturi de exportat, apoi selectați **Descărcați CSV**.</Step>
+</Steps>
+
+<Frame caption="Alegeți ce rânduri de candidaturi să exportați">
+  <img
+    src="/images/guides/importing-applications-from-csv/export-applications-sheet.webp"
+    alt="Dialogul Exportați candidaturile, cu opțiuni de filtru și interval de date și o acțiune de export"
+  />
+</Frame>
+
+Fișierul este numit `applications-YYYY-MM-DD.csv` și se deschide în orice aplicație de foaie de calcul. Are aceste coloane: Company, Role, Stage, Lane, Lane Category, Lane Closed Reason, Stage Date, Application Date, Location, Salary, Source, URL, Job Description, Posting Source, Tags, Contacts, Notes, Closed Reason, Stage History, Timeline, Created At și Updated At.
+
+Valorile necunoscute **Stage Date** și **Application Date** rămân goale în exporturi; istoricul etapelor etichetează datele necunoscute ca **dată neînregistrată**.
+
+**Job Description** conține textul salvat al anunțului. **Posting Source** conține metadatele sursei lui ca JSON, cum ar fi cum și când a fost recuperat și dacă a fost trunchiat, când sunt disponibile. Exportul include și contactele, notele și cronologia dumneavoastră, așa că tratați fișierul descărcat ca date private de candidatură și verificați-l înainte de distribuire.
+
+**Stage** este întotdeauna una dintre etapele standard, astfel încât alte foi de calcul și versiuni mai vechi o pot citi. **Lane** este numele propriei dumneavoastră etape, **Lane Category** ce contează ea, iar **Lane Closed Reason** rezultatul ei presetat, dacă există.
+
+Puteți importa din nou un fișier exportat; majoritatea coloanelor se potrivesc automat. Când un fișier numește etape (o coloană **Lane**), lista **Etape** întreabă unde merge fiecare: una dintre etapele dumneavoastră care contează la fel sau **Adăugați „_nume_” ca etapă nouă**. Numele potrivite sunt sugerate, dar nimic nu se importă până când fiecare etapă are o alegere, astfel încât nicio candidatură să nu ajungă în tăcere în etapa greșită. O etapă care contrazice valoarea **Stage** a rândului este enumerată ca invalidă. Pe un server fără etape personalizate, numele nu sunt păstrate, iar rândurile se importă cu etapa lor standard. Pentru a descărca totul din contul dumneavoastră, inclusiv documentele, consultați [Exportarea datelor dumneavoastră](/ro/guides/exporting-your-data).
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Unele rânduri au fost sărite">
+    Fiecare rând are nevoie de o companie și un rol. Verificați dacă acele coloane sunt potrivite sub **Coloane**, apoi completați
+    valorile lipsă. **Descărcați-le** vă oferă rândurile sărite.
+  </Accordion>
+  <Accordion title="O coloană nu a fost recunoscută">
+    Alegeți câmpul corect din meniul coloanei sub **Coloane** sau redenumiți titlul din fișierul dumneavoastră la unul din
+    tabelul de mai sus.
+  </Accordion>
+  <Accordion title="O etapă sau o dată nu s-a importat">
+    Folosiți una dintre valorile de etapă enumerate mai sus și o dată într-unul dintre formatele de mai sus, cum ar fi `2026-09-02`. Eroarea
+    numește rândul de corectat. Puteți alege **Lăsați afară** pentru o coloană când doriți în mod intenționat valoarea ei implicită în schimb.
+  </Accordion>
+  <Accordion title="Etichetele nu s-au împărțit corect">
+    Separați etichetele cu virgule, punct și virgulă sau bare verticale. Dacă folosiți virgule, puneți întreaga celulă între ghilimele duble, cum ar fi
+    `"remote,unity"`, astfel încât virgulele să nu fie citite ca noi coloane.
+  </Accordion>
+</AccordionGroup>
+
+Și clienții MCP pot importa candidaturi. Consultați [Gestionarea candidaturilor cu MCP](/ro/guides/managing-applications-with-mcp).

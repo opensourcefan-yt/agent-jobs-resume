@@ -1,0 +1,151 @@
+---
+title: "Domenii de distribuire"
+description: "Servește paginile publice de CV pe un domeniu alias, activează domeniile proprii ale utilizatorilor cu verificare DNS și HTTPS și depanează distribuirea după o actualizare."
+---
+
+Folosește acest ghid când operezi un server Agent4Jobs Resume și dorești o adresă publică mai scurtă sau dorești ca utilizatorii să-și conecteze
+propriile domenii. Linkurile publice obișnuite de CV funcționează doar cu `APP_URL`. Setările de domeniu sunt opționale.
+
+## Alege ce adresă ai nevoie
+
+| Adresă                                                      | Scop                                       | Ce servește                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| `APP_URL`, precum `https://resume.example.com`              | Adresa principală a aplicației tale                 | Autentificare, editor, pagini publice și API                                           |
+| `APP_ALIAS_URL`, precum `https://cv.example.com`            | O adresă mai scurtă pentru toată lumea              | Aceleași pagini publice; autentificarea și editorul redirecționează la `APP_URL`                 |
+| Domeniul verificat al unui utilizator, precum `https://jane.example.net` | Site-ul personal de CV al unui cont            | CV-ul principal al acelui cont la `/`                                            |
+| `ROOT_RESUME_ID`                                             | Transformă pagina principală a instanței tale într-un CV | CV-ul public selectat la `/`, în timp ce aplicația își păstrează rutele obișnuite |
+
+Un alias nu mută conturi și nu creează altă bază de date. Un domeniu personalizat nu găzduiește editorul. Alege
+`ROOT_RESUME_ID` pentru o instanță personală care are nevoie doar de propria pagină principală; vezi
+[Arată un CV la adresa ta rădăcină](/ro/self-hosting/examples#arată-un-cv-la-adresa-ta-rădăcină).
+
+## Adaugă un domeniu alias
+
+1. Îndreaptă DNS-ul domeniului alias către același server ca domeniul tău principal.
+2. Configurează proxy-ul tău invers să accepte ambele nume de gazdă, să le trimită pe amândouă la Agent4Jobs Resume și să ofere certificate HTTPS valide
+   pentru amândouă. Păstrează numele de gazdă primit, astfel încât aplicația să le poată distinge.
+3. Adaugă aliasul la mediul aplicației și recreează sau reimplementează aplicația:
+
+   ```dotenv
+   APP_URL=https://resume.example.com
+   APP_ALIAS_URL=https://cv.example.com
+   ```
+
+4. Deschide un CV publicat la `https://cv.example.com/<username>/<slug>`. Ar trebui să arate aceeași pagină ca adresa principală.
+   Deschide `/auth/login` pe alias; ar trebui să redirecționeze la domeniul tău principal.
+
+Modul **Distribuie** copiază aliasul când este configurat. Paginile publice, pagina principală și paginile de marketing rămân disponibile
+pe ambele domenii. Metadatele canonice îndreaptă motoarele de căutare către `APP_URL`, cu excepția cazului în care un CV principal are propriul său
+domeniu personalizat verificat. Păstrează `APP_URL` ca origine de autentificare; cookie-urile, cheile de acces și apelurile inverse OAuth aparțin acolo.
+
+## Activează domeniile personalizate ale utilizatorilor
+
+### Înainte să începi
+
+- Controlează un nume de gazdă DNS public precum `domains.example.com`, care îndreaptă către serverul tău. Aceasta este ținta CNAME
+  pe care utilizatorii o vor vedea; nu este ea însăși domeniul personalizat al unui utilizator.
+- Ai un proxy invers capabil să ruteze nume de gazdă verificate și să emită un certificat pentru fiecare. Aplicația furnizează
+  configurația routerului pentru furnizorul HTTP al Traefik; variabilele de mediu singure nu configurează DNS sau TLS.
+- Pornește de la o implementare HTTPS funcțională, precum [exemplul Traefik](/ro/self-hosting/examples#traefik), cu un serviciu
+  backend denumit, punct de intrare HTTPS și rezolvator de certificate.
+
+### Setează mediul aplicației
+
+```dotenv
+CUSTOM_DOMAIN_TARGET=domains.example.com
+CUSTOM_DOMAIN_PROVIDER_SECRET=<a-generated-secret-of-at-least-32-characters>
+```
+
+Folosește un nume de gazdă pentru `CUSTOM_DOMAIN_TARGET`, fără schemă, cale sau port. Generează secretul furnizorului în managerul tău de
+secrete, treci-l atât aplicației, cât și proxy-ului și recreează aplicația. Ambele variabile trebuie setate înainte ca
+controalele domeniului personalizat să devină disponibile pe web și mobil. Păstrează secretul în afara URL-urilor, configurației publice și jurnalelor.
+
+### Conectează proxy-ul invers
+
+Configurează furnizorul HTTP al Traefik să interogheze endpointul aplicației, trecând propriile nume ale implementării tale:
+
+```text
+GET /api/internal/traefik?service=reactive-resume%40docker&entryPoint=websecure&certResolver=letsencrypt
+X-Provider-Secret: <the-same-provider-secret>
+```
+
+Exemplul se referă la serviciul `reactive-resume` din furnizorul Docker. Înlocuiește serviciul, punctul de intrare și
+rezolvatorul cu numele tale reale. Folosește un URL de aplicație accesibil de pe proxy și setează antetul în configurația furnizorului.
+Endpointul returnează doar routere; serviciul backend, punctul de intrare, rezolvatorul de certificate și
+redirecționarea HTTP-la-HTTPS trebuie să existe deja în configurația proxy-ului tău.
+
+O cerere autentificată returnează JSON cu `http.routers`. Înainte ca orice utilizator să verifice un domeniu, o hartă goală a routerelor
+este așteptată. Credențialele furnizorului lipsă sau incorecte returnează `404`. Numele invalide de implementare returnează `400`.
+Permite proxy-ului să ajungă la endpoint, păstrându-i credențialele private. Continuă să urmezi
+[configurația proxy-ului de încredere](/ro/self-hosting/environment-variables) a implementării tale pentru gestionarea IP-ului clientului.
+
+### Verifică un domeniu de la un capăt la altul
+
+1. Publică un CV de test și activează **CV principal** în **Distribuie**.
+2. Sub **Domeniul tău**, introdu un domeniu pe care îl controlezi și selectează **Conectează**.
+3. La furnizorul DNS al domeniului, adaugă înregistrarea TXT exactă de proprietate arătată în Distribuie, plus înregistrarea sa de rutare:
+
+   | Înregistrare | Nume                                                    | Valoare                                                   |
+   | ------ | ------------------------------------------------------- | ------------------------------------------------------- |
+   | CNAME  | Subdomeniul ales, precum `resume.jane.example.net` | `CUSTOM_DOMAIN_TARGET` al tău                             |
+   | TXT    | `_rx-verify.resume.jane.example.net`                    | Valoarea specifică contului `rx-verify=…` arătată în Distribuie |
+
+   Pentru un domeniu rădăcină, folosește înregistrări A și/sau AAAA în loc de CNAME. Fiecare adresă returnată pentru domeniul personalizat trebuie să
+   fie printre adresele curente ale numelui de gazdă țintă. Păstrează și înregistrarea TXT. Dacă un serviciu DNS proxy-ează înregistrarea
+   și ascunde adresele țintă, folosește înregistrări doar-DNS pentru această verificare.
+
+4. Selectează **Verifică DNS**. Așteaptă propagarea DNS și încearcă din nou dacă înregistrările nu sunt încă vizibile.
+5. După verificare, permite cache-ului de nume de gazdă al aplicației (până la un minut), următoarei interogări a furnizorului proxy-ului tău și emiterii certificatului
+   să se încheie. Deschide `https://<custom-domain>/` dintr-un browser deconectat.
+6. Verifică dacă CV-ul principal apare, parola și setările sale de contact se aplică și descărcările sale PDF urmează
+   **Vizitatorii pot descărca PDF-ul**. Verifică HTTPS separat: verificarea DNS reușită nu dovedește că un certificat
+   a fost emis.
+
+Fiecare cont stochează un domeniu. Verificarea dovedește proprietatea folosind înregistrarea TXT și rutarea folosind CNAME sau
+adrese. Un domeniu verificat se poate muta la alt cont doar după ce acel cont furnizează propria sa dovadă DNS validă.
+Căile altele decât `/`, rutele publice PDF și faviconurile redirecționează la aplicația principală, cu excepția `/robots.txt`.
+
+### Păstrează domeniile funcționale
+
+Lasă înregistrările TXT de proprietate și de rutare la locul lor. Interogarea furnizorului declanșează reverificări în fundal pentru domeniile verificate
+neverificate în decurs de o zi. După ce DNS-ul unui domeniu eșuează verificarea continuu timp de șapte zile, verificarea sa
+și routerul sunt eliminate. Restaurarea DNS și alegerea **Verifică DNS** îl reconectează. Fără interogarea furnizorului, acele
+reverificări în fundal nu rulează.
+
+Oprirea linkului public al unui CV păstrează domeniul conectat, dar arată o pagină indisponibilă. Schimbarea CV-ului principal
+mută pagina principală a domeniului la acel CV. Eliminarea domeniului în Distribuie elimină conexiunea; adresele publice normale
+de CV continuă să funcționeze. Un nume de gazdă poate rămâne în cache-ul aplicației până la un minut.
+
+## Actualizează o instalare existentă
+
+v6.0.7 adaugă un tabel `custom_domain` și coloanele de CV `show_in_search_engines`, `hide_contact_details` și `is_primary`.
+Fă o copie de siguranță a bazei tale de date, apoi pornește noul server, astfel încât migrările de pornire să ruleze. Implementează backendul înainte de
+actualizările mobile care folosesc noile controale de distribuire.
+
+CV-urile existente își păstrează starea publică/privată și setările de descărcare. Indexarea în căutare și ascunderea contactului sunt implicit
+oprite și niciun CV nu devine principal automat. Adresele publice existente rămân valide, inclusiv adresele mai vechi
+mai lungi de 64 de caractere. Adresele noi sau schimbate folosesc litere mici și numere separate prin
+liniuțe simple, până la 64 de caractere. O adresă redenumită redirecționează timp de 30 de zile.
+
+Nu sunt necesare variabile noi de domeniu dacă continui să folosești adresa ta principală. Linkurile publice existente arată acum pagini HTML responsive
+de CV; PDF-ul public rămâne o descărcare separată. Verifică regulile proxy-ului tău, astfel încât atât căile CV-ului, cât și
+cererile lor `/api/resumes/…` să ajungă la aplicație. Dacă întreții un client API, vezi
+[comportamentul API de distribuire](/ro/guides/using-the-api#setări-publice-de-partajare).
+
+## Depanează
+
+| Simptom                                   | Verifică                                                                                                                                                    |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Domeniul tău** lipsește                | Setează ambele variabile ale domeniului personalizat și repornește aplicația.                                                                                                    |
+| **Verifică DNS** spune că înregistrările nu sunt vizibile | Verifică numele/valoarea TXT exactă, ținta CNAME sau toate adresele A/AAAA și propagarea DNS. Păstrează rutarea doar-DNS unde un proxy ascunde acele înregistrări. |
+| Domeniul este conectat, dar HTTPS eșuează       | Verifică răspunsul furnizorului HTTP, numele serviciului, interogarea, rezolvatorul de certificate și accesibilitatea provocării certificatului.                                  |
+| Domeniul deschide o pagină indisponibilă          | Publică un CV și fă-l principal; verifică și dacă este în Coș.                                                                                 |
+| Aliasul deschide site-ul greșit                | Rutează aliasul către același backend, păstrează-i numele de gazdă și emite-i certificatul.                                                                    |
+| Vizita proprietarului este numărată                    | Cookie-urile de autentificare aparțin originii principale; un alias sau domeniu personalizat poate vedea un vizitator anonim.                                                       |
+
+## Pagini conexe
+
+- [Distribuirea CV-ului tău ca pagină web](/ro/guides/sharing-your-resume-publicly): controalele de publicare și confidențialitate ale utilizatorului.
+- [Variabile de mediu](/ro/self-hosting/environment-variables): setări de domeniu și proxy.
+- [Exemple de implementare](/ro/self-hosting/examples): linii de bază HTTPS funcționale.
+- [Auto-găzduire cu Docker](/ro/self-hosting/docker): actualizări și copii de siguranță.

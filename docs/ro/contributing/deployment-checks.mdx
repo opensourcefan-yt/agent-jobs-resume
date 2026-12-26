@@ -1,0 +1,71 @@
+---
+title: "Verificări de implementare"
+description: "Cum verifică CI artefactul de build Vercel la fiecare cerere de extragere și cum să rulezi testul de fum al implementării pe o instalare Vercel sau Docker."
+---
+
+Agent4Jobs Resume este livrat ca imagine Docker și ca proiect Vercel. Fluxul de lucru **CI** (`.github/workflows/ci.yml`) include un build offline al artefactului Vercel care rulează la fiecare cerere de extragere și un test de fum live pe care îl pornești manual. Aceste joburi prind probleme care apar doar într-un build implementat. Poți rula același test de fum pe propria ta instalare.
+
+## Buildul artefactului
+
+Jobul `artifact` rulează la fiecare cerere de extragere, la fiecare push către `main` și la rulările manuale cu `live_smoke` oprit. Nu are nevoie de cont Vercel și de niciun secret, așa că cererile de extragere din fork-uri îl rulează în siguranță.
+
+Jobul:
+
+1. Pornește un serviciu PostgreSQL izolat.
+2. Scrie un `.vercel/project.json` local cu frameworkul `services`, apoi rulează `vercel build --prod --standalone` offline cu acreditări Blob substituent. Vercel împachetează dependențele în ieșirea Function; buildul aplică migrațiile bazei de date izolate.
+3. Verifică Function-ul serviciului `backend`:
+   - runtime-ul său este `nodejs26.x`, `maxDuration` este `300`, iar handlerul său este `apps/server/vercel.mjs`;
+   - o copie a Function-ului în afara checkout-ului se încarcă cu `--no-experimental-require-module`, așa cum face runtime-ul Vercel, astfel încât o dependență pe care buildul a lăsat-o afară face jobul să eșueze;
+   - copia respinge o cerere neautentificată de pregătire a încărcării cu `401` și servește pagina principală prerandată cu metadatele sale JSON-LD.
+
+### Când verificarea încărcării eșuează
+
+Dacă o nouă dependență de server rupe verificarea încărcării, adaug-o pe ea și propriile ei dependențe la `bundledInteropPackages` în `apps/server/vite.config.ts`. Dependențele CommonJS au nevoie de asta, deoarece constructorul de servicii Vercel lasă afară linkurile pnpm prin care se încarcă.
+
+## Testul de fum live
+
+Jobul `live-smoke` rulează doar când pornești **CI** manual (`workflow_dispatch`) cu `live_smoke` activat. Asta sare peste celelalte joburi CI. Folosește mediul GitHub `vercel-smoke` și rulează `tooling/deployment/smoke.mjs` pe instalarea de la `VERCEL_SMOKE_URL`.
+
+<Warning>
+  Îndreaptă testul de fum doar către o instalare de test dedicată. Înregistrează un cont nou, publică un CV și încarcă
+  fișiere, apoi șterge contul și tot ce este în el.
+</Warning>
+
+Scriptul verifică, în ordine:
+
+1. `/api/health` raportează `healthy`, iar `/`, `/auth/login`, `/robots.txt`, `/sitemap.xml` și `/.well-known/oauth-protected-resource` răspund. O resursă lipsă returnează `404`.
+2. O înregistrare prin e-mail creează o sesiune.
+3. Un CV creat din date exemplu poate fi citit înapoi și făcut public, iar pagina sa publică și PDF-ul public randat de server se încarcă.
+4. Un fișier de 10 MiB se încarcă, se descarcă intact și este șters. Pe Vercel încărcarea trece printr-o cerere pregătită, iar scriptul verifică că o cerere pregătită nu poate fi rejucată.
+5. Opțional, un atașament de asistent de 25 MiB se încarcă și este șters (vezi mai jos).
+6. Contul este șters, chiar dacă o verificare anterioară a eșuat.
+
+Instalarea trebuie să permită înregistrări și autentificare prin e-mail, așa că `FLAG_DISABLE_SIGNUPS` și `FLAG_DISABLE_EMAIL_AUTH` nu trebuie să fie `true`.
+
+### Verificarea atașamentului
+
+Pentru a include verificarea atașamentului de 25 MiB, configurează un furnizor de test compatibil OpenAI care răspunde unui test de conexiune pentru modelul `smoke-model`. Nu este nevoie de niciun model AI plătit; un înlocuitor determinist funcționează.
+
+| Nume                       | Tip     | Valoare                           |
+| -------------------------- | -------- | ------------------------------- |
+| `VERCEL_SMOKE_URL`         | Variabilă | Originea instalării de test |
+| `VERCEL_SMOKE_AI_BASE_URL` | Variabilă | URL-ul de bază al furnizorului de test   |
+| `VERCEL_SMOKE_AI_API_KEY`  | Secret   | Cheia API pentru furnizorul de test   |
+
+Instalarea are nevoie de `ENCRYPTION_SECRET` setat pentru a salva furnizorul. Un furnizor la o adresă privată sau `http://` are nevoie și de `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`, ceea ce este sigur doar pe o instalare de test izolată.
+
+## Rulează tu însuți testul de fum
+
+Scriptul are nevoie doar de Node.js 26 și de un checkout. Setează `SMOKE_URL` la originea instalării:
+
+```bash
+SMOKE_URL=http://localhost:3000 node tooling/deployment/smoke.mjs
+```
+
+Adaugă `SMOKE_AI_BASE_URL` și `SMOKE_AI_API_KEY` pentru a include verificarea atașamentului. Scriptul detectează platforma singur: pe Docker, endpoint-ul de pregătire returnează `404`, iar încărcările merg direct la server.
+
+## Pagini aferente
+
+- [Configurarea dezvoltării](/ro/contributing/development): rulează aplicația și suitele de teste local.
+- [Implementarea pe Vercel](/ro/self-hosting/vercel): configurează propria ta instalare Vercel.
+- [Găzduire autonomă cu Docker](/ro/self-hosting/docker): rulează imaginea de producție.

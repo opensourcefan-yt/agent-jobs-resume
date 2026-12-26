@@ -1,0 +1,174 @@
+---
+title: "Auto-găzduire pe Cloudflare"
+description: "Rulează Agent4Jobs Resume pe Workers cu Static Assets, stocare R2 privată, Durable Objects și PostgreSQL prin Hyperdrive."
+---
+
+Agent4Jobs Resume rulează pe **Cloudflare Workers**, cu aplicația web servită de **Workers Static Assets**, fișiere într-un bucket **R2** privat și coordonare partajată în **Durable Objects susținute de SQLite**. Exporturile PDF folosesc WebAssembly în interiorul Workers; nu este necesar niciun container, serviciu de browser, server Redis sau abonament Cloudflare Images.
+
+<Note>
+  Aceasta este prima etapă a mediului de execuție Cloudflare. Datele aplicației trăiesc în continuare în PostgreSQL, conectat prin
+  Hyperdrive. Hyperdrive pune în comun conexiunile la baza ta de date; nu găzduiește o bază de date PostgreSQL. D1 folosește SQLite și
+  nu este compatibil cu schema și tranzacțiile PostgreSQL curente. O bază de date găzduită complet pe Cloudflare și un
+  buton de implementare de la un capăt la altul necesită o migrare separată a bazei de date și un flux de aprovizionare.
+</Note>
+
+## Servicii și cost
+
+| Serviciu                 | Scop                                                                      | Controale de cost                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Workers + Static Assets | HTTP/API/MCP, metadate dinamice ale paginii, fișiere web statice                        | Resursele merg direct la serviciul de resurse Cloudflare. Doar cererile dinamice invocă aplicația.    |
+| R2 Standard             | Fotografii, fișiere ale candidaturilor, atașamente ale asistentului                       | Bucket privat; legătura nativă nu are nevoie de credențiale S3. Fără taxă de ieșire R2.                       |
+| Durable Objects SQLite  | Limite atomice de rată, actualizări live ale CV-ului, anularea și vitalitatea asistentului | Contoarele expiră. Actualizările live folosesc hibernarea WebSocket, fără interogare periodică a bazei de date.        |
+| Hyperdrive              | Punerea în comun a conexiunilor PostgreSQL                                                | Inclus cu Workers; dezactivează memorarea în cache a interogărilor pentru a păstra sesiunile și modificările curente.                   |
+| PostgreSQL              | Conturi, CV-uri, scrisori, candidaturi, istoricul asistentului                  | Folosește o bază de date existentă sau alege un furnizor cu o alocație potrivită pentru instalarea ta. |
+
+Această configurare necesită **Workers Paid**: hasharea parolelor și generarea PDF depășesc bugetul CPU de 10 ms al planului Free. Din octombrie 2026, Workers Paid începe de la **5 $/lună**, inclusiv 10 milioane de cereri dinamice și 30 de milioane de milisecunde CPU. Cererile de resurse statice sunt gratuite și nelimitate. Configurația înregistrată limitează CPU la 30 de secunde per cerere; timpul de așteptare în rețea este separat. Vezi [prețurile Workers](https://developers.cloudflare.com/workers/platform/pricing/) și [limitele](https://developers.cloudflare.com/workers/platform/limits/).
+
+R2 Standard include 10 GB-lună de stocare, 1 milion de operațiuni Clasa A și 10 milioane de operațiuni Clasa B pe lună. Folosește stocarea Standard pentru aceste fișiere mici, accesate frecvent; Infrequent Access adaugă taxe de recuperare și o durată minimă de stocare. Vezi [prețurile R2](https://developers.cloudflare.com/r2/pricing/).
+
+Punerea în comun Hyperdrive este inclusă în Workers Paid, fără taxă separată de interogare Hyperdrive. Furnizorul tău PostgreSQL facturează separat. [Prețurile Hyperdrive](https://developers.cloudflare.com/hyperdrive/platform/pricing/).
+
+Dacă baza ta de date PostgreSQL scalează la zero, evită sondele frecvente de timp de funcționare către `/api/health`: interoghează baza de date și poate ține calculul treaz.
+
+Cererile Durable Object, durata activă și stocarea SQLite au propriile alocații incluse și taxe de utilizare. WebSocket-urile inactive în hibernare evită taxele de durată activă, dar apelurile de limită de rată și bătăile de inimă ale asistentului contează în continuare ca operațiuni. Setează alerte de facturare și verifică [prețurile Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/). Abonamentul Workers de 5 $ este un cost de pornire, nu o factură totală garantată; costurile bazei de date, e-mailului și furnizorului AI sunt suplimentare.
+
+## Înainte să începi
+
+Ai nevoie de un cont Cloudflare cu Workers Paid și R2 activate, Node.js 26, versiunea pnpm fixată în câmpul `packageManager` din rădăcină și o bază de date PostgreSQL accesibilă de Hyperdrive. Păstrează TLS PostgreSQL activat. Rulează comenzile de mai jos din rădăcina depozitului.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm exec wrangler login
+```
+
+Generează **două** secrete independente și salvează-le într-un manager de parole:
+
+```bash
+openssl rand -hex 32
+openssl rand -hex 32
+```
+
+Păstrează `AUTH_SECRET` și `ENCRYPTION_SECRET` între implementări. Schimbarea lor invalidează sesiunile sau face credențialele AI salvate ilizibile.
+
+## Configurează resursele
+
+1. Creează un bucket R2 privat:
+
+   ```bash
+   pnpm exec wrangler r2 bucket create reactive-resume
+   ```
+
+   Lasă accesul public și `r2.dev` dezactivate. Aplicația expune ea însăși fotografiile publice de profil; alte încărcări necesită sesiunea contului proprietar.
+
+2. Creează o **configurație Hyperdrive** în panoul Cloudflare, folosind detaliile tale de conexiune PostgreSQL. Oprește **memorarea în cache a interogărilor**. Nu memora în cache interogările de autentificare, verificările de permisiuni sau modificările CV-ului. Dacă o creezi prin Wrangler, include `--caching-disabled`; [ghidul de configurare Hyperdrive](https://developers.cloudflare.com/hyperdrive/get-started/) descrie opțiunile de conexiune.
+
+3. Editează `wrangler.jsonc` din rădăcină:
+
+   - Înlocuiește `hyperdrive[0].id` cu zerouri cu ID-ul tău Hyperdrive.
+   - Setează `vars.APP_URL` la originea ta HTTPS finală, de exemplu `https://reactive-resume.<your-subdomain>.workers.dev` sau `https://resume.example.com`.
+   - Dacă ai ales alt nume de bucket, actualizează `r2_buckets[0].bucket_name`.
+   - Păstrează `CLOUDFLARE=1`, `STORAGE_BACKEND=r2` și `FLAG_DISABLE_IMAGE_PROCESSING=true`.
+   - Păstrează toți cei trei indicatori de compatibilitate. `global_fetch_strictly_public` protejează cititorii externi de imagini și pagini de accesul la rețeaua privată. La data de compatibilitate fixată, `fetch_redirect_error` permite cititorului de fonturi să respingă redirecționările de la o oglindă configurată.
+
+   Wrangler creează spațiul de nume Durable Object `Coordination` și migrarea sa SQLite la implementare. Nu este necesară nicio configurare manuală de tabel sau Redis.
+
+4. Stochează secretele folosind prompturile interactive ale Wrangler:
+
+   ```bash
+   pnpm exec wrangler secret put AUTH_SECRET
+   pnpm exec wrangler secret put ENCRYPTION_SECRET
+   ```
+
+<Warning>
+  Nu copia `.env.example` sau `.env.local` ale Docker în Cloudflare. Numele de gazdă ale containerelor și credențialele S3 selectează
+  serviciile greșite. Nu seta `DATABASE_URL` sau `REDIS_URL` pe Worker: conexiunea sa la baza de date vine din
+  legătura Hyperdrive, iar coordonarea sa vine din Durable Objects.
+</Warning>
+
+## Migrează și implementează
+
+Aplică migrările PostgreSQL ale depozitului de pe o mașină de încredere **înainte** de implementare. Setează `DATABASE_URL` în shell-ul tău sau managerul de secrete la șirul direct de conexiune al bazei de date, apoi rulează:
+
+```bash
+pnpm --filter @reactive-resume/db db:migrate
+```
+
+Această comandă de pachet citește `DATABASE_URL` direct. Comanda din rădăcină `pnpm db:migrate` încarcă `.env.local`, așa că folosește comanda de pachet de mai sus pentru a evita selectarea unei baze de date locale fără legătură. Nu înregistra niciodată șirul de conexiune. Fă o copie de siguranță a unei baze de date existente înainte de o actualizare.
+
+Construiește și inspectează implementarea fără să o publici:
+
+```bash
+pnpm check:cloudflare
+```
+
+Publică aplicația și resursele sale statice:
+
+```bash
+pnpm deploy:cloudflare
+```
+
+Aceste comenzi compilează aplicația web și Workerul în `apps/server/dist-cloudflare`. Wrangler încarcă Workerul, modulele WebAssembly pentru randarea PDF, subsetarea fonturilor și previzualizările de linkuri, fișierele de prompt și resursele statice. Migrările bazei de date rulează pe mașina ta, nu în timpul cererilor. Construcțiile și rulările uscate nu modifică baza de date.
+
+Pentru implementări Git prin **Workers Builds**, păstrează rădăcina depozitului ca rădăcină a proiectului. Folosește `pnpm build:cloudflare` ca comandă de construcție și `pnpm exec wrangler deploy` ca comandă de implementare. Configurează aceleași legături și secrete persistente; aplică migrările într-un pas de implementare de încredere înainte de publicare. Construcțiile de previzualizare au nevoie de resurse separate PostgreSQL, Hyperdrive, R2 și Durable Object.
+
+## Verifică instalarea
+
+1. Deschide `/api/health`. Baza de date și stocarea ar trebui să raporteze `healthy`, cu tipul de stocare `r2`.
+2. Creează un cont, creează un CV și reîmprospătează pagina pentru a verifica persistența.
+3. Încarcă o fotografie de profil. Distribuie CV-ul public și descarcă PDF-ul său.
+4. Deschide același CV în două file. O modificare ar trebui să invalideze datele celeilalte file.
+5. Opțional: adaugă credențiale SMTP și OAuth sau credențiale AI de server, folosind secrete Wrangler și [referința variabilelor de mediu](/ro/self-hosting/environment-variables). Reimplementează după schimbarea variabilelor simple.
+
+Pentru un domeniu personalizat, adaugă-l la Worker în Cloudflare și actualizează `APP_URL` și URL-urile tale de apel invers OAuth. Păstrează `DEPLOYMENT_NAMESPACE` neschimbat, astfel încât fișierele stocate să rămână disponibile.
+
+## Munca de carieră programată
+
+`wrangler.jsonc` din rădăcină include un declanșator Cron o dată pe minut. Implementarea îl înregistrează automat. Gestionarul `scheduled()` al Workerului rulează sarcinile de carieră scadente direct, folosind Hyperdrive, R2 și Durable Objects; nu este necesar niciun programator extern, Redis sau token de autentificare al rulătorului. Utilizatorii își activează explicit propriile programe. Schimbările declanșatorului pot dura până la 15 minute să se propage.
+
+Verifică un memento scadent după implementare și verifică starea evenimentului declanșatorului Cron. Ticăiturile minut cu minut interoghează PostgreSQL chiar și fără muncă scadentă și pot ține o bază de date trează. Vezi [programarea carierei](/ro/contributing/career-platform#operează-munca-programată) și [declanșatoarele Cron Cloudflare](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
+## Diferențe de mediu de execuție
+
+- Imaginile încărcate își păstrează formatul original. Workers nu rulează Sharp nativ, așa că redimensionarea/conversia automată pe server rămâne dezactivată. Încarcă fotografii PNG, JPEG sau WebP; aceste formate funcționează în exporturile PDF.
+- Răspunsurile asistentului se transmit live, iar anularea funcționează între instanțele Worker. Un flux în curs nu se poate reconecta după o reîncărcare în această configurare fără Redis; mesajele încheiate rămân în PostgreSQL.
+- Workers are o limită de memorie de 128 MB. CV-urile mari, imaginile mari sau mai multe randări PDF concurente pe server o pot depăși. Descărcările normale din browser randează în browser, reducând costul CPU al serverului. Monitorizează erorile CPU/memorie ale Workerului înainte să mărești limitele sau să servești o instalare publică mare.
+- Portul SMTP 25 este blocat de Cloudflare. Folosește un furnizor pe portul 465/587 sau alt port de trimitere acceptat. Fără SMTP, e-mailurile de verificare și resetare nu sunt trimise, iar linkurile lor nu sunt niciodată înregistrate în jurnal.
+- URL-urile de imagini și anunțuri de angajare din rețeaua privată sunt refuzate. Imaginile publice și redirecționările paginilor sunt verificate înainte de preluare. Furnizorii externi AI/de căutare configurați de operator necesită în continuare endpointuri publice accesibile.
+- Workerul nu rulează migrările PostgreSQL sau verificarea schemei la pornirea Node. Aplică migrările înainte de fiecare actualizare și verifică `/api/health` după implementare.
+
+## Dezvoltare locală și teste rapide
+
+Construiește mai întâi:
+
+```bash
+pnpm build:cloudflare
+```
+
+Creează un `.dev.vars` ignorat, care conține secrete doar locale și originea locală a aplicației:
+
+```dotenv
+APP_URL=http://localhost:8787
+AUTH_SECRET=<local-random-secret>
+ENCRYPTION_SECRET=<different-local-secret-at-least-32-characters>
+```
+
+Îndreaptă emulatorul Hyperdrive către o bază de date PostgreSQL locală de unică folosință, deja migrată:
+
+```bash
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE='<local-postgresql-url>'
+pnpm dev:cloudflare
+```
+
+Scriptul de dezvoltare împiedică Wrangler să citească `.env`/`.env.local`; `.dev.vars` furnizează variabilele Workerului. Datele locale R2 și Durable Object rămân sub `.wrangler/` ignorat. Reconstruiește după schimbările sursei, apoi repornește Wrangler.
+
+Cu PostgreSQL local în execuție, testează Workerul **construit** și legăturile sale reale emulate:
+
+```bash
+pnpm test:cloudflare
+```
+
+Testul rapid creează, migrează și șterge o nouă bază de date de unică folosință. Acoperă autentificarea, mementourile cron native și protecția împotriva duplicatelor, tranzacțiile CV-ului, încărcările/controlul accesului R2, actualizările live, fotografiile în PDF-uri, cererile concurente de previzualizare a linkurilor și validarea cache-ului, transmiterea/anularea asistentului, contoarele atomice între evacuări și expirarea stării. Nu implementează niciodată de la distanță. URL-ul său implicit de administrator este PostgreSQL Compose de dezvoltare pe `localhost:5432`; folosește `CLOUDFLARE_TEST_DATABASE_ADMIN_URL` pentru a selecta altă conexiune de administrator de bază de date **locală**.
+
+## Copii de siguranță și actualizări
+
+Fă o copie de siguranță a PostgreSQL și R2 și păstrează ambele secrete separat. Reimplementează același Worker și legături după aplicarea migrărilor. Păstrează istoricul migrărilor Durable Object în `wrangler.jsonc`; nu elimina o etichetă aplicată. Revenirea codului nu revine schema PostgreSQL sau schimbările fișierelor. Mutarea de la Docker/Vercel nu copiază automat datele sau încărcările.

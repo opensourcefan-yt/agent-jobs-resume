@@ -1,0 +1,234 @@
+---
+title: "Migrarea de la v4"
+description: "Mută utilizatorii și CV-urile de la o instanță Agent4Jobs Resume v4 auto-găzduită la versiunea curentă, importând CV-urile unul câte unul sau cu scripturile de migrare."
+---
+
+Agent4Jobs Resume v4 folosea o schemă diferită a bazei de date, așa că nu poți actualiza o instalare v4 pe loc. În schimb, configurezi o instalare nouă lângă ea și îți copiezi utilizatorii și CV-urile. Această pagină acoperă acea mutare. Pentru a actualiza o instalare v5 existentă, vezi în schimb [Migrarea de la v5](/ro/self-hosting/upgrading-to-v6).
+
+<Warning>
+  Păstrează instanța ta v4 în execuție până când fiecare utilizator și CV este în noua instalare și ai verificat rezultatul.
+  Este rezerva ta dacă ceva merge greșit. Lucrează doar pe infrastructura și copiile de siguranță pe care ești autorizat să le operezi.
+</Warning>
+
+## Înainte să începi
+
+Ai nevoie de:
+
+- Instanța ta v4 în execuție și o copie de siguranță recentă a bazei sale de date PostgreSQL.
+- Acces la baza de date v4 (sursa) și la o bază de date PostgreSQL nouă, goală, pentru noua instalare (ținta).
+- Un plan pentru noua instalare. [Auto-găzduire cu Docker](/ro/self-hosting/docker) este alegerea obișnuită.
+
+## Alege o metodă
+
+| Metodă                                                  | Cea mai bună pentru               | Cum funcționează                                                                                     |
+| ------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| [Importă CV-urile unul câte unul](#importă-cv-urile-unul-câte-unul) | O mână de CV-uri   | Fiecare persoană își exportă CV-urile v4 ca JSON și le importă în noua instalare.         |
+| [Rulează scripturile de migrare](#rulează-scripturile-de-migrare) | Mulți utilizatori și CV-uri | Scripturile copiază utilizatorii, metodele de autentificare, CV-urile și statisticile direct din bază de date în bază de date. |
+
+## Importă CV-urile unul câte unul
+
+Versiunea curentă citește direct exporturile JSON v4 și le convertește.
+
+<Steps>
+  <Step title="Exportă din v4">În instanța ta v4, deschide fiecare CV și exportă-l ca JSON.</Step>
+  <Step title="Importă în noua instalare">
+    Autentifică-te în noua instalare (creează mai întâi un cont dacă este nevoie), selectează **Import** în Documente și alege
+    fișierul JSON. Agent4Jobs Resume recunoaște singur formatul v4. Vezi [Importarea CV-urilor](/ro/guides/importing-resumes)
+    pentru detalii.
+  </Step>
+  <Step title="Verifică și repetă">
+    Parcurge CV-ul importat, mai ales datele și layoutul, apoi repetă pentru următorul.
+  </Step>
+</Steps>
+
+## Rulează scripturile de migrare
+
+Scripturile trăiesc în depozit la eticheta `v5.0.20`, ultima versiune care le include. Au fost scrise împotriva schemei bazei de date a acelei versiuni, așa că creezi mai întâi baza de date țintă cu acea versiune, rulezi scripturile și abia apoi pornești versiunea curentă, care aduce datele înainte cu propriile sale migrări.
+
+<Warning>
+  Nu rula scripturile împotriva unei baze de date pe care o versiune mai nouă a configurat-o deja. Ele nu completează coloanele adăugate
+  mai târziu (precum `issuer` de autentificare adăugat în v5.2.8), așa că utilizatorii migrați ar putea eșua să se autentifice. Pornirea versiunii curente
+  după scripturi completează acele coloane.
+</Warning>
+
+### Pregătește scripturile
+
+Instalează `tsx` și un încărcător `.env` precum `dotenvx` pe mașina care rulează scripturile, apoi verifică eticheta:
+
+```bash
+npm install -g tsx @dotenvx/dotenvx
+git clone --depth=1 --branch v5.0.20 https://github.com/reactive-resume/reactive-resume.git reactive-resume-migration
+cd reactive-resume-migration
+pnpm install
+```
+
+Folosește această copie doar pentru a rula migrarea. Instalarea ta reală rulează versiunea curentă.
+
+Creează un fișier `.env` la rădăcina copiei:
+
+```bash .env
+# The NEW, empty database (target)
+DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume"
+
+# The OLD v4 database (source)
+PRODUCTION_DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume_v4"
+```
+
+<Warning>
+  Verifică de două ori ambele șiruri de conexiune. `DATABASE_URL` este noua țintă, iar `PRODUCTION_DATABASE_URL` este vechea sursă v4.
+  Inversarea lor poate distruge date. `PRODUCTION_DATABASE_URL` este folosit doar de aceste scripturi, niciodată de aplicație.
+</Warning>
+
+### Creează schema țintă
+
+Aplică migrările `v5.0.20` la baza de date țintă goală:
+
+```bash
+dotenvx run -- pnpm db:migrate
+```
+
+### Migrează utilizatorii
+
+```bash
+dotenvx run -- tsx scripts/migration/user.ts
+```
+
+Scriptul:
+
+- Citește utilizatorii v4 în loturi și creează utilizatori potriviți în țintă.
+- Copiază metodele de autentificare (e-mail și parolă, Google, GitHub, OAuth personalizat). Autentificarea cu doi factori nu este copiată: fiecare utilizator migrat începe cu ea oprită.
+- Scrie `scripts/migration/user-id-map.json`, care leagă fiecare ID de utilizator v4 de noul său ID. Scriptul CV-urilor are nevoie de el.
+- Salvează progresul în `scripts/migration/user-progress.json` după fiecare lot. Dacă rularea se oprește, ruleaz-o din nou pentru a continua de la ultimul lot salvat.
+
+Se încheie cu un rezumat al utilizatorilor creați, conturilor create și utilizatorilor omiși.
+
+<Warning>
+  Autentificarea cu doi factori migrată este dezactivată. Înainte să comuți traficul, spune-le utilizatorilor afectați să o activeze din nou pe
+  noua instalare. Tratează tranziția ca o schimbare a securității contului.
+</Warning>
+
+### Migrează CV-urile
+
+```bash
+dotenvx run -- tsx scripts/migration/resume.ts
+```
+
+Scriptul:
+
+- Citește CV-urile v4 în loturi, convertește fiecare în noul format și îl atribuie utilizatorului potrivit prin harta ID.
+- Copiază statisticile de vizualizare și descărcare, vizibilitatea publică sau privată și starea blocată.
+- Salvează progresul în `scripts/migration/resume-progress.json` după fiecare lot și continuă de acolo dacă îl rulezi din nou.
+
+Se încheie cu un rezumat al CV-urilor create, CV-urilor omise și erorilor.
+
+<Tip>
+  Fiecare script își șterge fișierul de progres când se încheie. Păstrează `user-id-map.json` ca înregistrare a utilizatorului v4 care a devenit
+  care nou utilizator. Nu rula din nou scripturile împotriva unei ținte populate pentru a „corecta” o problemă; verifică mai întâi copia de siguranță a sursei,
+  harta și ținta.
+</Tip>
+
+<Note>
+  Aceste scripturi istorice înregistrează curățarea la ieșirea normală, nu la `SIGINT`. Preferă să lași un lot să se încheie înainte
+  să-l oprești. După o întrerupere, păstrează fișierele de progres și hartă ID și verifică ultimul lot înainte să reiei.
+</Note>
+
+### Pornește versiunea curentă
+
+Îndreaptă o instalare curentă Agent4Jobs Resume către baza de date țintă și pornește-o. La pornire aplică fiecare migrare de la `v5.0.20`, ceea ce completează și noile coloane pentru utilizatorii migrați. Urmărește jurnalele pentru `Database migrations completed`.
+
+## După migrare
+
+<Steps>
+  <Step title="Verifică datele">Autentifică-te ca câțiva utilizatori și verifică punctual CV-urile lor.</Step>
+  <Step title="Testează esențialul">
+    Descarcă un CV ca PDF și autentifică-te cu e-mail și parolă și cu fiecare furnizor social pe care îl folosești.
+  </Step>
+  <Step title="Comută traficul">Îndreaptă DNS-ul sau proxy-ul tău invers către noua instalare.</Step>
+  <Step title="Retrage v4">După o perioadă de grație fără probleme, oprește instanța v4.</Step>
+</Steps>
+
+## Ce se transferă
+
+<AccordionGroup>
+  <Accordion title="Parole">
+    Oamenii care s-au înregistrat cu e-mail și parolă își păstrează parola. Nu este necesară nicio resetare.
+  </Accordion>
+  <Accordion title="Fotografii de profil și imagini">
+    Baza de date stochează referințe la fotografii, nu fișierele. Oferă noii instalări acces la aceeași stocare (de
+    exemplu același bucket S3) sau oamenii își reîncarcă fotografiile.
+  </Accordion>
+  <Accordion title="Autentificare socială și OAuth personalizată">
+    Configurează aceiași furnizori cu aceleași ID-uri de client în noua instalare. OAuth personalizat folosește acum un
+    URL de apel invers diferit, așa că actualizează-ți furnizorul așa cum este descris în [Autentificare unică (SSO)](/ro/self-hosting/sso). La prima
+    autentificare, contul furnizorului este legat de utilizatorul migrat prin e-mail. Pentru OAuth personalizat, asta funcționează doar dacă
+    e-mailul utilizatorului a fost verificat în v4; altfel autentificarea se oprește cu o eroare „account not linked”.
+  </Accordion>
+  <Accordion title="Autentificare cu doi factori">
+    Nu se transferă. Utilizatorii care au avut autentificare cu doi factori în v4 se autentifică doar cu parola lor și o pot configura
+    din nou în **Setări → Cont**.
+  </Accordion>
+  <Accordion title="Diferențe de schemă">
+    `visibility` din v4 a devenit un indicator public/privat, `title` al unui CV a devenit `name` al său, iar datele CV-ului au fost
+    reorganizate. Scripturile și importatorul gestionează aceste conversii.
+  </Accordion>
+</AccordionGroup>
+
+## Recuperează CV-urile unei persoane mai târziu
+
+Uneori o persoană schimbă un CV în v4 după migrarea principală sau un CV nu a trecut. Gestionează aceasta ca un caz de recuperare, mai degrabă decât să rulezi din nou scripturile, și nu suprascrie niciodată CV-ul din noua instalare.
+
+Păstrează o înregistrare privată pentru fiecare caz, în afara Git, pentru că leagă identificatori de cont și CV:
+
+- ID-ul cazului și momentul capturării instantaneului sursă.
+- Cum ai verificat că persoana deține contul.
+- ID-ul CV-ului sursă și ID-ul CV-ului țintă mapat, dacă există unul.
+- Hash-urile conținutului sursă și țintă și rezultatul: `no-op`, `export-copy` sau `blocked`.
+
+<Steps>
+  <Step title="Confirmă că există o sursă">
+    Verifică dacă există un instantaneu sursă și notează când a fost făcut. Înregistrările lipsă din fiecare sursă disponibilă nu pot fi
+    reconstruite.
+  </Step>
+  <Step title="Verifică proprietatea și maparea">
+    Verifică solicitantul prin procesul tău aprobat de proprietate a contului și confirmă maparea vechi-la-nou a utilizatorului. Un
+    e-mail, titlu de CV sau nume de utilizator potrivit singur nu este dovadă. Oprește-te dacă oricare verificare este incompletă.
+  </Step>
+  <Step title="Compară fără să scrii">
+    Conținutul identic este un `no-op`. Conținutul care există doar în sursă sau diferă este un `export-copy`. Dovezile,
+    maparea, datele valide sau sursa lipsă sunt `blocked`. Hash-urile conținutului dovedesc doar egalitatea, niciodată proprietatea sau
+    autenticitatea.
+  </Step>
+  <Step title="Livrează un export privat separat">
+    Trimite JSON-ul recuperat privat, printr-un canal aprobat, astfel încât persoana să-l importe ca un CV nou. Confirmă că
+    hash-ul livrat corespunde sursei.
+  </Step>
+</Steps>
+
+## Depanare
+
+<AccordionGroup>
+  <Accordion title="Scriptul spune că PRODUCTION_DATABASE_URL nu este setat">
+    Pune atât `DATABASE_URL`, cât și `PRODUCTION_DATABASE_URL` în `.env` și rulează scripturile prin `dotenvx run --` (sau
+    exportă tu însuți variabilele).
+  </Accordion>
+  <Accordion title="Utilizatorii sunt omiși">
+    Un utilizator este omis când e-mailul sau numele său de utilizator există deja în țintă sau când o rulare anterioară l-a migrat deja.
+    Ieșirea consolei oferă motivul.
+  </Accordion>
+  <Accordion title="CV-urile sunt omise">
+    Un CV este omis când proprietarul său nu este în harta ID a utilizatorilor, când proprietarul are deja un CV cu același slug
+    sau când o rulare anterioară l-a migrat deja.
+  </Accordion>
+  <Accordion title="Un CV trece gol">
+    Când un CV v4 nu poate fi parsat, scripturile pot crea date implicite goale. Tratează asta ca o conversie eșuată, nu
+    un CV recuperat. Păstrează exportul sursă și importă-l manual odată ce ai confirmat că este valid.
+  </Accordion>
+  <Accordion title="Utilizatorii migrați nu se pot autentifica">
+    Verifică dacă ai pornit versiunea curentă împotriva bazei de date țintă după scripturi, astfel încât migrările sale să ruleze.
+    Jurnalul de pornire arată `Database migrations completed`.
+  </Accordion>
+  <Accordion title="Migrarea este lentă">
+    Scripturile lucrează în loturi pentru a cruța bazele de date. Rulează-le în afara orelor de vârf, oferă ambelor baze de date suficiente resurse sau
+    ajustează dimensiunea lotului în fișierele scriptului.
+  </Accordion>
+</AccordionGroup>
