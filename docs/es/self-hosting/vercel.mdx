@@ -1,0 +1,201 @@
+---
+title: "Autoalojamiento en Vercel"
+description: "Despliega Agent4Jobs Resume en Vercel como dos Vercel Services, con PostgreSQL de Neon, Vercel Blob privado y Redis de Upstash aprovisionados por el asistente."
+---
+
+Esta guía despliega Agent4Jobs Resume en tu propio proyecto de Vercel con el asistente **Deploy with Vercel**. El asistente conecta una base de datos, almacenamiento de archivos y Redis por ti; tú proporcionas dos secretos. Úsalo cuando quieres un despliegue gestionado sin ejecutar servidores. Si prefieres ejecutar contenedores, consulta [Autoalojamiento con Docker](/es/self-hosting/docker). Ambos ejecutan la misma aplicación y formato de datos.
+
+## Cómo está dispuesto el despliegue
+
+El `vercel.json` del repositorio define dos [Vercel Services](https://vercel.com/docs/services) en un proyecto:
+
+| Servicio | Código fuente | Qué hace |
+| --- | --- | --- |
+| `frontend` | `apps/web` | Sirve la app web compilada (`apps/web/dist`) desde la CDN de Vercel. |
+| `backend` | `apps/server` | Ejecuta el servidor Hono en una Function de Node.js (presupuesto de 300 segundos). Su punto de entrada, `apps/server/vercel.mjs`, reexporta el adaptador que emite la compilación. |
+
+Las reescrituras de nivel superior deciden qué servicio responde a una solicitud. Se comprueban en orden, y la primera coincidencia gana:
+
+1. `/api/*`, `/uploads/*`, `/mcp`, `/.well-known/*`, y `/index.html`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/schema.json` van a `backend`.
+2. Cualquier otra ruta cuyo último segmento tenga una extensión de archivo (`/assets/app.js`, `/favicon.ico`) va a `frontend`.
+3. Todo lo demás, incluida cada dirección de página como `/dashboard` o `/alex/resume`, va a `backend`, que devuelve el armazón HTML con los metadatos correctos.
+
+Mantén las reescrituras registradas en `vercel.json`. Sustituyen a una alternativa SPA, así que no añadas una.
+
+La configuración también programa trabajo profesional una vez por minuto. Esto requiere Vercel Pro o Enterprise; los despliegues Hobby deben cambiar el horario cron a `0 0 * * *` antes de desplegar. Los tics diarios retrasan recordatorios y preparación sensibles al tiempo. Consulta [límites de Vercel Cron](https://vercel.com/docs/cron-jobs/usage-and-pricing).
+
+## Antes de empezar
+
+Necesitas:
+
+- Una cuenta de Vercel y una cuenta de GitHub.
+- Dos secretos aleatorios independientes, `AUTH_SECRET` y `ENCRYPTION_SECRET`. Genera cada uno por separado:
+
+  ```bash
+  openssl rand -hex 32
+  ```
+
+  Mantén ambos en un gestor de contraseñas. Deben permanecer iguales durante la vida de la instalación: `AUTH_SECRET` firma sesiones y tokens, y `ENCRYPTION_SECRET` cifra las claves de proveedor de IA que guarda la gente. Perder `ENCRYPTION_SECRET` hace esas claves ilegibles.
+
+El asistente conecta tres servicios de Vercel Marketplace:
+
+| Servicio | Usado para |
+| --- | --- |
+| Neon PostgreSQL | Datos de la aplicación |
+| Vercel Blob (**privado**) | Fotos, archivos subidos y adjuntos del asistente |
+| Upstash Redis | Límites de velocidad compartidos, actualizaciones de documentos en vivo y respuestas del asistente que sobreviven a una recarga |
+
+Las cuotas y el uso permitido dependen de tus planes de Vercel, Neon y Upstash. Comprueba los [límites de Function de Vercel](https://vercel.com/docs/functions/limitations), [Neon](https://vercel.com/marketplace/neon) y [Upstash](https://vercel.com/marketplace/upstash/upstash-kv) antes de elegir un plan, y desactiva las mejoras automáticas de pago si quieres mantenerte dentro de una asignación gratuita.
+
+<Note>
+  El asistente deja de trabajar en una respuesta después de cuatro minutos. Esto mantiene la respuesta, además de guardar y limpiar, dentro del
+  límite de Function de cinco minutos de Vercel Hobby. El límite se aplica a cada mensaje, no a toda la conversación, y
+  Docker usa el mismo límite.
+</Note>
+
+## Desplegar
+
+<Steps>
+  <Step title="Inicia el asistente">
+    Selecciona el botón:
+
+    [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Freactive-resume%2Freactive-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fagent4jobs.mintlify.site%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
+
+  </Step>
+
+<Step title="Elige el ámbito Git">
+  En Hobby, selecciona tu **cuenta personal de GitHub**. Los repositorios privados propiedad de una organización de GitHub necesitan Vercel
+  Pro.
+</Step>
+
+<Step title="Conecta los servicios">
+  Aprueba Neon, Upstash y Blob. Establece el acceso a Blob en **privado**. Elige regiones cercanas entre sí y a la región de la
+  Function (`iad1` por defecto).
+</Step>
+
+<Step title="Introduce los secretos">Pega `AUTH_SECRET` y `ENCRYPTION_SECRET`.</Step>
+
+  <Step title="Desplegar">
+    Establece **Framework Preset** en **Services**. Mantén la raíz del proyecto en la raíz del repositorio y mantén el `vercel.json` registrado. No selecciones el subdirectorio `apps/web`.
+
+    La compilación de `backend` compila ambas apps y luego ejecuta `apps/server/dist/prepare-deployment.mjs`, que comprueba la configuración y aplica las migraciones de base de datos antes de que el despliegue entre en vivo. Tú no ejecutas las migraciones.
+
+  </Step>
+</Steps>
+
+<Warning>
+  No pegues el `.env.example` de Docker en Vercel. Sus URL locales y ajustes S3 seleccionan los servicios equivocados, y la
+  compilación rechaza cualquier almacenamiento que no sea Blob.
+</Warning>
+
+## Comprobar el despliegue
+
+1. Abre `https://<your-project>.vercel.app/api/health`. `database`, `storage` y `redis` deberían informar cada uno `"status": "healthy"`, y `version` muestra la versión que desplegaste. Una base de datos Neon dormida puede fallar la primera comprobación; reinténtalo una vez.
+2. Abre el dominio de producción y crea una cuenta.
+3. Opcional: para usar funciones de IA, cada persona añade su propio proveedor en **Configuración → IA**.
+4. Opcional: configura SMTP para correos de verificación y restablecimiento de contraseña. Sin SMTP, no se envía ningún correo; los registros de la Function muestran solo el destinatario y el asunto de cada correo.
+5. Opcional: añade Google, GitHub, LinkedIn o tu propio proveedor de identidad. Consulta [Inicio de sesión único (SSO)](/es/self-hosting/sso) para las URL de devolución.
+
+## Trabajo profesional programado
+
+Establece un `CRON_SECRET` aleatorio separado (al menos 16 caracteres) en el entorno **Production** y vuelve a desplegar. Genéralo con `openssl rand -hex 32`. Vercel Cron envía automáticamente `GET /api/career/run` con `Authorization: Bearer <CRON_SECRET>`; no se necesita un servicio cron separado. Sin este token, la programación no está disponible y el ejecutor HTTP está cerrado. Cron se ejecuta en despliegues de producción.
+
+Los usuarios activan sus propias búsquedas, tareas de preparación y recordatorios. Verifica un recordatorio debido tras el despliegue; consulta [programación profesional](/es/contributing/career-platform#gestiona-el-trabajo-programado) para límites de entrega y reintento.
+
+## Usar un dominio personalizado
+
+1. Añade el dominio al proyecto de Vercel.
+2. Establece `APP_URL` en el origen completo, por ejemplo `https://resume.example.com`.
+3. Actualiza la URL de devolución de cada proveedor OAuth que configuraste.
+4. Vuelve a desplegar.
+
+Cambiar el dominio no mueve los archivos guardados. Permanecen bajo el mismo `DEPLOYMENT_NAMESPACE`.
+
+## Actualizar el despliegue
+
+Vuelve a desplegar el mismo proyecto, por ejemplo sincronizando tu fork. Mantén sus servicios conectados y secretos sin cambios.
+
+- Las migraciones se ejecutan en el paso de compilación, nunca en la Function de ejecución. Un bloqueo consultivo de base de datos serializa despliegues concurrentes.
+- Revertir a un despliegue más antiguo no revierte el esquema de la base de datos. Restaura una copia de seguridad de la base de datos o sigue las notas de reversión en la guía de actualización de la versión.
+
+<Warning>
+  Los proyectos creados antes de que Agent4Jobs Resume usara Vercel Services (v5.3 y anteriores) deben cambiar antes de desplegar v6.
+  Abre **Configuración → Compilación y despliegue**, establece **Framework Preset** en **Services**, guarda y luego vuelve a desplegar. Vercel
+  compila la configuración `services` solo con este ajuste preestablecido. Lee [Migrar desde v5](/es/self-hosting/upgrading-to-v6)
+  antes de volver a desplegar.
+</Warning>
+
+## Despliegues de vista previa
+
+Las compilaciones de vista previa se niegan a ejecutar migraciones por defecto, así que el código de vista previa no confiable no puede cambiar tu base de datos de producción. La compilación falla con «Preview deployment needs an isolated database» hasta que optes por ello.
+
+Para activar las vistas previas:
+
+1. Conecta recursos separados de Neon, Upstash y Blob al entorno **Preview**.
+2. Establece `ALLOW_PREVIEW_MIGRATIONS=true` solo para **Preview**.
+
+Un espacio de nombres de almacenamiento no aísla las filas de la base de datos. Nunca conectes la base de datos de producción al entorno Preview.
+
+## Haz una copia de seguridad de tus datos
+
+Haz copia de seguridad de la base de datos Neon y el almacén Blob. Guarda `AUTH_SECRET` y `ENCRYPTION_SECRET` por separado de esas copias.
+
+Pasar entre Docker y Vercel no copia la base de datos ni los archivos. Migra ambos tú mismo.
+
+## Compilar localmente
+
+Una compilación local de Vercel aplica migraciones, así que ejecútala solo contra una base de datos aislada.
+
+```bash
+vercel pull --environment production
+APP_URL=https://your-project.vercel.app vercel build --prod
+```
+
+Sustituye primero los valores sensibles obtenidos por valores solo locales. La CLI no tiene nombre de host de despliegue antes de publicar, así que `APP_URL` es necesario aquí; las compilaciones en la nube lo establecen automáticamente.
+
+## Variables específicas de Vercel
+
+En Vercel, el servidor lee las variables que inyectan las integraciones de Marketplace. Una variable que estableces explícitamente siempre gana a estas alternativas. Para todo lo demás (SMTP, proveedores OAuth, banderas de función), consulta [Variables de entorno](/es/self-hosting/environment-variables).
+
+| Variable | Requerida | Comportamiento en Vercel |
+| --- | --- | --- |
+| `AUTH_SECRET` | Sí | Firma sesiones y tokens. Mantenlo constante. |
+| `ENCRYPTION_SECRET` | Sí | Al menos 32 caracteres. Cifra las claves guardadas de proveedor de IA. La compilación falla sin él. |
+| `APP_URL` | No | Origen público. Por defecto el dominio de producción (`VERCEL_PROJECT_PRODUCTION_URL`) en Production y el dominio de despliegue en Preview. Establécelo para un dominio personalizado. |
+| `DATABASE_URL` | Inyectada | Conexión de ejecución agrupada. Recurre a `POSTGRES_URL`. |
+| `DATABASE_MIGRATION_URL` | No | Conexión directa para migraciones. Recurre a `DATABASE_URL_UNPOOLED`, luego `POSTGRES_URL_NON_POOLING`, luego `DATABASE_URL`. |
+| `DATABASE_POOL_MAX` | No | Máximo de conexiones de base de datos por instancia Function. Por defecto `10`. |
+| `REDIS_URL` | Inyectada | URL TCP/TLS de Redis. Recurre a `KV_URL` de Upstash. Las credenciales REST por sí solas no funcionan. La compilación falla sin Redis. |
+| `STORAGE_BACKEND` | No | Se resuelve a `blob` en Vercel. La compilación falla con cualquier otro valor, así que elimina cualquier variable `S3_*`. |
+| `BLOB_READ_WRITE_TOKEN` | Inyectada | Proporcionada por el almacén Blob conectado. `BLOB_STORE_ID` con OIDC de Vercel también funciona. |
+| `DEPLOYMENT_NAMESPACE` | No | Prefijo para objetos Blob y claves Redis. Por defecto `production`, o la URL de rama en Preview. Mantenlo constante una vez que existan archivos. Establece valores diferentes si dos instalaciones comparten un almacén Blob o una base de datos Redis. |
+| `ALLOW_PREVIEW_MIGRATIONS` | No | Establece `true` solo en Preview, después de conectar recursos de vista previa aislados. |
+
+## Límites de subida
+
+Vercel limita los cuerpos de solicitud de Function a 4,5 MB. La app web envía solicitudes más grandes mediante preparación privada en Blob, así que los límites propios de la aplicación aún se aplican:
+
+- Subidas (fotos y archivos): 10 MB por archivo.
+- Adjuntos del asistente: 25 MiB por archivo y 100 MiB por conversación.
+
+Los objetos Blob nunca son públicos. El servidor sirve fotos públicas y comprueba por sí mismo el acceso a archivos privados. Los clientes API que envían solicitudes RPC grandes deben seguir el protocolo de [solicitudes RPC grandes](/es/guides/large-rpc-requests). Los cuerpos de solicitud REST (`/api/openapi`) y MCP permanecen sujetos al límite de 4,5 MB.
+
+## Solución de problemas
+
+| Síntoma | Corrección |
+| --- | --- |
+| El despliegue no se compila como servicios | Establece **Framework Preset** en **Services** en **Configuración → Compilación y despliegue** y luego vuelve a desplegar. |
+| La compilación falla con «Vercel requires private Blob storage» | Conecta un almacén Blob privado y elimina cualquier variable `S3_*` y cualquier valor de `STORAGE_BACKEND` que no sea `blob`. |
+| La compilación falla con «Vercel requires Redis and ENCRYPTION_SECRET» | Conecta Upstash Redis al entorno y establece `ENCRYPTION_SECRET`. |
+| Una compilación de vista previa se niega a migrar | Conecta recursos de vista previa aislados y luego establece `ALLOW_PREVIEW_MIGRATIONS=true` para Preview. |
+| Las páginas devuelven 404 o el contenido equivocado | Comprueba que la raíz del proyecto es la raíz del repositorio y que `vercel.json` no ha cambiado. No añadas una reescritura alternativa SPA. |
+| Una subida grande devuelve `413` | Usa la app web o el protocolo de [solicitudes RPC grandes](/es/guides/large-rpc-requests). Vercel Pro no eleva el límite de cuerpo de solicitud. |
+| Las respuestas del asistente no se reanudan tras una recarga, o **Detener** no funciona | Comprueba la URL TLS de Upstash, la cuota restante de Upstash y que cada entorno usa el `DEPLOYMENT_NAMESPACE` esperado. |
+| El inicio de sesión redirige a otro nombre de host | Establece `APP_URL` en el dominio que usas y vuelve a desplegar. |
+| Faltan archivos tras un cambio de configuración | Restaura el `DEPLOYMENT_NAMESPACE` original y la conexión Blob. |
+
+## Páginas relacionadas
+
+- [Migrar desde v5](/es/self-hosting/upgrading-to-v6): qué cambia cuando una instalación existente pasa a v6.
+- [Inicio de sesión único (SSO)](/es/self-hosting/sso): inicia sesión mediante tu propio proveedor de identidad.
+- [Variables de entorno](/es/self-hosting/environment-variables): cada variable que lee el servidor.

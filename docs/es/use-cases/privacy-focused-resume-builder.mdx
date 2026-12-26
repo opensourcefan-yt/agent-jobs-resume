@@ -1,0 +1,51 @@
+---
+title: "Creador de currículums centrado en la privacidad"
+description: "Cómo Agent4Jobs Resume protege los datos del currículum: privado por defecto, enlaces protegidos con contraseña, controles ATS en el navegador, tu proveedor de IA y self-hosting."
+---
+
+Agent4Jobs Resume es un creador de currículums centrado en la privacidad. Los documentos son privados hasta que decides compartirlos, la IA funciona solo cuando conectas tu proveedor y el código es abierto, así que puedes verificar tú mismo estas afirmaciones o ejecutar tu instancia.
+
+## Privado por defecto
+
+- **Los documentos se quedan en tu cuenta.** Nadie más puede ver currículums ni cartas de presentación. Un currículum se vuelve visible solo cuando lo publicas en **Compartir**. Las cartas de presentación no tienen enlace público.
+- **Los motores de búsqueda son tu elección.** Las páginas web piden a los motores de búsqueda que no las incluyan, salvo que actives **Mostrar en motores de búsqueda** para ese currículum.
+- **Los contactos pueden seguir ocultos.** Oculta correo, teléfono y ubicación de la página, su PDF y los resultados de búsqueda.
+- **Los enlaces pueden exigir una contraseña.** Añade una en Compartir y desactiva el enlace en cualquier momento para detener el acceso al instante.
+- **Las notas privadas siguen privadas.** Las notas que guardas sobre un currículum no aparecen nunca en la página, el PDF ni el enlace público. Las secciones y entradas ocultas también se eliminan del enlace público.
+
+## Controles que nunca salen del navegador
+
+El [control ATS](/es/guides/using-the-ats-checker) público lee el PDF en el navegador. El archivo no se sube y no hace falta una cuenta. En el editor, la puntuación, los problemas y la coincidencia con el empleo del modo Revisión también funcionan sin enviar el currículum a un servicio de IA.
+
+## IA solo en tus condiciones
+
+Agent4Jobs Resume no incluye un modelo de IA integrado. Las funciones de IA funcionan solo después de conectar un proveedor de tu elección en **Configuración → IA**, usando tu clave, y el texto va solo a ese proveedor cuando usas una función de IA. Sin proveedor, las importaciones de PDF se leen en el navegador. Elimina la clave en cualquier momento para apagar la IA.
+
+## Seguridad de la cuenta y tus datos
+
+Protege la cuenta con [autenticación de dos factores](/es/guides/setting-up-two-factor-authentication) o [passkeys](/es/guides/setting-up-passkeys). Puedes [exportar todos los datos](/es/guides/exporting-your-data) como zip en cualquier momento, y eliminar la cuenta borra permanentemente documentos y candidaturas.
+
+## Control completo con self-hosting
+
+Si debes decidir dónde se guardan los datos, quién puede acceder y con qué servicios habla, ejecuta tu instancia. El código fuente está en [GitHub](https://github.com/reactive-resume/reactive-resume), y las instancias autoalojadas pueden usar tu base de datos, almacenamiento de archivos, servidor de correo y proveedor de inicio de sesión único.
+
+<Info>
+  El servicio alojado en agent4jobs.vercel.app está cubierto por su [Política de privacidad](/es/legal/privacy-policy). Si haces self-hosting, eres responsable de cómo tu despliegue guarda y trata los datos.
+</Info>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Compartir el currículum como página web" icon="share" href="/es/guides/sharing-your-resume-publicly">
+    Controla dirección, contraseña y descargas.
+  </Card>
+  <Card title="Conecta un proveedor de IA" icon="plug" href="/es/guides/using-ai">
+    Ve qué se envía al proveedor y cuándo.
+  </Card>
+  <Card title="Self-hosting con Docker" icon="docker" href="/es/self-hosting/docker">
+    Ejecuta Agent4Jobs Resume en tu infraestructura.
+  </Card>
+  <Card title="Inicio de sesión único" icon="key" href="/es/self-hosting/sso">
+    Usa el proveedor de identidad de tu organización.
+  </Card>
+</CardGroup>

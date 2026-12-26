@@ -1,0 +1,120 @@
+---
+title: "Configurar la verificación en dos pasos"
+description: "Activa la verificación en dos pasos en Agent4Jobs Resume con una app de autenticación, guarda tus códigos de respaldo y desactívala de nuevo cuando lo necesites."
+---
+
+La verificación en dos pasos (también llamada autenticación de dos factores, o 2FA) añade una segunda comprobación cuando inicias sesión: después de tu contraseña, introduces un código de 6 dígitos de una app de autenticación en tu teléfono u ordenador. Alguien que aprenda tu contraseña aún no puede entrar sin él.
+
+En la app nativa, selecciona **Configuración → Cuenta → Verificación en dos pasos** para abrir su sección en el navegador autenticado dentro de la app. [Usa la misma cuenta que la app](/es/guides/updating-your-profile#gestionar-la-seguridad-de-inicio-de-sesion-en-la-aplicacion-nativa).
+
+## Antes de empezar
+
+- Instala una app de autenticación, como Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden o Authy.
+- Tu cuenta necesita una contraseña. Si te registraste con una cuenta social, la fila **Verificación en dos pasos** te pide [establecer una contraseña](/es/guides/updating-your-profile#cambiar-tu-contrasena).
+
+## Activar la verificación en dos pasos
+
+<Steps>
+  <Step title="Abrir Inicio de sesión y seguridad">
+    Selecciona tu nombre en la parte inferior de la barra lateral para abrir **Configuración**. En la página **Cuenta**, encuentra **Verificación en dos pasos** bajo **Inicio de sesión y seguridad**.
+  </Step>
+
+  <Step title="Activar el interruptor e introducir tu contraseña">
+    El cuadro de diálogo **Activar la verificación en dos pasos** pide tu **Contraseña**. Introdúcela y selecciona **Continuar**.
+
+    <Frame caption="Iniciar la verificación en dos pasos">
+      <img src="/images/guides/setting-up-two-factor-authentication/enter-password.webp" alt="Confirmación de contraseña antes de configurar la verificación en dos pasos" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Guardar tus códigos de respaldo">
+    **Guarda tus códigos de respaldo** muestra 10 códigos de un solo uso, en mayúsculas y dígitos que no se parecen. Selecciona **Descargar códigos** para guardarlos como un archivo de texto, o **Copiar códigos** para pegarlos en un lugar seguro, como tu gestor de contraseñas. Luego selecciona **Continuar**.
+
+    <Frame caption="Guarda tus códigos de respaldo; secretos de ejemplo ocultos">
+      <img src="/images/guides/setting-up-two-factor-authentication/backup-codes.webp" alt="Cuadro de diálogo Guarda tus códigos de respaldo con diez valores de código de ejemplo ocultos, Descargar códigos, Copiar códigos y Continuar" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Añadir Agent4Jobs Resume a tu app de autenticación">
+    En **Configura tu app de autenticación**, escanea el código QR con tu app. Si no puedes escanearlo, usa la clave bajo **¿No puedes escanear? Introduce esta clave en la app**: se muestra en grupos de cuatro, y el botón de copiar junto a ella copia toda la clave.
+
+    <Frame caption="Escanea o copia tu secreto de autenticación; secretos de ejemplo ocultos">
+      <img src="/images/guides/setting-up-two-factor-authentication/scan-qr-code.webp" alt="Cuadro de diálogo de configuración de autenticación con un código QR oculto sobre una clave secreta oculta, Copiar secreto, seis cuadros de código, Cancelar y Continuar" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Introducir el código de 6 dígitos">
+    Escribe el código que tu app muestra para Agent4Jobs Resume; el primer cuadro ya tiene el foco. El cuadro de diálogo lo verifica en cuanto el código está completo, o puedes seleccionar **Continuar**. Un código incorrecto se borra para que puedas escribir el siguiente. Un código aceptado activa la verificación en dos pasos y cierra el cuadro de diálogo.
+  </Step>
+</Steps>
+
+El interruptor ahora muestra que la verificación en dos pasos está activada. Desde tu próximo inicio de sesión, Agent4Jobs Resume pide un código después de tu contraseña.
+
+<Frame caption="Verificación en dos pasos activada">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/two-step-verification-on.webp"
+    alt="Configuración de la cuenta con verificación en dos pasos habilitada y navegación Perfil independiente"
+  />
+</Frame>
+
+<Warning>
+  Guarda los códigos de respaldo antes de continuar al paso de autenticación. Se muestran solo una vez. La verificación en dos pasos
+  permanece desactivada hasta que tu código de autenticación es aceptado. Si más tarde pierdes tu app de autenticación y no tienes códigos de
+  respaldo, no puedes iniciar sesión con tu contraseña.
+</Warning>
+
+## Iniciar sesión con un código
+
+Después de tu contraseña, introduce el código de tu app en la página **Verificación en dos pasos**. Si no tienes tu app, selecciona **¿Perdiste el acceso a tu autenticador?** e introduce un código de respaldo. Cada código de respaldo funciona una vez. Consulta [Iniciar sesión](/es/guides/signing-in#introducir-un-codigo-en-dos-pasos) para detalles.
+
+Iniciar sesión con una [clave de acceso](/es/guides/setting-up-passkeys) o una cuenta social vinculada no pide un código.
+
+## Hacer nuevos códigos de respaldo
+
+Si has agotado tus códigos de respaldo o los has perdido, haz un nuevo conjunto mientras aún puedes iniciar sesión. Mientras la verificación en dos pasos está activada, **Inicio de sesión y seguridad** muestra una fila **Códigos de respaldo**.
+
+<Steps>
+  <Step title="Seleccionar Nuevos códigos">
+    Junto a **Códigos de respaldo**, selecciona **Nuevos códigos**.
+  </Step>
+
+<Step title="Confirmar con tu contraseña">
+  En **Nuevos códigos de respaldo**, introduce tu **Contraseña** y selecciona **Generar nuevos códigos**. Selecciona **Conservar mis códigos** para dejar
+  tus códigos actuales sin cambios.
+</Step>
+
+  <Step title="Guardar los nuevos códigos">
+    Selecciona **Descargar códigos** o **Copiar códigos**, luego **Listo**. Los nuevos códigos se muestran solo una vez.
+  </Step>
+</Steps>
+
+El nuevo conjunto reemplaza el antiguo. Los códigos de respaldo que guardaste antes dejan de funcionar.
+
+## Desactivar la verificación en dos pasos
+
+<Steps>
+  <Step title="Desactivar el interruptor">
+    En **Inicio de sesión y seguridad**, desactiva **Verificación en dos pasos**.
+  </Step>
+
+  <Step title="Confirmar con tu contraseña">
+    En **¿Desactivar la verificación en dos pasos?**, introduce tu **Contraseña** y selecciona **Desactivar la verificación en dos pasos**.
+  </Step>
+</Steps>
+
+<Frame caption="Desactivar la verificación en dos pasos necesita tu contraseña">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/disable-dialog.webp"
+    alt="Cuadro de diálogo Desactivar la verificación en dos pasos con un campo Contraseña vacío y botón de confirmación"
+  />
+</Frame>
+
+Para moverte a un nuevo teléfono, desactiva y activa de nuevo la verificación en dos pasos, luego escanea el nuevo código QR en el nuevo dispositivo. Tus códigos antiguos y códigos de respaldo dejan de funcionar.
+
+## Guías relacionadas
+
+- [Configurar claves de acceso](/es/guides/setting-up-passkeys): un inicio de sesión más rápido que también resiste el phishing.
+- [Actualizar los detalles de tu cuenta](/es/guides/updating-your-profile#cambiar-tu-contrasena): cambia o establece tu contraseña.

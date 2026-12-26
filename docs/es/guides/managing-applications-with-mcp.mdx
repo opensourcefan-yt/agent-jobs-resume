@@ -1,0 +1,212 @@
+---
+title: "Gestionar candidaturas con MCP"
+description: "Sigue candidaturas de empleo desde un cliente de IA conectado a Agent4Jobs Resume: añade puestos, mueve etapas, programa entrevistas, adjunta PDF enviados y redacta cartas."
+---
+
+Una vez que tu cliente de IA está conectado al servidor MCP de Agent4Jobs Resume, puedes llevar tu búsqueda de empleo desde un chat: añadir puestos que encuentres, mover candidaturas por sus etapas, registrar notas y entrevistas, adjuntar los PDF que enviaste y pedir puntuaciones de coincidencia o currículums adaptados. Esta guía te da prompts que funcionan bien y explica lo que hace cada uno entre bastidores.
+
+## Antes de empezar
+
+- Conecta tu cliente al servidor MCP con OAuth o una clave de API. Consulta [Usar el servidor MCP](/es/guides/using-the-mcp-server).
+- Pide al cliente que enumere sus herramientas de Agent4Jobs Resume. Deberías ver `list_applications`, `create_application`, `update_application` y las demás herramientas de candidaturas.
+- Para puntuaciones de coincidencia, currículums adaptados, cartas redactadas y completado automático de anuncios de empleo, configura y prueba un proveedor de IA predeterminado en Agent4Jobs Resume. Consulta [Conectar un proveedor de IA](/es/guides/using-ai). Estas herramientas envían tu currículum y la descripción del empleo a ese proveedor.
+
+## Cómo se organizan las candidaturas
+
+Cada candidatura está en una etapa: `saved`, `applied`, `screening`, `interview`, `offer` o `closed`. Cerrar una candidatura requiere un motivo: `accepted`, `not-selected`, `withdrew`, `accepted-other` o `no-response`. Cada candidatura también tiene una cronología de cambios de etapa, notas y entrevistas, contactos opcionales, etiquetas, una fecha de seguimiento, un currículum y una carta vinculados, y los PDF de currículum y carta de presentación que enviaste.
+
+Si has añadido tus propias etapas, como **Tarea para casa** o **Ignorada**, cada una tiene un ID y cuenta como una de esas seis. El cliente lee tus etapas con `api_applications_lanes_get` y pasa el ID de una etapa como `laneId` a `list_applications`, `create_application`, `update_application` o `bulk_update_applications`. Moverse a una etapa Cerrada con un resultado preestablecido, como **Ignorada**, no necesita un motivo. Consulta [Personalizar las etapas de candidatura](/es/guides/customizing-application-stages).
+
+Son las mismas candidaturas que ves en las vistas Lista, Tablero, Estadísticas y Calendario de la app. Consulta [Seguir candidaturas de empleo](/es/guides/tracking-job-applications).
+
+## Revisa primero tu pipeline
+
+Empieza cada sesión haciendo que el cliente lea lo que ya hay. Eso le da ID válidos y evita que cree duplicados.
+
+```text
+Enumera mis candidaturas agrupadas por etapa. Para cada una muestra empresa, puesto, etiquetas, fecha de seguimiento y currículum vinculado.
+```
+
+```text
+¿Qué candidaturas tienen una fecha de seguimiento esta semana?
+```
+
+```text
+Muestra los recuentos de mi pipeline por etapa y por fuente.
+```
+
+El cliente usa `list_applications` (que puede filtrar por etapa y etiquetas), `read_application` y `get_application_stats`.
+
+## Añadir candidaturas
+
+Cuando conoces los detalles, pide la candidatura directamente. Solo `company` y `role` son obligatorios.
+
+```text
+Añade una candidatura para Senior Gameplay Engineer en Northwind Games. Etapa: saved. Ubicación: Remote. Fuente: LinkedIn. Etiquetas: unreal, senior. Vincula mi Game Developer Resume.
+```
+
+Si tienes un anuncio de empleo, pégalo y pide al cliente que lo lea primero. La herramienta de completado automático trabaja sobre texto pegado; no abre enlaces.
+
+```text
+Lee este anuncio de empleo con la herramienta de completado automático de Agent4Jobs Resume, luego guárdalo como una candidatura en la etapa saved con la descripción del empleo incluida.
+
+[Pega aquí el anuncio de empleo]
+```
+
+Para traer muchas filas a la vez, pégalas y pide una importación. `import_applications` acepta hasta 500 filas por llamada.
+
+```text
+Importa estas filas como candidaturas. Asigna "Rejected" a la etapa closed con el motivo not-selected. Omite las filas sin empresa o puesto y dime cuáles omitiste.
+
+Company,Role,Stage,Location,Source
+Northwind Games,Gameplay Engineer,applied,Remote,LinkedIn
+Blue Harbor Studio,Technical Designer,interview,Seattle,Referral
+```
+
+Para hojas de cálculo también puedes importar un archivo CSV en la app web o móvil nativa. Consulta [Importar candidaturas desde CSV](/es/guides/importing-applications-from-csv).
+
+## Mover etapas y añadir notas
+
+```text
+Mueve mi candidatura de Northwind Games a screening y añade una nota: la llamada con la reclutadora salió bien, el siguiente paso es una entrevista técnica.
+```
+
+```text
+Cierra la candidatura de Blue Harbor Studio con el motivo withdrew.
+```
+
+```text
+Añade a la reclutadora Priya Shah (priya@example.com) como contacto en la candidatura de Northwind Games.
+```
+
+El cliente usa `update_application` para etapas, contactos, etiquetas y fechas de seguimiento, y `add_application_note` para notas. Cuando `update_application` cambia una lista como contactos o etiquetas, la lista que envía reemplaza la antigua, así que un cliente cuidadoso lee la candidatura primero y envía la lista completa.
+
+Cuando una candidatura con un currículum vinculado llega a **Enviada** o a una etapa posterior, Agent4Jobs Resume guarda ese currículum, y la carta vinculada, como una versión enviada con el nombre de la empresa. Más tarde puedes ver exactamente lo que enviaste.
+
+## Programar entrevistas
+
+```text
+Programa una entrevista técnica de 45 minutos con Northwind Games el 8 de octubre a las 3 pm hora del Pacífico, en Google Meet.
+```
+
+```text
+Mueve la entrevista de Northwind Games al 9 de octubre a la misma hora.
+```
+
+```text
+Cancela la entrevista presencial con Blue Harbor Studio.
+```
+
+Las entrevistas tienen un tipo (`screening`, `technical`, `behavioral`, `onsite` u `other`), una hora de inicio, una duración (60 minutos si no dices nada) y una ubicación y notas opcionales. Aparecen en la cronología de la candidatura y en el calendario de Candidaturas. El cliente usa `add_application_interview`, `update_application_interview` y, para cancelar, `delete_application_timeline_entry`. Consulta [Programar entrevistas](/es/guides/scheduling-interviews).
+
+## Adjuntar lo que enviaste
+
+```text
+Adjunta este PDF como el currículum que envié a Northwind Games.
+```
+
+```text
+Quita el PDF de la carta de presentación de la candidatura de Blue Harbor Studio.
+```
+
+`attach_application_document` acepta un PDF de currículum y un PDF de carta de presentación por candidatura, de hasta 10 MiB cada uno. El `dataBase64` en línea está limitado a 3 MiB de texto codificado (unos 2,25 MiB de bytes de archivo). Para un PDF más grande, súbelo primero bajo tu cuenta y proporciona en su lugar su `storagePath` de tu propiedad. Proporciona exactamente uno de `dataBase64` o `storagePath`; no pueden usarse URL externas ni archivos de otros usuarios. Consulta [Límites y referencias de archivos](/es/guides/using-the-mcp-server#limites-y-referencias-de-archivos).
+
+Adjuntar un archivo nuevo reemplaza el antiguo. Descargar un PDF adjunto requiere autenticación como su propietario con permiso de lectura; otras solicitudes reciben una respuesta 404. Adjuntar un archivo nunca lo envía a un empleador.
+
+Si tu cliente no puede leer archivos de tu ordenador, adjunta el PDF en la app en su lugar. Consulta [Gestionar una candidatura](/es/guides/managing-an-application).
+
+## Usar IA en una candidatura
+
+Estas herramientas necesitan un proveedor de IA predeterminado probado. La puntuación y la adaptación también necesitan una descripción del empleo y un currículum vinculado en la candidatura. La redacción los usa cuando están ahí.
+
+```text
+Puntúa mi currículum vinculado frente a la descripción del empleo de Northwind Games y enumera las mayores brechas. No cambies nada.
+```
+
+```text
+Haz una copia adaptada de mi currículum para la candidatura de Northwind Games.
+```
+
+```text
+Redacta una carta de presentación para la candidatura de Northwind Games.
+```
+
+```text
+Redacta un seguimiento corto a la reclutadora de Northwind Games preguntando por los siguientes pasos.
+```
+
+| Herramienta                     | Qué cambia                                                                                                                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `score_application_match`       | Guarda una nueva puntuación de coincidencia en la candidatura, reemplazando la anterior. La puntuación es una ayuda de edición para encontrar brechas, no una probabilidad de contratación ni una promesa de que un sistema de seguimiento de candidatos acepte el currículum. |
+| `tailor_resume_for_application` | Crea una copia privada sin cambios y pide al asistente existente propuestas de adaptación pendientes. Las candidaturas guardadas elegibles se vinculan a la copia; los vínculos de documentos enviados se quedan intactos. Nada generado se aplica antes de la aprobación. |
+| `draft_application_message`     | En modo carta de presentación, devuelve texto de borrador para revisar y el ID de una nueva carta vinculada con un cuerpo vacío. `reviewRequired: true` significa que el cuerpo no se ha conservado. En modo seguimiento, devuelve solo texto. Nunca envía nada. |
+| `autofill_application_from_job` | Devuelve empresa, puesto, ubicación y salario sugeridos a partir de un anuncio pegado. No guarda nada.                                                                                                                               |
+
+La adaptación usa los mismos propietarios de copia y asistente que la app. Conserva `resumeId` y `name`, y devuelve `reviewRequired: true`, `generationStatus` y la conversación. El currículum y el anuncio van al modelo capaz de tu conexión; las notas privadas, Conocimiento y el acceso web se quedan fuera. Una respuesta completada puede proponer ediciones o pedir datos que faltan. Si `generationStatus` es `interrupted`, la copia sin cambios sigue disponible: ábrela y continúa cualquier conversación devuelta en lugar de repetir la operación de copia. Una solicitud cancelada también puede haber creado su copia sin cambios; comprueba tus documentos antes de intentarlo de nuevo. Las copias heredan el idioma y las etiquetas de la fuente.
+
+<Frame caption="Una propuesta pendiente de una conversación de adaptación ficticia iniciada por API, abierta en el asistente existente. La copia permanece sin cambios hasta Aceptar.">
+  <img
+    src="/images/guides/career/mcp-tailoring-review.png"
+    alt="Propuesta de resumen que elimina Passionate de una apertura ficticia de desarrollador de juegos, con un motivo y botones Aceptar, Editar y Rechazar."
+  />
+</Frame>
+
+Sus ediciones propuestas vuelven pendientes, cada una con el requisito del anuncio que aborda, las citas del asistente y cualquier cosa que nada comprobado respalde, más los requisitos del anuncio que encontró, brechas incluidas. Cada conjunto nombra la candidatura para cuya copia es (`tailoredFor`), y registrar uno como aceptado en cualquier otro currículum se rechaza. Nada cambia hasta que apruebas: tu cliente de IA aplica una edición aprobada a esa copia con `apply_resume_patch`, pasando `proposalApplications` y `proposalSafety`, para que la decisión se registre en la misma escritura. Si la redacción actual de la edición no es lo que escribe el parche, o la adaptación no lo permite en ese currículum, no se escribe nada. Un conjunto estructural (una edición con una `snapshot`) se aplica entero. Envía `snapshot:<edit id>` como su valor de `proposalApplications`; este recibo acotado identifica la propuesta inmutable incluso cuando su resumen de revisión es largo. Los recibos de prosa nombran el `after` actual. Ambos permiten refinamientos posteriores del usuario en el mismo guardado. Los recibos `true` más antiguos requieren que el contenido guardado coincida exactamente con la propuesta, incluida toda la `snapshot.after` para conjuntos estructurales. Un currículum con ediciones del asistente adaptadas o reformuladas rechaza cambios de contenido que no envíen `proposalSafety`. La ruta explícita `api_documents_copy_for_job` → `api_agent_threads_start` → `api_agent_messages_send` sigue disponible cuando quieres elegir cada paso.
+
+```text
+Copia mi currículum para la candidatura de Northwind Games y pide al asistente de Agent4Jobs Resume que adapte la copia. Muéstrame cada edición propuesta con su requisito, citas y afirmaciones marcadas, y los requisitos con brechas. Aplica solo las que yo apruebe.
+```
+
+El modo carta de presentación usa el prompt de borrador de carta y las reglas de idioma de la app, enviando el anuncio y el texto del currículum vinculado sin notas privadas ni ajustes de diseño. Revisa el `text` devuelto en tu cliente de IA. Solo después de que lo apruebes debería el cliente leer la revisión actual de la nueva carta y llamar a `update_cover_letter` con el cuerpo aprobado como párrafos HTML escapados, `expectedRevision` y los `aiOperationIds` devueltos. Esas referencias conservan el proveedor/modelo original; guardar el texto aprobado no hace ninguna nueva solicitud al modelo. El `coverLetterId` devuelto no significa que el cuerpo del borrador haya sido aceptado. Un borrador fallido no crea ninguna carta. El modo seguimiento ni crea una carta ni registra una respuesta como enviada.
+
+<Frame caption="Tras un guardado aprobado explícito, la carta conserva su conexión y modelo de borrador ficticios incluso después de eliminar esa conexión.">
+  <img
+    src="/images/guides/career/mcp-letter-reviewed-source.png"
+    alt="Cuerpo de carta con un párrafo ficticio de servicios, un intento de solicitud de IA de Fictional MCP Letter AI usando letter-capable, y sus campos de saludo y despedida."
+  />
+</Frame>
+
+```text
+Redacta una carta de presentación para Northwind Games. Muéstrame primero el texto devuelto. Mantén vacío el cuerpo de la carta vinculada hasta que yo lo apruebe, luego guarda esa versión con sus fuentes de solicitud.
+```
+
+Lee todo lo que escriba la IA antes de usarlo. También puedes adaptar currículums y escribir cartas desde la app; consulta [Adaptar un currículum para un trabajo](/es/guides/tailoring-a-resume-for-a-job).
+
+## Limpiar
+
+```text
+Encuentra candidaturas que no hayan cambiado en tres semanas y sugiere a cuáles hacer seguimiento y cuáles cerrar. No cambies nada todavía.
+```
+
+```text
+Añade la etiqueta follow-up a cada candidatura en la etapa applied con una fecha de seguimiento anterior a hoy. Muéstrame la lista primero.
+```
+
+`bulk_update_applications` mueve hasta 200 candidaturas a una etapa o les añade etiquetas. `delete_application` y `bulk_delete_applications` mueven candidaturas a la Papelera con sus cronologías y PDF subidos. Se quedan allí 30 días, luego se eliminan permanentemente. Antes de eso, enuméralas con `api_applications_list_trash`, restaura una con `api_applications_restore`, o elimina una antes con `api_applications_purge`.
+
+## Instrucciones sugeridas para el cliente
+
+Añade esto a las instrucciones de proyecto o sesión de tu cliente para que gestione tus candidaturas con cuidado:
+
+```text
+Usa Agent4Jobs Resume MCP para candidaturas de empleo. Llama a list_applications antes de crear una candidatura para no duplicar una. Antes de que update_application cambie contactos o etiquetas, lee la candidatura y envía la lista completa. Pregúntame antes de delete_application, bulk_delete_applications, bulk_update_applications, o reemplazar un documento adjunto. Puntúa o adapta solo cuando la candidatura tenga una descripción del empleo, y nunca describas una carta o seguimiento redactado como enviado.
+```
+
+## Solución de problemas
+
+| Problema                                                  | Qué hacer                                                                                                                                                                                      |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El cliente no puede ver las herramientas de candidaturas  | Vuelve a conectar el servidor y pide al cliente que actualice sus herramientas.                                                                                                                |
+| El cliente crea duplicados                                | Pídele que enumere las candidaturas primero y coincida por empresa y puesto antes de crear una.                                                                                               |
+| Un cambio de etapa a `rejected` o una solicitud de archivo falla | Esos ya no existen. Usa la etapa `closed` con un motivo.                                                                                                                                |
+| Adjuntar un documento falla                               | Usa un PDF de hasta 10 MiB. El base64 en línea permite 3 MiB codificados (unos 2,25 MiB de bytes de archivo); usa un `storagePath` de tu propiedad para PDF más grandes. Adjunta desde la app si tu cliente no puede leer el archivo. |
+| Un PDF adjunto devuelve 404                               | Autentícate como propietario del archivo con permiso de lectura. La dirección por sí sola no da acceso a un navegador sin sesión ni a otra cuenta.                                             |
+| La puntuación, adaptación o redacción falla               | Comprueba que un proveedor de IA predeterminado está configurado y probado. Para puntuación y adaptación, comprueba también que la candidatura tiene una descripción del empleo y un currículum vinculado. |
+
+## Guías relacionadas
+
+- [Usar el servidor MCP](/es/guides/using-the-mcp-server): conectar un cliente, y la lista completa de herramientas.
+- [Seguir candidaturas de empleo](/es/guides/tracking-job-applications): las vistas de Candidaturas en la app.
+- [Gestionar una candidatura](/es/guides/managing-an-application): la hoja de detalles de la candidatura.
+
+El `matchScore` numérico heredado sigue siendo una evaluación de compatibilidad de 0–100, distinta de la revisión cualitativa de Ajuste en la app; no se inventa ninguna conversión numérica de Ajuste. Envía texto visible del currículum en lugar de notas privadas o ajustes de diseño. Los resultados incluyen detalles aditivos de fuente de solicitud, guardados con la candidatura y conservados después de eliminar la conexión. Una candidatura o currículum cambiado invalida una puntuación en curso antes de que se guarde.

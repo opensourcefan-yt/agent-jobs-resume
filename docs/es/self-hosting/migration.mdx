@@ -1,0 +1,234 @@
+---
+title: "Migrar desde v4"
+description: "Mueve usuarios y currículums desde una instancia autoalojada de Agent4Jobs Resume v4 a la versión actual, importando currículums uno a uno o con los scripts de migración."
+---
+
+Agent4Jobs Resume v4 usaba un esquema de base de datos diferente, así que no puedes actualizar una instalación v4 en su sitio. En su lugar, configuras una instalación nueva junto a ella y copias tus usuarios y currículums. Esta página cubre ese traslado. Para actualizar una instalación v5 existente, consulta [Migrar desde v5](/es/self-hosting/upgrading-to-v6) en su lugar.
+
+<Warning>
+  Mantén tu instancia v4 en ejecución hasta que cada usuario y currículum esté en la instalación nueva y hayas comprobado el resultado.
+  Es tu alternativa si algo sale mal. Trabaja solo en infraestructura y copias de seguridad que estés autorizado a operar.
+</Warning>
+
+## Antes de empezar
+
+Necesitas:
+
+- Tu instancia v4 en ejecución y una copia de seguridad reciente de su base de datos PostgreSQL.
+- Acceso a la base de datos v4 (el origen) y a una base de datos PostgreSQL nueva y vacía para la instalación nueva (el destino).
+- Un plan para la instalación nueva. [Autoalojamiento con Docker](/es/self-hosting/docker) es la opción habitual.
+
+## Elige un método
+
+| Método | Mejor para | Cómo funciona |
+| --- | --- | --- |
+| [Importar currículums uno a uno](#importar-curriculums-uno-a-uno) | Un puñado de currículums | Cada persona exporta sus currículums v4 como JSON y los importa en la instalación nueva. |
+| [Ejecutar los scripts de migración](#ejecutar-los-scripts-de-migracion) | Muchos usuarios y currículums | Los scripts copian usuarios, métodos de inicio de sesión, currículums y estadísticas directamente de base de datos a base de datos. |
+
+## Importar currículums uno a uno
+
+La versión actual lee directamente las exportaciones JSON de v4 y las convierte.
+
+<Steps>
+  <Step title="Exporta desde v4">En tu instancia v4, abre cada currículum y expórtalo como JSON.</Step>
+  <Step title="Importa en la instalación nueva">
+    Inicia sesión en la instalación nueva (crea una cuenta primero si hace falta), selecciona **Importar** en Documentos y elige el
+    archivo JSON. Agent4Jobs Resume reconoce el formato v4 por sí solo. Consulta [Importar currículums](/es/guides/importing-resumes)
+    para más detalles.
+  </Step>
+  <Step title="Comprueba y repite">
+    Revisa el currículum importado, especialmente fechas y diseño, y luego repite con el siguiente.
+  </Step>
+</Steps>
+
+## Ejecutar los scripts de migración
+
+Los scripts viven en el repositorio en la etiqueta `v5.0.20`, la última versión que los incluye. Fueron escritos contra el esquema de base de datos de esa versión, así que creas primero la base de datos destino con esa versión, ejecutas los scripts y solo entonces inicias la versión actual, que trae los datos adelante con sus propias migraciones.
+
+<Warning>
+  No ejecutes los scripts contra una base de datos que una versión más nueva ya haya configurado. No rellenan columnas añadidas
+  después (como el `issuer` de inicio de sesión añadido en v5.2.8), así que los usuarios migrados podrían no poder iniciar sesión. Iniciar la versión actual
+  después de los scripts rellena esas columnas.
+</Warning>
+
+### Preparar los scripts
+
+Instala `tsx` y un cargador `.env` como `dotenvx` en la máquina que ejecuta los scripts, y luego obtén la etiqueta:
+
+```bash
+npm install -g tsx @dotenvx/dotenvx
+git clone --depth=1 --branch v5.0.20 https://github.com/reactive-resume/reactive-resume.git reactive-resume-migration
+cd reactive-resume-migration
+pnpm install
+```
+
+Usa esta copia solo para ejecutar la migración. Tu instalación real ejecuta la versión actual.
+
+Crea un archivo `.env` en la raíz de la copia:
+
+```bash .env
+# La base de datos NUEVA y vacía (destino)
+DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume"
+
+# La base de datos v4 ANTIGUA (origen)
+PRODUCTION_DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume_v4"
+```
+
+<Warning>
+  Comprueba dos veces ambas cadenas de conexión. `DATABASE_URL` es el destino nuevo y `PRODUCTION_DATABASE_URL` es el origen v4 antiguo.
+  Intercambiarlas puede destruir datos. `PRODUCTION_DATABASE_URL` solo lo usan estos scripts, nunca la app.
+</Warning>
+
+### Crear el esquema destino
+
+Aplica las migraciones de `v5.0.20` a la base de datos destino vacía:
+
+```bash
+dotenvx run -- pnpm db:migrate
+```
+
+### Migrar usuarios
+
+```bash
+dotenvx run -- tsx scripts/migration/user.ts
+```
+
+El script:
+
+- Lee usuarios v4 en lotes y crea usuarios coincidentes en el destino.
+- Copia métodos de inicio de sesión (correo y contraseña, Google, GitHub, OAuth personalizado). La autenticación en dos pasos no se copia: cada usuario migrado empieza con ella desactivada.
+- Escribe `scripts/migration/user-id-map.json`, que enlaza cada ID de usuario v4 con su ID nuevo. El script de currículums lo necesita.
+- Guarda el progreso en `scripts/migration/user-progress.json` tras cada lote. Si la ejecución se detiene, ejecútalo de nuevo para continuar desde el último lote guardado.
+
+Termina con un resumen de usuarios creados, cuentas creadas y usuarios omitidos.
+
+<Warning>
+  La autenticación en dos pasos migrada está desactivada. Antes de cambiar el tráfico, di a los usuarios afectados que la activen de nuevo en
+  la instalación nueva. Trata la transición como un cambio en la seguridad de la cuenta.
+</Warning>
+
+### Migrar currículums
+
+```bash
+dotenvx run -- tsx scripts/migration/resume.ts
+```
+
+El script:
+
+- Lee currículums v4 en lotes, convierte cada uno al formato nuevo y lo asigna al usuario correcto mediante el mapa de ID.
+- Copia estadísticas de vistas y descargas, visibilidad pública o privada y el estado bloqueado.
+- Guarda el progreso en `scripts/migration/resume-progress.json` tras cada lote, y continúa desde ahí si lo ejecutas de nuevo.
+
+Termina con un resumen de currículums creados, currículums omitidos y errores.
+
+<Tip>
+  Cada script elimina su archivo de progreso cuando termina. Guarda `user-id-map.json` como registro de qué usuario v4 se convirtió en
+  qué usuario nuevo. No vuelvas a ejecutar los scripts contra un destino poblado para «arreglar» un problema; revisa primero la copia de seguridad de origen, el
+  mapa y el destino.
+</Tip>
+
+<Note>
+  Estos scripts históricos registran limpieza en salida normal, no en `SIGINT`. Prefiere dejar que un lote termine antes de
+  detenerlo. Tras una interrupción, conserva los archivos de progreso y mapa de ID y verifica el último lote antes de reanudar.
+</Note>
+
+### Iniciar la versión actual
+
+Apunta una instalación actual de Agent4Jobs Resume a la base de datos destino e iníciala. Al iniciar aplica cada migración desde `v5.0.20`, lo que también rellena las columnas nuevas para los usuarios migrados. Observa los registros en busca de `Database migrations completed`.
+
+## Después de la migración
+
+<Steps>
+  <Step title="Comprueba los datos">Inicia sesión como unos pocos usuarios y comprueba puntualmente sus currículums.</Step>
+  <Step title="Prueba lo esencial">
+    Descarga un currículum en PDF e inicia sesión con correo y contraseña y con cada proveedor social que uses.
+  </Step>
+  <Step title="Cambia el tráfico">Apunta tu DNS o proxy inverso a la instalación nueva.</Step>
+  <Step title="Retira v4">Tras un periodo de gracia sin problemas, apaga la instancia v4.</Step>
+</Steps>
+
+## Qué se traslada
+
+<AccordionGroup>
+  <Accordion title="Contraseñas">
+    Las personas que se registraron con correo y contraseña conservan su contraseña. No se necesita restablecimiento.
+  </Accordion>
+  <Accordion title="Fotos de perfil e imágenes">
+    La base de datos guarda referencias a fotos, no los archivos. Da a la instalación nueva acceso al mismo almacenamiento (por
+    ejemplo el mismo bucket S3), o las personas vuelven a subir sus fotos.
+  </Accordion>
+  <Accordion title="Inicio de sesión social y OAuth personalizado">
+    Configura los mismos proveedores con los mismos ID de cliente en la instalación nueva. OAuth personalizado ahora usa una
+    URL de devolución diferente, así que actualiza tu proveedor como se describe en [Inicio de sesión único (SSO)](/es/self-hosting/sso). En el primer
+    inicio de sesión, la cuenta del proveedor se enlaza al usuario migrado por correo. Para OAuth personalizado, eso solo funciona si el
+    correo del usuario estaba verificado en v4; en caso contrario el inicio de sesión se detiene con un error «account not linked».
+  </Accordion>
+  <Accordion title="Autenticación en dos pasos">
+    No se traslada. Los usuarios que tenían autenticación en dos pasos en v4 inician sesión solo con su contraseña y pueden configurarla
+    de nuevo en **Configuración → Cuenta**.
+  </Accordion>
+  <Accordion title="Diferencias de esquema">
+    El `visibility` de v4 se convirtió en una bandera pública/privada, el `title` de un currículum se convirtió en su `name`, y los datos del currículum se
+    reorganizaron. Los scripts y el importador manejan estas conversiones.
+  </Accordion>
+</AccordionGroup>
+
+## Recuperar los currículums de una persona más tarde
+
+A veces una persona cambia un currículum en v4 tras la migración principal, o un currículum no llegó. Maneja esto como un caso de recuperación en lugar de volver a ejecutar los scripts, y nunca sobrescribas el currículum en la instalación nueva.
+
+Guarda un registro privado para cada caso, fuera de Git, porque enlaza identificadores de cuenta y currículum:
+
+- ID del caso y la hora de captura de la instantánea de origen.
+- Cómo verificaste que la persona es propietaria de la cuenta.
+- ID del currículum de origen e ID del currículum destino asignado, si hay uno.
+- Hashes de contenido de origen y destino, y el resultado: `no-op`, `export-copy` o `blocked`.
+
+<Steps>
+  <Step title="Confirma que existe un origen">
+    Comprueba que existe una instantánea de origen y anota cuándo se tomó. Los registros faltantes de cada origen disponible no pueden
+    reconstruirse.
+  </Step>
+  <Step title="Verifica propiedad y asignación">
+    Verifica al solicitante mediante tu proceso aprobado de propiedad de cuenta y confirma la asignación de usuario antiguo a nuevo. Un
+    correo, título de currículum o nombre de usuario coincidente por sí solo no es prueba. Detente si alguna comprobación está incompleta.
+  </Step>
+  <Step title="Compara sin escribir">
+    El contenido idéntico es un `no-op`. El contenido que solo existe en el origen, o difiere, es un `export-copy`. La evidencia,
+    asignación, datos válidos u origen faltantes son `blocked`. Los hashes de contenido prueban solo igualdad, nunca propiedad ni
+    autenticidad.
+  </Step>
+  <Step title="Entrega una exportación privada separada">
+    Envía el JSON recuperado en privado mediante un canal aprobado, para que la persona lo importe como un currículum nuevo. Confirma que el
+    hash entregado coincide con el origen.
+  </Step>
+</Steps>
+
+## Solución de problemas
+
+<AccordionGroup>
+  <Accordion title="El script dice que PRODUCTION_DATABASE_URL no está establecido">
+    Pon tanto `DATABASE_URL` como `PRODUCTION_DATABASE_URL` en `.env` y ejecuta los scripts mediante `dotenvx run --` (o
+    exporta las variables tú mismo).
+  </Accordion>
+  <Accordion title="Se omiten usuarios">
+    Un usuario se omite cuando su correo o nombre de usuario ya existe en el destino, o cuando una ejecución anterior ya lo migró.
+    La salida de consola da la razón.
+  </Accordion>
+  <Accordion title="Se omiten currículums">
+    Un currículum se omite cuando su propietario no está en el mapa de ID de usuario, cuando el propietario ya tiene un currículum con el mismo slug,
+    o cuando una ejecución anterior ya lo migró.
+  </Accordion>
+  <Accordion title="Un currículum llega vacío">
+    Cuando un currículum v4 no puede analizarse, los scripts pueden crear datos predeterminados vacíos. Trata eso como una conversión fallida, no
+    un currículum recuperado. Guarda la exportación de origen e impórtala a mano una vez que hayas confirmado que es válida.
+  </Accordion>
+  <Accordion title="Los usuarios migrados no pueden iniciar sesión">
+    Comprueba que iniciaste la versión actual contra la base de datos destino después de los scripts, para que se ejecutaran sus migraciones. El
+    registro de inicio muestra `Database migrations completed`.
+  </Accordion>
+  <Accordion title="La migración es lenta">
+    Los scripts trabajan en lotes para no cargar las bases de datos. Ejecútalos fuera de horas punta, da a ambas bases de datos recursos suficientes o
+    ajusta el tamaño de lote en los archivos de script.
+  </Accordion>
+</AccordionGroup>

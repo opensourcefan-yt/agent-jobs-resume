@@ -1,0 +1,57 @@
+---
+title: "Creador de currículums con IA"
+description: "Usa Agent4Jobs Resume como creador de currículums con IA: conecta tu proveedor OpenAI, Anthropic, Gemini, Ollama u otro para redactar, revisar y adaptar currículums."
+---
+
+Agent4Jobs Resume es un creador de currículums con IA que usa tu proveedor de IA. Conectas un proveedor y una clave en **Configuración → IA**, y el asistente, la revisión de redacción, los borradores de cartas de presentación y las importaciones de archivos pasan todos por ahí. Todo lo demás en Agent4Jobs Resume funciona sin IA.
+
+## Qué puede hacer la IA en Agent4Jobs Resume
+
+Una vez conectado un proveedor, la IA aparece en estos puntos:
+
+- **El asistente.** Ábrelo desde la barra del editor, o con <kbd>⌘</kbd> <kbd>J</kbd> en Mac. Lee el currículum o la carta de presentación abierta y responde en un panel lateral. Cuando quiere cambiar algo, propone modificaciones que revisas antes de aceptar o rechazar. Las modificaciones de texto se aceptan una a una; las modificaciones de campos, entradas o secciones se aceptan como un único conjunto. Puedes adjuntar archivos y puede hacerte una pregunta de aclaración antes de escribir.
+- **Revisión de redacción en Revisión.** La pestaña **Redacción** en el modo Revisión envía el texto del currículum a tu proveedor y devuelve reescrituras sugeridas para los puntos débiles.
+- **Adaptación para un empleo.** Desde una candidatura guardada, **Adaptar un currículum** crea una copia del currículum vinculada a ese empleo. El asistente y Revisión trabajan luego sobre su oferta, así puedes pedir cambios dirigidos a ese puesto.
+- **Borradores de cartas de presentación.** En una nueva carta de presentación, **Borrador desde la oferta** escribe un primer borrador a partir de la candidatura vinculada y del currículum. Sin candidatura, **Borrador desde el currículum** redacta solo desde el currículum. Luego editas el borrador.
+- **Importación de archivos.** Los archivos de Word requieren un proveedor para importarse. Para un PDF eliges cada vez: leerlo sin IA, incluso con un proveedor conectado, o leerlo con IA para una importación más fiel de columnas y tablas, enviando el archivo al proveedor.
+
+Los controles del currículum en el modo Revisión (puntuación de legibilidad, problemas, coincidencia con el empleo) y el [control ATS](/es/guides/using-the-ats-checker) público funcionan sin IA.
+
+## Trae tu proveedor
+
+Agent4Jobs Resume no vende créditos de IA ni ejecuta un modelo por ti. Eliges proveedor, modelo y clave. **Configuración → IA** enumera 16 opciones: OpenAI, Anthropic, Google Gemini, Vercel AI Gateway, OpenRouter, Mistral, Cohere, xAI, Groq, DeepSeek, Together AI, Fireworks AI, Cerebras, Perplexity, Ollama y cualquier endpoint compatible con OpenAI (como un modelo que ejecutas tú).
+
+Esto significa:
+
+- El proveedor te factura directamente lo que usas, a sus precios.
+- El texto del currículum va solo al proveedor elegido, con tu clave, y solo cuando usas una función de IA.
+- Puedes cambiar de proveedor o eliminar la clave en cualquier momento.
+
+## Cuándo usar la IA
+
+La IA ayuda más cuando tienes contenido real del que partir: un currículum existente, una oferta de empleo o notas en bruto sobre tu experiencia. Pide al asistente que acorte un resumen, reescriba puntos en torno a resultados o compruebe un borrador frente a una oferta, luego revisa cada modificación propuesta antes de aceptarla.
+
+## Cuándo no usar la IA
+
+Omite las funciones de IA si no quieres que el contenido del currículum se envíe a un proveedor externo, o si tu instancia no tiene configurada la IA (los servidores autoalojados requieren un secreto de cifrado y Redis para proveedores guardados y asistente). Nunca envíes resultados de la IA a un empleador sin leerlos: eres responsable de cada afirmación del currículum.
+
+<Warning>
+  Revisa cada sugerencia de la IA antes de aceptarla. Los modelos pueden inventar detalles, fechas o cifras que no son ciertas.
+</Warning>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Conecta un proveedor de IA" icon="plug" href="/es/guides/using-ai">
+    Añade proveedor y clave en Configuración, luego prueba la conexión.
+  </Card>
+  <Card title="Usa el asistente" icon="sparkles" href="/es/guides/using-the-assistant">
+    Pide modificaciones y acepta o rechaza cada modificación propuesta.
+  </Card>
+  <Card title="Revisa el currículum" icon="list-check" href="/es/guides/checking-your-resume">
+    Obtén puntuación de legibilidad, problemas y revisión de redacción con IA.
+  </Card>
+  <Card title="Adapta un currículum para un empleo" icon="bullseye" href="/es/guides/tailoring-a-resume-for-a-job">
+    Inicia una copia adaptada o una carta de presentación desde una candidatura guardada.
+  </Card>
+</CardGroup>

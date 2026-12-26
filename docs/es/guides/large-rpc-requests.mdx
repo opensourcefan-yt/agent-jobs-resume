@@ -1,0 +1,99 @@
+---
+title: "Solicitudes RPC grandes"
+description: "Referencia del protocolo de cuerpo por etapas que permite que las solicitudes RPC mayores que el límite de solicitud de 4,5 MB de Vercel lleguen a una instalación de Agent4Jobs Resume."
+---
+
+Vercel limita el cuerpo de solicitud de una Function a 4,5 MB. En una instalación de Agent4Jobs Resume alojada en Vercel, las solicitudes RPC más grandes, como subidas de archivos grandes o adjuntos del asistente, se suben primero al almacenamiento privado de Blob. El servidor luego restaura la solicitud original y la ejecuta con la autenticación, validación y límites habituales.
+
+La app web hace esto por ti: prepara por etapas cualquier cuerpo de solicitud RPC de 3 MiB o más, y envía los cuerpos más pequeños directamente. Solo necesitas esta página si escribes tu propio cliente para `/api/rpc` contra una instalación de Vercel.
+
+## Alcance
+
+| Elemento              | Valor                                                                                                                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Se aplica a           | Solo `POST /api/rpc/...`                                                                                                                                                                                                                              |
+| No se aplica a        | La API REST (`/api/openapi`) y MCP (`/mcp`). Sus cuerpos siguen sujetos al límite de 4,5 MB en Vercel.                                                                                                                                              |
+| Disponible en         | Instalaciones que se ejecutan en Vercel con almacenamiento Blob (`STORAGE_BACKEND=blob`, el predeterminado allí). En cualquier otro lugar, el paso de preparación devuelve `404` y envías la solicitud directamente. La preparación por etapas también necesita Redis; sin él, el paso de preparación devuelve `503`. |
+| Tamaño máximo por etapas | 160 MiB de bytes de solicitud serializados, incluidos base64 y el encuadre RPC                                                                                                                                                                     |
+| Tiempos de vida       | URL de subida: 5 minutos. Referencia por etapas: 10 minutos.                                                                                                                                                                                          |
+| Número de usos        | Uno. La referencia se consume en cuanto una solicitud de finalización pasa las comprobaciones de usuario y ruta, tanto si la llamada RPC luego tiene éxito como si falla.                                                                             |
+| Límite de frecuencia  | 30 solicitudes de preparación por usuario por minuto                                                                                                                                                                                                  |
+
+## Protocolo
+
+### 1. Preparar
+
+Indica al servidor lo que estás a punto de enviar.
+
+```http
+POST /api/storage/stage
+Content-Type: application/json
+x-api-key: YOUR_API_KEY
+
+{ "path": "/api/rpc/storage/uploadFile", "contentType": "multipart/form-data; boundary=...", "size": 10485861 }
+```
+
+| Campo         | Tipo    | Descripción                                                                        |
+| ------------- | ------- | ---------------------------------------------------------------------------------- |
+| `path`        | string  | Ruta y cadena de consulta de la solicitud RPC original. Debe empezar con `/api/rpc`. |
+| `contentType` | string  | El encabezado `Content-Type` de la solicitud original, incluido cualquier límite multipart. |
+| `size`        | integer | Longitud exacta en bytes del cuerpo original serializado. Como máximo 167.772.160 (160 MiB). |
+
+Autentícate con un encabezado `x-api-key`, un token bearer de OAuth o una cookie de sesión. Si la solicitud lleva un encabezado `Origin`, debe coincidir con el origen propio de la instalación.
+
+Respuesta `200`:
+
+```json
+{ "id": "3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44", "url": "https://..." }
+```
+
+Si recibes `404`, la instalación no prepara cuerpos por etapas (por ejemplo, se ejecuta en Docker). Envía la solicitud original sin cambios, y omite también la preparación por etapas en solicitudes posteriores.
+
+### 2. Subir
+
+Sube los bytes exactos del cuerpo a la URL del paso 1.
+
+```http
+PUT <url from step 1>
+Content-Type: application/octet-stream
+
+<exact serialized body bytes>
+```
+
+No envíes tus credenciales de Agent4Jobs Resume a esta URL. El cuerpo debe tener exactamente `size` bytes, enviados como `application/octet-stream`.
+
+### 3. Finalizar
+
+Envía la solicitud original con un cuerpo vacío y la referencia por etapas en el encabezado `x-resume-staged-body`:
+
+```http
+POST /api/rpc/storage/uploadFile
+x-api-key: YOUR_API_KEY
+x-resume-staged-body: 3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44
+```
+
+Usa la misma `path` (incluida la cadena de consulta) y el mismo usuario que en el paso 1. El servidor reemplaza el cuerpo con los bytes por etapas, establece `Content-Type` en el `contentType` almacenado, elimina el objeto por etapas y devuelve la respuesta RPC normal.
+
+## Errores
+
+| Estado | Paso              | Causa                                                                                                                         |
+| ------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | Preparar          | JSON no válido, una `path` fuera de `/api/rpc` o en otro origen, o `size` por encima del máximo.                             |
+| `400`  | Finalizar         | Referencia mal formada, un método distinto de `POST`, preparación por etapas no disponible en esta instalación, o falta el objeto por etapas. |
+| `401`  | Preparar, finalizar | No autenticado, o el encabezado `Origin` no coincide.                                                                       |
+| `403`  | Finalizar         | La referencia pertenece a otro usuario o a otra ruta.                                                                         |
+| `404`  | Preparar          | La preparación por etapas no está disponible en esta instalación.                                                             |
+| `409`  | Finalizar         | Una solicitud paralela ya usó la referencia.                                                                                  |
+| `410`  | Finalizar         | La referencia caducó o ya se usó.                                                                                             |
+| `413`  | Finalizar         | El número de bytes subidos difiere de `size`.                                                                                 |
+| `429`  | Preparar          | Límite de frecuencia superado.                                                                                                |
+| `503`  | Preparar          | Redis no está disponible.                                                                                                     |
+
+Un `404` de preparación hace que la app web envíe el RPC directamente. Otras respuestas de preparación sin éxito, y las respuestas de subida de bytes sin éxito, se detienen antes de la finalización y muestran un error traducido con el estado HTTP. Si una solicitud falla antes de que llegue una respuesta, no hay estado HTTP disponible.
+
+Una referencia no puede reintentarse. Si se pierde una respuesta de finalización, comprueba si el cambio se guardó antes de preparar por etapas y enviar la solicitud de nuevo.
+
+## Páginas relacionadas
+
+- [Usar la API](/es/guides/using-the-api): la API REST, que la mayoría de las integraciones deberían usar.
+- [Desplegar en Vercel](/es/self-hosting/vercel): requisitos de alojamiento, incluidos el almacenamiento Blob y Redis.

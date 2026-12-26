@@ -1,0 +1,64 @@
+---
+title: "Comprobar el estado del servicio"
+description: "Descubre si agent4jobs.vercel.app está en funcionamiento, consulta su tiempo de actividad reciente y aprende qué hacer cuando Agent4Jobs Resume va lento o no se puede acceder a él."
+---
+
+Si agent4jobs.vercel.app no carga, va lento o algo que normalmente funciona sigue fallando, comprueba primero la página de estado. Te dice
+si el problema está de nuestro lado o del tuyo.
+
+## Comprobar la página de estado
+
+Abre [status.agent4jobs.vercel.app](https://status.agent4jobs.vercel.app). La página muestra:
+
+- Si el servicio está **En línea** ahora mismo, y desde cuándo.
+- El tiempo de actividad de las últimas 24 horas, los últimos 7 días y cada mes reciente.
+- Cuándo lo comprobó por última vez. El servicio se comprueba cada minuto desde varios lugares de todo el mundo.
+
+<Card title="Estado de Agent4Jobs Resume" icon="signal" href="https://status.agent4jobs.vercel.app">
+  Tiempo de actividad en vivo y reciente de agent4jobs.vercel.app.
+</Card>
+
+## Si el servicio está caído o va lento
+
+<Steps>
+  <Step title="Confírmalo en la página de estado">
+    Si la página de estado muestra un problema, está de nuestro lado. No necesitas hacer nada más.
+  </Step>
+  <Step title="Espera y vuelve a intentarlo">
+    La mayoría de las interrupciones y ralentizaciones son breves. Vuelve a intentarlo en unos minutos. Tus documentos están seguros en el servidor mientras no está
+    disponible.
+  </Step>
+  <Step title="Busca anuncios">
+    Las interrupciones más largas y el mantenimiento planificado se anuncian en [GitHub](https://github.com/reactive-resume/reactive-resume)
+    y el [servidor de Discord](https://discord.gg/aSyA5ZSxpb).
+  </Step>
+</Steps>
+
+## Si la página de estado dice que todo está bien
+
+El problema probablemente está entre tu dispositivo y el servicio. Prueba esto en orden:
+
+1. Recarga la página.
+2. Comprueba tu conexión a internet abriendo otro sitio web.
+3. Abre agent4jobs.vercel.app en una ventana privada. Si funciona allí, una extensión del navegador, como un bloqueador de anuncios o de scripts, puede estar
+   interponiéndose.
+4. Prueba un navegador o dispositivo diferente.
+
+Si pierdes tu conexión mientras editas, el editor lo dice debajo del nombre del documento y conserva tus cambios en este
+dispositivo. Se envían en cuanto vuelves a estar en línea. Descargar y compartir no están disponibles hasta entonces.
+
+¿Sigues atascado? Pregunta en [Discusiones de GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a).
+Si puedes reproducir un error, [abre un problema](https://github.com/reactive-resume/reactive-resume/issues).
+
+## Si ejecutas tu propia copia
+
+La página de estado solo cubre agent4jobs.vercel.app. Una copia autoalojada informa de su propia salud en `/api/health` en tu dirección, por
+ejemplo `https://resume.example.com/api/health`. Devuelve `healthy` cuando la base de datos, el almacenamiento de archivos y (si lo usas)
+Redis funcionan, y un error HTTP `503` cuando alguno de ellos falla. Consulta [Autoalojamiento con Docker](/es/self-hosting/docker) para la configuración y las
+comprobaciones de salud.
+
+## Ayuda a mantener el servicio en funcionamiento
+
+Agent4Jobs Resume es gratuito y no tiene anuncios ni inversores. Los costes del servidor los pagan las donaciones, de modo que los periodos de mucha actividad aún pueden ralentizarlo. Si Agent4Jobs Resume te ayuda, considera
+[donar en Open Collective](https://opencollective.com/reactive-resume/donate). Si necesitas disponibilidad garantizada,
+puedes [alojar tu propia copia](/es/self-hosting/docker).

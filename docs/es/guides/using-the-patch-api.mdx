@@ -1,0 +1,226 @@
+---
+title: "Usar la API de parches"
+description: "Cambia campos individuales de un currículum de Agent4Jobs Resume con JSON Patch (RFC 6902): añade, elimina, reemplaza y mueve elementos, establece fechas y evita sobrescribir ediciones."
+---
+
+El endpoint de parches te permite hacer cambios pequeños y dirigidos al contenido de un currículum sin enviar todo el documento. Envías una lista de operaciones de [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902) y el servidor las aplica juntas y devuelve el currículum actualizado. Es el mismo mecanismo que usa la herramienta `apply_resume_patch` del servidor MCP.
+
+## Antes de empezar
+
+- Crea una clave de API y prueba una primera solicitud, como se describe en [Usar la API](/es/guides/using-the-api).
+- Encuentra el ID del currículum con `GET /api/openapi/resumes`, luego obtén su contenido actual con `GET /api/openapi/resumes/{id}`. Las rutas en tus operaciones apuntan al objeto `data` de esa respuesta.
+- Ten a mano el [esquema JSON de Agent4Jobs Resume](/es/guides/json-resume-schema). Enumera cada campo, su tipo y qué campos necesita un elemento nuevo.
+
+## Elegir PATCH o PUT
+
+| Quieres                                                   | Usa                             |
+| ------------------------------------------------------------- | ------------------------------- |
+| Cambiar un campo, como el titular o un nombre de empresa      | `PATCH /resumes/{id}`           |
+| Añadir, eliminar o reordenar entradas en una sección                   | `PATCH /resumes/{id}`           |
+| Cambiar la plantilla, colores, fuentes o diseño                  | `PATCH /resumes/{id}`           |
+| Cambiar el nombre del currículum, su slug o etiquetas, o hacerlo público | `PUT /resumes/{id}`             |
+| Reemplazar todo el contenido del currículum a la vez                      | `PUT /resumes/{id}` con `data` |
+
+PATCH solo cambia los `data` del currículum. El nombre, slug, etiquetas y ajuste público están fuera de `data`, así que cámbialos con `PUT`, que actualiza solo los campos que envías.
+
+## Enviar un parche
+
+```http
+PATCH /api/openapi/resumes/{id}
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+```
+
+El cuerpo contiene las operaciones y, opcionalmente, la versión del currículum en la que las basaste:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }]
+}
+```
+
+| Campo               | Requerido | Descripción                                                                                                                                                                        |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operations`        | Sí      | Al menos una operación JSON Patch. Se ejecutan en orden.                                                                                                                              |
+| `expectedUpdatedAt` | No       | El `updatedAt` del currículum cuando lo leíste. Si el currículum ha cambiado desde entonces, el parche se rechaza con `409`. Consulta [Evitar sobrescribir otras ediciones](#evitar-sobrescribir-otras-ediciones). |
+
+Cada operación tiene estas propiedades:
+
+| Propiedad | Requerido                        | Descripción                                                                                                             |
+| -------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `op`     | Sí                             | `add`, `remove`, `replace`, `move`, `copy` or `test`                                                                    |
+| `path`   | Sí                             | Un [JSON Pointer (RFC 6901)](https://datatracker.ietf.org/doc/html/rfc6901) a los datos del currículum, como `/basics/name` |
+| `value`  | Para `add`, `replace` y `test` | El valor a escribir o comparar                                                                                           |
+| `from`   | Para `move` y `copy`           | Un JSON Pointer al origen                                                                                            |
+
+Un parche exitoso devuelve `200` con el currículum actualizado completo, incluido su nuevo `updatedAt`.
+
+## Ejemplos
+
+### Reemplazar campos básicos
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      { "op": "replace", "path": "/basics/name", "value": "David Kowalski" },
+      { "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }
+    ]
+  }'
+```
+
+### Añadir una entrada de experiencia
+
+Una entrada nueva debe ser un elemento completo: incluye cada campo requerido de ese tipo de elemento, un `id` único (un UUID) y `"hidden": false`. Establece sus fechas en `dates` y deja `period` vacío; el servidor lo completa.
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      {
+        "op": "add",
+        "path": "/sections/experience/items/0",
+        "value": {
+          "id": "019a0000-0000-7000-8000-000000000001",
+          "hidden": false,
+          "company": "Northwind Games",
+          "position": "Senior Gameplay Engineer",
+          "location": "Remote",
+          "period": "",
+          "dates": { "start": "2024-01", "end": null, "present": true },
+          "website": { "url": "", "label": "" },
+          "description": "<p>Leading the combat systems team.</p>",
+          "roles": []
+        }
+      }
+    ]
+  }'
+```
+
+Un índice numérico inserta en esa posición (`0` pone la entrada primero). El índice especial `-` añade al final, como en `/sections/skills/items/-`.
+
+### Eliminar una entrada
+
+Elimina la segunda habilidad:
+
+```json
+{ "operations": [{ "op": "remove", "path": "/sections/skills/items/1" }] }
+```
+
+### Mover una entrada dentro de una sección
+
+Mueve la primera entrada de experiencia a la tercera posición:
+
+```json
+{ "operations": [{ "op": "move", "from": "/sections/experience/items/0", "path": "/sections/experience/items/2" }] }
+```
+
+### Cambiar el diseño
+
+Cambia la plantilla y el color primario:
+
+```json
+{
+  "operations": [
+    { "op": "replace", "path": "/metadata/template", "value": "bronzor" },
+    { "op": "replace", "path": "/metadata/design/colors/primary", "value": "rgba(37, 99, 235, 1)" }
+  ]
+}
+```
+
+### Ocultar una sección
+
+```json
+{ "operations": [{ "op": "replace", "path": "/sections/interests/hidden", "value": true }] }
+```
+
+## Fechas
+
+Las entradas de experiencia (y sus puestos), educación, proyectos y voluntariado, y premios, certificaciones y publicaciones, tienen un objeto `dates` estructurado:
+
+```json
+"dates": { "start": "2022-03", "end": null, "present": true }
+```
+
+| Campo     | Valor                                                                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Un año (`"2022"`) o un año y mes (`"2022-03"`), o `null`. Las entradas de fecha única (premios, certificaciones, publicaciones) usan solo `start`. |
+| `end`     | Un año o año y mes, o `null` mientras la entrada está en curso o para fechas únicas.                                                          |
+| `present` | `true` cuando la entrada está en curso. Se imprime como "Actualidad" en el idioma del currículum.                                                           |
+| `raw`     | Opcional. Texto de fecha personalizado, o texto importado que no pudo leerse exactamente. Se imprime como se escribió, sea cual sea el formato de fecha.                  |
+
+**Escribe `dates`, no el texto.** Cada entrada también tiene un campo de texto, `period` (rangos) o `date` (fechas únicas). En cada guardado, el servidor reescribe ese texto desde `dates`, en el idioma y formato de fecha del currículum (`/metadata/page/dateFormat`: `short`, `long`, `numeric` o `iso`). Un parche que cambia solo `period` o `date` se sobrescribe y el currículum conserva sus fechas antiguas.
+
+Para cambiar las fechas de una entrada, reemplaza todo el objeto:
+
+```json
+{
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/sections/experience/items/0/dates",
+      "value": { "start": "2021", "end": "2024-06", "present": false }
+    }
+  ]
+}
+```
+
+Con el formato de fecha `long`, el `period` de esa entrada se convierte en "2021 – junio de 2024". Una entrada enviada sin `dates` (por ejemplo desde una exportación más antigua) las obtiene leídas de su texto.
+
+## Evitar sobrescribir otras ediciones
+
+Alguien podría editar el currículum en el navegador entre tu lectura y tu escritura. Dos herramientas te protegen:
+
+**`expectedUpdatedAt`** rechaza todo el parche si el currículum cambió después de que lo leíste. Envía el valor `updatedAt` de tu última lectura:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Lead Game Developer" }]
+}
+```
+
+Si el currículum ha avanzado, obtienes `409` con el código `RESUME_VERSION_CONFLICT` y el `updatedAt` actual en `data`. Lee el currículum de nuevo, reconstruye tus operaciones y reinténtalo.
+
+**`test`** comprueba un valor antes de que se ejecuten las otras operaciones. Si no coincide, no se aplica nada:
+
+```json
+{
+  "operations": [
+    { "op": "test", "path": "/basics/name", "value": "David Kowalski" },
+    { "op": "replace", "path": "/basics/name", "value": "Dave Kowalski" }
+  ]
+}
+```
+
+## Qué ocurre cuando se aplica un parche
+
+- **Todo o nada.** Las operaciones se ejecutan en orden dentro de una transacción. Si alguna operación falla, o el resultado no coincide con el esquema del currículum, ninguna se guarda.
+- **Validación.** El currículum parcheado debe pasar la misma validación que cualquier otro guardado. Por ejemplo, `/metadata/template` debe ser una de las plantillas disponibles. Los campos de texto enriquecido como `description` y `/summary/content` son cadenas HTML, así que envía HTML (`<p>…</p>`) en lugar de texto sin formato o Markdown.
+- **Historial.** Cada parche exitoso guarda una versión en el historial del currículum. Aparece como **Edición de IA**, descrita como "del asistente o API", y puedes restaurar una versión anterior desde el editor. Consulta [Deshacer cambios e historial de versiones](/es/guides/undoing-changes-and-version-history).
+- **Las cartas de presentación salen del currículum.** Si un parche añade una sección de tipo `cover-letter`, el servidor guarda su carta como una carta de presentación separada vinculada al currículum y elimina la sección. Gestiona las cartas con los endpoints `/cover-letters` en su lugar.
+- **Los currículums públicos se actualizan de una vez.** Si el currículum es público, el cambio es visible en su página pública de inmediato.
+
+## Errores
+
+| Estado | Código                       | Causa                                                                                                                                                                                                                                     |
+| ------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `BAD_REQUEST`              | El cuerpo está mal formado, por ejemplo `operations` está vacío o a una operación le falta `value` o `from`.                                                                                                                                         |
+| `400`  | `INVALID_PATCH_OPERATIONS` | Una operación apunta a una ruta que no existe, un `test` falló o el resultado no coincide con el esquema. `data` contiene el `index` que falla, la `operation` y un `code` como `TEST_OPERATION_FAILED` o `OPERATION_PATH_UNRESOLVABLE`. |
+| `401`  | `UNAUTHORIZED`             | La clave de API falta, está revocada o caducada.                                                                                                                                                                                               |
+| `404`  | `NOT_FOUND`                | El currículum no existe o pertenece a otra persona.                                                                                                                                                                                      |
+| `409`  | `RESUME_VERSION_CONFLICT`  | El currículum cambió después de `expectedUpdatedAt`.                                                                                                                                                                                             |
+| `403`  | `RESUME_LOCKED`            | El currículum está bloqueado. Desbloquéalo con `POST /resumes/{id}/lock` y `{ "isLocked": false }`, o en la aplicación.                                                                                                                                |
+
+<Note>Las escrituras en currículums bloqueados devuelven HTTP `403` con código `RESUME_LOCKED`. Desbloquea el currículum antes de reintentarlo.</Note>
+
+## Guías relacionadas
+
+- [Usar la API](/es/guides/using-the-api): claves, autenticación y los otros endpoints.
+- [Esquema JSON de Agent4Jobs Resume](/es/guides/json-resume-schema): cada ruta y tipo de valor que puedes parchear.
+- [Usar el servidor MCP](/es/guides/using-the-mcp-server): deja que un cliente de IA escriba estos parches por ti.

@@ -1,0 +1,107 @@
+---
+title: "Trabajos de limpieza del almacenamiento"
+description: "Inspecciona y recupera el trabajo duradero de eliminación del almacenamiento en una instalación autoalojada."
+---
+
+Esta guía es para quien opera una instalación autoalojada y para quien contribuye e investiga la eliminación
+del almacenamiento.
+
+La eliminación definitiva de un documento y de una cuenta escribe filas `storage_cleanup_job` en la misma transacción
+de base de datos que la eliminación de la fila. Una fila permanece hasta que su prefijo de almacenamiento resulte vacío en la
+verificación. Los trabajos son trabajo interno de eliminación: no se exponen en la interfaz del producto.
+
+## Qué se ejecuta
+
+- Servidor Node: `startup/storage-cleanup.ts` cada minuto.
+- Vercel: el cron existente `/api/career/run` también procesa la limpieza.
+- Cloudflare: el manejador programado ejecuta la limpieza junto con el ejecutor de carrera y espera a ambos antes de cerrar
+  el pool.
+- Los pasos inmediatos tras la eliminación están limitados; reducen el retraso pero no son la garantía de durabilidad.
+
+Los fallos de la limpieza del almacenamiento nunca bloquean la eliminación del documento o de la cuenta. El trabajo
+duradero es el objetivo de los reintentos.
+
+## Señales
+
+Los programadores registran un agregado saneado cuando queda trabajo de limpieza:
+
+```text
+[storage-cleanup] Cleanup work remains. See docs/contributing/storage-cleanup.mdx for inspection and requeue.
+{ completed, missing, failed, partial, abandoned }
+```
+
+El agregado anterior no contiene ninguna clave de almacenamiento, ningún ID del propietario y ningún error del proveedor.
+Inspecciona la tabla directamente cuando la señal se repita.
+
+## Inspección
+
+Agregado limitado, seguro de ejecutar en producción:
+
+```sql
+SELECT status, count(*)
+FROM storage_cleanup_job
+GROUP BY status
+ORDER BY status;
+```
+
+Los detalles de los trabajos son privados: `id` puede contener un ID del propietario y `last_error` puede contener rutas o
+identificadores del proveedor. Inspecciónalos en local; no los pegues en un canal de incidentes. Fallos recientes:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'pending'
+ORDER BY next_attempt_at
+LIMIT 50;
+```
+
+Trabajos abandonados, que los reintentos automáticos ya no retoman:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'abandoned'
+ORDER BY updated_at
+LIMIT 50;
+```
+
+La misma restricción vale para `owner_id` y `storage_key`, que contienen identificadores de la cuenta y rutas de
+almacenamiento.
+
+## Recuperación
+
+Cuando el almacenamiento vuelva a estar sano, vuelve a poner en cola los trabajos abandonados. Pon a cero los intentos y el token de lease de
+modo que el programador haga una nueva ejecución limitada. Deja sin cambios propietario y clave:
+
+```sql
+UPDATE storage_cleanup_job
+SET status = 'pending',
+    attempts = 0,
+    claim_token=NULL,
+    next_attempt_at = now(),
+    last_error = NULL
+WHERE status = 'abandoned';
+```
+
+Los trabajos en espera reintentan automáticamente. Para reintentar al instante un único trabajo en un entorno controlado, establece su
+`next_attempt_at` a `now()` en lugar de poner a cero sus intentos.
+
+Nunca elimines a mano una fila de limpieza a menos que su prefijo de almacenamiento resulte desaparecido en la verificación.
+Una fila es el único objetivo de eliminación que queda tras una eliminación exitosa de la base de datos.
+
+## Eliminación de la cuenta
+
+La eliminación de un usuario ejecuta un trigger de base de datos que sustituye los trabajos más restringidos de ese propietario por
+un único trabajo `uploads/<owner-id>` en la misma transacción. La tabla no tiene deliberadamente ninguna clave externa hacia
+el usuario, así que la eliminación de la cuenta no puede eliminar en cascada el objetivo de eliminación. Las
+eliminaciones Better Auth, administrador e invitado y la ruta de eliminación de la cuenta en el producto usan
+todos ese trigger.
+
+La publicación de una subida detiene el mismo bloqueo del propietario que la eliminación. Una subida iniciada
+termina antes de que la eliminación pueda hacer commit; una subida cuya cuenta ya ha desaparecido se rechaza.
+La vinculación de la cuenta de invitado excluye de su instantánea de copia tanto los prefijos de eliminación en espera como
+los abandonados, de modo que los archivos eliminados no puedan escapar a la cuenta de destino.
+
+Las instancias de servidor más antiguas no toman estos bloqueos. Durante una actualización, procesa sus subidas activas
+y las peticiones de vinculación de la cuenta antes de iniciar los nuevos workers de eliminación; un despliegue con
+versiones mezcladas no ofrece esta garantía de publicación.

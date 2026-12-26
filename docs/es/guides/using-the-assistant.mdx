@@ -1,0 +1,365 @@
+---
+title: "Usar el asistente"
+description: "Pide al asistente de IA que mejore tu currículum o carta de presentación, luego revisa y acepta o rechaza sus cambios propuestos. Nada cambia hasta que aceptas."
+---
+
+El asistente es un panel de chat de IA junto a tu documento en el editor. Lee el currículum o carta que tienes abierto, y la oferta de empleo cuando el documento está vinculado a una candidatura, luego propone cambios para que los revises. Las sugerencias solo de texto pueden aceptarse individualmente; los cambios a campos, entradas o secciones se revisan y aceptan como un conjunto. Nunca cambia tu documento por sí mismo. En web, cuando empiezas desde un currículum base, la primera edición aceptada hace una copia y la abre con esa edición aplicada. El original permanece sin cambios. Una copia de empleo existente ya está separada y se edita en el lugar, al igual que las cartas de presentación.
+
+**Preparar borradores** en Postularse genera una revisión combinada de propuestas de adaptación pendientes, un borrador de carta y respuestas para preguntas de formulario pegadas después de una divulgación de contexto. Cada sección necesita aprobación; se aplican protecciones de versión existentes y recuperación de borradores limitada a la cuenta. Consulta [Preparar la candidatura juntos](/es/guides/writing-application-answers#preparar-la-candidatura-juntos). Nada se envía a un empleador.
+
+## Antes de empezar
+
+Conecta un proveedor de IA con tu propia clave de API. Consulta [Conectar un proveedor de IA](/es/guides/using-ai). Si abres el asistente antes de conectar uno, ofrece conectar uno en el lugar.
+
+## Abrir el asistente
+
+En el editor, selecciona **Asistente** (el botón de destello) en la barra del editor, junto al botón del reloj, o pulsa <kbd>⌘</kbd> <kbd>J</kbd> en un Mac. Púlsalo de nuevo, o selecciona **Cerrar el asistente** (×) en el panel, para cerrarlo. En Windows y Linux, <kbd>Ctrl</kbd> <kbd>J</kbd> permanece como atajo de Descargas del navegador mientras el asistente está cerrado, así que ábrelo con el botón; <kbd>Ctrl</kbd> <kbd>J</kbd> luego lo cierra.
+
+<Frame caption="Revisa una edición pendiente en un ejemplo de invitado ficticio">
+  <img
+    src="/images/guides/career/chat-assistant.png"
+    alt="Asistente reemplazando el panel del editor, con una edición de resumen pendiente en el ejemplo de invitado ficticio David Kowalski"
+  />
+</Frame>
+
+El asistente ocupa el lugar del panel actual, manteniendo la página visible. Cerrarlo vuelve al panel que estabas usando. En teléfonos, llena la pantalla.
+
+También puedes llegar a él desde otro lugar:
+
+- En la barra de comandos (<kbd>⌘</kbd> <kbd>K</kbd>), escribe una pregunta y elige **Preguntar al asistente**. Fuera del editor, elige el documento primero. La pregunta aparece en su redactor; revísala y pulsa enviar cuando estés listo. Consulta [Usar la barra de comandos](/es/guides/using-the-command-bar).
+
+Si ningún proveedor probado está habilitado, la barra de comandos indica ese requisito y abre la configuración de proveedor en el lugar. Cerrar o
+terminar la configuración conserva tu pregunta; elige Preguntar de nuevo para continuar. La Búsqueda nativa usa el mismo flujo de configuración antes de abrir
+y deja la pregunta sin enviar en el documento indicado.
+
+Para búsqueda de empleo y orientación para entrevistas, abre **Carrera → Orientador**, o abre una candidatura y selecciona **Preguntar al orientador**. Ese orientador trabaja con tu Conocimiento y contexto de candidatura. Esta guía cubre editar currículums y cartas; [Espacios de trabajo de Carrera y Candidatura](/es/guides/career-overview) cubre el orientador de carrera.
+
+Ambos chats empiezan con **¿En qué deberíamos trabajar?** y una lista de sugerencias. El menú de conexión indica la conexión
+y modelo en uso. Antes de enviar, comprueba las fichas de contexto en la caja de mensaje para ver qué documentos, detalles de candidatura
+o Conocimiento has elegido compartir.
+El botón de teclado en la caja de mensaje abre la [ayuda de atajos](/es/guides/keyboard-shortcuts).
+
+Desplázate hacia arriba para leer mensajes anteriores. **Más reciente** vuelve al mensaje más nuevo y reanuda seguir texto nuevo. Se oculta cuando llegas al fondo, incluido un pequeño hueco mientras el desplazamiento se asienta, y permanece fuera del orden de tabulación del teclado mientras está oculto.
+
+## Pedir un cambio
+
+<Steps>
+  <Step title="Escoge una sugerencia o escribe la tuya">
+    Una conversación nueva empieza con algunas sugerencias, como **Encontrar viñetas débiles**, **Ajustar a una página** y **Redactar un resumen** para un currículum, o **Hacer la apertura más fuerte** y **Hacerla más corta** para una carta. Cuando el documento está vinculado a una candidatura, **Adaptar a la oferta de …** aparece primero.
+
+    O escribe en la caja (**Pregunta, o describe un cambio…**) y pulsa <kbd>Enter</kbd>. Usa <kbd>Shift</kbd> <kbd>Enter</kbd> para una línea nueva.
+
+  </Step>
+  <Step title="Déjalo leer y responder">
+    El asistente lee tu documento, luego responde en una frase o dos y muestra sus sugerencias como un conjunto de ediciones propuestas. Puedes seguir editando tu documento mientras trabaja.
+  </Step>
+</Steps>
+
+Las solicitudes específicas funcionan mejor: "Reescribe mi resumen para un puesto frontend senior", "Haz que las viñetas en mi empleo más reciente empiecen con resultados" o "Acorta esta carta a menos de 250 palabras". Cuando solo haces una pregunta, como "¿Qué viñeta es la más débil?", el asistente responde sin proponer ediciones.
+
+Para currículums, también puedes pedir añadir entradas o secciones personalizadas, o cambiar tu nombre, titular, títulos de sección y campos de texto de entrada. Por ejemplo, "Añade una sección Patentes con esta patente" crea una sección personalizada con entradas estructuradas; no pone un encabezado dentro de una descripción de proyecto. Idiomas, Certificaciones y Habilidades usan sus propias entradas tipadas. Crea o abre cartas de presentación a través de **Documentos**; no pueden añadirse como secciones de currículum. El resumen, secciones y entradas ocultos se excluyen de la vista de documento del asistente. Muéstralos en Escribir primero si quieres trabajar en ellos.
+
+Las solicitudes que involucran campos, entradas o secciones aparecen como un conjunto que muestra los campos afectados. Revisa el conjunto, luego acéptalo o recházalo junto. Si el texto o estructura del currículum cambia antes de aceptar, pide de nuevo un conjunto nuevo; esto evita sobrescribir tus cambios más nuevos. Las sugerencias de currículum solo de texto y sugerencias de carta de presentación aún funcionan párrafo por párrafo.
+
+Las sugerencias de campo identifican la entrada y puesto que cambian. Las sugerencias de entrada muestran los campos almacenados, incluidos niveles de competencia, iconos y colores, y cada conjunto conserva las razones de sus cambios. Una edición de texto añade o reescribe un párrafo o viñeta, suministrado en una línea. Los registros multilínea ambiguos y encabezados de sección dentro de ese texto se rechazan; pide una sección nueva en su lugar. El texto citado como `"## Idiomas"` permanece como texto ordinario.
+
+Fuera de la traducción, algunos campos, incluidas fechas existentes, campos de sitio web, listas de palabras clave e idioma de página, aún necesitan **Escribir** o **Diseño**. Selecciona **Abrir Escribir** en el asistente: **Datos básicos** contiene nombre, titular y datos de contacto; cada sección contiene sus entradas; **Añadir sección** añade una sección faltante. También puedes importar un currículum antiguo desde Documentos para completar un currículum en blanco.
+
+Para otro idioma, elige **Traducir a…** en el menú del documento o asistente, escoge un idioma diferente del idioma de página de origen, luego elige **Crear copia de idioma**. El idioma de origen se excluye del selector. Tu original permanece sin cambios. La copia privada usa ese idioma de página para encabezados generados, palabras de fecha y dirección del texto. Abre el asistente con una solicitud sin enviar: elige tu conexión, comprueba qué se enviará, luego pulsa **Enviar**. Crear la copia no hace ninguna llamada de IA.
+
+Las traducciones de texto visible —incluidos encabezados explícitos, palabras clave, puestos anidados, campos personalizados y etiquetas de enlace— vuelven como un conjunto para revisar antes de aceptar. El formato, destinos de enlace, direcciones de correo electrónico, números de teléfono y fechas estructuradas permanecen intactos; los nombres propios y datos deberían conservar su significado. El contenido oculto y notas privadas permanecen en la copia, sin traducir, y no se envían para traducción. Los cambios a campos de nombre y cifras se marcan para que los compruebes. Comprueba nombres, cifras, significado y diseño antes de aceptar; una propuesta no es garantía de calidad de traducción. Si el currículum cambia, pide un conjunto nuevo. Las traducciones demasiado grandes o incompletas se rechazan en lugar de presentarse en silencio como completas.
+
+<Frame caption="Crea una copia de idioma separada antes de solicitar traducciones. Currículum ficticio; las traducciones requieren una conexión de IA elegida y Enviar.">
+  <img
+    src="/images/guides/career/language-copy.png"
+    alt="Cuadro de diálogo Traducir a con alemán seleccionado y botón Crear copia de idioma."
+  />
+</Frame>
+
+## Revisar ediciones propuestas
+
+Una sugerencia solo de texto muestra dónde cae (por ejemplo, **Resumen · párrafo 1**), el texto actual tachado, el texto nuevo resaltado y una razón corta. Estos cambios de texto también se marcan en la página, con una insignia **propuesto** en su sección.
+
+Una solicitud que involucra campos, entradas o secciones aparece como una tarjeta para todo el conjunto admitido. La tarjeta enumera las entradas y puestos afectados, los valores de campo actuales, los valores propuestos y las razones. Las entradas nuevas muestran sus campos almacenados, incluidos datos de fecha y destinos de enlace. Revisa esta tarjeta antes de aceptar: la página previsualiza el currículum propuesto, pero los cambios estructurales no tienen las marcas individuales antiguo/nuevo o insignias de sección usadas para sugerencias solo de texto.
+
+<Frame caption="Un titular y una certificación nueva, revisados juntos como un conjunto estructural">
+  <img
+    src="/images/guides/using-the-assistant/structural-change-set.webp"
+    alt="Asistente de currículum ficticio que muestra un conjunto pendiente con un cambio de titular y una certificación de Primeros Auxilios de Cruz Roja, sus datos de fecha y razón, seguido de controles Aceptar y Rechazar para todo el conjunto"
+  />
+</Frame>
+
+<Frame caption="Revisa una edición pendiente en un ejemplo de invitado ficticio">
+  <img
+    src="/images/guides/using-the-assistant/proposed-edit-on-page.webp"
+    alt="Asistente reemplazando el panel del editor, con una edición de resumen pendiente en el ejemplo de invitado ficticio David Kowalski"
+  />
+</Frame>
+
+<Frame caption="La tarjeta de edición propuesta al adaptar: la lectura del asistente de los requisitos de la oferta, con dos huecos dejados abiertos, luego la edición, su cita para comprobar y detalles que nada comprobado respalda">
+  <img
+    src="/images/guides/using-the-assistant/proposed-edit-card.webp"
+    alt="Tarjeta titulada 1 edición propuesta. La lectura del asistente de 3 requisitos de oferta · 2 huecos enumera Programación de gameplay en Unity o Unreal como Una edición lo aborda, y Lanzó al menos un título de consola y Redes multijugador en línea como Sin evidencia encontrada · dejado como hueco. Debajo, Resumen · párrafo 1 con el resumen antiguo tachado, el resumen nuevo resaltado en verde, la razón, La oferta pide: Programación de gameplay en Unity o Unreal, El asistente cita 1 fuente · comprueba que dice esto con una viñeta de experiencia, una advertencia que enumera Cifra: 5+, Cifra: 2 consola y palabras no en el currículum, y botones Aceptar, Editar y Rechazar"
+  />
+</Frame>
+
+- Selecciona **Aceptar** para aplicar una edición de texto o un conjunto estructural entero, o **Rechazar** para descartarlo. Una edición rechazada muestra **Rechazado · Deshacer**; **Deshacer** la hace indecisa de nuevo.
+- Con más de una edición esperando, **Rechazar todo** las descarta juntas.
+- Una edición decidida se pliega a una línea con su número, dónde cayó y qué ocurrió. Selecciona **Mostrar** para abrirla de nuevo.
+- Para sugerencias solo de texto con más de una edición esperando, **Aceptar todo** aplica las ediciones que aún puede colocar. La notificación cuenta esas ediciones y te dice cuántas no pudieron colocarse. Un conjunto estructural tiene un control Aceptar para todos sus cambios.
+- Con una edición enfocada, pulsa <kbd>A</kbd> para aceptar, <kbd>R</kbd> para rechazar y <kbd>↑</kbd> <kbd>↓</kbd> para moverte entre ediciones.
+
+Un cambio pequeño de redacción marca solo las palabras que cambia: palabras eliminadas tachadas, palabras añadidas resaltadas. Una reescritura muestra el texto antiguo y nuevo entero.
+
+Después de deshacer un rechazo, puedes seleccionar **Editar**, cambiar el texto y seleccionar **Guardar redacción**. La tarjeta muestra **Editado por ti** una vez que la redacción guardada se lee de vuelta. Tu documento cambia solo cuando seleccionas **Aceptar**; Deshacer y Rehacer luego siguen esa redacción revisada.
+
+<Frame caption="Redacción revisada en un currículum ficticio, reabierta después de aceptar y recargar.">
+  <img
+    src="/images/guides/using-the-assistant/restored-reviewed-wording.png"
+    alt="Una edición de Resumen abierta con el párrafo original tachado, Auditó el flujo de pago ficticio con usuarios de teclado resaltado, y Editado por ti debajo"
+  />
+</Frame>
+
+Cada conjunto está encabezado por lo que las ediciones hacen juntas, como el asistente lo tituló, y cuántas hay: por ejemplo **Adaptar a la oferta Lumen · 3 ediciones propuestas**. Una edición que añade un pasaje después de uno existente muestra **Añade después:** y ese pasaje, luego el texto nuevo, una línea por viñeta nueva. Una edición cuyo texto nuevo dice algo que tu documento no dice, por pequeño que sea, muestra **Detalle nuevo: comprueba que es verdad**. **Aceptar todo** deja esos fuera (el botón dice **Aceptar los demás**), para que aceptes cada uno tú mismo después de comprobarlo.
+
+Antes de aceptar ediciones de currículum, **Ajuste de página** compara el recuento de páginas impresas antes y después de las ediciones elegibles para **Aceptar todo** (o **Aceptar los demás**). **Cambio estimado de desbordamiento** muestra el cambio con signo en líneas de derrame: un número positivo añade desbordamiento, un número negativo lo reduce. La medición usa copias privadas con el diseño actual y no guarda cambios. Las ediciones abiertas para reescribir y detalles nuevos que necesitan confirmación individual se dejan fuera. Si la medición falla, comprueba la vista previa de página antes de aceptar.
+
+<Frame caption="Medición de ajuste de página antes de aceptar: este conjunto ficticio de una edición permanece en cinco páginas impresas, sin cambio en desbordamiento estimado.">
+  <img
+    src="/images/guides/using-the-assistant/proposal-page-fit.png"
+    alt="Encabezado de propuesta que dice Ajustar el primer pasaje, 1 edición propuesta, Ajuste de página: 5 a 5 páginas impresas, Cambio estimado de desbordamiento: 0 líneas"
+  />
+</Frame>
+
+Cuando refinas una solicitud ("No digas el año pasado, fue 2025"), la nueva sugerencia reemplaza la anterior para el mismo pasaje si no habías decidido sobre ella. La tarjeta anterior muestra **Reemplazado por una sugerencia más nueva**, para que no tengas que rechazarla tú mismo.
+
+Después de pedir **Ajustar a una página**, la solicitud dice al asistente cuánto se pasa el currículum y su respuesta dice cuánto ahorran sus ediciones. La redacción sola a menudo no puede cerrar un hueco que viene del diseño. Una vez que un conjunto se aplica y el currículum aún se pasa, la tarjeta dice por cuánto y ofrece **Ajustar a una página**, que ajusta el diseño. En móvil, usa **Ajustar a una página** en la pestaña Página.
+
+Las ediciones aceptadas muestran **Aplicado** y el título del conjunto cambia a, por ejemplo, **1 de 1 aplicado**. Permanecen aplicadas cuando refinas la redacción tú mismo. Si cambias un pasaje tú mismo antes de decidir, su edición muestra **Desactualizado: el texto ha cambiado desde entonces.** Un conjunto estructural pendiente también se desactualiza cuando el contenido o diseño del currículum cambia. Pide de nuevo para obtener una sugerencia nueva.
+
+<Frame caption="Aceptar todo colocó dos ediciones; la reescritura competidora no pudo colocarse">
+  <img
+    src="/images/guides/using-the-assistant/accept-all-results.png"
+    alt="Tarjetas reales de edición propuesta con redacción ficticia de comprobación de lanzamiento: 2 de 3 aplicadas, dos insignias Aplicado, un aviso Desactualizado y una notificación que informa 2 ediciones aplicadas y 1 edición que no pudo colocarse, con Deshacer"
+  />
+</Frame>
+
+El asistente solo reescribe lo que tu documento ya dice. Cuando una oferta pide algo que tu documento no menciona, te pregunta primero en lugar de inventarlo.
+
+Selecciona **Editar** para cambiar el texto nuevo de una edición de texto en tus propias palabras antes de decidir, luego **Guardar redacción**. Un conjunto estructural no tiene **Editar**: acéptalo y ajusta el resultado en Escribir, o recházalo y pide de nuevo. Una vez guardado y la aplicación lo ha leído de vuelta, la tarjeta muestra **Editado por ti** y **Aceptar** aplica tu redacción. Si guardar o leerlo de vuelta falla, tu texto permanece en la caja con **Intentarlo de nuevo**, que recoge redacción que ya se guardó. Mientras su redacción está abierta, guardando o sin guardar, la edición no puede aceptarse por ninguna ruta, incluido **Aceptar todo** y la tecla <kbd>A</kbd>, hasta que se guarde o canceles. Una edición aceptada se registra con el guardado del documento en sí, y solo cuando se aplicó en la redacción actual de esa edición. Permanece registrada cuando otras ediciones caen en el mismo lugar, cuando la refinas y a través de Deshacer y Rehacer. Lo mismo vale para un conjunto estructural que refinas después de aceptar. Si otra pestaña o dispositivo cambió la redacción primero, el guardado se rechaza y nada se escribe: el editor muestra un conflicto de versión, donde puedes conservar tu borrador como copia y recargar. Deshacer funciona igual que para cualquier edición aceptada.
+
+### Adaptar a una oferta
+
+Adaptar cambia una copia de tu currículum hecha para ese empleo, nunca el currículum que usan tus otras candidaturas. Si el currículum abierto no es esa copia, el asistente muestra **Copiar para este empleo** sobre la caja de mensaje y no propondrá ediciones que usen la oferta hasta que lo copies o dejes la oferta fuera. Las ediciones que propuso con una oferta no pueden aceptarse en un currículum que no es la copia de ese empleo: copia el currículum para el empleo y pide de nuevo allí. Las ediciones de conversaciones más antiguas que pueden haber usado una oferta se muestran como desactualizadas y no pueden aplicarse en ningún lugar; pide de nuevo en el currículum que quieres cambiar.
+
+La adaptación iniciada a través de MCP o la API pública usa este mismo flujo de revisión. Su nueva copia empieza sin cambios y su conversación contiene propuestas o preguntas pendientes. Revísalas aquí en web o móvil antes de aceptar; **Deshacer** usa el historial normal del editor. Esta ruta envía el currículum y oferta sin notas privadas, Conocimiento ni acceso web. Si la generación falla o se detiene, la copia sin cambios permanece en Documentos para que puedas continuar su conversación. Los enlaces de documentos de candidatura enviados permanecen intactos. Los campos de respuesta originales `resumeId` y `name` aún identifican la copia; no significan que las ediciones generadas se aceptaron.
+
+<Note>
+  Una versión más antigua de la aplicación no puede comprobar estas ediciones. Un currículum o carta con ediciones adaptadas que no puede aceptar, o con
+  redacción que cambiaste, rechaza cambios de una versión más antigua de la aplicación, incluso los escritos a mano: esa aplicación muestra un
+  conflicto de versión y conserva su borrador como copia. Actualiza la página, o actualiza la aplicación móvil, para seguir editando ese
+  documento. Los cambios que una versión más antigua conservó en tu dispositivo sin conexión aún se tratan como de esa versión después de que
+  actualices: ese documento los rechaza igual. En móvil, **Este borrador más antiguo necesita revisión** ofrece **Conservar ambos**
+  para guardarlos como documento separado, o **Usar versión guardada** para descartarlos y empezar desde la copia del servidor. **Conservar
+  el mío** no está disponible para ese rechazo. En la web, **Revisar versión guardada** lleva a las opciones de recuperación existentes.
+  Los documentos sin tales ediciones funcionan como antes.
+</Note>
+
+Cuando adaptas, la tarjeta también puede mostrar:
+
+- **La lectura del asistente de n requisitos de oferta:** los requisitos que encontró en la oferta (y cualquiera que la candidatura enumere), marcados **Una edición lo aborda**, **Citado como ya mostrado · compruébalo**, **Sin evidencia encontrada · dejado como hueco** o **No evaluado**. Marca un hueco para indicar lo que quieres discutir; desmárcalo para borrar tu elección. Marcar no suministra evidencia, cambia su evaluación ni cambia tu currículum. Los huecos permanecen abiertos, incluso cuando ninguna edición pudo colocarse; el asistente no los llena con experiencia que no tienes. Puede perder requisitos en el texto de una oferta, así que lee la oferta también.
+- **La oferta pide:** el requisito que una edición aborda.
+- **El asistente cita n fuentes · comprueba que dicen esto:** los pasajes, o datos de Conocimiento, a los que el asistente apuntó. Una cita es el puntero del asistente, no prueba; léela antes de aceptar. **Nada citado para esta edición** significa que no apuntó a nada.
+- **Nada comprobado respalda estos. Confirma cada uno antes de aceptar:** lo que el modelo marcó, además de números y años a menos que una declaración en la entrada (o puesto) que se edita diga todos ellos con las mismas palabras de sujeto (palabras más largas y nombres cortos como AWS), y palabras que no están en ningún lugar de tu currículum (palabras gramaticales comunes como "quién", "eso" y "con" no cuentan). Una afirmación reformulada también puede marcarse. Estas comprobaciones encuentran problemas probables; no pueden confirmar que una edición es verdad.
+
+Aceptar cambia solo el documento. Nunca guarda nada en Conocimiento como dato confirmado. Esta lectura te ayuda a editar; está separada de la lista de términos en Comprobar y no es una predicción de cómo responderá un empleador o sistema de selección.
+
+<Frame caption="Marca un hueco de oferta para indicarlo para discusión; su evaluación permanece No evaluado. Currículum y empleo ficticios.">
+  <img
+    src="/images/guides/using-the-assistant/posting-gap-checklist.png"
+    alt="Asistente que muestra un hueco sin marcar Auditorías de accesibilidad, No evaluado, y ediciones propuestas con controles separados Aceptar y Rechazar"
+  />
+</Frame>
+
+### Usar Conocimiento
+
+Activa **Conocimiento** en la caja de mensaje para permitir al asistente buscar tus datos e historias guardadas de [Conocimiento](/es/guides/building-career-knowledge) activados y citar los datos. Está desactivado para cada conversación nueva. Cuando está activado, los datos e historias que el asistente busca se envían a tu proveedor de IA con ese mensaje. Una vez que una respuesta busca Conocimiento, esa respuesta y cada posterior en la conversación se tratan como usándolo, porque pueden repetirlo. No se envían de nuevo con un mensaje que deja Conocimiento desactivado. Si después corriges, desactivas u olvidas un dato, esas respuestas se ocultan de la conversación y nunca se envían de nuevo, y una respuesta esperando tu respuesta tiene que empezar de nuevo.
+
+## Deshacer una edición aceptada
+
+Aceptar muestra una notificación con el número de ediciones aplicadas y **Deshacer**. También puedes pulsar <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) como cualquier otro cambio, o usar Historial para restaurar un documento anterior. Una edición que deshaces explícitamente se vuelve pendiente de nuevo cuando su pasaje original está disponible, para que puedas aceptarla más tarde. Esa decisión se guarda con el documento, incluso si cierras el asistente. Si una decisión sin guardar se recupera después de que otra pestaña o dispositivo guardó una versión más nueva, el guardado se pausa para los controles de conflicto habituales; el texto coincidente solo no elige qué decisión conservar. Consulta [Deshacer cambios e historial de versiones](/es/guides/undoing-changes-and-version-history).
+
+Las ediciones aceptadas conservan las fuentes de solicitud de IA registradas de la respuesta con tu currículum o carta, incluso a través de guardar, recuperación y Deshacer. Otras ediciones aceptadas de la misma respuesta conservan su fuente cuando deshaces solo una. Las ediciones pendientes o rechazadas no añaden ninguna. Los cambios o eliminación de conexión no reescriben el proveedor y modelo originales; aceptar una edición guardada no hace nueva solicitud de IA. Consulta [Uso de IA](/es/guides/using-ai#ver-tu-uso-de-ia).
+
+## Responder una pregunta
+
+Cuando el asistente necesita un dato o una elección tuya, muestra una tarjeta de pregunta azul con algunas respuestas. Selecciona una, o escribe la tuya en **O en tus propias palabras…** y selecciona **Enviar**. El asistente luego continúa con tu respuesta.
+
+Después de responder, **Recordar** abre una revisión de tu respuesta para Conocimiento. Edita el dato y su tipo, elige si permanece privado para la candidatura seleccionada, luego selecciona **Recordar** de nuevo para guardar. **Cancelar** no guarda nada. Esta es una declaración explícita que revisas, no evidencia verificada ni memoria automática; no envía nada a la IA y deja tu currículum sin cambios.
+
+<Frame caption="Revisa tu propia respuesta antes de guardar un dato. Respuesta ficticia; sin escritura en Conocimiento hasta Recordar.">
+  <img
+    src="/images/guides/using-the-assistant/answer-knowledge-review.png"
+    alt="Pregunta de accesibilidad completada con la respuesta original y un formulario editable de revisión de Conocimiento, tipo de dato, Recordar y Cancelar"
+  />
+</Frame>
+
+Las mismas tarjetas de pregunta aparecen en **Carrera → Orientador** y **Preguntar al orientador** dentro de un espacio de trabajo de candidatura, en web y móvil. Solo la respuesta más reciente puede tomar una respuesta. Las opciones permanecen desactivadas mientras una respuesta está empezando o reconectando; **Detener** cancela esa espera.
+
+Si una pregunta no terminó o no pudo hacerse, envía un mensaje nuevo para continuar. Si el proveedor falla después de que respondes, **Intentarlo de nuevo** conserva esa respuesta y reintenta la respuesta. Después de reabrir una conversación cuya respuesta ya se guardó, envía un mensaje nuevo en su lugar.
+
+<Frame caption="Responde una pregunta aclaratoria antes de continuar">
+  <img
+    src="/images/guides/using-the-assistant/clarifying-question-card.webp"
+    alt="Tarjeta de pregunta del asistente que pregunta si el candidato tiene experiencia en accesibilidad, con Sí, tengo, No, omítelo y una respuesta de texto libre"
+  />
+</Frame>
+
+## Elegir qué se comparte con cada mensaje
+
+En la caja de mensaje, las fichas muestran qué va con tu próximo mensaje: el documento y la oferta de empleo cuando el documento está vinculado a una candidatura. Selecciona la **×** en una ficha para dejarla fuera, incluso antes de tu primer mensaje. Una ficha que dejaste fuera permanece como contorno discontinuo; selecciónala para enviar ese elemento de nuevo. Sin el documento, el asistente no puede leerlo ni editarlo para ese mensaje. Los archivos adjuntos aparecen como fichas con nombre en la caja. El asistente envía el mensaje a tu proveedor cuando pulsas **Enviar**. Un mensaje pegado largo se pliega a sus primeras líneas en la conversación, con **Mostrar todo**. Para un pegado largo, **Adjuntar un archivo en su lugar** sube el texto a tu servidor como `message.txt`. Después de una subida exitosa, la caja de mensaje sin cambios dice **Leer el adjunto**; el texto que escribiste mientras se subía permanece intacto. Una subida fallida conserva tu pegado. Revisa el archivo indicado, luego pulsa **Enviar** tú mismo. Eliminar el archivo libera su subida antes del próximo mensaje. Las subidas sin enviar permanecen con su conversación. Reabrirla en web o móvil restaura sus fichas con nombre, incluida una subida que terminó mientras cambiaste de cuentas. Revisa o elimina esos archivos antes de enviar; reabrir nunca los envía a un proveedor.
+
+Eliminar cualquier ficha de contexto también deja el historial de conversación anterior fuera de la próxima respuesta. Las preguntas o aprobaciones pendientes de un contexto diferente no pueden reanudarse; envía un mensaje nuevo con tus opciones actuales.
+
+La ficha **Conocimiento** está desactivada por defecto. Actívala para un mensaje para permitir al asistente buscar tus datos e historias compartidos, además de Conocimiento privado para la candidatura seleccionada cuando su oferta se comparte, solo lectura, por ejemplo "Añade mi charla de conferencia desde Conocimiento". Lo que encuentra también se envía a tu proveedor. No puede cambiar Conocimiento; los datos privados para otra candidatura nunca aparecen. Si después corriges, desactivas u olvidas un dato, los mensajes escritos después de que el asistente buscó Conocimiento por primera vez, hasta ese cambio, no se envían de nuevo.
+
+Desde **Carrera → Orientador** o el orientador de un empleo, **Añadir a currículum** bajo una respuesta abre el asistente de un currículum con esa respuesta en la caja de mensaje; en el orientador de un empleo, las copias de ese empleo se enumeran primero. La respuesta se entrega dentro de la aplicación, no en la dirección de página. Nada se envía hasta que lo revisas y pulsas enviar, y el asistente propone ediciones para que aceptes como siempre.
+
+Bajo cada respuesta, **Usado** indica lo que leyó: el documento y cualquier dato e historia que su búsqueda de Conocimiento encontró. Selecciona una ficha para verlos.
+
+Cuando seleccionas **Preparación de entrevista** desde el panel de detalles de una candidatura, el asistente usa la oferta de esa candidatura, incluso cuando varias candidaturas comparten el mismo currículum.
+
+## Adjuntar archivos
+
+Selecciona el clip en la caja de mensaje para adjuntar archivos, como un PDF de descripción de empleo o tus notas. Puedes adjuntarlos antes de tu primer mensaje o más tarde en la conversación. El selector de archivos ofrece los tipos que el asistente puede leer. Cada archivo se muestra como ficha; selecciona su **×** para eliminarlo antes de enviar, lo que también elimina el archivo subido.
+
+En la web, el archivo permanece en la caja hasta que la eliminación se confirma. Enviar y cambios adicionales de archivos esperan mientras la eliminación está pendiente. Si la eliminación falla, tu mensaje y archivo permanecen disponibles; selecciona **×** de nuevo para reintentar. Lo mismo se aplica en conversaciones de orientador de Carrera y candidatura. Los archivos ya enviados permanecen con sus mensajes hasta que eliminas la conversación.
+
+<Frame caption="Una eliminación web fallida mantiene el archivo ficticio de notas de empleo y mensaje sin enviar disponibles para reintentar.">
+  <img
+    src="/images/guides/using-the-assistant/attachment-removal.png"
+    alt="Asistente web que muestra una ficha de adjunto ficticia y mensaje escrito después de un error de eliminación."
+  />
+</Frame>
+
+- Los archivos de texto sin formato, Markdown, JSON y Word (`.docx`) se leen como texto (hasta los primeros 40.000 caracteres). Los encabezados y pies de página de un archivo Word también se leen. Si un archivo Word está dañado o no tiene texto, el paso muestra **No se pudo leer el adjunto**.
+- Imágenes, PDF y audio MP3 o WAV se pasan directamente al modelo. Si el modelo puede usarlos depende de tu proveedor.
+- Puedes adjuntar hasta 10 archivos por mensaje, cada uno hasta 25 MB, 100 MB por conversación y 1 GB entre todas tus conversaciones. Cuando alcanzas un límite, el mensaje lo indica.
+
+<Note>
+  Los adjuntos funcionan con almacenamiento local, compatible con S3 o Vercel Blob y permanecen privados. Si usas un proxy inverso, permite
+  cuerpos de solicitud de al menos 50 MB: los archivos viajan codificados en base64, lo que los hace aproximadamente un tercio más grandes.
+</Note>
+
+## Buscar en la web
+
+Si conectas un servicio opcional de **Acceso web** en **Ajustes → IA → Acceso web**, el asistente usa ese servicio seleccionado para búsqueda y lectura mejorada. Si el administrador de tu instalación configuró búsqueda del servidor, el asistente busca con ella en su lugar, con o sin conexión. **Acceso web** dice entonces **Tu servidor proporciona búsqueda para Candidaturas y el asistente** y, hasta que conectes un servicio, **Probar búsqueda** la comprueba. Sin conexión, el asistente puede leer URL públicas suministradas con el lector integrado o trabajar desde texto que pegas. Consulta [Herramientas del asistente](/es/guides/ai-agent-tools#compatibilidad-con-la-busqueda-web).
+
+También puedes suministrar una URL de página pública: el asistente usa el lector seleccionado o lectura integrada. La lectura de páginas no requiere una cuenta de búsqueda separada. La lectura fallida lleva a recuperación de texto pegado; las páginas recortadas o incompletas se identifican antes de que dependas de ellas.
+
+En una conversación de currículum, una página leída exitosamente ofrece **Guardar como empleo…** bajo su enlace **Fuentes**. Introduce la empresa y puesto, comprueba **Descripción guardada**, luego elige **Guardar y vincular este currículum**. Esto guarda la instantánea de oferta conservada y su fuente de lectura, vincula el currículum abierto y activa la ficha de contexto de esa oferta para tu próximo mensaje. No lee la página de nuevo ni hace otra llamada de IA. Los fragmentos de búsqueda y lecturas fallidas no ofrecen esta acción.
+
+**Cancelar** no guarda nada antes de la confirmación. Si guardar tiene éxito pero vincular falla, reintenta la misma confirmación para terminar de vincular la candidatura guardada. Cuando la respuesta de un enlace se pierde, la aplicación lee el enlace almacenado antes de confirmarlo. Si esa comprobación falla, reintentar vuelve a comprobar la misma candidatura guardada. La ficha de oferta se activa solo después de confirmar la vinculación. Esta acción vincula el currículum actual en lugar de hacer una copia; usa **Copiar para un empleo** primero cuando quieras mantenerlo separado de tu currículum base. Las instantáneas recortadas o incompletas conservan esa advertencia. El texto de página permanece como contenido externo para revisar, incluido cualquier cosa que parezca una instrucción.
+
+<Frame caption="Una lectura de página ficticia ofrece revisión explícita de oferta y guardar/vincular bajo su fuente. La empresa y puesto necesitan confirmación antes de guardar nada.">
+  <img
+    src="/images/guides/using-the-assistant/save-read-posting.png"
+    alt="Fuente del asistente para un empleo ficticio con campos Empresa y Puesto, una divulgación Descripción guardada y botones Guardar y vincular este currículum y Cancelar"
+  />
+</Frame>
+
+Para eliminar tu conexión web guardada, selecciona **Eliminar conexión**, luego confirma. **Conservar conexión** cancela
+sin cambiarla. En el sitio web y aplicaciones móviles, la confirmación explica que reconectar necesita tu clave de API
+de nuevo. El lector integrado permanece activo después de la eliminación.
+
+<Frame caption="Eliminar una conexión web guardada pregunta primero; este ejemplo usa credenciales locales ficticias">
+  <img
+    src="/images/guides/using-the-assistant/remove-web-connection-confirmation.png"
+    alt="El cuadro de diálogo de eliminación de conexión web explica que reconectar necesita la clave de nuevo, con botones Conservar conexión y Eliminar conexión"
+  />
+</Frame>
+
+Antes de cada búsqueda, una tarjeta muestra la consulta exacta. Selecciona **Buscar en la web** para enviar esa consulta a tu servicio de búsqueda, o **Omitir** para continuar sin ella. Revísala en busca de datos privados antes de aprobar. Esto se aplica en web y móvil.
+
+El cuadro de diálogo de uso compartido también puede pedir permiso para que una conexión directa de OpenAI, Anthropic o Google Gemini reintente una búsqueda con clave rechazada o cuota agotada con su propio servicio de búsqueda. Esto puede añadir solicitudes de IA y cargos. La tarjeta de consulta exacta aún necesita tu aprobación; el reintento no añade contexto de documento o Conocimiento a esa consulta. Rechazar compartir o seleccionar **Omitir** impide esa búsqueda. Los endpoints personalizados y pasarelas compatibles se excluyen y los modelos no admitidos aún pueden fallar. Orientador requiere **Investigación web** activada para el mensaje. El descubrimiento programado no obtiene este respaldo.
+
+La conversación muestra progreso de búsqueda/lectura, fallos y **Fuentes** recuperadas. Las fuentes permanecen visibles después de reabrir la conversación. Una búsqueda fallida conserva tu conversación y no cambia en silencio proveedores de pago.
+
+En [Carrera](/es/guides/career-overview), puedes activar **Investigación web** antes de enviar tu primer mensaje. En móvil, abre **Carrera → Orientador** para encontrar el mismo control. Activarlo permite al orientador sugerir búsquedas. Aún apruebas u omites cada consulta.
+
+## Cambiar modelos
+
+La ficha de modelo en el encabezado del asistente muestra el modelo en uso. Selecciónala para elegir otro proveedor conectado y aprobar transferir mensajes anteriores en tu próximo envío, o elige **Conectar otro…** para añadir uno allí mismo, sobre la conversación. **Volver a la conversación** regresa con tu mensaje como lo dejaste.
+
+<Frame caption="Elige un modelo disponible a través de tu proveedor">
+  <img
+    src="/images/guides/using-the-assistant/model-menu.webp"
+    alt="Menú de modelo del asistente para el proveedor de ejemplo local conectado"
+  />
+</Frame>
+
+## Detener, reintentar o copiar una conversación
+
+- **Detén una respuesta** con el botón de detener que reemplaza enviar mientras el asistente trabaja, o pulsa <kbd>Esc</kbd> en la caja de mensaje. Si se detuvo antes de proponer nada, verás **Detenido. No se propusieron ediciones.** con **Continuar**.
+- **Cuando una respuesta falla**, tu mensaje se conserva. Selecciona **Reintentar**. **Cambiar modelo** aparece cuando el proveedor causó el fallo, como una clave rechazada, un modelo faltante o un límite de velocidad. Una conexión a internet perdida dice **No se pudo alcanzar Agent4Jobs Resume** en su lugar.
+- **Copiar transcripción** al final de la conversación copia los mensajes como texto sin formato, orador por orador, con cada edición propuesta (dónde cae, texto antiguo y nuevo y si la aceptaste), cada pregunta con tu respuesta y los enlaces de fuentes recuperadas.
+
+Una sola respuesta puede ejecutarse durante unos cuatro minutos. Si alcanza ese límite, el asistente dice "Límite de tiempo alcanzado. Tu progreso está guardado. Pídeme que continúe".
+
+## Conversaciones pasadas
+
+Cada conversación pertenece a un documento. Abrir el asistente continúa la conversación más reciente de ese documento. Selecciona **Nueva conversación** (el lápiz) para empezar de nuevo, o **Conversaciones pasadas** (el reloj) para ver las anteriores.
+
+<Frame caption="Reabre una conversación guardada">
+  <img
+    src="/images/guides/using-the-assistant/past-conversations.png"
+    alt="Historial del asistente con un título de tarea, el mensaje de apertura ficticio debajo y recuentos de ediciones"
+  />
+</Frame>
+
+Las conversaciones se titulan por el primer conjunto de ediciones que el asistente propuso ("Adaptar resumen a puestos de pagos"), o por tu primer mensaje hasta que haya uno. Una vista previa de una línea de tu primer mensaje original aparece bajo el título en web y móvil, seguida de la hora y cuántas ediciones aceptaste. Esto usa el mensaje guardado, sin otra solicitud de IA. Una apertura solo con adjunto no tiene vista previa de mensaje. Mientras una conversación está abierta, su dirección está en la URL de la página, así que recargar la página la reabre. Las conversaciones sobre tus otros documentos aparecen en **Otros documentos**; abrir una te lleva a ese documento. Para eliminar una conversación, pasa sobre ella, selecciona **×**, luego confirma. Sus mensajes y adjuntos se eliminan, pero las ediciones que aceptaste permanecen en tu documento.
+
+En un documento bloqueado el asistente aún responde preguntas y escribe borradores, como un correo de seguimiento o notas de entrevista, pero no propone ediciones. La nota sobre la caja de mensaje ofrece **Desbloquear**. Un documento eliminado conserva su conversación de solo lectura. Abrir un enlace de conversación antiguo, incluso en una pestaña nueva, vuelve a Documentos con una nota que explica que la conversación no está disponible o su documento se eliminó. Recargar Documentos no repite esa nota. Si un proveedor está desactivado, roto o eliminado, el historial y ediciones pendientes permanecen legibles. Puedes aceptar ediciones guardadas y deshacer cambios de documento mientras el envío se pausa. Repara la conexión a través de **Configurar IA**, o elige otro modelo y aprueba su destino. La aplicación nunca mueve una conversación automáticamente.
+
+<Frame caption="Un enlace de conversación no disponible vuelve a Documentos con una explicación">
+  <img
+    src="/images/guides/using-the-assistant/unavailable-conversation.png"
+    alt="Documentos para una cuenta de prueba ficticia, con una notificación que dice que la conversación no está disponible y puede haber sido eliminada"
+  />
+</Frame>
+
+<Info>
+  Las respuestas se transmiten mientras la conversación está abierta. En instancias sin Redis (algunas configuraciones autoalojadas), una respuesta que
+  aún se ejecuta cuando recargas la página no puede retomarse; sus mensajes terminados aún se guardan.
+</Info>
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Conectar un proveedor de IA" href="/es/guides/using-ai">
+    Añade, prueba y gestiona los proveedores que usa el asistente.
+  </Card>
+  <Card title="Herramientas del asistente" href="/es/guides/ai-agent-tools">
+    Todo lo que el asistente puede leer y hacer.
+  </Card>
+  <Card title="Adaptar un currículum a un empleo" href="/es/guides/tailoring-a-resume-for-a-job">
+    Vincula un currículum a una candidatura para que el asistente vea la oferta.
+  </Card>
+  <Card title="Escribir una carta de presentación" href="/es/guides/writing-a-cover-letter">
+    Usa el asistente en cartas también.
+  </Card>
+</CardGroup>
+
+<Frame caption="Las ediciones pendientes permanecen después de un cambio de conexión aprobado explícitamente.">
+  <img
+    src="/images/guides/using-the-assistant/rx98-explicit-destination.png"
+    alt="Conversación ficticia del asistente que conserva su reescritura propuesta, con la conexión alternativa indicada bajo el redactor."
+  />
+</Frame>
+
+<Frame caption="Una propuesta existente sigue siendo accionable mientras su conexión de IA está Desactivada.">
+  <img
+    src="/images/guides/using-the-assistant/rx98-off-local-accept.png"
+    alt="Currículum ficticio con su reescritura guardada marcada Aplicado mientras la conexión de IA original no está disponible y el redactor de mensajes está desactivado."
+  />
+</Frame>

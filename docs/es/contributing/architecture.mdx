@@ -1,0 +1,188 @@
+---
+title: "Arquitectura del proyecto"
+description: "Cómo se compone el monorepo de Agent4Jobs Resume: aplicaciones web, servidor y nativas, paquetes compartidos, límites de runtime y dónde va el código nuevo."
+---
+
+Agent4Jobs Resume es un monorepo TypeScript gestionado con los workspaces de pnpm y Vite+. Esta página explica cómo encajan las piezas, así puedes encontrar el código detrás de una funcionalidad y saber dónde pertenece un cambio. Para obtener primero una copia de trabajo del repositorio, consulta [Configuración para el desarrollo](/es/contributing/development).
+
+## El panorama general
+
+Hay tres aplicaciones y un conjunto de paquetes compartidos:
+
+- **`apps/web`** es una aplicación de página única React 19 renderizada en el cliente, construida con Vite, TanStack Router, TanStack Query, Tailwind CSS y Lingui para las traducciones.
+- **`apps/server`** es una aplicación Hono sobre Node.js. Sirve la API, la autenticación, el servidor MCP, las subidas, OpenAPI y la aplicación web compilada.
+- **`apps/mobile`** es una aplicación Expo / React Native para iOS y Android, con navegación Expo Router; muestra los PDF renderizados por el servidor.
+- **`packages/*`** contienen todo lo que las aplicaciones comparten: lógica de negocio de la API, autenticación, acceso a la base de datos, esquemas, renderizado y exportación de documentos y primitivas de interfaz.
+
+El navegador y la aplicación nativa hablan con el mismo servidor mediante [oRPC](https://orpc.dev/) en la dirección `/api/rpc`. El navegador envía las cookies de sesión; el cliente nativo envía el token bearer del servidor al que se ha conectado. [Better Auth](https://www.better-auth.com/) gestiona acceso, sesiones, passkeys, autenticación de dos factores, claves API y el proveedor OAuth usado por los clientes MCP. [Drizzle](https://orm.drizzle.team/) habla con PostgreSQL.
+
+```mermaid
+flowchart TD
+  Browser["Navegador: SPA apps/web"] -->|"oRPC /api/rpc"| Server
+  Browser -->|"Forme (WebAssembly)"| BrowserPDF["PDF en el navegador"]
+  Mobile["Aplicación nativa: apps/mobile"] -->|"oRPC /api/rpc"| Server
+  MCPClient["Cliente MCP"] -->|"/mcp"| Server
+
+  subgraph Server["apps/server (Hono)"]
+    RPC["Manejadores RPC y OpenAPI"]
+    AuthRoutes["/api/auth"]
+    MCP["packages/mcp"]
+  end
+
+  RPC --> API["Routers de funcionalidades packages/api"]
+  MCP --> API
+  AuthRoutes --> Auth["packages/auth (Better Auth)"]
+  API --> DB["packages/db (Drizzle)"] --> Postgres[("PostgreSQL")]
+  API --> Storage[("Disco local, S3 o Vercel Blob")]
+  API --> Redis[("Redis (opcional)")]
+  API --> ServerPDF["@reactive-resume/pdf/server"]
+```
+
+### Cómo se ejecuta
+
+- **Desarrollo.** `pnpm dev` inicia Vite en `PORT` (por defecto `3000`), el servidor Hono en `SERVER_PORT` (por defecto `3001`) y la vista previa de plantillas de correo en el puerto `3002`. Vite reenvía `/api`, `/mcp`, `/uploads`, `/.well-known` y `/schema.json` a Hono, así que abre siempre `http://localhost:3000`.
+- **Docker.** La imagen de producción ejecuta un único proceso Node.js en el puerto `3000`. Hono monta las rutas API, autenticación, MCP y estáticas, luego sirve la aplicación web compilada.
+- **Vercel.** Un único proyecto despliega dos servicios: `frontend` sirve la compilación web estática desde la CDN y `backend` ejecuta la misma aplicación Hono en una Function Node.js. Consulta [Comprobaciones de despliegue](/es/contributing/deployment-checks).
+- **Aplicaciones nativas.** `pnpm dev:mobile` inicia Expo. La aplicación instalada se conecta al servidor seleccionado; no ejecuta el servidor Hono ni la base de datos en el dispositivo. Mantén los contratos del servidor retrocompatibles, porque las versiones más antiguas de la aplicación siguen en uso.
+
+No hay renderizado React en el servidor en el momento de la petición. La compilación web prerenderiza la página principal de marketing para cada idioma y `apps/server/src/static/web.ts` sirve envolturas HTML con metadatos OpenGraph, canonical y JSON-LD insertados.
+
+### Qué sucede al arrancar
+
+El servidor comprueba el entorno, aplica las migraciones de la base de datos y verifica el esquema migrado antes de inicializar la autenticación y aceptar tráfico. Con `STRICT_SCHEMA_CHECK=true`, una deriva del esquema detiene el servidor; en caso contrario la registra en los registros y continúa.
+
+## Mapa de workspaces
+
+| Workspace             | De qué se ocupa                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`            | Rutas (`src/routes`, basadas en archivos), funcionalidades dirigidas al usuario (`src/features`), vista previa PDF.js y visor público, PWA y cliente oRPC del navegador |
+| `apps/server`         | Composición de las rutas Hono (`src/http`), adaptadores RPC y OpenAPI, transporte MCP, manejadores estáticos y de subida, SEO para las envolturas HTML y comprobaciones de arranque |
+| `apps/mobile`         | Pantallas Expo Router (`app`), flujos nativos (`src/features`), borradores vinculados a la cuenta, cliente API con token bearer e interfaz del dispositivo              |
+| `packages/api`        | Procedimientos oRPC y lógica de negocio, una carpeta por funcionalidad bajo `src/features/*`                                                                     |
+| `packages/auth`       | Configuración, ayudantes y tipos de Better Auth                                                                                                                  |
+| `packages/db`         | Cliente y esquema Drizzle; las migraciones generadas viven en la carpeta raíz `migrations/`                                                                    |
+| `packages/env`        | Validación del entorno del servidor; carga el `.env` raíz                                                                                                 |
+| `packages/schema`     | Esquemas Zod para currículums, cartas de presentación, candidaturas, páginas y plantillas                                                                           |
+| `packages/resume`     | Lógica pura del currículum sin dependencias de base de datos, HTTP o DOM, como los ayudantes JSON Patch y los iconos de redes sociales                                 |
+| `packages/pdf`        | Plantillas de currículum (que también componen las cartas de presentación), adaptador Forme, resolución de fuentes, soporte de estilos personalizados y adaptadores PDF para navegador y servidor |
+| `packages/docx`       | Exportación DOCX                                                                                                                                             |
+| `packages/odt`        | Exportación ODT                                                                                                                                              |
+| `packages/mcp`        | Herramientas, prompts, recursos MCP y ficha del servidor                                                                                                            |
+| `packages/ai`         | Tipos de proveedores de IA, prompts y ayudantes dirigidos a los modelos                                                                                                      |
+| `packages/import`     | Importadores de currículums                                                                                                                                     |
+| `packages/ui`         | Primitivas de interfaz y hooks compartidos al estilo Base UI / shadcn                                                                                        |
+| `packages/fonts`      | Metadatos de fuentes                                                                                                                                             |
+| `packages/email`      | Transporte y plantillas de correo                                                                                                                                     |
+| `packages/utils`      | Ayudantes transversales puntuales tras subrutas de exportación explícitas                                                                                       |
+| `packages/config`     | Configuración compartida de TypeScript y de las herramientas                                                                                                      |
+| `packages/dsh-plugin` | Un plugin construido y publicado por separado que conecta una sesión DeepSeek Harness a Agent4Jobs Resume mediante MCP                                     |
+| `tooling`             | Scripts solo para el desarrollo: catálogo de traducción PDF, compilación de iconos, prueba de humo del despliegue                                           |
+
+Los paquetes internos se consumen como fuente mediante el mapa `exports` en cada `package.json`, que apunta a los archivos `src`. No esperes una carpeta `dist`, a menos que un paquete la compile explícitamente.
+
+Las versiones compartidas de las dependencias viven en el catálogo pnpm predeterminado en `pnpm-workspace.yaml`; los manifiestos de los workspaces usan `catalog:` para esos intervalos. Aplicaciones y paquetes heredan los ajustes TypeScript estrictos de `packages/config/tsconfig.base.json`.
+
+Vite Task sigue las lecturas de fuentes y configuración para compilaciones y comprobaciones de tipos en caché, y restaura los artefactos de compilación en caso de acierto. La CI restaura la caché de Vite Task después de instalar las dependencias. Las pruebas se ejecutan desde cero, incluidas las suites que ejercitan PostgreSQL. La CI comprueba los límites de paquetes, verifica los tipos de los workspaces modificados y de sus dependientes y ejecuta todas las suites unitarias.
+
+## Dónde va el código nuevo
+
+| Estás modificando                                | Ponlo aquí                                                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Una página, un loader o un flujo de usuario        | Una ruta en `apps/web/src/routes` más la carpeta de la funcionalidad en `apps/web/src/features/<area>`                  |
+| Una pantalla nativa o un flujo del dispositivo | `apps/mobile/app` y `apps/mobile/src/features/<area>`; comparte el comportamiento de dominio mediante los paquetes del workspace |
+| Un procedimiento API autenticado o una regla de negocio | `packages/api/src/features/<area>`                                                                                |
+| Comportamiento puro de los datos del currículum      | `packages/resume`                                                                                                        |
+| La forma de los datos del currículum                | Primero `packages/schema`, luego DTO API, importadores, plantillas PDF y formularios web que la usan                                 |
+| Una plantilla PDF o el comportamiento de renderizado  | `packages/pdf`                                                                                                           |
+| Lienzo PDF.js o interfaz del visor    | `apps/web/src/features/resume` (nunca `packages/pdf`)                                                                      |
+| Exportación DOCX                               | `packages/docx`                                                                                                          |
+| Exportación ODT                                | `packages/odt`                                                                                                           |
+| Una herramienta, prompt o recurso MCP             | `packages/mcp`                                                                                                           |
+| Una primitiva de interfaz o un hook genérico | `packages/ui`; la interfaz específica de un flujo se queda en su funcionalidad web                                     |
+| Una columna o tabla de la base de datos              | `packages/db/src/schema/*`, luego `pnpm db:generate`                                                                       |
+| Una variable de entorno del servidor             | `packages/env/src/server.ts`, `.env.example` y los ajustes `cache.env` para cada tarea de compilación cuyo resultado dependa de ella |
+| Un script solo para el desarrollo                 | `tooling/`                                                                                                               |
+
+Una plantilla nueva toca varios puntos: `packages/schema/src/templates.ts`, `packages/pdf/src/templates/index.ts`, la fuente de la plantilla bajo `packages/pdf/src/templates/<name>/` y las imágenes de vista previa bajo `apps/web/public/templates/{jpg,pdf}`.
+
+Añade un ayudante a `packages/utils` solo cuando ningún paquete de dominio sea un propietario mejor. El comportamiento JSON Patch pertenece a `@reactive-resume/resume/patch` y los constructores DOCX pertenecen a `@reactive-resume/docx`.
+
+## Reglas de límites
+
+`pnpm check:boundaries` valida dependencias e importaciones de los paquetes:
+
+- Importa otros workspaces por nombre del paquete y subruta de exportación, como `@reactive-resume/pdf/browser`. Nunca entres en el `src` de otro workspace mediante una ruta relativa, `@reactive-resume/*/src/*` o un alias de ruta TypeScript.
+- El mapa de etiquetas vive en `tooling/agents/workspace-boundaries.json`. `app:web` y `app:server` marcan las aplicaciones. `runtime:server` marca los paquetes solo servidor (API, autenticación, base de datos, entorno, correo, MCP), `runtime:browser` marca la interfaz solo navegador y `runtime:universal` marca los paquetes de dominio neutros respecto al entorno.
+- La aplicación nativa usa `app:mobile`. Comparte esquemas y lógica de dominio neutros respecto al entorno e importa el router API solo como tipo; la implementación servidor y la interfaz solo navegador no pertenecen al paquete nativo.
+- El código específico de un runtime está tras subrutas explícitas como `@reactive-resume/pdf/browser`, `@reactive-resume/pdf/server` y `@reactive-resume/env/server`. Mantén las exportaciones raíz neutras respecto al entorno, a menos que todo el paquete sea solo servidor.
+- Las exportaciones con comodín están reservadas a las bibliotecas hoja con una superficie parecida a archivos: `@reactive-resume/ui/components/*`, `@reactive-resume/ui/hooks/*` y los archivos modelo de los esquemas. Todo lo demás usa exportaciones explícitas.
+
+Después de modificar un contrato compartido, una exportación o una ruta de importación, ejecuta `pnpm check:boundaries` y comprueba los consumidores afectados.
+
+## La aplicación web
+
+`apps/web/src/routes` sigue siendo propiedad de las rutas: los archivos de ruta gestionan URL, loaders, redirecciones y metadatos. La implementación vive en `apps/web/src/features`, agrupada por área de producto: `documents`, `resume` (editor, vista previa, exportación, compartido, estilos personalizados), `letters`, `applications`, `assistant`, `ats-checker`, `settings`, `command-palette`, `auth`, `homepage`, `theme`, `locale` y `user`.
+
+`apps/web/src/router.tsx` crea el contexto del router con `queryClient`, `orpc`, `theme`, `locale`, `session` y `flags`. Lelos del contexto de la ruta en lugar de recuperarlos de nuevo. Nunca modifiques `routeTree.gen.ts` a mano; Vite lo regenera cuando añades o renombras una ruta.
+
+El cliente oRPC en `apps/web/src/libs/orpc/client.ts` llama a `/api/rpc` con las credenciales. En Vercel, `apps/web/src/libs/orpc/fetch.ts` hace pasar los cuerpos de petición grandes a través del almacenamiento Blob.
+
+Cuando añadas una ruta pública de marketing, actualiza también su fallback servidor y la gestión SEO en `apps/server/src/static/web.ts`. El fallback de desarrollo de Vite puede ocultar un 404 de producción.
+
+## La API
+
+`packages/api/src/routers/index.ts` combina los routers de funcionalidades (`resume`, `coverLetters`, `documents`, `applications`, `agent`, `ai`, `aiProviders`, `auth`, `storage`, `statistics`, `flags`) en el contrato servido en `/api/rpc`. Cada carpeta de funcionalidad posee sus propios procedimientos, servicios, ayudantes y pruebas.
+
+Usa `protectedProcedure` de `packages/api/src/context.ts` para los procedimientos autenticados y comprueba la propiedad de los recursos dentro de la lógica de la funcionalidad. Claves API, tokens bearer y cookies se resuelven todos a través de la misma ruta de autenticación compartida; no añadas una separada.
+
+Mantén los ayudantes dentro de la funcionalidad que los usa. No reintroduzcas carpetas por capa técnica como `services/` o `helpers/` en la raíz del paquete.
+
+## Renderizado PDF
+
+`packages/pdf` posee las plantillas de currículum compartidas y su conversión en documentos [Forme](https://www.formepdf.com/). Las plantillas son componentes React construidos desde las primitivas del paquete; `src/forme` las renderiza con un pequeño reconciliador React. Navegador y servidor usan el motor WebAssembly de Forme para componer y dibujar las páginas; la aplicación nativa muestra los PDF que el servidor renderiza desde los datos del documento que envía. No interviene ningún Chromium, Browserless o servicio de impresión.
+
+- `@reactive-resume/pdf/browser` crea PDF en el navegador. La descarga y la vista previa del editor lo usan.
+- `@reactive-resume/pdf/server` crea PDF en el servidor, para la descarga pública del currículum y las exportaciones API.
+- `packages/pdf/src/templates/shared/filtering.ts` contiene el filtrado de secciones compartido por todas las plantillas. Las excepciones visuales específicas de una plantilla se quedan en la carpeta de esa plantilla.
+- `packages/pdf/src/hooks/use-register-fonts.ts` resuelve familias de fuentes, pesos y cadenas de fallback para otros sistemas de escritura.
+
+Los títulos de sección predeterminados en el PDF provienen de un catálogo generado, `packages/pdf/src/section-title-catalog.json`, construido desde las traducciones de la aplicación web. Consulta [Contribuir a las traducciones](/es/contributing/translations#actualizar-los-catalogos-en-un-checkout).
+
+### Cartas de presentación
+
+Las mismas plantillas también componen las cartas de presentación. `createCoverLetterResumeData` en `@reactive-resume/resume/cover-letter` transforma una carta en el `ResumeData` que el renderizador espera y lo devuelve: una página a todo ancho cuya única sección es la sección personalizada `cover-letter` de la carta, que contiene `recipient` y `content` compuestos. Compónlos primero con `composeCoverLetter`, que añade saludo, cuerpo y cierre.
+
+`createResumePdfFile` de `@reactive-resume/pdf/server` toma luego esos datos y se resuelve en un `File` de tipo `application/pdf`:
+
+```ts
+import { createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import { createResumePdfFile } from "@reactive-resume/pdf/server";
+
+const data = createCoverLetterResumeData({ name, recipient, content, style });
+const file = await createResumePdfFile({
+  data,
+  filename: "cover-letter.pdf",
+  renderOptions: { includeCoverLetterHeader: true },
+});
+```
+
+Un documento solo con la carta no imprime ningún encabezado de currículum, a menos que `renderOptions.includeCoverLetterHeader` esté establecido, porque `shouldShowResumeHeader` ve que cada sección de diseño visible es una carta de presentación. El adaptador navegador, `createResumePdfBlob` de `@reactive-resume/pdf/browser`, toma los mismos datos y opciones. Para el lado dirigido al usuario, consulta [Escribir una carta de presentación](/es/guides/writing-a-cover-letter).
+
+## Exportación DOCX
+
+`buildDocx(data, resolveTitle?)` en `packages/docx` devuelve un `Blob`. Lee el mismo `ResumeData` y la misma plantilla que el PDF y sigue el mismo plan de diseño de `templateLayouts`, pero lo dibuja con el modelo propio de Word en lugar de con Forme:
+
+- Una página a todo ancho no imprime ninguna barra lateral, una plantilla de una columna imprime las secciones de la barra lateral después de las principales y una plantilla de dos columnas con secciones laterales se convierte en una tabla de dos columnas con bordes invisibles.
+- Las fuentes provienen de los nombres de familia en `metadata.typography` (con fallback a Calibri), no de las fuentes web descargables del PDF y las cadenas de fallback para sistemas de escritura, así que una fuente que el lector no tiene se sustituye en su máquina.
+- Formato de página y márgenes siguen `metadata.page`, pero las páginas Word son fijas: los currículums de forma libre recurren a A4.
+- Los colores provienen de `metadata.design.colors`. Una plantilla con barra lateral mantiene su propio tratamiento de `SIDEBAR_BACKGROUND`: `solid` la rellena con el color primario e invierte el texto, `tint` la mezcla con blanco al 20%.
+
+## MCP
+
+`packages/mcp` implementa el servidor MCP con nombres de herramienta canónicos y sin prefijo como `list_resumes`, `read_resume`, `apply_resume_patch`, `list_cover_letters` y `list_applications`. El proceso servidor lo importa de `@reactive-resume/mcp` e inserta un cliente router oRPC en proceso, así las herramientas MCP ejecutan la misma lógica de negocio que la aplicación web. MCP nunca debe importar código de `apps/web`. Para el lado dirigido al usuario, consulta [Usar el servidor MCP](/es/guides/using-the-mcp-server).
+
+## Páginas relacionadas
+
+- [Configuración para el desarrollo](/es/contributing/development): ejecuta la aplicación en local y aprende los comandos de cada día.
+- [Comprobaciones de despliegue](/es/contributing/deployment-checks): cómo la CI verifica la compilación Vercel y cómo someter una instalación a una prueba de humo.
+- [Contribuir a las traducciones](/es/contributing/translations): el glosario, los catálogos web y nativos y la revisión de las traducciones.

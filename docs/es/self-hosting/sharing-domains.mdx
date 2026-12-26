@@ -1,0 +1,150 @@
+---
+title: "Dominios para compartir"
+description: "Sirve páginas públicas de currículum en un dominio alias, activa los dominios propios de los usuarios con verificación DNS y HTTPS, y resuelve problemas de compartición tras una actualización."
+---
+
+Usa esta guía cuando operas un servidor de Agent4Jobs Resume y quieres una dirección pública más corta o quieres que los usuarios conecten
+sus propios dominios. Los enlaces públicos ordinarios de currículum funcionan solo con `APP_URL`. Los ajustes de dominio son opcionales.
+
+## Elige qué dirección necesitas
+
+| Dirección | Propósito | Qué sirve |
+| --- | --- | --- |
+| `APP_URL`, como `https://resume.example.com` | Tu dirección principal de la aplicación | Inicio de sesión, editor, páginas públicas y API |
+| `APP_ALIAS_URL`, como `https://cv.example.com` | Una dirección más corta para todos | Las mismas páginas públicas; el inicio de sesión y el editor redirigen a `APP_URL` |
+| El dominio verificado de un usuario, como `https://jane.example.net` | El sitio personal de currículum de una cuenta | El currículum principal de esa cuenta en `/` |
+| `ROOT_RESUME_ID` | Convertir la página de inicio de tu instancia en un currículum | El currículum público seleccionado en `/`, mientras la aplicación mantiene sus rutas habituales |
+
+Un alias no mueve cuentas ni crea otra base de datos. Un dominio personalizado no aloja el editor. Elige
+`ROOT_RESUME_ID` para una instancia personal que solo necesita su propia página de inicio; consulta
+[Mostrar un currículum en tu dirección raíz](/es/self-hosting/examples#mostrar-un-curriculum-en-tu-direccion-raiz).
+
+## Añadir un dominio alias
+
+1. Apunta el DNS del dominio alias al mismo servidor que tu dominio principal.
+2. Configura tu proxy inverso para aceptar ambos nombres de host, enviar ambos a Agent4Jobs Resume y proporcionar certificados HTTPS
+   válidos para ambos. Conserva el nombre de host entrante para que la app pueda distinguirlos.
+3. Añade el alias al entorno de la app y recrea o vuelve a desplegar la app:
+
+   ```dotenv
+   APP_URL=https://resume.example.com
+   APP_ALIAS_URL=https://cv.example.com
+   ```
+
+4. Abre un currículum publicado en `https://cv.example.com/<username>/<slug>`. Debería mostrar la misma página que la dirección
+   principal. Abre `/auth/login` en el alias; debería redirigir a tu dominio principal.
+
+El modo **Compartir** copia el alias cuando está configurado. Las páginas públicas, la página de inicio y las páginas de marketing siguen disponibles
+en ambos dominios. Los metadatos canónicos apuntan a los motores de búsqueda a `APP_URL`, excepto cuando un currículum principal tiene su propio
+dominio personalizado verificado. Mantén `APP_URL` como origen de inicio de sesión; las cookies, claves de acceso y devoluciones OAuth pertenecen allí.
+
+## Activar los dominios personalizados de los usuarios
+
+### Antes de empezar
+
+- Controla un nombre de host DNS público como `domains.example.com`, que apunte a tu servidor. Este es el destino CNAME que
+  verán los usuarios; no es en sí un dominio personalizado de un usuario.
+- Ten un proxy inverso capaz de enrutar nombres de host verificados y emitir un certificado para cada uno. La app proporciona
+  configuración de enrutador para el proveedor HTTP de Traefik; las variables de entorno por sí solas no configuran DNS ni TLS.
+- Empieza desde un despliegue HTTPS funcional, como el [ejemplo de Traefik](/es/self-hosting/examples#traefik), con un servicio
+  backend con nombre, punto de entrada HTTPS y resolvedor de certificados.
+
+### Establecer el entorno de la app
+
+```dotenv
+CUSTOM_DOMAIN_TARGET=domains.example.com
+CUSTOM_DOMAIN_PROVIDER_SECRET=<a-generated-secret-of-at-least-32-characters>
+```
+
+Usa un nombre de host para `CUSTOM_DOMAIN_TARGET`, sin esquema, ruta ni puerto. Genera el secreto del proveedor en tu
+gestor de secretos, pásalo tanto a la app como al proxy y recrea la app. Ambas variables deben establecerse antes de que los
+controles de dominio personalizado estén disponibles en web y móvil. Mantén el secreto fuera de URL, configuración pública y registros.
+
+### Conectar el proxy inverso
+
+Configura el proveedor HTTP de Traefik para consultar el endpoint de la app, pasando los nombres propios de tu despliegue:
+
+```text
+GET /api/internal/traefik?service=reactive-resume%40docker&entryPoint=websecure&certResolver=letsencrypt
+X-Provider-Secret: <the-same-provider-secret>
+```
+
+El ejemplo se refiere al servicio `reactive-resume` del proveedor Docker. Sustituye el servicio, el punto de entrada y el
+resolvedor por tus nombres reales. Usa una URL de app alcanzable desde el proxy y establece el encabezado en la configuración del proveedor.
+El endpoint solo devuelve enrutadores; el servicio backend, el punto de entrada, el resolvedor de certificados y la
+redirección HTTP a HTTPS ya deben existir en tu configuración de proxy.
+
+Una solicitud autenticada devuelve JSON con `http.routers`. Antes de que cualquier usuario verifique un dominio, se espera un mapa de enrutadores
+vacío. Las credenciales de proveedor faltantes o incorrectas devuelven `404`. Los nombres de despliegue no válidos devuelven `400`.
+Permite que el proxy alcance el endpoint manteniendo sus credenciales privadas. Sigue la
+[configuración de proxy de confianza](/es/self-hosting/environment-variables) de tu despliegue para el manejo de IP de cliente.
+
+### Verificar un dominio de principio a fin
+
+1. Publica un currículum de prueba y activa **Currículum principal** en **Compartir**.
+2. En **Tu dominio**, introduce un dominio que controles y selecciona **Conectar**.
+3. En el proveedor DNS del dominio, añade el registro TXT exacto de propiedad mostrado en Compartir, además de su registro de enrutamiento:
+
+   | Registro | Nombre | Valor |
+   | --- | --- | --- |
+   | CNAME | El subdominio elegido, como `resume.jane.example.net` | Tu `CUSTOM_DOMAIN_TARGET` |
+   | TXT | `_rx-verify.resume.jane.example.net` | El valor `rx-verify=…` específico de la cuenta mostrado en Compartir |
+
+   Para un dominio raíz, usa registros A y/o AAAA en lugar de CNAME. Cada dirección devuelta para el dominio personalizado debe
+   estar entre las direcciones actuales del nombre de host destino. Mantén también el registro TXT. Si un servicio DNS hace proxy del registro
+   y oculta las direcciones destino, usa registros solo DNS para esta comprobación.
+
+4. Selecciona **Comprobar DNS**. Espera la propagación DNS e inténtalo de nuevo si los registros aún no son visibles.
+5. Tras la verificación, deja que se completen la caché de nombres de host de la app (hasta un minuto), la siguiente consulta del proveedor de tu proxy y la emisión del
+   certificado. Abre `https://<custom-domain>/` desde un navegador sin sesión iniciada.
+6. Comprueba que aparece el currículum principal, que se aplican sus ajustes de contraseña y contacto, y que sus descargas PDF siguen
+   **Los visitantes pueden descargar el PDF**. Comprueba HTTPS por separado: una verificación DNS exitosa no prueba que se emitiera un certificado.
+
+Cada cuenta guarda un dominio. La verificación prueba la propiedad usando el registro TXT y el enrutamiento usando CNAME o
+direcciones. Un dominio verificado solo puede pasar a otra cuenta después de que esa cuenta proporcione su propia prueba DNS válida.
+Las rutas distintas de `/`, las rutas PDF públicas y los faviconos redirigen a la aplicación principal, excepto `/robots.txt`.
+
+### Mantener los dominios funcionando
+
+Deja en su sitio los registros TXT de propiedad y de enrutamiento. La consulta del proveedor activa reverificaciones en segundo plano para dominios verificados
+no comprobados en un día. Después de que el DNS de un dominio falle la verificación continuamente durante siete días, se eliminan su verificación
+y su enrutador. Restaurar el DNS y elegir **Comprobar DNS** lo reconecta. Sin consulta del proveedor, esas
+reverificaciones en segundo plano no se ejecutan.
+
+Desactivar el enlace público de un currículum mantiene el dominio conectado pero muestra una página no disponible. Cambiar el currículum principal
+mueve la página de inicio del dominio a ese currículum. Eliminar el dominio en Compartir elimina la conexión; las direcciones públicas normales de
+currículum siguen funcionando. Un nombre de host puede permanecer en la caché de la app hasta un minuto.
+
+## Actualizar una instalación existente
+
+v6.0.7 añade una tabla `custom_domain` y las columnas de currículum `show_in_search_engines`, `hide_contact_details` e `is_primary`.
+Haz una copia de seguridad de tu base de datos y luego inicia el servidor nuevo para que se ejecuten las migraciones de inicio. Despliega el backend antes de las
+actualizaciones móviles que usen los nuevos controles de compartición.
+
+Los currículums existentes conservan el estado público/privado y los ajustes de descarga. La indexación en buscadores y la ocultación de contacto están desactivadas por defecto,
+y ningún currículum se vuelve principal automáticamente. Las direcciones públicas existentes siguen siendo válidas, incluidas las direcciones antiguas
+de más de 64 caracteres. Las direcciones nuevas o cambiadas usan letras minúsculas y números separados por
+guiones simples, hasta 64 caracteres. Una dirección renombrada redirige durante 30 días.
+
+No se requieren nuevas variables de dominio si sigues usando tu dirección principal. Los enlaces públicos existentes ahora muestran páginas HTML
+adaptables de currículum; el PDF público sigue siendo una descarga separada. Revisa tus reglas de proxy para que tanto las rutas de currículum como
+sus solicitudes `/api/resumes/…` lleguen a la app. Si mantienes un cliente API, consulta el
+[comportamiento de la API de compartición](/es/guides/using-the-api#ajustes-de-uso-compartido-publico).
+
+## Solución de problemas
+
+| Síntoma | Comprueba |
+| --- | --- |
+| Falta **Tu dominio** | Establece ambas variables de dominio personalizado y reinicia la app. |
+| **Comprobar DNS** dice que los registros no son visibles | Verifica el nombre/valor TXT exacto, el destino CNAME o todas las direcciones A/AAAA, y la propagación DNS. Mantén enrutamiento solo DNS donde un proxy oculte esos registros. |
+| El dominio está conectado pero HTTPS falla | Comprueba la respuesta del proveedor HTTP, el nombre del servicio, la consulta, el resolvedor de certificados y la alcanzabilidad del desafío de certificado. |
+| El dominio abre una página no disponible | Publica un currículum y hazlo principal; comprueba también si está en la Papelera. |
+| El alias abre el sitio equivocado | Enruta el alias al mismo backend, conserva su nombre de host y emite su certificado. |
+| Se cuenta la visita del propietario | Las cookies de inicio de sesión pertenecen al origen principal; un alias o dominio personalizado puede ver un visitante anónimo. |
+
+## Páginas relacionadas
+
+- [Compartir tu currículum como página web](/es/guides/sharing-your-resume-publicly): los controles de publicación y privacidad del usuario.
+- [Variables de entorno](/es/self-hosting/environment-variables): ajustes de dominio y proxy.
+- [Ejemplos de despliegue](/es/self-hosting/examples): líneas base HTTPS funcionales.
+- [Autoalojamiento con Docker](/es/self-hosting/docker): actualizaciones y copias de seguridad.

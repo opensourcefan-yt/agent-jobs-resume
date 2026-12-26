@@ -1,0 +1,69 @@
+---
+title: "Acceder a la versión anterior"
+description: "Tus currículums de la v5 pasaron a Agent4Jobs Resume v6. Descubre cómo mover currículums de una copia v5 o v4 a la v6 exportando e importando JSON."
+---
+
+Agent4Jobs Resume v6 sustituyó a la v5 en agent4jobs.vercel.app. Esta página explica qué pasó con tu trabajo de la v5 y cómo traer currículums
+de una copia anterior de Agent4Jobs Resume (v5 o v4) a la que todavía tengas acceso.
+
+## Tu trabajo de la v5 ya está en la v6
+
+Si usabas la v5 en agent4jobs.vercel.app, no tienes que hacer nada. Tu cuenta, tus currículums, tus cartas de presentación y tus candidaturas pasaron
+a la v6 automáticamente. Inicia sesión en [agent4jobs.vercel.app](https://agent4jobs.vercel.app) como antes para encontrarlos en **Documentos** y
+**Candidaturas**.
+
+Algunas cosas se ven diferentes después del cambio:
+
+- Las cartas de presentación que eran secciones dentro de un currículum ahora son cartas separadas en **Documentos**, vinculadas a ese currículum.
+- Las fechas se convirtieron a meses y años. Cualquier fecha que no se pudiera leer exactamente sigue imprimiéndose tal como la escribiste.
+
+[Novedades de la v6](/es/guides/whats-new-in-v6) explica estos y los demás cambios.
+
+## ¿La v5 sigue disponible?
+
+No hay una copia alojada de la v5 con la que puedas contar. Si necesitas un currículum exactamente como estaba en la v5, tu mejor opción es un
+archivo JSON que hayas descargado antes de la v5, o una copia de la v5 que ejecutéis tú o tu organización.
+
+Quienes alojan Agent4Jobs Resume por su cuenta pueden seguir ejecutando la v5 fijando la etiqueta de imagen `v5` (por ejemplo,
+`amruthpillai/reactive-resume:v5`) en una base de datos que no se haya actualizado. La v5 no está pensada para funcionar con una base de datos que la v6
+ya haya actualizado, así que primero haz una copia de seguridad de la base de datos. Los propietarios de servidores deberían leer
+[Migración desde la v5](/es/self-hosting/upgrading-to-v6) antes de actualizar.
+
+## Mover un currículum de la v5 a la v6
+
+Si tienes acceso a una copia de la v5, exporta allí cada currículum e impórtalo en la v6.
+
+<Steps>
+  <Step title="Exporta el currículum desde la v5">
+    En la v5, abre el currículum y descárgalo como **JSON**. Repite el proceso con cada currículum que quieras conservar.
+  </Step>
+  <Step title="Abre Importar en la v6">
+    Inicia sesión en [agent4jobs.vercel.app](https://agent4jobs.vercel.app) (o en tu propia dirección) y selecciona **Importar** en Documentos.
+  </Step>
+  <Step title="Importa el archivo">
+    Selecciona **Elegir un archivo** y elige el archivo JSON. Agent4Jobs Resume reconoce el formato y muestra cuántas secciones
+    y entradas ha encontrado. Selecciona **Abrir en el editor**.
+  </Step>
+  <Step title="Revisa lo que ha llegado">
+    El editor te dice qué ha importado, incluidas las fechas que haya que revisar. Si el currículum contenía una carta de presentación, se
+    guarda como una carta separada en **Documentos**.
+  </Step>
+</Steps>
+
+La importación siempre crea un currículum nuevo. Nunca sustituye uno que ya tengas, así que compara los dos antes de eliminar
+cualquiera de ellos. Para saber más sobre la importación, incluidos otros tipos de archivo, consulta [Importar currículums](/es/guides/importing-resumes).
+
+## Currículums de la v4
+
+La versión 4 tiene dos versiones de antigüedad. En el momento de escribir esto, es posible que todavía se pueda acceder a una copia en
+[v4.agent4jobs.vercel.app](https://v4.agent4jobs.vercel.app), pero su disponibilidad no está garantizada. Si puedes iniciar sesión allí, abre cada currículum,
+expórtalo como JSON e impórtalo en la v6 como se describe arriba. La v6 reconoce los archivos de la v4 automáticamente.
+
+Los propietarios de servidores que muevan una instalación v4 autoalojada deberían seguir primero [Migración desde la v4](/es/self-hosting/migration)
+y después [Migración desde la v5](/es/self-hosting/upgrading-to-v6).
+
+## Si falta algo
+
+Si falta en la v6 un currículum que esperabas encontrar, pide ayuda en
+[Discusiones de GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a). Describe qué falta y más o menos cuándo lo editaste por última vez. No publiques el contenido de currículums, contraseñas, enlaces de restablecimiento ni otros datos
+privados.

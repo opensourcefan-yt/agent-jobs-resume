@@ -1,0 +1,150 @@
+---
+title: "Iniciar sesión"
+description: "Inicia sesión en Agent4Jobs Resume con tu correo o nombre de usuario, una clave de acceso o una cuenta social, restablece una contraseña olvidada e introduce códigos en dos pasos."
+---
+
+Esta guía cubre cada forma de entrar en tu cuenta, incluido qué hacer cuando has olvidado tu contraseña o perdido tu app de autenticación.
+
+## Iniciar sesión con tu contraseña
+
+<Steps>
+  <Step title="Abrir la página de inicio de sesión">
+    Ve a [agent4jobs.vercel.app](https://agent4jobs.vercel.app) y selecciona **Iniciar sesión** junto a **Construye tu currículum** en el encabezado. La sección de cierre cerca de la parte inferior de la página principal también tiene un enlace **Iniciar sesión**. Cualquiera abre **Inicia sesión en tu cuenta** directamente.
+  </Step>
+
+<Step title="Introducir tu correo o nombre de usuario">Escribe cualquiera en el campo **Correo electrónico o nombre de usuario**.</Step>
+
+  <Step title="Introducir tu contraseña y seleccionar Iniciar sesión">
+    Selecciona el icono de ojo junto al campo para comprobar lo que escribiste.
+  </Step>
+</Steps>
+
+Si ya has iniciado sesión, los botones principales de la página principal dicen **Ir al panel** y vuelven a tu espacio de trabajo.
+
+<Frame caption="Inicio de sesión directo desde la página principal">
+  <img
+    src="/images/guides/signing-in/homepage-sign-in.png"
+    alt="Encabezado de página principal de teléfono con Iniciar sesión junto a Construye tu currículum"
+  />
+</Frame>
+
+Si has activado la verificación en dos pasos, Agent4Jobs Resume pide un código a continuación. Consulta [Introducir un código en dos pasos](#introducir-un-codigo-en-dos-pasos) abajo.
+
+Si el correo, nombre de usuario o contraseña no coincide, comprueba lo que escribiste o selecciona **¿Olvidaste tu contraseña?**. El enlace de recuperación
+es alcanzable por teclado y conserva la página que intentabas abrir.
+
+<Frame caption="Inicia sesión en tu cuenta">
+  <img
+    src="/images/guides/signing-in/sign-in-page.webp"
+    alt="Página de inicio de sesión tranquila con correo, contraseña y acceso de invitado"
+  />
+</Frame>
+
+## Iniciar sesión con una clave de acceso
+
+Si has [añadido una clave de acceso](/es/guides/setting-up-passkeys), selecciona **Clave de acceso** bajo **o continúa con** y confirma con tu huella dactilar, rostro, PIN del dispositivo o llave de seguridad. Muchos navegadores también ofrecen tu clave de acceso como sugerencia cuando haces clic en el campo **Correo electrónico o nombre de usuario**.
+
+Iniciar sesión con una clave de acceso omite la contraseña y el código en dos pasos.
+
+## Iniciar sesión con Google, GitHub o LinkedIn
+
+Selecciona el botón del proveedor y aprueba la solicitud en su sitio. Los botones aparecen solo cuando el sitio los ha configurado. Las copias autoalojadas pueden mostrar un único botón con el nombre del servicio de inicio de sesión de tu organización en su lugar.
+
+Un botón social te inicia sesión en la cuenta que está [vinculada a ese proveedor](/es/guides/linking-social-accounts). Si ninguna cuenta usa ese correo todavía, se crea una nueva, a menos que el sitio haya desactivado los nuevos registros. Una cuenta existente con el mismo correo se vincula automáticamente solo cuando el proveedor confirma que la dirección de correo está verificada; en caso contrario, inicia sesión y vincula el proveedor desde Configuración.
+
+## Restablecer una contraseña olvidada
+
+<Steps>
+  <Step title="Seleccionar ¿Olvidaste tu contraseña?">
+    El enlace está junto a la etiqueta **Contraseña** en la página de inicio de sesión.
+  </Step>
+
+<Step title="Introducir tu correo y enviar el enlace">
+  Escribe la dirección de correo de tu cuenta y selecciona **Enviar enlace de restablecimiento**. Una pantalla **Comprueba tu correo** confirma que un
+  enlace de restablecimiento está en camino si una cuenta usa esa dirección. Selecciona **Enviar de nuevo** si no llega, o **Volver a
+  iniciar sesión** para volver.
+</Step>
+
+  <Step title="Abrir el enlace en el correo">
+    La página **Restablece tu contraseña** dice lo que quita un restablecimiento. Introduce una **Nueva contraseña** de al menos 8 caracteres y selecciona **Restablecer contraseña**. Se cierra tu sesión también en este navegador y vuelves a la página de inicio de sesión, donde puedes usar la nueva contraseña.
+  </Step>
+</Steps>
+
+<Frame caption="Solicitar un restablecimiento de contraseña">
+  <img src="/images/guides/signing-in/forgot-password.webp" alt="Página de solicitud de restablecimiento de contraseña con un campo de correo" />
+</Frame>
+
+Restablecer tu contraseña cierra tu sesión en todas partes y quita tus claves de acceso, claves de API y las apps que conectaste, así que cualquiera que
+entró en tu cuenta pierde el acceso. Crea nuevas claves y vuelve a conectar apps después. Si nunca habías confirmado tu dirección de correo
+, el restablecimiento también quita el inicio de sesión en dos pasos y las cuentas sociales vinculadas que se añadieron antes.
+
+Un enlace caducado o ya usado se queda en la página de restablecimiento con una explicación. Selecciona **Enviar un nuevo enlace** para solicitar
+otro correo. Si un inicio de sesión en dos pasos caduca, vuelves al inicio de sesión con una explicación; introduce tu contraseña de nuevo.
+
+<Frame caption="Solicitar otro enlace cuando un enlace de restablecimiento ha caducado">
+  <img
+    src="/images/guides/signing-in/expired-reset.png"
+    alt="Página de restablecimiento que explica que el enlace caducó o ya se usó, con Enviar un nuevo enlace"
+  />
+</Frame>
+
+<Note>
+  El restablecimiento de contraseña necesita entrega de correo. En una copia autoalojada sin correo configurado, **¿Olvidaste tu contraseña?** dice que el restablecimiento no está
+  disponible allí; pide ayuda a la persona que lo ejecuta.
+</Note>
+
+## Introducir un código en dos pasos
+
+Después de tu contraseña, la página **Verificación en dos pasos** pide el código de 6 dígitos de tu app de autenticación. Escríbelo. La página se envía en cuanto el sexto dígito está dentro, o puedes seleccionar **Verificar**.
+
+El primer cuadro tiene el foco, así que puedes empezar a escribir directamente. Un código incorrecto se borra, listo para el siguiente intento.
+
+**Confiar en este dispositivo durante 30 días** omite el código en este navegador durante 30 días. Cambiar tu contraseña o cerrar sesión en otros dispositivos no lo termina antes; desactivar la verificación en dos pasos lo termina en el navegador que estás usando.
+
+<Frame caption="Introduce el código de autenticación actual">
+  <img
+    src="/images/guides/signing-in/two-factor-code.webp"
+    alt="Verificación en dos pasos con ancho de teléfono con el primero de seis cuadros de código vacíos enfocado, Confiar en este dispositivo durante 30 días y Perdí el acceso a mi autenticador"
+  />
+</Frame>
+
+### Usar un código de respaldo en su lugar
+
+Si no tienes tu app de autenticación, selecciona **¿Perdiste el acceso a tu autenticador?**, introduce uno de los códigos de respaldo que guardaste cuando activaste la verificación en dos pasos, y selecciona **Verificar**.
+
+El campo de código de respaldo tiene el foco cuando la página se abre, así que puedes escribir directamente.
+
+Cada código de respaldo funciona una vez. Puedes pegarlo como se muestra, incluido el guión, o escribir los dos grupos juntos (`K7QXM-4PZR2` o `K7QXM4PZR2`). Los códigos hechos desde noviembre de 2026 usan mayúsculas sin caracteres parecidos, y puedes escribirlos en minúsculas. Los códigos más antiguos mezclan mayúsculas y minúsculas: escribe esos exactamente como se guardaron.
+
+Si también has perdido tus códigos de respaldo, selecciona **¿Tampoco tienes códigos de respaldo?** Si nunca verificaste tu dirección de correo, un restablecimiento de contraseña desactiva la verificación en dos pasos. En caso contrario, un restablecimiento la mantiene activada, así que pide a la persona que ejecuta el servidor que la desactive para tu cuenta, luego inicia sesión y configúrala de nuevo.
+
+<Frame caption="Usa un código de respaldo si tu autenticador no está disponible">
+  <img
+    src="/images/guides/signing-in/backup-code.webp"
+    alt="Inicio de sesión con código de respaldo con ancho de teléfono con el campo de código vacío enfocado y Confiar en este dispositivo durante 30 días"
+  />
+</Frame>
+
+## Cuando tu sesión termina
+
+Si tu sesión termina mientras estás trabajando, un aviso ofrece **Iniciar sesión de nuevo** en otra pestaña. Mantén la pestaña original abierta:
+tus formularios y ediciones de currículum sin guardar se quedan allí. Inicia sesión en la misma cuenta, vuelve a la pestaña original y reintenta el
+guardado. La línea de guardado del currículum dice **No guardado · Inicia sesión para guardar** hasta que el inicio de sesión se restaura. Iniciar sesión en una cuenta diferente
+borra el trabajo abierto de la cuenta anterior para que no pueda guardarse bajo la cuenta incorrecta.
+
+<Frame caption="Inicia sesión de nuevo manteniendo tu pestaña de trabajo original abierta">
+  <img
+    src="/images/guides/signing-in/session-ended.png"
+    alt="Página Documentos ficticia con aviso Tu sesión terminó y acción Iniciar sesión de nuevo"
+  />
+</Frame>
+
+## Cerrar sesión
+
+Selecciona tu nombre en la parte inferior de la barra lateral, luego **Cerrar sesión**. También puedes encontrar **Cerrar sesión** en la parte inferior de **Configuración → Cuenta**. De cualquier forma, Agent4Jobs Resume cierra tu sesión y abre la página principal.
+
+## Guías relacionadas
+
+- [Crear una cuenta](/es/guides/creating-an-account): regístrate si aún no tienes una cuenta.
+- [Configurar la verificación en dos pasos](/es/guides/setting-up-two-factor-authentication): activa o desactiva códigos y obtén códigos de respaldo.
+- [Configurar claves de acceso](/es/guides/setting-up-passkeys): inicia sesión sin una contraseña.

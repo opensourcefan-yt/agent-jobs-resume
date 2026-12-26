@@ -1,0 +1,174 @@
+---
+title: "Importar un currículum"
+description: "Convierte un currículum existente en un documento editable de Agent4Jobs Resume desde un PDF, archivo Word, exportación de LinkedIn, JSON Resume o archivo JSON de Agent4Jobs Resume."
+---
+
+Si ya tienes un currículum, no necesitas volver a escribirlo. Importa el archivo y Agent4Jobs Resume crea un currículum nuevo y editable a partir de él, sección por sección. Tu archivo original nunca se cambia.
+
+## Archivos admitidos
+
+Agent4Jobs Resume deduce el formato a partir del contenido del archivo, así que no eliges un tipo.
+
+| Archivo                                        | ¿Necesita un proveedor de IA? | Notas                                                                                        |
+| ------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
+| **JSON de Agent4Jobs Resume** (versiones 5 y 6) | No                    | Mejor para copias de seguridad y para moverte entre cuentas o servidores. Lo conserva todo, incluido el diseño. |
+| **JSON v4 de Agent4Jobs Resume**                 | No                    | Exportaciones de la antigua app versión 4.                                                          |
+| **JSON Resume** (`.json`)                   | No                    | Archivos que siguen el estándar abierto [JSON Resume](https://jsonresume.org).                   |
+| **Exportación de datos de LinkedIn** (`.zip`)           | No                    | Lee tu perfil, puestos, formación académica, habilidades, idiomas y certificaciones.              |
+| **PDF**                                     | Opcional              | Elige lectura local o aprueba explícitamente la lectura con IA.                                       |
+| **Word** (`.docx`)                          | Sí                   | Lo lee tu proveedor de IA.                                                                    |
+
+Una carta de presentación exportada desde Agent4Jobs Resume como JSON se importa como carta, no como currículum.
+
+<Info>
+  Un proveedor de IA es un servicio de IA que conectas en **Configuración → IA**. Solo cuenta un proveedor que está activado y ha pasado su
+  prueba de conexión. Consulta [Conectar un proveedor de IA](/es/guides/using-ai).
+</Info>
+
+## Importar un archivo
+
+En la página de importación, **Idioma del currículum** te permite elegir el idioma del documento importado antes de guardar. Déjalo en **Predeterminado** para conservar el idioma propio de un archivo JSON de Agent4Jobs Resume. Los formatos sin un idioma almacenado usan tu idioma de interfaz. Una elección explícita cambia los encabezados generados, las palabras de fecha y la dirección del texto; no traduce el contenido importado. La revisión de PDF y Word también te permite cambiar esta elección antes de **Crear currículum**. Elegir **Predeterminado** allí usa tu idioma de interfaz actual, incluso si elegiste otro idioma antes. Tu archivo de origen y los currículums existentes permanecen sin cambios.
+
+<Steps>
+  <Step title="Abre la importación">
+    En Documentos, selecciona **Importar** para abrir `/dashboard/documents/import` y luego selecciona **Elegir un archivo**. La página enumera los formatos admitidos y cuáles necesitan IA. Elige tu archivo, revisa **Idioma del currículum** y continúa.
+  </Step>
+  <Step title="O suelta el archivo">
+    Arrastra el archivo desde tu ordenador a cualquier lugar de la página Documentos. La página muestra **Suelta para importar**; suéltalo, elige **Idioma del currículum** y pulsa **Importar** para continuar. **Cancelar** deja tus documentos sin cambios.
+
+    <Frame caption="La importación tiene su propia página">
+      <img src="/images/guides/importing-resumes/drop-to-import.webp" alt="Página Importar un currículum con un área para soltar, Elegir un archivo y formatos admitidos" />
+    </Frame>
+
+  </Step>
+  <Frame caption="Elige el idioma antes de importar un archivo soltado">
+    <img src="/images/guides/importing-resumes/dropped-import-language.png" alt="Diálogo Importar un currículum para fictional.json con español seleccionado como Idioma del currículum y controles Importar y Cancelar" />
+  </Frame>
+  <Step title="Elige lectura local o con IA">
+    En la web, PDF ofrece **Leer en este dispositivo (gratis)**. En el móvil, el interruptor de IA está desactivado por defecto y la capa de texto se lee en tu servidor sin un proveedor de IA. Elige lectura con IA solo si quieres que el PDF completo se envíe al proveedor nombrado. Después de elegir un archivo Word, la página explica que necesita IA y ofrece **Configurar IA** sin salir de tu tarea. La lectura con IA te pide aprobar el destino antes de enviar; Word envía texto de documento extraído. Las importaciones JSON y de LinkedIn nunca usan un proveedor de IA.
+  </Step>
+  <Step title="Espera los tres pasos">
+    La página de importación muestra **Leyendo el archivo**, **Encontrando secciones** y **Completando entradas**, con una nota junto a cada uno a medida que termina. Los archivos JSON y de LinkedIn tardan un momento; los archivos PDF y Word leídos por un proveedor de IA pueden tardar más. Selecciona **Cancelar**, o cierra la importación, para detener la lectura. Una lectura con IA se desconecta del proveedor; el proveedor aún puede cobrar por el trabajo ya realizado. No se crea ningún currículum hasta que seleccionas **Crear currículum**.
+  </Step>
+  <Step title="Revisa lo que se encontró">
+    Para archivos PDF y Word, nada se crea hasta que has visto lo que entró. La página de importación enumera cada sección que encontró con su número de entradas. En web y móvil, también enumera cualquier línea legible de tu archivo que no aterrizó en una sección, como una sección Patentes o una referencia. Mantén **Agregarlas como una sección llamada «Más de tu archivo» para ordenarlas después** activado para traerlas como una sección que puedes mover o eliminar, o desactívalo para dejarlas fuera. Si no entró ningún nombre, correo o teléfono, lo dice: agrégalos en Datos básicos. Selecciona **Crear currículum**, o **Elegir otro archivo**.
+
+    Los archivos Word se leen con sus encabezados y pies de página, donde muchas plantillas conservan el nombre y los datos de contacto. Para PDF, un perfil como LinkedIn obtiene su dirección del enlace detrás de su nombre, y un correo vacío de un enlace de correo. El móvil lee este texto de origen en tu servidor sin otra solicitud de IA.
+
+    Si solo parte del archivo pudo compararse, la revisión nombra ese límite incluso cuando enumera líneas sobrantes. Esto puede ocurrir con un archivo largo, una página cuyo texto no pudo leerse, o destinos de enlace que no pudieron leerse. Un escaneo, una comparación fallida o un servidor más antiguo pueden no dejar texto de origen para comparar después de una lectura con IA; la revisión lo dice y te pide revisar el archivo tú mismo. Leer un PDF sin IA requiere un servidor que admita vistas previas y texto de origen y enlaces legibles completos; actualiza un servidor más antiguo o divide un PDF de más de 30 páginas antes de intentarlo de nuevo. Nada se guarda hasta **Crear currículum**.
+
+    <Frame caption="Revisión web de un PDF ficticio, antes de crear el currículum">
+      <img src="/images/guides/importing-resumes/pdf-review.png" alt="Diálogo Revisa lo que se encontró para Avery-Morgan.pdf, enumerando dos entradas de perfil y una entrada de formación académica, con controles Elegir otro archivo y Crear currículum" />
+    </Frame>
+
+  </Step>
+  <Step title="Abre el currículum nuevo">
+    Cuando la importación termina, la página te dice cuántas secciones y entradas encontró. Selecciona **Abrir en el editor** para empezar a revisar, o **Quedarme aquí** para seguir trabajando en Documentos. El currículum nuevo tiene una insignia **Nuevo** en su tarjeta.
+
+    <Frame caption="Revisa el resumen de importación antes de abrir el currículum">
+      <img src="/images/guides/importing-resumes/import-finished.webp" alt="Diálogo de importación completada para Fictional-Resume.json con recuentos de secciones y entradas, Quedarme aquí y Abrir en el editor" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Frame caption="La búsqueda de conexión de IA usa el espacio del icono de la tarjeta de importación">
+  <img
+    src="/images/guides/importing-resumes/new-loading.png"
+    alt="Diálogo Nuevo con un indicador de carga en el espacio del icono Importar un currículum, junto a las opciones Copiar un currículum para un empleo y Empezar en blanco"
+  />
+</Frame>
+
+<Frame caption="Reintenta una búsqueda de conexión sin mover las opciones de Nuevo">
+  <img
+    src="/images/guides/importing-resumes/new-lookup-error.png"
+    alt="Diálogo Nuevo con su fallo de búsqueda de conexión de IA y botón Intentar de nuevo bajo las opciones de documento"
+  />
+</Frame>
+
+## Revisar lo que entró
+
+Después de una importación PDF o Word con IA, **Historial** en web y móvil muestra la conexión, proveedor, modelo e intentos de solicitud originales para el currículum guardado y sus versiones. Crear el currículum revisado, copiarlo o restaurar una versión no hace ninguna solicitud de IA adicional. Cambiar el nombre o eliminar la conexión no reescribe esas fuentes guardadas. Un servidor más antiguo puede devolver el currículum sin historial de origen; la app no repite la lectura con IA para recuperarlo.
+
+Estas fuentes privadas permanecen con las copias propias y **Exportar todo**, fuera del JSON portable del currículum, la página pública y las descargas para empleadores. Importar un archivo JSON portable no recupera el historial de solicitudes de otra cuenta o servidor.
+
+<Frame caption="Historial web para una importación Word ficticia revisada">
+  <img src="/images/guides/importing-resumes/ai-import-history.png" alt="Historial mostrando una versión Currículum importado con un intento de solicitud de IA y el proveedor ficticio original y el modelo import-fast después de eliminar la conexión" />
+</Frame>
+
+Cuando abres un currículum importado desde la página de importación, el panel **Escribir** empieza con una nota que nombra el archivo que importaste y cuenta sus secciones y entradas.
+
+<Frame caption="Revisa el currículum importado en el editor">
+  <img
+    src="/images/guides/importing-resumes/imported-from-note.webp"
+    alt="Editor abierto después de importar el currículum JSON ficticio, con su mensaje de estado de importación"
+  />
+</Frame>
+
+Las fechas que no pudieron leerse exactamente, como «Verano de 2019», se conservan tal como están escritas. Esas entradas se abren con **Texto de fecha personalizado** activado e imprimen la redacción original. Si parte de ese texto no puede leerse como fecha en absoluto, la nota dice cuántos campos necesitan una revisión, y cada uno de esos campos de fecha muestra una advertencia **Guardado tal como está escrito** porque las comprobaciones de fechas y la ordenación no funcionan para ese texto. Conserva el texto, o introduce un mes y año legibles y desactiva **Texto de fecha personalizado**. Consulta [Introducir fechas](/es/guides/entering-dates#texto-de-fecha-personalizado). Cierra la nota con **×** cuando termines.
+
+El currículum importado lleva el nombre de la persona que contiene. Si ya tienes un currículum con ese nombre, se agrega el titular («Morgan Chen — Líder de ingeniería»), luego un número, para que dos importaciones permanezcan separadas en Documentos y en los selectores.
+
+Recorre cada sección antes de enviar el currículum. Los archivos PDF y Word no almacenan qué texto pertenece a dónde, así que partes pueden aterrizar en la sección equivocada, perder formato o salir ligeramente reformuladas. Los archivos estructurados (JSON de Agent4Jobs Resume, JSON Resume, LinkedIn) entran de forma mucho más fiable.
+
+## Notas sobre cada formato
+
+<AccordionGroup>
+  <Accordion title="JSON de Agent4Jobs Resume">
+    Descárgalo desde otro currículum con **Descargar** y el formato JSON, o extrae un archivo JSON de currículum individual
+    desde **Exportar todo** (consulta [Descargar tu currículum](/es/guides/exporting-your-resume)). Los estilos personalizados escritos para
+    el sistema de estilos más antiguo entran convertidos al actual. Si un currículum versión 5 contenía cartas de presentación, cada
+    una se convierte en su propia carta en Documentos, vinculada al currículum importado.
+  </Accordion>
+  <Accordion title="Exportación de datos de LinkedIn">
+    En los ajustes de LinkedIn, solicita una copia de tus datos y descarga el archivo cuando LinkedIn te envíe un correo. Importa el
+    archivo `.zip` tal como está; no lo descomprimas. Agent4Jobs Resume lee `Profile.csv`, `Positions.csv`, `Education.csv`,
+    `Skills.csv`, `Languages.csv` y `Certifications.csv` e ignora todo lo demás, como los mensajes. El archivo nunca
+    sale de tu navegador.
+  </Accordion>
+  <Accordion title="PDF">
+    Elige lectura con IA para enviar el PDF (hasta 10 MB) al proveedor nombrado. La lectura local lee el texto del PDF en tu
+    navegador y lo ordena en secciones por sí misma, incluso cuando hay un proveedor conectado. Esto funciona mejor para currículums simples de una columna.
+    Un PDF escaneado (una imagen de una página) no tiene texto para leer y no puede importarse de esta manera. Con lectura con IA, un
+    encabezado que solo nombra su sección («EXPERIENCE») toma el título propio de la plantilla en el idioma de tu currículum, y
+    otros encabezados en mayúsculas entran en mayúscula inicial de frase («Proyectos seleccionados»).
+  </Accordion>
+  <Accordion title="Word">
+    Los archivos Word siempre los lee tu proveedor de IA, así que configura uno primero. Usa el formato moderno `.docx`; los archivos `.doc` más antiguos
+    se rechazan antes del análisis. Ábrelos en Word y guárdalos como `.docx`. Los archivos pueden tener hasta 10 MB.
+  </Accordion>
+</AccordionGroup>
+
+## Solución de problemas
+
+**«Este tipo de archivo no puede importarse».** El archivo no es uno de los tipos admitidos. Exporta tu currículum como PDF, Word o JSON, o usa tu exportación de datos de LinkedIn.
+
+**Word necesita IA.** Después de elegir un archivo Word, usa **Configurar IA** y prueba la conexión, o selecciona **Atrás** e importa una versión PDF o JSON en su lugar. Si un archivo soltado llega al error **Leer archivos Word necesita un proveedor de IA**, **Elegir otro archivo** te permite elegir un archivo diferente sin salir de la página de importación, y **Empezar en blanco** te da un currículum vacío.
+
+<Frame caption="La lectura Word ofrece configuración de IA; PDF y JSON proporcionan una alternativa local">
+  <img
+    src="/images/guides/importing-resumes/import-word-needs-ai.webp"
+    alt="Archivo Word ficticio en Elige cómo leer este archivo, con el requisito de IA, Configurar IA y Atrás"
+  />
+</Frame>
+
+**«No se pudo leer todo el PDF».** Comprueba que cada página tiene texto legible. Si el texto o los destinos de enlace no pueden leerse, intenta exportar una copia nueva; dividir un archivo no reparará contenido ilegible. La importación de capa de texto admite hasta 30 páginas, así que divide un PDF más largo en archivos más pequeños e importa cada uno por separado. Un archivo parcial nunca se importa como un currículum completo.
+
+**«Este PDF es una imagen escaneada».** Prueba la versión Word del currículum, configura un proveedor de IA, o empieza en blanco y pega tus secciones.
+
+**«Este ZIP no es una exportación de datos de LinkedIn».** Asegúrate de importar el archivo de la página **Obtener una copia de tus datos** de LinkedIn. Debe incluir `Profile.csv`, `Positions.csv` o `Education.csv`.
+
+**«Este PDF está protegido con contraseña».** Guarda una copia sin contraseña e importa esa en su lugar.
+
+**«El archivo no pudo leerse como un currículum»** (o **«El archivo no pudo leerse como un currículum válido»**, seguido de los campos que no pudo leer). El archivo JSON está dañado o no es un currículum. Comprueba que vino de Agent4Jobs Resume o sigue el estándar JSON Resume.
+
+**«La fecha de fin de tu puesto en … no es una fecha».** Una fecha de JSON Resume debe ser un año, un año y mes, o una fecha completa (`2024`, `2024-03` o `2024-03-15`). Corrige esa entrada en el archivo, o importa un PDF en su lugar. Una fecha vacía (`""`), que muchos exportadores escriben para un puesto actual, está bien: el puesto se importa como actual.
+
+**«No se pudo contactar con el proveedor de IA».** Tu proveedor no respondió. Inténtalo de nuevo en un momento, o prueba la conexión en **Configuración → IA**.
+
+## Guías relacionadas
+
+- [Crear tu primer currículum](/es/guides/creating-your-first-resume): empieza desde cero en su lugar.
+- [Introducir fechas](/es/guides/entering-dates): corrige fechas que necesitan una revisión.
+- [Gestionar secciones](/es/guides/managing-sections): cambia el nombre, oculta o reordena secciones importadas.
+- [Esquema JSON Resume](/es/guides/json-resume-schema): la estructura del formato JSON de Agent4Jobs Resume.

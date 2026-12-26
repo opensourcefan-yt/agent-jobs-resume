@@ -1,0 +1,174 @@
+---
+title: "Autoalojamiento en Cloudflare"
+description: "Ejecuta Agent4Jobs Resume en Workers con Static Assets, almacenamiento R2 privado, Durable Objects y PostgreSQL mediante Hyperdrive."
+---
+
+Agent4Jobs Resume se ejecuta en **Cloudflare Workers**, con la app web servida por **Workers Static Assets**, archivos en un bucket **R2** privado y coordinación compartida en **Durable Objects respaldados por SQLite**. Las exportaciones PDF usan WebAssembly dentro de Workers; no se requiere contenedor, servicio de navegador, servidor Redis ni suscripción a Cloudflare Images.
+
+<Note>
+  Este es el primer hito del entorno de ejecución de Cloudflare. Los datos de la aplicación aún viven en PostgreSQL, conectado mediante
+  Hyperdrive. Hyperdrive agrupa conexiones a tu base de datos; no aloja una base de datos PostgreSQL. D1 usa SQLite y
+  no es compatible con el esquema y las transacciones PostgreSQL actuales. Una base de datos totalmente alojada en Cloudflare y un
+  botón de despliegue de principio a fin requieren una migración de base de datos y un flujo de aprovisionamiento separados.
+</Note>
+
+## Servicios y coste
+
+| Servicio | Propósito | Controles de coste |
+| --- | --- | --- |
+| Workers + Static Assets | HTTP/API/MCP, metadatos dinámicos de página, archivos web estáticos | Los activos van directamente al servicio de activos de Cloudflare. Solo las solicitudes dinámicas invocan la aplicación. |
+| R2 Standard | Fotos, archivos de candidaturas, adjuntos del asistente | Bucket privado; el enlace nativo no necesita credenciales S3. Sin cargo de salida de R2. |
+| Durable Objects SQLite | Límites de velocidad atómicos, actualizaciones de currículum en vivo, cancelación y actividad del asistente | Los contadores caducan. Las actualizaciones en vivo usan hibernación WebSocket, sin sondeo periódico de la base de datos. |
+| Hyperdrive | Agrupación de conexiones PostgreSQL | Incluido con Workers; desactiva la caché de consultas para mantener sesiones y ediciones actualizadas. |
+| PostgreSQL | Cuentas, currículums, cartas, candidaturas, historial del asistente | Usa una base de datos existente o elige un proveedor con una asignación adecuada para tu instalación. |
+
+Esta configuración requiere **Workers Paid**: el hash de contraseñas y la generación de PDF superan el presupuesto de CPU de 10 ms del plan Free. A octubre de 2026, Workers Paid empieza en **5 $/mes**, incluidos 10 millones de solicitudes dinámicas y 30 millones de milisegundos de CPU. Las solicitudes de activos estáticos son gratuitas e ilimitadas. La configuración registrada limita la CPU a 30 segundos por solicitud; el tiempo de espera de red es aparte. Consulta [precios de Workers](https://developers.cloudflare.com/workers/platform/pricing/) y [límites](https://developers.cloudflare.com/workers/platform/limits/).
+
+R2 Standard incluye 10 GB-mes de almacenamiento, 1 millón de operaciones de Clase A y 10 millones de operaciones de Clase B al mes. Usa almacenamiento Standard para estos archivos pequeños y de acceso frecuente; Infrequent Access añade tarifas de recuperación y una duración mínima de almacenamiento. Consulta [precios de R2](https://developers.cloudflare.com/r2/pricing/).
+
+La agrupación de Hyperdrive está incluida en Workers Paid, sin cargo separado por consultas de Hyperdrive. Tu proveedor PostgreSQL factura por separado. [Precios de Hyperdrive](https://developers.cloudflare.com/hyperdrive/platform/pricing/).
+
+Si tu base de datos PostgreSQL escala a cero, evita sondas frecuentes de actividad a `/api/health`: consulta la base de datos y puede mantener el cómputo despierto.
+
+Las solicitudes de Durable Objects, la duración activa y el almacenamiento SQLite tienen sus propias asignaciones incluidas y cargos por uso. Los WebSockets inactivos en hibernación evitan cargos por duración activa, pero las llamadas de límite de velocidad y los latidos del asistente aún cuentan como operaciones. Establece alertas de facturación y revisa los [precios de Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/). La suscripción Workers de 5 $ es un coste inicial, no una factura total garantizada; los costes de base de datos, correo y proveedor de IA son adicionales.
+
+## Antes de empezar
+
+Necesitas una cuenta de Cloudflare con Workers Paid y R2 activados, Node.js 26, la versión de pnpm fijada en el campo raíz `packageManager` y una base de datos PostgreSQL alcanzable por Hyperdrive. Mantén activado TLS de PostgreSQL. Ejecuta los comandos siguientes desde la raíz del repositorio.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm exec wrangler login
+```
+
+Genera **dos** secretos independientes y guárdalos en un gestor de contraseñas:
+
+```bash
+openssl rand -hex 32
+openssl rand -hex 32
+```
+
+Mantén `AUTH_SECRET` y `ENCRYPTION_SECRET` entre despliegues. Cambiarlos invalida sesiones o hace ilegibles las credenciales de IA guardadas.
+
+## Configurar recursos
+
+1. Crea un bucket R2 privado:
+
+   ```bash
+   pnpm exec wrangler r2 bucket create reactive-resume
+   ```
+
+   Deja desactivados el acceso público y `r2.dev`. La aplicación expone por sí misma las fotos de perfil públicas; otras subidas requieren la sesión de la cuenta propietaria.
+
+2. Crea una **configuración de Hyperdrive** en el panel de Cloudflare usando los datos de conexión de tu PostgreSQL. Desactiva la **caché de consultas**. No almacenes en caché consultas de autenticación, comprobaciones de permisos ni ediciones de currículum. Si la creas mediante Wrangler, incluye `--caching-disabled`; la [guía de configuración de Hyperdrive](https://developers.cloudflare.com/hyperdrive/get-started/) describe las opciones de conexión.
+
+3. Edita el `wrangler.jsonc` raíz:
+
+   - Sustituye el `hyperdrive[0].id` de ceros por tu ID de Hyperdrive.
+   - Establece `vars.APP_URL` en tu origen HTTPS final, por ejemplo `https://reactive-resume.<your-subdomain>.workers.dev` o `https://resume.example.com`.
+   - Si elegiste otro nombre de bucket, actualiza `r2_buckets[0].bucket_name`.
+   - Mantén `CLOUDFLARE=1`, `STORAGE_BACKEND=r2` y `FLAG_DISABLE_IMAGE_PROCESSING=true`.
+   - Mantén las tres banderas de compatibilidad. `global_fetch_strictly_public` protege los lectores externos de imágenes y páginas del acceso a redes privadas. En la fecha de compatibilidad fijada, `fetch_redirect_error` permite al lector de fuentes rechazar redirecciones desde un espejo configurado.
+
+   Wrangler crea el espacio de nombres Durable Object `Coordination` y su migración SQLite en el despliegue. No se necesita configuración manual de tablas ni Redis.
+
+4. Guarda los secretos usando las indicaciones interactivas de Wrangler:
+
+   ```bash
+   pnpm exec wrangler secret put AUTH_SECRET
+   pnpm exec wrangler secret put ENCRYPTION_SECRET
+   ```
+
+<Warning>
+  No copies el `.env.example` o `.env.local` de Docker a Cloudflare. Los nombres de host de contenedor y las credenciales S3 seleccionan los
+  servicios equivocados. No establezcas `DATABASE_URL` ni `REDIS_URL` en el Worker: su base de datos viene del enlace
+  Hyperdrive y su coordinación viene de Durable Objects.
+</Warning>
+
+## Migrar y desplegar
+
+Aplica las migraciones PostgreSQL del repositorio desde una máquina de confianza **antes** de desplegar. Establece `DATABASE_URL` en tu shell o gestor de secretos en la cadena de conexión directa de la base de datos y luego ejecuta:
+
+```bash
+pnpm --filter @reactive-resume/db db:migrate
+```
+
+Este comando de paquete lee `DATABASE_URL` directamente. El comando raíz `pnpm db:migrate` carga `.env.local`, así que usa el comando de paquete anterior para evitar seleccionar una base de datos local no relacionada. Nunca subas la cadena de conexión al repositorio. Haz una copia de seguridad de una base de datos existente antes de una actualización.
+
+Compila e inspecciona el despliegue sin publicarlo:
+
+```bash
+pnpm check:cloudflare
+```
+
+Publica la aplicación y sus activos estáticos:
+
+```bash
+pnpm deploy:cloudflare
+```
+
+Estos comandos compilan la app web y el Worker en `apps/server/dist-cloudflare`. Wrangler sube el Worker, los módulos WebAssembly para renderizado PDF, subconjuntos de fuentes y vistas previas de enlaces, archivos de indicaciones y activos estáticos. Las migraciones de base de datos se ejecutan en tu máquina, no durante las solicitudes. Las compilaciones y ejecuciones en seco no mutan la base de datos.
+
+Para despliegues Git mediante **Workers Builds**, mantén la raíz del repositorio como raíz del proyecto. Usa `pnpm build:cloudflare` como comando de compilación y `pnpm exec wrangler deploy` como comando de despliegue. Configura los mismos enlaces y secretos persistentes; aplica las migraciones en un paso de despliegue de confianza antes de publicar. Las compilaciones de vista previa necesitan recursos separados de PostgreSQL, Hyperdrive, R2 y Durable Objects.
+
+## Comprobar la instalación
+
+1. Abre `/api/health`. La base de datos y el almacenamiento deberían informar `healthy`, con tipo de almacenamiento `r2`.
+2. Crea una cuenta, crea un currículum y actualiza la página para verificar la persistencia.
+3. Sube una foto de perfil. Comparte el currículum públicamente y descarga su PDF.
+4. Abre el mismo currículum en dos pestañas. Una edición debería invalidar los datos de la otra pestaña.
+5. Opcional: añade credenciales SMTP y OAuth, o credenciales de IA del servidor, usando secretos de Wrangler y la [referencia de variables de entorno](/es/self-hosting/environment-variables). Vuelve a desplegar tras cambiar variables simples.
+
+Para un dominio personalizado, añádelo al Worker en Cloudflare y actualiza `APP_URL` y tus URL de devolución OAuth. Mantén `DEPLOYMENT_NAMESPACE` sin cambios para que los archivos guardados sigan disponibles.
+
+## Trabajo profesional programado
+
+El `wrangler.jsonc` raíz incluye un Cron Trigger una vez por minuto. El despliegue lo registra automáticamente. El controlador `scheduled()` del Worker ejecuta directamente los trabajos profesionales debidos usando Hyperdrive, R2 y Durable Objects; no se requiere programador externo, Redis ni token de autenticación de ejecutor. Los usuarios activan explícitamente sus propios horarios. Los cambios de disparador pueden tardar hasta 15 minutos en propagarse.
+
+Verifica un recordatorio debido tras el despliegue y comprueba el estado de eventos del Cron Trigger. Los tics minuto a minuto consultan PostgreSQL incluso sin trabajo debido y pueden mantener despierta una base de datos. Consulta [programación profesional](/es/contributing/career-platform#gestiona-el-trabajo-programado) y [Cron Triggers de Cloudflare](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
+## Diferencias de entorno de ejecución
+
+- Las imágenes subidas conservan su formato original. Workers no ejecuta Sharp nativo, así que el redimensionado/conversión automático del servidor permanece desactivado. Sube fotos PNG, JPEG o WebP; estos formatos funcionan en exportaciones PDF.
+- Las respuestas del asistente se transmiten en vivo y la cancelación funciona entre instancias Worker. Una transmisión en curso no puede reconectarse tras una recarga en esta configuración sin Redis; los mensajes completados permanecen en PostgreSQL.
+- Workers tiene un límite de memoria de 128 MB. Currículums grandes, imágenes grandes o varios renderizados PDF concurrentes del servidor pueden superarlo. Las descargas normales del navegador se renderizan en el navegador, reduciendo el coste de CPU del servidor. Supervisa los errores de CPU/memoria del Worker antes de aumentar límites o servir una instalación pública grande.
+- El puerto SMTP 25 está bloqueado por Cloudflare. Usa un proveedor en el puerto 465/587, u otro puerto de envío admitido. Sin SMTP, los correos de verificación y restablecimiento no se envían, y sus enlaces nunca se registran.
+- Las URL de imágenes y ofertas de empleo en redes privadas se rechazan. Las imágenes públicas y redirecciones de página se comprueban antes de obtenerlas. Los proveedores externos de IA/búsqueda configurados por el operador aún requieren endpoints públicos alcanzables.
+- El Worker no ejecuta migraciones PostgreSQL ni la comprobación de esquema de inicio de Node. Aplica las migraciones antes de cada actualización y verifica `/api/health` tras el despliegue.
+
+## Desarrollo local y pruebas de humo
+
+Compila primero:
+
+```bash
+pnpm build:cloudflare
+```
+
+Crea un `.dev.vars` ignorado que contenga secretos solo locales y el origen local de la aplicación:
+
+```dotenv
+APP_URL=http://localhost:8787
+AUTH_SECRET=<local-random-secret>
+ENCRYPTION_SECRET=<different-local-secret-at-least-32-characters>
+```
+
+Apunta el emulador de Hyperdrive a una base de datos PostgreSQL local desechable ya migrada:
+
+```bash
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE='<local-postgresql-url>'
+pnpm dev:cloudflare
+```
+
+El script de desarrollo impide que Wrangler lea `.env`/`.env.local`; `.dev.vars` proporciona las variables del Worker. Los datos locales de R2 y Durable Objects permanecen bajo `.wrangler/` ignorado. Vuelve a compilar tras cambios de código y luego reinicia Wrangler.
+
+Con PostgreSQL local en ejecución, prueba el Worker **compilado** y sus enlaces emulados reales:
+
+```bash
+pnpm test:cloudflare
+```
+
+La prueba de humo crea, migra y elimina una base de datos desechable nueva. Cubre autenticación, recordatorios cron nativos y protección contra duplicados, transacciones de currículum, subidas/control de acceso R2, actualizaciones en vivo, fotos en PDF, solicitudes concurrentes de vista previa de enlaces y validación de caché, transmisión/cancelación del asistente, contadores atómicos entre expulsiones y caducidad de estado. Nunca despliega de forma remota. Su URL de administrador predeterminada es el PostgreSQL de Compose de desarrollo en `localhost:5432`; usa `CLOUDFLARE_TEST_DATABASE_ADMIN_URL` para seleccionar otra conexión de administrador de base de datos **local**.
+
+## Copias de seguridad y actualizaciones
+
+Haz copia de seguridad de PostgreSQL y R2, y conserva ambos secretos por separado. Vuelve a desplegar el mismo Worker y enlaces tras aplicar las migraciones. Mantén el historial de migraciones de Durable Objects en `wrangler.jsonc`; no elimines una etiqueta aplicada. Revertir el código no revierte el esquema PostgreSQL ni los cambios de archivos. Pasar desde Docker/Vercel no copia datos ni subidas automáticamente.

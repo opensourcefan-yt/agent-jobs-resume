@@ -1,0 +1,343 @@
+---
+title: "Conectar un proveedor de IA"
+description: "Añade tu propia clave de proveedor de IA en Agent4Jobs Resume, prueba la conexión y elige qué proveedor usan el asistente y otras funciones de IA."
+---
+
+Agent4Jobs Resume no incluye un modelo de IA propio. Para usar el asistente, importaciones con IA, redacción y las demás funciones de IA, conecta un proveedor como OpenAI, Anthropic o Google Gemini. Todo lo demás en la aplicación funciona sin IA.
+
+En una instancia autoalojada, el administrador puede [configurar un proveedor compartido](/es/self-hosting/job-search-and-ai).
+Ajustes muestra entonces que la IA está habilitada globalmente y los controles de proveedor personal se ocultan. Puedes usar funciones de IA
+sin introducir tu propia clave. Los pasos siguientes se aplican cuando los proveedores personales están disponibles.
+
+## Antes de empezar
+
+- Obtén una clave de API del panel de tu proveedor. Pagas al proveedor directamente por lo que usas. Ollama local y servidores compatibles con OpenAI como LM Studio pueden conectarse sin clave.
+- Sabe qué modelo quieres usar, como `gpt-6-luna` o `claude-haiku-5-5`. Agent4Jobs Resume sugiere un predeterminado para cada proveedor, pero tu cuenta puede no tener acceso a cada modelo.
+
+Los ajustes personales de **IA** muestran un recordatorio de facturación antes y después de conectar un proveedor. Tu proveedor puede cobrar a tu cuenta por solicitudes hechas con tu clave de API, según su plan. Las conexiones gestionadas por el servidor muestran **Gestionado por tu servidor** en su lugar.
+
+## Añadir un proveedor
+
+<Steps>
+  <Step title="Abre los ajustes de IA">
+    Selecciona tu nombre en la parte inferior de la barra lateral para abrir **Ajustes**, luego elige **IA**. También puedes ir directamente a `https://agent4jobs.vercel.app/dashboard/settings/ai`. Las instancias autoalojadas usan su propia dirección.
+  </Step>
+  <Step title="Empieza a añadir un proveedor">
+    En **Conexiones**, selecciona **Añadir una conexión**.
+  </Step>
+  <Step title="Elige el proveedor y completa los campos">
+    Escoge tu proveedor de la lista **Proveedor**. Agent4Jobs Resume sugiere su **Modelo** habitual. Usa **Obtener una clave de API** para abrir los ajustes de clave de ese proveedor, luego pega tu clave en **Clave de API**. Cambiar de proveedor borra la clave escrita. Cambia el modelo si quieres uno diferente.
+
+    Para un proveedor con nombre, expande **Nombre y URL base** solo cuando quieras un **Nombre** o **URL base** personalizado. Una dirección personalizada existente se muestra cuando editas la conexión. Para ambos proveedores compatibles con OpenAI, **URL base (requerida)** permanece visible. Introduce una dirección `http://` o `https://`; una dirección no válida o faltante obtiene una explicación en línea y no puede guardarse. El servidor comprueba por separado qué direcciones permite.
+
+    <Frame caption="Añade una conexión de IA en un cuadro de diálogo">
+      <img src="/images/guides/using-ai/add-provider-dialog.webp" alt="Cuadro de diálogo Añadir una conexión con proveedor, clave, modelo, modelos de tarea, nombre y URL base, y Guardar y probar" />
+    </Frame>
+
+  </Step>
+  <Step title="Guardar y probar">
+    Selecciona **Guardar y probar**. Agent4Jobs Resume guarda el proveedor, luego le envía una solicitud pequeña para comprobar que la clave, dirección y cada modelo que configuraste funcionan. Si la prueba pasa, el cuadro de diálogo se cierra y el proveedor está listo para usar.
+  </Step>
+</Steps>
+
+Si la prueba falla, el cuadro de diálogo explica la causa y recuperación en tu idioma. Reintentar **Guardar y probar** actualiza la misma conexión guardada. También puedes cerrarlo y usar **Editar** más tarde.
+
+Después de tu primera conexión exitosa en ajustes, **La IA está lista** ofrece cinco próximos pasos en web y móvil:
+
+- **Mejorar línea seleccionada**: elige un currículum, luego selecciona el texto que quieres mejorar en Escribir.
+- **Revisar escritura**: elige un currículum y abre su comprobación de Escritura.
+- **Comprobar ajuste**: elige una candidatura y abre Ajuste.
+- **Nueva carta de presentación**: abre la creación de cartas, con un currículum opcional.
+- **Preguntar al orientador**: abre el orientador de Carrera.
+
+Si aún no tienes currículums o candidaturas, los selectores ofrecen crear un currículum o guardar un empleo. Abrir un próximo paso no genera texto ni envía tus documentos a la IA. Cada acción de IA aún pide aprobación antes de enviar. Puedes descartar estas sugerencias; añadir otra conexión funcional no las muestra de nuevo. La configuración abierta desde una tarea de edición u orientación te mantiene en esa tarea.
+
+<Frame caption="Elige qué hacer después de conectar tu primer proveedor de IA">
+  <img
+    src="/images/guides/using-ai/first-connection-next-steps.png"
+    alt="La IA está lista ofrece Mejorar línea seleccionada, Revisar escritura, Comprobar ajuste, Nueva carta de presentación y Preguntar al orientador, con un botón de descartar"
+  />
+</Frame>
+
+### Los campos
+
+| Campo             | Qué introducir                                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Proveedor**      | La empresa o servicio que ejecuta el modelo.                                                                                                                                             |
+| **Clave de API**       | La clave del panel de tu proveedor. Requerida excepto para Ollama y servicios compatibles con OpenAI, donde puedes dejarla vacía para un servidor local que no requiere autenticación. |
+| **Modelo**         | El nombre del modelo exactamente como lo escribe tu proveedor. Requerido.                                                                                                                            |
+| **Modelo rápido**    | Opcional. El modelo para importación de currículum, Mejorar y lectura de ofertas de empleo. Déjalo vacío para usar **Modelo**.                                                                               |
+| **Modelo capaz** | Opcional. El modelo para el asistente y borradores de carta. Déjalo vacío para usar **Modelo**.                                                                                               |
+| **Nombre**          | Una etiqueta que reconocerás, como "OpenAI del trabajo". En **Nombre y URL base** para proveedores con nombre. Si lo dejas vacío, se usa el nombre del proveedor.                                   |
+| **URL base**      | La dirección a la que van las solicitudes. En **Nombre y URL base** para proveedores con nombre; requerida y visible para servicios compatibles con OpenAI. Cambiarla necesita la clave de API de nuevo.                  |
+
+### Elegir un modelo
+
+Usa **Elegir modelo**, la flecha junto a **Modelo**, para ver las opciones integradas incluso cuando un modelo ya está seleccionado. **Recomendado** ofrece sugerencias para trabajo diario y una alternativa **Más capaz**. **Todos los modelos** contiene las opciones integradas adicionales. En la web, escribir filtra la lista; en móvil, el selector tiene un campo de búsqueda.
+
+OpenAI empieza con `gpt-6-luna`, un modelo rápido y de menor coste para trabajo diario. Los predeterminados son sugerencias de inicio para conexiones nuevas. Los modelos guardados permanecen como los estableciste hasta que los cambies.
+
+<Frame caption="Elige un modelo integrado o introduce tu propio ID de modelo">
+  <img
+    src="/images/guides/using-ai/model-choices.webp"
+    alt="Selector de modelos OpenAI con grupos Recomendado y Todos los modelos"
+  />
+</Frame>
+
+La lista integrada está curada para texto y uso de herramientas. Tu endpoint y plan deciden qué modelos están disponibles. Puedes introducir cualquier ID de modelo que tu endpoint admita, incluido un modelo privado o personalizado. Algunos proveedores no tienen sugerencias integradas; su campo de modelo permanece editable. Comprueba la compatibilidad con llamada a herramientas con tu proveedor al elegir un modelo personalizado para el asistente.
+
+### Modelos de tarea (opcional)
+
+Para menor coste sin cambiar tu modelo diario, expande **Modelos de tarea** en **Modelo** en web o móvil y elige:
+
+- Un **Modelo rápido** para importación de currículum, Mejorar y lectura de ofertas de empleo.
+- Un **Modelo capaz** para el asistente y borradores de carta.
+
+Deja cualquier campo vacío para usar el modelo anterior. Una conexión con un modelo por tanto sigue funcionando exactamente como antes, con la misma clave, proveedor y aprobación. Los modelos de tarea usan esa misma conexión; Agent4Jobs Resume nunca cambia a otro proveedor.
+
+**Guardar y probar** comprueba cada modelo que configuraste. Si uno no está disponible, la conexión permanece desactivada hasta que lo corrijas o borres, para que un modelo no admitido nunca se use en silencio. Cambiar un modelo de tarea también necesita una prueba nueva y pausa el trabajo de IA programado hasta que vuelvas a habilitar cada horario. Cada cuadro de diálogo de aprobación indica el modelo que recibirá esa acción.
+
+<Frame caption="Modelos rápido y capaz opcionales en una conexión probada">
+  <img
+    src="/images/guides/using-ai/task-models.webp"
+    alt="Cuadro de diálogo Añadir proveedor con Modelos de tarea (opcional) expandido, mostrando campos vacíos Modelo rápido y Modelo capaz sobre ajustes Avanzados contraídos"
+  />
+</Frame>
+
+### Proveedores admitidos
+
+Las sugerencias favorecen modelos rápidos y rentables para tareas diarias de IA. Se aplican al añadir un proveedor; los modelos guardados permanecen como seleccionados. Puedes introducir otro modelo disponible para tu cuenta.
+
+| Proveedor                    | Modelo predeterminado                                        | URL base predeterminada                                   |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| OpenAI                      | `gpt-6-luna`                                         | `https://api.openai.com/v1`                        |
+| Anthropic Claude            | `claude-haiku-5-5`                                   | `https://api.anthropic.com/v1`                     |
+| Google Gemini               | `gemini-3.5-flash-lite`                              | `https://generativelanguage.googleapis.com/v1beta` |
+| Vercel AI Gateway           | `openai/gpt-6-luna`                                  | `https://ai-gateway.vercel.sh/v3/ai`               |
+| OpenRouter                  | `anthropic/claude-haiku-5.5`                         | `https://openrouter.ai/api/v1`                     |
+| Mistral AI                  | `mistral-small-latest`                               | `https://api.mistral.ai/v1`                        |
+| Cohere                      | `command-r7b-12-2024`                                | `https://api.cohere.com/v2`                        |
+| xAI Grok                    | `grok-4.3`                                           | `https://api.x.ai/v1`                              |
+| Groq                        | `openai/gpt-oss-20b`                                 | `https://api.groq.com/openai/v1`                   |
+| DeepSeek                    | `deepseek-flash`                                     | `https://api.deepseek.com/v1`                      |
+| Together.ai                 | `Qwen/Qwen3.8-Flash`                                 | `https://api.together.xyz/v1`                      |
+| Fireworks                   | `accounts/fireworks/models/deepseek-v4p1-flash-1017` | `https://api.fireworks.ai/inference/v1`            |
+| Cerebras                    | `qwen-3.8-27b`                                       | `https://api.cerebras.ai/v1`                       |
+| Perplexity                  | `sonar`                                              | `https://api.perplexity.ai`                        |
+| Ollama                      | `gpt-oss:20b-cloud`                                  | `https://ollama.com/api`                           |
+| OpenAI-compatible           | ninguno, introduce el tuyo                                 | ninguno, introduce el tuyo                               |
+| OpenAI Responses-compatible | ninguno, introduce el tuyo                                 | ninguno, introduce el tuyo                               |
+
+Ollama predetermina un modelo en la nube para su URL base alojada. Para un servidor Ollama local, introduce el nombre de un modelo instalado en ese servidor y cambia la URL base.
+
+Elige **Compatible con OpenAI** para un servicio que admite Chat Completions (`/chat/completions`). Elige **Compatible con OpenAI Responses** cuando el servicio requiere la API Responses (`/responses`). Introduce el modelo y la URL base, como `https://gateway.example.com/v1`. Agent4Jobs Resume añade la ruta del endpoint. Deja la clave de API en blanco solo si tu servicio acepta solicitudes no autenticadas.
+
+Para conexiones Responses, mantén credenciales, parámetros de consulta y fragmentos fuera de la URL base. Agent4Jobs Resume envía `store: false` con cada solicitud. Comprueba la política de conservación propia de la pasarela antes de compartir tus datos.
+
+La URL base debe empezar con `https://` y apuntar a una dirección pública. En la instancia alojada, eso significa que un modelo ejecutándose en tu propio ordenador (por ejemplo, un Ollama local) no puede conectarse. Quienes se autoalojan pueden permitir direcciones locales y `http://`; consulta [Variables de entorno](/es/self-hosting/environment-variables).
+
+## Probar un proveedor de nuevo
+
+Cada proveedor guardado aparece como una fila en **Conexiones**, mostrando su nombre, modelo y los últimos cuatro caracteres de la clave. Cuando estableces modelos de tarea, la fila también muestra qué modelo usan las tareas rápidas y capaces. La fila muestra **Desactivado** junto al nombre cuando el proveedor no está en uso.
+
+<Frame caption="Tus conexiones de IA">
+  <img
+    src="/images/guides/using-ai/provider-row-connected.png"
+    alt="Ajustes de IA con la conexión ficticia OpenAI del trabajo"
+  />
+</Frame>
+
+Selecciona **Probar** en una fila para comprobarlo de nuevo. El resultado aparece por separado: **Conectado** con el tiempo de ida y vuelta (por ejemplo, **Conectado · 420 ms**), o un error que explica qué comprobar. El botón vuelve a **Probar**, para que puedas ejecutarlo de nuevo. Una prueba fallida hace que la conexión no esté disponible. Una prueba superada la hace lista a menos que la hayas desactivado deliberadamente; **Probar** conserva esa elección. Actívala en **Editar** cuando quieras usarla de nuevo.
+
+Una prueba fallida muestra uno de estos mensajes:
+
+| Mensaje                                                                                        | Qué comprobar                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La clave fue rechazada. Comprueba la clave y prueba de nuevo.                                            | El proveedor respondió con 401 o 403, o no se introdujo clave. Pega la clave de nuevo y confirma que pertenece a este proveedor.                                                                                                                                                                      |
+| El modelo no estaba disponible o no pudo completar la prueba. Comprueba su nombre o prueba otro modelo. | El proveedor respondió con 404 o no conoce el modelo. Comprueba el ID del modelo, o la URL base si la cambiaste.                                                                                                                                                                                |
+| No se pudo alcanzar el servicio. Comprueba la dirección y conexión, luego inténtalo de nuevo.             | El servidor de Agent4Jobs Resume no pudo conectarse a la URL base, o el proveedor no respondió en 30 segundos. En una instancia autoalojada, el servidor necesita acceso de red al proveedor; aumenta [`AI_TEST_TIMEOUT_MS`](/es/self-hosting/environment-variables#ia-y-redis) para modelos locales lentos. |
+| Introduce la URL base de API de tu servicio y prueba de nuevo.                                         | La URL base no apunta a la API del proveedor. Usa la URL base de API de la documentación de tu proveedor.                                                                                                                                                                                      |
+| El proveedor limitó esta solicitud. Espera e inténtalo de nuevo; comprueba la cuota de tu cuenta.               | El proveedor respondió con 429. Espera, luego comprueba tu cuota y facturación con el proveedor.                                                                                                                                                                                                      |
+| El proveedor informó de un error del servidor. Inténtalo más tarde.                                         | El proveedor respondió con un error 5xx. Inténtalo más tarde.                                                                                                                                                                                                                                        |
+| No respondió. Comprueba la clave, el modelo y la URL base.                                   | La prueba falló por otra razón. Comprueba los tres campos y prueba de nuevo.                                                                                                                                                                                                                      |
+
+El menú **⋯** de cada fila tiene **Eliminar proveedor**, para que puedas eliminar una conexión sin abrirla.
+
+## Editar, desactivar o eliminar un proveedor
+
+Selecciona **Editar** en la fila de un proveedor.
+
+<Frame caption="Edita un proveedor guardado sin exponer su clave">
+  <img
+    src="/images/guides/using-ai/edit-provider-dialog.webp"
+    alt="Cuadro de diálogo Editar proveedor para OpenAI personalizado ficticio con campos Avanzados expandidos, una URL base local personalizada y la clave guardada dejada en blanco"
+  />
+</Frame>
+
+- **Cambia la clave, modelo, modelos de tarea, nombre o URL base**, luego selecciona **Guardar y probar**. Deja **Clave de API** vacía para conservar la clave guardada. Cambiar la clave, modelo, modelos de tarea o URL base desactiva el proveedor hasta que la nueva prueba pase.
+- **Actívalo o desactívalo** con **Usar este proveedor**. Solo un proveedor que superó su prueba puede activarse. Un proveedor desactivado permanece guardado pero no se ofrece en ningún lugar de la aplicación.
+- **Elimínalo** desde el menú **⋯** de la fila o el botón **Eliminar proveedor** en **Editar**, luego confirma con el botón rojo **Eliminar proveedor**. Elige **Conservar proveedor** para conservarlo. El proveedor y su clave almacenada se eliminan solo después de la confirmación.
+
+<Frame caption="Confirma antes de eliminar un proveedor guardado">
+  <img
+    src="/images/guides/using-ai/provider-delete-confirmation.png"
+    alt="Confirmación de Eliminar proveedor para conexión funcional ficticia, con Conservar proveedor y un botón rojo Eliminar proveedor"
+  />
+</Frame>
+
+<Warning>
+  Eliminar un proveedor no se puede deshacer. Las conversaciones conservan su historial y ediciones pendientes, pero el envío se pausa hasta que
+  elijas explícitamente otro destino. Los documentos y ediciones que ya aceptaste no se ven afectados.
+</Warning>
+
+## Ver tu uso de IA
+
+Abre **Ajustes → IA → Esta semana**. En móvil nativo, abre **Ajustes → Proveedores de IA**. El informe muestra intentos de solicitud registrados para tu cuenta, agrupados por conexión, acción y modelo solicitado. Selecciona **Actualizar uso** para leer los totales más recientes. Las semanas van de lunes a domingo en la zona horaria guardada de tu cuenta; el informe muestra sus fechas y zona horaria.
+
+Un intento de solicitud significa una llamada al transporte del proveedor después de las comprobaciones de autorización y contexto del servidor. Un reintento cuenta de nuevo. Si un asistente llama a un modelo, ejecuta una herramienta y luego llama al modelo de nuevo, eso son dos intentos. Los fragmentos de transmisión y herramientas que no hacen solicitud de IA no añaden ninguno. Un respaldo de búsqueda nativo del proveedor hace una solicitud de IA y cuenta como intento adicional. Copiar, guardar o reabrir un resultado, comprobaciones deterministas, habla del navegador y acciones rechazadas antes del envío no añaden ninguno. Las pruebas de conexión de proveedor y el trabajo de IA programado también cuentan. La búsqueda ordinaria de servicio web y lectura de páginas están fuera de este informe de IA. Los reintentos explícitos de búsqueda IA Guardar empleo aparecen como **Investigación web**; los respaldos de chat permanecen bajo la acción de esa conversación. Las versiones antiguas de la aplicación agrupan reintentos independientes de búsqueda IA bajo **Asistente**.
+
+<Frame caption="Gestiona conexiones de IA e intentos de solicitud">
+  <img
+    src="/images/guides/using-ai/weekly-ai-usage.png"
+    alt="Ajustes de IA con la conexión ficticia OpenAI del trabajo, intentos de solicitud Esta semana, Acceso web y preferencia de memoria"
+  />
+</Frame>
+
+Los intentos de transporte fallidos y cancelados permanecen en el historial. Estos totales no son facturación del proveedor, recuentos de tokens, costes ni prueba de que el proveedor recibió una solicitud. El servidor registra un intento antes de E/S de red, así que una interrupción del servidor puede dejar un intento registrado sin enviar. Las solicitudes anteriores no se reconstruyen cuando el registro se vuelve disponible por primera vez.
+
+Los resultados guardados de **Biblioteca** del espacio de trabajo y revisiones **Comprobar → Escritura** muestran su recuento de intentos registrado, etiqueta de conexión, tipo de proveedor y modelo solicitado. Los borradores de cuerpo de carta aceptados también muestran sus fuentes en el editor de cartas e Historial. La selección de borrador anterior, revisiones y recuperación conservan las referencias correspondientes. Las fuentes de respuestas IA reutilizadas conservan su linaje registrado; guardarlas o reutilizarlas no hace otra solicitud al proveedor. Los resultados más antiguos dicen **Historial de solicitudes de IA no disponible para este resultado.** en lugar de adivinar un recuento.
+
+Las importaciones PDF y Word con IA revisadas conservan sus fuentes en el **Historial** del currículum en web y móvil, incluidas copias propias y versiones guardadas. Las fuentes quedan fuera del JSON portátil del currículum y descargas de empleadores. Los resultados de importación de servidor más antiguo pueden no tener fuente registrada; leerlos de nuevo no es automático. Consulta [Importar un currículum](/es/guides/importing-resumes#revisar-lo-que-entro).
+
+**Mejorar** muestra los intentos registrados de la sugerencia revisada, conexión original y modelo. **Reemplazar** conserva esas fuentes con el currículum o carta editada; **Conservar el mío** deja el documento sin cambios. Deshacer y Rehacer llevan las fuentes con el texto aceptado, incluida una sugerencia con texto idéntico. Las fuentes anteriores de importación o borrador permanecen. Guardar, recuperación, Deshacer y Rehacer nunca generan de nuevo; el informe semanal aún cuenta el intento original si descartas o deshaces su resultado. Las sugerencias de servidor más antiguo siguen utilizables con historial de solicitudes desconocido.
+
+Aceptar una edición del asistente o una reescritura de **Escritura** también conserva las fuentes registradas del resultado guardado con el documento. Las ediciones pendientes, rechazadas y desactualizadas no añaden fuentes. Deshacer restaura el contenido y fuentes anteriores; aceptar de nuevo reutiliza el resultado registrado. Si varias ediciones aceptadas comparten una respuesta, deshacer solo una conserva la fuente de esa respuesta para las demás. Estas acciones no hacen nueva solicitud al proveedor y los registros anteriores sin fuentes permanecen desconocidos.
+
+<Frame caption="El Historial conserva la fuente original de la revisión de Escritura aceptada después de eliminar su conexión ficticia.">
+  <img
+    src="/images/guides/using-ai/accepted-writing-sources.png"
+    alt="Historial del currículum que muestra un intento de solicitud de IA de IA de Revisión Ficticia, proveedor compatible con OpenAI, modelo review-main, y las versiones guardadas actual y anterior."
+  />
+</Frame>
+
+Renombrar, cambiar o eliminar una conexión no reescribe sus etiquetas o modelos históricos. El uso sigue siendo legible sin un proveedor de IA activo. La exportación de cuenta incluye historial de uso y eliminar la cuenta lo elimina. Un servidor más antiguo sin informes muestra un aviso de actualización/reintento.
+
+## Qué proveedor se usa
+
+Puedes guardar varios proveedores, por ejemplo uno por cuenta o uno por modelo.
+
+- Un proveedor es tu **predeterminado**, marcado **Predeterminado** en **Ajustes → IA**. Para cambiarlo, elige **Hacer predeterminado** en otro proveedor que esté activado y probado. Cada función de IA donde no eliges un proveedor usa el predeterminado.
+- La primera conexión funcional se convierte en el predeterminado explícito. Usar otra conexión en una conversación no lo cambia. Si el predeterminado no está disponible, otras acciones ofrecen la conexión funcional más antigua y te piden aprobar ese destino antes de enviar.
+- Las conversaciones conservan el proveedor con el que empezaron. Cuando deja de funcionar, el historial y propuestas pendientes siguen siendo legibles. Elige otro modelo y aprueba enviar mensajes anteriores allí antes de continuar. La preparación programada usa solo su conexión seleccionada. Eliminar o desactivar esa conexión, o cambiar su clave, modelo o dirección, pausa horarios asociados y cancela trabajo en cola. Elige una conexión probada y apruébala cuando vuelvas a habilitar el horario; nunca cambia al predeterminado automáticamente. Una solicitud ya enviada no puede retirarse.
+- Actualizar a programación vinculada a destinatario pausa los horarios existentes de preparación de entrevistas una vez. Revísalos y habilítalos de nuevo para aprobar su conexión. Si un administrador cambia los detalles de una conexión gestionada por el servidor, el trabajo programado rechaza ese destino cambiado hasta que lo apruebes de nuevo.
+- En **Usar este proveedor**, el interruptor muestra el resultado guardado de cada cambio. Si activarlo o desactivarlo falla, el interruptor permanece como guardado y el cuadro de diálogo dice por qué.
+- La práctica de voz usa el predeterminado cuando su proveedor ofrece modelos de habla, en caso contrario otro proveedor que lo haga, en caso contrario tu navegador.
+- El **asistente** te permite cambiar modelos desde el menú de modelo en su encabezado en cualquier momento. Consulta [Usar el asistente](/es/guides/using-the-assistant).
+- **Comprobar → Escritura** te permite escoger el proveedor para cada revisión.
+
+## Conectar desde el asistente en su lugar
+
+Si aún no hay proveedor conectado, abrir el asistente en el editor muestra **Conectar un proveedor de IA** con OpenAI, Anthropic y **Otro · Compatible con OpenAI**. Introduce tu clave y modelo allí y selecciona **Conectar**. Guarda y prueba el proveedor igual que ajustes. Cada tarea protegida también tiene **Configurar IA**, que abre la misma configuración sin dejar tu trabajo. Las conexiones guardadas existentes muestran controles de reparación en lugar de texto de primera vez. Para los otros proveedores, usa **IA**.
+
+Si la búsqueda de conexión falla, reinténtala antes de configurar otro proveedor. Tus conexiones guardadas no han cambiado. Los horarios de preparación de entrevistas muestran una acción de reintento mientras las conexiones no están disponibles; la configuración vuelve después de una búsqueda exitosa.
+
+![La preparación de entrevistas mantiene su formulario y ofrece Intentarlo de nuevo cuando las conexiones de IA no pueden cargarse](/images/guides/career/rx98-schedule-lookup-error.png)
+
+<Frame caption="El asistente necesita un proveedor; la edición manual sigue disponible">
+  <img
+    src="/images/guides/using-ai/assistant-connect-provider.webp"
+    alt="Opciones de conexión del asistente junto al editor, sin proveedor de IA conectado"
+  />
+</Frame>
+
+Las sugerencias de proveedor y modelo vienen con la aplicación. Abrir ajustes no solicita logotipos ni un catálogo de models.dev. Aún puedes introducir un ID de modelo personalizado.
+
+## Cómo se almacena tu clave
+
+Tu clave de API personal se cifra en el servidor de Agent4Jobs Resume con AES-256-GCM antes de guardarse y nunca se muestra de nuevo. Ajustes solo muestra alguna vez los últimos cuatro caracteres. Cuando una función necesita la clave, el servidor la descifra solo el tiempo suficiente para llamar a tu proveedor.
+
+Las instancias autoalojadas cifran claves con la variable de entorno `ENCRYPTION_SECRET`. Hasta que se establezca, **IA** muestra "Las conexiones de IA no están disponibles en este servidor hasta que se establezca ENCRYPTION_SECRET". Si el secreto cambia después, las claves guardadas ya no pueden descifrarse. El error te pide introducir la clave de nuevo: abre **Ajustes → IA**, selecciona **Editar** en el proveedor, pega la clave y selecciona **Guardar y probar**.
+
+## Qué se envía a tu proveedor
+
+Las solicitudes van del servidor de Agent4Jobs Resume al proveedor que elegiste, usando tu clave. Cada acción interactiva te pide aprobar su proveedor, modelo y datos antes de enviar. Cancelar mantiene la tarea disponible. Los cambios al destino mientras la aprobación está abierta requieren otra aprobación. Las solicitudes programadas se ejecutan solo después de que habilitas el horario. Cada acción explica sus entradas y conexión:
+
+| Función                      | Qué se envía                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asistente                    | Tu mensaje, el currículum o carta abierta (a menos que la elimines del mensaje), la oferta de empleo y tus notas sobre la candidatura vinculada (a menos que elimines la oferta), adjuntos que añades y los mensajes anteriores en la conversación. |
+| **Mejorar línea seleccionada**    | La línea que estás mejorando y el resto de ese campo.                                                                                                                                                                                         |
+| **Comprobar → Escritura**          | El texto de tu currículum.                                                                                                                                                                                                                      |
+| Importar un archivo PDF o Word | PDF: el archivo completo solo después de elegir lectura con IA; la lectura local no envía nada. Word: texto de documento extraído después de aprobación.                                                                                                             |
+| Redactar una carta            | El currículum vinculado y la oferta de empleo de la candidatura.                                                                                                                                                                                          |
+| Añadir una candidatura        | Texto de oferta de empleo que pegas o importas desde una URL.                                                                                                                                                                                              |
+
+Carrera añade estos usos:
+
+| Acción                            | Qué se envía                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Redacción y revisión del espacio de trabajo     | La oferta y detalles de la candidatura, entrevista relevante, notas, documentos enviados o actuales seleccionados, datos e historias utilizables, preferencias y la respuesta o mensaje que se revisa. |
+| Orientador de Carrera                      | Tu mensaje, mensajes anteriores y adjuntos en la conversación, además del contexto de candidatura y Conocimiento que dejas activado. La investigación web es una aceptación separada.               |
+| Informe de entrevista programado      | El contexto de entrevista y candidatura usado por Preparación de entrevista, a través de la conexión de IA elegida del horario.                                                                             |
+| Transcripción de voz               | Tu grabación o archivo de audio elegido, a la conexión de habla indicada junto a la acción.                                                                                                 |
+| Leer una pregunta de práctica en voz alta | El texto de la pregunta, a la conexión de habla seleccionada; el habla del navegador puede usarse en su lugar.                                                                                              |
+
+Las acciones de texto del espacio de trabajo usan tu conexión predeterminada. **Ajustes de voz** puede usar otra conexión capaz de habla o habla del navegador. El uso de habla puede facturarse por separado de la orientación de texto. El descubrimiento automático de puestos usa tu conexión de búsqueda web; no necesita un modelo de IA. Consulta [Controles y datos de Carrera](/es/guides/career-workspace-reference#contexto-del-orientador-y-acciones-de-ia).
+
+Una conexión directa de OpenAI, Anthropic o Google Gemini puede reintentar la búsqueda después de que el servicio web rechace su clave o agote su cuota, si apruebas esa posibilidad en el cuadro de diálogo de uso compartido de la operación. El respaldo recibe la consulta aprobada y país de búsqueda, sin añadir contexto de documento o Conocimiento. Puede añadir solicitudes de IA y cargos. No se asume que endpoints personalizados y pasarelas compatibles lo admitan; modelos individuales aún pueden rechazar. El descubrimiento programado sigue usando su servicio web.
+
+Si la investigación web falla en Orientador o el asistente de documentos, el mensaje indica una clave rechazada, cuota agotada o límite temporal de solicitud. **Configurar acceso web** abre la reparación de conexión personal sin perder tu mensaje sin enviar. Un servicio gestionado por el servidor te dirige al administrador del servidor en su lugar. Si la lectura mejorada de páginas falla y el lector integrado tiene éxito, el mensaje dice qué lector se usó; una búsqueda de servidor funcional permanece separada de tu lector personal de páginas.
+
+<Frame caption="Reparar una clave de búsqueda web rechazada en Orientador; conversación ficticia">
+  <img
+    src="/images/guides/career/coach-web-recovery.png"
+    alt="Orientador indica una clave de búsqueda web rechazada, ofrece Configurar acceso web y mantiene el siguiente mensaje sin enviar en el redactor."
+  />
+</Frame>
+
+Tu proveedor maneja esos datos bajo sus propios términos y política de privacidad. Agent4Jobs Resume conserva conversaciones del asistente y sus adjuntos en tu cuenta hasta que eliminas la conversación.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Usar el asistente" href="/es/guides/using-the-assistant">
+    Pide cambios y revisa las ediciones que propone.
+  </Card>
+  <Card title="Herramientas del asistente" href="/es/guides/ai-agent-tools">
+    Qué puede leer y hacer el asistente en una conversación.
+  </Card>
+  <Card title="Comprobar tu currículum" href="/es/guides/checking-your-resume">
+    Obtén una revisión con IA de tu redacción en modo Revisión.
+  </Card>
+  <Card title="Importar currículums" href="/es/guides/importing-resumes">
+    Convierte un currículum PDF o Word existente en uno editable.
+  </Card>
+</CardGroup>
+
+<Frame caption="Una prueba superada conserva una elección deliberada de Desactivado.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off.png"
+    alt="Proveedor compatible ficticio conectado exitosamente mientras Desactivado y Predeterminado permanecen visibles, con instrucciones para activarlo en Editar."
+  />
+</Frame>
+
+<Frame caption="Controles de conexión a ancho de teléfono, en apariencia clara y oscura.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-light.png"
+    alt="Controles de conexión de IA a ancho de teléfono con un proveedor Desactivado después de una prueba exitosa."
+  />
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-dark.png"
+    alt="Los mismos controles de conexión en apariencia oscura."
+  />
+</Frame>
+
+<Frame caption="Una clave rechazada mantiene Probar disponible y explica qué comprobar.">
+  <img
+    src="/images/guides/using-ai/provider-error-phone.png"
+    alt="Lista de proveedores a ancho de teléfono con la conexión predeterminada primero y una clave ficticia rechazada debajo, con Probar aún disponible."
+  />
+</Frame>
+
+Antes de cada generación, el servidor comprueba de nuevo los documentos seleccionados y Conocimiento compartido, luego comprueba que la conexión de IA capturada aún está disponible. Un proveedor desactivado o eliminado, o Conocimiento excluido, antes de esa autorización impide la solicitud. La autorización libera bloqueos de base de datos antes de contactar al proveedor. Un cambio confirmado después de la autorización puede competir con una solicitud ya autorizada; no puede retirar datos ya enviados. Cambiar el predeterminado no redirige una solicitud aprobada a otra conexión.
+
+Al actualizar, las cuentas sin un predeterminado explícito usan su proveedor funcional más antiguo. Esto puede cambiar el destino usado por clientes API y MCP heredados que anteriormente seguían el proveedor usado más recientemente. Elige un predeterminado explícito en ajustes de IA para mantener un destino específico.

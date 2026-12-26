@@ -1,0 +1,56 @@
+---
+title: "Vincular cuentas sociales"
+description: "Conecta Google, GitHub o LinkedIn a tu cuenta de Agent4Jobs Resume para poder iniciar sesión con ellos, y desconecta un proveedor que ya no uses."
+---
+
+Vincular una cuenta social te permite iniciar sesión con un clic en lugar de escribir una contraseña. Puedes vincular varios proveedores a la misma cuenta y desconectarlos en cualquier momento.
+
+En la app nativa, selecciona **Configuración → Cuenta → Cuentas vinculadas** para abrir su sección en el navegador autenticado dentro de la app. [Usa la misma cuenta que la app](/es/guides/updating-your-profile#gestionar-la-seguridad-de-inicio-de-sesion-en-la-aplicacion-nativa).
+
+## Antes de empezar
+
+El inicio de sesión social solo funciona cuando el sitio lo ha configurado. En [agent4jobs.vercel.app](https://agent4jobs.vercel.app) los proveedores disponibles aparecen en **Configuración → Cuenta**. En una copia autoalojada puedes no ver ninguno, algunos, o un proveedor con el nombre del servicio de inicio de sesión de tu organización. Si un proveedor no aparece en la lista, no está disponible en ese sitio.
+
+## Conectar un proveedor
+
+<Steps>
+  <Step title="Abrir Inicio de sesión y seguridad">
+    Selecciona tu nombre en la parte inferior de la barra lateral para abrir **Configuración**. En la página **Cuenta**, desplázate hasta **Inicio de sesión y seguridad**.
+  </Step>
+
+<Step title="Seleccionar Conectar">
+  Cada proveedor disponible tiene su propia fila, como **Google**, **GitHub** o **LinkedIn**. Selecciona **Conectar** junto
+  al que quieras.
+</Step>
+
+  <Step title="Aprobar la solicitud">
+    Inicia sesión en el proveedor si se te pide, y permite el acceso. Vuelves a **Configuración → Cuenta**, y la fila ahora dice **Conectado**.
+  </Step>
+</Steps>
+
+<Frame caption="Los controles de inicio de sesión dependen de los métodos configurados por tu instancia">
+  <img
+    src="/images/guides/linking-social-accounts/sign-in-and-security-providers.webp"
+    alt="Configuración de la cuenta con controles de Contraseña, Verificación en dos pasos y Claves de acceso; no se ven filas de proveedores sociales"
+  />
+</Frame>
+
+A partir de ahora, selecciona el botón de ese proveedor en la página de inicio de sesión para entrar.
+
+<Tip>
+  Si inicias sesión con Google, GitHub o LinkedIn usando la misma dirección de correo electrónico que tu cuenta existente, Agent4Jobs Resume
+  vincula el proveedor a esa cuenta cuando el correo está verificado tanto en Agent4Jobs Resume como por el proveedor. En caso contrario,
+  inicia sesión en tu cuenta existente y selecciona **Conectar** en la configuración, o verifica el correo antes de intentarlo de nuevo.
+</Tip>
+
+## Desconectar un proveedor
+
+En **Inicio de sesión y seguridad**, selecciona **Desconectar** junto a un proveedor conectado. Ya no podrás iniciar sesión con él, pero tu cuenta y tus documentos se quedan como están.
+
+No puedes desconectar tu último método de inicio de sesión. Si te registraste con una cuenta social y solo tienes un proveedor, [establece una contraseña](/es/guides/updating-your-profile#cambiar-tu-contrasena) o conecta otro proveedor primero. Una clave de acceso no cuenta aquí.
+
+## Guías relacionadas
+
+- [Iniciar sesión](/es/guides/signing-in): todas las formas de entrar en tu cuenta.
+- [Configurar claves de acceso](/es/guides/setting-up-passkeys): inicia sesión con tu huella dactilar, rostro o PIN del dispositivo.
+- [Inicio de sesión único para autoalojadores](/es/self-hosting/sso): cómo el propietario del sitio activa los proveedores.

@@ -1,0 +1,51 @@
+---
+title: "Creador de currículums autoalojado"
+description: "Ejecuta Agent4Jobs Resume en tu servidor con Docker, Kubernetes o Vercel: PostgreSQL, almacenamiento local o S3, inicio de sesión único y conjunto completo de funciones v6."
+---
+
+Puedes ejecutar Agent4Jobs Resume en tu infraestructura en lugar de usar [agent4jobs.vercel.app](https://agent4jobs.vercel.app). Una instancia autoalojada tiene las mismas funciones que la aplicación alojada: currículums, cartas de presentación, modo Revisión, enlaces públicos, seguimiento de candidaturas, asistente de IA, API y servidor MCP.
+
+## Cuándo encaja el self-hosting
+
+Haz self-hosting cuando debas controlar dónde viven los datos, quién puede acceder y con qué servicios externos habla la aplicación. Motivos comunes son una empresa o escuela que quiere su propia herramienta de currículums, reglas estrictas de residencia de datos o un servidor personal que ya ejecutas.
+
+Si solo necesitas un currículum para ti, la aplicación alojada requiere menos trabajo.
+
+## Qué requiere un despliegue
+
+La imagen de producción ejecuta un único proceso Node.js en el puerto 3000 que sirve aplicación, API y servidor MCP. A su alrededor necesitas:
+
+- **PostgreSQL** para cuentas, documentos y candidaturas. Las migraciones de base de datos se ejecutan automáticamente al arrancar el servidor.
+- **Almacenamiento de archivos** para fotos y subidas: carpeta local, cualquier servicio compatible con S3 o Vercel Blob.
+- **SMTP** para correos de cuenta. Sin él, no se envía ningún correo, así que restablecer contraseña, verificar correo y cambiar correo no funcionan (el servidor solo registra destinatario y asunto de cada correo). Está bien para pruebas.
+- **Opcional: Redis y secreto de cifrado.** Ambos hacen falta para proveedores de IA guardados y asistente. Las funciones principales de currículum funcionan sin ellos.
+- **Opcional: inicio de sesión único** mediante Google, GitHub, LinkedIn o proveedor OpenID Connect personalizado.
+
+El renderizado PDF no requiere servicios extra: no hay navegador headless que ejecutar.
+
+## Formas de desplegar
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/es/self-hosting/docker">
+    Vía principal: Docker Compose con PostgreSQL.
+  </Card>
+  <Card title="Kubernetes" icon="dharmachakra" href="/es/self-hosting/kubernetes">
+    Ejecuta la misma imagen en un clúster.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/es/self-hosting/vercel">
+    Despliega frontend y backend como Vercel Services.
+  </Card>
+  <Card title="Ejemplos" icon="layer-group" href="/es/self-hosting/examples">
+    Configuraciones listas con proxy inverso y almacenamiento.
+  </Card>
+</CardGroup>
+
+Cada ajuste está enumerado en [Variables de entorno](/es/self-hosting/environment-variables). Para proveedores de acceso, consulta [Inicio de sesión único](/es/self-hosting/sso).
+
+## Actualizar una instancia existente
+
+¿Ya ejecutas v5? Lee [Migración desde v5](/es/self-hosting/upgrading-to-v6) antes de descargar la nueva imagen. Cubre qué cambia en base de datos, API y servidor MCP. Para instancias v4 más antiguas, consulta [Migración desde v4](/es/self-hosting/migration).
+
+<Tip>
+  Cuando sigas ejemplos de API, MCP o compartido en esta documentación, sustituye `https://agent4jobs.vercel.app` por la dirección de tu instancia.
+</Tip>

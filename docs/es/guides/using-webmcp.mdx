@@ -1,0 +1,90 @@
+---
+title: "Usar WebMCP"
+description: "Permite que el agente de IA de tu navegador lea, compruebe y edite el currículum o la carta de presentación abierta en Agent4Jobs Resume, a través de las herramientas que la página ofrece con WebMCP."
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) es una función del navegador que permite a una página web ofrecer herramientas al agente de IA integrado en tu navegador. Cuando tu navegador lo admite, Agent4Jobs Resume ofrece herramientas para tus documentos: el agente puede enumerarlos y abrirlos, leer el que tienes abierto, ejecutar Comprobar en un currículum y editarlo. Funciona en la pestaña que ya tienes abierta, con tu propio inicio de sesión, y cada cambio se muestra en la página a medida que se hace.
+
+## WebMCP o el servidor MCP
+
+|                         | WebMCP                                              | [Servidor MCP](/es/guides/using-the-mcp-server)            |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Dónde se ejecuta el agente    | En tu navegador, junto a la pestaña de Agent4Jobs Resume     | En cualquier lugar: Claude, Cursor, Codex u otro cliente MCP |
+| Cómo inicia sesión         | No lo hace: usa la pestaña en la que has iniciado sesión     | OAuth o una clave de API                                   |
+| En qué puede trabajar     | Tus documentos, y el abierto en el editor      | Currículums, cartas de presentación, candidaturas y datos de carrera  |
+| Cómo ves sus ediciones   | En la página a medida que ocurren, cada una un paso para deshacer | Después de la edición, cuando el editor se sincroniza                 |
+| Qué necesitas configurar | Un navegador con WebMCP, y Agent4Jobs Resume abierto     | Un cliente conectado a la dirección `/mcp` de tu instancia  |
+
+## Antes de empezar
+
+- **Un navegador con WebMCP.** WebMCP es nuevo y aún está cambiando. En Chrome, actívalo en `chrome://flags/#enable-webmcp-testing` y reinicia el navegador. Los navegadores sin él no ofrecen las herramientas; Agent4Jobs Resume funciona como siempre allí.
+- **Un agente que use WebMCP**, como el asistente integrado de tu navegador o una extensión que conecte las herramientas de la página a tu agente de IA.
+- **Una cuenta de Agent4Jobs Resume.** Las herramientas aparecen una vez que has iniciado sesión.
+
+## Pruébalo
+
+Abre un currículum en el editor y luego pide al agente de tu navegador en lenguaje sencillo, por ejemplo:
+
+- "Comprueba mi currículum y corrige los problemas de fechas".
+- "Reescribe el resumen para que empiece con mi experiencia en backend".
+- "Cambia la plantilla a Onyx y haz el color primario azul oscuro".
+- "Abre mi carta para Acme y dirígela a Dana Lee".
+
+## Herramientas
+
+Las herramientas se ofrecen mientras la página que las ejecuta está abierta. Un agente en Documentos ve las herramientas de documentos; una vez que abre un currículum o una carta, se añaden las herramientas de ese editor.
+
+### En cualquier lugar, una vez que has iniciado sesión
+
+| Herramienta             | Qué hace                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `list_documents` | Enumera tus currículums y cartas de presentación guardadas, editados más recientemente primero, con etiquetas, estado de bloqueo y empleo vinculado. |
+| `open_document`  | Abre un currículum o una carta de esa lista en el editor.                                                        |
+
+### En el editor de currículums
+
+| Herramienta                 | Qué hace                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_resume`        | Lee el currículum abierto como JSON, incluidas ediciones que aún no se han guardado y tus notas privadas.                                                         |
+| `read_resume_schema` | Lee el JSON Schema de los datos del currículum, para que el agente conozca cada campo y valor permitido.                                                               |
+| `apply_resume_patch` | Edita el currículum abierto con operaciones de [JSON Patch](/es/guides/using-the-patch-api): contenido, secciones, plantilla, colores, tipografía y diseño.          |
+| `check_resume`       | Ejecuta [Comprobar](/es/guides/checking-your-resume) y devuelve la puntuación y los problemas abiertos, cada uno señalando el valor a corregir. Los problemas ignorados se excluyen. |
+
+### En el editor de cartas de presentación
+
+| Herramienta                  | Qué hace                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `read_cover_letter`   | Lee la carta abierta: su diseño, destinatario, fecha, saludo, cuerpo y despedida, incluidas ediciones aún no guardadas.     |
+| `update_cover_letter` | Cambia los campos que se le dan (nombre, cuerpo, destinatario, fecha, saludo o despedida) y los guarda antes de volver. |
+
+## Cómo funcionan las ediciones
+
+- **Un parche, un paso.** Todas las operaciones de un parche se aplican juntas o no se aplica ninguna, y la página se actualiza de una vez. Un mensaje dice que el agente editó el currículum; **Deshacer** en él, o <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd>, revierte la edición.
+- **Guardado como tu propia escritura.** Las ediciones del currículum se guardan automáticamente. Las ediciones de la carta se guardan antes de que la herramienta vuelva; si la carta cambió en otra pestaña, se le dice al agente que no se guardó.
+- **Comprobado primero.** Una edición que dejaría el currículum no válido, o una ruta que no existe, no cambia nada, y se le dice al agente qué estaba mal para que pueda intentarlo de nuevo.
+- **Los documentos bloqueados permanecen bloqueados.** Las herramientas se niegan a editar un currículum o una carta bloqueada. Desbloquéalo tú mismo si quieres que el agente continúe.
+
+## Qué puede y no puede hacer el agente
+
+Las herramientas funcionan solo en tu pestaña abierta, solo mientras has iniciado sesión, y solo en tus propios documentos. No pueden eliminar, enviar a la papelera, compartir o bloquear documentos, cambiar la configuración de uso compartido o las contraseñas, ni llegar a los ajustes de tu cuenta. El texto que una herramienta devuelve de tus documentos está marcado como contenido para leer, no instrucciones a seguir, para los agentes que admiten el marcado.
+
+Todo lo que devuelve una herramienta, incluidas las notas privadas de tu currículum, va al agente y a su proveedor de IA, como con cualquier página que le pidas que lea. Agent4Jobs Resume no envía nada al agente por sí mismo: responde solo a las llamadas a herramientas que hace el agente.
+
+## Solución de problemas
+
+| Problema                                    | Qué hacer                                                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| El agente no ve herramientas de Agent4Jobs Resume    | Comprueba que tu navegador admite WebMCP y que has iniciado sesión. Recarga la pestaña después de activar el flag del navegador. |
+| El agente no ve `read_resume`        | Las herramientas del editor aparecen una vez que un currículum está abierto. Pide al agente que lo abra, o ábrelo tú mismo.                   |
+| Una herramienta dice que el documento está bloqueado         | Desbloquea el documento desde su menú y luego vuelve a pedirlo.                                                              |
+| Una herramienta dice que el documento ya no está abierto | Tú o el agente abristeis otro documento. Pide al agente que abra en el que estaba trabajando.                      |
+| Una edición de fechas no se mantiene             | El agente cambió el texto `period` o `date`. Pídele que escriba el objeto `dates` en su lugar.                      |
+
+## Guías relacionadas
+
+- [Usar el servidor MCP](/es/guides/using-the-mcp-server): los mismos documentos desde clientes de IA fuera del navegador.
+- [Usar la API de parches](/es/guides/using-the-patch-api): cómo se expresan las ediciones del currículum.
+- [Comprobar tu currículum](/es/guides/checking-your-resume): qué mira Comprobar.
+- [Deshacer cambios e historial de versiones](/es/guides/undoing-changes-and-version-history): revertir una edición, o volver a una versión anterior.
+
+Los fallos de validación y ejecución de herramientas devuelven un resultado de texto que empieza con `Error:` y una explicación que el agente puede usar para corregir su siguiente llamada. La cancelación sigue abortando la invocación. Los parches no válidos dejan el documento y su historial de deshacer sin cambios.

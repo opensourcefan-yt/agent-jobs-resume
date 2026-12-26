@@ -1,0 +1,256 @@
+---
+title: "Inicio de sesión único (SSO)"
+description: "Deja que las personas inicien sesión en tu Agent4Jobs Resume autoalojado mediante Authentik, Authelia, Keycloak o cualquier proveedor de identidad OpenID Connect u OAuth 2.0."
+---
+
+Esta guía conecta un Agent4Jobs Resume autoalojado a tu propio proveedor de identidad, para que las personas inicien sesión con su cuenta de empresa o laboratorio casero. Funciona con cualquier proveedor OpenID Connect (OIDC), y con proveedores OAuth 2.0 simples que exponen un endpoint de información de usuario. Lo configuras con variables de entorno y un reinicio; no hay nada que configurar en la app.
+
+<Info>Esto es para instalaciones autoalojadas. En [agent4jobs.vercel.app](https://agent4jobs.vercel.app), usa las opciones de inicio de sesión integradas.</Info>
+
+## Antes de empezar
+
+Necesitas:
+
+- Acceso de administrador a tu proveedor de identidad, para poder registrar una aplicación (cliente).
+- La dirección pública de tu instalación, establecida como `APP_URL`, por ejemplo `https://resume.example.com`. Cada URL de devolución se construye desde ella.
+- Un proveedor que devuelva una dirección de correo electrónico para cada usuario. Agent4Jobs Resume identifica cuentas por correo y rechaza inicios de sesión sin uno.
+
+## Registrar Agent4Jobs Resume con tu proveedor
+
+Crea un cliente OAuth 2.0 / OIDC confidencial en tu proveedor con estos ajustes:
+
+| Ajuste | Valor |
+| --- | --- |
+| URI de redirección (URL de devolución) | `{APP_URL}/api/auth/callback/custom`, por ejemplo `https://resume.example.com/api/auth/callback/custom` |
+| Tipo de concesión | Código de autorización |
+| Alcances | `openid profile email` |
+
+Copia el ID de cliente y el secreto de cliente. La devolución debe coincidir exactamente, incluido `https`, el puerto y la ausencia de una barra final.
+
+<Warning>
+  ¿Actualizas desde una versión anterior a v5.2.8? La ruta de devolución cambió de `/api/auth/oauth2/callback/custom` a
+  `/api/auth/callback/custom`. Actualiza la URI de redirección en tu proveedor, o el inicio de sesión falla tras la actualización.
+</Warning>
+
+## Configurar las variables de entorno
+
+Establece las credenciales de cliente y una forma de encontrar los endpoints del proveedor, y luego reinicia Agent4Jobs Resume.
+
+<Tabs>
+  <Tab title="Descubrimiento OIDC (recomendado)">
+    La mayoría de los proveedores modernos publican un documento de descubrimiento. Apunta Agent4Jobs Resume a él y leerá de ahí los endpoints de autorización, token e información de usuario.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://sso.example.com/.well-known/openid-configuration"
+    ```
+
+  </Tab>
+  <Tab title="Endpoints manuales">
+    Para proveedores sin descubrimiento, establece las tres URL de endpoint.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_AUTHORIZATION_URL="https://sso.example.com/oauth/authorize"
+    OAUTH_TOKEN_URL="https://sso.example.com/oauth/token"
+    OAUTH_USER_INFO_URL="https://sso.example.com/oauth/userinfo"
+    ```
+
+  </Tab>
+</Tabs>
+
+| Variable | Requerida | Descripción |
+| --- | --- | --- |
+| `OAUTH_CLIENT_ID` | Sí | ID de cliente de tu proveedor. |
+| `OAUTH_CLIENT_SECRET` | Sí | Secreto de cliente de tu proveedor. |
+| `OAUTH_DISCOVERY_URL` | Uno de los dos métodos | La URL `/.well-known/openid-configuration` del proveedor. |
+| `OAUTH_AUTHORIZATION_URL`, `OAUTH_TOKEN_URL`, `OAUTH_USER_INFO_URL` | Uno de los dos métodos | Las tres, cuando el proveedor no tiene documento de descubrimiento. |
+| `OAUTH_PROVIDER_NAME` | No | Etiqueta en el botón de inicio de sesión y en **Configuración**. Por defecto `Custom OAuth`. |
+| `OAUTH_SCOPES` | No | Alcances separados por espacios. Por defecto `openid profile email`. |
+
+Todas las URL deben usar `http` o `https`. En Docker, reinicia el contenedor tras cambiar `.env`; en Vercel, añade las variables al proyecto y vuelve a desplegar.
+
+<Note>
+  El botón de inicio de sesión aparece solo cuando `OAUTH_CLIENT_ID` y `OAUTH_CLIENT_SECRET` están establecidos junto con
+  `OAUTH_DISCOVERY_URL` o las tres URL de endpoint manuales. Si falta, comprueba esa configuración y reinicia el
+  servidor.
+</Note>
+
+## Comprobar que funciona
+
+1. Abre la página de inicio de sesión de tu instalación. Bajo **o continúa con**, un botón con un icono de llave muestra tu `OAUTH_PROVIDER_NAME`.
+2. Selecciónalo, inicia sesión en tu proveedor y aprueba el acceso. Llegas a **Hoy**.
+3. En **Configuración → Cuenta**, la sección **Inicio de sesión y seguridad** enumera tu proveedor como **Conectado**.
+
+Las personas que ya tienen una cuenta pueden añadir o eliminar SSO desde el mismo sitio con **Conectar** y **Desconectar**. Consulta [Enlazar cuentas sociales](/es/guides/linking-social-accounts).
+
+## Cómo se asignan los perfiles
+
+Cuando alguien inicia sesión por primera vez, Agent4Jobs Resume crea su cuenta desde el perfil del proveedor:
+
+| Campo de Agent4Jobs Resume | Tomado de, en orden |
+| --- | --- |
+| Correo electrónico (requerido) | `email` |
+| Nombre | `name`, luego `preferred_username`, luego la parte del correo antes de `@` |
+| Nombre de usuario | `preferred_username`, luego la parte del correo antes de `@`. Se añade un número si está ocupado. |
+| Foto | `image`, luego `picture`, luego `avatar_url` |
+
+Si el correo ya pertenece a una cuenta, el inicio de sesión se enlaza a esa cuenta, que conserva su nombre y nombre de usuario. Esto solo funciona cuando la dirección de correo de esa cuenta está verificada en Agent4Jobs Resume, protegiendo una cuenta existente de una coincidencia de correo no verificada. Si no lo está (común en instalaciones sin SMTP, donde los correos de verificación nunca llegan), el inicio de sesión se detiene con un error «account not linked». Verifica el correo de la cuenta existente antes de intentar SSO de nuevo, o inicia sesión en esa cuenta y conecta el proveedor en **Configuración → Cuenta**.
+
+## Hacer SSO la única vía de entrada
+
+Dos banderas de función convierten Agent4Jobs Resume en una instalación solo SSO:
+
+| Variable | Efecto |
+| --- | --- |
+| `FLAG_DISABLE_EMAIL_AUTH=true` | Oculta el inicio de sesión y registro con correo y contraseña. |
+| `FLAG_DISABLE_SIGNUPS=true` | Bloquea cuentas nuevas por cada método, incluido SSO. Los usuarios existentes aún pueden iniciar sesión. |
+
+Establece solo `FLAG_DISABLE_EMAIL_AUTH` si las personas nuevas aún deberían obtener una cuenta en su primer inicio de sesión SSO.
+
+## Ejemplos de proveedores
+
+Sustituye los nombres de host por los tuyos. La URI de redirección es siempre `{APP_URL}/api/auth/callback/custom`.
+
+<AccordionGroup>
+  <Accordion title="Authentik">
+    1. En la interfaz de administración, abre **Applications → Providers** y crea un **OAuth2/OpenID Provider**. Establece **Client type** en **Confidential** y añade la URI de redirección.
+    2. Abre **Applications → Applications**, crea una aplicación con el slug `reactive-resume` y selecciona el proveedor.
+    3. Copia el ID de cliente y el secreto del proveedor.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authentik"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/application/o/reactive-resume/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Authelia">
+    Añade un cliente al `configuration.yml` de Authelia. Guarda allí un secreto con hash, generado con `authelia crypto hash generate pbkdf2 --variant sha512`.
+
+    ```yaml
+    identity_providers:
+      oidc:
+        clients:
+          - client_id: reactive-resume
+            client_name: Agent4Jobs Resume
+            client_secret: '<hashed-secret>'
+            public: false
+            authorization_policy: two_factor
+            redirect_uris:
+              - https://resume.example.com/api/auth/callback/custom
+            scopes:
+              - openid
+              - profile
+              - email
+            token_endpoint_auth_method: client_secret_post
+    ```
+
+    Da a Agent4Jobs Resume el secreto en **texto plano**, no el hash:
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authelia"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Keycloak">
+    1. En tu reino, abre **Clients → Create client** y establece **Client ID** en `reactive-resume`.
+    2. Activa **Client authentication** y mantén **Standard flow** activado.
+    3. Añade la URI de redirección en **Valid redirect URIs**.
+    4. Copia el secreto de la pestaña **Credentials**.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Keycloak"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://keycloak.example.com/realms/myrealm/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+</AccordionGroup>
+
+## Proveedores integrados
+
+El inicio de sesión con Google, GitHub y LinkedIn se activa cada uno cuando ambas variables están establecidas, y puede ejecutarse junto a tu propio proveedor:
+
+| Proveedor | Variables | URL de devolución |
+| --- | --- | --- |
+| Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | `{APP_URL}/api/auth/callback/google` |
+| GitHub | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | `{APP_URL}/api/auth/callback/github` |
+| LinkedIn | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | `{APP_URL}/api/auth/callback/linkedin` |
+
+## Actualizar una instalación que usa descubrimiento OIDC
+
+Desde v5.2.8, las cuentas enlazadas se identifican por el emisor que anuncia tu proveedor. La migración de base de datos que introdujo esto no puede conocer tu emisor, así que rellenó las cuentas SSO existentes con el marcador `local:oauth:custom`. Si usaste `OAUTH_DISCOVERY_URL` antes de v5.2.8, ejecuta esto una vez tras actualizar, con el valor `issuer` de tu documento de descubrimiento:
+
+```sql
+UPDATE account SET issuer = 'https://auth.example.com/realms/main' WHERE provider_id = 'custom';
+```
+
+Sin ello, los usuarios existentes que inician sesión mediante tu proveedor ya no coinciden con su cuenta. No se pierde ningún dato. Las instalaciones que usan las tres URL manuales ya tienen el valor correcto y no necesitan nada.
+
+## URL y proxies inversos
+
+- Establece `APP_URL` en la dirección pública exacta que usa la gente, con `https` en producción. Las URL de devolución, cookies seguras y orígenes de confianza vienen de ella.
+- Solo el origen `APP_URL` (más `localhost` y `127.0.0.1` en el puerto 3000) es de confianza. Otros dominios que apunten a la misma instalación no lo son.
+- Tras un proxy inverso, pasa los encabezados `Host` y `X-Forwarded-Proto` sin cambios.
+
+## Solución de problemas
+
+<AccordionGroup>
+  <Accordion title="El proveedor no devolvió una dirección de correo electrónico">
+    El inicio de sesión falla, y el servidor registra «OAuth Provider provider did not return an email address». Incluye el
+    alcance `email`, asegúrate de que tu proveedor libera la reclamación de correo y comprueba que el usuario tiene una dirección de correo en el
+    proveedor.
+  </Accordion>
+  <Accordion title="URI de redirección no coincidente">
+    La devolución registrada en tu proveedor debe igualar `{APP_URL}/api/auth/callback/custom` exactamente. Busca una
+    barra final, `http` en lugar de `https`, un puerto diferente o un nombre de host diferente.
+  </Accordion>
+  <Accordion title="El inicio de sesión tiene éxito en el proveedor pero llegas a una página de error o no has iniciado sesión">
+    Las devoluciones fallidas abren la página `/auth/error` de la app. La causa más común es un `APP_URL` que no coincide con la
+    dirección pública real, por ejemplo `http://` tras un proxy TLS. Establece `APP_URL` en la dirección `https` canónica y
+    reinicia.
+  </Accordion>
+  <Accordion title="El botón SSO no aparece">
+    Tanto `OAUTH_CLIENT_ID` como `OAUTH_CLIENT_SECRET` deben estar establecidos y no vacíos. Reinicia tras cambiarlos.
+  </Accordion>
+  <Accordion title='El inicio de sesión falla con "account not linked"'>
+    Una cuenta con el mismo correo ya existe, y su dirección de correo no está verificada en Agent4Jobs Resume. La persona
+    puede verificar su correo (esto necesita SMTP) e intentarlo de nuevo. Las cuentas creadas mediante SSO siempre se tratan como verificadas.
+  </Accordion>
+  <Accordion title="Los usuarios existentes obtienen una cuenta nueva y vacía o no pueden iniciar sesión tras una actualización">
+    Si usas `OAUTH_DISCOVERY_URL` y actualizaste desde antes de v5.2.8, ejecuta la actualización de emisor en [Actualizar una instalación
+    que usa descubrimiento OIDC](#actualizar-una-instalacion-que-usa-descubrimiento-oidc).
+  </Accordion>
+  <Accordion title="La URI de redirección de un cliente MCP o API se rechaza">
+    Esto es una función diferente: Agent4Jobs Resume es entonces el servidor OAuth, para herramientas que se conectan a él. El registro dinámico de clientes
+    acepta el propio origen de tu app, devoluciones locales de bucle invertido, devoluciones públicas `https://` y esquemas de app de escritorio
+    como `cursor://anysphere.cursor-mcp/oauth/callback`. Las instalaciones privadas de confianza que necesitan otras
+    URI de redirección, como hosts de red privada, pueden establecer `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`. Los esquemas de script y archivo
+    permanecen rechazados incluso entonces. No lo actives en instalaciones públicas o compartidas.
+  </Accordion>
+</AccordionGroup>
+
+## Lista de comprobación de seguridad
+
+- Usa `https` tanto para Agent4Jobs Resume como para tu proveedor.
+- Mantén `OAUTH_CLIENT_SECRET`, `AUTH_SECRET` y `BETTER_AUTH_API_KEY` fuera del control de versiones. Rotar `AUTH_SECRET` cierra la sesión de todos.
+- Registra la URI de redirección exacta; evita comodines.
+- Solicita solo los alcances predeterminados; Agent4Jobs Resume no necesita nada más.
+
+## Páginas relacionadas
+
+- [Variables de entorno](/es/self-hosting/environment-variables): cada variable que lee el servidor.
+- [Autoalojamiento con Docker](/es/self-hosting/docker): dónde poner estas variables en una configuración de contenedor.
+- [Autoalojamiento en Vercel](/es/self-hosting/vercel): añadir variables a un proyecto de Vercel.

@@ -1,0 +1,115 @@
+---
+title: "Personalizar la tipografía"
+description: "Elige las fuentes del cuerpo y de los encabezados, los tamaños, los pesos y la altura de la línea de tu currículum, y ajusta la densidad de la página."
+---
+
+La categoría **Tipografía** en Diseño controla las fuentes del cuerpo y de los encabezados, los tamaños, los pesos y la altura de la línea. **Página** controla la densidad y el espaciado.
+
+## Elige tus fuentes
+
+<Steps>
+  <Step title="Abre Tipografía">
+    En el editor, selecciona **Diseño** (o pulsa <kbd>2</kbd>) y luego abre **Tipografía**.
+  </Step>
+  <Step title="Elige una fuente para el cuerpo">
+    En **Cuerpo**, abre **Fuente** y busca por nombre. La lista está en orden alfabético y cada fuente aparece con su
+    propio tipo de letra. Selecciona una para aplicarla.
+  </Step>
+  <Step title="Elige una fuente para los encabezados">Haz lo mismo en **Encabezados**.</Step>
+</Steps>
+
+<Frame caption="Ajusta por separado las fuentes del cuerpo y de los encabezados">
+  <img
+    src="/images/guides/customizing-typography/type-group.webp"
+    alt="Tipografía con los controles de fuente, peso, tamaño y altura de la línea del Cuerpo y los Encabezados, y de División silábica"
+  />
+</Frame>
+
+## Ajusta el tamaño del texto
+
+Ajusta **Tamaño** en **Cuerpo** y en **Encabezados** por separado. Cada uno acepta de 6 a 24 pt en pasos de 0,1 pt. Un texto del cuerpo de unos 10–11 pt se lee cómodamente en pantalla y en papel.
+
+<Tip>
+  Arrastrar un control deslizante cuenta como un solo cambio, así que un único <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> en Windows
+  y Linux) deshace todo el arrastre.
+</Tip>
+
+## Elige una densidad
+
+En **Diseño → Página**, **Densidad** ajusta la altura de la línea del texto del cuerpo y el espaciado vertical dentro de las entradas y entre ellas:
+
+| Densidad     | Altura de la línea | Espaciado vertical |
+| ----------- | ----------- | ---------------- |
+| **Compacto** | 1.35        | 4 pt             |
+| **Normal**  | 1.5         | 6 pt             |
+| **Espacioso**   | 1.65        | 8 pt             |
+
+Si ajustas una altura de la línea o un espaciado del cuerpo que no coincide con ningún ajuste predefinido, no queda seleccionada ninguna densidad.
+
+<Note>
+  Los operadores de instancias autoalojadas pueden [servir todas las fuentes del catálogo desde su propio espejo](/es/self-hosting/fonts) para las vistas previas, las exportaciones
+  a PDF y las páginas públicas de currículum.
+</Note>
+
+## Usa cualquier fuente
+
+<Steps>
+  <Step title="Abre el editor de fuentes">Abre **Diseño → Tipografía**.</Step>
+  <Step title="Elige una fuente para el cuerpo">
+    Abre **Fuente** en **Cuerpo** y escribe parte del nombre de una fuente para buscarla. Cada fuente se muestra con su propio tipo de letra.
+    Elige una para aplicarla.
+  </Step>
+  <Step title="Elige una fuente para los encabezados">Haz lo mismo en **Encabezados**.</Step>
+</Steps>
+
+<Frame caption="Busca fuentes por nombre">
+  <img
+    src="/images/guides/customizing-typography/font-family-search.webp"
+    alt="Tipografía avanzada con la búsqueda de familias de fuentes filtrada con resultados de Merriweather"
+  />
+</Frame>
+
+La lista contiene fuentes de Google Fonts más las fuentes estándar de PDF Helvetica, Courier y Times-Roman. Se incluyen fuentes para texto en chino, japonés, coreano, árabe, hebreo, tailandés, escrituras índicas (como devanagari, bengalí, tamil y telugu), amárico, jemer, georgiano y armenio, y los caracteres que faltan recurren a una fuente Noto coincidente para que sigan imprimiéndose.
+
+Las instancias autoalojadas pueden servir estas fuentes desde su propio [espejo de fuentes](/es/self-hosting/fonts). Si ese espejo contiene solo un subconjunto del catálogo, su operador debe agregar una familia que falte antes de que pueda exportarse.
+
+Si ninguna de las fuentes disponibles puede dibujar un carácter, el PDF muestra un signo de interrogación y deja espacio para él, de modo que el texto siguiente siga siendo legible. La advertencia de exportación nombra el carácter que falta. Tu texto guardado no cambia, así que puedes elegir otra fuente o editar el carácter y exportar de nuevo.
+
+<Frame caption="Un símbolo no disponible se imprime como un signo de interrogación sin solapar el texto siguiente">
+  <img
+    src="/images/guides/customizing-typography/font-replacement.png"
+    alt="Currículum ficticio de Avery Morgan con tres signos de interrogación en lugar de símbolos no disponibles y texto legible después de ellos"
+  />
+</Frame>
+
+### Ajustes exactos de tipografía
+
+**Diseño → Tipografía** tiene los mismos campos para **Cuerpo** y **Encabezados**, más un interruptor de **División silábica** para ambos:
+
+<Frame caption="Ajusta por separado las fuentes del cuerpo y de los encabezados">
+  <img
+    src="/images/guides/customizing-typography/advanced-typography.webp"
+    alt="Tipografía con los controles de fuente, peso, tamaño y altura de la línea del Cuerpo y los Encabezados, y de División silábica"
+  />
+</Frame>
+
+| Campo                                      | Qué hace                                                                                                                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fuente**                                   | La fuente, de la lista completa. Elegir una familia nueva escoge los pesos regular y negrita del cuerpo, preferiblemente 400 y 700 cuando están disponibles, o un peso de encabezado, preferiblemente 600. |
+| **Pesos** (cuerpo) / **Peso** (encabezados) | Qué pesos usar, de entre los que ofrece la fuente. El texto del cuerpo puede usar varios (por ejemplo, 400 para el regular y 700 para la negrita).                                            |
+| **Tamaño**                                   | Cualquier tamaño de 6 a 24 pt, en pasos de 0,1 pt.                                                                                                                          |
+| **Altura de la línea**                            | Un múltiplo del tamaño de la fuente, de 0,5 a 4.                                                                                                                            |
+| **División silábica** (un interruptor para todo el texto)  | Parte las palabras largas entre sílabas, usando el idioma ajustado en **Página**. Útil para idiomas con palabras compuestas largas, como el alemán.                                |
+
+Los tamaños se guardan por separado para el texto del cuerpo y para los encabezados; cambiar uno no cambia el otro.
+
+<Note>
+  Las cartas de presentación mantienen sus propios controles de Tipografía en el modo Diseño. Consulta [Escribir una carta de
+  presentación](/es/guides/writing-a-cover-letter).
+</Note>
+
+## Guías relacionadas
+
+- [Elegir colores](/es/guides/choosing-colors): ajusta el color de acento que usan los encabezados.
+- [Ajustar el contenido a una página](/es/guides/fitting-content-on-a-page): usa el tamaño y la densidad para ajustar tus páginas.
+- [Aplicar estilos personalizados](/es/applying-custom-styles): cambia con CSS los estilos que Diseño no cubre.

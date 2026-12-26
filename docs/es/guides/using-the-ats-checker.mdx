@@ -1,0 +1,110 @@
+---
+title: "Comprobar cualquier PDF de currículum con el comprobador ATS"
+description: "Descubre si el software de seguimiento de candidaturas puede leer el PDF de tu currículum. Gratis, sin cuenta necesaria, y el archivo nunca sale de tu navegador."
+---
+
+[Explora la galería gratuita de plantillas de currículum](https://agent4jobs.vercel.app/resume-templates) para comparar los 18 diseños y descargar PDF de ejemplo antes de crear una cuenta.
+
+El comprobador ATS responde a una pregunta: ¿puede el software leer tu currículum? Abre un PDF como lo hace un sistema de seguimiento de candidaturas (ATS), extrae el texto y te muestra qué sobrevivió y qué no. Funciona con un PDF creado en cualquier herramienta, no solo en Agent4Jobs Resume.
+
+La comprobación se ejecuta por completo en tu navegador. El archivo no se sube ni se almacena, y no necesitas una cuenta.
+
+El encabezado mantiene **Iniciar sesión** y **Crear tu currículum** disponibles también en teléfonos; los visitantes con sesión iniciada obtienen **Ir al panel**. Usa la bombilla colgante para cambiar el tema, o el control de idioma para elegir el idioma del comprobador. El pie de página enlaza a las funciones, la documentación y la comunidad de la página principal del producto.
+
+## Antes de empezar
+
+- Ten tu currículum como PDF, hasta 25 MB. Los PDF protegidos con contraseña no pueden comprobarse; guarda primero una copia sin protección.
+- Opcionalmente, copia el texto de una oferta de empleo a la que te estés postulando.
+
+## Comprobar tu PDF
+
+<Steps>
+  <Step title="Abre el comprobador">
+    Ve a [agent4jobs.vercel.app/ats-checker](https://agent4jobs.vercel.app/ats-checker). Si alojas Agent4Jobs Resume tú mismo, añade `/ats-checker` a tu propia dirección.
+  </Step>
+  <Step title="Pega una oferta de empleo (opcional)">
+    Pega la oferta en **Oferta de empleo**. El informe mostrará entonces qué términos suyos ya tiene tu currículum. Haz esto antes de añadir el archivo.
+  </Step>
+  <Step title="Añade tu PDF">
+    Arrastra el archivo a la caja, o selecciona **Elegir un PDF** para escogerlo. Para ver primero cómo funciona el comprobador, selecciona **Probar un archivo de ejemplo**.
+
+    <Frame caption="Comprueba un PDF localmente en tu navegador">
+      <img src="/images/guides/using-the-ats-checker/drop-zone-and-posting.jpg" alt="Comprobador ATS público con Iniciar sesión, Crear tu currículum, el cordón del tema, Elegir un PDF, Probar un archivo de ejemplo y Oferta de empleo opcional" />
+    </Frame>
+
+  </Step>
+  <Step title="Espera los tres pasos">
+    El comprobador muestra su progreso: **Abriendo el archivo**, **Leyendo el texto** y luego **Comprobando diseño y contenido**. Esto suele tardar unos segundos.
+  </Step>
+</Steps>
+
+## Leer el informe
+
+El informe tiene la puntuación y los problemas a la izquierda y tu archivo a la derecha.
+
+<Frame caption="Una puntuación de 99 aún puede tener un problema puntuado y consejos de escritura">
+  <img
+    src="/images/guides/using-the-ats-checker/checker-result.webp"
+    alt="Comprobador ATS que muestra un ejemplo ficticio con puntuación 99, Mayormente legible, un problema, dos consejos y Lo que ve una persona seleccionado"
+  />
+</Frame>
+
+**La puntuación.** Un número de 0 a 100. **Se lee limpiamente** significa una puntuación de al menos 80 sin problemas puntuados. **Mayormente legible** abarca los informes restantes con puntuación de 50 o más; por debajo de 50 es **Difícil de leer para el software**. Combina cinco categorías, y un problema grave (un bloqueante) la limita: un PDF sin texto real no puede puntuar bien porque sus márgenes estén ordenados. La puntuación refleja con qué fiabilidad sale el texto del archivo, no tus probabilidades de conseguir el empleo.
+
+**Las filas de problemas.** Cada categoría con algo que corregir obtiene una fila, la peor primero. Abre una fila para ver cada problema en negrita, seguido de qué hacer al respecto. Si pegaste una oferta, la última fila, **Términos de la oferta**, cuenta los términos encontrados (por ejemplo 4/14) y enumera los que faltan.
+
+Las cinco categorías puntuadas son:
+
+| Categoría            | Qué comprueba                                                                                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Legibilidad**     | Si el software puede recuperar las palabras en absoluto: una capa de texto real en lugar de una imagen, fuentes que se asignan a letras, sin texto oculto, cifrado o campos de formulario en el camino, y un tamaño de archivo y página sensato. |
+| **Diseño**          | Si la geometría de la página mantiene el orden de lectura: columnas, tablas, líneas almacenadas fuera de orden, espaciado ajustado, texto muy pequeño y márgenes estrechos.                                                           |
+| **Secciones**        | Si el currículum está dividido en secciones que el software espera.                                                                                                                                                 |
+| **Datos de contacto** | Si un reclutador puede contactarte: nombre, correo electrónico, teléfono y enlaces sobreviven intactos.                                                                                                                             |
+| **Fechas**           | Si tu línea de tiempo puede reconstruirse a partir de las fechas.                                                                                                                                                  |
+
+**Escritura** da consejos para la persona que lee tu currículum, como números que muestran impacto, pronombres en primera persona y viñetas largas. Estos consejos aparecen en los resultados junto a los hallazgos puntuados y nunca afectan a la puntuación.
+
+Solo se comprueban las primeras 30 páginas de un archivo largo; el informe lo dice cuando eso ocurre.
+
+## Ver tu archivo como lo lee el software
+
+Sobre tu archivo, alterna entre dos vistas:
+
+- **Lo que ve una persona** muestra el PDF tal como se ve.
+- **Lo que lee un analizador** muestra el texto sin formato que extrae un analizador, en el orden en que sale. La comprobación del editor usa los mismos dos nombres.
+
+Compara ambas. Busca una barra lateral que cae en medio de tu experiencia, datos de contacto divididos entre líneas o iconos que se convierten en cajas vacías.
+
+<Frame caption="Lo que lee un analizador muestra el texto extraído en orden de lectura">
+  <img
+    src="/images/guides/using-the-ats-checker/as-software-reads-it.webp"
+    alt="Comprobador ATS con Lo que lee un analizador seleccionado, mostrando el currículum ficticio como texto sin formato extraído"
+  />
+</Frame>
+
+## Corregir los problemas en Agent4Jobs Resume
+
+Selecciona **Corregir estos en el editor** para importar el mismo archivo a una cuenta gratuita de Agent4Jobs Resume. El archivo se lee en tu navegador, de la misma forma que lo leyó la comprobación, y el nuevo currículum se abre en **Revisión**. Revisión lee el currículum que ahora estás editando en lugar del archivo original, así que sus hallazgos pueden diferir: los problemas en cómo se hizo el archivo (fuentes, columnas, etiquetas faltantes) no se trasladan, mientras que las comprobaciones de contenido sí. Si la importación falla mientras has iniciado sesión, el informe permanece en pantalla con el motivo. Si creaste una cuenta primero, el comprobador se abre de nuevo con el motivo en su lugar, y puedes comprobar el archivo de nuevo desde allí.
+
+Un PDF sin texto detrás de sus páginas (un escaneo o una imagen) no tiene nada que importar. En lugar de **Corregir estos en el editor**, el comprobador ofrece **Empezar un currículum en blanco**, para pegar tus secciones, e **Importar un archivo de Word en su lugar**, que abre Documentos. Si has cerrado sesión, ambas pasan primero por el registro.
+
+- **Si has iniciado sesión,** la importación comienza de inmediato.
+- **Si no,** primero te llevan a crear una cuenta. El archivo espera en tu navegador mientras tanto y se importa en cuanto vuelves, luego se elimina del navegador.
+
+Para empezar de nuevo con un archivo diferente, selecciona **Comprobar otro archivo**.
+
+<Note>
+  Ninguna herramienta puede decirte si una candidatura será rechazada. Eso depende del sistema del empleador, las preguntas de selección y la persona que lee. El comprobador mide una cosa: con qué fidelidad puede el software extraer el texto de tu archivo.
+</Note>
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Comprobar tu currículum antes de postularte" href="/es/guides/checking-your-resume">
+    Modo Comprobar en el editor: comprobaciones en vivo, coincidencia con el empleo y una revisión de escritura.
+  </Card>
+  <Card title="Importar currículums" href="/es/guides/importing-resumes">
+    Trae un currículum existente a Agent4Jobs Resume desde un archivo PDF, Word o JSON.
+  </Card>
+</CardGroup>

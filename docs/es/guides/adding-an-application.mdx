@@ -1,0 +1,216 @@
+---
+title: "Añadir una candidatura"
+description: "Guarda un empleo desde un enlace, una oferta pegada o una búsqueda opcional por palabras clave, y después prepara un currículum o registra lo que ya enviaste."
+---
+
+Guarda un empleo en cuanto encuentres uno que te guste, o registra una candidatura que ya hayas enviado. Pega el enlace del empleo o el texto de la oferta, revisa el puesto y la empresa, y guárdalo. Una oferta guardada da a [Revisar](/es/guides/checking-your-resume), [el asistente](/es/guides/using-the-assistant) y [tu carta de presentación](/es/guides/writing-a-cover-letter) contexto para este empleo.
+
+Guardar un empleo y preparar un currículum manualmente funcionan sin una conexión de IA ni una cuenta web externa.
+
+## Añadir una candidatura
+
+<Steps>
+  <Step title="Abre el cuadro de diálogo Guardar un empleo">
+    En **Candidaturas**, selecciona **Guardar un empleo**. También puedes pulsar <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd>{" "}
+    en Windows y Linux) y ejecutar **Guardar empleo**.
+  </Step>
+  <Step title="Pega el enlace del empleo o la oferta">
+    En **Enlace o texto de la oferta**, introduce una URL en **Enlace del empleo** o pega el texto de la oferta. Con una conexión de IA,
+    **Leerla** envía la oferta al proveedor indicado. Para un enlace público, elige **Opciones de lectura → Leer la página
+    sin IA** para saltarte el paso de IA. Sin una conexión de IA, busca **Leer la página sin IA** debajo del enlace.
+    También puedes rellenar los datos y guardar sin leer el enlace. Si cierras el cuadro de diálogo antes de guardar, tu
+    borrador permanece en la misma pestaña.
+
+    Después de leerla, revisa los datos encontrados o sigue el aviso si la página estaba vacía o no se pudo leer.
+
+  </Step>
+  <Step title="Revisa el puesto y la empresa">
+    La lectura puede rellenar **Puesto**, **Empresa**, **Ubicación** y **Salario**. Corrige cualquier dato encontrado y rellena
+    tú mismo los campos que falten. Solo **Puesto** y **Empresa** son obligatorios. Cuando la IA leyó la oferta, **Mostrar lo que
+    pide** enumera los requisitos que encontró.
+
+    Sin una conexión de IA, el texto de una oferta pegada cuya primera línea nombra el puesto y la empresa, como
+    `Director of Engineering — Northwind Labs (Berlin, hybrid)`, rellena **Puesto** y **Empresa** a partir de esa línea. Una
+    ubicación entre paréntesis y las líneas etiquetadas `Location:` o `Salary:` también rellenan esos campos. El formulario dice **Se rellenaron
+    el puesto y la empresa a partir de la primera línea de la oferta. Revísalos antes de guardar.** Los campos que escribiste tú nunca se
+    sustituyen.
+
+  </Step>
+  <Step title="Elige una etapa">
+    **Guardada** es la predeterminada. Elige **Enviada** solo si ya la presentaste; se te preguntará qué currículum y qué carta enviaste. Si ya te candidataste antes a esta empresa, el formulario enumera esas candidaturas anteriores y cómo terminó cada una, a modo de recordatorio.
+  </Step>
+  <Step title="Añádela">
+    Selecciona **Guardar empleo** para abrir la página de la candidatura. Elige **Presentar candidatura** en **Trabajar en ella** para preparar los documentos. Copia allí un currículum base para este empleo para mantener el original sin cambios. Consulta [Adaptar un currículum a un empleo](/es/guides/tailoring-a-resume-for-a-job).
+  </Step>
+</Steps>
+
+En Android y iPhone, **Candidaturas → Guardar empleo** abre la misma opción de preparación después de revisar la oferta. En **Más detalles**, **Currículum** te permite cambiar la fuente. **Guardar y preparar currículum** copia el currículum seleccionado para el empleo guardado y abre **Escribir**; con una conexión de IA utilizable, también abre las sugerencias de preparación del asistente. No se genera nada hasta que eliges una sugerencia. Sin un currículum, el paso de copia existente te permite importar o crear uno. Si la copia falla después de guardar el empleo, ese paso se abre para el mismo empleo guardado para que puedas continuar. Salir de un formulario nativo sin guardar sigue pidiendo confirmación antes de descartarlo. Al añadir un empleo dentro de otro selector de documentos, **Guardar empleo** devuelve el empleo a ese selector.
+
+## Capturar desde tu navegador
+
+En Chrome, Edge, Brave o Firefox de escritorio, usa la extensión **Agent4Jobs Resume** para obtener una vista previa de una oferta mientras navegas. Tú eliges qué va a Candidaturas y confirmas allí el guardado.
+
+### Instalar la extensión
+
+**Chrome, Edge y Brave**
+
+1. En **Candidaturas → Guardar un empleo → Buscar ofertas**, selecciona **ayudante del navegador**. Para agent4jobs.vercel.app, también puedes [descargar el ZIP directamente](https://agent4jobs.vercel.app/capture-helper.zip).
+2. Descomprímelo en una carpeta que vayas a conservar. Abre `chrome://extensions`, `edge://extensions` o `brave://extensions`, activa el **Modo de desarrollador**, elige **Cargar descomprimida** y selecciona la carpeta que contiene `manifest.json`.
+   **Firefox 142 o posterior**
+
+Firefox necesita su propio complemento firmado para una instalación permanente. El ZIP de Chromium anterior es para otros navegadores. Para probar temporalmente una versión de Firefox, abre `about:debugging#/runtime/this-firefox`, elige **Cargar complemento temporal** y selecciona `reactive-resume-firefox.zip`. Firefox lo elimina al reiniciar. Al instalarlo, Firefox enumera el contenido de sitios web y la actividad de navegación porque la extensión puede transferir una descripción de empleo y su enlace. El permiso para compartir información personal es independiente y solo es necesario para **Rellenar un formulario**.
+
+### Elige tu servidor
+
+Fija la extensión en la barra de herramientas del navegador. Inicia sesión en Agent4Jobs Resume en el mismo navegador antes de empezar. Si ejecutas tu propio servidor, abre **Ajustes del servidor** en la extensión, introduce su dirección HTTPS y elige **Usar este servidor**. Comprueba el destino en la parte inferior de la ventana emergente.
+
+### Guardar una oferta
+
+Abre un empleo y haz clic en la extensión. Busca una única oferta estructurada en esa página. Si resaltaste texto, esa selección tiene prioridad. Expande cualquier detalle oculto del empleo antes de seleccionarlo. La extensión omite el texto oculto y las notas editables. Nunca recurre a copiar la página entera.
+
+<Frame caption="Vista previa de un empleo ficticio antes de abrir Candidaturas">
+  <img
+    src="/images/guides/career/browser-helper.png"
+    alt="Ventana emergente de Agent4Jobs Resume que muestra un puesto de Senior Product Designer en Lumen Workshop, descripción del empleo editable, enlace opcional del empleo y botón Revisar empleo en Candidaturas"
+    width="388"
+  />
+</Frame>
+
+- **Revisa qué acompaña al empleo.** Edita la descripción o elige **Restaurar original**. Selecciona el dominio para inspeccionar el enlace. Desmarca **Incluir enlace del empleo** para enviar solo los datos de la oferta. La extensión elimina los parámetros conocidos de seguimiento y sesión y omite los enlaces con parámetros de consulta no reconocidos.
+- **Si la vista previa está vacía**, resalta la descripción del empleo y vuelve a abrir la extensión, pega el texto o elige **Revisar solo el enlace** cuando esté disponible. Una primera línea como «Designer — Lumen Workshop (Berlin)» ayuda a rellenar el puesto, la empresa y la ubicación. Comprueba si hay un aviso cuando el texto supera los 20.000 caracteres.
+- **Selecciona Revisar empleo en Candidaturas**. Revisa el puesto, la empresa, la ubicación, la descripción y el enlace, y después elige **Guardar empleo**. Si ya sigues el empleo, abre la candidatura existente o actualiza los datos de su oferta. Tu etapa, tus notas y los documentos enviados permanecen intactos. Abre **Presentar candidatura** para preparar la candidatura.
+
+La extensión recuerda solo tu preferencia de servidor. **Volver a agent4jobs.vercel.app** la elimina. Nunca introduzcas contraseñas, cookies ni claves API en la extensión. Abrir la vista previa no realiza ninguna solicitud de IA. La transferencia usa un fragmento de URL que la aplicación elimina, aunque tu navegador puede conservar una copia en el historial local o sincronizado. Cerrar la ventana emergente descarta las ediciones que no hayas transferido. Una redirección completa de inicio de sesión puede descartar la revisión, así que inicia sesión primero.
+
+<Frame caption="Una oferta ficticia capturada de Lumen Workshop, corregida antes de guardarla">
+  <img
+    src="/images/guides/career/posting-capture.png"
+    alt="Revisión de Guardar un empleo que muestra el puesto ficticio de Lumen Workshop, la descripción capturada editable y la ubicación, antes de guardarla"
+  />
+</Frame>
+
+## Importar un elemento compartido desde el móvil
+
+En la aplicación nativa actual de iOS o Android, conéctate a tu instalación mediante el flujo existente de inicio de sesión **Otro servidor**. Usa la acción **Compartir** del navegador y selecciona **Agent4Jobs Resume**. Comparte una URL o el texto de la oferta que hayas seleccionado deliberadamente. En iOS, elige **Conservar para revisar y después volver a abrir la aplicación**, regresa a tu pantalla de inicio y vuelve a abrir Agent4Jobs Resume tú mismo en un plazo de 15 minutos. La extensión para compartir termina normalmente; no inicia la aplicación. Abre la aplicación e inicia sesión antes de compartir; después de un día sin abrirla, ábrela de nuevo antes de compartir. En Android, seleccionar Agent4Jobs Resume abre la revisión directamente. Revisa la instalación de destino y el texto importado. Para una URL pública, selecciona **Leer oferta** para leer sin IA, **Leer con IA** para usar tu proveedor, o rellena los datos manualmente. Guarda solo después de corregir los datos. Los controles de duplicados funcionan como se indica arriba. Si la comprobación de duplicados no está disponible en un servidor autoalojado más antiguo, guardar sigue estando disponible. Revisa Candidaturas manualmente antes de guardar o actualiza el servidor para habilitar la detección de duplicados.
+
+Los navegadores móviles eligen qué expone su hoja para compartir. Muchos envían solo una URL, sin el título de la página, la descripción ni el contenido de la página con sesión iniciada. La aplicación recibe solo los datos compartidos; no puede leer la sesión del navegador. Para una oferta disponible solo con sesión, selecciona y comparte su texto, o pégalo en **Candidaturas → Guardar empleo**. Los archivos y las ofertas múltiples no son compatibles. Se necesita una nueva versión de la tienda para el destino nativo de recepción; los binarios más antiguos conservan la importación por URL o pegado.
+
+Cambiar de servidor o cerrar sesión desconecta la aplicación nativa mediante sus controles de cuenta existentes. Los borradores capturados tienen alcance de cuenta y se borran cuando cambia la identidad. En iOS, el texto sin procesar pendiente permanece en el grupo privado de la aplicación hasta la revisión única, la cancelación o un cambio de cuenta o servidor. Después de 15 minutos ya no está disponible para revisión y se elimina en la siguiente activación de la aplicación. Cerrar la revisión lo descarta. Una descripción recortada muestra un aviso y conserva los metadatos de fuente incompleta al guardarla. Ninguna captura crea un registro de servidor independiente: los campos guardados de la oferta usan los flujos existentes de candidatura, exportación de cuenta y eliminación de cuenta.
+
+## Encontrar una oferta con búsqueda por palabras clave
+
+Si la búsqueda está disponible en tu instalación, el cuadro de diálogo **Guardar un empleo** también muestra **Buscar ofertas**. La búsqueda necesita una conexión configurada de **Acceso web** o una búsqueda proporcionada por el servidor; un proveedor de IA por sí solo no la habilita. Comprueba **Ajustes → IA → Acceso web**, o pregunta a tu administrador si el servidor proporciona búsqueda. Siempre puedes pegar un enlace o una oferta en su lugar.
+
+<Steps>
+  <Step title="Buscar un puesto">
+    Introduce un puesto, una empresa o una ubicación en **Buscar ofertas** y después selecciona **Buscar**. La búsqueda se ejecuta solo cuando
+    seleccionas el botón o pulsas Intro en ese campo.
+  </Step>
+  <Step title="Elegir una oferta">
+    Revisa el título y la descripción del resultado. **Ver oferta** abre la página de origen en una pestaña nueva. Selecciona **Usar oferta**
+    para poner su dirección en **Enlace del empleo**. Esto borra cualquier puesto, empresa, ubicación y salario que ya estuvieran en el cuadro de diálogo; no
+    lee ni guarda la oferta.
+  </Step>
+  <Step title="Leer y revisar">
+    Elige **Leerla** para usar tu conexión de IA, o **Leer la página sin IA** solo para la página pública. Revisa
+    **Descripción guardada**, el puesto, la empresa, la ubicación y el salario. Corrige cualquier error. Si la página no se puede leer, pega el
+    texto en **Descripción pegada**.
+  </Step>
+  <Step title="Guardar el empleo">
+    Elige la etapa adecuada y después selecciona **Guardar empleo** o **Registrar candidatura**, como se describe arriba. Los resultados de búsqueda
+    no se guardan como candidaturas hasta que eliges guardarlos.
+  </Step>
+</Steps>
+
+La búsqueda envía tus términos al servicio de búsqueda web configurado. Leer un enlace público contacta con el sitio de la oferta a través del lector web configurado o integrado. En la web, **Leerla** también envía la oferta a tu conexión de IA. Guardar un empleo no presenta una candidatura.
+
+Si la búsqueda falla o no encuentra nada útil, cambia tus palabras clave o pega directamente un enlace de oferta. Para búsquedas que se ejecutan según una programación, consulta [Encontrar puestos automáticamente](/es/guides/finding-roles-automatically).
+
+Los fallos de búsqueda nombran una clave rechazada, una cuota agotada, un límite temporal de solicitudes o un servicio no disponible. Una conexión personal ofrece **Configurar acceso web** en el mismo lugar: repárala sin abandonar tu consulta, tu oferta ni los campos editados. Los fallos por clave rechazada y por cuota permanecen visibles después de recargar. Para un límite de solicitudes, espera antes de volver a intentarlo. Si tu servidor proporciona la búsqueda, pide a su administrador que repare el servicio; los controles personales de clave no pueden cambiarlo.
+
+<Frame caption="La recuperación de la búsqueda web conserva la consulta ficticia y ofrece reparar la conexión personal en el mismo lugar.">
+  <img
+    src="/images/guides/career/search-key-recovery.png"
+    alt="Cuadro de diálogo web Guardar un empleo con un aviso de clave de Firecrawl rechazada, botón Configurar acceso web y la consulta de búsqueda ficticia conservada"
+  />
+</Frame>
+
+Después de una clave rechazada o una cuota agotada, **Reintentar con _nombre de la conexión_** aparece cuando tu conexión de IA predeterminada y probada admite búsqueda nativa y tu servidor admite la alternativa. Las conexiones directas de OpenAI, Anthropic y Google Gemini son compatibles; los puntos de conexión personalizados y las pasarelas compatibles quedan excluidos, y los modelos individuales aún pueden negarse. Revisa la conexión nombrada, el modelo, el alcance de datos solo de consulta y los posibles cargos, y después aprueba esta operación. Rechazarla conserva tu consulta y los controles de recuperación. Un reintento correcto devuelve enlaces de fuentes recuperadas sin marcar como lista la conexión web fallida.
+
+<Frame caption="Un reintento aprobado explícitamente devuelve una oferta ficticia conservando los campos del empleo redactados. Esta es la interfaz web.">
+  <img
+    src="/images/guides/career/search-native-retry.png"
+    alt="Guardar un empleo muestra Reintentar con conexión de búsqueda ficticia, un resultado recuperado de ingeniero de diseño ficticio y los campos conservados de ingeniero de accesibilidad y estudio ficticio"
+  />
+</Frame>
+
+Las ofertas pegadas y la lectura de enlaces públicos siguen disponibles mientras la búsqueda necesita atención. La lectura de enlaces públicos puede recurrir al lector integrado. La búsqueda por palabras clave usa el servicio de búsqueda configurado; no cambia silenciosamente a la búsqueda de un proveedor de IA.
+
+## Qué se lee de una oferta
+
+Después de leer un enlace correctamente, **Descripción guardada** muestra un tiempo de lectura relativo y el host conservado por el lector,
+como **Leído hace 3 minutos desde jobs.example.test**. El tiempo se actualiza mientras la revisión está abierta. Indica cuándo la aplicación
+leyó la página, no cuándo la actualizó por última vez el empleador; el empleador puede haber cambiado o cerrado la oferta desde entonces.
+**Ver oferta** conserva ese comprobante después de guardar, incluso si después editas el enlace de la candidatura. Las ofertas guardadas más antiguas
+sin un host conservado muestran la etiqueta genérica de página de oferta; los tiempos de lectura ausentes o no válidos nunca se convierten en una lectura afirmada.
+Las descripciones pegadas siguen etiquetadas como **Descripción pegada**.
+
+<Frame caption="Una oferta ficticia leída, revisada antes de guardarla. El comprobante nombra el host de origen conservado y el tiempo transcurrido.">
+  <img
+    src="/images/guides/career/posting-read-review.png"
+    alt="Revisión de Guardar un empleo para Lumen Workshop que muestra Leído hace 3 minutos desde jobs.example.test y un aviso de que el empleador puede haber cambiado la oferta"
+  />
+</Frame>
+
+<Frame caption="El comprobante de lectura conservado permanece con la descripción guardada. Editar el enlace del empleo no vuelve a etiquetar su fuente.">
+  <img
+    src="/images/guides/career/posting-read-saved.png"
+    alt="Oferta ficticia guardada de Lumen Workshop que muestra su enlace editado y el comprobante de lectura original de jobs.example.test"
+  />
+</Frame>
+
+En la web, **Leerla** usa tu [conexión de IA](/es/guides/using-ai). Para leer un enlace público sin enviar la oferta a un proveedor de IA, usa **Opciones de lectura → Leer la página sin IA**. Si no hay ninguna conexión de IA disponible, elige **Leer la página sin IA** debajo del enlace. La aplicación comprueba que el servidor admite esta opción antes de leer. Si la comprobación falla, vuelve a intentarlo, actualiza tu servidor o rellena los datos manualmente.
+
+| Lo que pegas    | Sin IA                                                                               | Con IA                                                    |
+| ------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Un enlace de empleo   | Lee el texto de la página y puede rellenar el puesto, la empresa y la ubicación a partir de datos estructurados del empleo. | También puede rellenar el salario y enumerar los requisitos del empleo.        |
+| Texto de la oferta | Conserva el texto. Revisa cualquier dato rellenado a partir de la primera línea.                            | Puede rellenar el puesto, la empresa, la ubicación, el salario y los requisitos. |
+
+El texto pegado se guarda hasta 20.000 caracteres. Un enlace conserva su dirección original; su descripción permanece vacía hasta que lo lees o pegas texto. Una **Descripción guardada** larga se desplaza dentro de su propio cuadro, de modo que el puesto, la empresa y los botones de guardar siguen siendo accesibles.
+
+<Frame caption="El texto largo pegado y la descripción guardada se desplazan cada uno dentro de su propio cuadro. El puesto, la empresa y Guardar empleo siguen siendo accesibles debajo de ellos.">
+  <img
+    src="/images/guides/adding-an-application/long-description.png"
+    alt="Cuadro de diálogo Guardar un empleo con una oferta larga en un cuadro de texto desplazable, un aviso de descripción recortada y el inicio del campo independiente Descripción guardada"
+  />
+</Frame>
+Revisa **Descripción guardada** después de leerla. Si está recortada o incompleta, pega el texto que falta en el campo antes de
+preparar tu currículum. El enlace original se conserva. Los datos de la fuente, como el momento de recuperación, aparecen cuando están disponibles y
+no garantizan que la oferta esté actualizada.
+
+Cuando una página publica datos estructurados de empleo, su propio título y empresa se conservan por encima de cualquier sugerencia de un modelo, y los saltos de línea escapados de su descripción se decodifican. El título exacto del empleador es el que usan su sistema de candidaturas y sus correos electrónicos. Los formularios de candidatura, sus botones y selectores, y el texto repetitivo sobre igualdad de oportunidades o veteranos se omiten de la descripción guardada; el texto propio del puesto se conserva.
+
+El enriquecimiento con IA es opcional. Si falla, la descripción recuperada se conserva para que puedas completar los campos manualmente. Cuando pegaste tú mismo el texto de la oferta y la IA no pudo leerlo, el texto permanece en **Enlace del empleo o texto de la oferta** y se guarda desde allí; no aparece un segundo cuadro de **Descripción guardada**. Un estado explica el fallo. En el cuadro de diálogo web, las acciones de guardar permanecen en la parte inferior mientras desplazas los campos.
+
+<Note>
+  Solo se pueden leer páginas HTTP(S) públicas. Si una página requiere iniciar sesión o no se puede recuperar, pega su descripción en
+  **Descripción pegada**, rellena el puesto y la empresa, y guarda. El enlace original permanece con el empleo.
+</Note>
+
+## Añadir más detalles
+
+El cuadro de diálogo Añadir mantiene las cosas breves a propósito. Una vez guardada la candidatura, se abre su propia página. Sus filas de **Detalles** abren una hoja lateral para salario, fuente, personas, etiquetas, notas y seguimientos. Para editar todo en un formulario, incluido el enlace de la oferta de empleo, la ubicación y el currículum vinculado, abre el menú **⋯** de la candidatura y selecciona **Editar detalles…**. Consulta [Gestionar una candidatura](/es/guides/managing-an-application).
+
+## Otras formas de añadir candidaturas
+
+- **Desde una hoja de cálculo**: importa muchas a la vez desde un archivo CSV en la aplicación web o móvil nativa. Revisa las correspondencias de columnas y el resumen antes de importar. Consulta [Importar candidaturas desde CSV](/es/guides/importing-applications-from-csv).
+- **Desde un cliente de IA**: crea candidaturas mediante MCP. Consulta [Gestionar candidaturas con MCP](/es/guides/managing-applications-with-mcp).
+
+## Siguientes pasos
+
+- [Gestionar una candidatura](/es/guides/managing-an-application): muévela por las etapas y conserva notas.
+- [Adaptar un currículum a un empleo](/es/guides/tailoring-a-resume-for-a-job): crea una versión de tu currículum para esta oferta.
+
+## Volver a leer una oferta
+
+En la web, leer otra oferta sustituye los valores de la lectura anterior. Los campos que escribiste o borraste deliberadamente siguen siendo tuyos, incluidas las ediciones realizadas mientras se ejecuta la lectura. Las mismas opciones de lectura se aplican cada vez. Usa **Leer la página sin IA** para un enlace público si quieres saltarte el paso de IA. También puedes pegar la oferta o introducir el puesto y la empresa manualmente.

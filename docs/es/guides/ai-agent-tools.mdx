@@ -1,0 +1,76 @@
+---
+title: "Herramientas del asistente"
+description: "Referencia de las herramientas que puede llamar el asistente de Agent4Jobs Resume: leer tu documento y tus archivos adjuntos, proponer ediciones, hacer preguntas y buscar en la web."
+---
+
+El asistente trabaja mediante un conjunto pequeño y fijo de herramientas. Nunca las llamas tú mismo: el asistente elige una cuando tu solicitud la necesita, y la conversación muestra una breve línea de estado para cada paso. Esta página enumera cada herramienta, qué hace y cuándo está disponible.
+
+<Frame caption="Los pasos de las herramientas aparecen encima de las ediciones que esperan tu revisión">
+  <img
+    src="/images/guides/ai-agent-tools/tool-status-in-conversation.webp"
+    alt="Conversación del asistente con Leer el currículum marcado y una edición propuesta no aceptada del proveedor de ejemplo local"
+  />
+</Frame>
+
+## Herramientas
+
+| Herramienta                | Qué hace                                                                                                                                                                                                                                                 | Se muestra en la conversación como                                                    | Disponible cuando                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `read_resume`       | Lee el currículum abierto: su texto visible y sus campos y entradas estructurados, además de cada pasaje al que puede dirigirse una edición (cada párrafo del resumen, cada viñeta o párrafo de la descripción de una entrada), cada uno con un ID. Las secciones y entradas ocultas se omiten. | **Leer el currículum**                                                             | Estás en un currículum y la ficha del documento está incluida en tu mensaje.                     |
+| `read_letter`       | Lee el cuerpo, el remitente y el destinatario de la carta de presentación abierta, además del texto del currículum al que está vinculada, si lo hay. El saludo y la despedida no son editables mediante el asistente.                                                                               | **Leer la carta**                                                             | Estás en una carta y la ficha del documento está incluida en tu mensaje.                     |
+| `propose_edits`     | Propone hasta 24 cambios tipados en el currículum: texto, campos compatibles, entradas o secciones. Los conjuntos de cartas contienen hasta 12 ediciones del cuerpo. Cada cambio tiene un motivo. Nada cambia hasta que aceptas.                                                                    | **Preparando ediciones…**, después la tarjeta de ediciones propuestas                              | Igual que la herramienta de lectura.                                                                    |
+| `ask_user_question` | Te hace una pregunta breve, con hasta cuatro respuestas sugeridas, antes de que el asistente continúe.                                                                                                                                                                | Una tarjeta azul de pregunta                                                            | Siempre.                                                                                   |
+| `read_attachment`   | Lee un archivo adjunto a un mensaje. Los archivos de texto, Markdown, JSON y Word (`.docx`) devuelven su contenido (hasta 40.000 caracteres).                                                                                                                            | **Leer el archivo adjunto**                                                         | Siempre; útil solo cuando el mensaje tiene archivos adjuntos.                                     |
+| `search_web`        | Busca con el SearXNG de tu servidor cuando el operador configuró uno; en caso contrario, con tu conexión web seleccionada de Firecrawl, Tavily o Exa.                                                                                                                           | **Buscando en la web…**, después **Buscó en la web** y **Fuentes**               | El servidor tiene SearXNG, o hay configurada una conexión web opcional.                      |
+| `read_page`         | Lee una URL pública proporcionada con tu lector seleccionado, recurriendo al lector integrado cuando la lectura mejorada falla.                                                                                                                                      | **Leyendo la página…**, después **Leyó la página**, con avisos de recorte cuando se detectan | Disponible con las herramientas personalizadas de documento del asistente, incluso sin una conexión web. |
+
+## Cómo se colocan las ediciones
+
+Las sugerencias solo de texto se dirigen a párrafos o viñetas mediante los ID devueltos por la herramienta de lectura. Los campos, las entradas y las secciones del currículum usan sus propios objetivos visibles. Un conjunto que implica cambios estructurales se revisa y se acepta en conjunto como un paso que puedes deshacer; las ediciones solo de texto pueden aceptarse individualmente. Consulta [Usar el asistente](/es/guides/using-the-assistant#revisar-ediciones-propuestas).
+
+El resumen, las secciones y las entradas ocultos quedan excluidos de la vista de documento del asistente y no pueden ser objetivo de sus propuestas. Las instantáneas completas de la candidatura permanecen en tu almacenamiento propio de documentos y conversaciones para revisión, comprobaciones de obsolescencia y Deshacer; no se envían a tu proveedor de IA. El modelo recibe la vista de lectura visible y una confirmación de preparación y estado. El texto anterior del usuario y del asistente y los datos que ya compartiste permanecen como contexto de la conversación.
+
+Crea o abre una carta de presentación mediante **Documentos** y después usa su asistente de cartas. Una carta de presentación es un documento independiente; el asistente de currículums no puede crearla como una sección del currículum.
+
+Si tú u otro cambio edita un pasaje después de que el asistente lo leyó, la edición ya no se puede colocar. La tarjeta dice entonces, por ejemplo: «1 cambio no se pudo preparar. Guarda tus últimos cambios y vuelve a preguntar, o abre Escribir para editarlo directamente». Las ediciones aceptadas permanecen como **Aplicadas** cuando perfeccionas su redacción. **Desactualizado: el texto ha cambiado desde entonces.** se aplica a una propuesta cuyo pasaje original ya no se puede colocar.
+
+El asistente tiene instrucciones de reescribir solo lo que tu documento ya dice: no añade empleadores, títulos, fechas, cifras, habilidades ni logros que no estén en el documento o en la conversación. Cuando una oferta de empleo pide algo que tu documento no menciona, primero usa `ask_user_question` y solo lo redacta a partir de tu respuesta.
+
+## Qué más ve el asistente
+
+Además de lo que devuelven las herramientas, cada mensaje puede incluir:
+
+- **La oferta de empleo**: el puesto, la empresa, la descripción del empleo (o su lista de requisitos) y tus notas de la candidatura vinculada. Un currículum usa la candidatura para la que se creó o, en su defecto, la candidatura actualizada más recientemente a la que está vinculado. Una carta usa solo la candidatura para la que se creó. Quitar la ficha de la oferta la deja fuera.
+- **Archivos adjuntos**: las imágenes, los PDF y el audio MP3 o WAV se pasan directamente al modelo, cuando el proveedor los admite. Otros tipos solo se enumeran por nombre.
+- **La conversación hasta el momento**: mensajes anteriores, resultados de herramientas y tus respuestas.
+
+## Compatibilidad con la búsqueda web
+
+La búsqueda mediante `search_web` procede del SearXNG del servidor cuando el operador configuró uno; en caso contrario, de una conexión seleccionada de **Acceso web**, independientemente del proveedor de IA que uses. Solo se ofrece un mecanismo de búsqueda por respuesta. Leer un enlace proporcionado usa `read_page`; la lectura integrada no necesita una cuenta web comercial.
+
+Tras la aprobación explícita para compartir, `search_web` puede reintentar un fallo de autenticación o de cuota mediante la búsqueda nativa de la conexión directa seleccionada de OpenAI, Anthropic o Google Gemini. Se usan la misma consulta y el mismo país aprobados, sin contexto adicional de documento o Conocimiento. Solo las fuentes URL recuperadas se convierten en resultados; los enlaces en prosa generada no. Los modelos pueden rechazar la búsqueda nativa, y los puntos de conexión personalizados o las pasarelas compatibles quedan excluidos. Las solicitudes alternativas de IA se incluyen en [Uso de IA](/es/guides/using-ai#ver-tu-uso-de-ia). Otros fallos y la cancelación no la activan.
+
+Sin una conexión web, el asistente puede elegir `read_page` para obtener una URL pública proporcionada con el lector integrado. Si la página no se puede leer, pega el texto pertinente. El modelo de IA no obtiene el contenido de una página solo a partir de una URL.
+
+La lista de fuentes combina los resultados correctos de búsqueda y lectura, elimina los enlaces duplicados y sobrevive a la reapertura de la conversación. Los enlaces inventados en el texto de la respuesta no se añaden como fuentes recuperadas. Las herramientas web fallidas o interrumpidas muestran ese resultado; no muestran una búsqueda correcta. Las conversaciones existentes conservan la evidencia de fuentes de búsquedas nativas históricas.
+
+## Límites
+
+| Límite                                       | Valor                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Cambios por conjunto de propuestas de currículum             | 24                                                                                      |
+| Ediciones del cuerpo por conjunto de propuestas de carta          | 12                                                                                      |
+| Pasos de herramienta por respuesta                        | 30                                                                                      |
+| Llamadas combinadas de búsqueda y lectura personalizadas por respuesta | 6                                                                                       |
+| Texto de página devuelto al modelo             | 20.000 caracteres; se informa del recorte                                                 |
+| Duración de una respuesta                         | Unos 4 minutos, después «Se alcanzó el límite de tiempo. Tu progreso está guardado. Pídeme que continúe». |
+| Archivos adjuntos por mensaje                     | 10                                                                                      |
+| Tamaño por archivo adjunto                         | 25 MB                                                                                   |
+| Archivos adjuntos por conversación                | 100 MB en total (1 GB en todas las conversaciones)                                         |
+| Texto leído de un archivo adjunto               | 40.000 caracteres                                                                       |
+
+Detener una respuesta cancela la búsqueda y la lectura pendientes, así como la solicitud al modelo.
+
+## Verificación de la versión
+
+Usa la [comprobación de conexión en vivo](/es/self-hosting/job-search-and-ai#comprobacion-de-conexion-en-vivo-opcional) en una instalación de prueba dedicada para verificar la búsqueda y la lectura con cada servicio web configurado. Las comprobaciones simuladas de SDK cubren el punto de conexión del asistente y la serialización de herramientas de función; no demuestran la cuenta en vivo ni el acceso al modelo de un mantenedor.

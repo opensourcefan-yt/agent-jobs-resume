@@ -1,0 +1,80 @@
+---
+title: "Exportar tus datos"
+description: "Descarga los registros de tu cuenta, el historial de documentos y los archivos subidos referenciados en un archivo zip, con un manifiesto que enumera cualquier archivo omitido."
+---
+
+**Exportar todo** descarga tus documentos, candidaturas y datos de Carrera en un zip, incluido el historial de versiones y los archivos subidos referenciados. Revisa el manifiesto de archivos para ver las omisiones. Usa el archivo como copia de seguridad, para conservar un registro antes de [eliminar tu cuenta](/es/guides/deleting-your-account), o para llevar tus datos a otro lugar.
+
+## Descargar el archivo
+
+<Steps>
+  <Step title="Abre Tus datos">
+    Selecciona tu nombre en la parte inferior de la barra lateral y luego **Configuración**. En la página **Cuenta**, desplázate hasta **Tus datos**.
+  </Step>
+
+  <Step title="Selecciona Exportar">
+    Junto a **Exportar todo**, selecciona **Exportar**. Tu navegador descarga un archivo llamado `reactive-resume-` seguido de la fecha de hoy, por ejemplo `reactive-resume-2026-09-30.zip`.
+    Mientras el archivo se prepara, **Cancelar** detiene la exportación.
+  </Step>
+</Steps>
+
+<Frame caption="Controles de la cuenta y tus datos">
+  <img
+    src="/images/guides/exporting-your-data/your-data-section.webp"
+    alt="Ajustes de cuenta del ficticio Alex Morgan"
+  />
+</Frame>
+
+## Qué hay en el zip
+
+| Archivo                       | Contenido                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account.json`             | Tu nombre, correo electrónico, nombre de usuario, dirección de la foto, zona horaria, idioma de la interfaz, si tu correo está verificado, y cuándo se creó y actualizó la cuenta.    |
+| `application-profile.json` | Tu perfil privado de candidatura guardado, respuestas desconocidas explícitas, referencias, fecha de última actualización y revisión, cuando existe un perfil.                      |
+| `applications.json`        | Cada candidatura con su estado, detalles del empleo, notas, contactos, seguimientos y actividad.                                                             |
+| `application-stages.json`  | Tus etapas de candidatura: nombres, colores, orden, como qué cuenta cada una, y etapas eliminadas que el historial anterior aún nombra.                                  |
+| `resumes/`                 | Un archivo JSON por currículum, incluidos los de la papelera. Cada uno contiene el nombre del currículum, su dirección pública, etiquetas, ajustes de uso compartido y el contenido completo del currículum. |
+| `document-versions.json`   | Historiales guardados de currículums y cartas, incluidas las versiones con nombre de paquetes para formularios de empleadores. Son registros, no importaciones automáticas de historial.                       |
+| `versions/resumes/`        | Un registro de historial JSON por cada versión guardada de currículum, agrupado por ID de documento. La instantánea permanece en su forma original.                                        |
+| `versions/letters/`        | Un registro de historial JSON por cada versión guardada de carta, agrupado por ID de documento.                                                                                 |
+| `letters/`                 | Un archivo JSON por carta de presentación.                                                                                                                           |
+| `career.json`              | Tus datos de Carrera: preferencias, hechos, historias, respuestas, resultados guardados, horarios, notificaciones, roles y conversaciones con el orientador (detalles más abajo).           |
+| `ai-content-reports.json`  | Respuestas de IA que denunciaste.                                                                                                                                  |
+| `feedback.json`            | Tus enlaces de comentarios, instantáneas de documentos, comentarios y eventos.                                                                                             |
+| `uploads/`                 | Bytes almacenados de fotos y adjuntos referenciados por los registros exportados, incluido el historial de documentos y los adjuntos de conversaciones en vivo, dentro de los límites siguientes.  |
+| `upload-manifest.json`     | Rutas de almacenamiento y recuentos de bytes incluidos, límites de exportación, y la ruta y el motivo de cada archivo omitido.                                                     |
+
+En `applications.json`, `appliedAt` se completa incluso para un empleo que solo guardaste: empieza como la fecha en que lo guardaste. `status` es la etapa actual. `submittedAt` es el primer momento de envío registrado, o `null` cuando no hay ningún envío registrado. Permanece establecido si más tarde devuelves el empleo a Guardado o lo cierras. Esto registra lo que seguiste en Agent4Jobs Resume; no confirma la entrega a un empleador. Las exportaciones de servidores más antiguos pueden omitir `submittedAt`; un campo ausente no prueba que nunca te postulaste.
+
+`career.json` contiene tus preferencias, hechos y su historial de origen/corrección, historias, respuestas reutilizables revisadas con referencias de alcance, origen y revisión de evidencia, respuestas del espacio de trabajo y estado de la lista de verificación, resultados guardados, horarios, notificaciones, roles descubiertos, transcripciones de voz y conversaciones de carrera con metadatos de adjuntos. Los archivos adjuntos en vivo referenciados se guardan por separado en `uploads/`. Las grabaciones de voz sin procesar no se conservan ni se exportan.
+
+También incluye `aiRequests` (intentos de solicitud registrados, acción, etiqueta de conexión, tipo de proveedor, modelo solicitado y marca de tiempo) y `writingReviews` (revisiones de redacción guardadas y sus referencias de origen). Los currículums y cartas guardados y su historial incluyen referencias privadas de operación que enlazan a estos registros, como las solicitudes de IA detrás de una importación revisada de PDF o Word; el JSON portable de currículum y carta las omite. Los registros de uso no contienen indicaciones, credenciales, URL de puntos de conexión de proveedores, recuentos de tokens ni estimaciones de coste. Eliminar una conexión guardada conserva estos registros históricos; eliminar la cuenta los elimina.
+
+Cada archivo de currículum y carta lleva el nombre del documento más un ID único, de modo que dos documentos con el mismo nombre no se sobrescriben entre sí.
+
+El archivo no incluye tu contraseña, claves de acceso, códigos de verificación en dos pasos, claves de API ni claves de proveedores de IA. El JSON del documento conserva sus direcciones de imagen originales; `upload-manifest.json` asigna los archivos almacenados incluidos a sus rutas dentro del archivo. Las direcciones de imagen externas permanecen como referencias: la exportación nunca descarga archivos de otro sitio web. Los archivos sin referencia y los adjuntos de conversación eliminados quedan excluidos, incluidos los bytes dejados por una limpieza fallida.
+
+## Revisar la cobertura de archivos antes de eliminar una cuenta
+
+La exportación lee como máximo **500 archivos almacenados referenciados**, incluidos los intentos fallidos. Cada archivo puede tener hasta **8 MiB**, con **16 MiB de bytes subidos** en total. El archivo completo puede contener hasta **64 MiB antes de la compresión** y **50.000 entradas**, incluidos los registros de documentos e historial. Estos límites mantienen la preparación acotada en servidores web, nativos y autoalojados.
+
+Los archivos que faltan, son ilegibles, demasiado grandes, están fuera de tu cuenta, proceden de una dirección de almacenamiento externa, o superan el presupuesto de lectura o de bytes aparecen en `upload-manifest.json` con un motivo. Las referencias obsoletas a archivos de conversación se marcan `not-live-attachment` y nunca se leen. Si se omitieron archivos, la app también muestra una advertencia después de la descarga o la compartición. Un archivo que supera su límite general de tamaño o de entradas falla de forma visible en lugar de descargar un conjunto parcial de registros. Las exportaciones individuales de documentos contienen solo ese currículum o carta; omiten candidaturas, datos de Carrera, comentarios e informes de contenido de IA. Conserva copias de todos los registros que necesitas antes de eliminar tu cuenta. Si el archivo completo falla, no trates las exportaciones individuales como una copia de seguridad completa de la cuenta.
+
+Abre el manifiesto antes de eliminar tu cuenta. Conserva por separado cualquier archivo omitido. Los bytes de archivos incluidos y los registros de versiones permanecen legibles después de la eliminación de la cuenta; las direcciones remotas pueden dejar de funcionar. Restaurar un documento individual no vuelve a subir automáticamente las fotos o adjuntos archivados: selecciona esos archivos manualmente donde sea necesario.
+
+Un servidor más antiguo aún puede exportar el archivo JSON original. Si la app advierte que el servidor exporta solo referencias a archivos, actualiza el servidor antes de confiar en el archivo para conservar los archivos subidos.
+
+<Tip>
+  Para restaurar un currículum o una carta, extrae el archivo e importa su archivo JSON individual desde `resumes/` o `letters/`.
+  El contenido y el diseño del currículum se restauran como un documento nuevo; los ajustes de la cuenta, los ajustes de uso compartido del documento y los enlaces de candidatura
+  no se restauran. El zip completo es una copia de seguridad de la cuenta, no un archivo de importación en bloque. También puedes descargar un currículum
+  como **JSON** desde la flecha junto a **Descargar PDF**. Consulta [Importar currículums](/es/guides/importing-resumes).
+</Tip>
+
+En el móvil nativo, **Exportar todo** comparte el mismo zip, con los mismos archivos, para que puedas extraerlo e importar currículums y cartas individuales de la misma manera. **Exportar perfil guardado** en **Perfil → Gestionar perfil** comparte solo ese registro. Las exportaciones de perfil privado no se importan a un currículum. Estos archivos contienen información personal; elige su destino deliberadamente. Los archivos temporales de exportación móvil se eliminan en la siguiente exportación, la eliminación del perfil, el inicio de la app, el cierre de sesión o la expiración de la sesión. Iniciar sesión en otra cuenta también los borra. Las copias guardadas por un destinatario de la compartición permanecen fuera de la app. La exportación de cuenta por MCP conserva solo referencias a archivos y excluye el perfil privado de candidatura y los bytes subidos. Usa Configuración → Cuenta → Exportar todo para el archivo completo, o Configuración → Perfil de candidatura en la web para el perfil privado.
+
+## Guías relacionadas
+
+- [Descargar tu currículum](/es/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown y JSON para un solo currículum.
+- [Importar currículums](/es/guides/importing-resumes): trae un archivo de currículum a Agent4Jobs Resume.
+- [Eliminar tu cuenta](/es/guides/deleting-your-account): elimina tu cuenta y todo lo que contiene.

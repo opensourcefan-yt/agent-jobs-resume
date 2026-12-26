@@ -1,0 +1,129 @@
+---
+title: "Introducir fechas"
+description: "Escribe fechas de inicio y fin, fechas solo con año y roles actuales en Agent4Jobs Resume, guarda texto de fecha personalizado y elige cómo se imprimen las fechas."
+---
+
+Usa campos de fecha de mes y año para un formato, una ordenación y unas comprobaciones de fechas coherentes, o activa **Texto de fecha personalizado** para escribir las fechas con tus propias palabras. Ambas opciones están disponibles en la web y en la app móvil nativa.
+
+## Introducir fechas para una entrada
+
+Las entradas de Experiencia, Formación académica, Proyectos y Voluntariado tienen una fecha de inicio y una de fin. Cada rol laboral también tiene su propio par.
+
+<Steps>
+  <Step title="Abre la entrada">
+    En el modo **Escribir**, abre la entrada que quieres fechar. Consulta [Editar entradas](/es/guides/editing-entries) si no estás
+    seguro de cómo.
+  </Step>
+  <Step title="Escribe la fecha de inicio">
+    En la primera casilla bajo **Fechas**, escribe la fecha como la escribes normalmente, por ejemplo `mar 2022`, `marzo de 2022`,
+    `03/2022`, `2022-03`, o solo `2022`. Una fecha que puede leerse se guarda mientras escribes. Cuando sales de la casilla, cambia
+    al formato de fecha de tu currículum.
+  </Step>
+  <Step title="Escribe la fecha de fin, o activa Actualidad">
+    Escribe la fecha de fin en la segunda casilla. Si aún estás en el rol o aún estás estudiando, activa **Actualidad** en su lugar. La
+    casilla de fin muestra entonces la palabra «Actualidad» y no puede editarse. En una entrada de Formación académica cuya fecha de fin aún está por venir (un
+    título que estás terminando), escribe esa fecha y activa **Previsto**: se imprime como «Previsto mayo de 2027».
+  </Step>
+</Steps>
+
+<Frame caption="Abre una entrada para editar sus campos">
+  <img
+    src="/images/guides/entering-dates/dates-present.webp"
+    alt="Entrada de experiencia de Northwind Labs para el ficticio Alex Morgan, con Puesto, Empresa, Lugar y Fechas"
+  />
+</Frame>
+
+Premios, Certificaciones y Publicaciones tienen una sola casilla **Fecha** y ningún interruptor de Actualidad.
+
+## Texto de fecha personalizado
+
+Activa **Texto de fecha personalizado** en el campo **Fechas** o **Fecha** de una entrada. La fecha actual se convierte en una casilla de texto editable. Para un rango, escribe el rango completo, incluido cualquier separador o palabra para «Actualidad». Puedes usar una redacción localizada, una estación o cualquier otro texto.
+
+El texto personalizado se guarda mientras escribes y se imprime tal como está escrito en la vista previa, el currículum compartido, el PDF y el DOCX. Cambiar el idioma o el formato de fecha del currículum no lo reformatea.
+
+Si el texto no puede leerse, una advertencia **Guardado tal como está escrito** explica que las comprobaciones automáticas de fechas y la ordenación no están disponibles para él. Puedes conservar el texto e ignorar el hallazgo en el modo **Revisión**. La advertencia no bloquea el guardado ni la exportación.
+
+Para volver a los campos de fecha, introduce un mes y año legibles, una fecha solo con año o un rango, o borra el texto personalizado, y luego desactiva **Texto de fecha personalizado**. El texto predefinido sin tocar siempre puede volver a los campos de fecha. Para el texto personalizado editado, el interruptor permanece desactivado mientras no pueda convertirse exactamente, de modo que volver a los campos de fecha no pueda descartarlo en silencio.
+
+## Fechas solo con año
+
+Si no recuerdas el mes, o prefieres no mostrarlo, escribe solo el año, como `2014`. Las fechas solo con año son exactas, no suposiciones: se imprimen como el año solo sea cual sea el formato de fecha que elijas, por ejemplo «2014 – 2018».
+
+## Cómo se imprimen las fechas
+
+La página muestra el inicio y el fin unidos por un guion. Si solo hay una fecha de inicio, solo se imprime esa fecha; con **Actualidad** activado, el fin dice «Actualidad», y con **Previsto** activado (solo Formación académica), la fecha de fin dice «Previsto mayo de 2027».
+
+<Frame caption="Abre una entrada para editar sus campos">
+  <img
+    src="/images/guides/entering-dates/dates-on-page.webp"
+    alt="Entrada de experiencia de Northwind Labs para el ficticio Alex Morgan, con Puesto, Empresa, Lugar y Fechas"
+  />
+</Frame>
+
+Los nombres de los meses y la palabra «Actualidad» siguen el idioma del currículum, que ajustas en **Diseño** → **Página** → **Idioma**. Por ejemplo, un currículum en alemán imprime «März 2022 – Heute». También puedes escribir los nombres de los meses en el idioma del currículum. Si el campo no puede volver a leer la fecha impresa, como con «2022年3月» en japonés, muestra `2022-03` mientras la editas.
+
+## Elegir el formato de fecha
+
+<Steps>
+  <Step title="Abre Página en el modo Diseño">Selecciona **Diseño** en la barra del editor y luego abre **Página**.</Step>
+  <Step title="Elige un formato de fecha">
+    Elige uno de los cuatro formatos en **Formato de fecha**. Cada fecha que usa los campos de fecha cambia de una vez. El texto de fecha personalizado
+    permanece tal como está escrito.
+  </Step>
+</Steps>
+
+<Frame caption="Ajusta papel, márgenes, densidad, idioma y fechas">
+  <img
+    src="/images/guides/entering-dates/design-advanced-date-format.webp"
+    alt="Categoría Página con controles de tamaño de papel, márgenes, densidad, idioma, formato de fecha e iconos"
+  />
+</Frame>
+
+| Opción         | Se imprime como                               |
+| -------------- | --------------------------------------- |
+| **mar 2022**   | Nombre corto del mes y año (el predeterminado) |
+| **marzo de 2022** | Nombre completo del mes y año                |
+| **03/2022**    | Número de mes y año                   |
+| **2022-03**    | Año y número de mes (ISO)             |
+
+Los currículums traídos de una versión anterior de Agent4Jobs Resume empiezan con el formato de estos que más se acerque a cómo se escribieron sus fechas. **Restablecer valores predeterminados de diseño** en el mismo panel no cambia tu formato de fecha.
+
+## Corregir fechas que necesitan una revisión
+
+El campo Fechas te dice cuando algo no está bien.
+
+- **«Esta fecha no se ha guardado. Usa un mes y un año, como mar 2022, o solo un año. El currículum conserva la última fecha válida. Activa Texto de fecha personalizado para guardar otra redacción».** Corrige la fecha estructurada, o usa **Texto de fecha personalizado** para conservar otra redacción.
+- **«La fecha de fin es anterior a la fecha de inicio. Comprueba ambas fechas».** Las dos fechas están al revés. Intercámbialas, o la entrada se ordenará al final cuando uses **Ordenar por fecha**.
+
+<Frame caption="Usa Texto de fecha personalizado para una redacción que no es una fecha estructurada">
+  <img
+    src="/images/guides/entering-dates/dates-unreadable-error.webp"
+    alt="Campo de fecha estructurada con Primavera introducido y un mensaje de validación que pide un mes y un año o un año"
+  />
+</Frame>
+
+### Fechas de importaciones y currículums antiguos
+
+Cuando importas un currículum, o abres uno hecho antes de que las fechas fueran estructuradas, Agent4Jobs Resume convierte cada fecha a partir de su texto. Las fechas que no puede leer exactamente, como «Verano de 2016», permanecen como texto personalizado:
+
+- La fila de la sección muestra una insignia **por revisar** solo para texto de fecha no vacío sin un inicio analizado. El texto personalizado legible y las fechas vacías no suman a la insignia.
+- La entrada se abre con **Texto de fecha personalizado** activado, mostrando la redacción original para editarla.
+- La entrada sigue imprimiendo ese texto tal como está escrito. Las fechas ilegibles muestran una advertencia no bloqueante.
+
+Conserva el texto personalizado, edítalo, o introduce una fecha legible y desactiva **Texto de fecha personalizado** para usar los campos de fecha.
+
+<Note>
+  El modo **Revisión** también marca entradas sin fechas, fechas que no pueden leerse, fechas que van hacia atrás y fechas en el
+  futuro. Consulta [Revisar tu currículum](/es/guides/checking-your-resume).
+</Note>
+
+## Guías relacionadas
+
+- [Editar entradas](/es/guides/editing-entries): los demás campos de cada entrada, incluidos los roles laborales.
+- [Gestionar secciones](/es/guides/managing-sections): ordena Experiencia y Formación académica por fecha desde el menú de la sección.
+- [Importar currículums](/es/guides/importing-resumes): trae un currículum existente y revisa lo que se leyó.
+
+<Note>
+  Las apps móviles antiguas y los paquetes de actualización pueden mostrar el texto personalizado como una advertencia de importación. Editar fechas en esas versiones
+  reemplaza la redacción personalizada con el formato predefinido. Actualiza la app antes de editar fechas personalizadas.
+</Note>

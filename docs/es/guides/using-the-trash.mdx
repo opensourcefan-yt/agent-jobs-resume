@@ -1,0 +1,140 @@
+---
+title: "Usar la Papelera"
+description: "Restaura documentos y candidaturas en 30 días, o elimínalos explícitamente para siempre."
+---
+
+Cuando eliminas un currículum, una carta de presentación o una candidatura, va a la **Papelera** en lugar de desaparecer. Permanece allí durante 30 días, para que puedas recuperarlo si cambias de opinión.
+
+## Mover un documento a la Papelera
+
+En Documentos, abre el menú **⋯** del documento y elige **Mover a la Papelera**. En el editor, abre el menú del nombre del documento en la parte superior izquierda y elige **Mover a la Papelera**; volverás a Documentos.
+
+Para eliminar varios documentos a la vez, selecciona sus casillas en Documentos y luego elige **Mover a la Papelera** en la barra de selección. Pulsa <kbd>Esc</kbd> o selecciona **×** para borrar una selección sin eliminar nada.
+
+Agent4Jobs Resume no te pide confirmación, porque el movimiento se puede deshacer. Aparece un mensaje en la parte inferior de la pantalla. Selecciona **Deshacer** para volver a poner el documento de inmediato.
+
+<Frame caption="Mover a la Papelera ofrece Deshacer">
+  <img
+    src="/images/guides/using-the-trash/moved-to-trash-toast.webp"
+    alt="Documentos después de que Ingeniero Frontend se moviera a la Papelera, con un mensaje Deshacer"
+  />
+</Frame>
+
+Mientras un currículum está en la Papelera, su enlace público deja de funcionar. Restaurarlo devuelve el currículum tal como estaba.
+
+<Note>Los documentos bloqueados no pueden moverse a la Papelera. Elige primero **Desbloquear edición** en el menú del documento.</Note>
+
+## Abrir la Papelera
+
+**Papelera** siempre aparece en la parte inferior de la barra lateral. Selecciónala para abrir la página de la Papelera. Su recuento abarca documentos y candidaturas; no hay recuento cuando está vacía. En un teléfono, la barra lateral se convierte en una barra de pestañas, así que una fila **Papelera** con el recuento aparece al final de Documentos en su lugar, como en las aplicaciones de Android y iPhone.
+
+<Frame caption="La Papelera permanece en la barra lateral">
+  <img
+    src="/images/guides/using-the-trash/trash-in-sidebar.webp"
+    alt="Barra lateral tranquila con Buscar, Hoy, Documentos, Candidaturas, Carrera, Papelera, Atajos y ajustes de cuenta"
+  />
+</Frame>
+
+También puedes abrir la [barra de comandos](/es/guides/using-the-command-bar) con <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> en Windows y Linux) y elegir **Papelera**, o ir a `https://agent4jobs.vercel.app/dashboard/trash`. Quienes se autoalojan usan su propia dirección.
+
+La página de la Papelera tiene filtros **Todo**, **Documentos** y **Candidaturas**. Cada fila muestra su tipo, cuándo se movió a la Papelera y cuántos días quedan. Carga hasta 100 documentos a la vez; usa **Anterior** y **Siguiente** debajo de las filas para explorar más. El recuento de la barra lateral abarca ambos tipos de elementos en la Papelera. Cuando está vacía, dice **La Papelera está vacía**.
+
+Las filas anteriores permanecen visibles mientras se carga otra página, pero la selección y las acciones esperan hasta que llegue la página solicitada. Si la carga falla, elige **Intentarlo de nuevo**; las filas anteriores permanecen visibles y no disponibles para cambios.
+
+<Frame caption="La última página de la Papelera después de restaurar un documento">
+  <img
+    src="/images/guides/using-the-trash/trash-pagination.png"
+    alt="La Papelera enumera cuatro cartas archivadas en su última página, con casillas de selección, opciones de fila, Vaciar papelera y paginación que muestra 201–204 de 204"
+  />
+</Frame>
+
+Selecciona la casilla de una fila para actuar sobre un documento, o selecciona varios. **Seleccionar todo** elige las filas cargadas actualmente en la página. La barra inferior ofrece **Restaurar** y **Eliminar permanentemente…** para esa selección. **Vaciar Papelera…** en el encabezado de la página es independiente: elimina todo lo que hay en la Papelera, no solo las filas que seleccionaste.
+
+<Frame caption="Actúa sobre elementos seleccionados en la Papelera">
+  <img
+    src="/images/guides/using-the-trash/trash-page-selection.webp"
+    alt="Papelera compartida con Borrador antiguo seleccionado y acciones Seleccionar todo, Restaurar y Eliminar permanentemente"
+  />
+</Frame>
+
+## Restaurar un documento
+
+<Steps>
+  <Step title="Selecciona los documentos">
+    Marca la casilla junto a cada documento que quieras recuperar, o selecciona **Seleccionar todo** para las filas cargadas.
+  </Step>
+  <Step title="Elige Restaurar">
+    Selecciona **Restaurar**. Restaurar no pide confirmación. Los documentos vuelven a Documentos con su contenido, etiquetas
+    y enlaces intactos.
+  </Step>
+</Steps>
+
+Aún puedes restaurar un documento desde su menú de fila. En la página de la Papelera, selecciona **⋯** al final de la fila del documento y luego elige **Restaurar**.
+
+<Frame caption="Restaura o elimina un elemento desde su menú de fila">
+  <img
+    src="/images/guides/using-the-trash/trash-page-row-menu.webp"
+    alt="Papelera compartida con documentos y una candidatura, y el menú de fila de Borrador antiguo abierto"
+  />
+</Frame>
+
+## Restaurar una candidatura
+
+Elige **Mover a la Papelera** desde el menú de una candidatura, o desde sus controles de selección masiva. El movimiento ocurre de una vez, sin confirmación, y un mensaje ofrece **Deshacer**. Esto guarda el movimiento en el servidor; recargar no pierde la opción de recuperación.
+
+Abre **Papelera** en la barra lateral web y elige **Candidaturas**, o abre **Papelera** en la pantalla nativa de Candidaturas. La vista de Candidaturas carga 100 filas a la vez, con **Anterior** y **Siguiente** para más.
+
+Selecciona **Restaurar** junto a la candidatura. Su identidad, línea de tiempo, enlaces a documentos, instantáneas enviadas, espacio de trabajo, Conocimiento específico de la candidatura, historial del orientador y bytes adjuntos permanecen intactos. El movimiento en sí no cambia ningún documento vinculado. Ediciones explícitas posteriores o la eliminación permanente de un documento vinculado aún pueden cambiar esa relación.
+
+Las candidaturas permanecen en la Papelera durante 30 días y luego se eliminan permanentemente. Las candidaturas ya en la Papelera antes de que esta regla de conservación entre en vigor obtienen 30 días desde esa fecha; su tiempo restante mostrado puede ser mayor durante la transición. **Eliminar permanentemente…** pide confirmación y elimina la candidatura y sus registros dependientes. Conserva los currículums, cartas de presentación y sus versiones vinculados. **Vaciar Papelera…** elimina tanto documentos como candidaturas, incluso con un tipo filtrado.
+
+Restaurar y la eliminación permanente comprueban la generación exacta de Papelera enumerada. Si otra sesión restaura o vuelve a enviar a la papelera la candidatura, una acción anterior falla en lugar de eliminar o restaurar el estado más nuevo. Actualiza la lista y revisa la fila actual antes de reintentarlo. Si la oferta se siguió de nuevo mientras esta candidatura estaba en la Papelera, resuelve ese duplicado antes de restaurarla.
+
+Los horarios y notificaciones de la candidatura se ocultan mientras está en la Papelera; el trabajo en cola se cancela y las ejecuciones del orientador existentes reciben cancelación. Restaurar no repite el trabajo cancelado. Revisa los horarios próximos y vuelve a activar los recordatorios del dispositivo donde sea necesario.
+
+<Frame caption="Restaura una candidatura desde la Papelera compartida">
+  <img
+    src="/images/guides/using-the-trash/application-trash.png"
+    alt="Papelera filtrada a Candidaturas, con el empleo ficticio Brightwell y Restaurar"
+  />
+</Frame>
+
+## Eliminar un documento para siempre
+
+Los documentos se eliminan permanentemente 30 días después de que los moviste a la Papelera. Para eliminarlos antes:
+
+<Steps>
+  <Step title="Selecciona qué eliminar">
+    Marca la casilla junto a cada documento, o usa **Seleccionar todo** para las filas cargadas. Para eliminar todo lo que hay en la Papelera en su lugar, elige **Vaciar Papelera…** en el encabezado de la página.
+  </Step>
+  <Step title="Confirmar">
+    Selecciona **Eliminar permanentemente…** o **Vaciar Papelera…**, luego selecciona el botón sencillo **Eliminar permanentemente** o **Vaciar Papelera** para confirmar. Elige **Mantener en la Papelera** para cambiar de opinión.
+
+    <Frame caption="La eliminación permanente pide con un botón sencillo">
+      <img src="/images/guides/using-the-trash/delete-now-confirmation.webp" alt="Cuadro de diálogo Eliminar Borrador antiguo permanentemente con botones Mantener en la Papelera y Eliminar permanentemente" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Note>
+  La confirmación nombra las filas seleccionadas para una selección, y dice **¿Vaciar la Papelera?** con el recuento total para **Vaciar
+  papelera…**. La distinción importa cuando solo algunas filas están cargadas: Vaciar papelera siempre abarca toda la Papelera.
+</Note>
+
+<Frame caption="Vaciar Papelera abarca documentos y candidaturas">
+  <img
+    src="/images/guides/using-the-trash/empty-trash-confirmation.webp"
+    alt="Confirmación de Vaciar Papelera que nombra tres documentos y una candidatura, con botones Mantener en la Papelera y Vaciar Papelera"
+  />
+</Frame>
+
+<Warning>
+  Un documento eliminado no puede restaurarse, y tampoco su historial de versiones. Si podrías necesitarlo de nuevo, descarga primero una copia JSON
+  (consulta [Descargar tu currículum](/es/guides/exporting-your-resume)).
+</Warning>
+
+## Guías relacionadas
+
+- [Gestionar tus documentos](/es/guides/managing-documents): renombra, duplica y bloquea documentos.
+- [Exportar tus datos](/es/guides/exporting-your-data): guarda una copia de todo en tu cuenta.

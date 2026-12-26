@@ -1,0 +1,128 @@
+---
+title: "Autoalojamiento en Hostinger"
+description: "Despliega Agent4Jobs Resume en un VPS de Hostinger en un clic y luego añade correo, tu propio dominio y límites de registro."
+---
+
+Hostinger ofrece una plantilla de Agent4Jobs Resume lista para usar en sus planes VPS. Configura los contenedores Docker, la
+base de datos, el almacenamiento de archivos y HTTPS por ti, así que obtienes tu propio servidor de Agent4Jobs Resume sin escribir un archivo Compose.
+Los planes con la plantilla empiezan en 6,49 $/mes.
+
+<a href="https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857">
+  <img src="https://assets.hostinger.com/vps/deploy.svg" alt="Desplegar en Hostinger" width="148" height="32" />
+</a>
+
+<Note>
+  Hostinger patrocina Agent4Jobs Resume, y los enlaces de Hostinger en esta página son enlaces de socio. Hostinger crea y
+  mantiene la plantilla. Si prefieres configurarlo todo tú mismo, sigue [Autoalojamiento con
+  Docker](/es/self-hosting/docker); ejecuta la misma app.
+</Note>
+
+## Qué configura la plantilla
+
+La plantilla despliega un proyecto de Docker Compose con cinco contenedores:
+
+| Contenedor | Propósito |
+| --- | --- |
+| Agent4Jobs Resume | La app, desde la imagen `amruthpillai/reactive-resume:latest`. |
+| PostgreSQL 16 | Guarda cuentas, currículums, cartas de presentación y candidaturas. |
+| SeaweedFS | Almacenamiento compatible con S3 para fotos y archivos subidos. |
+| Configuración del bucket | Un trabajo único que crea el bucket de almacenamiento y luego sale. |
+| Browserless (Chrome) | Un navegador sin interfaz. Agent4Jobs Resume v6 renderiza los PDF por sí mismo y no usa este contenedor. |
+
+La base de datos y el almacenamiento se ejecutan en tu VPS junto a la app, no como servicios gestionados separados. Redis no está incluido; un
+solo contenedor de app no lo necesita. Consulta [Cómo encajan las piezas](/es/self-hosting/docker#como-encajan-las-piezas) para ver qué hace cada
+servicio.
+
+Los secretos y otros ajustes necesarios se generan por ti cuando se crea el proyecto. La app se sirve en una
+dirección como `https://<project>.srvXXXX.hstgr.cloud`, con un certificado HTTPS de Let's Encrypt configurado por un proxy Traefik
+en el VPS.
+
+## Desplegar
+
+<Steps>
+  <Step title="Elige un plan">
+    Abre la [plantilla de Agent4Jobs Resume en
+    Hostinger](https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857), elige un plan VPS y termina la
+    compra.
+  </Step>
+  <Step title="Deja que Hostinger configure el servidor">
+    Hostinger crea el VPS, instala Docker e inicia el proyecto de Agent4Jobs Resume. El primer inicio también aplica las
+    migraciones de la base de datos, así que dale unos minutos.
+  </Step>
+  <Step title="Abre tu instancia">
+    Abre el proyecto en Docker Manager de Hostinger y selecciona su dirección (`https://<project>.srvXXXX.hstgr.cloud`).
+  </Step>
+  <Step title="Crea tu cuenta">
+    Regístrate con tu dirección de correo electrónico; consulta [Crear una cuenta](/es/guides/creating-an-account). Inicias sesión de
+    inmediato. Hasta que añadas ajustes SMTP, los correos de verificación no se envían y la dirección queda sin verificar; el enlace
+    nunca se registra.
+  </Step>
+</Steps>
+
+## Termina la configuración
+
+La plantilla deja algunas cosas para que las configures. Cada una es una variable de entorno en el contenedor de Agent4Jobs Resume.
+Cámbialas en los ajustes del proyecto en Docker Manager, o por SSH editando el archivo Compose del proyecto
+y ejecutando `docker compose up -d` en su carpeta. La app se reinicia con los nuevos valores.
+
+- **Mantenlo privado.** Después de que exista tu propia cuenta, establece `FLAG_DISABLE_SIGNUPS="true"`. Nadie más puede registrarse;
+  las cuentas existentes siguen funcionando.
+- **Envía correos reales.** Añade los ajustes `SMTP_*` de la [referencia](/es/self-hosting/environment-variables#correo-electronico) para que
+  los correos de verificación y restablecimiento de contraseña lleguen a tu bandeja de entrada.
+- **Usa tu propio dominio.** Apunta un registro DNS del dominio a tu VPS, añade el dominio a los ajustes de proxy del proyecto
+  y establece `APP_URL` en la nueva dirección `https://`.
+- **Inicia sesión con Google, GitHub o SSO.** Añade los ajustes del proveedor de [Inicio de sesión único (SSO)](/es/self-hosting/sso).
+- **Activa la búsqueda de empleo y la IA.** Conecta servicios compartidos de Firecrawl e IA, o deja que los usuarios guarden sus propias claves de IA. Consulta
+  [Búsqueda de empleo e IA](/es/self-hosting/job-search-and-ai).
+
+<Warning>
+  `APP_URL` debe coincidir exactamente con la dirección en la barra de direcciones del navegador, incluido `https://`. Si no coincide, las
+  redirecciones de inicio de sesión van al sitio equivocado y las cookies de sesión no se mantienen.
+</Warning>
+
+## Actualizar tu instancia
+
+La plantilla ejecuta la imagen `latest`, que sigue la versión más nueva de Agent4Jobs Resume. Hostinger no actualiza un
+proyecto después de desplegarlo, así que obtener una versión nueva depende de ti:
+
+<Steps>
+  <Step title="Haz primero una copia de seguridad">
+    Haz una copia de seguridad de la base de datos y las subidas antes de cada actualización. Consulta [Haz una copia de seguridad de tus datos](#haz-una-copia-de-seguridad-de-tus-datos).
+  </Step>
+  <Step title="Obtén la imagen nueva y recrea la app">
+    Vuelve a desplegar el proyecto desde Docker Manager, o por SSH ejecuta esto en la carpeta del proyecto:
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    ```
+
+    La versión nueva aplica sus migraciones de base de datos al iniciar.
+
+  </Step>
+</Steps>
+
+¿Actualizas desde v5? Lee primero [Migrar desde v5](/es/self-hosting/upgrading-to-v6).
+
+## Haz una copia de seguridad de tus datos
+
+Los planes VPS de Hostinger incluyen copias de seguridad semanales de todo el servidor. Para copias que puedas restaurar por sí solas, o en
+otro host, vuelca la base de datos y copia las subidas como se describe en [Haz una copia de seguridad de tus
+datos](/es/self-hosting/docker#haz-una-copia-de-seguridad-de-tus-datos). Guarda también una copia de los secretos generados: sin el mismo
+`AUTH_SECRET`, una instancia restaurada cierra la sesión de todos.
+
+## Solución de problemas
+
+Comprueba el registro del contenedor de la app en Docker Manager, o ejecuta `docker compose logs` en la carpeta del proyecto. La mayoría de los problemas,
+como bucles de inicio de sesión o correos faltantes, están cubiertos en la [solución de problemas de la guía de
+Docker](/es/self-hosting/docker#solucion-de-problemas). `GET /api/health` en tu dirección informa si la app puede
+alcanzar su base de datos y almacenamiento; consulta [Comprobar el endpoint de estado](/es/self-hosting/docker#comprobar-el-endpoint-de-estado).
+
+Para problemas con el propio VPS o la plantilla, contacta con el soporte de Hostinger.
+
+## Páginas relacionadas
+
+- [Autoalojamiento con Docker](/es/self-hosting/docker): la misma configuración, hecha a mano.
+- [Variables de entorno](/es/self-hosting/environment-variables): cada ajuste, con valores predeterminados.
+- [Inicio de sesión único (SSO)](/es/self-hosting/sso): inicio de sesión con Google, GitHub y OpenID Connect.
+- [Búsqueda de empleo e IA](/es/self-hosting/job-search-and-ai): Firecrawl, SearXNG y proveedores de IA compartidos o personales.

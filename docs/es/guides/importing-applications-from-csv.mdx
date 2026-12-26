@@ -1,0 +1,163 @@
+---
+title: "Importar candidaturas desde CSV"
+description: "Mueve candidaturas desde una hoja de cálculo a Agent4Jobs Resume con la importación CSV, revisa cómo se emparejan las columnas y exporta tus candidaturas de vuelta a CSV."
+---
+
+Importa archivos CSV en la app web o móvil nativa. Para exportar tu lista de candidaturas a CSV, usa la app web.
+
+Si has estado siguiendo tu búsqueda de empleo en una hoja de cálculo, puedes traerla a **Candidaturas** de una vez. Guarda la hoja como CSV, pégala o súbela, revisa cómo se emparejaron las columnas e importa. También puedes exportar tus candidaturas a CSV en cualquier momento.
+
+## Importar candidaturas
+
+<Steps>
+  <Step title="Abre Importar desde CSV">
+    En **Candidaturas**, selecciona **Más** junto a **Guardar trabajo** y luego **Importar CSV…**. Si aún no tienes candidaturas,
+    selecciona **Importar desde CSV** en la página vacía. En la app nativa, selecciona **Importar desde CSV** (el icono de subida de archivo)
+    en el encabezado de Candidaturas; está disponible en Lista, Tablero, Calendario y Estadísticas.
+  </Step>
+  <Step title="Agrega tus filas">
+    Selecciona **Subir .csv** para elegir un archivo, o pega filas en **Datos CSV**. La primera fila debe ser los encabezados de columna.
+    Selecciona **Usar ejemplo** para ver un ejemplo.
+  </Step>
+  <Step title="Revisa los emparejamientos de columnas">
+    Bajo **Columnas**, cada encabezado de tu archivo apunta al campo al que va. Agent4Jobs Resume empareja encabezados comunes
+    automáticamente. Cambia cualquier emparejamiento con su menú, o elige **Dejar fuera** para omitir una columna. Una vez cargadas las filas, los emparejamientos de columnas y el resumen de importación aparecen antes del editor compacto **Datos CSV** en ambas apps.
+  </Step>
+  <Step title="Revisa el resumen">
+    El resumen dice cuántas candidaturas están listas para importar y cuántas filas o contactos se omitirán. Los valores no válidos de
+    etapa, fecha de candidatura, fecha de etapa o fuente de anuncio se enumeran por fila; corrígelos o elige Dejar fuera para
+    esa columna antes de importar.
+  </Step>
+  <Step title="Importa">Selecciona **Importar *n* candidaturas**. Se agregan a tus Candidaturas de inmediato.</Step>
+</Steps>
+
+<Frame caption="Revisa la asignación de columnas antes de importar">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-review.png"
+    alt="Revisión CSV con emparejamientos Empresa, Puesto, Etapa, Carril y Categoría de carril encima del editor de datos CSV"
+  />
+</Frame>
+
+<Frame caption="Revisa el resumen de listas antes de importar">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-ready.png"
+    alt="Revisión CSV con dos candidaturas ficticias listas para importar y opciones para las etapas Sesión de emparejamiento y Revisión de portafolio"
+  />
+</Frame>
+
+<Frame caption="Corrige las advertencias CSV antes de importar">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-validation.png"
+    alt="Advertencia de revisión CSV para una fila ficticia con una etapa no admitida y una fecha de etapa no válida"
+  />
+</Frame>
+
+## Preparar tu hoja de cálculo
+
+Cada fila se convierte en una candidatura. Solo **Empresa** y **Puesto** son obligatorios; las filas a las que les falte cualquiera se omiten. Selecciona **Descargarlas** en el resumen para obtener las filas omitidas como archivo CSV, corregirlas e importarlas de nuevo.
+
+Estos son los campos a los que puedes emparejar columnas, con los encabezados que se emparejan automáticamente (las mayúsculas y los espacios adicionales no importan):
+
+| Campo                                                                                       | Encabezados emparejados automáticamente                                         | Notas                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Empresa**                                                                                 | Company, Employer, Organization                                        | Obligatorio.                                                                                                                                                                                                                                                                                                                                                     |
+| **Puesto**                                                                                    | Role, Title, Position, Job Title                                       | Obligatorio.                                                                                                                                                                                                                                                                                                                                                     |
+| **Etapa**                                                                                   | Stage, Status                                                          | Una de `saved`, `applied`, `screening`, `interview`, `offer` o `closed`. También se leen nombres de otros rastreadores: Wishlist como Guardado, Phone Screen como Selección, Interviewing como Entrevista; Rejected, Ghosted y Withdrawn como Cerrado con ese resultado. Otros valores no vacíos bloquean la importación hasta corregirse o dejarse fuera. Las filas sin etapa se importan como **Guardado**. |
+| **Resultado**                                                                                 | Closed Reason                                                          | Para una candidatura cerrada: `accepted`, `not-selected`, `withdrew`, `accepted-other` o `no-response`. Se ignora para otras etapas.                                                                                                                                                                                                                                |
+| **Fecha de candidatura**                                                                        | Applied Date, Application Date, Date Applied, Applied On               | La fecha en que enviaste la candidatura: `YYYY-MM-DD`, `10/15/2026`, `15/10/2026` o `15.10.2026` (las fechas con barra de una columna son día primero cuando una de ellas solo puede serlo). Se conserva por separado de su fecha de etapa actual. Las fechas no válidas bloquean la importación.                                                                                                                     |
+| **Fecha de etapa**                                                                              | Stage Date, Stage Entered At                                           | La fecha en que la candidatura entró en su etapa actual, en los mismos formatos. No puede ser anterior a la Fecha de candidatura. En blanco significa desconocida; para Postulado, una Fecha de candidatura proporcionada también fecha esa etapa. Las fechas desconocidas no inician un reloj de espera ni un recordatorio de sin respuesta.                                                                                        |
+| **Lugar**                                                                                | Location                                                               |                                                                                                                                                                                                                                                                                                                                                               |
+| **Salario**                                                                                  | Salary, Salary Range, Compensation                                     |                                                                                                                                                                                                                                                                                                                                                               |
+| **Fuente**                                                                                  | Source                                                                 | Se muestra en el gráfico de fuentes de Estadísticas.                                                                                                                                                                                                                                                                                                                          |
+| **Enlace**                                                                                    | URL, Link, Job URL, Job Posting                                        | La dirección del anuncio de empleo.                                                                                                                                                                                                                                                                                                                                    |
+| **Notas**                                                                                   | Notes, Note                                                            |                                                                                                                                                                                                                                                                                                                                                               |
+| **Etiquetas**                                                                                    | Tags                                                                   | Separa las etiquetas con comas, puntos y comas o barras verticales, como `remote;unity`.                                                                                                                                                                                                                                                                               |
+| **Nombre de contacto**, **Rol de contacto**, **Etiqueta de contacto**, **Correo de contacto**, **Teléfono de contacto** | Contact Name, Contact Role, Contact Type, Contact Email, Contact Phone | Un contacto por fila.                                                                                                                                                                                                                                                                                                                                          |
+| **Archivado (lo cierra)**                                                                    | Archived                                                               | Para archivos exportados de versiones más antiguas: `true` importa la candidatura como cerrada.                                                                                                                                                                                                                                                                             |
+
+Un contacto necesita un nombre, y su correo debe ser una dirección válida. Si no, el resumen lo cuenta como omitido y la candidatura se importa sin él.
+
+Aquí hay un ejemplo pequeño:
+
+```csv
+Company,Role,Stage,Application Date,Stage Date,Location,Source,Tags,Contact Name,Contact Email
+Orchard Lane Games,Gameplay Programmer,applied,2026-09-02,2026-09-02,Remote,LinkedIn,remote;unity,Nadia Brooks,nadia@orchardlane.example
+Silverpine Interactive,AI Programmer,screening,2026-08-24,2026-08-28,Stockholm,Referral,ai,,
+```
+
+Una etapa importada sin fecha aparece como **Importado · _etapa_** y **No registrado** en Actividad en web y móvil. Una Fecha de candidatura conocida permanece en el historial como **Postulado**. Edita la entrada importada cuando conozcas su fecha real; Estadísticas usa entonces esa fecha para el tiempo de respuesta.
+
+<Frame caption="La fecha de envío se conserva mientras la fecha de Oferta permanece desconocida">
+  <img
+    src="/images/guides/career/imported-unknown-stage-date.png"
+    alt="Actividad para una candidatura ficticia mostrando Importado · Oferta con No registrado, y Movido a Postulado el 30 de sep"
+  />
+</Frame>
+
+## Importar archivos grandes
+
+Se importan hasta 500 candidaturas a la vez. Si tu archivo tiene más, el resumen dice cuántas quedaron fuera. Divide el archivo e importa el resto por separado.
+
+<Tip>
+  Después de importar, usa las casillas de la vista Lista para etiquetar, mover o cerrar muchas candidaturas a la vez. Consulta [Seguir
+  candidaturas](/es/guides/tracking-job-applications#actuar-sobre-varias-candidaturas-a-la-vez).
+</Tip>
+
+## Exportar candidaturas a CSV
+
+Abre la app web para estos controles de exportación.
+
+<Steps>
+  <Step title="Abre Exportar a CSV">Selecciona **Más** y luego **Exportar CSV…**.</Step>
+  <Step title="Elige qué exportar">
+    Bajo **Candidaturas para exportar**, elige **Filtros actuales** para exportar candidaturas que coinciden con tu búsqueda y tu ajuste **Mostrar
+    cerradas**. Las candidaturas cerradas se incluyen solo cuando **Mostrar candidaturas cerradas** está activado. Elige **Todas las
+    candidaturas (incluidas las cerradas)** para incluir cada candidatura independientemente de esos ajustes.
+  </Step>
+  <Step title="Limita por fecha, si quieres">
+    Ajusta **Fecha de candidatura desde** y **Fecha de candidatura hasta** para exportar solo candidaturas de ese periodo. Déjalos
+    vacíos para incluir cada fecha. Las candidaturas con fechas de envío desconocidas se incluyen solo cuando ambos límites de fecha están
+    vacíos.
+  </Step>
+  <Step title="Descarga">Revisa el recuento de candidaturas para exportar y luego selecciona **Descargar CSV**.</Step>
+</Steps>
+
+<Frame caption="Elige qué filas de candidaturas exportar">
+  <img
+    src="/images/guides/importing-applications-from-csv/export-applications-sheet.webp"
+    alt="Diálogo Exportar candidaturas con opciones de filtro y rango de fechas y una acción de exportar"
+  />
+</Frame>
+
+El archivo se llama `applications-YYYY-MM-DD.csv` y se abre en cualquier app de hoja de cálculo. Tiene estas columnas: Company, Role, Stage, Lane, Lane Category, Lane Closed Reason, Stage Date, Application Date, Location, Salary, Source, URL, Job Description, Posting Source, Tags, Contacts, Notes, Closed Reason, Stage History, Timeline, Created At y Updated At.
+
+Los valores desconocidos de **Stage Date** y **Application Date** permanecen en blanco en las exportaciones; el historial de etapas etiqueta las fechas desconocidas como **fecha no registrada**.
+
+**Job Description** contiene el texto del anuncio guardado. **Posting Source** contiene sus metadatos de fuente como JSON, como cómo y cuándo se recuperó y si se recortó, cuando está disponible. La exportación también incluye tus contactos, notas y cronología, así que trata el archivo descargado como datos privados de candidatura y revísalo antes de compartirlo.
+
+**Stage** es siempre una de las etapas estándar, para que otras hojas de cálculo y versiones más antiguas puedan leerla. **Lane** es el nombre de tu propia etapa, **Lane Category** como qué cuenta, y **Lane Closed Reason** su resultado predefinido, si lo hay.
+
+Puedes importar un archivo exportado de nuevo; la mayoría de las columnas se emparejan automáticamente. Cuando un archivo nombra etapas (una columna **Lane**), la lista **Etapas** pregunta a dónde va cada una: una de tus etapas que cuenta igual, o **Agregar «_nombre_» como etapa nueva**. Los nombres coincidentes se sugieren, pero nada se importa hasta que cada etapa tiene una elección, para que ninguna candidatura caiga en silencio en la etapa equivocada. Una etapa que contradice el valor **Stage** de la fila se enumera como no válida. En un servidor sin etapas personalizadas, los nombres no se conservan y las filas se importan con su etapa estándar. Para descargar todo lo de tu cuenta, incluidos documentos, consulta [Exportar tus datos](/es/guides/exporting-your-data).
+
+## Solución de problemas
+
+<AccordionGroup>
+  <Accordion title="Algunas filas se omitieron">
+    Cada fila necesita una empresa y un puesto. Comprueba que esas columnas están emparejadas bajo **Columnas** y luego completa los
+    valores que faltan. **Descargarlas** te da las filas omitidas.
+  </Accordion>
+  <Accordion title="Una columna no se reconoció">
+    Elige el campo correcto en el menú de la columna bajo **Columnas**, o cambia el nombre del encabezado en tu archivo a uno de la
+    tabla de arriba.
+  </Accordion>
+  <Accordion title="Una etapa o fecha no se importó">
+    Usa uno de los valores de etapa enumerados arriba y una fecha en uno de los formatos de arriba, como `2026-09-02`. El error
+    nombra la fila para corregir. Puedes elegir **Dejar fuera** para una columna cuando intencionalmente quieres su valor predeterminado en su lugar.
+  </Accordion>
+  <Accordion title="Las etiquetas no se dividieron correctamente">
+    Separa las etiquetas con comas, puntos y comas o barras verticales. Si usas comas, pon toda la celda entre comillas dobles, como
+    `"remote,unity"`, para que las comas no se lean como columnas nuevas.
+  </Accordion>
+</AccordionGroup>
+
+Los clientes MCP también pueden importar candidaturas. Consulta [Gestionar candidaturas con MCP](/es/guides/managing-applications-with-mcp).

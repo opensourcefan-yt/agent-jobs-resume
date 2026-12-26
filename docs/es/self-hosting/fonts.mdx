@@ -1,0 +1,221 @@
+---
+title: "Autoalojar fuentes de currículum"
+description: "Sirve las fuentes de currículum desde tu propio espejo en vistas previas, exportaciones y páginas públicas."
+---
+
+Establece `FONT_MIRROR_URL` para servir todas las fuentes del catálogo desde tu propio host estático. Los clientes web y móviles actuales,
+los PDF generados por el servidor, las vistas previas del selector de fuentes, el HTML público de currículum y las tarjetas de vista previa social usan el mismo espejo.
+El despliegue predeterminado sigue usando los hosts de fuentes originales.
+
+El espejo es un directorio de archivos preparados. El renderizado nunca descarga un archivo faltante de Google o jsDelivr.
+La exportación PDF informa de fuentes faltantes; las etiquetas del selector de fuentes y el HTML público pueden recurrir a fuentes del sistema cuando los archivos
+no pueden cargarse. Los contenedores de fuentes del catálogo se comprueban en busca de tablas requeridas, desplazamientos válidos y sumas de comprobación de tablas antes de almacenarse en caché. Esto rechaza
+archivos truncados y alternativas HTML devueltas con HTTP 200; no certifica cada tabla OpenType ni glifo.
+La tipografía del currículum guardado no cambia.
+
+## Preparar los archivos
+
+Usa una copia del código fuente que coincida con la versión desplegada (Node 26 y su pnpm fijado). Inspecciona el catálogo completo:
+
+```sh
+pnpm fonts:mirror --all --plan
+```
+
+Prepara un directorio nuevo; la herramienta se niega a sobrescribir un directorio existente:
+
+```sh
+pnpm fonts:mirror --all --out data/font-mirror-v1
+```
+
+La herramienta descarga la vista previa, pesos y cursivas de cada familia seleccionada, copia los avisos de licencia originales y
+escribe `manifest.json` con URL de origen, tamaños y sumas de comprobación SHA-256 solo después de que cada descarga tenga éxito. Cuatro
+archivos se descargan concurrentemente; cada archivo tiene un límite de tamaño y tiempo de espera. Prepáralo mientras estés en línea y luego transfiere todo el
+directorio, incluido `licenses/`, al host estático. No se añaden archivos de fuentes a la imagen de la aplicación.
+
+Para una instalación más pequeña o una prueba, selecciona familias e idiomas de currículum:
+
+```sh
+pnpm fonts:mirror --family "Source Sans 3" --family "Computer Modern Bright" \
+  --locale en-US --locale zh-CN --locale ar-SA --out data/font-mirror-v1
+```
+
+Esto incluye las familias seleccionadas y las alternativas de puntuación, símbolos, emoji e idioma solicitado del renderizador. Un subconjunto no restringe el selector de fuentes: elegir otra familia, importar un currículum existente
+o añadir otro sistema de escritura puede requerir archivos adicionales. Usa `--all` para el catálogo completo. Incluye todas las
+familias usadas por tus currículums y cartas, y repite la preparación tras cambios del catálogo en una actualización.
+
+Si no se puede localizar el aviso de licencia original de una fuente, la preparación se detiene. Obtén el aviso de esa fuente de su
+proyecto ascendente y ponlo en un directorio como `<family>.txt`, luego pasa `--licenses <directory>`. Ninguna licencia se
+infiere ni sustituye. Un directorio de preparación fallido está incompleto; usa un directorio nuevo para el siguiente intento.
+
+El host y la ruta de origen forman la ruta del espejo, por ejemplo:
+
+```text
+font-mirror-v1/
+├── fonts.gstatic.com/s/roboto/v51/…ttf
+├── cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+├── licenses/
+└── manifest.json
+```
+
+Mantén los nombres de archivo y las mayúsculas del directorio sin cambios. Sirve los bytes directamente, sin autenticación ni redirecciones.
+
+## Configurar la instancia
+
+```dotenv
+FONT_MIRROR_URL=https://fonts.example.com/resume
+```
+
+Esta dirección debe ser alcanzable desde **tanto** navegadores/dispositivos como el servidor de la app. Un nombre de servicio Docker como
+`http://fonts` no es alcanzable desde el navegador de un visitante. Usa HTTPS cuando la aplicación usa HTTPS, y sirve el
+espejo con CORS permitiendo lecturas de fuentes desde la aplicación, dominios públicos/personalizados de currículum y vistas previas en sandbox.
+Como las fuentes son activos públicos, `Access-Control-Allow-Origin: *` es adecuado cuando no se requieren credenciales.
+El ajuste acepta una URL HTTP(S) absoluta con una ruta opcional, sin credenciales, consulta ni fragmento.
+
+Para Docker, añade la variable al entorno de la app y reinicia/recrea el contenedor de la app. No se necesita recompilación del frontend.
+Como un ejemplo de desarrollo local, expón un contenedor nginx estático en el puerto 8080 con la carpeta preparada
+montada de solo lectura en `/usr/share/nginx/html`. Usa una configuración como:
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    location / {
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+}
+```
+
+Establece `FONT_MIRROR_URL` en la dirección externamente alcanzable de ese servidor, por ejemplo
+`http://192.168.1.20:8080` en una red de desarrollo HTTP local de confianza. Para producción, sirve el mismo directorio
+mediante tu host estático HTTPS. En Vercel, establece la variable de entorno del backend y vuelve a desplegar; el espejo permanece
+en el host estático externo.
+
+`FONT_MIRROR_URL` tiene precedencia sobre el heredado `WEB_FONT_BASE_URL`. Elimínalo y reinicia para volver al
+comportamiento de fuentes anterior. La configuración llega a los clientes actuales mediante el endpoint público de banderas; no contiene
+credenciales. Recarga los clientes web tras cambiarlo. La app nativa muestra PDF que renderiza el servidor, así que el
+ajuste del servidor cubre sus vistas previas y exportaciones. Las versiones móviles instaladas anteriormente no entienden este
+ajuste y deben actualizarse.
+
+Al sustituir bytes de fuentes, publica una ruta de espejo versionada (por ejemplo `/resume/v2`) y actualiza el ajuste.
+Las cachés de fuentes se clavean por la URL resuelta; sobrescribir un archivo en la misma URL no invalida los clientes en ejecución.
+Mantén disponible la ruta de espejo anterior durante el despliegue para clientes que aún usen la configuración anterior.
+
+## Verificar la entrega
+
+Empieza con cachés de fuentes/navegador borradas. Bloquea solicitudes a `fonts.gstatic.com`, `fonts.gstatic.cn` y
+`cdn.jsdelivr.net`, luego abre el selector de fuentes, edita un currículum, exporta su PDF y visita su página pública. Comprueba las
+solicitudes **intentadas**, incluidos los fallos; solo tu espejo configurado debería recibir solicitudes de fuentes. Incluye
+negrita, cursivas, los idiomas del currículum, flechas y símbolos. Prueba también una carta y un cliente móvil.
+
+Elimina temporalmente un archivo espejado requerido: la generación PDF debería informar de un error de fuente, sin reintento a un
+host de fuentes original. Vuelve a poner el archivo y reinténtalo. Las obtenciones de fuentes del espejo rechazan redirecciones; la CSP de fuentes del HTML público
+restringe las cargas de fuentes a los orígenes de la aplicación y el espejo. Las imágenes y los servicios opcionales de IA tienen su propio
+comportamiento de red: este ajuste controla las fuentes del catálogo, no cada recurso externo en un currículum.
+
+## Espejo heredado de servidor Computer Modern
+
+Establece `WEB_FONT_BASE_URL` cuando quieras que el servidor Node.js obtenga archivos de fuentes Computer Modern de un
+espejo que controlas. Necesitas una instancia de Agent4Jobs Resume en ejecución y un servidor HTTP(S) que pueda servir archivos estáticos.
+
+<Warning>
+  Este ajuste no hace la carga de fuentes sin conexión ni libre de Google. Solo cubre cinco familias Computer Modern en
+  PDF generados por el servidor. Las demás familias del catálogo, incluidas las fuentes alternativas Noto, mantienen sus URL de Google. El renderizado PDF del navegador
+  y las vistas previas del selector de fuentes mantienen todas sus URL originales, incluso para fuentes Computer Modern.
+</Warning>
+
+### 1. Preparar el espejo
+
+Copia el directorio `font/` del código fuente `bitmaks/cm-web-fonts` usado por el
+`packages/fonts/src/webfontlist.json` de tu versión a tu servidor de archivos estáticos. Mantén los nombres de directorio, nombres de archivo y mayúsculas:
+
+```text
+cm/
+└── font/
+    ├── Bright/
+    ├── Concrete/
+    ├── Sans/
+    ├── Serif/
+    └── Typewriter/
+```
+
+Estos directorios proporcionan Computer Modern Bright, Concrete, Sans, Serif y Typewriter. Espeja cada archivo de
+peso y cursiva referenciado, no solo la fuente de vista previa. La app no incluye estos archivos ni puebla tu espejo.
+Mantén los avisos de licencia ascendentes con tu espejo.
+
+Por ejemplo, con una URL base de `https://fonts.example.com/cm`, esta URL original:
+
+```text
+https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+```
+
+se convierte en:
+
+```text
+https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Usa una URL HTTP(S) absoluta sin cadena de consulta ni fragmento. Se eliminan los espacios circundantes y las barras finales. No incluyas
+el segmento `font/` en la URL base: el resolvedor lo añade. Usa una dirección alcanzable desde el servidor de la app; dentro de
+Docker, `localhost` se refiere al propio contenedor de la app. El espejo debe servir bytes de fuentes sin una página de inicio de sesión.
+
+### 2. Configurar el despliegue
+
+```dotenv
+WEB_FONT_BASE_URL="https://fonts.example.com/cm"
+```
+
+| Despliegue | Dónde establecerlo | Aplicar el cambio |
+| --- | --- | --- |
+| Docker Compose | El archivo `.env` de la app, cargado mediante `env_file`. | Ejecuta `docker compose up -d` para recrear el contenedor de la app. No se necesita recompilación de imagen. |
+| Kubernetes | El Secret o ConfigMap de entorno de la app. | Reinicia el despliegue de la app para que los pods nuevos lo lean. |
+| Copia del código fuente | `.env` raíz para el servidor de producción, o `.env.local` para `pnpm dev`. | Reinicia el servidor o el comando de desarrollo. |
+| Vercel | Las variables de entorno del proyecto para el entorno de despliegue previsto. | Vuelve a desplegar el backend. |
+
+El servidor valida la URL al iniciar. Un valor no establecido o vacío conserva las URL originales. Elimina la variable
+y reinicia o vuelve a desplegar para volver a la CDN predeterminada.
+
+Establece este valor antes de iniciar el servidor. La entrada PDF del servidor lo proporciona al cargador de fuentes; el catálogo compartido de fuentes
+no lee variables de entorno. Este ajuste no se expone a la app de navegador Vite; recompilar la
+app web no activa el espejado en el navegador.
+El despliegue de Cloudflare Workers no está cubierto por esta configuración de servidor Node.js.
+
+### 3. Comprobar la entrega
+
+Desde la red del servidor de la app, solicita un archivo espejado:
+
+```bash
+curl --fail --output /dev/null https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Luego genera un PDF mediante el servidor para un currículum que use Computer Modern Bright. Comprueba los registros de acceso del espejo
+en busca de solicitudes a `font/Bright/`. Repite con cualquier otra familia Computer Modern que uses. Un archivo de peso o cursiva faltante
+puede hacer fallar el renderizado PDF; el espejo no se reintenta contra la CDN original.
+
+Las obtenciones de fuentes de servidor a servidor no requieren encabezados CORS. Si otra aplicación de navegador también usa tu espejo,
+configura ese host para permitir su origen y servir el tipo de contenido de fuente apropiado. Los encabezados CORS por sí solos no
+activan este ajuste en la app de navegador de Agent4Jobs Resume.
+
+Las solicitudes externas a Google aún pueden ocurrir para fuentes alternativas de puntuación, símbolos, emoji o idioma, incluso cuando las
+fuentes de encabezado y cuerpo elegidas son Computer Modern. Las solicitudes de red del navegador a los hosts de fuentes originales son
+también esperadas con la implementación actual.
+
+## Páginas relacionadas
+
+- [Variables de entorno](/es/self-hosting/environment-variables#espejo-de-fuentes): el valor predeterminado del ajuste y las restricciones de URL.
+- [Autoalojamiento con Docker](/es/self-hosting/docker): configura el contenedor de la aplicación.
+- [Personalizar la tipografía](/es/guides/customizing-typography): elige fuentes de encabezado y cuerpo.
+
+## Prueba de humo de la copia del código fuente
+
+Con el subconjunto multilingüe de ejemplo preparado y servido, ejecuta la prueba de navegador dedicada contra la base de datos local
+desechable. Comprueba las banderas reales de ejecución, la descarga PDF del navegador, la exportación PDF del servidor y el HTML público mientras
+bloquea solicitudes del navegador a los hosts de fuentes originales. Requiere Chromium, `pdftotext` de Poppler y PostgreSQL
+local, como se describe en [Configuración de desarrollo](/es/contributing/development):
+
+```sh
+FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts
+```
+
+Esta prueba de operador se omite cuando `FONT_MIRROR_URL` no está establecido. Las pruebas unitarias cubren la resolución predeterminada y espejada,
+la entrega entre worker/hilo principal, el cambio nativo del servidor, la configuración sin conexión, las fuentes faltantes y las redirecciones rechazadas.

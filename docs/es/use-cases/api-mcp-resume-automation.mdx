@@ -1,0 +1,58 @@
+---
+title: "Automatización de currículums con API y MCP"
+description: "Automatiza currículums, cartas de presentación y candidaturas en Agent4Jobs Resume con claves API, endpoints OpenAPI, Patch API y servidor MCP."
+---
+
+Agent4Jobs Resume tiene una API autenticada y un servidor MCP, así que scripts, integraciones y clientes de IA como Claude o Cursor pueden trabajar con tus documentos y candidaturas. Ambos usan los mismos datos de cuenta que ves en la aplicación.
+
+## Qué puedes automatizar
+
+Mediante la API y el servidor MCP, un cliente que actúa como tú puede:
+
+- **Currículums:** enumerar, leer, crear, importar, duplicar, aplicar parches, bloquear, eliminar, descargar como PDF y leer estadísticas de compartido.
+- **Cartas de presentación:** enumerar, leer, crear, actualizar, duplicar, exportar, importar y eliminar.
+- **Candidaturas:** crear y actualizar candidaturas, moverlas entre fases, añadir notas y entrevistas, modificar el historial de actividad, adjuntar los documentos enviados, actualizar o eliminar en bloque e importar filas desde una hoja de cálculo.
+- **Acciones dirigidas al empleo:** rellenar una candidatura desde una oferta, evaluar un currículum frente a ella, crear una copia adaptada del currículum y redactar un mensaje como un seguimiento.
+
+Las acciones dirigidas al empleo usan tu proveedor de IA, conectado en **Configuración → IA**.
+
+## ¿API o MCP?
+
+Usa la **API** para scripts, servicios e integraciones que escribes tú. Está descrita por una especificación OpenAPI y admite peticiones grandes.
+
+Usa el **servidor MCP** cuando quieres que un cliente de IA que habla Model Context Protocol lea y modifique los currículums mediante herramientas listas para usar. La dirección que pegar en el cliente se muestra bajo **Servidor MCP** en **Configuración → Desarrollador**.
+
+Para modificaciones puntuales del currículum, prefiere la Patch API (operaciones JSON Patch) a la sustitución del currículum entero. Cambia solo los campos nombrados, así que es menos probable sobrescribir algo por error.
+
+## Autenticación
+
+Crea una clave API en **Configuración → Desarrollador → Claves API**. Las claves actúan como tú con el acceso elegido. Las claves nuevas empiezan en **Solo lectura**; elige **Lectura, escritura y eliminación** solo cuando el flujo deba cambiar datos. Elige caducidad **30 días**, **90 días** o **Nunca**, la clave se muestra una vez y puedes revocarla en cualquier momento. Los clientes MCP que admiten OAuth pueden acceder sin clave.
+
+Si haces self-hosting, sustituye `https://agent4jobs.vercel.app` por la dirección de tu instancia en cada ejemplo de API y MCP.
+
+<Info>
+  Las modificaciones automatizadas son modificaciones reales en tu cuenta. Prueba un flujo nuevo primero en un duplicado de un currículum y usa el Historial en el editor para volver atrás si algo sale mal.
+</Info>
+
+## Cuándo no usar la automatización
+
+Para modificar un currículum a mano, elegir una plantilla o comprobar el diseño, el editor es más rápido. La automatización compensa cuando repites la misma modificación en muchos documentos, mantienes las candidaturas sincronizadas con otra herramienta o quieres que un cliente de IA escriba por ti.
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Usa la API" icon="code" href="/es/guides/using-the-api">
+    Crea una clave y haz la primera petición.
+  </Card>
+  <Card title="Usa la Patch API" icon="pen-to-square" href="/es/guides/using-the-patch-api">
+    Cambia campos específicos del currículum con JSON Patch.
+  </Card>
+  <Card title="Usa el servidor MCP" icon="robot" href="/es/guides/using-the-mcp-server">
+    Conecta Claude, Cursor u otro cliente MCP.
+  </Card>
+  <Card title="Gestiona candidaturas con MCP" icon="briefcase" href="/es/guides/managing-applications-with-mcp">
+    Sigue las candidaturas desde un cliente de IA.
+  </Card>
+</CardGroup>
+
+Para la forma de los datos del currículum, consulta el [esquema JSON Resume](/es/guides/json-resume-schema). Para cargas grandes, consulta [Peticiones RPC grandes](/es/guides/large-rpc-requests).

@@ -1,0 +1,155 @@
+---
+title: "Deshacer cambios e historial de versiones"
+description: "Deshaz ediciones recientes en el editor de Agent4Jobs Resume, guarda versiones con nombre y previsualiza o restaura una versión anterior de un currículum o una carta de presentación."
+---
+
+Agent4Jobs Resume te ofrece dos formas de volver atrás. **Deshacer** revierte tus últimas ediciones mientras el currículum está abierto. **Historial**
+guarda versiones del documento en el servidor, para que puedas ver el currículum de ayer, o el que enviaste a una
+empresa, y recuperarlo.
+
+## Deshacer y rehacer
+
+En el editor del currículum, deshacer retrocede por tus cambios: escribir, añadir o eliminar entradas, mover secciones,
+cambios de plantilla y diseño, estilos personalizados y ediciones que aceptas del Asistente.
+
+| Acción | Mac                                        | Windows y Linux                                                             |
+| ------ | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Deshacer   | <kbd>⌘</kbd> <kbd>Z</kbd>                  | <kbd>Ctrl</kbd> <kbd>Z</kbd>                                                  |
+| Rehacer   | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> o <kbd>Ctrl</kbd> <kbd>Y</kbd> |
+
+Estos atajos deshacen cambios de todo el currículum cuando el cursor no está en un campo de texto. Dentro de un campo, deshacen lo que escribiste
+en ese campo. Haz clic fuera del campo primero para deshacer un cambio como el cambio de plantilla.
+
+Los botones **Deshacer** y **Rehacer** (flechas curvas) de la barra del editor siempre recorren el historial de todo el currículum, incluso
+mientras escribes en un campo, donde los atajos deshacen lo escrito en ese campo. En la aplicación móvil están en la
+barra superior de cada pestaña. Se atenúan cuando no hay nada que deshacer o rehacer.
+
+Muchas acciones también muestran un mensaje con un botón **Deshacer** justo después de realizarlas, por ejemplo al eliminar una entrada,
+cambiar de plantilla, **Ajustar a una página** o **Restablecer valores predeterminados de diseño**. Ese botón revierte solo esa acción.
+Si has editado algo desde entonces, no deshace tu edición más reciente: una entrada o sección eliminada, o una sección vaciada,
+vuelve a donde estaba, y para otras acciones el mensaje te indica que uses Deshacer para retroceder por tus cambios.
+
+Cómo se comporta deshacer:
+
+- **Lo escrito se agrupa en un paso.** Las ediciones en el mismo campo con menos de un segundo de diferencia se deshacen juntas, así que un deshacer
+  elimina una frase en lugar de una letra.
+- **Se conservan hasta 200 pasos.**
+- **Deshacer dura mientras el currículum está abierto.** Recargar la página o abrir el currículum de nuevo inicia un historial de deshacer nuevo.
+  Lo mismo ocurre al restaurar una versión, o cuando llega un cambio desde otro lugar, como otra pestaña o un cliente de API.
+
+El editor de cartas de presentación también tiene **Deshacer** y **Rehacer** en su barra del editor. Estos restauran cambios de toda la carta; los atajos dentro de un campo de texto deshacen lo escrito en ese campo.
+
+Una sugerencia de **Mejorar** aceptada es un paso independiente. Deshacer y Rehacer restauran sus referencias de solicitud junto con su texto,
+incluida una sugerencia aceptada cuyo texto no ha cambiado. Las fuentes anteriores de importación o de borrador de carta permanecen adjuntas.
+Estas acciones no envían otra solicitud de IA; el uso semanal sigue incluyendo el intento original.
+
+<Tip>
+  Los cambios que no pudieron guardarse, por ejemplo porque te quedaste sin conexión o cerraste la pestaña, se conservan en tu dispositivo. La
+  próxima vez que abras el currículum, volverán y se guardarán, y el editor te indicará que los restauró.
+</Tip>
+
+## Abrir el Historial
+
+En una ventana de ancho de escritorio, selecciona el icono de **Historial** (un reloj) en la barra del editor, junto al icono del Asistente.
+El Historial ocupa el lugar del panel actual, manteniendo el documento visible. En una ventana más estrecha o en un teléfono, selecciona el
+nombre del currículum en la parte superior izquierda para abrir el menú del documento y luego **Historial**.
+
+<Frame caption="El Historial ocupa el lugar del panel actual">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-tab.webp"
+    alt="Panel de Historial con sesiones de edición, la versión con nombre Antes de reescribir el resumen y versiones enviadas junto al currículum de Alex Morgan"
+  />
+</Frame>
+
+Cada versión muestra un título, cuándo se guardó (por ejemplo, "Hoy 14:02", "Ayer 09:15" o una fecha) y cómo se
+guardó. El Historial muestra las 100 versiones más recientes.
+
+## Qué se guarda automáticamente
+
+No necesitas guardar nada para que el Historial funcione. Las versiones se añaden cuando:
+
+| Título en el Historial           | Se guarda cuando                                                                                                                                                                                              | Se conserva                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Creado** / **Importado** | Creas o importas el currículum.                                                                                                                                                                        | Hasta que elimines el currículum |
+| **Sesión de edición**        | Editas. Cada visita al editor conserva una versión con su estado más reciente, actualizada como máximo cada dos minutos.                                                                                        | 90 días                     |
+| **Edición de IA**                | Un cambio llega a través de la API, por ejemplo desde un cliente MCP u otra herramienta de IA conectada a tu cuenta. Las ediciones que aceptas del Asistente en el editor cuentan como parte de tu sesión de edición. | 90 días                     |
+| **Enviado a** _empresa_      | Una candidatura vinculada a este currículum pasa por primera vez a **Enviada**, **Selección**, **Entrevista** u **Oferta**.                                                                                             | Hasta que elimines el currículum |
+| **Antes de restaurar**         | Justo antes de que restaures una versión.                                                                                                                                                                      | Hasta que elimines el currículum |
+| **Versión restaurada**     | Justo después de que restaures una versión.                                                                                                                                                                      | 90 días                     |
+| _Tu nombre_                | Guardas una versión con nombre.                                                                                                                                                                               | Hasta que la elimines         |
+
+Tanto los currículums como las cartas de presentación tienen Historial. Las versiones de una carta funcionan igual; solo aparecen los tipos que se aplican a
+las cartas.
+
+## Guardar una versión con nombre
+
+Pon nombre a una versión antes de un cambio importante, o cuando envíes el currículum a algún lugar, para que sea fácil encontrarla más tarde.
+
+<Steps>
+  <Step title="Abre el Historial">Selecciona el icono de **Historial**, o abre el menú del nombre del documento y elige **Historial**.</Step>
+  <Step title="Escribe un nombre">
+    En **Pon nombre al currículum tal como está ahora**, escribe un nombre corto como "Enviado a Lumen" o "Antes de adaptarlo" (hasta 80
+    caracteres).
+  </Step>
+  <Step title="Guardar">
+    Selecciona **Guardar versión**. La versión aparece en la línea de tiempo con un icono de marcador y el detalle "con nombre".
+  </Step>
+</Steps>
+
+Para cambiar el nombre o eliminar una versión con nombre, apúntala, selecciona **⋯** y luego elige **Cambiar nombre…** o **Eliminar**. Solo las versiones con nombre
+pueden renombrarse o eliminarse; las demás se conservan durante el tiempo que indica la tabla anterior.
+
+## Previsualizar y restaurar una versión
+
+<Steps>
+  <Step title="Selecciona una versión">
+    Selecciona cualquier versión en la línea de tiempo. La página muestra esa versión, en modo de solo lectura, y una barra en la parte superior del Historial dice
+    qué versión estás viendo.
+  </Step>
+  <Step title="Restáurala, o vuelve">
+    Selecciona **Restaurar esta versión** para convertirla en tu currículum actual, o **Volver a ahora** para dejarla. Cerrar el panel
+    también te devuelve a ahora.
+  </Step>
+</Steps>
+
+<Frame caption="Previsualiza una versión con nombre sin restaurarla">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-viewing-a-named-version.webp"
+    alt="Editor del currículum viendo la versión con nombre Antes de reescribir el resumen con controles para restaurar y volver"
+  />
+</Frame>
+
+Restaurar nunca descarta nada. Antes de reemplazar tu currículum, Agent4Jobs Resume guarda el estado actual como
+**Antes de restaurar** y luego añade **Versión restaurada** después. Para deshacer una restauración, restaura **Antes de restaurar**.
+
+Cuando restauras una versión con nombre, ambas entradas llevan su nombre, como **Antes de restaurar “Enviado a Lumen”** y
+**Restaurado “Enviado a Lumen”**, y la confirmación dice qué versión volvió.
+
+<Frame caption="Restaurar guarda primero el estado anterior">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-after-restoring.webp"
+    alt="Línea de tiempo del Historial después de restaurar una versión con nombre, incluidas las entradas Antes de restaurar y Versión restaurada"
+  />
+</Frame>
+
+<Note>
+  Restaurar borra el historial de deshacer del editor, así que <kbd>⌘</kbd> <kbd>Z</kbd> no puede revertirlo. Usa **Antes de restaurar**
+  en su lugar. Un currículum bloqueado no puede restaurarse encima; selecciona primero **Desbloquear edición** en el menú del documento.
+</Note>
+
+Una versión contiene todo el currículum: contenido, diseño, estilos personalizados y notas privadas. La configuración de su enlace público no forma
+parte de ella.
+
+Para importaciones de PDF y Word con IA, el **Historial** también muestra el proveedor original, el modelo y los intentos de solicitud de la versión guardada en la web y en el móvil. Las copias y los puntos de restauración conservan las fuentes asociadas a ese contenido. Las versiones más antiguas sin fuentes registradas muestran que el historial de solicitudes no está disponible; eso no significa que no se usara IA. Restaurar o copiar nunca vuelve a ejecutar el modelo. Las fuentes de las solicitudes permanecen privadas y se incluyen en **Exportar todo**, no en currículums públicos ni en descargas de empleadores.
+
+<Accordion title="Copias de recuperación del navegador">
+  Si guardar un currículum falla, una copia de recuperación puede permanecer en este navegador hasta siete días. Cerrar sesión correctamente o
+  eliminar la cuenta borra estas copias, las instantáneas de contacto guardadas y los borradores de carrera del almacenamiento del navegador. Guarda o exporta el
+  trabajo sin terminar antes de cerrar sesión. Las versiones guardadas en el servidor siguen las reglas de conservación del Historial anteriores.
+</Accordion>
+
+## Guías relacionadas
+
+- [Seguir candidaturas de empleo](/es/guides/tracking-job-applications): las candidaturas conservan la versión exacta que enviaste.
+- [Usar el Asistente](/es/guides/using-the-assistant): las ediciones aceptadas se pueden deshacer como cualquier otro cambio.
+- [Atajos de teclado](/es/guides/keyboard-shortcuts): todos los atajos del editor en un solo lugar.

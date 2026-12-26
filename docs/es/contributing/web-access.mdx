@@ -1,0 +1,64 @@
+---
+title: "Adaptadores de acceso web"
+description: "Contratos compartidos de búsqueda y lectura, propiedad de los proveedores, seguridad y comprobaciones para contribuir."
+---
+
+Candidaturas y el Asistente comparten `searchWeb` y `readPage` en
+`packages/api/src/features/web-access/`. Mantén ahí la recuperación genérica; el análisis de JobPosting y el sufijo de consulta
+`job posting` pertenecen a Candidaturas. Los tres proveedores usan el transporte JSON compartido y limitado con respuestas
+validadas. Selecciona un adaptador mediante el discriminante del proveedor, sin un registro de plugins ni una distribución en
+abanico hacia proveedores de pago.
+
+## Contrato compartido
+
+Ambas funciones reciben una `WebAccessConnection` resuelta por el servidor, el ID de usuario autenticado y una señal de
+interrupción opcional. La búsqueda devuelve URL pública, título y fragmento opcional. La lectura devuelve contenido
+limitado, formato, URL solicitada y resuelta, momento de la recuperación, momento de recuperación del proveedor cuando se proporciona, método,
+truncamiento y completitud. El HTML opcional se queda del lado del servidor para el analizador JobPosting. Recibir contenido ahora no
+prueba que se haya recuperado del origen ahora, y un HTTP 200 no prueba una descripción del empleo completa.
+
+Resuelve la conexión seleccionada por petición o por ejecución del asistente mediante `webAccessService`. Nunca aceptes
+credenciales, ID de usuario, encabezados arbitrarios o URL de proveedor desde las entradas de las herramientas del modelo. Las conexiones
+personales tienen endpoints oficiales fijos; solo la configuración Firecrawl controlada por el operador acepta una URL de servicio
+personalizada.
+
+## Seguridad y comportamiento
+
+El límite compartido posee los límites de frecuencia, la caducidad global, la validación de objetivos públicos y los
+resultados limitados. Preserva las comprobaciones DNS, de direcciones privadas y de redirecciones en el lector integrado. Los lectores
+externos necesitan protecciones equivalentes dentro de sus servicios, porque una comprobación inicial de la URL no puede imponer el
+comportamiento de red de un lector remoto. La cancelación y las URL no seguras se detienen de inmediato. Los fallos de lectura
+externa recuperables pueden usar el lector integrado dentro del mismo presupuesto; la búsqueda nunca pasa en silencio a otro
+proveedor de pago.
+
+El transporte HTTP compartido informa `401`/`403` como fallo de autenticación, `402` como cuota agotada y `429` como límite
+de peticiones temporal. Los cuerpos de error de los proveedores se descartan. Un límite de peticiones no marca las credenciales
+guardadas como no válidas. Los clientes de búsqueda actualizan el estado guardado tras un fallo y ofrecen la reparación de la
+conexión personal en el sitio; la búsqueda proporcionada por el operador nombra en cambio la recuperación por parte del administrador.
+
+Los propietarios compartidos del chat web/nativo actualizan el estado web al completar y al fallar dentro de la cuenta
+solicitante. Los mensajes del Orientador y de los documentos decodifican los fallos registrados de las herramientas web y los resultados de
+fallback del lector integrado; la prosa del modelo no puede crear un aviso de reparación. Un fallo del lector personal
+se mantiene separado de un servicio de búsqueda del operador que funciona. La reparación conserva el borrador no enviado en el compositor.
+
+Rechaza resultados malformados, vacíos y de desafío de acceso. Para Tavily, usa la extracción Markdown completa sin reordenación
+basada en la consulta e inspecciona los fallos por URL incluso cuando el estado HTTP es 200. Para Exa, solicita el texto de la página y
+las comprobaciones de frescura actuales en lugar de `livecrawl`, destacados o resúmenes obsoletos. Mantén pequeñas las respuestas de
+búsqueda y lee una página seleccionada solo cuando se solicite. El contenido remoto es dato no confiable, también en la salida de las
+herramientas del asistente.
+
+Las pruebas de conexión llaman a `probeWebAccess`, que sondea búsqueda y lectura del proveedor de forma independiente sin fallback
+integrado. Las consultas de estado no llaman a los proveedores. Los registros pueden contener proveedor, operación, duración, categoría de
+fallo segura y resultado del fallback; nunca deben contener claves, páginas en bruto ni contenido privado del currículum.
+
+## Comprobaciones para contribuir
+
+Extiende las pruebas HTTP simuladas compartidas basadas en tablas para mapeo, fallos por URL, fallos de
+autenticación/cuota, resultados malformados/vacíos, timeout, límites de respuesta e interrupción. Preserva las pruebas integradas de
+URL/DNS/redirecciones y fallback. Las comprobaciones de integración de credenciales usan `INTEGRATIONS_TEST_DATABASE_URL` con
+esquemas aislados en una base de datos desechable. Ejecuta las comprobaciones de tipos afectadas, el lint no mutante, los límites de paquetes
+y las comprobaciones de compilación de producción/serverless.
+
+Ejecuta por separado la [comprobación de conexión en vivo opcional](/es/self-hosting/job-search-and-ai#comprobacion-de-conexion-en-vivo-opcional)
+para cada proveedor admitido con las credenciales de prueba del mantenedor. Registra qué comprobaciones en vivo han pasado y cuáles no
+estaban disponibles; las comprobaciones simuladas no verifican una cuenta de pago, una cuota ni el despliegue de un servicio remoto.

@@ -1,0 +1,125 @@
+---
+title: "Descargar tu currículum"
+description: "Descarga tu currículum como PDF en un clic, o como Word, OpenDocument, Markdown o JSON desde el menú de descarga. Aprende qué formato usar y cómo imprimir."
+---
+
+Cuando una candidatura pide un archivo, descarga tu currículum desde el editor. Un PDF lleva un clic. Los archivos Word, OpenDocument, Markdown y JSON están un paso más allá, en el menú de descarga.
+
+## Elegir un formato
+
+| Formato                    | Úsalo para                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **PDF** (`.pdf`)          | Postularte a empleos y enviar correos a reclutadores. Se ve exactamente como la página en el editor.                                                                     |
+| **Word** (`.docx`)        | Portales de empleo o reclutadores que piden un documento de Word. La distribución se simplifica, así que no coincidirá exactamente con el PDF.                                          |
+| **OpenDocument** (`.odt`) | LibreOffice, OpenOffice y otros editores de código abierto. La distribución se simplifica, como en Word.                                                                  |
+| **Markdown** (`.md`)      | Texto plano con encabezados, para pegar en formularios de candidatura, notas o herramientas de IA. Consulta [Exportar un currículum a Markdown](/es/guides/exporting-resume-to-markdown). |
+| **JSON** (`.json`)        | Una copia de seguridad completa del currículum que puedes volver a importar a Agent4Jobs Resume más tarde.                                                                         |
+
+Si no estás seguro, elige PDF. Es el formato que esperan la mayoría de los empleadores.
+
+## Descargar un PDF
+
+En la barra del editor, selecciona **Descargar PDF**, o pulsa <kbd>⌘</kbd> <kbd>P</kbd> (<kbd>Ctrl</kbd> <kbd>P</kbd> en Windows y Linux). El botón muestra **Preparando…** mientras se crea el archivo, y luego tu navegador lo guarda.
+
+<Frame caption="Descargar PDF y la flecha para otros formatos">
+  <img
+    src="/images/guides/exporting-your-resume/download-pdf-button.webp"
+    alt="Barra del editor con modos, Deshacer, Rehacer, Historial, Asistente y botón dividido Descargar PDF"
+  />
+</Frame>
+
+El archivo lleva el nombre completo de tu currículum, seguido de la palabra para currículum en el idioma del currículum (Diseño → Página → Idioma), como `David-Kowalski-Resume.pdf` o `David-Kowalski-Lebenslauf.pdf`. Si el currículum aún no tiene nombre, se usa el nombre del documento.
+
+<Note>
+  En el editor, <kbd>⌘</kbd> <kbd>P</kbd> descarga el PDF en lugar de abrir el diálogo de impresión de tu navegador. Para imprimir,
+  usa **Imprimir** en el menú de descarga (consulta [Imprimir tu currículum](#imprimir-tu-curriculum)).
+</Note>
+
+## Descargar otro formato
+
+<Steps>
+  <Step title="Abre el menú de descarga">
+    Selecciona la flecha junto a **Descargar PDF** (**Más formatos de descarga**), o pulsa <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd>). Se abre el menú de descarga.
+
+    La flecha conserva su etiqueta **Más formatos de descarga** también en pantallas más estrechas.
+
+  </Step>
+  <Step title="Elige un formato">
+    Cada opción dice para qué es mejor. Revisa el nombre del archivo antes de seleccionar un formato.
+  </Step>
+  <Step title="Revisa el nombre del archivo">
+    El campo **Nombre del archivo** muestra el nombre que verán los reclutadores. Cámbialo si quieres; la extensión se agrega por ti. Los caracteres que los ordenadores no permiten en los nombres de archivo, como `/` o `:`, se eliminan mientras escribes.
+  </Step>
+  <Step title="Descarga">
+    Selecciona **PDF**, **Word**, **OpenDocument**, **Markdown** o **JSON** para descargar ese formato. Un mensaje confirma el nombre del archivo una vez guardado.
+  </Step>
+</Steps>
+
+Algunas cosas que puedes ver en este menú:
+
+- **Revisión tiene _n_ cosas para revisar. Aun así puedes descargar.** El modo Revisión encontró problemas en tu currículum. Nunca bloquean una descarga; selecciona **Revisar** para verlos primero.
+- **Descargar también la carta de presentación de _empresa_** aparece cuando este currículum pertenece a una candidatura que tiene una carta de presentación. Márcalo para obtener ambos archivos a la vez, en el mismo formato.
+- Si no puede crearse un archivo Word, OpenDocument, Markdown o JSON, un mensaje lo dice. Selecciona **Intentar de nuevo**, o **Descargar PDF en su lugar**.
+
+## Qué contiene cada archivo
+
+Los resaltados de texto y los fondos de código en línea aparecen en la vista previa de la página y en los archivos PDF, Word y OpenDocument.
+JSON conserva su formato original para volver a importarlo. Markdown conserva el texto sin colores de fondo.
+
+- **PDF** conserva tu plantilla, fuentes, colores, distribución y saltos de página. Las secciones y entradas ocultas quedan fuera.
+- **Word** conserva tu contenido, encabezados y listas en un documento editable. Los detalles visuales como columnas, colores e iconos se simplifican, tu foto no se incluye, y el contenido oculto queda fuera. Las entradas siguen tu ajuste **Orden de filas**, pero no las distribuciones ni los acentos de los encabezados; consulta [Cambiar el aspecto de las entradas](/es/guides/changing-how-entries-look).
+- **OpenDocument** conserva tu contenido en un documento editable y simplificado guardado como el estándar abierto `.odt` para LibreOffice, OpenOffice y otros editores de código abierto. Sigue **Orden de filas** sin las distribuciones ni los acentos de los encabezados de entradas. Tu foto no se incluye.
+- **Markdown** conserva encabezados, listas, enlaces, texto en negrita y cursiva. Deja fuera el contenido oculto y todo el diseño visual.
+- **JSON** lo conserva todo: cada sección y entrada, incluidas las ocultas, tus ajustes de diseño y tus notas privadas. Para restaurarlo, selecciona **Importar** en Documentos y elige el archivo. Importar crea un currículum nuevo; no sobrescribe uno.
+
+<Warning>
+  Un archivo JSON incluye tus notas privadas y entradas ocultas. Trátalo como una copia de seguridad para ti, no como un archivo para enviar a
+  empleadores.
+</Warning>
+
+## Imprimir tu currículum
+
+<Steps>
+  <Step title="Abre el menú de descarga">En la barra del editor, selecciona la flecha junto a **Descargar PDF**.</Step>
+  <Step title="Selecciona Imprimir">
+    Selecciona **Imprimir**. Agent4Jobs Resume prepara el mismo PDF que descargarías y abre el diálogo de impresión de tu navegador. Si
+    tu navegador lo bloquea, el PDF se abre en una pestaña nueva para que puedas imprimirlo desde allí.
+  </Step>
+</Steps>
+
+<Frame caption="Elige un formato o imprime desde el menú de descarga">
+  <img
+    src="/images/guides/exporting-your-resume/document-menu-print.webp"
+    alt="Menú de descarga con Nombre del archivo, PDF, Word, OpenDocument, Markdown, JSON e Imprimir"
+  />
+</Frame>
+
+Imprimir usa el PDF, así que la impresión coincide con el archivo que reciben los reclutadores.
+
+## Descargas de visitantes
+
+Si tu currículum tiene un enlace público, los visitantes pueden descargar el PDF desde la página pública, a menos que desactives **Los visitantes pueden descargar el PDF**. También pueden descargar un archivo Word editable si activas **Los visitantes pueden descargar Word**, que está desactivado por defecto. Estas descargas aparecen en tus estadísticas. Consulta [Compartir tu currículum como página web](/es/guides/sharing-your-resume-publicly).
+
+Los archivos PDF y Word públicos siguen los ajustes de privacidad de contacto de la página web. Tus propias exportaciones desde el editor conservan tus datos de contacto,
+así que revisa el archivo antes de enviarlo. Como propietario con sesión iniciada, puedes descargar tu propio PDF sin introducir
+la contraseña del enlace público, incluso cuando las descargas de visitantes están desactivadas.
+
+## Exportar desde la app nativa
+
+Selecciona **Descargar** en el editor para abrir **Descarga e historial**, y luego elige **Formato de archivo** y revisa **Nombre del archivo**.
+Para PDF, selecciona **Compartir PDF**; la hoja de compartir del sistema te permite enviar el archivo o guardarlo en un proveedor de almacenamiento. Otros
+formatos y las cartas de presentación vinculadas necesitan conexión. Un PDF local puede crearse sin conexión si sus fuentes e imágenes ya están
+en caché. **Compartir** es un modo de editor separado para publicar una página web.
+
+<Note>
+  En el sitio web, **Descargar PDF**, **Compartir** y sus atajos no están disponibles mientras estás sin conexión. Vuelven
+  cuando vuelve tu conexión. La exportación local de PDF de la app nativa tiene el soporte sin conexión descrito arriba.
+</Note>
+
+## Guías relacionadas
+
+- [Exportar un currículum a Markdown](/es/guides/exporting-resume-to-markdown): cómo se ve el archivo Markdown y dónde es útil.
+- [Escribir una carta de presentación](/es/guides/writing-a-cover-letter): las cartas tienen su propio menú de descarga en el sitio web.
+- [Ajustar el contenido a una página](/es/guides/fitting-content-on-a-page): ordena los saltos de página antes de descargar.
+- [Exportar tus datos](/es/guides/exporting-your-data): descarga todo lo de tu cuenta a la vez.
+- [Importar currículums](/es/guides/importing-resumes): trae una copia de seguridad JSON de vuelta a Agent4Jobs Resume.
