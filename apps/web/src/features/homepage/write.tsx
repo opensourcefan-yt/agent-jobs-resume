@@ -138,7 +138,7 @@ export function Write() {
 							data-write-comment
 							className={cn(
 								// Below 1280px the comment stays inline so the resume keeps a readable column width.
-								"relative z-10 col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[1280px]:[translate:0_calc(var(--wov)+var(--wnv)-var(--oh,0px)-var(--nh,0px))] max-[1280px]:[clip-path:inset(0_0_calc(100%-var(--wcv))_0)] min-[1280px]:col-start-2 min-[1280px]:row-start-2",
+								"relative z-10 col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[1280px]:[translate:0_calc(var(--wov)+var(--wnv)-var(--oh,0px)-var(--nh,0px))] max-[1280px]:[clip-path:inset(0_0_calc(100%-var(--wcv))_0)] min-[1280px]:col-start-2 min-[1280px]:row-start-2 min-[1280px]:h-0 min-[1280px]:overflow-visible",
 								!active && "pointer-events-none",
 							)}
 						>
