@@ -670,7 +670,7 @@ export function Prepare() {
 						{/* The folder's label: the same Sapia LTD role Tailor applied to, its stage moving on when the change is applied. */}
 						<span className="me-[.6em] mb-[.45em] hidden shrink-0 -rotate-1 items-center gap-[.5em] rounded-paper bg-paper py-[.3em] ps-[.35em] pe-[.7em] text-[.8em] font-medium text-[oklch(0.3_0.01_95)] shadow-e1 @min-[640px]:flex">
 							<span className="font-anybody grid size-[1.6em] place-items-center rounded-[.35em] bg-[oklch(0.22_0.01_95)] text-[1.05em] leading-none text-white">
-								F
+								S
 							</span>
 							{t`Fieldnote`}
 							<span className="grid">

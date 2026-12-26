@@ -114,7 +114,7 @@ export function Tailor() {
 								aria-hidden="true"
 								className="font-anybody flex size-9 shrink-0 items-center justify-center rounded-md bg-ink text-[19px] leading-none text-bg font-stretch-[95%]"
 							>
-								F
+								S
 							</span>
 							<div className="flex flex-col">
 								<b className="text-[15px] font-semibold">{t`Help Desk Specialist`}</b>
