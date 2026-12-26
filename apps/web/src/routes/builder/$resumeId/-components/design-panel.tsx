@@ -288,7 +288,7 @@ function CustomCss() {
 				action={
 					<a
 						className="t-ui font-medium text-accent-text hover:underline"
-						href="https://docs.rxresu.me/applying-custom-styles"
+						href="https://agent4jobs.mintlify.site/applying-custom-styles"
 						target="_blank"
 						rel="noopener noreferrer"
 					>

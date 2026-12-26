@@ -312,7 +312,7 @@ export function Support() {
 	const doorways: { href: string; label: string }[] = [
 		{ href: crowdinUrl, label: t`Translate the app` },
 		{ href: `${githubUrl}/issues`, label: t`Report a bug` },
-		{ href: "https://docs.rxresu.me/contributing/development", label: t`Contribute code` },
+		{ href: "https://agent4jobs.mintlify.site/contributing/development", label: t`Contribute code` },
 	];
 
 	return (
