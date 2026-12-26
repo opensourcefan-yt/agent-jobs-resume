@@ -3,7 +3,7 @@ title: "Sharing domains"
 description: "Serve public resume pages on an alias domain, enable users' own domains with DNS verification and HTTPS, and troubleshoot sharing after an upgrade."
 ---
 
-Use this guide when you operate a Reactive Resume server and want a shorter public address or want users to connect
+Use this guide when you operate a Agent4Jobs Resume server and want a shorter public address or want users to connect
 their own domains. Ordinary public resume links work with `APP_URL` alone. Domain settings are optional.
 
 ## Choose which address you need
@@ -22,7 +22,7 @@ An alias doesn't move accounts or create another database. A custom domain doesn
 ## Add an alias domain
 
 1. Point the alias domain's DNS to the same server as your main domain.
-2. Configure your reverse proxy to accept both hostnames, send both to Reactive Resume, and provide valid HTTPS
+2. Configure your reverse proxy to accept both hostnames, send both to Agent4Jobs Resume, and provide valid HTTPS
    certificates for both. Preserve the incoming hostname so the app can distinguish them.
 3. Add the alias to the app's environment and recreate or redeploy the app:
 

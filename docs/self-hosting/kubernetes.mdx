@@ -1,9 +1,9 @@
 ---
 title: "Self-hosting with Kubernetes"
-description: "Deploy Reactive Resume on Kubernetes with plain manifests: PostgreSQL, a Secret, persistent uploads, health probes, Ingress, scaling and updates."
+description: "Deploy Agent4Jobs Resume on Kubernetes with plain manifests: PostgreSQL, a Secret, persistent uploads, health probes, Ingress, scaling and updates."
 ---
 
-This guide deploys Reactive Resume to a Kubernetes cluster with plain manifests. The result matches the
+This guide deploys Agent4Jobs Resume to a Kubernetes cluster with plain manifests. The result matches the
 [Docker setup](/self-hosting/docker): one app Deployment serving everything on port `3000`, a separate PostgreSQL
 database, and persistent storage for uploads. Adapt the storage class and Ingress settings to your cluster.
 
@@ -370,7 +370,7 @@ A community-maintained Helm chart is available from HelmForge:
 - Documentation: [helmforge.dev](https://helmforge.dev/docs/charts/reactive-resume)
 
 <Warning>
-  The Helm chart is maintained outside the Reactive Resume project. Report chart problems in the HelmForge repository.
+  The Helm chart is maintained outside the Agent4Jobs Resume project. Report chart problems in the HelmForge repository.
   Check that it supports v6 before using it; the manifests above work without it.
 </Warning>
 

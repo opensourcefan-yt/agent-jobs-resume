@@ -1,10 +1,10 @@
 ---
 title: "Self-hosting with Docker"
-description: "Run your own Reactive Resume server with Docker Compose and PostgreSQL: set up, create the first account, check health, update and back up."
+description: "Run your own Agent4Jobs Resume server with Docker Compose and PostgreSQL: set up, create the first account, check health, update and back up."
 ---
 
-This guide sets up your own Reactive Resume server with Docker Compose. You end up with two containers, the app and a
-PostgreSQL database, reachable at an address you choose. It's the same app that runs on `https://rxresu.me`, and your data stays on
+This guide sets up your own Agent4Jobs Resume server with Docker Compose. You end up with two containers, the app and a
+PostgreSQL database, reachable at an address you choose. It's the same app that runs on `https://agent4jobs.vercel.app`, and your data stays on
 your hardware.
 
 ## Before you start
@@ -159,7 +159,7 @@ Pi 4 or newer running a 64-bit operating system.
   <Step title="Create your account">
     Open your `APP_URL` in a browser and create an account; see [Creating an account](/guides/creating-an-account).
 
-    You're signed in right away. Reactive Resume also sends a verification email, but you don't have to open it to
+    You're signed in right away. Agent4Jobs Resume also sends a verification email, but you don't have to open it to
     use the app. Without SMTP settings the email isn't sent and the address stays unverified; the app log records
     only the recipient and subject, never the link. See [Email](/self-hosting/environment-variables#email) for what
     that turns off.

@@ -48,13 +48,13 @@ On Android and iPhone, **Applications → Save job** opens the same preparation 
 
 ## Capture from your browser
 
-On desktop Chrome, Edge, Brave or Firefox, use the **Reactive Resume** extension to preview a posting while you browse. You choose what goes to Applications and confirm the save there.
+On desktop Chrome, Edge, Brave or Firefox, use the **Agent4Jobs Resume** extension to preview a posting while you browse. You choose what goes to Applications and confirm the save there.
 
 ### Install the extension
 
 **Chrome, Edge and Brave**
 
-1. In **Applications → Save a job → Search postings**, select **browser helper**. For rxresu.me, you can also [download the ZIP directly](https://rxresu.me/capture-helper.zip).
+1. In **Applications → Save a job → Search postings**, select **browser helper**. For agent4jobs.vercel.app, you can also [download the ZIP directly](https://agent4jobs.vercel.app/capture-helper.zip).
 2. Unzip it into a folder you’ll keep. Open `chrome://extensions`, `edge://extensions` or `brave://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
    **Firefox 142 or later**
 
@@ -62,7 +62,7 @@ Firefox needs its own signed add-on for permanent installation. The Chromium ZIP
 
 ### Choose your server
 
-Pin the extension in the browser toolbar. Sign in to Reactive Resume in the same browser before you start. If you run your own server, open **Server settings** in the extension, enter its HTTPS address and choose **Use this server**. Check the destination at the bottom of the popup.
+Pin the extension in the browser toolbar. Sign in to Agent4Jobs Resume in the same browser before you start. If you run your own server, open **Server settings** in the extension, enter its HTTPS address and choose **Use this server**. Check the destination at the bottom of the popup.
 
 ### Save a posting
 
@@ -71,7 +71,7 @@ Open one job and click the extension. It looks for a single structured posting o
 <Frame caption="Previewing a fictional job before opening Applications">
   <img
     src="/images/guides/career/browser-helper.png"
-    alt="Reactive Resume popup showing a Senior Product Designer role at Lumen Workshop, editable job description, optional job link and Review job in Applications button"
+    alt="Agent4Jobs Resume popup showing a Senior Product Designer role at Lumen Workshop, editable job description, optional job link and Review job in Applications button"
     width="388"
   />
 </Frame>
@@ -80,7 +80,7 @@ Open one job and click the extension. It looks for a single structured posting o
 - **If the preview is empty**, highlight the job description and reopen the extension, paste the text, or choose **Review link only** when available. A first line like “Designer — Lumen Workshop (Berlin)” helps fill the role, company and location. Check for a warning if the text exceeds 20,000 characters.
 - **Select Review job in Applications**. Check the role, company, location, description and link, then choose **Save job**. If you already track the job, open the existing application or update its posting details. Your stage, notes and submitted documents stay intact. Open **Apply** to prepare the application.
 
-The extension remembers only your server preference. **Switch back to rxresu.me** removes it. Never enter passwords, cookies or API keys in the extension. Opening the preview makes no AI request. The handoff uses a URL fragment that the app removes, although your browser may keep a copy in local or synced history. Closing the popup discards edits you haven’t transferred. A full sign-in redirect can discard the review, so sign in first.
+The extension remembers only your server preference. **Switch back to agent4jobs.vercel.app** removes it. Never enter passwords, cookies or API keys in the extension. Opening the preview makes no AI request. The handoff uses a URL fragment that the app removes, although your browser may keep a copy in local or synced history. Closing the popup discards edits you haven’t transferred. A full sign-in redirect can discard the review, so sign in first.
 
 <Frame caption="A captured fictional Lumen Workshop posting, corrected before saving">
   <img
@@ -91,7 +91,7 @@ The extension remembers only your server preference. **Switch back to rxresu.me*
 
 ## Import a mobile share
 
-In the current native iOS or Android app, connect to your installation using the existing **Another server** sign-in flow. Use the browser's **Share** action and select **Reactive Resume**. Share one URL or the posting text you deliberately selected. On iOS, choose **Keep for review, then reopen app**, return to your Home Screen, and reopen Reactive Resume yourself within 15 minutes. The Share extension finishes normally; it does not launch the app. Open the app and sign in before sharing; after a day without opening it, open it again before sharing. On Android, selecting Reactive Resume opens the review directly. Review the destination installation and imported text. For a public URL, select **Read posting** to read without AI, **Read with AI** to use your provider, or fill in the details manually. Save only after correcting the details. Duplicate controls work as above. If the duplicate check is unavailable on an older self-hosted server, saving remains available. Check Applications manually before saving or upgrade the server to enable duplicate detection.
+In the current native iOS or Android app, connect to your installation using the existing **Another server** sign-in flow. Use the browser's **Share** action and select **Agent4Jobs Resume**. Share one URL or the posting text you deliberately selected. On iOS, choose **Keep for review, then reopen app**, return to your Home Screen, and reopen Agent4Jobs Resume yourself within 15 minutes. The Share extension finishes normally; it does not launch the app. Open the app and sign in before sharing; after a day without opening it, open it again before sharing. On Android, selecting Agent4Jobs Resume opens the review directly. Review the destination installation and imported text. For a public URL, select **Read posting** to read without AI, **Read with AI** to use your provider, or fill in the details manually. Save only after correcting the details. Duplicate controls work as above. If the duplicate check is unavailable on an older self-hosted server, saving remains available. Check Applications manually before saving or upgrade the server to enable duplicate detection.
 
 Mobile browsers choose what their share sheet exposes. Many send only a URL, without the page title, description or signed-in page contents. The app receives only the shared payload; it cannot read the browser's session. For a session-only posting, select and share its text, or paste it into **Applications → Save job**. Files and multiple postings are unsupported. A new store build is required for the native receive target; older binaries retain URL/paste import.
 
