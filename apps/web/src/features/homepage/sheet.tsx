@@ -337,9 +337,9 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 							<div className="flex flex-col gap-[.3cqw]">
 								<span>{davide ? t`Help desk` : t`Design systems`}</span>
 								<span>{davide ? t`Workstations` : t`User research`}</span>
-								{davide ? <span>{t`Windows`}</span> : null}
+								{davide ? <span>{"Windows"}</span> : null}
 									<span>{davide ? t`Linux and Omarchy` : t`Accessibility`}</span>
-									{davide ? <span>{t`Android`}</span> : null}
+									{davide ? <span>{"Android"}</span> : null}
 								<span>{davide ? t`AI agents` : t`Prototyping`}</span>
 								<span>{davide ? t`Open source` : t`Figma, HTML and CSS`}</span>
 								<span className="block max-h-[calc(var(--kwd,0)*3em)] overflow-hidden opacity-[var(--kwd,0)]">
