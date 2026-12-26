@@ -199,11 +199,14 @@ export function Write() {
 							</div>
 						</div>
 
-						<ul className="col-start-1 [translate:0_calc(-1*var(--row-off))] list-disc ps-[1.1em]">
-							<li>
-								<ResearchBullet />
-							</li>
-						</ul>
+												<div className="col-start-1 mt-[1.2em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
+							<div className="flex items-baseline justify-between gap-[1em]">
+								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Help Desk, second and third level`}</b>
+								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
+							</div>
+							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
+							<ul className="mt-[.3em] list-disc ps-[1.1em]"><li><ResearchBullet /></li></ul>
+						</div>
 						<div className="col-start-1 mt-[1.2em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Client workstation technician`}</b>
