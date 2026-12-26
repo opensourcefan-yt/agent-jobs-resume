@@ -205,7 +205,7 @@ export function Write() {
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
-							<ul className="mt-[.3em] list-disc ps-[1.1em]"><li><ResearchBullet /></li></ul>
+							<ul className="mt-0 list-disc ps-[1.1em]"><li><ResearchBullet /></li></ul>
 						</div>
 						<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
@@ -213,7 +213,7 @@ export function Write() {
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{t`2017 – 2021`}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT support · Genoa`}</span>
-							<ul className="mt-[.3em] list-disc ps-[1.1em]">
+							<ul className="mt-0 list-disc ps-[1.1em]">
 								<li>
 									<AccessibilityBullet />
 								</li>
