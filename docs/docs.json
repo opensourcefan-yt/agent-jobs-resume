@@ -16,6 +16,34 @@
 					"og:locale": "it_IT",
 					"og:description": "Agent4Jobs Resume: creatore di curriculum gratuito e open source per umani e agenti AI."
 				}
+			},
+			{
+				"path": "ro",
+				"metatags": {
+					"og:locale": "ro_RO",
+					"og:description": "Agent4Jobs Resume: creator de CV gratuit \u0219i open source pentru oameni \u0219i agen\u021bi AI."
+				}
+			},
+			{
+				"path": "fr",
+				"metatags": {
+					"og:locale": "fr_FR",
+					"og:description": "Agent4Jobs Resume : cr\u00e9ateur de CV gratuit et open source pour humains et agents IA."
+				}
+			},
+			{
+				"path": "es",
+				"metatags": {
+					"og:locale": "es_ES",
+					"og:description": "Agent4Jobs Resume: creador de curr\u00edculums gratuito y de c\u00f3digo abierto para humanos y agentes de IA."
+				}
+			},
+			{
+				"path": "de",
+				"metatags": {
+					"og:locale": "de_DE",
+					"og:description": "Agent4Jobs Resume: kostenloser Open-Source-Lebenslauf-Editor f\u00fcr Menschen und KI-Agenten."
+				}
 			}
 		]
 	},
@@ -526,6 +554,998 @@
 					{
 						"icon": "code",
 						"tab": "Riferimento API",
+						"openapi": "/spec.json"
+					}
+				]
+			},
+			{
+				"language": "ro",
+				"tabs": [
+					{
+						"icon": "book",
+						"tab": "Documenta\u021bie",
+						"groups": [
+							{
+								"group": "\u00cenceput",
+								"pages": [
+									"ro/getting-started",
+									"ro/getting-started/quickstart",
+									"ro/guides/video-guides",
+									"ro/guides/whats-new-in-v6",
+									"ro/guides/using-the-command-bar",
+									"ro/guides/keyboard-shortcuts",
+									"ro/guides/checking-service-status",
+									"ro/guides/accessing-the-previous-version"
+								]
+							},
+							{
+								"group": "Cont",
+								"pages": [
+									"ro/guides/creating-an-account",
+									"ro/guides/signing-in",
+									"ro/guides/updating-your-profile",
+									"ro/guides/changing-appearance-and-language",
+									"ro/guides/linking-social-accounts",
+									"ro/guides/setting-up-two-factor-authentication",
+									"ro/guides/setting-up-passkeys",
+									"ro/guides/exporting-your-data",
+									"ro/guides/deleting-your-account"
+								]
+							},
+							{
+								"group": "Documente",
+								"pages": [
+									"ro/guides/creating-your-first-resume",
+									"ro/guides/managing-documents",
+									"ro/guides/organizing-with-tags",
+									"ro/guides/using-the-trash",
+									"ro/guides/importing-resumes"
+								]
+							},
+							{
+								"group": "Editor CV",
+								"pages": [
+									"ro/guides/editor-overview",
+									"ro/guides/filling-in-your-details",
+									"ro/guides/formatting-text",
+									"ro/guides/managing-sections",
+									"ro/guides/editing-entries",
+									"ro/guides/entering-dates",
+									"ro/guides/undoing-changes-and-version-history",
+									"ro/guides/using-private-notes",
+									"ro/guides/editing-on-mobile"
+								]
+							},
+							{
+								"group": "Design",
+								"pages": [
+									"ro/guides/choosing-a-template",
+									"ro/guides/changing-how-entries-look",
+									"ro/guides/customizing-typography",
+									"ro/guides/choosing-colors",
+									"ro/guides/selecting-page-format",
+									"ro/guides/arranging-the-layout",
+									"ro/guides/fitting-content-on-a-page",
+									"ro/applying-custom-styles"
+								]
+							},
+							{
+								"group": "Verificarea CV-ului",
+								"pages": [
+									"ro/guides/checking-your-resume",
+									"ro/guides/using-the-ats-checker"
+								]
+							},
+							{
+								"group": "Scrisori de inten\u021bie",
+								"pages": [
+									"ro/guides/writing-a-cover-letter"
+								]
+							},
+							{
+								"group": "Partajare \u0219i export",
+								"pages": [
+									"ro/guides/sharing-your-resume-publicly",
+									"ro/guides/getting-feedback-on-your-resume",
+									"ro/guides/exporting-your-resume",
+									"ro/guides/exporting-resume-to-markdown"
+								]
+							},
+							{
+								"group": "Asistent AI",
+								"pages": [
+									"ro/guides/using-ai",
+									"ro/guides/using-the-assistant",
+									"ro/guides/ai-agent-tools"
+								]
+							},
+							{
+								"group": "Spa\u021bii Carier\u0103 \u0219i candidaturi",
+								"pages": [
+									"ro/guides/career-overview",
+									"ro/guides/first-career-application",
+									"ro/guides/building-career-knowledge",
+									"ro/guides/checking-job-fit",
+									"ro/guides/writing-application-answers",
+									"ro/guides/preparing-for-interview-day",
+									"ro/guides/finding-roles-automatically",
+									"ro/guides/replying-to-recruiters",
+									"ro/guides/comparing-job-offers",
+									"ro/guides/career-workspace-reference"
+								]
+							},
+							{
+								"group": "Urm\u0103rire candidaturi",
+								"pages": [
+									"ro/guides/tracking-job-applications",
+									"ro/guides/adding-an-application",
+									"ro/guides/managing-an-application",
+									"ro/guides/customizing-application-stages",
+									"ro/guides/scheduling-interviews",
+									"ro/guides/tailoring-a-resume-for-a-job",
+									"ro/guides/viewing-application-insights",
+									"ro/guides/importing-applications-from-csv"
+								]
+							},
+							{
+								"group": "Integr\u0103ri",
+								"pages": [
+									"ro/guides/using-the-api",
+									"ro/guides/using-the-patch-api",
+									"ro/guides/json-resume-schema",
+									"ro/guides/using-the-mcp-server",
+									"ro/guides/using-webmcp",
+									"ro/guides/managing-applications-with-mcp",
+									"ro/guides/using-agent-skills",
+									"ro/guides/large-rpc-requests"
+								]
+							},
+							{
+								"group": "Cazuri de utilizare",
+								"pages": [
+									"ro/use-cases/free-resume-builder",
+									"ro/use-cases/open-source-resume-builder",
+									"ro/use-cases/privacy-focused-resume-builder",
+									"ro/use-cases/self-hosted-resume-builder",
+									"ro/use-cases/api-mcp-resume-automation",
+									"ro/use-cases/export-and-share-resumes",
+									"ro/use-cases/ai-resume-builder"
+								]
+							},
+							{
+								"group": "Compara\u021bii",
+								"pages": [
+									"ro/comparisons/reactive-resume-vs-canva",
+									"ro/comparisons/reactive-resume-vs-adobe-express",
+									"ro/comparisons/reactive-resume-vs-overleaf",
+									"ro/comparisons/reactive-resume-vs-resume-com",
+									"ro/comparisons/reactive-resume-vs-myperfectresume",
+									"ro/comparisons/reactive-resume-vs-resume-now",
+									"ro/comparisons/reactive-resume-vs-resume-io",
+									"ro/comparisons/reactive-resume-vs-zety",
+									"ro/comparisons/reactive-resume-vs-kickresume",
+									"ro/comparisons/reactive-resume-vs-resumegemini",
+									"ro/comparisons/reactive-resume-vs-jobscan",
+									"ro/comparisons/reactive-resume-vs-resumod",
+									"ro/comparisons/reactive-resume-vs-rezi",
+									"ro/comparisons/reactive-resume-vs-careercircle",
+									"ro/comparisons/reactive-resume-vs-novoresume",
+									"ro/comparisons/reactive-resume-vs-livecareer",
+									"ro/comparisons/reactive-resume-vs-freesumes"
+								]
+							},
+							{
+								"group": "Self-hosting",
+								"pages": [
+									"ro/self-hosting/docker",
+									"ro/self-hosting/kubernetes",
+									"ro/self-hosting/vercel",
+									"ro/self-hosting/hostinger",
+									"ro/self-hosting/cloudflare",
+									"ro/self-hosting/nas"
+								]
+							},
+							{
+								"group": "Configurare server",
+								"pages": [
+									"ro/self-hosting/environment-variables",
+									"ro/self-hosting/sharing-domains",
+									"ro/self-hosting/fonts",
+									"ro/self-hosting/examples",
+									"ro/self-hosting/job-search-and-ai",
+									"ro/self-hosting/sso"
+								]
+							},
+							{
+								"group": "Ghiduri de actualizare",
+								"pages": [
+									"ro/self-hosting/upgrading-to-v6",
+									"ro/self-hosting/migration"
+								]
+							},
+							{
+								"group": "Contribuire",
+								"pages": [
+									"ro/contributing/development",
+									"ro/contributing/architecture",
+									"ro/contributing/web-access",
+									"ro/contributing/career-platform",
+									"ro/contributing/translations",
+									"ro/contributing/deployment-checks",
+									"ro/contributing/storage-cleanup"
+								]
+							},
+							{
+								"group": "Comunitate",
+								"pages": [
+									"ro/community/sponsors",
+									"ro/community/spotlight"
+								]
+							},
+							{
+								"group": "Legal",
+								"pages": [
+									"ro/legal/license",
+									"ro/legal/privacy-policy",
+									"ro/legal/terms-of-service"
+								]
+							}
+						]
+					},
+					{
+						"icon": "clock",
+						"tab": "Jurnal de modific\u0103ri",
+						"pages": [
+							"ro/changelog/index"
+						]
+					},
+					{
+						"icon": "code",
+						"tab": "Referin\u021b\u0103 API",
+						"openapi": "/spec.json"
+					}
+				]
+			},
+			{
+				"language": "fr",
+				"tabs": [
+					{
+						"icon": "book",
+						"tab": "Documentation",
+						"groups": [
+							{
+								"group": "Commencer",
+								"pages": [
+									"fr/getting-started",
+									"fr/getting-started/quickstart",
+									"fr/guides/video-guides",
+									"fr/guides/whats-new-in-v6",
+									"fr/guides/using-the-command-bar",
+									"fr/guides/keyboard-shortcuts",
+									"fr/guides/checking-service-status",
+									"fr/guides/accessing-the-previous-version"
+								]
+							},
+							{
+								"group": "Compte",
+								"pages": [
+									"fr/guides/creating-an-account",
+									"fr/guides/signing-in",
+									"fr/guides/updating-your-profile",
+									"fr/guides/changing-appearance-and-language",
+									"fr/guides/linking-social-accounts",
+									"fr/guides/setting-up-two-factor-authentication",
+									"fr/guides/setting-up-passkeys",
+									"fr/guides/exporting-your-data",
+									"fr/guides/deleting-your-account"
+								]
+							},
+							{
+								"group": "Documents",
+								"pages": [
+									"fr/guides/creating-your-first-resume",
+									"fr/guides/managing-documents",
+									"fr/guides/organizing-with-tags",
+									"fr/guides/using-the-trash",
+									"fr/guides/importing-resumes"
+								]
+							},
+							{
+								"group": "\u00c9diteur de CV",
+								"pages": [
+									"fr/guides/editor-overview",
+									"fr/guides/filling-in-your-details",
+									"fr/guides/formatting-text",
+									"fr/guides/managing-sections",
+									"fr/guides/editing-entries",
+									"fr/guides/entering-dates",
+									"fr/guides/undoing-changes-and-version-history",
+									"fr/guides/using-private-notes",
+									"fr/guides/editing-on-mobile"
+								]
+							},
+							{
+								"group": "Design",
+								"pages": [
+									"fr/guides/choosing-a-template",
+									"fr/guides/changing-how-entries-look",
+									"fr/guides/customizing-typography",
+									"fr/guides/choosing-colors",
+									"fr/guides/selecting-page-format",
+									"fr/guides/arranging-the-layout",
+									"fr/guides/fitting-content-on-a-page",
+									"fr/applying-custom-styles"
+								]
+							},
+							{
+								"group": "V\u00e9rifier votre CV",
+								"pages": [
+									"fr/guides/checking-your-resume",
+									"fr/guides/using-the-ats-checker"
+								]
+							},
+							{
+								"group": "Lettres de motivation",
+								"pages": [
+									"fr/guides/writing-a-cover-letter"
+								]
+							},
+							{
+								"group": "Partage et exportation",
+								"pages": [
+									"fr/guides/sharing-your-resume-publicly",
+									"fr/guides/getting-feedback-on-your-resume",
+									"fr/guides/exporting-your-resume",
+									"fr/guides/exporting-resume-to-markdown"
+								]
+							},
+							{
+								"group": "Assistant IA",
+								"pages": [
+									"fr/guides/using-ai",
+									"fr/guides/using-the-assistant",
+									"fr/guides/ai-agent-tools"
+								]
+							},
+							{
+								"group": "Espaces Carri\u00e8re et candidatures",
+								"pages": [
+									"fr/guides/career-overview",
+									"fr/guides/first-career-application",
+									"fr/guides/building-career-knowledge",
+									"fr/guides/checking-job-fit",
+									"fr/guides/writing-application-answers",
+									"fr/guides/preparing-for-interview-day",
+									"fr/guides/finding-roles-automatically",
+									"fr/guides/replying-to-recruiters",
+									"fr/guides/comparing-job-offers",
+									"fr/guides/career-workspace-reference"
+								]
+							},
+							{
+								"group": "Suivi des candidatures",
+								"pages": [
+									"fr/guides/tracking-job-applications",
+									"fr/guides/adding-an-application",
+									"fr/guides/managing-an-application",
+									"fr/guides/customizing-application-stages",
+									"fr/guides/scheduling-interviews",
+									"fr/guides/tailoring-a-resume-for-a-job",
+									"fr/guides/viewing-application-insights",
+									"fr/guides/importing-applications-from-csv"
+								]
+							},
+							{
+								"group": "Int\u00e9grations",
+								"pages": [
+									"fr/guides/using-the-api",
+									"fr/guides/using-the-patch-api",
+									"fr/guides/json-resume-schema",
+									"fr/guides/using-the-mcp-server",
+									"fr/guides/using-webmcp",
+									"fr/guides/managing-applications-with-mcp",
+									"fr/guides/using-agent-skills",
+									"fr/guides/large-rpc-requests"
+								]
+							},
+							{
+								"group": "Cas d'utilisation",
+								"pages": [
+									"fr/use-cases/free-resume-builder",
+									"fr/use-cases/open-source-resume-builder",
+									"fr/use-cases/privacy-focused-resume-builder",
+									"fr/use-cases/self-hosted-resume-builder",
+									"fr/use-cases/api-mcp-resume-automation",
+									"fr/use-cases/export-and-share-resumes",
+									"fr/use-cases/ai-resume-builder"
+								]
+							},
+							{
+								"group": "Comparaisons",
+								"pages": [
+									"fr/comparisons/reactive-resume-vs-canva",
+									"fr/comparisons/reactive-resume-vs-adobe-express",
+									"fr/comparisons/reactive-resume-vs-overleaf",
+									"fr/comparisons/reactive-resume-vs-resume-com",
+									"fr/comparisons/reactive-resume-vs-myperfectresume",
+									"fr/comparisons/reactive-resume-vs-resume-now",
+									"fr/comparisons/reactive-resume-vs-resume-io",
+									"fr/comparisons/reactive-resume-vs-zety",
+									"fr/comparisons/reactive-resume-vs-kickresume",
+									"fr/comparisons/reactive-resume-vs-resumegemini",
+									"fr/comparisons/reactive-resume-vs-jobscan",
+									"fr/comparisons/reactive-resume-vs-resumod",
+									"fr/comparisons/reactive-resume-vs-rezi",
+									"fr/comparisons/reactive-resume-vs-careercircle",
+									"fr/comparisons/reactive-resume-vs-novoresume",
+									"fr/comparisons/reactive-resume-vs-livecareer",
+									"fr/comparisons/reactive-resume-vs-freesumes"
+								]
+							},
+							{
+								"group": "Auto-h\u00e9bergement",
+								"pages": [
+									"fr/self-hosting/docker",
+									"fr/self-hosting/kubernetes",
+									"fr/self-hosting/vercel",
+									"fr/self-hosting/hostinger",
+									"fr/self-hosting/cloudflare",
+									"fr/self-hosting/nas"
+								]
+							},
+							{
+								"group": "Configuration du serveur",
+								"pages": [
+									"fr/self-hosting/environment-variables",
+									"fr/self-hosting/sharing-domains",
+									"fr/self-hosting/fonts",
+									"fr/self-hosting/examples",
+									"fr/self-hosting/job-search-and-ai",
+									"fr/self-hosting/sso"
+								]
+							},
+							{
+								"group": "Guides de mise \u00e0 niveau",
+								"pages": [
+									"fr/self-hosting/upgrading-to-v6",
+									"fr/self-hosting/migration"
+								]
+							},
+							{
+								"group": "Contribuer",
+								"pages": [
+									"fr/contributing/development",
+									"fr/contributing/architecture",
+									"fr/contributing/web-access",
+									"fr/contributing/career-platform",
+									"fr/contributing/translations",
+									"fr/contributing/deployment-checks",
+									"fr/contributing/storage-cleanup"
+								]
+							},
+							{
+								"group": "Communaut\u00e9",
+								"pages": [
+									"fr/community/sponsors",
+									"fr/community/spotlight"
+								]
+							},
+							{
+								"group": "Mentions l\u00e9gales",
+								"pages": [
+									"fr/legal/license",
+									"fr/legal/privacy-policy",
+									"fr/legal/terms-of-service"
+								]
+							}
+						]
+					},
+					{
+						"icon": "clock",
+						"tab": "Journal des modifications",
+						"pages": [
+							"fr/changelog/index"
+						]
+					},
+					{
+						"icon": "code",
+						"tab": "R\u00e9f\u00e9rence API",
+						"openapi": "/spec.json"
+					}
+				]
+			},
+			{
+				"language": "es",
+				"tabs": [
+					{
+						"icon": "book",
+						"tab": "Documentaci\u00f3n",
+						"groups": [
+							{
+								"group": "Primeros pasos",
+								"pages": [
+									"es/getting-started",
+									"es/getting-started/quickstart",
+									"es/guides/video-guides",
+									"es/guides/whats-new-in-v6",
+									"es/guides/using-the-command-bar",
+									"es/guides/keyboard-shortcuts",
+									"es/guides/checking-service-status",
+									"es/guides/accessing-the-previous-version"
+								]
+							},
+							{
+								"group": "Cuenta",
+								"pages": [
+									"es/guides/creating-an-account",
+									"es/guides/signing-in",
+									"es/guides/updating-your-profile",
+									"es/guides/changing-appearance-and-language",
+									"es/guides/linking-social-accounts",
+									"es/guides/setting-up-two-factor-authentication",
+									"es/guides/setting-up-passkeys",
+									"es/guides/exporting-your-data",
+									"es/guides/deleting-your-account"
+								]
+							},
+							{
+								"group": "Documentos",
+								"pages": [
+									"es/guides/creating-your-first-resume",
+									"es/guides/managing-documents",
+									"es/guides/organizing-with-tags",
+									"es/guides/using-the-trash",
+									"es/guides/importing-resumes"
+								]
+							},
+							{
+								"group": "Editor de curr\u00edculum",
+								"pages": [
+									"es/guides/editor-overview",
+									"es/guides/filling-in-your-details",
+									"es/guides/formatting-text",
+									"es/guides/managing-sections",
+									"es/guides/editing-entries",
+									"es/guides/entering-dates",
+									"es/guides/undoing-changes-and-version-history",
+									"es/guides/using-private-notes",
+									"es/guides/editing-on-mobile"
+								]
+							},
+							{
+								"group": "Dise\u00f1o",
+								"pages": [
+									"es/guides/choosing-a-template",
+									"es/guides/changing-how-entries-look",
+									"es/guides/customizing-typography",
+									"es/guides/choosing-colors",
+									"es/guides/selecting-page-format",
+									"es/guides/arranging-the-layout",
+									"es/guides/fitting-content-on-a-page",
+									"es/applying-custom-styles"
+								]
+							},
+							{
+								"group": "Revisar tu curr\u00edculum",
+								"pages": [
+									"es/guides/checking-your-resume",
+									"es/guides/using-the-ats-checker"
+								]
+							},
+							{
+								"group": "Cartas de presentaci\u00f3n",
+								"pages": [
+									"es/guides/writing-a-cover-letter"
+								]
+							},
+							{
+								"group": "Compartir y exportar",
+								"pages": [
+									"es/guides/sharing-your-resume-publicly",
+									"es/guides/getting-feedback-on-your-resume",
+									"es/guides/exporting-your-resume",
+									"es/guides/exporting-resume-to-markdown"
+								]
+							},
+							{
+								"group": "Asistente de IA",
+								"pages": [
+									"es/guides/using-ai",
+									"es/guides/using-the-assistant",
+									"es/guides/ai-agent-tools"
+								]
+							},
+							{
+								"group": "Espacios Carrera y candidaturas",
+								"pages": [
+									"es/guides/career-overview",
+									"es/guides/first-career-application",
+									"es/guides/building-career-knowledge",
+									"es/guides/checking-job-fit",
+									"es/guides/writing-application-answers",
+									"es/guides/preparing-for-interview-day",
+									"es/guides/finding-roles-automatically",
+									"es/guides/replying-to-recruiters",
+									"es/guides/comparing-job-offers",
+									"es/guides/career-workspace-reference"
+								]
+							},
+							{
+								"group": "Seguimiento de candidaturas",
+								"pages": [
+									"es/guides/tracking-job-applications",
+									"es/guides/adding-an-application",
+									"es/guides/managing-an-application",
+									"es/guides/customizing-application-stages",
+									"es/guides/scheduling-interviews",
+									"es/guides/tailoring-a-resume-for-a-job",
+									"es/guides/viewing-application-insights",
+									"es/guides/importing-applications-from-csv"
+								]
+							},
+							{
+								"group": "Integraciones",
+								"pages": [
+									"es/guides/using-the-api",
+									"es/guides/using-the-patch-api",
+									"es/guides/json-resume-schema",
+									"es/guides/using-the-mcp-server",
+									"es/guides/using-webmcp",
+									"es/guides/managing-applications-with-mcp",
+									"es/guides/using-agent-skills",
+									"es/guides/large-rpc-requests"
+								]
+							},
+							{
+								"group": "Casos de uso",
+								"pages": [
+									"es/use-cases/free-resume-builder",
+									"es/use-cases/open-source-resume-builder",
+									"es/use-cases/privacy-focused-resume-builder",
+									"es/use-cases/self-hosted-resume-builder",
+									"es/use-cases/api-mcp-resume-automation",
+									"es/use-cases/export-and-share-resumes",
+									"es/use-cases/ai-resume-builder"
+								]
+							},
+							{
+								"group": "Comparaciones",
+								"pages": [
+									"es/comparisons/reactive-resume-vs-canva",
+									"es/comparisons/reactive-resume-vs-adobe-express",
+									"es/comparisons/reactive-resume-vs-overleaf",
+									"es/comparisons/reactive-resume-vs-resume-com",
+									"es/comparisons/reactive-resume-vs-myperfectresume",
+									"es/comparisons/reactive-resume-vs-resume-now",
+									"es/comparisons/reactive-resume-vs-resume-io",
+									"es/comparisons/reactive-resume-vs-zety",
+									"es/comparisons/reactive-resume-vs-kickresume",
+									"es/comparisons/reactive-resume-vs-resumegemini",
+									"es/comparisons/reactive-resume-vs-jobscan",
+									"es/comparisons/reactive-resume-vs-resumod",
+									"es/comparisons/reactive-resume-vs-rezi",
+									"es/comparisons/reactive-resume-vs-careercircle",
+									"es/comparisons/reactive-resume-vs-novoresume",
+									"es/comparisons/reactive-resume-vs-livecareer",
+									"es/comparisons/reactive-resume-vs-freesumes"
+								]
+							},
+							{
+								"group": "Autoalojamiento",
+								"pages": [
+									"es/self-hosting/docker",
+									"es/self-hosting/kubernetes",
+									"es/self-hosting/vercel",
+									"es/self-hosting/hostinger",
+									"es/self-hosting/cloudflare",
+									"es/self-hosting/nas"
+								]
+							},
+							{
+								"group": "Configuraci\u00f3n del servidor",
+								"pages": [
+									"es/self-hosting/environment-variables",
+									"es/self-hosting/sharing-domains",
+									"es/self-hosting/fonts",
+									"es/self-hosting/examples",
+									"es/self-hosting/job-search-and-ai",
+									"es/self-hosting/sso"
+								]
+							},
+							{
+								"group": "Gu\u00edas de actualizaci\u00f3n",
+								"pages": [
+									"es/self-hosting/upgrading-to-v6",
+									"es/self-hosting/migration"
+								]
+							},
+							{
+								"group": "Contribuir",
+								"pages": [
+									"es/contributing/development",
+									"es/contributing/architecture",
+									"es/contributing/web-access",
+									"es/contributing/career-platform",
+									"es/contributing/translations",
+									"es/contributing/deployment-checks",
+									"es/contributing/storage-cleanup"
+								]
+							},
+							{
+								"group": "Comunidad",
+								"pages": [
+									"es/community/sponsors",
+									"es/community/spotlight"
+								]
+							},
+							{
+								"group": "Legal",
+								"pages": [
+									"es/legal/license",
+									"es/legal/privacy-policy",
+									"es/legal/terms-of-service"
+								]
+							}
+						]
+					},
+					{
+						"icon": "clock",
+						"tab": "Registro de cambios",
+						"pages": [
+							"es/changelog/index"
+						]
+					},
+					{
+						"icon": "code",
+						"tab": "Referencia API",
+						"openapi": "/spec.json"
+					}
+				]
+			},
+			{
+				"language": "de",
+				"tabs": [
+					{
+						"icon": "book",
+						"tab": "Dokumentation",
+						"groups": [
+							{
+								"group": "Erste Schritte",
+								"pages": [
+									"de/getting-started",
+									"de/getting-started/quickstart",
+									"de/guides/video-guides",
+									"de/guides/whats-new-in-v6",
+									"de/guides/using-the-command-bar",
+									"de/guides/keyboard-shortcuts",
+									"de/guides/checking-service-status",
+									"de/guides/accessing-the-previous-version"
+								]
+							},
+							{
+								"group": "Konto",
+								"pages": [
+									"de/guides/creating-an-account",
+									"de/guides/signing-in",
+									"de/guides/updating-your-profile",
+									"de/guides/changing-appearance-and-language",
+									"de/guides/linking-social-accounts",
+									"de/guides/setting-up-two-factor-authentication",
+									"de/guides/setting-up-passkeys",
+									"de/guides/exporting-your-data",
+									"de/guides/deleting-your-account"
+								]
+							},
+							{
+								"group": "Dokumente",
+								"pages": [
+									"de/guides/creating-your-first-resume",
+									"de/guides/managing-documents",
+									"de/guides/organizing-with-tags",
+									"de/guides/using-the-trash",
+									"de/guides/importing-resumes"
+								]
+							},
+							{
+								"group": "Lebenslauf-Editor",
+								"pages": [
+									"de/guides/editor-overview",
+									"de/guides/filling-in-your-details",
+									"de/guides/formatting-text",
+									"de/guides/managing-sections",
+									"de/guides/editing-entries",
+									"de/guides/entering-dates",
+									"de/guides/undoing-changes-and-version-history",
+									"de/guides/using-private-notes",
+									"de/guides/editing-on-mobile"
+								]
+							},
+							{
+								"group": "Design",
+								"pages": [
+									"de/guides/choosing-a-template",
+									"de/guides/changing-how-entries-look",
+									"de/guides/customizing-typography",
+									"de/guides/choosing-colors",
+									"de/guides/selecting-page-format",
+									"de/guides/arranging-the-layout",
+									"de/guides/fitting-content-on-a-page",
+									"de/applying-custom-styles"
+								]
+							},
+							{
+								"group": "Lebenslauf pr\u00fcfen",
+								"pages": [
+									"de/guides/checking-your-resume",
+									"de/guides/using-the-ats-checker"
+								]
+							},
+							{
+								"group": "Anschreiben",
+								"pages": [
+									"de/guides/writing-a-cover-letter"
+								]
+							},
+							{
+								"group": "Teilen und Exportieren",
+								"pages": [
+									"de/guides/sharing-your-resume-publicly",
+									"de/guides/getting-feedback-on-your-resume",
+									"de/guides/exporting-your-resume",
+									"de/guides/exporting-resume-to-markdown"
+								]
+							},
+							{
+								"group": "KI-Assistent",
+								"pages": [
+									"de/guides/using-ai",
+									"de/guides/using-the-assistant",
+									"de/guides/ai-agent-tools"
+								]
+							},
+							{
+								"group": "Arbeitsbereiche Karriere und Bewerbungen",
+								"pages": [
+									"de/guides/career-overview",
+									"de/guides/first-career-application",
+									"de/guides/building-career-knowledge",
+									"de/guides/checking-job-fit",
+									"de/guides/writing-application-answers",
+									"de/guides/preparing-for-interview-day",
+									"de/guides/finding-roles-automatically",
+									"de/guides/replying-to-recruiters",
+									"de/guides/comparing-job-offers",
+									"de/guides/career-workspace-reference"
+								]
+							},
+							{
+								"group": "Bewerbungs-Tracker",
+								"pages": [
+									"de/guides/tracking-job-applications",
+									"de/guides/adding-an-application",
+									"de/guides/managing-an-application",
+									"de/guides/customizing-application-stages",
+									"de/guides/scheduling-interviews",
+									"de/guides/tailoring-a-resume-for-a-job",
+									"de/guides/viewing-application-insights",
+									"de/guides/importing-applications-from-csv"
+								]
+							},
+							{
+								"group": "Integrationen",
+								"pages": [
+									"de/guides/using-the-api",
+									"de/guides/using-the-patch-api",
+									"de/guides/json-resume-schema",
+									"de/guides/using-the-mcp-server",
+									"de/guides/using-webmcp",
+									"de/guides/managing-applications-with-mcp",
+									"de/guides/using-agent-skills",
+									"de/guides/large-rpc-requests"
+								]
+							},
+							{
+								"group": "Anwendungsf\u00e4lle",
+								"pages": [
+									"de/use-cases/free-resume-builder",
+									"de/use-cases/open-source-resume-builder",
+									"de/use-cases/privacy-focused-resume-builder",
+									"de/use-cases/self-hosted-resume-builder",
+									"de/use-cases/api-mcp-resume-automation",
+									"de/use-cases/export-and-share-resumes",
+									"de/use-cases/ai-resume-builder"
+								]
+							},
+							{
+								"group": "Vergleiche",
+								"pages": [
+									"de/comparisons/reactive-resume-vs-canva",
+									"de/comparisons/reactive-resume-vs-adobe-express",
+									"de/comparisons/reactive-resume-vs-overleaf",
+									"de/comparisons/reactive-resume-vs-resume-com",
+									"de/comparisons/reactive-resume-vs-myperfectresume",
+									"de/comparisons/reactive-resume-vs-resume-now",
+									"de/comparisons/reactive-resume-vs-resume-io",
+									"de/comparisons/reactive-resume-vs-zety",
+									"de/comparisons/reactive-resume-vs-kickresume",
+									"de/comparisons/reactive-resume-vs-resumegemini",
+									"de/comparisons/reactive-resume-vs-jobscan",
+									"de/comparisons/reactive-resume-vs-resumod",
+									"de/comparisons/reactive-resume-vs-rezi",
+									"de/comparisons/reactive-resume-vs-careercircle",
+									"de/comparisons/reactive-resume-vs-novoresume",
+									"de/comparisons/reactive-resume-vs-livecareer",
+									"de/comparisons/reactive-resume-vs-freesumes"
+								]
+							},
+							{
+								"group": "Self-Hosting",
+								"pages": [
+									"de/self-hosting/docker",
+									"de/self-hosting/kubernetes",
+									"de/self-hosting/vercel",
+									"de/self-hosting/hostinger",
+									"de/self-hosting/cloudflare",
+									"de/self-hosting/nas"
+								]
+							},
+							{
+								"group": "Serverkonfiguration",
+								"pages": [
+									"de/self-hosting/environment-variables",
+									"de/self-hosting/sharing-domains",
+									"de/self-hosting/fonts",
+									"de/self-hosting/examples",
+									"de/self-hosting/job-search-and-ai",
+									"de/self-hosting/sso"
+								]
+							},
+							{
+								"group": "Upgrade-Anleitungen",
+								"pages": [
+									"de/self-hosting/upgrading-to-v6",
+									"de/self-hosting/migration"
+								]
+							},
+							{
+								"group": "Mitwirken",
+								"pages": [
+									"de/contributing/development",
+									"de/contributing/architecture",
+									"de/contributing/web-access",
+									"de/contributing/career-platform",
+									"de/contributing/translations",
+									"de/contributing/deployment-checks",
+									"de/contributing/storage-cleanup"
+								]
+							},
+							{
+								"group": "Community",
+								"pages": [
+									"de/community/sponsors",
+									"de/community/spotlight"
+								]
+							},
+							{
+								"group": "Rechtliches",
+								"pages": [
+									"de/legal/license",
+									"de/legal/privacy-policy",
+									"de/legal/terms-of-service"
+								]
+							}
+						]
+					},
+					{
+						"icon": "clock",
+						"tab": "\u00c4nderungsprotokoll",
+						"pages": [
+							"de/changelog/index"
+						]
+					},
+					{
+						"icon": "code",
+						"tab": "API-Referenz",
 						"openapi": "/spec.json"
 					}
 				]
