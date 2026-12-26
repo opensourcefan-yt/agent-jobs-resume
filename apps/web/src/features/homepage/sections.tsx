@@ -441,13 +441,11 @@ export function Closing() {
 		{
 			name: "App Store",
 			lead: t`Download on the`,
-			href: "https://go.rx.cv/ios",
 			icon: AppleLogoIcon,
 		},
 		{
 			name: "Google Play",
 			lead: t`Get it on`,
-			href: "https://go.rx.cv/android",
 			icon: GooglePlayLogoIcon,
 		},
 	];
@@ -497,17 +495,16 @@ export function Closing() {
 				<p className={cn(labelClass, "text-ink-3")}>{t`Also on mobile`}</p>
 				<div className="flex flex-wrap justify-center gap-3">
 					{stores.map((store) => (
-						<a
+						<div
 							key={store.name}
-							href={store.href}
-							className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-line-2 bg-raised px-5 py-2.5 text-start font-ui text-ink transition-[background-color,transform] duration-[160ms] ease-out-strong hover:bg-hover motion-safe:active:scale-[.97]"
+							className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-line-2 bg-raised px-5 py-2.5 text-start font-ui text-ink"
 						>
 							<store.icon aria-hidden="true" size={28} weight="fill" className="shrink-0" />
 							<span className="flex flex-col gap-0.5">
 								<span className="text-xs leading-tight text-ink-2">{store.lead}</span>
 								<span className="text-lg leading-tight font-semibold">{store.name}</span>
 							</span>
-						</a>
+						</div>
 					))}
 				</div>
 			</div>
