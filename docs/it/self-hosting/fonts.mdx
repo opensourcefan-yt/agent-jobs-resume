@@ -1,0 +1,238 @@
+---
+title: "Ospitare i caratteri del curriculum sul proprio server"
+description: "Servi i caratteri del curriculum dal tuo mirror in anteprime, esportazioni e pagine pubbliche."
+---
+
+Imposta `FONT_MIRROR_URL` per servire tutti i caratteri del catalogo dal tuo host statico. I client web e mobili
+attuali, i PDF generati dal server, le anteprime del selettore dei caratteri, l'HTML pubblico del curriculum e le
+schede di anteprima social usano lo stesso mirror. L'installazione predefinita continua a usare gli host originali
+dei caratteri.
+
+Il mirror è una directory di file preparati. Il rendering non scarica mai un file mancante da Google o jsDelivr.
+L'esportazione PDF segnala i caratteri mancanti; le etichette del selettore dei caratteri e l'HTML pubblico possono
+ripiegare sui caratteri di sistema quando i file non si caricano. I contenitori dei caratteri del catalogo vengono
+controllati per tabelle richieste, offset validi e checksum delle tabelle prima della memorizzazione nella cache.
+Questo rifiuta i file troncati e i fallback HTML restituiti con HTTP 200; non certifica ogni tabella o glifo
+OpenType. La tipografia del curriculum salvato non viene modificata.
+
+## Preparare i file
+
+Usa un checkout dei sorgenti corrispondente alla versione installata (Node 26 e il suo pnpm bloccato). Esamina
+l'intero catalogo:
+
+```sh
+pnpm fonts:mirror --all --plan
+```
+
+Prepara una nuova directory; lo strumento si rifiuta di sovrascrivere una directory esistente:
+
+```sh
+pnpm fonts:mirror --all --out data/font-mirror-v1
+```
+
+Lo strumento scarica anteprima, pesi e corsivi di ogni famiglia selezionata, copia le note di licenza originali e
+scrive `manifest.json` con URL di origine, dimensioni e checksum SHA-256 solo dopo che ogni download è riuscito.
+Quattro file vengono scaricati contemporaneamente; ogni file ha un limite di dimensione e un timeout. Prepara
+mentre sei online, poi trasferisci l'intera directory, inclusa `licenses/`, sull'host statico. Nessun file di
+carattere viene aggiunto all'immagine dell'applicazione.
+
+Per un'installazione più piccola o un test, seleziona famiglie e lingue del curriculum:
+
+```sh
+pnpm fonts:mirror --family "Source Sans 3" --family "Computer Modern Bright" \
+  --locale en-US --locale zh-CN --locale ar-SA --out data/font-mirror-v1
+```
+
+Questo include le famiglie selezionate e i fallback del renderer per punteggiatura, simboli, emoji e lingue
+richieste. Un sottoinsieme non limita il selettore dei caratteri: scegliere un'altra famiglia, importare un
+curriculum esistente o aggiungere un altro sistema di scrittura può richiedere file aggiuntivi. Usa `--all` per
+l'intero catalogo. Includi tutte le famiglie usate dai tuoi curriculum e dalle tue lettere e ripeti la preparazione
+dopo le modifiche al catalogo in un aggiornamento.
+
+Se non è possibile trovare la nota di licenza originale di un carattere, la preparazione si interrompe. Ottieni la
+nota di quel carattere dal suo progetto upstream e mettila in una directory come `<family>.txt`, poi passa
+`--licenses <directory>`. Nessuna licenza viene dedotta o sostituita. Una directory di preparazione non riuscita è
+incompleta; usa una nuova directory per il tentativo successivo.
+
+L'host e il percorso di origine formano il percorso del mirror, ad esempio:
+
+```text
+font-mirror-v1/
+├── fonts.gstatic.com/s/roboto/v51/…ttf
+├── cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+├── licenses/
+└── manifest.json
+```
+
+Mantieni invariati nomi dei file e maiuscole/minuscole delle directory. Servi i byte direttamente, senza
+autenticazione o reindirizzamenti.
+
+## Configurare l'istanza
+
+```dotenv
+FONT_MIRROR_URL=https://fonts.example.com/resume
+```
+
+Questo indirizzo deve essere raggiungibile **sia** dai browser/dispositivi **sia** dal server dell'app. Un nome di
+servizio Docker come `http://fonts` non è raggiungibile dal browser di un visitatore. Usa HTTPS quando
+l'applicazione usa HTTPS e servi il mirror con CORS che consenta la lettura dei caratteri dall'applicazione, dai
+domini pubblici/personalizzati del curriculum e dalle anteprime in sandbox. Poiché i caratteri sono risorse
+pubbliche, `Access-Control-Allow-Origin: *` è adatto quando non sono richieste credenziali. L'impostazione accetta
+un URL HTTP(S) assoluto con un percorso facoltativo, senza credenziali, query o frammento.
+
+Per Docker, aggiungi la variabile all'ambiente dell'app e riavvia/ricrea il contenitore dell'app. Non è necessaria
+alcuna ricompilazione del frontend. Come esempio di sviluppo locale, esponi un contenitore nginx statico sulla
+porta 8080 con la cartella preparata montata in sola lettura in `/usr/share/nginx/html`. Usa una configurazione
+come questa:
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    location / {
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+}
+```
+
+Imposta `FONT_MIRROR_URL` sull'indirizzo raggiungibile dall'esterno di quel server, ad esempio
+`http://192.168.1.20:8080` su una rete di sviluppo locale HTTP fidata. Per la produzione, servi la stessa directory
+tramite il tuo host statico HTTPS. Su Vercel, imposta la variabile d'ambiente del backend e ridistribuisci; il
+mirror rimane sull'host statico esterno.
+
+`FONT_MIRROR_URL` ha la precedenza sul vecchio `WEB_FONT_BASE_URL`. Rimuovila e riavvia per tornare al comportamento
+precedente dei caratteri. La configurazione raggiunge i client attuali tramite l'endpoint pubblico dei flag; non
+contiene credenziali. Ricarica i client web dopo averla modificata. L'app nativa mostra i PDF renderizzati dal
+server, quindi l'impostazione del server copre le sue anteprime ed esportazioni. Le versioni mobili installate in
+precedenza non comprendono questa impostazione e devono essere aggiornate.
+
+Quando sostituisci i byte dei caratteri, pubblica un percorso del mirror con versione (ad esempio `/resume/v2`) e
+aggiorna l'impostazione. Le cache dei caratteri usano come chiave l'URL risolto; sovrascrivere un file allo stesso
+URL non invalida i client in esecuzione. Mantieni disponibile il percorso precedente del mirror durante il rollout
+per i client che usano ancora la configurazione precedente.
+
+## Verificare la distribuzione
+
+Inizia con le cache dei caratteri/del browser svuotate. Blocca le richieste a `fonts.gstatic.com`,
+`fonts.gstatic.cn` e `cdn.jsdelivr.net`, poi apri il selettore dei caratteri, modifica un curriculum, esporta il suo
+PDF e visita la sua pagina pubblica. Controlla le richieste **tentate**, inclusi i fallimenti; solo il tuo mirror
+configurato dovrebbe ricevere richieste di caratteri. Includi grassetto, corsivo, le lingue del curriculum, frecce
+e simboli. Prova anche una lettera e un client mobile.
+
+Rimuovi temporaneamente un file richiesto del mirror: la generazione del PDF dovrebbe segnalare un errore di
+carattere, senza riprovare con un host originale dei caratteri. Rimetti il file e riprova. I recuperi dei caratteri
+dal mirror rifiutano i reindirizzamenti; la CSP dei caratteri dell'HTML pubblico limita i caricamenti dei caratteri
+alle origini dell'applicazione e del mirror. Immagini e servizi AI facoltativi hanno il proprio comportamento di
+rete: questa impostazione controlla i caratteri del catalogo, non ogni risorsa esterna di un curriculum.
+
+## Mirror server legacy Computer Modern
+
+Imposta `WEB_FONT_BASE_URL` quando vuoi che il server Node.js recuperi i file dei caratteri Computer Modern da un
+mirror che controlli. Ti servono un'istanza Agent4Jobs Resume in esecuzione e un server HTTP(S) in grado di servire
+file statici.
+
+<Warning>
+  Questa impostazione non rende il caricamento dei caratteri offline o senza Google. Copre solo cinque famiglie
+  Computer Modern nei PDF generati dal server. Le altre famiglie del catalogo, inclusi i caratteri di fallback
+  Noto, mantengono i loro URL Google. Il rendering PDF nel browser e le anteprime del selettore dei caratteri
+  mantengono tutti i loro URL originali, anche per i caratteri Computer Modern.
+</Warning>
+
+### 1. Preparare il mirror
+
+Copia la directory `font/` dai sorgenti `bitmaks/cm-web-fonts` usati dal `packages/fonts/src/webfontlist.json` della
+tua versione sul tuo server di file statici. Mantieni nomi delle directory, nomi dei file e maiuscole/minuscole:
+
+```text
+cm/
+└── font/
+    ├── Bright/
+    ├── Concrete/
+    ├── Sans/
+    ├── Serif/
+    └── Typewriter/
+```
+
+Queste directory forniscono Computer Modern Bright, Concrete, Sans, Serif e Typewriter. Crea un mirror di ogni file
+di peso e corsivo a cui si fa riferimento, non solo del carattere di anteprima. L'app non include questi file né
+popola il tuo mirror. Mantieni le note di licenza upstream con il tuo mirror.
+
+Ad esempio, con un URL di base `https://fonts.example.com/cm`, questo URL originale:
+
+```text
+https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+```
+
+diventa:
+
+```text
+https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Usa un URL HTTP(S) assoluto senza stringa di query o frammento. Gli spazi circostanti e le barre finali vengono
+rimossi. Non includere il segmento `font/` nell'URL di base: il resolver lo aggiunge. Usa un indirizzo raggiungibile
+dal server dell'app; all'interno di Docker, `localhost` si riferisce al contenitore dell'app stesso. Il mirror deve
+servire i byte dei caratteri senza una pagina di accesso.
+
+### 2. Configurare l'installazione
+
+```dotenv
+WEB_FONT_BASE_URL="https://fonts.example.com/cm"
+```
+
+| Installazione   | Dove impostarla                                                                   | Applicare la modifica                                                                 |
+| --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Docker Compose  | Il file `.env` dell'app, caricato tramite `env_file`.                             | Esegui `docker compose up -d` per ricreare il contenitore dell'app. Non è necessaria alcuna ricompilazione dell'immagine. |
+| Kubernetes      | Il Secret o ConfigMap d'ambiente dell'app.                                        | Riavvia l'installazione dell'app in modo che i nuovi pod la leggano.                  |
+| Checkout sorgenti | `.env` nella root per il server di produzione, o `.env.local` per `pnpm dev`.   | Riavvia il server o il comando di sviluppo.                                           |
+| Vercel          | Le variabili d'ambiente del progetto per l'ambiente di installazione previsto.    | Ridistribuisci il backend.                                                            |
+
+Il server convalida l'URL all'avvio. Un valore non impostato o vuoto conserva gli URL originali. Rimuovi la
+variabile e riavvia o ridistribuisci per tornare alla CDN predefinita.
+
+Imposta questo valore prima di avviare il server. L'entry PDF del server lo fornisce al caricatore dei caratteri; il
+catalogo condiviso dei caratteri non legge le variabili d'ambiente. Questa impostazione non è esposta all'app
+browser Vite; ricompilare l'app web non abilita il mirror nel browser.
+L'installazione Cloudflare Workers non è coperta da questa configurazione del server Node.js.
+
+### 3. Controllare la distribuzione
+
+Dalla rete del server dell'app, richiedi un file del mirror:
+
+```bash
+curl --fail --output /dev/null https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Poi genera un PDF tramite il server per un curriculum che usa Computer Modern Bright. Controlla i log di accesso del
+mirror per le richieste a `font/Bright/`. Ripeti con eventuali altre famiglie Computer Modern che usi. Un file di
+peso o corsivo mancante può far fallire il rendering PDF; il mirror non viene riprovato rispetto alla CDN originale.
+
+I recuperi dei caratteri da server a server non richiedono intestazioni CORS. Se anche un'altra applicazione browser
+usa il tuo mirror, configura quell'host per consentire la sua origine e servire il tipo di contenuto appropriato per
+i caratteri. Le sole intestazioni CORS non abilitano questa impostazione nell'app browser di Agent4Jobs Resume.
+
+Richieste esterne a Google possono ancora verificarsi per caratteri di fallback di punteggiatura, simboli, emoji o
+lingue, anche quando i caratteri scelti per titoli e corpo sono Computer Modern. Con l'implementazione attuale sono
+previste anche richieste di rete del browser agli host originali dei caratteri.
+
+## Pagine correlate
+
+- [Variabili d'ambiente](/it/self-hosting/environment-variables#font-mirror): valore predefinito e vincoli URL dell'impostazione.
+- [Self-hosting con Docker](/it/self-hosting/docker): configura il contenitore dell'applicazione.
+- [Personalizzare la tipografia](/it/guides/customizing-typography): scegli i caratteri per titoli e corpo.
+
+## Test smoke del checkout sorgenti
+
+Con il sottoinsieme multilingue di esempio preparato e servito, esegui il test browser dedicato rispetto al database
+locale usa e getta. Controlla i flag runtime effettivi, il download PDF dal browser, l'esportazione PDF dal server e
+l'HTML pubblico bloccando le richieste del browser agli host originali dei caratteri. Richiede Chromium, `pdftotext`
+di Poppler e PostgreSQL locale, come descritto in [Configurazione di sviluppo](/contributing/development):
+
+```sh
+FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts
+```
+
+Questo test per l'operatore viene saltato quando `FONT_MIRROR_URL` non è impostata. I test unitari coprono la
+risoluzione predefinita e con mirror, il passaggio worker/thread principale, il cambio nativo del server, la
+configurazione offline, i caratteri mancanti e i reindirizzamenti rifiutati.

@@ -1,0 +1,51 @@
+---
+title: "Costruttore di curriculum self-hosted"
+description: "Esegui Agent4Jobs Resume sul tuo server con Docker, Kubernetes o Vercel: PostgreSQL, archiviazione locale o S3, single sign-on e set completo funzioni v6."
+---
+
+Puoi eseguire Agent4Jobs Resume sulla tua infrastruttura invece di usare [agent4jobs.vercel.app](https://agent4jobs.vercel.app). Un'istanza self-hosted ha le stesse funzioni dell'app ospitata: curriculum, lettere di presentazione, modalità Controlla, link pubblici, tracker candidature, assistente AI, API e server MCP.
+
+## Quando il self-hosting è adatto
+
+Fai self-hosting quando devi controllare dove vivono i dati, chi può accedere e con quali servizi esterni parla l'app. Motivi comuni sono un'azienda o scuola che vuole il proprio strumento curriculum, regole rigide di residenza dati o un server personale che già esegui.
+
+Se ti serve solo un curriculum per te, l'app ospitata richiede meno lavoro.
+
+## Cosa richiede una distribuzione
+
+L'immagine di produzione esegue un singolo processo Node.js sulla porta 3000 che serve app, API e server MCP. Intorno ti servono:
+
+- **PostgreSQL** per account, documenti e candidature. Le migrazioni database partono automaticamente all'avvio del server.
+- **Archiviazione file** per foto e caricamenti: cartella locale, qualsiasi servizio compatibile S3 o Vercel Blob.
+- **SMTP** per email account. Senza, nessuna email viene inviata, quindi reset password, verifica email e cambi email non funzionano (il server registra solo destinatario e oggetto di ogni email). Va bene per test.
+- **Facoltativo: Redis e segreto di crittografia.** Entrambi servono per provider AI salvati e assistente. Le funzioni curriculum principali funzionano senza.
+- **Facoltativo: single sign-on** tramite Google, GitHub, LinkedIn o provider OpenID Connect personalizzato.
+
+Il rendering PDF non richiede servizi extra: non c'è browser headless da eseguire.
+
+## Modi per distribuire
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/self-hosting/docker">
+    Strada principale: Docker Compose con PostgreSQL.
+  </Card>
+  <Card title="Kubernetes" icon="dharmachakra" href="/self-hosting/kubernetes">
+    Esegui la stessa immagine in un cluster.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/self-hosting/vercel">
+    Distribuisci frontend e backend come Vercel Services.
+  </Card>
+  <Card title="Esempi" icon="layer-group" href="/self-hosting/examples">
+    Configurazioni pronte con reverse proxy e archiviazione.
+  </Card>
+</CardGroup>
+
+Ogni impostazione è elencata in [Variabili d'ambiente](/self-hosting/environment-variables). Per provider di accesso, vedi [Single sign-on](/self-hosting/sso).
+
+## Aggiornare un'istanza esistente
+
+Esegui già v5? Leggi [Migrazione da v5](/self-hosting/upgrading-to-v6) prima di scaricare la nuova immagine. Copre cosa cambia in database, API e server MCP. Per istanze v4 più vecchie, vedi [Migrazione da v4](/self-hosting/migration).
+
+<Tip>
+  Quando segui esempi API, MCP o condivisione in questa documentazione, sostituisci `https://agent4jobs.vercel.app` con l'indirizzo della tua istanza.
+</Tip>

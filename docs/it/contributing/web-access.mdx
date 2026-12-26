@@ -1,0 +1,64 @@
+---
+title: "Adattatori di accesso web"
+description: "Contratti condivisi di ricerca e lettura, proprietà dei provider, sicurezza e controlli per contribuire."
+---
+
+Applications e l'Assistente condividono `searchWeb` e `readPage` in
+`packages/api/src/features/web-access/`. Mantieni lì il recupero generico; l'analisi di JobPosting e il suffisso di query
+`job posting` appartengono ad Applications. Tutti e tre i provider usano il trasporto JSON condiviso e limitato con risposte
+convalidate. Seleziona un adattatore tramite il discriminante del provider, senza un registro di plugin né una distribuzione a
+ventaglio verso provider a pagamento.
+
+## Contratto condiviso
+
+Entrambe le funzioni ricevono una `WebAccessConnection` risolta dal server, l'ID utente autenticato e un segnale di
+interruzione facoltativo. La ricerca restituisce URL pubblico, titolo e frammento facoltativo. La lettura restituisce contenuto
+limitato, formato, URL richiesto e risolto, momento del recupero, momento di recupero del provider quando fornito, metodo,
+troncamento e completezza. L'HTML facoltativo resta lato server per l'analizzatore JobPosting. Ricevere contenuto adesso non
+prova che sia stato recuperato dall'origine adesso, e un HTTP 200 non prova una descrizione del lavoro completa.
+
+Risolvi la connessione selezionata per richiesta o per esecuzione dell'assistente tramite `webAccessService`. Non accettare mai
+credenziali, ID utente, intestazioni arbitrarie o URL di provider dagli input degli strumenti del modello. Le connessioni
+personali hanno endpoint ufficiali fissi; solo la configurazione Firecrawl controllata dall'operatore accetta un URL di servizio
+personalizzato.
+
+## Sicurezza e comportamento
+
+Il confine condiviso possiede i limiti di frequenza, la scadenza complessiva, la validazione degli obiettivi pubblici e i
+risultati limitati. Preserva i controlli DNS, sugli indirizzi privati e sui reindirizzamenti nel lettore integrato. I lettori
+esterni hanno bisogno di protezioni equivalenti dentro i loro servizi, perché un controllo iniziale dell'URL non può imporre il
+comportamento di rete di un lettore remoto. Annullamento e URL non sicuri si fermano immediatamente. I fallimenti di lettura
+esterna recuperabili possono usare il lettore integrato dentro lo stesso budget; la ricerca non passa mai in silenzio a un altro
+provider a pagamento.
+
+Il trasporto HTTP condiviso riporta `401`/`403` come fallimento di autenticazione, `402` come quota esaurita e `429` come limite
+di richieste temporaneo. I corpi di errore dei provider vengono scartati. Un limite di richieste non contrassegna le credenziali
+salvate come non valide. I client di ricerca aggiornano lo stato salvato dopo un fallimento e offrono la riparazione della
+connessione personale sul posto; la ricerca fornita dall'operatore nomina invece il recupero da parte dell'amministratore.
+
+I proprietari condivisi della chat web/nativa aggiornano lo stato web al completamento e al fallimento dentro l'account
+richiedente. I messaggi di Coach e dei documenti decodificano i fallimenti registrati degli strumenti web e i risultati di
+fallback del lettore integrato; la prosa del modello non può creare un avviso di riparazione. Un fallimento del lettore personale
+resta separato da un servizio di ricerca dell'operatore funzionante. La riparazione conserva la bozza non inviata nel compositore.
+
+Rifiuta risultati malformati, vuoti e di sfida di accesso. Per Tavily, usa l'estrazione Markdown completa senza riordinamento
+basato sulla query e ispeziona i fallimenti per URL anche quando lo stato HTTP è 200. Per Exa, richiedi il testo della pagina e
+i controlli di freschezza attuali invece di `livecrawl`, evidenziazioni o riassunti deprecati. Mantieni piccole le risposte di
+ricerca e leggi una pagina selezionata solo quando richiesto. Il contenuto remoto è dato non fidato, anche nell'output degli
+strumenti dell'assistente.
+
+I test di connessione chiamano `probeWebAccess`, che sonda ricerca e lettura del provider in modo indipendente senza fallback
+integrato. Le interrogazioni di stato non chiamano i provider. I log possono contenere provider, operazione, durata, categoria di
+fallimento sicura ed esito del fallback; non devono mai contenere chiavi, pagine grezze o contenuto privato del curriculum.
+
+## Controlli per contribuire
+
+Estendi i test HTTP simulati condivisi basati su tabelle per mappatura, fallimenti per URL, fallimenti di
+autenticazione/quota, risultati malformati/vuoti, timeout, limiti di risposta e interruzione. Preserva i test integrati su
+URL/DNS/reindirizzamenti e fallback. I controlli di integrazione delle credenziali usano `INTEGRATIONS_TEST_DATABASE_URL` con
+schemi isolati in un database usa e getta. Esegui i controlli dei tipi interessati, il lint non mutante, i confini dei pacchetti
+e i controlli di compilazione di produzione/serverless.
+
+Esegui separatamente il [controllo di connessione live facoltativo](/it/self-hosting/job-search-and-ai#controllo-connessione-live-facoltativo)
+per ogni provider supportato con le credenziali di prova del manutentore. Registra quali controlli live sono passati e quali non
+erano disponibili; i controlli simulati non verificano un account a pagamento, una quota o la distribuzione di un servizio remoto.

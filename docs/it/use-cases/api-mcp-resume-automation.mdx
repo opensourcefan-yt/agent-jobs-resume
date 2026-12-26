@@ -1,0 +1,58 @@
+---
+title: "Automazione curriculum API e MCP"
+description: "Automatizza curriculum, lettere di presentazione e candidature in Agent4Jobs Resume con chiavi API, endpoint OpenAPI, Patch API e server MCP."
+---
+
+Agent4Jobs Resume ha un'API autenticata e un server MCP, così script, integrazioni e client AI come Claude o Cursor possono lavorare con i tuoi documenti e candidature. Entrambi usano gli stessi dati account che vedi nell'app.
+
+## Cosa puoi automatizzare
+
+Tramite API e server MCP, un client che agisce come te può:
+
+- **Curriculum:** elencare, leggere, creare, importare, duplicare, applicare patch, bloccare, eliminare, scaricare come PDF e leggere statistiche di condivisione.
+- **Lettere di presentazione:** elencare, leggere, creare, aggiornare, duplicare, esportare, importare ed eliminare.
+- **Candidature:** creare e aggiornare candidature, spostarle tra fasi, aggiungere note e colloqui, modificare la cronologia attività, allegare i documenti inviati, aggiornare o eliminare in blocco e importare righe da un foglio di calcolo.
+- **Azioni mirate al lavoro:** compilare una candidatura da un annuncio, valutare un curriculum rispetto a esso, creare una copia adattata del curriculum e redigere un messaggio come un follow-up.
+
+Le azioni mirate al lavoro usano il tuo provider AI, collegato in **Impostazioni → AI**.
+
+## API o MCP?
+
+Usa l'**API** per script, servizi e integrazioni che scrivi tu. È descritta da una specifica OpenAPI e supporta richieste grandi.
+
+Usa il **server MCP** quando vuoi che un client AI che parla Model Context Protocol legga e modifichi i curriculum tramite strumenti pronti. L'indirizzo da incollare nel client è mostrato sotto **Server MCP** in **Impostazioni → Sviluppatore**.
+
+Per modifiche mirate al curriculum, preferisci la Patch API (operazioni JSON Patch) alla sostituzione dell'intero curriculum. Cambia solo i campi nominati, quindi è meno probabile sovrascrivere qualcosa per errore.
+
+## Autenticazione
+
+Crea una chiave API in **Impostazioni → Sviluppatore → Chiavi API**. Le chiavi agiscono come te con l'accesso scelto. Le nuove chiavi iniziano in **Sola lettura**; scegli **Lettura, scrittura ed eliminazione** solo quando il flusso deve cambiare dati. Scegli scadenza **30 giorni**, **90 giorni** o **Mai**, la chiave è mostrata una volta e puoi revocarla in qualsiasi momento. I client MCP che supportano OAuth possono accedere senza chiave.
+
+Se fai self-hosting, sostituisci `https://agent4jobs.vercel.app` con l'indirizzo della tua istanza in ogni esempio API e MCP.
+
+<Info>
+  Le modifiche automatizzate sono modifiche reali al tuo account. Prova un nuovo flusso prima su un duplicato di un curriculum e usa la Cronologia nell'editor per tornare indietro se qualcosa va storto.
+</Info>
+
+## Quando non usare l'automazione
+
+Per modificare un curriculum a mano, scegliere un modello o controllare il layout, l'editor è più veloce. L'automazione conviene quando ripeti la stessa modifica su molti documenti, mantieni candidature sincronizzate con un altro strumento o vuoi che un client AI scriva per te.
+
+## Passi successivi
+
+<CardGroup cols={2}>
+  <Card title="Usa l'API" icon="code" href="/guides/using-the-api">
+    Crea una chiave e fai la prima richiesta.
+  </Card>
+  <Card title="Usa la Patch API" icon="pen-to-square" href="/guides/using-the-patch-api">
+    Cambia campi specifici del curriculum con JSON Patch.
+  </Card>
+  <Card title="Usa il server MCP" icon="robot" href="/guides/using-the-mcp-server">
+    Collega Claude, Cursor o un altro client MCP.
+  </Card>
+  <Card title="Gestisci candidature con MCP" icon="briefcase" href="/guides/managing-applications-with-mcp">
+    Segui le candidature da un client AI.
+  </Card>
+</CardGroup>
+
+Per la forma dei dati del curriculum, vedi lo [schema JSON Resume](/guides/json-resume-schema). Per payload grandi, vedi [Richieste RPC grandi](/guides/large-rpc-requests).

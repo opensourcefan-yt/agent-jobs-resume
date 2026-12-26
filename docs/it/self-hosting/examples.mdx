@@ -1,0 +1,536 @@
+---
+title: "Esempi di deployment"
+description: "Configurazioni pronte da copiare per Agent4Jobs Resume self-hosted: Caddy, Traefik e nginx con HTTPS, storage S3, Redis, AI locale con Ollama e altro."
+---
+
+Ogni sezione di questa pagina risolve un compito comune di self-hosting e si basa sulla configurazione a due container di
+[Self-hosting con Docker](/it/self-hosting/docker). Sostituisci `resume.example.com` con il tuo dominio e mantieni il
+file `.env` di quella guida, salvo diversa indicazione di una sezione.
+
+## Cosa serve a ogni reverse proxy
+
+Qualunque proxy tu usi, configuralo in modo che:
+
+- **L'intero sito vada all'app.** L'app serve pagine, l'API (`/api/`), il server MCP (`/mcp`), i caricamenti e le
+  risorse da un unico indirizzo. Non dividere né riscrivere i percorsi.
+- **`APP_URL` sia l'indirizzo pubblico**, per esempio `APP_URL="https://resume.example.com"`.
+- **Ci si fidi solo dell'indirizzo socket effettivo del proxy.** Imposta `TRUSTED_PROXIES` sull'app sull'IP privato del
+  proxy o su un CIDR con ambito ristretto. Altrimenti i visitatori condividono i limiti basati sull'IP del proxy per
+  l'accesso e per la password del curriculum. Il server Node percorre `X-Forwarded-For` da destra a sinistra attraverso
+  i passaggi fidati; ignora l'header proveniente da peer non fidati.
+- **Gli header IP forniti dal client vengano sostituiti o rimossi.** Queste ricette mettono il proxy direttamente al
+  confine di internet. Caddy e Traefik usano la loro gestione sicura predefinita degli header inoltrati; nginx sovrascrive
+  esplicitamente `X-Forwarded-For`. Non attivare la fiducia non sicura di un proxy negli header inoltrati. Una CDN o un
+  altro proxy davanti ha bisogno di una propria configurazione di fiducia limitata; non copiare un intervallo di fiducia
+  che copre tutti gli indirizzi.
+- **Le risposte in streaming non vengano messe in buffer** e le letture inattive siano consentite per almeno 5 minuti. Le
+  risposte dell'assistente e gli aggiornamenti in tempo reale arrivano in streaming dal server, e una singola risposta
+  dell'assistente può richiedere fino a 4 minuti.
+- **Vengano accettati corpi di richiesta di almeno 50 MB.** Le persone possono allegare all'assistente file fino a 25 MB,
+  e il browser li invia codificati in base64, il che li rende circa un terzo più grandi.
+
+<Warning>
+  Una volta che un proxy è davanti, non pubblicare la porta `3000` dell'app su un'interfaccia pubblica, o i client
+  potranno aggirare l'HTTPS e i controlli di accesso del proxy. Rimuovi la voce `ports`, oppure collegala a
+  `127.0.0.1:3000:3000`.
+</Warning>
+
+Le ricette assegnano al proxy `172.30.107.2` su una rete Docker privata `172.30.107.0/24` e impostano
+`TRUSTED_PROXIES="172.30.107.2"` sull'app. Scegli una subnet inutilizzata per il tuo host; se la cambi, cambia tutti e
+tre i valori insieme. Non sostituirla con un ampio intervallo privato. Vedi
+[Fiducia nel reverse proxy](/it/self-hosting/environment-variables#reverse-proxy-trust).
+
+## Caddy
+
+[Caddy](https://caddyserver.com/) ottiene e rinnova i certificati HTTPS da solo e trasmette le risposte in streaming senza
+impostazioni aggiuntive, quindi richiede la configurazione minore.
+
+```yaml compose.yml
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 172.30.107.2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  reactive-resume:
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+    volumes:
+      - reactive_resume_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  postgres_data:
+  reactive_resume_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+```text Caddyfile
+resume.example.com {
+	request_body {
+		max_size 50MB
+	}
+	reverse_proxy reactive-resume:3000 {
+		header_up -CF-Connecting-IP
+		header_up -CF-Connecting-IPv6
+		header_up -True-Client-IP
+	}
+}
+```
+
+Punta il DNS del tuo dominio al server, imposta `APP_URL="https://resume.example.com"` in `.env` ed esegui
+`docker compose up -d`. Caddy sostituisce qualsiasi header `X-Forwarded-For` inviato da un client con l'indirizzo reale
+del client, e le righe `header_up` eliminano gli altri header IP.
+
+## Traefik
+
+[Traefik](https://traefik.io/) legge le sue rotte dalle etichette Docker e ottiene i certificati da Let's Encrypt.
+
+```yaml compose.yml lines expandable
+services:
+  traefik:
+    image: traefik:v3
+    restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 172.30.107.2
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  reactive-resume:
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+    volumes:
+      - reactive_resume_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.reactive-resume.rule=Host(`resume.example.com`)"
+      - "traefik.http.routers.reactive-resume.entrypoints=websecure"
+      - "traefik.http.routers.reactive-resume.tls.certresolver=letsencrypt"
+      - "traefik.http.services.reactive-resume.loadbalancer.server.port=3000"
+      # Drop client-supplied IP headers; Traefik sets X-Forwarded-For itself.
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.CF-Connecting-IP="
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.CF-Connecting-IPv6="
+      - "traefik.http.middlewares.reactive-resume-ip.headers.customrequestheaders.True-Client-IP="
+      - "traefik.http.routers.reactive-resume.middlewares=reactive-resume-ip"
+
+volumes:
+  traefik_letsencrypt:
+  postgres_data:
+  reactive_resume_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+Aggiungi `ACME_EMAIL="you@example.com"` a `.env` per gli avvisi di Let's Encrypt. Traefik salta i container il cui controllo
+di integrità fallisce, quindi instrada verso l'app solo una volta che `/api/health` risponde `200`.
+
+Questo esempio serve un unico nome host dell'applicazione. Per aggiungere un alias breve o permettere agli utenti di
+collegare i propri domini, segui [Domini condivisi](/self-hosting/sharing-domains); i domini personalizzati richiedono
+anche la verifica DNS e il provider HTTP.
+
+## nginx
+
+Con [nginx](https://nginx.org/) gestisci i certificati da solo, per esempio con [Certbot](https://certbot.eff.org/).
+Aggiungi questo servizio al file compose della guida Docker e rimuovi la voce `ports` dal servizio `reactive-resume`:
+
+```yaml compose.yml
+nginx:
+  image: nginx:stable-alpine
+  restart: unless-stopped
+  networks:
+    default:
+      ipv4_address: 172.30.107.2
+  ports:
+    - "80:80"
+    - "443:443"
+  volumes:
+    - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    - ./certs:/etc/nginx/certs:ro
+  depends_on:
+    - reactive-resume
+```
+
+Aggiungi quanto segue rispettivamente al servizio dell'app e al livello superiore di quel file compose. In questo modo
+l'indirizzo privato di nginx viene fissato e ci si fida solo di quell'indirizzo:
+
+```yaml compose.yml
+services:
+  reactive-resume:
+    environment:
+      TRUSTED_PROXIES: "172.30.107.2"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.107.0/24
+```
+
+```nginx nginx.conf lines expandable
+server {
+    listen 80;
+    server_name resume.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name resume.example.com;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # Assistant attachments can be up to 25 MB, sent base64-encoded.
+    client_max_body_size 50m;
+
+    location / {
+        proxy_pass http://reactive-resume:3000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Don't pass client-supplied IP headers on (an empty value removes them).
+        proxy_set_header CF-Connecting-IP   "";
+        proxy_set_header CF-Connecting-IPv6 "";
+        proxy_set_header True-Client-IP     "";
+
+        # Assistant replies and live updates stream; don't hold them back.
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}
+```
+
+## Usare un server PostgreSQL esistente
+
+Se esegui già PostgreSQL, o usi un database gestito, ometti il servizio `postgres` e punta `DATABASE_URL` al tuo server.
+Crea un database vuoto e un utente che ne sia proprietario; l'app crea le sue tabelle al primo avvio.
+
+```bash .env
+DATABASE_URL="postgresql://reactive_resume:password@db.example.com:5432/reactive_resume?sslmode=verify-full"
+```
+
+- Usa `sslmode=verify-full` (o l'equivalente del tuo provider) ogni volta che la connessione lascia l'host, in modo che
+  l'app controlli il certificato del server.
+- Se `DATABASE_URL` punta a un pooler di connessioni, aggiungi una connessione diretta in `DATABASE_MIGRATION_URL` per le
+  migrazioni all'avvio.
+- Non esporre mai PostgreSQL a internet senza TLS e un firewall.
+
+## Conservare i caricamenti in uno storage compatibile con S3
+
+Lo storage S3 ti permette di eliminare il volume `/app/data`, ed è obbligatorio se le persone allegano file
+nell'assistente. L'app passa a S3 una volta impostati chiave di accesso, chiave segreta e bucket. Il bucket può restare
+privato: l'app legge gli oggetti con le proprie credenziali e li serve da sola.
+
+<Tabs>
+  <Tab title="AWS S3">
+    ```bash .env
+    S3_ACCESS_KEY_ID="AKIA..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="my-reactive-resume"
+    S3_REGION="eu-central-1"
+    ```
+  </Tab>
+  <Tab title="Cloudflare R2">
+    ```bash .env
+    S3_ACCESS_KEY_ID="..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="reactive-resume"
+    S3_REGION="auto"
+    S3_ENDPOINT="https://<account-id>.r2.cloudflarestorage.com"
+    ```
+  </Tab>
+  <Tab title="MinIO o SeaweedFS">
+    ```bash .env
+    S3_ACCESS_KEY_ID="..."
+    S3_SECRET_ACCESS_KEY="..."
+    S3_BUCKET="reactive-resume"
+    S3_ENDPOINT="http://minio:9000"
+    S3_FORCE_PATH_STYLE="true"
+    ```
+  </Tab>
+</Tabs>
+
+Il bucket deve esistere prima che l'app si avvii. Controlla `/api/health`: la sua voce `storage` dovrebbe mostrare
+`"type": "s3"` e `"status": "healthy"`. I file già in `/app/data` non vengono spostati; copiali nel bucket, mantenendo i
+loro percorsi, se converti un'istanza esistente.
+
+## Aggiungere Redis e attivare l'AI
+
+I provider AI personali richiedono `ENCRYPTION_SECRET`; la
+[configurazione AI condivisa](/self-hosting/job-search-and-ai) no. Redis è facoltativo su un singolo server, ma con esso
+una risposta dell'assistente continua ad arrivare in streaming dopo il ricaricamento della pagina. Aggiungi un servizio
+Redis al tuo file compose:
+
+```yaml compose.yml
+redis:
+  image: redis:latest
+  restart: unless-stopped
+  command: redis-server --appendonly yes
+  volumes:
+    - redis_data:/data
+  healthcheck:
+    test: ["CMD", "redis-cli", "ping"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+```
+
+Aggiungi `redis_data:` sotto `volumes:` e aggiungi `redis` al `depends_on` dell'app con `condition: service_healthy`. Poi
+aggiungi a `.env`:
+
+```bash .env
+# Generate with: openssl rand -hex 32. Keep it different from AUTH_SECRET.
+ENCRYPTION_SECRET="..."
+REDIS_URL="redis://redis:6379"
+```
+
+Esegui `docker compose up -d`. Ora le persone possono aggiungere il proprio provider AI; vedi
+[Collegare un provider AI](/it/guides/using-ai) e [Usare l'assistente](/it/guides/using-the-assistant).
+
+<Note>
+  Redis conserva le risposte dell'assistente in streaming, che includono i messaggi delle persone. Tienilo sulla rete
+  Docker privata e non pubblicarne la porta.
+</Note>
+
+## Usare un modello AI locale con Ollama
+
+Per mantenere le richieste AI sul tuo hardware, esegui [Ollama](https://ollama.com/) accanto all'app. Per impostazione
+predefinita l'app accetta solo indirizzi di provider `https://` pubblici, quindi attivi un flag che consente quelli locali.
+
+<Warning>
+  `FLAG_ALLOW_UNSAFE_AI_BASE_URL` permette a ogni utente di far inviare al tuo server richieste a qualsiasi indirizzo
+  della tua rete. Attivalo solo per un'istanza in cui ti fidi di ogni utente, come un server personale o familiare.
+</Warning>
+
+<Steps>
+  <Step title="Aggiungi Ollama a compose.yml">
+    ```yaml compose.yml
+      ollama:
+        image: ollama/ollama
+        restart: unless-stopped
+        volumes:
+          - ollama_data:/root/.ollama
+    ```
+
+    Aggiungi `ollama_data:` sotto `volumes:`, avvialo e scarica un modello:
+
+    ```bash
+    docker compose up -d ollama
+    docker compose exec ollama ollama pull llama3.1
+    ```
+
+  </Step>
+
+  <Step title="Consenti gli indirizzi AI locali">
+    Aggiungi a `.env`, accanto all'`ENCRYPTION_SECRET` della sezione precedente:
+
+    ```bash .env
+    FLAG_ALLOW_UNSAFE_AI_BASE_URL="true"
+    # Local models can take a while to load on first use.
+    AI_TEST_TIMEOUT_MS="120000"
+    ```
+
+    Esegui `docker compose up -d` per applicarlo.
+
+  </Step>
+
+  <Step title="Aggiungi il provider in Agent4Jobs Resume">
+    Apri **Impostazioni**, poi **AI**, e seleziona **Aggiungi una connessione**. Scegli **Ollama** come provider e
+    compila:
+
+    - **Chiave API**: lasciala vuota per un server Ollama locale che non richiede autenticazione.
+    - **Modello**: il modello che hai scaricato, per esempio `llama3.1`.
+    - **URL di base**: espandi **Nome e URL di base**, poi inserisci `http://ollama:11434/api`
+
+    Seleziona **Salva e prova**. L'app salva il provider una volta che Ollama risponde.
+
+    <Frame caption="La finestra Aggiungi un provider configurata per un container Ollama sulla stessa rete Docker">
+      <img src="/images/self-hosting/examples/add-provider-local-ollama.webp" alt="Finestra Aggiungi un provider con Ollama Cloud selezionato, modello llama3.1, nome Home server Ollama e URL di base http://ollama:11434/api" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+Qualsiasi server con un'API compatibile con OpenAI funziona allo stesso modo: scegli **Compatibile con OpenAI** e
+inserisci il suo indirizzo, come `http://llama-server:8080/v1`.
+
+## Eseguire un'istanza privata
+
+Per un server personale o di team a cui nessun altro può unirsi:
+
+1. Crea prima il tuo account (e quelli del tuo team).
+2. Aggiungi `FLAG_DISABLE_SIGNUPS="true"` a `.env` ed esegui `docker compose up -d`.
+
+Le nuove registrazioni vengono poi rifiutate, sia via email sia con accesso social. Le persone che hanno già un account
+accedono come al solito.
+
+Per consentire l'accesso solo tramite il provider di identità della tua azienda, configura un provider OAuth personalizzato
+(vedi [Accesso singolo (SSO)](/self-hosting/sso)), poi aggiungi `FLAG_DISABLE_EMAIL_AUTH="true"`. Questo rimuove l'accesso
+con email e password, insieme ai ripristini della password.
+
+## Mostrare un curriculum all'indirizzo radice
+
+Per usare la tua istanza come sito personale del curriculum, imposta `ROOT_RESUME_ID`. I visitatori di `/` vedranno poi la
+pagina pubblica di quel curriculum invece della home page.
+
+<Steps>
+  <Step title="Rendi pubblico il curriculum">
+    Nell'editor, seleziona **Condividi**, poi **Pubblica**. Vedi
+    [Condividere il tuo curriculum come pagina web](/it/guides/sharing-your-resume-publicly).
+  </Step>
+
+  <Step title="Copia l'ID del curriculum">
+    L'ID è l'ultima parte dell'indirizzo dell'editor: `https://resume.example.com/builder/<resume-id>`.
+  </Step>
+
+  <Step title="Imposta la variabile e riavvia">
+    ```bash .env
+    ROOT_RESUME_ID="<resume-id>"
+    ```
+
+    Esegui `docker compose up -d`.
+
+  </Step>
+</Steps>
+
+- Le impostazioni del curriculum stesso restano valide: una password continua a proteggerlo, e
+  **I visitatori possono scaricare il PDF** continua a controllare il pulsante di download. Il suo consueto indirizzo
+  `/<username>/<slug>` continua a funzionare.
+- Rinominare l'indirizzo o il nome utente non lo interrompe; l'ID resta lo stesso.
+- Se il curriculum viene eliminato o il suo link pubblico viene disattivato, `/` mostra una pagina non disponibile, anche
+  a te.
+- L'accesso e i tuoi documenti restano ai loro consueti indirizzi. La pagina radice segue l'impostazione
+  **Mostra nei motori di ricerca** del curriculum.
+
+Rimuovi la variabile, o lasciala vuota, e riavvia per ripristinare la home page.
+
+## Eseguire più container dell'app
+
+Per eseguire più di un container dell'app, per alta disponibilità o Docker Swarm, ogni container deve condividere lo stato:
+
+- **Lo stesso database, `AUTH_SECRET` e `ENCRYPTION_SECRET`.**
+- **Redis**, impostato in `REDIS_URL`, in modo che limiti di frequenza, interruzione di una risposta dell'assistente e
+  aggiornamenti in tempo reale funzionino tra container.
+- **Storage compatibile con S3** invece di `/app/data`, in modo che ogni container veda gli stessi caricamenti.
+- **Lo stesso `DEPLOYMENT_NAMESPACE`** (il valore predefinito, `default`, va bene), oppure lascialo non impostato ovunque.
+
+Le migrazioni possono partire in parallelo in sicurezza: i container si aspettano a vicenda, e solo uno applica le
+modifiche. Un servizio Docker Swarm si presenta quindi così:
+
+```yaml compose-swarm.yml
+services:
+  reactive-resume:
+    image: amruthpillai/reactive-resume:v6
+    env_file: .env
+    networks:
+      - reactive_resume
+    deploy:
+      replicas: 2
+      update_config:
+        order: start-first
+        failure_action: rollback
+
+networks:
+  reactive_resume:
+    driver: overlay
+```
+
+Distribuiscilo con `docker stack deploy -c compose-swarm.yml reactive-resume`, accanto ai tuoi servizi PostgreSQL, Redis e
+S3, e instrada il traffico verso di esso con il tuo proxy.
+
+## Condividi la tua configurazione
+
+Hai una configurazione funzionante che non è trattata qui, come Podman, Portainer o Cloudflare Tunnel?
+[Apri una pull request](https://github.com/reactive-resume/reactive-resume) che la aggiunge a questa pagina. Includi quando
+qualcuno la userebbe, la configurazione completa e le variabili d'ambiente di cui ha bisogno.
+
+## Pagine correlate
+
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione, con i valori predefiniti.
+- [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai): collega Firecrawl, SearXNG facoltativo e un provider AI.
+- [Self-hosting con Kubernetes](/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
+- [Accesso singolo (SSO)](/self-hosting/sso): Google, GitHub, LinkedIn e provider OAuth personalizzati.

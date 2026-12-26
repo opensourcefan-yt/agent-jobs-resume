@@ -1,0 +1,107 @@
+---
+title: "Job di pulizia dello storage"
+description: "Ispeziona e recupera il lavoro durevole di cancellazione dello storage su un'installazione self-hosted."
+---
+
+Questa guida è per chi gestisce un'installazione self-hosted e per chi contribuisce e sta indagando sulla cancellazione
+dello storage.
+
+La cancellazione definitiva di un documento e di un account scrive righe `storage_cleanup_job` nella stessa transazione
+di database della cancellazione della riga. Una riga resta finché il suo prefisso di storage non risulta vuoto alla
+verifica. I job sono lavoro interno di cancellazione: non sono esposti nell'interfaccia del prodotto.
+
+## Cosa viene eseguito
+
+- Server Node: `startup/storage-cleanup.ts` ogni minuto.
+- Vercel: il cron esistente `/api/career/run` smaltisce anche la pulizia.
+- Cloudflare: il gestore pianificato esegue la pulizia insieme al runner carriera e attende entrambi prima di chiudere
+  il pool.
+- I passaggi immediati dopo la cancellazione sono limitati; riducono il ritardo ma non sono la garanzia di durevolezza.
+
+I fallimenti della pulizia dello storage non bloccano mai la cancellazione del documento o dell'account. Il job
+durevole è l'obiettivo dei nuovi tentativi.
+
+## Segnali
+
+Gli scheduler registrano un aggregato ripulito quando resta lavoro di pulizia:
+
+```text
+[storage-cleanup] Cleanup work remains. See docs/contributing/storage-cleanup.mdx for inspection and requeue.
+{ completed, missing, failed, partial, abandoned }
+```
+
+L'aggregato qui sopra non contiene nessuna chiave di storage, nessun ID del proprietario e nessun errore del provider.
+Ispeziona la tabella direttamente quando il segnale si ripete.
+
+## Ispezione
+
+Aggregato limitato, sicuro da eseguire in produzione:
+
+```sql
+SELECT status, count(*)
+FROM storage_cleanup_job
+GROUP BY status
+ORDER BY status;
+```
+
+I dettagli dei job sono privati: `id` può contenere un ID del proprietario e `last_error` può contenere percorsi o
+identificativi del provider. Ispezionali in locale; non incollarli in un canale di incidenti. Fallimenti recenti:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'pending'
+ORDER BY next_attempt_at
+LIMIT 50;
+```
+
+Job abbandonati, che i nuovi tentativi automatici non riprendono più:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'abandoned'
+ORDER BY updated_at
+LIMIT 50;
+```
+
+La stessa restrizione vale per `owner_id` e `storage_key`, che contengono identificativi dell'account e percorsi di
+storage.
+
+## Recupero
+
+Quando lo storage è di nuovo in salute, rimetti in coda i job abbandonati. Azzera i tentativi e il token di lease in
+modo che lo scheduler faccia una nuova esecuzione limitata. Lascia invariati proprietario e chiave:
+
+```sql
+UPDATE storage_cleanup_job
+SET status = 'pending',
+    attempts = 0,
+    claim_token = NULL,
+    next_attempt_at = now(),
+    last_error = NULL
+WHERE status = 'abandoned';
+```
+
+I job in attesa riprovano automaticamente. Per riprovare subito un singolo job in un ambiente controllato, imposta il
+suo `next_attempt_at` a `now()` invece di azzerarne i tentativi.
+
+Non cancellare mai a mano una riga di pulizia a meno che il suo prefisso di storage non risulti sparito alla verifica.
+Una riga è l'unico obiettivo di cancellazione rimasto dopo una cancellazione riuscita dal database.
+
+## Cancellazione dell'account
+
+La cancellazione di un utente esegue un trigger di database che sostituisce i job più ristretti di quel proprietario con
+un unico job `uploads/<owner-id>` nella stessa transazione. La tabella non ha volutamente nessuna chiave esterna verso
+l'utente, quindi la cancellazione dell'account non può eliminare a cascata l'obiettivo di cancellazione. Le
+cancellazioni Better Auth, amministratore e ospite e il percorso di cancellazione dell'account nel prodotto usano
+tutti quel trigger.
+
+La pubblicazione di un caricamento detiene lo stesso lock del proprietario della cancellazione. Un caricamento iniziato
+finisce prima che la cancellazione possa andare a commit; un caricamento il cui account è già sparito viene rifiutato.
+Il collegamento dell'account ospite esclude dalla sua istantanea di copia sia i prefissi di cancellazione in attesa sia
+quelli abbandonati, in modo che i file cancellati non possano sfuggire nell'account di destinazione.
+
+Le istanze server più vecchie non prendono questi lock. Durante un aggiornamento, smaltisci i loro caricamenti attivi
+e le richieste di collegamento dell'account prima di avviare i nuovi worker di cancellazione; una distribuzione con
+versioni miste non offre questa garanzia di pubblicazione.

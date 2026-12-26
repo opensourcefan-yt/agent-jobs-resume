@@ -1,0 +1,128 @@
+---
+title: "Self-hosting su Hostinger"
+description: "Distribuisci Agent4Jobs Resume su un VPS Hostinger con un clic, poi aggiungi email, il tuo dominio e limiti alle registrazioni."
+---
+
+Hostinger offre un modello Agent4Jobs Resume pronto all'uso nei suoi piani VPS. Configura per te i container Docker, il
+database, l'archiviazione dei file e HTTPS, così ottieni il tuo server Agent4Jobs Resume senza scrivere un file Compose.
+I piani con il modello partono da 6,49 $/mese.
+
+<a href="https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857">
+  <img src="https://assets.hostinger.com/vps/deploy.svg" alt="Distribuisci su Hostinger" width="148" height="32" />
+</a>
+
+<Note>
+  Hostinger sponsorizza Agent4Jobs Resume e i link Hostinger in questa pagina sono link partner. Hostinger crea e
+  mantiene il modello. Se preferisci configurare tutto da solo, segui [Self-hosting con
+  Docker](/self-hosting/docker); esegue la stessa app.
+</Note>
+
+## Cosa configura il modello
+
+Il modello distribuisce un progetto Docker Compose con cinque container:
+
+| Container            | Scopo                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| Agent4Jobs Resume      | L'app, dall'immagine `amruthpillai/reactive-resume:latest`.                             |
+| PostgreSQL 16        | Memorizza account, curriculum, lettere di presentazione e candidature.                                  |
+| SeaweedFS            | Archiviazione compatibile con S3 per immagini e file caricati.                                     |
+| Configurazione bucket         | Un processo una tantum che crea il bucket di archiviazione, poi termina.                                 |
+| Browserless (Chrome) | Un browser headless. Agent4Jobs Resume v6 genera i PDF da solo e non usa questo container. |
+
+Il database e l'archiviazione vengono eseguiti sul tuo VPS accanto all'app, non come servizi gestiti separati. Redis non è incluso; un
+singolo container dell'app non ne ha bisogno. Consulta [Come si incastrano i pezzi](/self-hosting/docker#how-the-pieces-fit) per sapere cosa fa ogni
+servizio.
+
+I segreti e le altre impostazioni obbligatorie vengono generati per te quando il progetto viene creato. L'app viene servita a un
+indirizzo come `https://<project>.srvXXXX.hstgr.cloud`, con un certificato HTTPS Let's Encrypt configurato da un proxy Traefik
+sul VPS.
+
+## Distribuzione
+
+<Steps>
+  <Step title="Scegli un piano">
+    Apri il [modello Agent4Jobs Resume su
+    Hostinger](https://www.hostg.xyz/aff_c?offer_id=48&aff_id=232413&url_id=6857), scegli un piano VPS e completa
+    l'acquisto.
+  </Step>
+  <Step title="Lascia che Hostinger configuri il server">
+    Hostinger crea il VPS, installa Docker e avvia il progetto Agent4Jobs Resume. Il primo avvio applica anche le
+    migrazioni del database, quindi concedigli qualche minuto.
+  </Step>
+  <Step title="Apri la tua istanza">
+    Apri il progetto nel Docker Manager di Hostinger e seleziona il suo indirizzo (`https://<project>.srvXXXX.hstgr.cloud`).
+  </Step>
+  <Step title="Crea il tuo account">
+    Registrati con il tuo indirizzo email; consulta [Creare un account](/guides/creating-an-account). Accedi subito.
+    Finché non aggiungi le impostazioni SMTP, le email di verifica non vengono inviate e l'indirizzo resta non verificato; il link non viene
+    mai registrato nei log.
+  </Step>
+</Steps>
+
+## Completa la configurazione
+
+Il modello lascia alcune cose da configurare a te. Ognuna è una variabile d'ambiente sul container Agent4Jobs Resume.
+Modificale nelle impostazioni del progetto in Docker Manager, oppure tramite SSH modificando il file Compose del progetto
+ed eseguendo `docker compose up -d` nella sua cartella. L'app si riavvia con i nuovi valori.
+
+- **Mantienila privata.** Dopo aver creato il tuo account, imposta `FLAG_DISABLE_SIGNUPS="true"`. Nessun altro potrà registrarsi;
+  gli account esistenti continueranno a funzionare.
+- **Invia email reali.** Aggiungi le impostazioni `SMTP_*` dal [riferimento](/self-hosting/environment-variables#email) in modo che
+  le email di verifica e di reimpostazione della password arrivino nella tua casella di posta.
+- **Usa il tuo dominio.** Punta un record DNS per il dominio al tuo VPS, aggiungi il dominio alle impostazioni proxy del progetto
+  e imposta `APP_URL` sul nuovo indirizzo `https://`.
+- **Accedi con Google, GitHub o SSO.** Aggiungi le impostazioni del provider da [Accesso singolo (SSO)](/self-hosting/sso).
+- **Attiva ricerca di lavoro e IA.** Collega servizi Firecrawl e IA condivisi, oppure consenti agli utenti di salvare le proprie chiavi IA. Consulta
+  [Ricerca di lavoro e IA](/self-hosting/job-search-and-ai).
+
+<Warning>
+  `APP_URL` deve corrispondere esattamente all'indirizzo nella barra degli indirizzi del browser, incluso `https://`. In caso contrario, i
+  reindirizzamenti di accesso vanno nel posto sbagliato e i cookie di sessione non restano attivi.
+</Warning>
+
+## Aggiorna la tua istanza
+
+Il modello esegue l'immagine `latest`, che segue la versione più recente di Agent4Jobs Resume. Hostinger non aggiorna un
+progetto dopo la distribuzione, quindi scaricare una nuova versione spetta a te:
+
+<Steps>
+  <Step title="Prima fai un backup">
+    Fai un backup del database e dei caricamenti prima di ogni aggiornamento. Consulta [Fai un backup dei tuoi dati](#back-up-your-data).
+  </Step>
+  <Step title="Scarica la nuova immagine e ricrea l'app">
+    Ridistribuisci il progetto da Docker Manager, oppure tramite SSH esegui questo nella cartella del progetto:
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    ```
+
+    La nuova versione applica le migrazioni del database all'avvio.
+
+  </Step>
+</Steps>
+
+Aggiorni da v5? Leggi prima [Migrazione da v5](/self-hosting/upgrading-to-v6).
+
+## Fai un backup dei tuoi dati
+
+I piani VPS Hostinger includono backup settimanali dell'intero server. Per backup che puoi ripristinare da soli, o su
+un altro host, esporta il database e copia i caricamenti come descritto in [Fai un backup dei tuoi
+dati](/self-hosting/docker#back-up-your-data). Conserva anche una copia dei segreti generati: senza lo stesso
+`AUTH_SECRET`, un'istanza ripristinata disconnette tutti.
+
+## Risoluzione dei problemi
+
+Controlla il log del container dell'app in Docker Manager, oppure esegui `docker compose logs` nella cartella del progetto. La maggior parte dei problemi,
+come loop di accesso o email mancanti, è trattata nella [risoluzione dei problemi della guida
+Docker](/self-hosting/docker#troubleshooting). `GET /api/health` sul tuo indirizzo segnala se l'app può
+raggiungere il database e l'archiviazione; consulta [Controlla l'endpoint di salute](/self-hosting/docker#check-the-health-endpoint).
+
+Per problemi con il VPS stesso o con il modello, contatta l'assistenza Hostinger.
+
+## Pagine correlate
+
+- [Self-hosting con Docker](/self-hosting/docker): la stessa configurazione, fatta a mano.
+- [Variabili d'ambiente](/self-hosting/environment-variables): ogni impostazione, con valori predefiniti.
+- [Accesso singolo (SSO)](/self-hosting/sso): accesso Google, GitHub e OpenID Connect.
+- [Ricerca di lavoro e IA](/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider IA condivisi o personali.

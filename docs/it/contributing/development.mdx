@@ -1,0 +1,443 @@
+---
+title: "Configurazione di sviluppo"
+description: "Esegui Agent4Jobs Resume in locale con Node.js 26, pnpm e Docker, poi usa i comandi di ogni giorno per database, test, linting e pull request."
+---
+
+Questa guida ti porta da un clone appena fatto a una copia locale funzionante di Agent4Jobs Resume, poi copre i comandi
+che userai mentre ci lavori. Per come è organizzato il codice, leggi
+[Architettura del progetto](/it/contributing/architecture).
+
+## Prima di iniziare
+
+Ti serve:
+
+- **[Node.js](https://nodejs.org/) 26.** La versione è fissata in `.nvmrc` e nel campo `engines` alla radice, quindi
+  `nvm use` o `fnm use` la rileva.
+- **[pnpm](https://pnpm.io/installation) 12.** Usa la versione esatta nel campo `packageManager` alla radice. pnpm passa
+  automaticamente a quella versione quando lo esegui dentro il repository.
+- **[Docker](https://docs.docker.com/get-docker/) con Docker Compose** per PostgreSQL, Redis e storage compatibile con
+  S3. Avvia prima il demone Docker.
+- **[Git](https://git-scm.com/).**
+
+## Configura il tuo checkout
+
+Esegui ogni comando dalla radice del repository, salvo quando un passaggio dice diversamente.
+
+<Steps>
+  <Step title="Clona il repository">
+    ```bash
+    git clone --filter=blob:none https://github.com/reactive-resume/reactive-resume.git
+    cd reactive-resume
+    ```
+
+    `--filter=blob:none` scarica l'intera cronologia dei commit ma solo i file correnti, il che mantiene il clone
+    vicino a 130 MB invece di oltre 2 GB. Git recupera le versioni più vecchie dei file quando un comando come
+    `git blame` o `git checkout` ne ha bisogno.
+
+  </Step>
+
+    <Step title="Installa le dipendenze">
+      ```bash
+      pnpm install --frozen-lockfile
+      ```
+
+      L'installazione configura anche gli hook Git di [Vite+](https://viteplus.dev/guide/commit-hooks) descritti in
+      [Commit e pull request](#commit-e-pull-request).
+    </Step>
+
+    <Step title="Avvia i servizi di infrastruttura">
+      Usi un volume di database esistente? Controlla la versione principale in esecuzione con
+      `docker compose -f compose.dev.yml exec postgres postgres --version` prima di ricreare il servizio.
+      Mantieni quella versione principale in `compose.dev.yml` (per esempio, `postgres:18` per un volume PostgreSQL 18).
+      I nuovi volumi usano PostgreSQL 19. Vedi [aggiornare un database esistente](/it/self-hosting/docker#compila-dal-repository).
+
+      ```bash
+      docker compose -f compose.dev.yml up -d postgres redis seaweedfs seaweedfs_create_bucket
+      docker compose -f compose.dev.yml ps
+      ```
+
+      Questo avvia:
+
+      | Servizio | Scopo | Porta |
+      | --- | --- | --- |
+      | `postgres` | Il database | `5432` |
+      | `redis` | Opzionale: limiti di frequenza condivisi, risposte dell'assistente riprendibili, eventi curriculum in diretta e deduplicazione delle visualizzazioni | `6379` |
+      | `seaweedfs` | Storage compatibile con S3 per i caricamenti | `8333` |
+      | `seaweedfs_create_bucket` | Crea il bucket `reactive-resume`, poi esce | — |
+
+      Attendi finché `ps` mostra i servizi come sani. La generazione PDF gira sul motore Forme in WebAssembly, quindi
+      non ti serve un container Chromium o Browserless.
+    </Step>
+
+    <Step title="Crea il tuo file di ambiente">
+      Copia il modello solo se non hai ancora un `.env.local`:
+
+      ```bash
+      test -e .env.local || cp .env.example .env.local
+      ```
+
+      Il modello usa i nomi host dei container. Poiché l'app gira sulla tua macchina, cambia questi valori in
+      `.env.local` in `localhost`:
+
+      ```dotenv
+      APP_URL=http://localhost:3000
+      DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+      S3_ENDPOINT=http://localhost:8333
+      REDIS_URL=redis://localhost:6379
+      ```
+
+      Poi genera i segreti:
+
+      ```bash
+      openssl rand -hex 32   # incolla l'output in AUTH_SECRET
+      openssl rand -hex 32   # incolla l'output in ENCRYPTION_SECRET
+      ```
+
+      `AUTH_SECRET` è obbligatorio. `ENCRYPTION_SECRET` (almeno 32 caratteri) serve solo per i provider AI salvati e
+      l'assistente, ma è più semplice impostarlo ora. Redis è opzionale; con esso, le risposte dell'assistente
+      sopravvivono al ricaricamento della pagina e i limiti di frequenza sono condivisi tra i processi server. Ogni
+      variabile è descritta in [Variabili di ambiente](/it/self-hosting/environment-variables).
+
+      <Tip>
+        Lavori a qualcosa che non ha bisogno dei caricamenti? Avvia solo `postgres` e imposta `STORAGE_BACKEND=local`. I
+        file vanno allora nella cartella `data/` del tuo checkout.
+      </Tip>
+    </Step>
+
+    <Step title="Avvia l'app">
+      ```bash
+      pnpm dev
+      ```
+
+      Apri [http://localhost:3000](http://localhost:3000). Il server applica le migrazioni del database all'avvio,
+      quindi un database nuovo è pronto appena l'app si carica.
+    </Step>
+
+    <Step title="Crea un account locale">
+      Seleziona **Registrati** e crea un account. Senza impostazioni SMTP, l'app non invia email: i link di verifica e
+      di reimpostazione della password vengono stampati nel terminale che esegue `pnpm dev`. Copia il link da lì nel
+      tuo browser.
+    </Step>
+
+</Steps>
+
+### Cosa esegue `pnpm dev`
+
+`pnpm dev` carica `.env.local` tramite dotenvx e avvia tre processi con `vp run`:
+
+| Processo | Indirizzo | Note |
+| --- | --- | --- |
+| Vite (app web) | `http://localhost:3000` (`PORT`) | Ricaricamento a caldo. Inoltra `/api`, `/mcp`, `/uploads`, `/.well-known` e `/schema.json` al server. |
+| Hono (server) | `http://localhost:3001` (`SERVER_PORT`) | Si riavvia a ogni modifica tramite `tsx watch`. |
+| Anteprima email | `http://localhost:3002` | Mostra in anteprima i modelli email in `packages/email`. |
+
+Usa `pnpm dev:web` per avviare solo Vite. Le chiamate API hanno comunque bisogno di un server in esecuzione.
+
+## Comandi di ogni giorno
+
+[Vite+](https://viteplus.dev/) fornisce la CLI locale del progetto `vp` per build e server di sviluppo Vite, Vitest,
+Oxlint, Oxfmt e pianificazione e caching delle attività del workspace. `pnpm exec vp` usa la CLI locale fissata.
+`vp pack` (tsdown) impacchetta il server e il plugin DeepSeek. Il `vite.config.ts` alla radice gestisce lint,
+formattazione e controlli sui file in staging. I singoli workspace definiscono le attività di build nel loro
+`vite.config.ts` e le impostazioni Vitest in `vitest.config.ts`. I test Expo girano con Jest tramite `vp run`.
+
+Mantieni insieme la versione fissata `vite-plus` nel catalogo e l'override `vite`. L'override `vitest` e
+`@vitest/coverage-v8` devono corrispondere alla versione Vitest inclusa in Vite+ (`pnpm exec vp toolchain vitest`).
+Il pacchetto di estensioni Vite Plus usa gli stessi strumenti e la stessa configurazione alla radice di script e hook.
+
+I controlli di tipo usano [tsrs](https://github.com/oxc-project/tsrs), un port sperimentale in Rust di TypeScript. La
+release fissata supporta macOS arm64 e Linux x64/arm64 (GNU/musl); i binari per Windows e macOS Intel non sono
+pubblicati. Le impostazioni di rigidità esistenti di `tsconfig.json` e `--noEmit` restano in vigore. TypeScript resta
+installato per gli strumenti che consumano la sua API e per gli editor; questa migrazione non cambia i server di
+linguaggio degli editor.
+
+| Comando | Cosa fa |
+| --- | --- |
+| `pnpm dev` | Avvia l'app web, il server e l'anteprima email |
+| `pnpm dev:web` | Avvia solo l'app web |
+| `pnpm build` | Compila l'app web e il server per la produzione (prima rigenera le traduzioni PDF) |
+| `NODE_ENV=production pnpm start` | Esegue il server compilato su `PORT`. Legge le variabili esportate o il `.env` alla radice, non `.env.local`. |
+| `pnpm typecheck` | Controlla i tipi di ogni workspace con `tsrs` |
+| `pnpm test` | Esegue i test dei workspace con Vitest e Jest per Expo |
+| `pnpm test:e2e` | Esegue i test browser Playwright (vedi [Test nel browser](#test-nel-browser)) |
+| `pnpm lint` | Controlla il codice con Oxlint; errori e avvisi fanno fallire il comando |
+| `pnpm lint:agent` | Lo stesso controllo lint con diagnostica compatta per gli agenti di codice |
+| `pnpm format:check` | Controlla formattazione, ordine degli import e ordine delle classi Tailwind senza modificare i file |
+| `pnpm lint:fix` | Applica le correzioni lint sicure |
+| `pnpm format` | Formatta i file e ordina import e classi Tailwind con Oxfmt |
+| `pnpm check` | **Modifica i file:** rigenera le traduzioni PDF, applica le correzioni lint sicure, formatta, poi controlla i rilievi lint rimasti |
+| `pnpm check:boundaries` | Controlla le regole di confine tra pacchetti |
+| `pnpm knip` | Trova file, esportazioni e dipendenze inutilizzati |
+| `pnpm lingui:extract` | Estrae le nuove stringhe dell'interfaccia in `apps/web/locales/*.po` |
+| `pnpm docs:gen` | Rigenera la specifica OpenAPI |
+
+Preferisci i comandi limitati a un pacchetto mentre lavori. I nomi dei pacchetti vengono da ciascun `package.json`: le
+app sono `web` e `server`, e i pacchetti condivisi sono `@reactive-resume/<name>`.
+
+```bash
+pnpm exec vp run --cache web#typecheck
+pnpm exec vp run @reactive-resume/pdf#test
+pnpm exec vp lint --deny-warnings apps/web/src/features/resume
+pnpm exec vp fmt --check apps/web/src/features/resume
+```
+
+## Lavorare con il database
+
+| Comando | Cosa fa |
+| --- | --- |
+| `pnpm db:generate` | Genera una migrazione dalle modifiche allo schema |
+| `pnpm db:migrate` | Applica le migrazioni in attesa senza avviare l'app |
+| `pnpm db:studio` | Apre Drizzle Studio a [local.drizzle.studio](https://local.drizzle.studio) |
+
+Tutti e tre i comandi alla radice caricano `.env.local`. Usa `pnpm db:migrate` per gli aggiornamenti. Controlla la
+cronologia delle istantanee con Drizzle Kit ed esegue lo stesso codice di migrazione dell'avvio del server. Chiamare
+direttamente `drizzle-kit migrate` salta il passaggio di compatibilità per la migrazione rinominata
+`rx110_create_request` e può rieseguire la sua istruzione `CREATE TABLE`.
+
+Per modificare lo schema:
+
+1. Modifica le tabelle in `packages/db/src/schema/*`.
+2. Esegui `pnpm db:generate`. La migrazione viene scritta nella cartella `migrations/` alla radice.
+3. Leggi l'SQL generato, poi applicalo con `pnpm db:migrate` o riavviando `pnpm dev`.
+
+<Warning>
+  Revisiona ogni migrazione generata prima di applicarla. Non azzerare il database né cancellare i volumi Docker per
+  aggirare un errore di configurazione; trova invece la causa.
+</Warning>
+
+## Eseguire i test
+
+### Test unitari e di integrazione
+
+I test girano tramite `vp test` usando [Vitest](https://vitest.dev/) e stanno accanto al codice che coprono come
+`*.test.ts(x)` o `*.spec.ts(x)`. Importa le API di test da `vite-plus/test`. La maggior parte dei pacchetti gira in
+Node; `packages/ui` usa `happy-dom`.
+
+I test sul testo esportato in PDF richiedono `pdftotext` di Poppler per leggere il testo Unicode logico, inclusi gli
+span `/ActualText` per scritture modellate ed emoji. Installalo con `brew install poppler` su macOS o
+`sudo apt-get install poppler-utils` su Debian/Ubuntu. La CI lo installa prima di eseguire le suite unitarie.
+
+```bash
+# Un pacchetto
+pnpm exec vp run @reactive-resume/pdf#test
+
+# Un file (il percorso è relativo al pacchetto)
+pnpm exec vp run @reactive-resume/pdf#test src/templates/shared/filtering.test.ts
+
+# Un test per nome
+pnpm --filter @reactive-resume/pdf exec vp test run src/templates/shared/filtering.test.ts -t "filterItems"
+
+# Copertura (V8, scritta nella cartella coverage/ del pacchetto)
+pnpm exec vp run @reactive-resume/pdf#test:coverage
+```
+
+Passa i percorsi dei file subito dopo `test`. Un `--` in più impedisce a Vitest di filtrare l'esecuzione. La maggior
+parte degli script di test usa `--passWithNoTests`, quindi un'esecuzione verde con zero test non prova nulla sulla tua
+modifica.
+
+#### Suite di integrazione con il database
+
+Alcune suite girano contro un vero database PostgreSQL e si saltano da sole quando mancano le loro variabili di
+database. Con PostgreSQL in esecuzione da `compose.dev.yml`, eseguile tramite `pnpm test:db`:
+
+```bash
+pnpm test:db exec -- vp run @reactive-resume/api#test   # un pacchetto
+pnpm test:db exec -- vp run test                                 # ogni pacchetto
+pnpm test:db down                                              # elimina i database di test di questo checkout
+```
+
+`pnpm test:db exec` crea due database con il nome della cartella del tuo checkout, applica a entrambi le migrazioni in
+attesa ed esegue il comando con le variabili impostate dal job unitario della CI:
+`COVER_LETTER_TEST_DATABASE_URL`, `INTEGRATIONS_TEST_DATABASE_URL`, `OAUTH_TEST_DATABASE_URL`, i segreti e i flag di
+test fissi e `REQUIRE_DB_TESTS=1`. Con `REQUIRE_DB_TESTS=1`, una variabile di database mancante fa fallire l'esecuzione
+invece di saltare le suite, quindi un'esecuzione verde significa che sono state eseguite. Worktree separati ricevono
+database separati.
+
+| Comando | Cosa fa |
+| --- | --- |
+| `pnpm test:db up` | Crea i database di test di questo checkout e applica le migrazioni |
+| `pnpm test:db env` | Stampa righe `export` per le stesse variabili, per `eval` in una shell |
+| `pnpm test:db exec -- <cmd>` | Esegue `up`, poi il comando con quelle variabili impostate |
+| `pnpm test:db down` | Elimina i database di test e di test nel browser di questo checkout |
+
+I comandi gestiscono solo database su un server locale. Imposta `TEST_DB_ADMIN_URL` se il tuo non è a
+`postgresql://postgres:postgres@localhost:5432/postgres`; il suo utente ha bisogno del permesso `CREATE DATABASE`, che
+usa anche la suite di migrazione. Per impostare invece le variabili da te, segui il job unitario della CI in
+`.github/workflows/ci.yml`: dai alle suite OAuth un database proprio, perché scrivono chiavi di firma, e non puntare
+mai le variabili di test a un database con dati reali.
+
+### Test nel browser
+
+I test end-to-end usano [Playwright](https://playwright.dev/) e vivono in `tests/e2e/specs`, con fixture in
+`tests/e2e/fixtures`. Coprono registrazione e accesso, modifica delle sezioni e salvataggio automatico, esportazione e
+importazione JSON, condivisione pubblica con statistiche e password, consenso OAuth per i client MCP e l'assistente
+contro un provider AI scriptato.
+
+Con PostgreSQL in esecuzione da `compose.dev.yml`, eseguili con `pnpm test:e2e:local`:
+
+```bash
+pnpm exec vp exec -- playwright install chromium                    # una volta
+
+pnpm test:e2e:local --build                              # compila, poi esegue ogni spec
+pnpm test:e2e:local tests/e2e/specs/auth.spec.ts         # una spec, contro la build esistente
+pnpm test:e2e:local --ui                                 # interfaccia interattiva di Playwright
+```
+
+Il comando configura il job browser della CI per questo checkout: un database migrato con il nome della cartella del
+checkout, storage file locale nella cartella temporanea di sistema, una porta libera e gli stessi segreti e flag fissi
+della CI, incluso `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true` per le spec dell'assistente. Playwright avvia il server
+**compilato** (`node apps/server/dist/index.mjs`) in modalità produzione, quindi passa `--build` dopo aver modificato
+il codice dell'applicazione; senza una build, il comando si ferma e lo dice. Gli altri argomenti vanno a
+`playwright test`. Playwright esegue Chromium senza nuovi tentativi.
+
+Per eseguire Playwright direttamente, esporta le variabili del job browser della CI contro un database usa e getta, poi
+esegui `pnpm db:migrate`, `pnpm build` e `pnpm test:e2e`. Questi script non caricano `.env.local`. Playwright
+riutilizza un server già in esecuzione su `PORT`, quindi scegli una porta che nessun altro checkout usa. Vedi
+`tests/e2e/README.md` per i dettagli.
+
+<Note>
+  Mantieni i flag non sicuri per AI e reindirizzamento OAuth per le installazioni di test isolate. Allentano le
+  protezioni SSRF e di reindirizzamento.
+</Note>
+
+## Aggiungere testo traducibile
+
+L'app web usa [Lingui](https://lingui.dev/). Racchiudi ogni stringa rivolta all'utente in una macro:
+
+```tsx
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
+
+const label = t`Download PDF`;
+
+<Trans>Your resume is ready.</Trans>;
+```
+
+Poi esegui `pnpm lingui:extract`. Aggiorna i cataloghi web in `apps/web/locales/*.po`, i cataloghi mobile in
+`apps/mobile/locales/*.po` (riempiendo le voci vuote con le traduzioni web corrispondenti) e rigenera il catalogo dei
+titoli di sezione PDF. Compila e revisiona le traduzioni interessate in entrambe le app prima della release; il
+repository non ha un workflow automatico di sincronizzazione con Crowdin. Vedi
+[Contribuire alle traduzioni](/it/contributing/translations).
+
+## Stile del codice
+
+- TypeScript è rigoroso, inclusi `exactOptionalPropertyTypes` e `noUncheckedIndexedAccess`. I pacchetti controllano i
+  tipi con `tsrs --noEmit`.
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) controlla il codice, incluse le regole native React Compiler e
+  di accessibilità. [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) formatta con tabulazioni, virgolette doppie
+  e righe di 120 colonne. Ordina gli import nei gruppi tipo, Node, test, esterni, workspace e locali, e ordina le
+  classi Tailwind in `clsx`, `cva` e `cn`. Gli import con effetti collaterali mantengono il loro ordine. Installa
+  l'estensione editor Oxc consigliata per correzioni e formattazione al salvataggio.
+- Configura le regole lint nel blocco lint del `vite.config.ts` alla radice e la formattazione nel suo blocco `fmt`. I
+  file generati e le fixture CSS sensibili ai byte restano esclusi. I doppi di test asincroni sono esenti da
+  `require-await`; le funzioni sorgente lo richiedono ancora. L'adattatore fixture Playwright è esente da
+  `rules-of-hooks` perché il suo callback `use` appartiene a Playwright. Le dichiarazioni CSS vengono formattate, ma
+  Oxlint non le sottopone a lint.
+- [`@shadcn/lint`](https://github.com/shadcn-ui/lint) è registrato con Oxlint. Le regole del design system sono
+  facoltative; aggiungi le regole che scegli nel blocco lint del `vite.config.ts` alla radice, limitate a `apps/web` e
+  `packages/ui`. I file `components.json` esistenti identificano le esportazioni dei componenti condivisi e il tema
+  Tailwind. Vedi le sue [regole](https://github.com/shadcn-ui/lint#rules) e gli
+  [esempi di configurazione](https://github.com/shadcn-ui/lint/blob/main/docs/design-systems.md).
+- I componenti React con props esplicite usano un tipo props con nome, come `type FooProps = {...}` con
+  `function Foo(props: FooProps)`.
+
+## Commit e pull request
+
+L'installazione delle dipendenze configura gli hook Git. Esegui `pnpm exec vp hooks status` per controllare il
+dispatcher o `pnpm exec vp hooks enable` per installarlo.
+
+- **Prima di ogni commit**, Vite+ controlla i marcatori di conflitto e verifica la documentazione per gli agenti, poi
+  esegue Oxlint e Oxfmt sui file in staging. Mette in staging le correzioni e rifiuta gli avvisi lint rimasti.
+- **Su ogni messaggio di commit**, commitlint impone i
+  [Conventional Commits](https://www.conventionalcommits.org/), come `fix(pdf): keep the timeline dot round` o
+  `docs: update the development guide`.
+
+Prima di aprire una pull request:
+
+1. Esegui i controlli di tipo e i test per i pacchetti che hai modificato, più `pnpm lint` e `pnpm format:check`.
+2. Esegui `pnpm check:boundaries` se hai modificato import, esportazioni o contratti condivisi.
+3. Esegui `pnpm build` se hai modificato il comportamento in esecuzione o di bundling.
+4. Mantieni la pull request focalizzata. Descrivi il problema, il nuovo comportamento e i controlli che hai eseguito, e
+   collega la [issue GitHub](https://github.com/reactive-resume/reactive-resume/issues) correlata.
+
+Le pull request eseguono il workflow **CI** (`.github/workflows/ci.yml`) con quattro controlli paralleli:
+
+| Job | Cosa controlla |
+| --- | --- |
+| Run unit tests | Test unitari per ogni workspace, controlli di tipo dei pacchetti interessati e confini tra pacchetti. La concorrenza dei test si adatta al runner. |
+| Run browser tests | Una build di produzione e i test browser Playwright. I worker del browser si adattano al runner. |
+| Check Vercel compatibility | Compila offline l'artefatto Vercel e controlla la Function backend. Vedi [Controlli di distribuzione](/it/contributing/deployment-checks). |
+| Check Cloudflare compatibility | Controlla la build Cloudflare ed esegue i test contro il runtime Workers locale senza credenziali cloud |
+
+Il workflow separato **autofix.ci** (`autofix.yml`) esegue `pnpm knip --fix` e `pnpm check`, poi invia eventuali
+correzioni al tuo branch. Il servizio autofix.ci richiede il suo nome di workflow.
+
+I nuovi commit su una pull request annullano le sue esecuzioni CI e autofix sostituite. I workflow di pubblicazione
+Docker e di release mobile girano separatamente.
+
+Mantieni credenziali e dati personali dei curriculum fuori da codice, log, fixture di test, issue e pull request.
+
+## Checklist documentazione per la release
+
+Accanto alla voce di changelog della release:
+
+1. Revisiona le schermate modificate dalla release e aggiorna le loro guide utente, inclusi nomi dei controlli e
+   navigazione.
+2. Rifai gli screenshot delle guide interessate contro la sorgente della release, con persone e aziende fittizie.
+   Ispeziona ogni immagine, poi fai corrispondere didascalia e testo alternativo a ciò che mostra davvero.
+3. Esegui `pnpm docs:check` e revisiona i suoi avvisi per possibile deriva delle etichette dell'interfaccia, pagine o
+   immagini mancanti, link alle intestazioni rotti e immagini non referenziate. Il controllo non verifica gli
+   screenshot né sostituisce una prova guidata del prodotto.
+
+## Risoluzione dei problemi
+
+<AccordionGroup>
+  <Accordion title="La porta 3000 o 3001 è già in uso">
+    Ferma l'altro processo, oppure imposta valori diversi per `PORT` e `SERVER_PORT` in `.env.local` e cambia `APP_URL`
+    di conseguenza. Mantieni libera la porta `3002` per l'anteprima email.
+  </Accordion>
+
+    <Accordion title="La connessione al database viene rifiutata">
+      Controlla che i container siano sani con `docker compose -f compose.dev.yml ps`. Il codice sulla tua macchina si
+      connette a `localhost`; il codice dentro un container usa il nome del servizio, come `postgres`.
+    </Accordion>
+
+    <Accordion title="I caricamenti falliscono con errori S3">
+      Leggi i log dello storage:
+
+      ```bash
+      docker compose -f compose.dev.yml logs seaweedfs seaweedfs_create_bucket
+      ```
+
+      Controlla che `S3_ENDPOINT` sia `http://localhost:8333` e che il bucket esista. Se non hai bisogno di S3, imposta
+      `STORAGE_BACKEND=local`.
+    </Accordion>
+
+    <Accordion title="Errori di tipo sulle route dopo un pull o l'aggiunta di una route">
+      `apps/web/src/routeTree.gen.ts` è generato. Avvia `pnpm dev` (o esegui `pnpm build`) per rigenerarlo, e non
+      modificarlo mai a mano.
+    </Accordion>
+
+    <Accordion title="I provider AI non sono disponibili">
+      I provider AI salvati e l'assistente hanno bisogno di `ENCRYPTION_SECRET` (almeno 32 caratteri). Impostalo in
+      `.env.local` e riavvia `pnpm dev`.
+    </Accordion>
+
+    <Accordion title="Una dipendenza server non si carica su Vercel">
+      Le dipendenze server CommonJS devono essere incluse nel bundle. Aggiungi il pacchetto e le sue dipendenze a
+      `bundledInteropPackages` in `apps/server/vite.config.ts`. Vedi
+      [Controlli di distribuzione](/it/contributing/deployment-checks).
+    </Accordion>
+
+</AccordionGroup>
+
+## Passaggi successivi
+
+<CardGroup cols={2}>
+  <Card title="Architettura del progetto" icon="sitemap" href="/it/contributing/architecture">
+    Scopri dove vive ogni parte del codice e dove appartiene il codice nuovo.
+  </Card>
+  <Card title="Repository GitHub" icon="github" href="https://github.com/reactive-resume/reactive-resume">
+    Sfoglia la sorgente, apri issue e invia pull request.
+  </Card>
+</CardGroup>
