@@ -1,0 +1,120 @@
+---
+title: "Configurare la verifica in due passaggi"
+description: "Attiva la verifica in due passaggi in Agent4Jobs Resume con un'app di autenticazione, salva i codici di backup e disattivala quando ne hai bisogno."
+---
+
+La verifica in due passaggi (chiamata anche autenticazione a due fattori, o 2FA) aggiunge un secondo controllo quando accedi: dopo la password, inserisci un codice di 6 cifre da un'app di autenticazione sul telefono o sul computer. Chi scopre la tua password non può comunque entrare senza quel codice.
+
+Nell'app nativa, seleziona **Impostazioni → Account → Verifica in due passaggi** per aprire la sua sezione nel browser integrato autenticato. [Usa lo stesso account dell'app](/guides/updating-your-profile#manage-sign-in-security-in-the-native-app).
+
+## Prima di iniziare
+
+- Installa un'app di autenticazione, come Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden o Authy.
+- Il tuo account ha bisogno di una password. Se ti sei registrato con un account social, la riga **Verifica in due passaggi** ti chiede di [impostare una password](/guides/updating-your-profile#change-your-password).
+
+## Attiva la verifica in due passaggi
+
+<Steps>
+  <Step title="Apri Accesso e sicurezza">
+    Seleziona il tuo nome in fondo alla barra laterale per aprire **Impostazioni**. Nella pagina **Account**, trova **Verifica in due passaggi** sotto **Accesso e sicurezza**.
+  </Step>
+
+  <Step title="Attiva l'interruttore e inserisci la password">
+    La finestra **Attiva la verifica in due passaggi** chiede la tua **Password**. Inseriscila e seleziona **Continua**.
+
+    <Frame caption="Avvia la verifica in due passaggi">
+      <img src="/images/guides/setting-up-two-factor-authentication/enter-password.webp" alt="Conferma della password prima di configurare la verifica in due passaggi" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Salva i codici di backup">
+    **Salva i codici di backup** mostra 10 codici monouso, con lettere maiuscole e cifre che non si assomigliano. Seleziona **Scarica codici** per salvarli come file di testo, oppure **Copia codici** per incollarli in un luogo sicuro, come il tuo gestore di password. Poi seleziona **Continua**.
+
+    <Frame caption="Salva i codici di backup; segreti di esempio nascosti">
+      <img src="/images/guides/setting-up-two-factor-authentication/backup-codes.webp" alt="Finestra Salva i codici di backup con dieci valori di codice di esempio nascosti, Scarica codici, Copia codici e Continua" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Aggiungi Agent4Jobs Resume alla tua app di autenticazione">
+    In **Configura la tua app di autenticazione**, scansiona il codice QR con l'app. Se non riesci a scansionarlo, usa la chiave sotto **Non riesci a scansionare? Inserisci questa chiave nell'app**: è mostrata in gruppi di quattro, e il pulsante di copia accanto copia l'intera chiave.
+
+    <Frame caption="Scansiona o copia il segreto dell'autenticatore; segreti di esempio nascosti">
+      <img src="/images/guides/setting-up-two-factor-authentication/scan-qr-code.webp" alt="Finestra di configurazione dell'autenticatore con un codice QR nascosto sopra una chiave segreta nascosta, Copia segreto, sei caselle per il codice, Annulla e Continua" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Inserisci il codice di 6 cifre">
+    Digita il codice che l'app mostra per Agent4Jobs Resume; la prima casella ha già il focus. La finestra lo verifica appena il codice è completo, oppure puoi selezionare **Continua**. Un codice errato viene cancellato, così puoi digitare quello successivo. Un codice accettato attiva la verifica in due passaggi e chiude la finestra.
+  </Step>
+</Steps>
+
+L'interruttore ora mostra che la verifica in due passaggi è attiva. Dal prossimo accesso, Agent4Jobs Resume chiede un codice dopo la password.
+
+<Frame caption="Verifica in due passaggi attivata">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/two-step-verification-on.webp"
+    alt="Impostazioni account con verifica in due passaggi attiva e navigazione Profilo autonoma"
+  />
+</Frame>
+
+<Warning>
+  Salva i codici di backup prima di continuare con il passaggio dell'autenticatore. Vengono mostrati una sola volta. La verifica in due passaggi
+  resta disattivata finché il codice dell'autenticatore non viene accettato. Se in seguito perdi l'app di autenticazione e non hai codici di
+  backup, non puoi accedere con la password.
+</Warning>
+
+## Accedi con un codice
+
+Dopo la password, inserisci il codice dell'app nella pagina **Verifica in due passaggi**. Se non hai l'app, seleziona **Hai perso l'accesso all'autenticatore?** e inserisci un codice di backup. Ogni codice di backup funziona una sola volta. Vedi [Accedere](/it/guides/signing-in#inserisci-un-codice-in-due-passaggi) per i dettagli.
+
+L'accesso con una [passkey](/it/it/guides/setting-up-passkeys) o un account social collegato non chiede un codice.
+
+## Crea nuovi codici di backup
+
+Se hai esaurito i codici di backup o li hai persi, creane un nuovo set mentre puoi ancora accedere. Quando la verifica in due passaggi è attiva, **Accesso e sicurezza** mostra una riga **Codici di backup**.
+
+<Steps>
+  <Step title="Seleziona Nuovi codici">
+    Accanto a **Codici di backup**, seleziona **Nuovi codici**.
+  </Step>
+
+<Step title="Conferma con la password">
+  In **Nuovi codici di backup**, inserisci la tua **Password** e seleziona **Genera nuovi codici**. Seleziona **Mantieni i miei codici** per lasciare
+  invariati i codici attuali.
+</Step>
+
+  <Step title="Salva i nuovi codici">
+    Seleziona **Scarica codici** o **Copia codici**, poi **Fatto**. I nuovi codici vengono mostrati una sola volta.
+  </Step>
+</Steps>
+
+Il nuovo set sostituisce quello vecchio. I codici di backup salvati in precedenza smettono di funzionare.
+
+## Disattiva la verifica in due passaggi
+
+<Steps>
+  <Step title="Disattiva l'interruttore">
+    In **Accesso e sicurezza**, disattiva **Verifica in due passaggi**.
+  </Step>
+
+  <Step title="Conferma con la password">
+    In **Disattivare la verifica in due passaggi?**, inserisci la tua **Password** e seleziona **Disattiva la verifica in due passaggi**.
+  </Step>
+</Steps>
+
+<Frame caption="La disattivazione della verifica in due passaggi richiede la password">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/disable-dialog.webp"
+    alt="Finestra Disattivare la verifica in due passaggi con campo Password vuoto e pulsante di conferma"
+  />
+</Frame>
+
+Per passare a un nuovo telefono, disattiva e riattiva la verifica in due passaggi, poi scansiona il nuovo codice QR sul nuovo dispositivo. I vecchi codici e i codici di backup smettono di funzionare.
+
+## Guide correlate
+
+- [Configurare le passkey](/it/it/guides/setting-up-passkeys): un accesso più veloce e resistente al phishing.
+- [Aggiornare i dati dell'account](/guides/updating-your-profile#change-your-password): cambia o imposta la password.

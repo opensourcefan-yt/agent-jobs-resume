@@ -1,0 +1,99 @@
+---
+title: "Richieste RPC di grandi dimensioni"
+description: "Riferimento per il protocollo staged-body che permette alle richieste RPC più grandi del limite di richiesta di 4,5 MB di Vercel di raggiungere un'installazione di Agent4Jobs Resume."
+---
+
+Vercel limita il corpo della richiesta di una Function a 4,5 MB. Su un'installazione di Agent4Jobs Resume ospitata su Vercel, le richieste RPC più grandi, come grandi caricamenti di file o allegati dell'assistente, vengono prima caricate nello storage Blob privato. Il server poi ripristina la richiesta originale e la esegue con la consueta autenticazione, validazione e limiti.
+
+L'app web lo fa per te: mette in staging qualsiasi corpo di richiesta RPC di 3 MiB o più, e invia i corpi più piccoli direttamente. Hai bisogno di questa pagina solo se scrivi un tuo client per `/api/rpc` verso un'installazione Vercel.
+
+## Ambito
+
+| Elemento              | Valore                                                                                                                                                                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Si applica a          | Solo `POST /api/rpc/...`                                                                                                                                                                                                                              |
+| Non si applica a      | L'API REST (`/api/openapi`) e MCP (`/mcp`). I loro corpi restano soggetti al limite di 4,5 MB su Vercel.                                                                                                                                            |
+| Disponibile su        | Installazioni in esecuzione su Vercel con storage Blob (`STORAGE_BACKEND=blob`, il predefinito lì). Altrove il passaggio di preparazione restituisce `404` e invii la richiesta direttamente. Lo staging richiede anche Redis; senza di esso il passaggio di preparazione restituisce `503`. |
+| Dimensione massima in staging | 160 MiB di byte di richiesta serializzati, inclusi base64 e framing RPC                                                                                                                                                                       |
+| Durate                | URL di caricamento: 5 minuti. Riferimento di staging: 10 minuti.                                                                                                                                                                                      |
+| Numero di utilizzi    | Uno. Il riferimento viene consumato appena una richiesta di finalizzazione supera i controlli utente e percorso, che la chiamata RPC poi riesca o fallisca.                                                                                         |
+| Limite di frequenza   | 30 richieste di preparazione per utente al minuto                                                                                                                                                                                                     |
+
+## Protocollo
+
+### 1. Preparazione
+
+Dì al server cosa stai per inviare.
+
+```http
+POST /api/storage/stage
+Content-Type: application/json
+x-api-key: YOUR_API_KEY
+
+{ "path": "/api/rpc/storage/uploadFile", "contentType": "multipart/form-data; boundary=...", "size": 10485861 }
+```
+
+| Campo         | Tipo    | Descrizione                                                                                   |
+| ------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `path`        | string  | Percorso e query string della richiesta RPC originale. Deve iniziare con `/api/rpc`.         |
+| `contentType` | string  | L'intestazione `Content-Type` della richiesta originale, incluso qualsiasi boundary multipart. |
+| `size`        | integer | Lunghezza esatta in byte del corpo originale serializzato. Al massimo 167.772.160 (160 MiB).  |
+
+Autenticati con un'intestazione `x-api-key`, un token bearer OAuth o un cookie di sessione. Se la richiesta porta un'intestazione `Origin`, deve corrispondere all'origine propria dell'installazione.
+
+Risposta `200`:
+
+```json
+{ "id": "3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44", "url": "https://..." }
+```
+
+Se ricevi `404`, l'installazione non mette in staging i corpi (per esempio, gira in Docker). Invia la richiesta originale invariata, e salta lo staging anche per le richieste successive.
+
+### 2. Caricamento
+
+Carica i byte esatti del corpo all'URL del passaggio 1.
+
+```http
+PUT <url from step 1>
+Content-Type: application/octet-stream
+
+<exact serialized body bytes>
+```
+
+Non inviare le tue credenziali Agent4Jobs Resume a questo URL. Il corpo deve essere esattamente `size` byte, inviato come `application/octet-stream`.
+
+### 3. Finalizzazione
+
+Invia la richiesta originale con un corpo vuoto e il riferimento di staging nell'intestazione `x-resume-staged-body`:
+
+```http
+POST /api/rpc/storage/uploadFile
+x-api-key: YOUR_API_KEY
+x-resume-staged-body: 3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44
+```
+
+Usa lo stesso `path` (inclusa la query string) e lo stesso utente del passaggio 1. Il server sostituisce il corpo con i byte in staging, imposta `Content-Type` sul `contentType` memorizzato, elimina l'oggetto in staging e restituisce la normale risposta RPC.
+
+## Errori
+
+| Stato | Passaggio               | Causa                                                                                                                                 |
+| ----- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `400` | Preparazione            | JSON non valido, un `path` fuori da `/api/rpc` o su un'altra origine, o `size` sopra il massimo.                                     |
+| `400` | Finalizzazione          | Riferimento malformato, un metodo diverso da `POST`, staging non disponibile su questa installazione, o l'oggetto in staging manca.   |
+| `401` | Preparazione, finalizzazione | Non autenticato, o l'intestazione `Origin` non corrisponde.                                                                      |
+| `403` | Finalizzazione          | Il riferimento appartiene a un altro utente o a un altro percorso.                                                                   |
+| `404` | Preparazione            | Lo staging non è disponibile su questa installazione.                                                                                 |
+| `409` | Finalizzazione          | Una richiesta parallela ha già usato il riferimento.                                                                                  |
+| `410` | Finalizzazione          | Il riferimento è scaduto o è già stato usato.                                                                                         |
+| `413` | Finalizzazione          | Il numero di byte caricati differisce da `size`.                                                                                      |
+| `429` | Preparazione            | Limite di frequenza superato.                                                                                                         |
+| `503` | Preparazione            | Redis non è disponibile.                                                                                                              |
+
+Un `404` in preparazione fa inviare all'app web l'RPC direttamente. Altre risposte di preparazione non riuscite, e risposte di caricamento byte non riuscite, si fermano prima della finalizzazione e mostrano un errore tradotto con lo stato HTTP. Se una richiesta fallisce prima che arrivi una risposta, nessuno stato HTTP è disponibile.
+
+Un riferimento non può essere riprovato. Se una risposta di finalizzazione si perde, controlla se la modifica è stata salvata prima di mettere in staging e inviare di nuovo la richiesta.
+
+## Pagine correlate
+
+- [Usare l'API](/guides/using-the-api): l'API REST, che la maggior parte delle integrazioni dovrebbe usare.
+- [Distribuire su Vercel](/self-hosting/vercel): requisiti di hosting, inclusi storage Blob e Redis.

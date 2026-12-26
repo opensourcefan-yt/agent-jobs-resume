@@ -1,0 +1,147 @@
+---
+title: "Accedere"
+description: "Accedi ad Agent4Jobs Resume con la tua email o il tuo nome utente, una passkey o un account social, reimposta una password dimenticata e inserisci i codici in due passaggi."
+---
+
+Questa guida copre ogni modo per entrare nel tuo account, incluso cosa fare quando hai dimenticato la password o hai perso la tua app di autenticazione.
+
+## Accedi con la tua password
+
+<Steps>
+  <Step title="Apri la pagina di accesso">
+    Vai su [agent4jobs.vercel.app](https://agent4jobs.vercel.app) e seleziona **Accedi** accanto a **Crea il tuo curriculum** nell'intestazione. Anche la sezione di chiusura vicino al fondo della home ha un link **Accedi**. Entrambi aprono direttamente **Accedi al tuo account**.
+  </Step>
+
+<Step title="Inserisci la tua email o il tuo nome utente">Scrivi uno dei due nel campo **Email o nome utente**.</Step>
+
+  <Step title="Inserisci la tua password e seleziona Accedi">
+    Seleziona l'icona dell'occhio accanto al campo per controllare cosa hai scritto.
+  </Step>
+</Steps>
+
+Se hai già effettuato l'accesso, i pulsanti principali della home dicono **Vai alla dashboard** e tornano al tuo spazio di lavoro.
+
+<Frame caption="Accesso diretto dalla home">
+  <img
+    src="/images/guides/signing-in/homepage-sign-in.png"
+    alt="Intestazione della home su telefono con Accedi accanto a Crea il tuo curriculum"
+  />
+</Frame>
+
+Se hai attivato la verifica in due passaggi, Agent4Jobs Resume chiede poi un codice. Vedi [Inserisci un codice in due passaggi](#inserisci-un-codice-in-due-passaggi) più sotto.
+
+Se l'email, il nome utente o la password non corrispondono, controlla cosa hai scritto o seleziona **Password dimenticata?**. Il link di recupero
+è raggiungibile da tastiera e mantiene la pagina che stavi cercando di aprire.
+
+<Frame caption="Accedi al tuo account">
+  <img
+    src="/images/guides/signing-in/sign-in-page.webp"
+    alt="Pagina di accesso tranquilla con email, password e accesso ospite"
+  />
+</Frame>
+
+## Accedi con una passkey
+
+Se hai [aggiunto una passkey](/it/guides/setting-up-passkeys), seleziona **Passkey** in **oppure continua con** e conferma con la tua impronta digitale, il viso, il PIN del dispositivo o la chiave di sicurezza. Molti browser offrono anche la tua passkey come suggerimento quando fai clic sul campo **Email o nome utente**.
+
+Accedere con una passkey salta la password e il codice in due passaggi.
+
+## Accedi con Google, GitHub o LinkedIn
+
+Seleziona il pulsante del provider e approva la richiesta sul suo sito. I pulsanti appaiono solo quando il sito li ha configurati. Le copie self-hosted possono mostrare invece un singolo pulsante con il nome del servizio di accesso della tua organizzazione.
+
+Un pulsante social ti fa accedere all'account [collegato a quel provider](/it/guides/linking-social-accounts). Se nessun account usa ancora quell'email, ne viene creato uno nuovo, a meno che il sito non abbia disattivato le nuove registrazioni. Un account esistente con la stessa email viene collegato automaticamente solo quando il provider conferma che l'indirizzo email è verificato; altrimenti, accedi e collega il provider dalle Impostazioni.
+
+## Reimposta una password dimenticata
+
+<Steps>
+  <Step title="Seleziona Password dimenticata?">
+    Il link si trova accanto all'etichetta **Password** nella pagina di accesso.
+  </Step>
+
+<Step title="Inserisci la tua email e invia il link">
+  Scrivi l'indirizzo email del tuo account e seleziona **Invia link di reimpostazione**. Una schermata **Controlla la tua email** conferma che un
+  link di reimpostazione è in arrivo se un account usa quell'indirizzo. Seleziona **Invia di nuovo** se non arriva, oppure **Torna all'accesso** per tornare indietro.
+</Step>
+
+  <Step title="Apri il link nell'email">
+    La pagina **Reimposta la tua password** dice cosa rimuove una reimpostazione. Inserisci una **Nuova password** di almeno 8 caratteri e seleziona **Reimposta password**. Vieni disconnesso anche su questo browser e torni alla pagina di accesso, dove puoi usare la nuova password.
+  </Step>
+</Steps>
+
+<Frame caption="Richiedi una reimpostazione della password">
+  <img src="/images/guides/signing-in/forgot-password.webp" alt="Pagina di richiesta reimpostazione password con un campo email" />
+</Frame>
+
+Reimpostare la tua password ti disconnette ovunque e rimuove le tue passkey, le chiavi API e le app che hai collegato, così chiunque sia entrato nel tuo account perde l'accesso. Crea nuove chiavi e ricollega le app in seguito. Se non avevi mai confermato il tuo indirizzo email,
+la reimpostazione rimuove anche l'accesso in due passaggi e gli account social collegati che erano stati aggiunti prima.
+
+Un link scaduto o già usato resta sulla pagina di reimpostazione con una spiegazione. Seleziona **Invia un nuovo link** per richiedere
+un'altra email. Se un accesso in due passaggi scade, vieni riportato all'accesso con una spiegazione; inserisci di nuovo la tua password.
+
+<Frame caption="Richiedi un altro link quando un link di reimpostazione è scaduto">
+  <img
+    src="/images/guides/signing-in/expired-reset.png"
+    alt="Pagina di reimpostazione che spiega che il link è scaduto o è già stato usato, con Invia un nuovo link"
+  />
+</Frame>
+
+<Note>
+  La reimpostazione della password richiede l'invio di email. Su una copia self-hosted senza email configurata, **Password dimenticata?** dice che la reimpostazione non è
+  disponibile lì; chiedi aiuto alla persona che la gestisce.
+</Note>
+
+## Inserisci un codice in due passaggi
+
+Dopo la tua password, la pagina **Verifica in due passaggi** chiede il codice a 6 cifre della tua app di autenticazione. Scrivilo. La pagina si invia appena la sesta cifra è inserita, oppure puoi selezionare **Verifica**.
+
+La prima casella ha il focus, così puoi iniziare a scrivere subito. Un codice errato viene cancellato, pronto per il prossimo tentativo.
+
+**Fidati di questo dispositivo per 30 giorni** salta il codice su questo browser per 30 giorni. Cambiare la tua password o disconnetterti da altri dispositivi non lo termina in anticipo; disattivare la verifica in due passaggi lo termina sul browser che stai usando.
+
+<Frame caption="Inserisci il codice di autenticazione attuale">
+  <img
+    src="/images/guides/signing-in/two-factor-code.webp"
+    alt="Verifica in due passaggi a larghezza telefono con la prima di sei caselle codice vuote con focus, Fidati di questo dispositivo per 30 giorni e Accesso all'autenticatore perso"
+  />
+</Frame>
+
+### Usa invece un codice di backup
+
+Se non hai la tua app di autenticazione, seleziona **Accesso all'autenticatore perso?**, inserisci uno dei codici di backup che hai salvato quando hai attivato la verifica in due passaggi e seleziona **Verifica**.
+
+Il campo del codice di backup ha il focus quando la pagina si apre, così puoi scrivere subito.
+
+Ogni codice di backup funziona una volta. Puoi incollarlo come mostrato, incluso il trattino, oppure scrivere i due gruppi insieme (`K7QXM-4PZR2` o `K7QXM4PZR2`). I codici creati da novembre 2026 usano maiuscole senza caratteri simili tra loro e puoi scriverli in minuscolo. I codici più vecchi mescolano maiuscole e minuscole: scrivi quelli esattamente come salvati.
+
+Se hai perso anche i tuoi codici di backup, seleziona **Nessun codice di backup?** Se non hai mai verificato il tuo indirizzo email, una reimpostazione della password disattiva la verifica in due passaggi. Altrimenti una reimpostazione la mantiene attiva, quindi chiedi alla persona che gestisce il server di disattivarla per il tuo account, poi accedi e configurala di nuovo.
+
+<Frame caption="Usa un codice di backup se il tuo autenticatore non è disponibile">
+  <img
+    src="/images/guides/signing-in/backup-code.webp"
+    alt="Accesso con codice di backup a larghezza telefono con il campo codice vuoto con focus e Fidati di questo dispositivo per 30 giorni"
+  />
+</Frame>
+
+## Quando la tua sessione termina
+
+Se la tua sessione termina mentre stai lavorando, un avviso offre **Accedi di nuovo** in un'altra scheda. Mantieni aperta la scheda originale:
+i tuoi moduli e le modifiche al curriculum non salvate restano lì. Accedi allo stesso account, torna alla scheda originale e riprova il
+salvataggio. La riga di salvataggio del curriculum dice **Non salvato · Accedi per salvare** finché l'accesso non viene ripristinato. Accedere a un account diverso cancella il lavoro aperto dell'account precedente, così non può essere salvato con l'account sbagliato.
+
+<Frame caption="Accedi di nuovo mantenendo aperta la tua scheda di lavoro originale">
+  <img
+    src="/images/guides/signing-in/session-ended.png"
+    alt="Pagina Documenti fittizia con avviso La tua sessione è terminata e azione Accedi di nuovo"
+  />
+</Frame>
+
+## Esci
+
+Seleziona il tuo nome in fondo alla barra laterale, poi **Esci**. Puoi anche trovare **Esci** in fondo a **Impostazioni → Account**. In entrambi i casi, Agent4Jobs Resume ti disconnette e apre la home.
+
+## Guide correlate
+
+- [Creare un account](/it/it/guides/creating-an-account): registrati se non hai ancora un account.
+- [Configurare la verifica in due passaggi](/it/guides/setting-up-two-factor-authentication): attiva o disattiva i codici e ottieni i codici di backup.
+- [Configurare le passkey](/it/guides/setting-up-passkeys): accedi senza una password.

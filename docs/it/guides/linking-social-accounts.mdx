@@ -1,0 +1,56 @@
+---
+title: "Collegare account social"
+description: "Collega Google, GitHub o LinkedIn al tuo account Agent4Jobs Resume per accedere con essi e scollega un fornitore che non usi più."
+---
+
+Collegare un account social ti permette di accedere con un clic invece di scrivere una password. Puoi collegare più fornitori allo stesso account e scollegarli in qualsiasi momento.
+
+Nell'app nativa, seleziona **Impostazioni → Account → Account collegati** per aprire la sua sezione nel browser in-app autenticato. [Usa lo stesso account dell'app](/guides/updating-your-profile#manage-sign-in-security-in-the-native-app).
+
+## Prima di iniziare
+
+L'accesso social funziona solo quando il sito l'ha configurato. Su [agent4jobs.vercel.app](https://agent4jobs.vercel.app) i fornitori disponibili appaiono in **Impostazioni → Account**. Su una copia self-hosted potresti non vederne nessuno, alcuni, o un fornitore con il nome del servizio di accesso della tua organizzazione. Se un fornitore non è elencato, non è disponibile su quel sito.
+
+## Collega un fornitore
+
+<Steps>
+  <Step title="Apri Accesso e sicurezza">
+    Seleziona il tuo nome in fondo alla barra laterale per aprire **Impostazioni**. Nella pagina **Account**, scorri fino ad **Accesso e sicurezza**.
+  </Step>
+
+<Step title="Seleziona Connetti">
+  Ogni fornitore disponibile ha la sua riga, come **Google**, **GitHub** o **LinkedIn**. Seleziona **Connetti** accanto a
+  quello che vuoi.
+</Step>
+
+  <Step title="Approva la richiesta">
+    Accedi al fornitore se richiesto e consenti l'accesso. Torni a **Impostazioni → Account** e la riga ora dice **Connesso**.
+  </Step>
+</Steps>
+
+<Frame caption="I controlli di accesso dipendono dai metodi configurati dalla tua installazione">
+  <img
+    src="/images/guides/linking-social-accounts/sign-in-and-security-providers.webp"
+    alt="Impostazioni account con controlli Password, Verifica in due passaggi e Passkey; nessuna riga di fornitore social è visibile"
+  />
+</Frame>
+
+Da ora in poi, seleziona il pulsante di quel fornitore nella pagina di accesso per entrare.
+
+<Tip>
+  Se accedi con Google, GitHub o LinkedIn usando lo stesso indirizzo email del tuo account esistente, Agent4Jobs Resume
+  collega il fornitore a quell'account quando l'email è verificata sia in Agent4Jobs Resume sia dal fornitore. Altrimenti,
+  accedi al tuo account esistente e seleziona **Connetti** nelle impostazioni, oppure verifica l'email prima di riprovare.
+</Tip>
+
+## Scollega un fornitore
+
+In **Accesso e sicurezza**, seleziona **Scollega** accanto a un fornitore connesso. Non puoi più accedere con esso, ma il tuo account e i documenti restano come sono.
+
+Non puoi scollegare il tuo ultimo metodo di accesso. Se ti sei registrato con un account social e hai un solo fornitore, [imposta una password](/guides/updating-your-profile#change-your-password) o collega prima un altro fornitore. Una passkey qui non conta.
+
+## Guide correlate
+
+- [Accedere](/guides/signing-in): tutti i modi per entrare nel tuo account.
+- [Configurare le passkey](/guides/setting-up-passkeys): accedi con impronta digitale, volto o PIN del dispositivo.
+- [Accesso singolo per chi fa self-hosting](/self-hosting/sso): come il proprietario del sito attiva i fornitori.
