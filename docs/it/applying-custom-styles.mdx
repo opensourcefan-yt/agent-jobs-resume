@@ -1,0 +1,430 @@
+---
+title: "Applicare stili personalizzati"
+description: "Scrivi regole CSS che cambiano l'aspetto del PDF del curriculum: scegli un elemento sulla pagina, dagli uno stile e scopri cosa supporta il motore PDF."
+---
+
+Gli stili personalizzati ti permettono di cambiare dettagli che i controlli Design non coprono, come colore di una voce, spaziatura tra competenze o bordo sotto ogni titolo sezione. Li scrivi in un linguaggio simile a CSS chiamato Semantic CSS e si applicano al PDF: anteprima pagina, download PDF e curriculum pubblico. Esportazioni DOCX e Markdown non li usano.
+
+Prova prima i normali controlli **Design** (modello, voci, carattere, colore, pagina e layout). Coprono la maggior parte delle modifiche e continuano a funzionare quando cambi modello. Usa stili personalizzati quando vuoi qualcosa di specifico.
+
+## Prima di iniziare
+
+- Gli stili personalizzati sono per curriculum. Ogni curriculum ha il suo foglio di stile.
+- L'editor segnala limiti fatali del foglio di stile. Dichiarazioni o selettori non supportati possono comunque essere saltati; i limiti del motore sono elencati accanto all'editor. Se non vedi cambiamenti sulla pagina, controlla quei limiti. Vedi [Quando una regola non ha effetto](#quando-una-regola-non-ha-effetto).
+- Gli stili personalizzati non possono aggiungere contenuto, caricare font o immagini, né cambiare cosa contiene una sezione. Cambiano solo lo stile di ciò che è già sulla pagina.
+
+## Apri l'editor del foglio di stile
+
+<Steps>
+  <Step title="Passa a Design">
+    Apri il curriculum e seleziona **Design** in alto nell'editor, oppure premi <kbd>2</kbd> quando non stai scrivendo in un campo.
+  </Step>
+  <Step title="Apri CSS personalizzato">
+    Seleziona **CSS personalizzato** nell'elenco categorie Design. L'editor del foglio di stile sostituisce l'elenco nel pannello.
+  </Step>
+</Steps>
+
+<Frame caption="CSS personalizzato ha una sua categoria Design">
+  <img
+    src="/images/guides/applying-custom-styles/custom-styles-editor.webp"
+    alt="Editor CSS personalizzato con Formatta, Modalità focus, bersagli supportati e Cancella CSS personalizzato"
+  />
+</Frame>
+
+Sul sito telefono, apri **Design → CSS personalizzato**. Le app native tengono gli stili personalizzati in **Pagina → Avanzate**.
+
+<Note>
+  **Reimposta design ai predefiniti** non tocca i tuoi stili personalizzati. Reimposta l'aspetto (font, colori, spaziatura) e mantiene foglio di stile, dimensione carta, lingua, formato data e layout sezioni.
+</Note>
+
+## Dai stile a una sezione o voce
+
+Il modo più rapido per iniziare è scegliere sulla pagina la cosa che vuoi cambiare.
+
+<Steps>
+  <Step title="Fai clic sulla pagina">
+    Con l'editor Stili personalizzati aperto, fai clic su intestazione curriculum, una voce (per esempio un lavoro in Esperienza) o una sezione senza voci (come Riepilogo) sulla pagina.
+  </Step>
+  <Step title="Scrivi le dichiarazioni">
+    L'editor aggiunge una regola alla fine del foglio di stile, con un commento che nomina cosa hai scelto, e mette il cursore dentro la regola. Scrivi le dichiarazioni che vuoi, per esempio `color: #0f766e;`.
+  </Step>
+  <Step title="Controlla la pagina">
+    La pagina si aggiorna mentre scrivi. Mentre il cursore è dentro una regola, tutto ciò a cui la regola dà stile è contornato con linea tratteggiata sulla pagina.
+  </Step>
+</Steps>
+
+<Frame caption="CSS personalizzato ha una sua categoria Design">
+  <img
+    src="/images/guides/applying-custom-styles/pick-an-entry-on-the-page.webp"
+    alt="Editor CSS personalizzato con Formatta, Modalità focus, bersagli supportati e Cancella CSS personalizzato"
+  />
+</Frame>
+
+Una regola scelta ha questo aspetto:
+
+```css
+/* Education › University of Washington */
+section[id="education"] item[id="019bef5a-93e4-7746-ad39-48455f6cef9e"] {
+  color: #0f766e;
+}
+```
+
+Se il foglio di stile ha già una regola con quel selettore esatto, fare clic sull'elemento sposta il cursore nella regola esistente invece di aggiungerne un'altra.
+
+Le regole fatte così usano l'ID della voce, quindi riguardano solo quella voce in questo curriculum. Per dare stile a ogni voce di un tipo, usa invece il tipo sezione (vedi [Mira alla parte giusta del curriculum](#mira-alla-parte-giusta-del-curriculum)).
+
+## Trova una voce per nome
+
+Puoi anche aggiungere il selettore di una voce senza fare clic sulla pagina. Dove va un selettore (fuori da qualsiasi `{ }`), inizia a scrivere parte del titolo della voce, come `Senior`. I suggerimenti includono sezioni e voci corrispondenti, mostrati come "Sezione › Voce". Scegline uno per inserire il suo selettore.
+
+<Frame caption="Trova una voce per nome e scegli il suo selettore">
+  <img
+    src="/images/guides/applying-custom-styles/find-an-entry-by-name.webp"
+    alt="Editor Semantic CSS con Senior scritto e completamento automatico che offre Esperienza > Senior Game Developer e altre voci corrispondenti"
+  />
+</Frame>
+
+Il completamento automatico suggerisce anche nomi elementi e attributi nei selettori, nomi proprietà dentro una regola e valori dopo i due punti, incluse le tue variabili e le variabili di sola lettura `--resume-*`. Premi <kbd>Ctrl</kbd> <kbd>Spazio</kbd> per aprire i suggerimenti senza scrivere.
+
+Altri aiuti editor:
+
+- **Passa sopra** nome elemento, proprietà o variabile `--resume-*` per vedere una breve descrizione.
+- **Campioni colore** appaiono dopo i valori colore. Fai clic su uno per scegliere un colore da predefiniti o selettore personalizzato; il valore nel CSS cambia con esso.
+- **Cerca** con <kbd>⌘</kbd> <kbd>F</kbd> (<kbd>Ctrl</kbd> <kbd>F</kbd> su Windows e Linux).
+
+## Usa la barra strumenti editor
+
+| Pulsante | Cosa fa |
+| --- | --- |
+| **Annulla modifica curriculum** / **Ripeti modifica curriculum** | Torna indietro o avanti nelle modifiche del curriculum. |
+| **Copia foglio di stile** | Copia l'intero foglio di stile negli appunti. |
+| **Formatta foglio di stile** | Sistema rientri e spaziatura. |
+| **Apri modalità focus** | Apre l'editor in un pannello laterale più grande intitolato **Foglio di stile Semantic CSS**. Seleziona **Esci da modalità focus** o chiudi il pannello per tornare. |
+
+Mentre scrivi nell'editor foglio di stile, <kbd>⌘</kbd> <kbd>Z</kbd> e <kbd>⌘</kbd> <kbd>Maiusc</kbd> <kbd>Z</kbd> usano la cronologia testo locale dell'editor. I pulsanti barra strumenti usano la cronologia condivisa del curriculum, quindi possono anche annullare un cambio modello o un'altra modifica curriculum. Vedi [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history).
+
+Il foglio di stile si salva automaticamente con il resto del curriculum ed è parte di ogni versione salvata in **Cronologia**.
+
+## Quando una regola non ha effetto
+
+Gli errori fatali del foglio di stile appaiono sopra l'editor. Per singole regole, il motore PDF applica ciò che capisce e salta il resto: una dichiarazione non supportata è saltata da sola e una regola con selettore non valido è saltata per intero. Se una modifica non si vede:
+
+1. **Controlla che il selettore corrisponda a qualcosa.** Metti il cursore dentro la regola. Se niente è contornato sulla pagina, il selettore non corrisponde a nulla. Controlla ortografia (i nomi sono minuscoli e sensibili alle maiuscole), valori attributi e se il modello attuale ha quella parte.
+2. **Controlla che la proprietà sia supportata** per quell'elemento. Vedi [proprietà](#proprietà) e [limiti motore](#limiti-motore) sotto. Per esempio, `background-color` funziona su contenitori come `section` e `header`, ma non su elementi testo come `field`.
+3. **Semplifica.** Riduci la regola a un selettore e una dichiarazione, conferma che funziona, poi aggiungi altro.
+4. **Controlla il messaggio limite.** Più di 128 KB, 1.024 regole, 8.192 dichiarazioni, 64 selettori in una regola o quattro blocchi media annidati rende inutilizzabile l'intero foglio di stile; l'editor lo segnala.
+
+<Warning>
+  Controlla il PDF scaricato prima di inviare o condividere un curriculum con stili personalizzati. Interruzioni pagina e dettagli specifici del modello possono far apparire una regola diversa da quanto intendevi.
+</Warning>
+
+### Limiti motore
+
+Il motore PDF accetta questi senza errore ma non li disegna:
+
+- Rotazione (`transform: rotate(...)`). Le impostazioni foto non hanno controllo Rotazione mentre il motore PDF non la supporta.
+- Bordi tratteggiati e punteggiati. Si disegnano come linee continue.
+- Percentuali per padding, margine, spazi e dimensioni font. Le percentuali funzionano solo per `width`, `height`, loro forme `min-` e `max-`, `flex-basis`, `left` e `right`.
+- `z-index`, `max-lines`, `text-indent`, `vertical-align`, `object-position` e `-resume-min-presence-ahead`.
+
+Due limiti testo si applicano usi o no stili personalizzati: righe da destra a sinistra sono disposte da sinistra a destra e poi allineate a destra, e caratteri fuori dall'intervallo base, come la maggior parte delle emoji, non si disegnano.
+
+## Copia stili in un altro curriculum
+
+Tipi sezione, nomi elementi e nomi campi funzionano in qualsiasi curriculum. Regole che usano `id` di una voce corrispondono solo a quella voce, e parti modello esistono solo nel loro modello.
+
+1. Nel curriculum sorgente, seleziona **Copia foglio di stile**.
+2. Nell'altro curriculum, apri **Design → CSS personalizzato** e incolla.
+3. Rimuovi o riscrivi regole con selettori `item[id=...]` e regole parti modello per un modello diverso.
+4. Controlla pagina e PDF scaricato.
+
+## Riferimento
+
+### Mira alla parte giusta del curriculum
+
+I selettori Semantic CSS descrivono contenuto curriculum, non layout interno di un modello. Nomi elementi e nomi attributi sono minuscoli e sensibili alle maiuscole.
+
+**Struttura curriculum**
+
+| Elemento | Bersaglio | Uso tipico |
+| --- | --- | --- |
+| `resume` | Intero curriculum | Limita una regola a un modello. |
+| `page` | Una pagina layout creata e sue pagine di traboccamento | Imposta dimensione pagina o colore sfondo. |
+| `region` | Area intestazione, principale, barra laterale o in evidenza di una pagina | Dai stile a un'area layout. |
+| `header` | Intestazione curriculum | Dai stile ad area nome e contatti. |
+| `section` | Una sezione | Mira a tipo o collocazione sezione. |
+| `section-heading` | Titolo di una sezione | Cambia carattere titolo o aggiungi una linea sotto. |
+| `section-items` | Voci in una sezione | Regola layout voci e spazi. |
+| `item` | Una voce | Spazia o tieni insieme un lavoro, progetto o voce simile. |
+| `item-header` | Riga superiore di una voce | Allinea titolo, azienda, date o dettagli simili. |
+
+**Contenuto intestazione e voci**
+
+| Elemento | Bersaglio |
+| --- | --- |
+| `picture` | Foto profilo. |
+| `name`, `headline` | Nome e titolo nell'intestazione. |
+| `contact-list`, `contact-item` | Dettagli contatto nell'intestazione. |
+| `combined-text` | Valore che il modello costruisce da più campi. |
+| `field` | Campo con nome, come ruolo, azienda o data. |
+| `link` | Un link. |
+| `icon`, `level` | Icona, o indicatore livello competenza o lingua. |
+
+**Testo formattato ed elenchi**
+
+| Elemento | Bersaglio |
+| --- | --- |
+| `rich-text`, `rich-heading`, `blockquote`, `paragraph` | Blocchi testo formattato in descrizioni e riepilogo. |
+| `list`, `list-item`, `list-marker`, `list-item-content` | Elenco, una riga elenco, suo punto o numero e suo testo. |
+| `strong`, `emphasis`, `underline`, `strike`, `code`, `text-span`, `mark` | Formattazione in linea. |
+| `hard-break`, `horizontal-rule` | Interruzione riga o linea orizzontale. |
+| `template-part` | Dettaglio specifico modello. Proteggilo sempre con un modello (vedi sotto). |
+
+### Restringi un selettore con attributi
+
+| Attributo | Usalo con | Esempio |
+| --- | --- | --- |
+| `type` | `section`, `icon` | `section[type="experience"]` |
+| `placement` | `region`, `section` | `region[placement="sidebar"]` |
+| `region` | `region`, `header` | `region[region="featured"]` |
+| `origin` | `section` | `section[origin="main"]` |
+| `part` | `region`, `section`, `contact-item`, `item-header` | `region[part~="sidebar-background"]` |
+| `template` | `resume` | `resume[template="azurill"]` |
+| `name` | `field`, `contact-item`, `combined-text`, `template-part` | `field[name="position"]` |
+| `level` | `rich-heading` | `rich-heading[level="2"]` |
+| `direction` | `list-item-content` | `list-item-content[direction="rtl"]` |
+| `page-number` | `page` | `page[page-number="1"]` |
+| `id` | Qualsiasi elemento che ne ha uno | `section[id="projects"]` |
+| `role` | Qualsiasi elemento con ruoli | `field[role~="secondary-text"]` |
+
+Sono supportati confronti attributi `=`, `~=`, `^=` e `*=`. `#projects` è abbreviazione di `[id="projects"]` quando l'ID è una parola semplice (gli ID sezione come `experience` lo sono; gli ID voce no, quindi usa `item[id="..."]`).
+
+I selettori possono essere combinati con virgole e con combinatori discendente (spazio), figlio (`>`), fratello successivo (`+`) e fratello successivo più lontano (`~`). Pseudo-classi supportate: `:root`, `:first-child`, `:last-child`, `:only-child`, `:nth-child()`, `:nth-of-type()`, `:is()`, `:where()` e `:not()`. `:nth-of-type` conta elementi dello stesso tipo, quindi `item:nth-of-type(1)` è la prima voce.
+
+```css
+section[type="experience"] > section-heading {
+  border-bottom: 1pt solid #0f766e;
+}
+
+region[placement="sidebar"] {
+  background-color: #f8fafc;
+  padding: 18pt;
+}
+
+section[type="experience"] item:nth-of-type(1) {
+  margin-bottom: 12pt;
+}
+```
+
+Per cambiare sfondo della seconda pagina in **Layout**, usa:
+
+```css
+page[page-number="2"] {
+  background-color: var(--resume-primary-color);
+}
+```
+
+Lo sfondo copre l'intera pagina, inclusi margini. `page-number` conta pagine in **Layout**, non pagine PDF fisiche: se una pagina creata trabocca, le sue pagine di continuazione generate usano lo stesso sfondo.
+
+### Riusa le impostazioni Design
+
+Le impostazioni Design sono disponibili come variabili di sola lettura `--resume-*`. Definisci le tue variabili in `:root` e riusa valori curriculum, così gli stili seguono quando cambi colore o dimensione in Design.
+
+```css
+:root {
+  --accent: var(--resume-primary-color);
+  --rule: #cbd5e1;
+}
+
+section-heading {
+  color: var(--accent);
+  border-bottom: 1pt solid var(--rule);
+  letter-spacing: 0.4pt;
+}
+```
+
+Non assegnare un valore a una variabile `--resume-*`; crea la tua, come `--accent`, invece.
+
+| Impostazione Design | Variabili di sola lettura |
+| --- | --- |
+| Colori | `--resume-primary-color`, `--resume-text-color`, `--resume-background-color` |
+| Carattere | `--resume-body-font-size`, `--resume-body-line-height`, `--resume-heading-font-size`, `--resume-heading-line-height` |
+| Pagina e layout | `--resume-page-gap-x`, `--resume-page-gap-y`, `--resume-page-margin-x`, `--resume-page-margin-y`, `--resume-page-width`, `--resume-page-height`, `--resume-sidebar-width` |
+| Foto | `--resume-picture-size`, `--resume-picture-rotation`, `--resume-picture-aspect-ratio`, `--resume-picture-border-radius`, `--resume-picture-border-width`, `--resume-picture-border-color`, `--resume-picture-shadow-width`, `--resume-picture-shadow-color` |
+
+Usa `pt` per dimensioni prevedibili in un PDF. Le lunghezze accettano anche `px`, `in`, `mm`, `cm`, `em` e `rem`, e `%` dove i [limiti motore](#limiti-motore) lo permettono. `inherit` e `initial` funzionano come valori e `!important` è rispettato. `line-height` accetta un numero o una percentuale (multiplo della dimensione font del testo) o una lunghezza come `14pt`.
+
+### Proprietà
+
+| Obiettivo | Proprietà |
+| --- | --- |
+| Testo | `color`, `font-size`, `font-style`, `font-weight`, `letter-spacing`, `line-height`, `text-align`, `text-decoration`, `text-transform`, `text-overflow`, `direction` |
+| Spaziatura e dimensione | `margin`, `padding` (e loro forme lato), `gap`, `row-gap`, `column-gap`, `width`, `height`, `min-width`, `max-width`, `min-height`, `max-height`, `aspect-ratio` |
+| Layout | `display` (`flex` o `none`), `flex`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-self`, `order`, `position`, `top`, `right`, `bottom`, `left`, `overflow` |
+| Aspetto | `background-color`, `border` (e sue forme lato, larghezza, stile, colore e raggio), `opacity`, `transform`, `transform-origin` |
+| Foto | `object-fit`, `-resume-shadow-color`, `-resume-shadow-width` |
+| Interruzioni pagina | `break-before`, `break-inside`, `orphans`, `widows`, `size` (solo su `page`) |
+
+`background-color` e bordi si applicano a elementi contenitore (come `header`, `section`, `item`, `region`), non a elementi testo. `display: none` nasconde un elemento già presente; per rimuovere contenuto, nascondilo invece in **Scrivi**, così è escluso anche dalle esportazioni.
+
+Proprietà testo ereditate come `color`, `font-size`, `font-weight` e `text-align` si applicano a contenitori come `section` e `item-header`. Il testo dentro il contenitore eredita il valore salvo che una regola su un discendente lo sovrascriva. Il motore foglio di stile risolve anche `text-indent` su contenitori. Il renderer PDF lo ignora come descritto nei [limiti motore](#limiti-motore). Proprietà non ereditate come `text-decoration` e `text-overflow` si applicano solo a elementi testo.
+
+Gli sfondi devono essere colori pieni. Gradienti come `linear-gradient(...)` non sono supportati:
+
+```css
+header {
+  background-color: #1e293b;
+}
+```
+
+### Dai stile a dettagli comuni
+
+Righe elenco, marcatori e testo:
+
+```css
+rich-text list-item {
+  gap: 4pt;
+}
+
+list-marker {
+  color: var(--resume-primary-color);
+}
+
+list-item-content {
+  line-height: 1.35;
+}
+```
+
+Spazio tra icone livello di una competenza (`gap` funziona anche; `row-gap` non cambia questa singola riga):
+
+```css
+section[type="skills"] level {
+  column-gap: 4pt;
+}
+```
+
+Campi con nome dentro voci:
+
+```css
+section[type="experience"] field[name="position"] {
+  font-weight: 600;
+}
+
+section[type="experience"] field[name="company"] {
+  color: var(--resume-primary-color);
+}
+```
+
+Ogni tipo sezione ha i suoi nomi campo. Un campo è sulla pagina solo quando la voce ha un valore per esso.
+
+| Tipo sezione | Nomi campo |
+| --- | --- |
+| `summary` | `content` |
+| `profiles` | `network`, `username` |
+| `experience` | `company`, `position`, `location`, `period`, `description` |
+| `education` | `school`, `area`, `degree`, `grade`, `location`, `period`, `description` |
+| `projects` | `name`, `period`, `description` |
+| `skills` | `name`, `proficiency`, `keywords` |
+| `languages` | `language`, `fluency` |
+| `interests` | `name`, `keywords` |
+| `awards` | `title`, `date`, `awarder`, `description` |
+| `certifications` | `title`, `date`, `issuer`, `description` |
+| `publications` | `title`, `date`, `publisher`, `description` |
+| `volunteer` | `organization`, `location`, `period`, `description` |
+| `references` | `name`, `position`, `phone`, `description` |
+
+Per esempio, per impedire che nomi competenze si stampino in grassetto:
+
+```css
+section[type="skills"] field[name="name"] {
+  font-weight: normal;
+}
+```
+
+Nell'intestazione, ogni `contact-item` ha un `name` di `email`, `phone`, `location`, `website` o `custom` (per campi personalizzati), quindi `contact-item[name="email"]` mira all'indirizzo email.
+
+Le icone appaiono in voci contatto, titoli sezione, intestazioni voce (su competenze, profili e interessi) e livelli competenza o lingua. Accettano `color`, `opacity` e `font-size`, che imposta dimensione icona:
+
+```css
+header icon {
+  color: var(--resume-primary-color);
+}
+
+section-heading icon {
+  font-size: 12pt;
+}
+```
+
+`display: none` non si applica alle icone. Per nasconderle, usa invece impostazioni icone in **Design → Pagina** (vedi [Selezionare formato pagina](/guides/selecting-page-format#show-or-hide-icons-and-link-underlines)).
+
+### Controlla interruzioni pagina e dimensione pagina
+
+Inizia una sezione su nuova pagina, tieni intere le voci o imposta dimensione pagina personalizzata. Rivedi il PDF scaricato dopo ogni modifica.
+
+```css
+page {
+  size: 210mm 297mm;
+}
+
+section[type="projects"] {
+  break-before: page;
+}
+
+item {
+  break-inside: avoid;
+}
+```
+
+`size` accetta `A4`, `letter`, o larghezza e altezza. Si applica solo a `page` e non può stare dentro `@media`.
+
+Le query `@media` usano dimensioni pagina PDF, non finestra browser. Caratteristiche supportate sono `width`, `min-width`, `max-width`, `height`, `min-height`, `max-height` e `orientation` (`portrait` o `landscape`).
+
+```css
+@media (max-width: 600pt) {
+  region[placement="sidebar"] {
+    padding: 12pt;
+  }
+}
+```
+
+### Parti specifiche modello
+
+Alcuni modelli espongono dettagli extra che altri non hanno. Proteggi sempre queste regole con `resume[template="..."]`, così non si applicano per caso dopo un cambio modello.
+
+```css
+resume[template="azurill"] template-part[name="timeline-line"] {
+  background-color: #94a3b8;
+}
+```
+
+| Modello | Selettori |
+| --- | --- |
+| Azurill | `template-part[name="timeline-content"]`, `template-part[name="timeline-dot"]`, `template-part[name="timeline-line"]`, `template-part[name="timeline-marker"]` |
+| Bronzor | `section[part~="interleaved-section-row"]` |
+| Chikorita | `template-part[name="contact-row-primary"]`, `template-part[name="contact-row-secondary"]` |
+| Ditgar | `template-part[name="featured-summary"]`, `item-header[part~="item-header-border"]`, `region[part~="sidebar-background"]` |
+| Ditto | `template-part[name="contact-offset"]`, `template-part[name="header-band"]`, `template-part[name="picture-anchor"]` |
+| Gengar | `template-part[name="featured-summary"]`, `region[part~="sidebar-background"]` |
+| Glalie | `template-part[name="sidebar-background"]` |
+| Leafish | `template-part[name="header-body"]`, `template-part[name="header-contact-band"]`, `template-part[name="header-intro"]` |
+| Pikachu | `template-part[name="header-divider"]` |
+| Rhyhorn | `template-part[name="contact-item-content"]`, `contact-item[part~="contact-item-last"]` |
+| Scizor | `template-part[name="header-name-rule"]` |
+| Smeargle | `template-part[name="featured-summary"]` |
+
+Kakuna, Lapras, Meowth, Onyx e Porygon non hanno parti specifiche modello.
+
+Ogni modello ha anche `template-part[name="item-header-row"]`: riga con titolo e data in voci Premi, Certificazioni, Progetti e Pubblicazioni. Non serve protezione modello.
+
+Quando **Design → Voci → Layout intestazione** è **Una riga**, ogni modello ha anche parti di quell'intestazione una riga in voci Esperienza, Formazione e Volontariato: `template-part[name="inline-item-header-leading"]`, `template-part[name="inline-item-header-middle"]` e `template-part[name="inline-item-header-trailing"]`, più `template-part[name="education-grade-row"]` per voto e luogo sotto un'intestazione Formazione. Esistono solo in sezioni che usano intestazione una riga, non in barra laterale o sezioni con più di una colonna. Gli stili personalizzati vincono comunque sulle impostazioni **Voci**, quindi una regola su `item-header` può cambiare stile o rimuovere l'accento.
+
+### Non supportato
+
+Classi, pseudo-elementi (`::before`, `::after`), CSS Grid, `@import`, `@font-face` e altre regole at eccetto `@media`, `url()` e qualsiasi file esterno, gradienti, ombre riquadro generali, filtri, animazioni e transizioni. Usa controlli Design per font, foto e modifiche layout più ampie.
+
+## Guide collegate
+
+- [Scegliere un modello](/guides/choosing-a-template): un modello diverso può portarti quasi a destinazione senza CSS.
+- [Personalizzare tipografia](/guides/customizing-typography): font, dimensioni e altezza riga da Design.
+- [Disporre il layout](/guides/arranging-the-layout): colonne, barra laterale e interruzioni pagina senza CSS.
+- [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history): torna a un foglio di stile che funzionava.
