@@ -1,0 +1,215 @@
+---
+title: "Aggiungere una candidatura"
+description: "Salva un lavoro da un link, annuncio incollato o ricerca parole chiave facoltativa, poi prepara un curriculum o registra cosa hai già inviato."
+---
+
+Salva un lavoro appena ne trovi uno che ti piace, oppure registra una candidatura già inviata. Incolla link o testo annuncio, controlla ruolo e azienda e salvalo. Un annuncio salvato dà contesto per questo lavoro a [Controlla](/guides/checking-your-resume), [assistente](/guides/using-the-assistant) e [lettera di presentazione](/guides/writing-a-cover-letter).
+
+Salvare un lavoro e preparare manualmente un curriculum funzionano senza connessione AI o account web esterno.
+
+## Aggiungere una candidatura
+
+<Steps>
+  <Step title="Apri la finestra Salva un lavoro">
+    In **Candidature**, seleziona **Salva un lavoro**. Puoi anche premere <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd>{" "}
+    su Windows e Linux) ed eseguire **Salva lavoro**.
+  </Step>
+  <Step title="Incolla link o annuncio del lavoro">
+    In **Link o testo annuncio**, inserisci un URL sotto **Link lavoro** o incolla il testo annuncio. Con una connessione AI,
+    **Leggilo** invia l'annuncio al provider nominato. Per un link pubblico, scegli **Opzioni di lettura → Leggi la pagina
+    senza AI** per saltare il passaggio AI. Senza connessione AI, cerca **Leggi la pagina senza AI** sotto il link.
+    Puoi anche compilare i dettagli e salvare senza leggere il link. Se chiudi la finestra prima di salvare, la bozza resta nella stessa scheda.
+
+    Dopo la lettura, controlla i dettagli trovati o segui l'avviso se la pagina era vuota o non leggibile.
+
+  </Step>
+  <Step title="Controlla ruolo e azienda">
+    La lettura può compilare **Ruolo**, **Azienda**, **Luogo** e **Stipendio**. Correggi tutto ciò che è stato trovato e compila
+    tu i campi mancanti. Solo **Ruolo** e **Azienda** sono obbligatori. Quando AI ha letto l'annuncio, **Mostra cosa chiede**
+    elenca i requisiti trovati.
+
+    Senza connessione AI, testo annuncio incollato la cui prima riga nomina ruolo e azienda, come
+    `Director of Engineering — Northwind Labs (Berlin, hybrid)`, compila **Ruolo** e **Azienda** da quella riga. Un
+    luogo tra parentesi e righe etichettate `Location:` o `Salary:` compilano anche quei campi. Il modulo dice **Ruolo
+    e azienda compilati dalla prima riga dell'annuncio. Controllali prima di salvare.** I campi digitati da te non vengono mai
+    sostituiti.
+
+  </Step>
+  <Step title="Scegli una fase">
+    **Salvato** è il predefinito. Scegli **Candidato** solo se hai già inviato; ti verrà chiesto quale curriculum e lettera hai inviato. Se ti sei candidato a questa azienda prima, il modulo elenca quelle candidature precedenti e come è finita ciascuna come promemoria.
+  </Step>
+  <Step title="Aggiungilo">
+    Seleziona **Salva lavoro** per aprire la pagina candidatura. Scegli **Candidati** sotto **Lavoraci** per preparare documenti. Copia lì un curriculum base per questo lavoro per mantenere invariato l'originale. Vedi [Adattare un curriculum per un lavoro](/guides/tailoring-a-resume-for-a-job).
+  </Step>
+</Steps>
+
+Su Android e iPhone, **Candidature → Salva lavoro** apre la stessa scelta preparazione dopo che controlli l'annuncio. Sotto **Più dettagli**, **Curriculum** ti lascia cambiare la fonte. **Salva e prepara curriculum** copia il curriculum selezionato per il lavoro salvato e apre **Scrivi**; con una connessione AI utilizzabile, apre anche i suggerimenti preparazione dell'assistente. Niente viene generato finché scegli un suggerimento. Senza curriculum, il passaggio copia esistente ti lascia importarne o crearne uno. Se la copia fallisce dopo che il lavoro è salvato, quel passaggio si apre per lo stesso lavoro salvato così puoi continuare. Lasciare un modulo nativo non salvato chiede ancora prima di scartarlo. Quando aggiungi un lavoro dentro un altro selettore documenti, **Salva lavoro** restituisce il lavoro a quel selettore.
+
+## Catturare dal browser
+
+Su Chrome, Edge, Brave o Firefox desktop, usa l'estensione **Agent4Jobs Resume** per vedere in anteprima un annuncio mentre navighi. Scegli cosa va in Candidature e confermi lì il salvataggio.
+
+### Installare l'estensione
+
+**Chrome, Edge e Brave**
+
+1. In **Candidature → Salva un lavoro → Cerca annunci**, seleziona **aiuto browser**. Per agent4jobs.vercel.app, puoi anche [scaricare direttamente lo ZIP](https://agent4jobs.vercel.app/capture-helper.zip).
+2. Decomprimilo in una cartella che conserverai. Apri `chrome://extensions`, `edge://extensions` o `brave://extensions`, attiva **Modalità sviluppatore**, scegli **Carica non pacchettizzata** e seleziona la cartella contenente `manifest.json`.
+   **Firefox 142 o successivo**
+
+Firefox richiede il proprio componente aggiuntivo firmato per installazione permanente. Lo ZIP Chromium sopra è per altri browser. Per provare temporaneamente una build Firefox, apri `about:debugging#/runtime/this-firefox`, scegli **Carica componente aggiuntivo temporaneo** e seleziona `reactive-resume-firefox.zip`. Firefox lo rimuove al riavvio. All'installazione, Firefox elenca contenuto siti web e attività navigazione perché l'estensione può trasferire una descrizione lavoro e il suo link. Il permesso di condividere informazioni personali è separato e serve solo per **Compila un modulo**.
+
+### Scegliere il server
+
+Fissa l'estensione nella barra strumenti browser. Accedi ad Agent4Jobs Resume nello stesso browser prima di iniziare. Se esegui il tuo server, apri **Impostazioni server** nell'estensione, inserisci il suo indirizzo HTTPS e scegli **Usa questo server**. Controlla la destinazione in fondo al popup.
+
+### Salvare un annuncio
+
+Apri un lavoro e fai clic sull'estensione. Cerca un singolo annuncio strutturato su quella pagina. Se hai evidenziato testo, quella selezione ha priorità. Espandi eventuali dettagli lavoro nascosti prima di selezionare. L'estensione salta testo nascosto e note modificabili. Non ripiega mai sulla copia dell'intera pagina.
+
+<Frame caption="Anteprima di un lavoro immaginario prima di aprire Candidature">
+  <img
+    src="/images/guides/career/browser-helper.png"
+    alt="Popup Agent4Jobs Resume che mostra un ruolo Senior Product Designer presso Lumen Workshop, descrizione lavoro modificabile, link lavoro facoltativo e pulsante Controlla lavoro in Candidature"
+    width="388"
+  />
+</Frame>
+
+- **Controlla cosa va con il lavoro.** Modifica la descrizione o scegli **Ripristina originale**. Seleziona il dominio per ispezionare il link. Deseleziona **Includi link lavoro** per inviare solo i dettagli annuncio. L'estensione rimuove parametri tracciamento e sessione noti ed esclude link con parametri query non riconosciuti.
+- **Se l'anteprima è vuota**, evidenzia la descrizione lavoro e riapri l'estensione, incolla il testo, oppure scegli **Controlla solo link** quando disponibile. Una prima riga come "Designer — Lumen Workshop (Berlin)" aiuta a compilare ruolo, azienda e luogo. Controlla un avviso se il testo supera 20.000 caratteri.
+- **Seleziona Controlla lavoro in Candidature**. Controlla ruolo, azienda, luogo, descrizione e link, poi scegli **Salva lavoro**. Se tracci già il lavoro, apri la candidatura esistente o aggiorna i dettagli annuncio. Fase, note e documenti inviati restano intatti. Apri **Candidati** per preparare la candidatura.
+
+L'estensione ricorda solo la preferenza server. **Torna a agent4jobs.vercel.app** la rimuove. Non inserire mai password, cookie o chiavi API nell'estensione. Aprire l'anteprima non fa richieste AI. Il passaggio usa un frammento URL che l'app rimuove, anche se il browser può conservarne una copia in cronologia locale o sincronizzata. Chiudere il popup scarta modifiche non trasferite. Un reindirizzamento accesso completo può scartare la revisione, quindi accedi prima.
+
+<Frame caption="Un annuncio immaginario Lumen Workshop catturato, corretto prima di salvare">
+  <img
+    src="/images/guides/career/posting-capture.png"
+    alt="Revisione Salva un lavoro che mostra il ruolo immaginario Lumen Workshop, descrizione catturata modificabile e luogo, prima di salvare"
+  />
+</Frame>
+
+## Importare una condivisione mobile
+
+Nell'app nativa iOS o Android corrente, collegati alla tua installazione usando il flusso accesso esistente **Altro server**. Usa l'azione **Condividi** del browser e seleziona **Agent4Jobs Resume**. Condividi un URL o il testo annuncio selezionato deliberatamente. Su iOS, scegli **Mantieni per revisione, poi riapri app**, torna alla schermata Home e riapri tu Agent4Jobs Resume entro 15 minuti. L'estensione Condividi finisce normalmente; non avvia l'app. Apri l'app e accedi prima di condividere; dopo un giorno senza aprirla, aprila di nuovo prima di condividere. Su Android, selezionare Agent4Jobs Resume apre direttamente la revisione. Controlla installazione destinazione e testo importato. Per un URL pubblico, seleziona **Leggi annuncio** per leggere senza AI, **Leggi con AI** per usare il provider, oppure compila manualmente i dettagli. Salva solo dopo aver corretto i dettagli. I controlli duplicati funzionano come sopra. Se il controllo duplicati non è disponibile su un server self-hosted precedente, salvare resta disponibile. Controlla manualmente Candidature prima di salvare o aggiorna il server per abilitare rilevamento duplicati.
+
+I browser mobile scelgono cosa espone la loro scheda condivisione. Molti inviano solo un URL, senza titolo pagina, descrizione o contenuti pagina con accesso. L'app riceve solo il carico condiviso; non può leggere la sessione del browser. Per un annuncio solo sessione, seleziona e condividi il testo, oppure incollalo in **Candidature → Salva lavoro**. File e annunci multipli non sono supportati. Serve una nuova build store per il bersaglio ricezione nativo; binari precedenti conservano importazione URL/incolla.
+
+Cambiare server o uscire disconnette l'app nativa tramite i suoi controlli account esistenti. Le bozze catturate sono limitate all'account e cancellate ai cambi identità. Su iOS, testo grezzo in attesa resta nel gruppo app privato fino a revisione una tantum, annullamento o cambio account/server. Dopo 15 minuti non è più disponibile per revisione e viene rimosso alla prossima attivazione app. Chiudere la revisione lo scarta. Una descrizione tagliata mostra un avviso e conserva metadati fonte incompleta quando salvata. Nessuna cattura crea un registro server separato: i campi annuncio salvati usano flussi esistenti candidatura, esportazione account ed eliminazione account.
+
+## Trovare un annuncio con ricerca parole chiave
+
+Se la ricerca è disponibile sulla tua installazione, la finestra **Salva un lavoro** mostra anche **Cerca annunci**. La ricerca richiede una connessione **Accesso web** configurata o ricerca fornita dal server; un provider AI da solo non la abilita. Controlla **Impostazioni → AI → Accesso web**, oppure chiedi all'amministratore se il server fornisce ricerca. Puoi sempre incollare invece un link o annuncio.
+
+<Steps>
+  <Step title="Cerca un ruolo">
+    Inserisci ruolo, azienda o luogo sotto **Cerca annunci**, poi seleziona **Cerca**. La ricerca parte solo quando
+    selezioni il pulsante o premi Invio in quel campo.
+  </Step>
+  <Step title="Scegli un annuncio">
+    Controlla titolo e descrizione risultato. **Vedi annuncio** apre la pagina fonte in una nuova scheda. Seleziona **Usa annuncio**
+    per mettere il suo indirizzo in **Link lavoro**. Questo cancella ruolo, azienda, luogo e stipendio già nella finestra; non
+    legge né salva l'annuncio.
+  </Step>
+  <Step title="Leggi e controlla">
+    Scegli **Leggilo** per usare la connessione AI, oppure **Leggi la pagina senza AI** per la sola pagina pubblica. Controlla
+    **Descrizione salvata**, ruolo, azienda, luogo e stipendio. Correggi eventuali errori. Se la pagina non può essere letta, incolla il
+    testo in **Descrizione incollata**.
+  </Step>
+  <Step title="Salva il lavoro">
+    Scegli la fase appropriata, poi seleziona **Salva lavoro** o **Registra candidatura**, come descritto sopra. I risultati ricerca
+    non vengono salvati come candidature finché scegli di salvare.
+  </Step>
+</Steps>
+
+La ricerca invia i termini al servizio ricerca web configurato. Leggere un link pubblico contatta il sito annuncio tramite lettore web configurato o integrato. Sul web, **Leggilo** invia anche l'annuncio alla connessione AI. Salvare un lavoro non invia una candidatura.
+
+Se la ricerca fallisce o non trova niente di utile, cambia parole chiave o incolla direttamente un link annuncio. Per ricerche pianificate, vedi [Trovare ruoli automaticamente](/guides/finding-roles-automatically).
+
+I fallimenti ricerca nominano una chiave rifiutata, quota esaurita, limite richieste temporaneo o servizio non disponibile. Una connessione personale offre **Configura accesso web** sul posto: riparala senza lasciare query, annuncio o campi modificati. Fallimenti chiave rifiutata e quota restano visibili dopo ricaricamento. Per un limite richieste, aspetta prima di riprovare. Se il server fornisce ricerca, chiedi all'amministratore di riparare il servizio; i controlli chiave personale non possono cambiarlo.
+
+<Frame caption="Il recupero ricerca web conserva la query immaginaria e offre riparazione connessione personale sul posto.">
+  <img
+    src="/images/guides/career/search-key-recovery.png"
+    alt="Finestra web Salva un lavoro con avviso chiave Firecrawl rifiutata, pulsante Configura accesso web e query ricerca immaginaria conservata"
+  />
+</Frame>
+
+Dopo una chiave rifiutata o quota esaurita, **Riprova con _nome connessione_** appare quando la connessione AI predefinita testata supporta ricerca nativa e il server supporta il ripiego. Connessioni dirette OpenAI, Anthropic e Google Gemini sono supportate; endpoint personalizzati e gateway compatibili sono esclusi e singoli modelli possono ancora rifiutare. Controlla connessione nominata, modello, ambito dati solo query e possibili costi, poi approva questa operazione. Rifiutare conserva query e controlli recupero. Un nuovo tentativo riuscito restituisce link fonti recuperate senza segnare pronta la connessione web fallita.
+
+<Frame caption="Un nuovo tentativo approvato esplicitamente restituisce un annuncio immaginario conservando i campi lavoro scritti. Questa è l'interfaccia web.">
+  <img
+    src="/images/guides/career/search-native-retry.png"
+    alt="Salva un lavoro mostra Riprova con connessione ricerca immaginaria, un risultato ingegnere design immaginario recuperato e campi ingegnere accessibilità e studio immaginario conservati"
+  />
+</Frame>
+
+Annunci incollati e lettura link pubblici restano disponibili mentre la ricerca richiede attenzione. La lettura link pubblici può ripiegare sul lettore integrato. La ricerca parole chiave usa il servizio ricerca configurato; non passa silenziosamente alla ricerca di un provider AI.
+
+## Cosa viene letto da un annuncio
+
+Dopo una lettura link riuscita, **Descrizione salvata** mostra un tempo lettura relativo e l'host conservato dal lettore,
+come **Letto 3 minuti fa da jobs.example.test**. Il tempo si aggiorna mentre la revisione è aperta. Dice quando l'app
+ha letto la pagina, non quando il datore di lavoro l'ha aggiornata l'ultima volta; il datore potrebbe aver cambiato o chiuso l'annuncio da allora.
+**Vedi annuncio** conserva quella ricevuta dopo il salvataggio, anche se modifichi più tardi il link candidatura. Annunci salvati precedenti
+senza host conservato mostrano l'etichetta generica pagina annuncio; tempi lettura mancanti o non validi non diventano mai una lettura affermata.
+Le descrizioni incollate restano etichettate **Descrizione incollata**.
+
+<Frame caption="Un annuncio immaginario letto, controllato prima di salvare. La ricevuta nomina host fonte conservato e tempo trascorso.">
+  <img
+    src="/images/guides/career/posting-read-review.png"
+    alt="Revisione Salva un lavoro per Lumen Workshop che mostra Letto 3 minuti fa da jobs.example.test e un avviso che il datore potrebbe aver cambiato l'annuncio"
+  />
+</Frame>
+
+<Frame caption="La ricevuta lettura conservata resta con la descrizione salvata. Modificare il link lavoro non rietichetta la sua fonte.">
+  <img
+    src="/images/guides/career/posting-read-saved.png"
+    alt="Annuncio immaginario Lumen Workshop salvato che mostra link modificato e ricevuta lettura originale jobs.example.test"
+  />
+</Frame>
+
+Sul web, **Leggilo** usa la tua [connessione AI](/guides/using-ai). Per leggere un link pubblico senza inviare l'annuncio a un provider AI, usa **Opzioni di lettura → Leggi la pagina senza AI**. Se nessuna connessione AI è disponibile, scegli **Leggi la pagina senza AI** sotto il link. L'app controlla che il server supporti questa opzione prima di leggere. Se il controllo fallisce, riprova, aggiorna il server o compila manualmente i dettagli.
+
+| Incolli | Senza AI | Con AI |
+| --- | --- | --- |
+| Un link lavoro | Legge il testo pagina e può compilare ruolo, azienda e luogo da dettagli lavoro strutturati. | Può compilare anche stipendio ed elencare requisiti lavoro. |
+| Testo annuncio | Conserva il testo. Controlla eventuali dettagli compilati dalla prima riga. | Può compilare ruolo, azienda, luogo, stipendio e requisiti. |
+
+Il testo incollato viene salvato fino a 20.000 caratteri. Un link conserva il suo indirizzo originale; la descrizione resta vuota finché lo leggi o incolli testo. Una **Descrizione salvata** lunga scorre dentro il suo riquadro, così ruolo, azienda e pulsanti salvataggio restano raggiungibili.
+
+<Frame caption="Testo incollato lungo e descrizione salvata scorrono ciascuno nel suo riquadro. Ruolo, azienda e Salva lavoro restano raggiungibili sotto.">
+  <img
+    src="/images/guides/adding-an-application/long-description.png"
+    alt="Finestra Salva un lavoro con un annuncio lungo in un riquadro testo scorrevole, avviso descrizione tagliata e inizio del campo separato Descrizione salvata"
+  />
+</Frame>
+Controlla **Descrizione salvata** dopo la lettura. Se è tagliata o incompleta, incolla il testo mancante nel campo prima di
+preparare il curriculum. Il link originale viene conservato. Dettagli fonte come tempo recupero appaiono quando disponibili e
+non garantiscono che l'annuncio sia corrente.
+
+Quando una pagina pubblica dati lavoro strutturati, titolo e azienda propri vengono conservati sopra qualsiasi suggerimento modello e interruzioni riga sfuggite nella descrizione vengono decodificate. Il titolo esatto del datore è ciò che usano il suo sistema candidature ed email. Moduli candidatura, loro pulsanti e selettori e testi standard pari opportunità o veterani vengono esclusi dalla descrizione salvata; il testo proprio del ruolo viene conservato.
+
+L'arricchimento AI è facoltativo. Se fallisce, la descrizione recuperata viene conservata così puoi completare manualmente i campi. Quando hai incollato tu il testo annuncio e AI non ha potuto leggerlo, il testo resta in **Link lavoro o testo annuncio** e viene salvato da lì; non appare un secondo riquadro **Descrizione salvata**. Uno stato spiega il fallimento. Nella finestra web, le azioni salvataggio restano in fondo mentre scorri i campi.
+
+<Note>
+  Solo pagine HTTP(S) pubbliche possono essere lette. Se una pagina richiede accesso o non può essere recuperata, incolla la descrizione in
+  **Descrizione incollata**, compila ruolo e azienda e salva. Il link originale resta con il lavoro.
+</Note>
+
+## Aggiungere più dettagli
+
+La finestra Aggiungi mantiene le cose brevi di proposito. Una volta salvata la candidatura, si apre la sua pagina. Le righe **Dettagli** aprono un pannello laterale per stipendio, fonte, persone, tag, note e seguiti. Per modificare tutto in un modulo, inclusi link annuncio, luogo e curriculum collegato, apri il menu **⋯** della candidatura e seleziona **Modifica dettagli…**. Vedi [Gestire una candidatura](/guides/managing-an-application).
+
+## Altri modi per aggiungere candidature
+
+- **Da un foglio di calcolo**: importa molte alla volta da un file CSV nell'app web o mobile nativa. Controlla corrispondenze colonne e riepilogo prima di importare. Vedi [Importare candidature da CSV](/guides/importing-applications-from-csv).
+- **Da un client AI**: crea candidature tramite MCP. Vedi [Gestire candidature con MCP](/guides/managing-applications-with-mcp).
+
+## Passaggi successivi
+
+- [Gestire una candidatura](/guides/managing-an-application): spostala tra fasi e tieni note.
+- [Adattare un curriculum per un lavoro](/guides/tailoring-a-resume-for-a-job): fai una versione del curriculum per questo annuncio.
+
+## Rileggere un annuncio
+
+Sul web, leggere un altro annuncio sostituisce valori dalla lettura precedente. Campi digitati o cancellati deliberatamente restano tuoi, incluse modifiche fatte mentre la lettura gira. Le stesse scelte lettura si applicano ogni volta. Usa **Leggi la pagina senza AI** per un link pubblico se vuoi saltare il passaggio AI. Puoi anche incollare l'annuncio o inserire manualmente ruolo e azienda.

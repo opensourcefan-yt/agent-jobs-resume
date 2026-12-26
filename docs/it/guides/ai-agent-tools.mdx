@@ -1,0 +1,76 @@
+---
+title: "Strumenti dell'assistente"
+description: "Riferimento per gli strumenti che l'assistente Agent4Jobs Resume può chiamare: leggere documento e allegati, proporre modifiche, fare domande e cercare sul web."
+---
+
+L'assistente lavora attraverso un piccolo insieme fisso di strumenti. Non li chiami mai tu: l'assistente ne sceglie uno quando la tua richiesta lo richiede e la conversazione mostra una breve riga di stato per ogni passaggio. Questa pagina elenca ogni strumento, cosa fa e quando è disponibile.
+
+<Frame caption="I passaggi degli strumenti appaiono sopra le modifiche in attesa di revisione">
+  <img
+    src="/images/guides/ai-agent-tools/tool-status-in-conversation.webp"
+    alt="Conversazione assistente con Leggi il curriculum spuntato e una modifica proposta non accettata dal provider di esempio locale"
+  />
+</Frame>
+
+## Strumenti
+
+| Strumento | Cosa fa | Mostrato in conversazione come | Disponibile quando |
+| --- | --- | --- | --- |
+| `read_resume` | Legge il curriculum aperto: testo visibile e campi/voci strutturati, più ogni passaggio che una modifica può raggiungere (ogni paragrafo del riepilogo, ogni punto o paragrafo della descrizione di una voce), ciascuno con un ID. Sezioni e voci nascoste sono escluse. | **Leggi il curriculum** | Sei in un curriculum e la scheda documento è inclusa nel messaggio. |
+| `read_letter` | Legge corpo, mittente e destinatario della lettera aperta, più il testo del curriculum collegato, se presente. Saluto e chiusura non sono modificabili tramite assistente. | **Leggi la lettera** | Sei in una lettera e la scheda documento è inclusa nel messaggio. |
+| `propose_edits` | Propone fino a 24 modifiche tipizzate al curriculum: testo, campi supportati, voci o sezioni. Gli insiemi per lettere contengono fino a 12 modifiche al corpo. Ogni modifica ha un motivo. Niente cambia finché non accetti. | **Preparazione modifiche…**, poi scheda modifiche proposte | Come lo strumento di lettura. |
+| `ask_user_question` | Ti fa una breve domanda, con fino a quattro risposte suggerite, prima che l'assistente continui. | Scheda domanda blu | Sempre. |
+| `read_attachment` | Legge un file allegato a un messaggio. File di testo, Markdown, JSON e Word (`.docx`) restituiscono il contenuto (fino a 40.000 caratteri). | **Leggi l'allegato** | Sempre; utile solo quando il messaggio ha allegati. |
+| `search_web` | Cerca con SearXNG del tuo server se l'operatore lo ha configurato, altrimenti con la connessione web Firecrawl, Tavily o Exa selezionata. | **Ricerca sul web…**, poi **Cercato sul web** e **Fonti** | Il server ha SearXNG, oppure è configurata una connessione web facoltativa. |
+| `read_page` | Legge un URL pubblico fornito con il lettore selezionato, ripiegando sul lettore integrato quando la lettura avanzata fallisce. | **Lettura pagina…**, poi **Pagina letta**, con avvisi di taglio quando rilevati | Disponibile con gli strumenti documento personalizzati dell'assistente, anche senza connessione web. |
+
+## Come vengono collocate le modifiche
+
+I suggerimenti solo testo raggiungono paragrafi o punti tramite gli ID restituiti dallo strumento di lettura. Campi, voci e sezioni del curriculum usano i propri bersagli visibili. Un insieme con cambiamenti strutturali viene revisionato e accettato insieme come un passaggio annullabile; le modifiche solo testo possono essere accettate singolarmente. Vedi [Usare l'assistente](/guides/using-the-assistant#review-proposed-edits).
+
+Riepilogo, sezioni e voci nascosti sono esclusi dalla vista documento dell'assistente e non possono essere raggiunti dalle sue proposte. Le istantanee complete delle candidature restano nel tuo archivio documenti/conversazioni per revisione, controlli di obsolescenza e Annulla; non vengono inviate al provider AI. Il modello riceve la vista di lettura visibile e una conferma di preparazione/stato. Testo precedente utente/assistente e fatti già condivisi restano contesto della conversazione.
+
+Crea o apri una lettera di presentazione tramite **Documenti**, poi usa il suo assistente lettera. Una lettera è un documento separato; l'assistente curriculum non può crearla come sezione del curriculum.
+
+Se tu o un altro cambiamento modificate un passaggio dopo che l'assistente lo ha letto, la modifica non può più essere collocata. La scheda dice allora, per esempio, "1 modifica non ha potuto essere preparata. Salva le ultime modifiche e chiedi di nuovo, oppure apri Scrivi per modificarla direttamente." Le modifiche accettate restano **Applicate** quando ne perfezioni la formulazione. **Non aggiornato: il testo è cambiato da allora.** si applica a una proposta il cui passaggio originale non può più essere collocato.
+
+L'assistente ha istruzioni di riscrivere solo ciò che il documento dice già: non aggiunge datori di lavoro, titoli, date, numeri, competenze o risultati che non sono nel documento o nella conversazione. Quando un annuncio chiede qualcosa che il documento non menziona, usa prima `ask_user_question` e lo redige solo dalla tua risposta.
+
+## Cosa vede anche l'assistente
+
+Oltre a ciò che restituiscono gli strumenti, ogni messaggio può includere:
+
+- **L'annuncio di lavoro**: ruolo, azienda, descrizione del lavoro (o elenco requisiti) e le tue note dalla candidatura collegata. Un curriculum usa la candidatura per cui è stato fatto, altrimenti la candidatura collegata aggiornata più di recente. Una lettera usa solo la candidatura per cui è stata fatta. Rimuovere la scheda annuncio lo esclude.
+- **Allegati**: immagini, PDF e audio MP3 o WAV vengono passati direttamente al modello, quando il provider li supporta. Altri tipi sono elencati solo per nome.
+- **La conversazione finora**: messaggi precedenti, risultati strumenti e tue risposte.
+
+## Supporto ricerca web
+
+La ricerca tramite `search_web` viene da SearXNG del server quando l'operatore lo ha configurato, altrimenti da una connessione **Accesso web** selezionata, indipendentemente dal provider AI usato. Viene offerto un solo meccanismo di ricerca per risposta. Leggere un link fornito usa `read_page`; la lettura integrata non richiede account web commerciale.
+
+Dopo approvazione esplicita di condivisione, `search_web` può riprovare un fallimento di autenticazione o quota tramite la ricerca nativa della connessione diretta OpenAI, Anthropic o Google Gemini selezionata. Vengono usati stessa query approvata e stesso Paese, senza contesto documento o Conoscenze aggiuntivo. Solo fonti URL recuperate diventano risultati; link in prosa generata no. I modelli possono rifiutare la ricerca nativa ed endpoint personalizzati o gateway compatibili sono esclusi. Le richieste di ripiego AI sono incluse in [Uso AI](/guides/using-ai#see-your-ai-usage). Altri fallimenti e annullamento non lo attivano.
+
+Senza connessione web, l'assistente può scegliere `read_page` per recuperare un URL pubblico fornito con il lettore integrato. Se la pagina non può essere letta, incolla il testo rilevante. Il modello AI non recupera contenuto pagina da un URL da solo.
+
+L'elenco fonti combina risultati riusciti di ricerca/lettura, deduplica i link e sopravvive alla riapertura della conversazione. Link inventati nel testo della risposta non vengono aggiunti come fonti recuperate. Strumenti web falliti o interrotti mostrano quell'esito; non mostrano una ricerca riuscita. Conversazioni esistenti conservano prove fonte da ricerche native storiche.
+
+## Limiti
+
+| Limite | Valore |
+| --- | --- |
+| Modifiche per insieme proposta curriculum | 24 |
+| Modifiche corpo per insieme proposta lettera | 12 |
+| Passaggi strumento per risposta | 30 |
+| Chiamate personalizzate ricerca/lettura combinate per risposta | 6 |
+| Testo pagina restituito al modello | 20.000 caratteri; taglio segnalato |
+| Lunghezza di una risposta | Circa 4 minuti, poi "Limite di tempo raggiunto. I tuoi progressi sono salvati. Chiedimi di continuare." |
+| Allegati per messaggio | 10 |
+| Dimensione per allegato | 25 MB |
+| Allegati per conversazione | 100 MB in totale (1 GB in tutte le conversazioni) |
+| Testo letto da un allegato | 40.000 caratteri |
+
+Fermare una risposta annulla anche ricerca e lettura in sospeso oltre alla richiesta al modello.
+
+## Verifica di rilascio
+
+Usa il [controllo connessione live](/self-hosting/job-search-and-ai#opt-in-live-connection-check) su un'installazione di prova dedicata per verificare ricerca e lettura con ogni servizio web configurato. Controlli SDK simulati coprono serializzazione endpoint assistente e strumenti funzione; non provano account live o accesso modello di un manutentore.
