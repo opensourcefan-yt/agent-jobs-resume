@@ -117,7 +117,7 @@ export function TemplateGallery() {
 							))}
 						</div>
 						<a
-							href="https://docs.rxresu.me/guides/choosing-a-template"
+							href="https://agent4jobs.mintlify.site/guides/choosing-a-template"
 							target="_blank"
 							rel="noreferrer"
 							className="ms-auto inline-flex items-center gap-1.5 rounded-xs text-sm font-medium text-accent-text"
