@@ -189,7 +189,7 @@ function makeState(fixture: Fixture) {
 		["lumen", "Lumen", "interview"],
 		["orbital-health", "Orbital Health", "screening"],
 		["parcel", "Parcel & Co.", "offer"],
-		["fieldnote", "Fieldnote", "applied"],
+		["sapia-ltd", "Sapia LTD", "applied"],
 		["kiln", "Kiln Studio", "applied"],
 	].map(([id, company, status]) => ({
 		id,

@@ -87,7 +87,7 @@ const TYPE: [className: string, sample: string, note: string][] = [
 	["t-heading", "Interview at Lumen", "heading 20/28"],
 	["t-section-heading", "Experience", "section-heading 17/24"],
 	["t-label", "Senior product designer", "label 15/22"],
-	["t-row-title", "Follow up with Fieldnote", "row-title 15/22"],
+	["t-row-title", "Follow up with Sapia LTD", "row-title 15/22"],
 	["t-body", "Edits save as you type.", "body 15/24"],
 	["t-ui", "Duplicate · Rename", "ui 14/20"],
 	["t-small text-ink-2", "Applied 28 Oct · follow-up due", "small 13/18"],
@@ -1051,7 +1051,7 @@ function KitPage() {
 										"2 days ago",
 									],
 									["PC", "Parcel & Co.", "Product designer", "offer", "Reply by Friday 13 Nov", "Yesterday"],
-									["FN", "Fieldnote", "Design lead", "applied", "Follow up", "28 Oct"],
+									["SL", "Sapia LTD", "Design lead", "applied", "Follow up", "28 Oct"],
 								] as const
 							).map(([initials, company, role, status, next, updated], index) => (
 								<DataTableRow key={company} selected={index === 1}>
