@@ -275,7 +275,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 								<div>
 									<div className="flex justify-between gap-[2cqw]">
 										<b className="font-semibold">{davide ? t`Help Desk, first level` : t`Lead Product Designer`}</b>
-										<span className="whitespace-nowrap opacity-70">{davide ? t`2026 – Present` : t`2021 – Present`}</span>
+										<span className="whitespace-nowrap opacity-70">{davide ? t`2019 – Present`.replace("2019","2026") : t`2021 – Present`}</span>
 									</div>
 									<div className="opacity-78">{davide ? t`IT services · Genoa` : t`Northwind Labs · Lisbon`}</div>
 									<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
@@ -289,7 +289,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 									<div>
 										<div className="flex justify-between gap-[2cqw]">
 											<b className="font-semibold">{t`Help Desk, second and third level`}</b>
-											<span className="whitespace-nowrap opacity-70">{t`2019 – 2026`}</span>
+											<span className="whitespace-nowrap opacity-70">{"2019 – 2026"}</span>
 										</div>
 										<div className="opacity-78">{t`IT services · Genoa`}</div>
 										<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
