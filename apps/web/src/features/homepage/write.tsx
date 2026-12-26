@@ -109,7 +109,7 @@ export function Write() {
 									{t`2021 – Present`}
 								</span>
 							</div>
-							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
+							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`.replace("IT","ICT")}</span>
 						</div>
 
 						{/* Each line draws its own bullet, so the rewrite keeps one when the original collapses away. */}
