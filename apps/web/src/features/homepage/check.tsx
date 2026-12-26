@@ -32,7 +32,7 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 				<span className={field}>title</span> {t`Help Desk Specialist`}
 				<br />
 				<span className={field}>email</span> opensourcefan.yt+agent4jobs@gmail.com <span className={field}>loc</span> {t`Genoa, Italy`}{" "}
-				<span className={field}>url</span> morgan.design
+				<span className={field}>url</span> opensourcefan.pages.dev
 			</div>
 			<div>
 				{section(t`Profile`)}
