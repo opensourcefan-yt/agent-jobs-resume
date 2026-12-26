@@ -1,0 +1,113 @@
+---
+title: "Domini di condivisione"
+description: "Servi le pagine pubbliche dei curriculum su un dominio alias, abilita i domini personali degli utenti con verifica DNS e HTTPS e risolvi i problemi di condivisione dopo un aggiornamento."
+---
+
+Usa questa guida quando gestisci un server Agent4Jobs Resume e vuoi un indirizzo pubblico più breve o vuoi che gli utenti colleghino i propri domini. I normali link pubblici ai curriculum funzionano con il solo `APP_URL`. Le impostazioni di dominio sono facoltative.
+
+## Scegli l'indirizzo che ti serve
+
+| Indirizzo | Scopo | Cosa serve |
+| --- | --- | --- |
+| `APP_URL`, per esempio `https://resume.example.com` | Indirizzo principale dell'applicazione | Accesso, editor, pagine pubbliche e API |
+| `APP_ALIAS_URL`, per esempio `https://cv.example.com` | Un indirizzo più breve per tutti | Le stesse pagine pubbliche; accesso ed editor reindirizzano a `APP_URL` |
+| Dominio verificato di un utente, per esempio `https://jane.example.net` | Sito personale del curriculum di un account | Il curriculum principale di quell'account su `/` |
+| `ROOT_RESUME_ID` | Trasforma la home della tua istanza in un curriculum | Il curriculum pubblico scelto su `/`, mentre l'applicazione mantiene le sue rotte abituali |
+
+Un alias non sposta account né crea un altro database. Un dominio personalizzato non ospita l'editor. Scegli `ROOT_RESUME_ID` per un'istanza personale che ha bisogno solo della propria home; vedi [Mostra un curriculum all'indirizzo radice](/self-hosting/examples#show-one-resume-at-your-root-address).
+
+## Aggiungi un dominio alias
+
+1. Punta il DNS del dominio alias allo stesso server del dominio principale.
+2. Configura il reverse proxy perché accetti entrambi i nomi host, li invii entrambi ad Agent4Jobs Resume e fornisca certificati HTTPS validi per entrambi. Preserva il nome host in arrivo, così l'app può distinguerli.
+3. Aggiungi l'alias all'ambiente dell'app e ricrea o ridistribuisci l'app:
+
+   ```dotenv
+   APP_URL=https://resume.example.com
+   APP_ALIAS_URL=https://cv.example.com
+   ```
+
+4. Apri un curriculum pubblicato su `https://cv.example.com/<username>/<slug>`. Dovrebbe mostrare la stessa pagina dell'indirizzo principale. Apri `/auth/login` sull'alias; dovrebbe reindirizzare al dominio principale.
+
+La modalità **Condividi** copia l'alias quando è configurato. Pagine pubbliche, home e pagine di presentazione restano disponibili su entrambi i domini. I metadati canonici indicano ai motori di ricerca `APP_URL`, tranne quando un curriculum principale ha il proprio dominio personalizzato verificato. Mantieni `APP_URL` come origine di accesso; cookie, passkey e callback OAuth appartengono lì.
+
+## Abilita i domini personalizzati degli utenti
+
+### Prima di iniziare
+
+- Controlla un nome host DNS pubblico come `domains.example.com`, che punti al tuo server. È il target CNAME che vedranno gli utenti; non è di per sé il dominio personalizzato di un utente.
+- Abbi un reverse proxy capace di instradare nomi host verificati ed emettere un certificato per ciascuno. L'app fornisce la configurazione del router per il provider HTTP di Traefik; le sole variabili d'ambiente non configurano DNS o TLS.
+- Parti da una distribuzione HTTPS funzionante, come l'[esempio Traefik](/self-hosting/examples#traefik), con servizio backend con nome, punto di ingresso HTTPS e risolutore di certificati.
+
+### Imposta l'ambiente dell'app
+
+```dotenv
+CUSTOM_DOMAIN_TARGET=domains.example.com
+CUSTOM_DOMAIN_PROVIDER_SECRET=<a-generated-secret-of-at-least-32-characters>
+```
+
+Usa un nome host per `CUSTOM_DOMAIN_TARGET`, senza schema, percorso o porta. Genera il segreto del provider nel tuo gestore di segreti, passalo sia all'app sia al proxy e ricrea l'app. Entrambe le variabili devono essere impostate prima che i controlli per i domini personalizzati diventino disponibili su web e mobile. Tieni il segreto fuori da URL, configurazione pubblica e log.
+
+### Collega il reverse proxy
+
+Configura il provider HTTP di Traefik perché interroghi l'endpoint dell'app, passando i nomi della tua distribuzione:
+
+```text
+GET /api/internal/traefik?service=reactive-resume%40docker&entryPoint=websecure&certResolver=letsencrypt
+X-Provider-Secret: <the-same-provider-secret>
+```
+
+L'esempio si riferisce al servizio `reactive-resume` del provider Docker. Sostituisci servizio, punto di ingresso e risolutore con i tuoi nomi reali. Usa un URL dell'app raggiungibile dal proxy e imposta l'intestazione nella configurazione del provider. L'endpoint restituisce solo router; servizio backend, punto di ingresso, risolutore di certificati e reindirizzamento HTTP-HTTPS devono già esistere nella configurazione del proxy.
+
+Una richiesta autenticata restituisce JSON con `http.routers`. Prima che un utente verifichi un dominio, è attesa una mappa di router vuota. Credenziali del provider mancanti o errate restituiscono `404`. Nomi di distribuzione non validi restituiscono `400`. Consenti al proxy di raggiungere l'endpoint mantenendo private le sue credenziali. Continua a seguire la [configurazione del proxy fidato](/self-hosting/environment-variables) della tua distribuzione per la gestione dell'IP client.
+
+### Verifica un dominio dall'inizio alla fine
+
+1. Pubblica un curriculum di prova e attiva **Curriculum principale** in **Condividi**.
+2. In **Il tuo dominio**, inserisci un dominio che controlli e seleziona **Collega**.
+3. Presso il provider DNS del dominio, aggiungi il record TXT di proprietà esatto mostrato in Condividi, più il suo record di instradamento:
+
+   | Record | Nome | Valore |
+   | --- | --- | --- |
+   | CNAME | Il sottodominio scelto, per esempio `resume.jane.example.net` | Il tuo `CUSTOM_DOMAIN_TARGET` |
+   | TXT | `_rx-verify.resume.jane.example.net` | Il valore `rx-verify=…` specifico dell'account mostrato in Condividi |
+
+   Per un dominio radice, usa record A e/o AAAA invece di CNAME. Ogni indirizzo restituito per il dominio personalizzato deve essere tra gli indirizzi correnti del nome host target. Mantieni anche il record TXT. Se un servizio DNS fa da proxy al record e nasconde gli indirizzi target, usa record solo DNS per questo controllo.
+
+4. Seleziona **Controlla DNS**. Attendi la propagazione DNS e riprova se i record non sono ancora visibili.
+5. Dopo la verifica, lascia completare la cache dei nomi host dell'app (fino a un minuto), la successiva interrogazione del provider da parte del proxy e l'emissione del certificato. Apri `https://<custom-domain>/` da un browser disconnesso.
+6. Controlla che appaia il curriculum principale, che si applichino password e impostazioni di contatto e che i download PDF seguano **I visitatori possono scaricare il PDF**. Controlla HTTPS separatamente: una verifica DNS riuscita non prova che un certificato sia stato emesso.
+
+Ogni account memorizza un dominio. La verifica prova la proprietà con il record TXT e l'instradamento con CNAME o indirizzi. Un dominio verificato può passare a un altro account solo dopo che quell'account fornisce la propria prova DNS valida. Percorsi diversi da `/`, rotte PDF pubbliche e favicon reindirizzano all'applicazione principale, tranne `/robots.txt`.
+
+### Mantieni i domini funzionanti
+
+Lascia al loro posto i record TXT di proprietà e di instradamento. L'interrogazione del provider attiva ricontrolli in background per i domini verificati non controllati entro un giorno. Dopo che il DNS di un dominio fallisce la verifica ininterrottamente per sette giorni, verifica e router vengono rimossi. Ripristinare il DNS e scegliere **Controlla DNS** lo ricollega. Senza interrogazione del provider, quei ricontrolli in background non avvengono.
+
+Disattivare il link pubblico di un curriculum mantiene il dominio collegato ma mostra una pagina non disponibile. Cambiare il curriculum principale sposta la home del dominio su quel curriculum. Rimuovere il dominio in Condividi rimuove il collegamento; i normali indirizzi pubblici dei curriculum continuano a funzionare. Un nome host può restare nella cache dell'app fino a un minuto.
+
+## Aggiorna un'installazione esistente
+
+v6.0.7 aggiunge una tabella `custom_domain` e le colonne del curriculum `show_in_search_engines`, `hide_contact_details` e `is_primary`. Fai il backup del database, poi avvia il nuovo server così partono le migrazioni di avvio. Distribuisci il backend prima degli aggiornamenti mobile che usano i nuovi controlli di condivisione.
+
+I curriculum esistenti mantengono stato pubblico/privato e impostazioni di download. Indicizzazione nei motori di ricerca e nascondimento dei contatti sono disattivati per impostazione predefinita e nessun curriculum diventa principale automaticamente. Gli indirizzi pubblici esistenti restano validi, inclusi quelli più vecchi più lunghi di 64 caratteri. Gli indirizzi nuovi o modificati usano lettere minuscole e numeri separati da trattini singoli, fino a 64 caratteri. Un indirizzo rinominato reindirizza per 30 giorni.
+
+Non servono nuove variabili di dominio se continui a usare l'indirizzo principale. I link pubblici esistenti ora mostrano pagine HTML responsive del curriculum; il PDF pubblico resta un download separato. Rivedi le regole del proxy così che sia i percorsi dei curriculum sia le loro richieste `/api/resumes/…` raggiungano l'app. Se mantieni un client API, vedi [comportamento API di condivisione](/guides/using-the-api#public-sharing-settings).
+
+## Risoluzione dei problemi
+
+| Sintomo | Controllo |
+| --- | --- |
+| **Il tuo dominio** manca | Imposta entrambe le variabili per i domini personalizzati e riavvia l'app. |
+| **Controlla DNS** dice che i record non sono visibili | Verifica nome/valore TXT esatti, target CNAME o tutti gli indirizzi A/AAAA e propagazione DNS. Mantieni instradamento solo DNS dove un proxy nasconde quei record. |
+| Dominio collegato ma HTTPS fallisce | Controlla risposta del provider HTTP, nome del servizio, interrogazione, risolutore di certificati e raggiungibilità della sfida del certificato. |
+| Il dominio apre una pagina non disponibile | Pubblica un curriculum e rendilo principale; controlla anche se è nel Cestino. |
+| L'alias apre il sito sbagliato | Instrada l'alias allo stesso backend, preserva il suo nome host ed emetti il suo certificato. |
+| La visita del proprietario viene contata | I cookie di accesso appartengono all'origine principale; un alias o dominio personalizzato può vedere un visitatore anonimo. |
+
+## Pagine correlate
+
+- [Condividere il curriculum come pagina web](/guides/sharing-your-resume-publicly): controlli di pubblicazione e privacy dell'utente.
+- [Variabili d'ambiente](/self-hosting/environment-variables): impostazioni di dominio e proxy.
+- [Esempi di distribuzione](/self-hosting/examples): basi HTTPS funzionanti.
+- [Self-hosting con Docker](/self-hosting/docker): aggiornamenti e backup.

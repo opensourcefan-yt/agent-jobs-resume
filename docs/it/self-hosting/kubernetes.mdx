@@ -1,0 +1,407 @@
+---
+title: "Self-hosting con Kubernetes"
+description: "Distribuisci Agent4Jobs Resume su Kubernetes con manifest semplici: PostgreSQL, un Secret, caricamenti persistenti, probe di salute, Ingress, scalabilità e aggiornamenti."
+---
+
+Questa guida distribuisce Agent4Jobs Resume in un cluster Kubernetes con manifest semplici. Il risultato corrisponde alla
+[configurazione Docker](/self-hosting/docker): un Deployment dell'app che serve tutto sulla porta `3000`, un database PostgreSQL separato
+e archiviazione persistente per i caricamenti. Adatta la classe di archiviazione e le impostazioni Ingress al tuo cluster.
+
+## Prima di iniziare
+
+Ti servono:
+
+- Un cluster con accesso `kubectl` e una StorageClass predefinita per PersistentVolumeClaims.
+- Un controller Ingress e un modo per emettere certificati TLS, come cert-manager.
+- Un nome DNS per la tua istanza, per esempio `resume.example.com`.
+- Circa 250m CPU e 512 MiB di memoria per il Pod dell'app, più spazio per PostgreSQL se viene eseguito nel cluster.
+
+L'immagine è `amruthpillai/reactive-resume` su Docker Hub o `ghcr.io/reactive-resume/reactive-resume` su GitHub
+Container Registry, creata per `amd64` e `arm64`. Gli esempi fissano il tag `v6`, che riceve correzioni e nuove funzionalità
+senza passare alla successiva versione principale.
+
+## Crea namespace e Secret
+
+Salva entrambi i manifest. Il Secret contiene ogni impostazione e viene passato all'app come variabili d'ambiente.
+
+```yaml namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reactive-resume
+```
+
+```yaml secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+type: Opaque
+stringData:
+  # L'indirizzo HTTPS pubblico usato dalle persone. Deve corrispondere all'host Ingress.
+  APP_URL: "https://resume.example.com"
+  # "postgres" è il nome Service da postgres.yaml.
+  DATABASE_URL: "postgresql://postgres:REPLACE_WITH_DATABASE_PASSWORD@postgres:5432/postgres"
+  # Letta dal Deployment PostgreSQL di esempio. Stessa password di DATABASE_URL.
+  POSTGRES_PASSWORD: "REPLACE_WITH_DATABASE_PASSWORD"
+  # openssl rand -hex 32
+  AUTH_SECRET: "REPLACE_WITH_A_RANDOM_SECRET"
+  # Facoltativo: attiva le funzionalità IA. openssl rand -hex 32, diverso da AUTH_SECRET.
+  # ENCRYPTION_SECRET: ""
+  # Anche qualsiasi altra variabile dal riferimento variabili d'ambiente va qui.
+```
+
+Genera i segreti e la password del database con `openssl rand -hex 32` e incollali. Consulta
+[Variabili d'ambiente](/self-hosting/environment-variables) per tutto il resto che puoi aggiungere, come SMTP, S3 e
+accesso singolo.
+
+<Tip>
+  `stringData` mantiene l'esempio leggibile, ma un Secret è solo codificato base64, non cifrato. Tieni questo file fuori dal
+  controllo versione. Per GitOps, usa Sealed Secrets, SOPS o External Secrets. Non cambiare mai `AUTH_SECRET` o
+  `ENCRYPTION_SECRET` una volta che le persone usano l'istanza.
+</Tip>
+
+## Esegui PostgreSQL
+
+Puoi usare un database gestito, un operatore come CloudNativePG o questo Deployment minimo a singola istanza. Se usi
+il tuo, salta questo file e imposta `DATABASE_URL` su di esso.
+
+```yaml postgres.yaml lines expandable
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: reactive-resume
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: reactive-resume
+spec:
+  replicas: 1
+  # Ferma il vecchio Pod prima che uno nuovo monti gli stessi dati.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:19
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: postgres
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: reactive-resume
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgres-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: reactive-resume
+spec:
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - port: 5432
+```
+
+- Mantieni questo Service come ClusterIP. Non esporre PostgreSQL fuori dal cluster.
+- `POSTGRES_PASSWORD` si applica solo quando il database viene creato per la prima volta. Cambiarla in seguito non cambia la password.
+- Dentro il cluster, usa il nome Service come host in `DATABASE_URL`, mai `localhost`.
+
+## Distribuisci l'app
+
+Questo file aggiunge il volume dei caricamenti, il Deployment, un Service e un Ingress.
+
+```yaml reactive-resume.yaml lines expandable
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: reactive-resume-data
+  namespace: reactive-resume
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+spec:
+  replicas: 1
+  # Il volume dei caricamenti è ReadWriteOnce, quindi il vecchio Pod deve fermarsi prima.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reactive-resume
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: reactive-resume
+    spec:
+      # L'immagine viene eseguita come utente non root "node" (UID e GID 1000).
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: reactive-resume
+          image: ghcr.io/reactive-resume/reactive-resume:v6
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: reactive-resume
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 6
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 6
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: reactive-resume-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+spec:
+  selector:
+    app.kubernetes.io/name: reactive-resume
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: reactive-resume
+  namespace: reactive-resume
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    # Per ingress-nginx. Altri controller hanno impostazioni equivalenti.
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: resume.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: reactive-resume
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - resume.example.com
+      secretName: reactive-resume-tls
+```
+
+Sostituisci `resume.example.com`, `ingressClassName` e `cluster-issuer` con i tuoi valori e punta il DNS al
+controller Ingress. Le annotazioni consentono all'Ingress di accettare allegati Assistente fino a 25 MB e risposte in streaming
+che richiedono fino a 4 minuti; [Cosa serve a ogni reverse proxy](/self-hosting/examples#what-every-reverse-proxy-needs)
+spiega perché. Quella sezione tratta anche gli header IP client: assicurati che il controller non trasmetta
+header `CF-Connecting-IP`, `CF-Connecting-IPv6` o `True-Client-IP` inviati dai client, altrimenti possono aggirare i limiti
+di velocità per IP.
+
+## Applica e verifica
+
+<Steps>
+  <Step title="Applica i manifest">
+    ```bash
+    kubectl apply -f namespace.yaml
+    kubectl apply -f secret.yaml
+    kubectl apply -f postgres.yaml
+    kubectl -n reactive-resume rollout status deployment/postgres --timeout=300s
+    kubectl apply -f reactive-resume.yaml
+    kubectl -n reactive-resume rollout status deployment/reactive-resume --timeout=600s
+    ```
+
+    Il Pod dell'app diventa `Ready` una volta terminate le migrazioni di avvio e quando `/api/health` risponde `200`. Segui con
+    `kubectl -n reactive-resume logs -f deployment/reactive-resume`.
+
+  </Step>
+
+<Step title="Crea il tuo account">
+  Apri il tuo `APP_URL` e crea un account. Accedi subito. Senza SMTP, l'email di verifica non viene
+  inviata e il suo link non viene registrato, quindi l'indirizzo resta non verificato.
+</Step>
+
+  <Step title="Controlla che i dati persistano">
+    Crea un curriculum da un esempio e carica una foto profilo. Poi sostituisci il Pod:
+
+    ```bash
+    kubectl -n reactive-resume rollout restart deployment/reactive-resume
+    kubectl -n reactive-resume rollout status deployment/reactive-resume
+    ```
+
+    Ricarica la pagina. Curriculum e foto dovrebbero essere ancora lì. Aspettati una breve interruzione mentre un Deployment a singola replica
+    si riavvia.
+
+  </Step>
+
+  <Step title="Chiudi le registrazioni (facoltativo)">
+    Per un'istanza privata, aggiungi `FLAG_DISABLE_SIGNUPS: "true"` a `secret.yaml` dopo aver creato il tuo account, applicalo
+    e riavvia il Deployment. I Pod leggono le modifiche al Secret solo all'avvio.
+  </Step>
+</Steps>
+
+## Come funzionano le probe
+
+- La **startup probe** concede al primo avvio fino a 5 minuti per eseguire le migrazioni prima che inizino le altre probe.
+- La **readiness probe** chiama `/api/health`, che controlla database, archiviazione e, se configurato, Redis. Risponde
+  `503` se uno di essi fallisce e Kubernetes smette di inviare traffico a quel Pod finché non si riprende.
+- Non c'è deliberatamente nessuna liveness probe su `/api/health`. Riavviare l'app non risolve un'interruzione di database o archiviazione.
+  Se il processo server stesso termina, Kubernetes riavvia comunque il container.
+
+I controlli di archiviazione hanno una scadenza predefinita di 5 secondi, incluse le richieste S3 PUT e DELETE. Per archiviazione più lenta,
+imposta `STORAGE_HEALTHCHECK_TIMEOUT_MS` (millisecondi) nel Secret dell'app. Imposta `timeoutSeconds` (secondi) di entrambe le probe
+sopra quella durata (per esempio, `STORAGE_HEALTHCHECK_TIMEOUT_MS=10000` e `timeoutSeconds: 11`). I controlli database e
+Redis mantengono le scadenze di 1,5 secondi.
+
+Consulta [Controlla l'endpoint di salute](/self-hosting/docker#check-the-health-endpoint) per il formato di risposta. Per chiamarlo
+tu stesso:
+
+```bash
+kubectl -n reactive-resume port-forward service/reactive-resume 3000:80
+curl http://localhost:3000/api/health
+```
+
+## Esegui più repliche
+
+L'esempio esegue una replica perché i caricamenti vivono su un volume `ReadWriteOnce`. Per eseguirne di più:
+
+1. Passa i caricamenti ad archiviazione compatibile con S3: aggiungi le variabili `S3_*` al Secret, poi rimuovi PVC, volume e
+   montaggio `/app/data`. Consulta [Memorizza i caricamenti in archiviazione compatibile con S3](/self-hosting/examples#store-uploads-in-s3-compatible-storage).
+2. Aggiungi Redis e imposta `REDIS_URL` nel Secret, in modo che limiti di velocità, interruzione risposte Assistente e aggiornamenti in diretta funzionino
+   tra i Pod.
+3. Cambia `strategy` in `RollingUpdate` e aumenta `replicas`.
+
+I Pod che si avviano insieme sono sicuri: si alternano sulle migrazioni e solo uno applica le modifiche.
+
+## Aggiorna l'app
+
+1. Fai un backup del database e dei caricamenti.
+2. Riavvia il Deployment per scaricare l'immagine `v6` più recente:
+
+   ```bash
+   kubectl -n reactive-resume rollout restart deployment/reactive-resume
+   kubectl -n reactive-resume rollout status deployment/reactive-resume
+   ```
+
+3. Controlla i log mentre la nuova versione applica le migrazioni.
+
+Per distribuzioni completamente riproducibili, fissa un tag esatto come `v6.0.0` (o un digest immagine), cambialo in
+`reactive-resume.yaml` ed esegui `kubectl apply -f reactive-resume.yaml`. Vieni da v5? Leggi prima
+[Migrazione da v5](/self-hosting/upgrading-to-v6).
+
+Fai backup programmati di PostgreSQL e dei caricamenti (PVC o bucket S3) e conserva una copia del Secret. Aggiorna
+PostgreSQL separatamente dall'app, seguendo il processo di aggiornamento del tuo operatore o provider.
+
+## Chart Helm della community
+
+Un chart Helm mantenuto dalla community è disponibile da HelmForge:
+
+- Sorgente chart: [helmforgedev/charts](https://github.com/helmforgedev/charts/tree/main/charts/reactive-resume)
+- Documentazione: [helmforge.dev](https://helmforge.dev/docs/charts/reactive-resume)
+
+<Warning>
+  Il chart Helm è mantenuto fuori dal progetto Agent4Jobs Resume. Segnala i problemi del chart nel repository HelmForge.
+  Controlla che supporti v6 prima di usarlo; i manifest sopra funzionano senza di esso.
+</Warning>
+
+## Risoluzione dei problemi
+
+<AccordionGroup>
+  <Accordion title="Il Pod dell'app è in CrashLoopBackOff">
+    Leggi i log con `kubectl -n reactive-resume logs deployment/reactive-resume --previous`. `Invalid environment
+    variables` indica un'impostazione mancante o malformata. `Database migrations failed` di solito significa `DATABASE_URL` errata
+    o PostgreSQL non pronto. `Local storage path is not writable` significa che il volume non è scrivibile da
+    UID 1000; mantieni `fsGroup: 1000` o correggi i permessi del volume.
+  </Accordion>
+
+<Accordion title="Il Pod non diventa mai Ready">
+  Fai port-forward e chiama `/api/health`. La voce contrassegnata `unhealthy` indica il problema: database, volume caricamenti
+  o impostazioni S3, oppure Redis.
+</Accordion>
+
+<Accordion title="L'accesso torna in loop alla pagina di accesso">
+  `APP_URL` non corrisponde all'indirizzo nel browser, oppure dice `http://` mentre usi `https://`. Correggilo nel
+  Secret, applica e riavvia il Deployment.
+</Accordion>
+
+  <Accordion title="Le risposte Assistente si fermano a metà o gli allegati non si caricano">
+    L'Ingress sta bufferizzando le risposte, va in timeout dopo 60 secondi o rifiuta corpi grandi. Applica le annotazioni
+    dell'esempio, o gli equivalenti del tuo controller.
+  </Accordion>
+</AccordionGroup>
+
+## Pagine correlate
+
+- [Variabili d'ambiente](/self-hosting/environment-variables): ogni impostazione che puoi mettere nel Secret.
+- [Self-hosting con Docker](/self-hosting/docker): la stessa configurazione con Docker Compose, più backup.
+- [Esempi di distribuzione](/self-hosting/examples): archiviazione S3, Redis, IA locale e istanze private.

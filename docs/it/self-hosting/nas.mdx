@@ -1,0 +1,32 @@
+---
+title: "Self-hosting sul tuo NAS"
+description: "Guide della community per eseguire Agent4Jobs Resume v6 su un NAS Synology o UGREEN con Docker."
+---
+
+Lixandru Marius Bogdan ([@mariushosting](https://github.com/mariushosting)) ha scritto guide passo passo per eseguire
+Agent4Jobs Resume v6 su un NAS Synology o UGREEN. Entrambe le guide distribuiscono uno stack Docker Compose tramite Dockhand con
+l'app, PostgreSQL 19 e SeaweedFS per l'archiviazione dei file, configurano HTTPS tramite un reverse proxy, inviano email tramite Gmail SMTP
+e terminano disattivando le nuove registrazioni. Grazie, Marius, per averle scritte e mantenute.
+
+<CardGroup cols={2}>
+  <Card
+    title="NAS Synology"
+    icon="hard-drive"
+    href="https://mariushosting.com/how-to-install-reactive-resume-v6-on-your-synology-nas/"
+  >
+    HTTPS tramite il reverse proxy DSM con un certificato `synology.me`.
+  </Card>
+  <Card
+    title="NAS UGREEN"
+    icon="hard-drive"
+    href="https://mariushosting.com/how-to-install-reactive-resume-v6-on-your-ugreen-nas/"
+  >
+    HTTPS tramite Nginx Proxy Manager con un hostname DNS dinamico No-IP.
+  </Card>
+</CardGroup>
+
+<Note>
+  Queste guide sono mantenute dal loro autore su mariushosting.com, non dal progetto Agent4Jobs Resume. Se un passaggio
+  differisce da [Self-hosting con Docker](/self-hosting/docker) o [Variabili
+  d'ambiente](/self-hosting/environment-variables), quelle pagine descrivono la versione corrente.
+</Note>

@@ -1,0 +1,394 @@
+---
+title: "Variabili d'ambiente"
+description: "Ogni variabile d'ambiente letta da un server Agent4Jobs Resume self-hosted: impostazioni obbligatorie, database, accesso, email, archiviazione, AI, Redis e flag di funzionalità."
+---
+
+Agent4Jobs Resume si configura interamente tramite variabili d'ambiente. Questa pagina elenca ogni variabile letta dal server,
+raggruppata in base a ciò che controlla. Solo tre sono obbligatorie: `APP_URL`, `DATABASE_URL` e `AUTH_SECRET`.
+
+Per una configurazione funzionante, inizia con [Self-hosting con Docker](/it/self-hosting/docker) e torna qui quando vuoi
+attivare una funzionalità facoltativa.
+
+## Come vengono letti i valori
+
+- Il server legge le variabili dal proprio ambiente di processo. In un checkout dei sorgenti carica anche un file `.env` dalla
+  radice del workspace. Una variabile già impostata nell'ambiente prevale sempre sul file.
+- Un valore vuoto conta come non impostato. `SMTP_HOST=""` equivale a non impostare affatto `SMTP_HOST`.
+- I valori vengono convalidati all'avvio. Se uno manca o è malformato, il server si ferma e nomina la variabile nei suoi log.
+- Le variabili booleane accettano `true` o `false`. Funzionano anche `1`/`0`, `yes`/`no` e `on`/`off`; qualsiasi altro valore ferma il
+  server.
+- Le modifiche hanno effetto dopo un riavvio. Con Docker Compose, esegui `docker compose up -d` per ricreare il container con
+  il nuovo ambiente.
+
+<Note>
+  I PDF sono renderizzati dall'app stessa, quindi non c'è nessun servizio di stampa da configurare. Le variabili della
+  v4 e delle prime v5 `PRINTER_*`, `BROWSERLESS_*` e `CHROME_*` non vengono più lette; puoi rimuoverle.
+</Note>
+
+## Obbligatorie
+
+| Variabile      | Descrizione                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`      | L'indirizzo pubblico che le persone usano per raggiungere la tua istanza, ad esempio `https://resume.example.com`. Deve iniziare con `http://` o `https://`. Usato per i reindirizzamenti di accesso, i callback OAuth, i link nelle email, i link pubblici ai curriculum, le anteprime social e gli URL di caricamento. Con un indirizzo `https://`, i cookie di sessione sono contrassegnati come sicuri. |
+| `DATABASE_URL` | Stringa di connessione PostgreSQL: `postgresql://USER:PASSWORD@HOST:5432/DATABASE`. Deve iniziare con `postgres://` o `postgresql://`. Codifica in formato URL i caratteri speciali nella password. Aggiungi opzioni del provider come `?sslmode=require` quando il tuo database le richiede.                                                                                                               |
+| `AUTH_SECRET`  | Segreto usato per firmare le sessioni e crittografare i dati di accesso. Generane uno con `openssl rand -hex 32`. In produzione deve essere di almeno 32 caratteri, e il valore di esempio di `.env.example` ferma il server all'avvio.                                                                                                                                                                     |
+
+<Warning>
+  Mantieni `AUTH_SECRET` invariato per tutta la vita della tua istanza. Cambiarlo disconnette tutti e rende illeggibili
+  i dati crittografati con esso, inclusi i segreti di autenticazione a due fattori e le chiavi che firmano i token di
+  accesso API e MCP.
+</Warning>
+
+## Server
+
+| Variabile         | Predefinito                | Descrizione                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`            | `3000`                     | Porta su cui ascolta il server di produzione. L'immagine ufficiale la imposta a `3000`. Se la cambi, aggiorna di conseguenza la mappatura delle porte e il controllo di integrità.                                                                                                                                                                                                                                                             |
+| `NODE_ENV`        | `production` nell'immagine | Quando è `production`, il server ascolta su `PORT` e attiva la limitazione della frequenza. Lasciala come la imposta l'immagine.                                                                                                                                                                                                                                                                                                               |
+| `SERVER_PORT`     | `3001`                     | Porta su cui ascolta il server quando `NODE_ENV` non è `production`, cioè la configurazione di sviluppo locale. Ignorata dall'immagine.                                                                                                                                                                                                                                                                                                        |
+| `ROOT_RESUME_ID`  | non impostata              | Mostra un curriculum pubblico su `/` invece della home page. Vedi [Mostrare un curriculum al tuo indirizzo radice](/it/self-hosting/examples#show-one-resume-at-your-root-address).                                                                                                                                                                                                                                                            |
+| `TRUSTED_PROXIES` | vuota (nessuna fiducia)    | Indirizzi IPv4/IPv6 o CIDR dei tuoi reverse proxy, separati da virgola. Il server Node accetta `X-Forwarded-For` solo da un peer socket fidato, percorre la catena da destra a sinistra attraverso i salti fidati e usa il primo indirizzo non fidato per i limiti basati su IP. Le catene malformate ricadono sull'indirizzo socket. Vedi [Fiducia nel reverse proxy](#fiducia-nel-reverse-proxy).                                            |
+| `APP_REVISION`    | non impostata              | SHA completo facoltativo di un commit Git: esattamente 40 caratteri esadecimali minuscoli. `/api/health` lo riporta come `revision`, oppure `null` quando non è impostata. Le build Docker ufficiali incorporano il loro SHA sorgente; le build personalizzate possono usare l'argomento di build Docker o impostare la variabile a runtime. Sono metadati di distribuzione, non un controllo di integrità né una sostituzione della versione. |
+
+### Fiducia nel reverse proxy
+
+Senza `TRUSTED_PROXIES`, il server Node ignora gli header IP inoltrati. I visitatori dietro un proxy condividono quindi i suoi
+limiti basati su IP, inclusi i tentativi di accesso e di password dei curriculum pubblici. Imposta questa variabile sull'indirizzo effettivo del proxy
+come visto dall'app, non sul tuo dominio pubblico, sugli indirizzi dei visitatori o su ogni rete privata.
+
+```dotenv
+# Example only: a proxy with this fixed address on a private Docker network.
+TRUSTED_PROXIES="172.30.107.2"
+# Multiple proxy hops can use comma-separated addresses or narrow CIDRs:
+# TRUSTED_PROXIES="172.30.107.2,fd00:107::2/128"
+```
+
+Mantieni l'app inaccessibile da internet pubblico se non tramite il tuo proxy. Il proxy deve sostituire gli header inoltrati forniti dal client
+o aggiungere correttamente l'indirizzo effettivo del peer. Non usare mai `0.0.0.0/0` o `::/0`: un client potrebbe fornire
+la propria identità e aggirare i limiti di frequenza. Se davanti c'è un altro proxy o una CDN, configura anche quel confine di fiducia e
+fidati solo degli indirizzi intermediari che controlli. Vercel e Cloudflare usano i loro adattatori di distribuzione per risolvere
+l'indirizzo del client; questa variabile configura il percorso Node basato su socket. Cloudron fornisce il suo indirizzo proxy quando
+non è impostato nessun valore esplicito. Vedi gli [esempi sicuri di proxy Docker](/it/self-hosting/examples#what-every-reverse-proxy-needs).
+
+## Secondo dominio e domini personalizzati
+
+Entrambi sono disattivati se non impostati. Il link breve di ogni account, `/<username>`, apre il curriculum che il suo proprietario ha contrassegnato come **Curriculum principale** in **Condividi**, con o senza di essi.
+
+| Variabile                       | Predefinito   | Descrizione                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_ALIAS_URL`                 | non impostata | Un secondo dominio, come `https://rx.cv`, che serve le stesse pagine pubbliche di `APP_URL`: curriculum, link brevi, la home page. Accesso ed editor reindirizzano a `APP_URL`, e i motori di ricerca sono indirizzati lì. Quando è impostata, **Condividi** copia i link su questo dominio. Punta il dominio a questo server.                                |
+| `CUSTOM_DOMAIN_TARGET`          | non impostata | L'host a cui le persone puntano il record CNAME del proprio dominio, come `domains.example.com`. Deve risolvere a questo server.                                                                                                                                                                                                                              |
+| `CUSTOM_DOMAIN_PROVIDER_SECRET` | non impostata | Almeno 32 caratteri. Il provider HTTP di Traefik lo invia in un header `X-Provider-Secret` per leggere `/api/internal/traefik?service=<service>&entryPoint=<entry point>&certResolver=<resolver>`, che restituisce un router, e quindi un certificato, per ogni dominio verificato. I domini personalizzati richiedono sia questo sia `CUSTOM_DOMAIN_TARGET`. |
+| `OLACV_API_KEY`                 | non impostata | Un token API OlaCV. Con `FLAG_OLACV_SUGGESTION`, **Condividi** controlla quali nomi `.cv` sono liberi prima di suggerirne uno. Il server chiama `https://ola.cv/api/v1/domains/check` solo con i nomi candidati dell'account; il token non raggiunge mai il browser.                                                                                          |
+
+Per DNS, HTTPS, instradamento degli alias e l'endpoint del provider di domini personalizzati, vedi
+[Domini di condivisione](/self-hosting/sharing-domains). Impostare le variabili di dominio non crea rotte proxy né certificati.
+
+## Mirror dei font
+
+| Variabile           | Predefinito   | Descrizione                                                                                                                                                                                                                                                                      |
+| ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FONT_MIRROR_URL`   | non impostata | URL base HTTP(S) pubblico per tutti i font del catalogo nei client web/mobile attuali, nei PDF del server e nelle pagine pubbliche dei curriculum. Nessuna credenziale, query o frammento. Ha precedenza su `WEB_FONT_BASE_URL`; vedi [Mirror dei font](/it/self-hosting/fonts). |
+| `WEB_FONT_BASE_URL` | non impostata | URL base HTTP(S) assoluto per le cinque famiglie Computer Modern durante il rendering PDF lato server, ad esempio `https://fonts.example.com/cm`. Nessuna query string o frammento. Non impostata o vuota mantiene gli URL originali.                                            |
+
+Per la vecchia `WEB_FONT_BASE_URL`, preserva i percorsi upstream `font/<family>/<file>.woff` sotto il suo URL base. Imposta la variabile prima che il server si avvii;
+riavvia o ridistribuisci dopo le modifiche. Per questa impostazione lato server non serve nessuna ricompilazione web.
+
+<Warning>
+  `WEB_FONT_BASE_URL` da sola non è esposta all'app browser Vite. Il rendering PDF nel browser e le anteprime del
+  selettore font usano ancora i loro URL originali. Le famiglie ospitate da Google e i font di fallback non vengono
+  riscritti, nemmeno durante il rendering lato server. Questa impostazione non fornisce caricamento font offline o senza
+  Google.
+</Warning>
+
+Vedi [Self-hosting dei font del curriculum](/it/self-hosting/fonts) per la disposizione delle risorse, le impostazioni di distribuzione e la verifica.
+
+## Database
+
+| Variabile                | Predefinito    | Descrizione                                                                                                                                                                                                                                   |
+| ------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_MIGRATION_URL` | `DATABASE_URL` | Stringa di connessione separata per le migrazioni eseguite all'avvio. Impostala quando `DATABASE_URL` passa attraverso un pooler di connessioni (come PgBouncer o l'endpoint pooled di un provider) che non può eseguire le migrazioni.       |
+| `DATABASE_POOL_MAX`      | `10`           | Numero massimo di connessioni al database aperte da ogni processo server, da `1` a `100`.                                                                                                                                                     |
+| `STRICT_SCHEMA_CHECK`    | `false`        | Dopo le migrazioni, il server confronta lo schema attivo con ciò che le migrazioni si aspettano. Per impostazione predefinita una discrepanza viene registrata e il server continua ad avviarsi. Imposta `true` per rifiutare invece l'avvio. |
+
+## Accesso
+
+| Variabile                     | Predefinito              | Descrizione                                                                                                                                                                                                               |
+| ----------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_API_KEY`         | non impostata            | Collega l'istanza al servizio dashboard di Better Auth. La maggior parte delle istanze la lascia vuota.                                                                                                                   |
+| `OPENAI_APPS_CHALLENGE_TOKEN` | non impostata            | Token di verifica del dominio dal portale plugin OpenAI, servito come testo semplice su `/.well-known/openai-apps-challenge`. Necessario solo per pubblicare il server MCP della tua istanza come plugin ChatGPT o Codex. |
+| `BETTER_AUTH_INTERNAL_URL`    | `http://127.0.0.1:$PORT` | Indirizzo che il server usa per raggiungere se stesso quando verifica i token di accesso OAuth dei client API e MCP. Impostala solo se il server non riesce a raggiungere se stesso su `127.0.0.1` alla `PORT`.           |
+
+### Accesso social
+
+Ogni provider appare nella pagina di accesso una volta impostate entrambe le sue variabili. Vedi [Single sign-on](/self-hosting/sso)
+per gli URL di callback e la configurazione dei provider.
+
+| Variabili                                      | Provider |
+| ---------------------------------------------- | -------- |
+| `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`       | Apple    |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | Google   |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`     | GitHub   |
+| `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn |
+
+Per Apple, usa il tuo Services ID come `APPLE_CLIENT_ID` e un JWT client-secret firmato come `APPLE_CLIENT_SECRET`
+(non la chiave privata `.p8`). Registra `APP_URL` seguito da `/api/auth/callback/apple` come URL di ritorno.
+Rinnova il JWT prima che scada; Apple consente al massimo sei mesi. Entrambe le variabili devono essere impostate per abilitare il
+provider e fidarsi dell'origine di callback POST `https://appleid.apple.com` di Apple. Questo flusso browser non richiede
+un identificatore bundle dell'app in Better Auth.
+
+### Link dell'app nativa
+
+I file di associazione sono facoltativi. Lasciali non impostati per restituire 404 dai loro endpoint. I valori sono separati da virgola;
+gli spazi intorno a ogni valore vengono ignorati.
+
+| Variabile                    | Descrizione                                                                                                                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MOBILE_IOS_APP_IDS`         | Identificatori di applicazione Apple, come `ABCDE12345.me.rxresu` (`TEAMID.bundle.id`). Serve `/.well-known/apple-app-site-association` con `applinks` e `webcredentials`.                                    |
+| `MOBILE_ANDROID_PACKAGES`    | Nomi di pacchetto Android, come `me.rxresu`. Insieme alle impronte qui sotto, serve `/.well-known/assetlinks.json`.                                                                                           |
+| `MOBILE_ANDROID_CERT_SHA256` | Impronte di certificato SHA-256 separate da due punti (32 coppie di byte esadecimali). Ogni pacchetto elencato si fida di ogni impronta elencata; includi il certificato di firma app Play per le build Play. |
+
+Anche l'app deve configurare i suoi domini associati o i filtri intent Android per il tuo host HTTPS. I link coprono
+`/auth/native-callback`, gli URL pubblici dei curriculum e `/builder/*`. `/auth/native-callback` fornisce un fallback quando
+l'app non si apre. Ospitare questi file da soli non verifica il passaggio al dispositivo.
+
+### Provider OAuth o OpenID Connect personalizzato
+
+Usali per accedere tramite il tuo provider di identità, come Authentik, Keycloak o Authelia. Il provider viene
+attivato quando l'ID client e il segreto sono impostati insieme a un URL di discovery oppure a tutti e tre gli endpoint manuali.
+Il suo URL di callback è `APP_URL` seguito da `/api/auth/callback/custom`.
+
+| Variabile                 | Predefinito            | Descrizione                                                                                           |
+| ------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| `OAUTH_PROVIDER_NAME`     | `Custom OAuth`         | Nome mostrato sul pulsante di accesso.                                                                |
+| `OAUTH_CLIENT_ID`         | non impostata          | ID client rilasciato dal tuo provider.                                                                |
+| `OAUTH_CLIENT_SECRET`     | non impostata          | Segreto client rilasciato dal tuo provider.                                                           |
+| `OAUTH_DISCOVERY_URL`     | non impostata          | L'indirizzo `.well-known/openid-configuration` del provider. Preferito per i provider OpenID Connect. |
+| `OAUTH_AUTHORIZATION_URL` | non impostata          | Endpoint di autorizzazione. Usalo con i due successivi invece di un URL di discovery.                 |
+| `OAUTH_TOKEN_URL`         | non impostata          | Endpoint del token.                                                                                   |
+| `OAUTH_USER_INFO_URL`     | non impostata          | Endpoint delle informazioni utente.                                                                   |
+| `OAUTH_SCOPES`            | `openid profile email` | Ambiti separati da spazio da richiedere.                                                              |
+
+## Email
+
+Agent4Jobs Resume invia email per la verifica dell'account, i ripristini della password e i cambi di email. L'invio si attiva solo quando
+`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM` sono tutte impostate. Fino ad allora, le email non vengono inviate. In produzione il
+server registra solo il destinatario e l'oggetto di ogni email, mai il suo link, perché il link fa accedere qualcuno. Quindi senza
+SMTP, ripristino della password, verifica dell'email e cambi di email non funzionano, e le passkey (che richiedono un'email verificata)
+non possono essere aggiunte. L'app lo dice in quelle schermate. In sviluppo (`NODE_ENV` non `production`) l'email completa,
+link incluso, viene stampata sulla console del server. Ogni email esce nella lingua dell'interfaccia dell'account, oppure in inglese finché quella
+lingua non ha una traduzione per essa.
+
+#### Recuperare un account senza email
+
+Se qualcuno è bloccato fuori perché ha perso sia il suo autenticatore sia i suoi codici di backup, puoi disattivare
+la verifica in due passaggi per il suo account nel database, poi chiedergli di accedere con la sua password e impostarla
+di nuovo:
+
+```sql
+UPDATE "user" SET two_factor_enabled = false WHERE email = 'person@example.com';
+DELETE FROM two_factor WHERE user_id = (SELECT id FROM "user" WHERE email = 'person@example.com');
+-- Devices trusted for 30 days would otherwise skip the new second factor.
+DELETE FROM verification WHERE identifier LIKE 'trust-device-%' AND value = (SELECT id FROM "user" WHERE email = 'person@example.com');
+```
+
+Una password dimenticata richiede l'email di ripristino, quindi configura SMTP, anche temporaneamente, per inviarla. Le persone che accedono con
+un account social o una passkey possono aggiungere una password in **Impostazioni → Account** senza di essa.
+
+| Variabile     | Predefinito   | Descrizione                                                                                                                                                                          |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SMTP_HOST`   | non impostata | Nome host del server SMTP.                                                                                                                                                           |
+| `SMTP_PORT`   | `587`         | Porta del server SMTP.                                                                                                                                                               |
+| `SMTP_USER`   | non impostata | Nome utente SMTP.                                                                                                                                                                    |
+| `SMTP_PASS`   | non impostata | Password SMTP.                                                                                                                                                                       |
+| `SMTP_FROM`   | non impostata | Indirizzo del mittente, ad esempio `Agent4Jobs Resume <noreply@example.com>`.                                                                                                        |
+| `SMTP_SECURE` | `false`       | `true` si connette con TLS dall'inizio (di solito porta `465`). `false` richiede un aggiornamento STARTTLS riuscito e fallisce se il server non lo supporta (di solito porta `587`). |
+
+## Archiviazione
+
+I caricamenti come le foto del profilo, i file allegati alle candidature e gli allegati dell'Assistente sono archiviati in uno di tre
+backend.
+
+| Variabile                        | Predefinito               | Descrizione                                                                                                                                                                                                                                             |
+| -------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `STORAGE_BACKEND`                | automatico                | `local`, `s3`, `blob` o `r2` (solo Workers). Quando non è impostata: `r2` su Cloudflare Workers; altrimenti `s3` se `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` e `S3_BUCKET` sono tutte impostate, `blob` su Vercel e `local` altrove.                  |
+| `STORAGE_HEALTHCHECK_TIMEOUT_MS` | `5000`                    | Scadenza totale del controllo di archiviazione per `/api/health`, in millisecondi. Include sia le richieste S3 PUT sia DELETE. Aumentala per archiviazioni più lente; imposta il timeout della tua sonda esterna più alto di questo valore.             |
+| `LOCAL_STORAGE_PATH`             | `/app/data` nell'immagine | Cartella per i caricamenti locali. Deve essere un percorso assoluto. In un checkout dei sorgenti è predefinita a `data/` nel repository. Il server controlla che sia scrivibile all'avvio e si rifiuta di avviarsi se non lo è.                         |
+| `S3_ACCESS_KEY_ID`               | non impostata             | Chiave di accesso per S3 o un servizio compatibile con S3.                                                                                                                                                                                              |
+| `S3_SECRET_ACCESS_KEY`           | non impostata             | Chiave segreta.                                                                                                                                                                                                                                         |
+| `S3_BUCKET`                      | non impostata             | Nome del bucket. Il bucket può restare privato: l'app legge gli oggetti con le proprie credenziali e li serve da sé.                                                                                                                                    |
+| `S3_REGION`                      | `us-east-1`               | Regione del bucket.                                                                                                                                                                                                                                     |
+| `S3_ENDPOINT`                    | AWS                       | Endpoint per servizi non AWS, ad esempio `https://<account>.r2.cloudflarestorage.com` o `http://seaweedfs:8333`.                                                                                                                                        |
+| `S3_FORCE_PATH_STYLE`            | `false`                   | `true` per indirizzi in stile percorso (`https://endpoint/bucket`), che MinIO e SeaweedFS richiedono. `false` per indirizzi virtual-hosted (`https://bucket.endpoint`), usati da AWS S3 e Cloudflare R2.                                                |
+| `BLOB_READ_WRITE_TOKEN`          | non impostata             | Token Vercel Blob. Su Vercel viene iniettato quando colleghi un archivio Blob.                                                                                                                                                                          |
+| `BLOB_STORE_ID`                  | non impostata             | ID dell'archivio Vercel Blob, quando il token da solo non identifica l'archivio.                                                                                                                                                                        |
+| `DEPLOYMENT_NAMESPACE`           | `default`                 | Prefisso per le chiavi Redis e i percorsi Blob, così più istanze possono condividere un Redis o un archivio Blob senza mescolare i dati. Solo lettere, numeri, `.`, `_` e `-`. Su Vercel è `production`, oppure l'indirizzo del branch nelle anteprime. |
+
+<Note>
+  Gli allegati dell'Assistente restano privati con ogni backend. L'archiviazione locale li scrive in uno spazio dei nomi
+  separato che le rotte pubbliche di caricamento non servono mai. I caricamenti di file generali consentono 10 MB; gli
+  allegati dell'Assistente consentono 25 MB per file.
+</Note>
+
+Cambiare backend non sposta i file già archiviati. Copiali tu stesso prima di cambiare.
+
+## AI e Redis
+
+Per le istruzioni di configurazione e le guide ufficiali dei provider, vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+
+Per consentire alle persone di portare le proprie chiavi, imposta `ENCRYPTION_SECRET`. Potranno poi aggiungere provider in
+**Impostazioni → AI**; vedi [Collegare un provider AI](/it/guides/using-ai).
+
+In alternativa, configura un provider condiviso con `AI_PROVIDER`, `AI_MODEL` e `AI_API_KEY` (la chiave è facoltativa per
+Ollama e i server compatibili con OpenAI). La configurazione del server ha precedenza sui provider personali per ogni funzionalità AI,
+incluso l'Assistente. Le impostazioni mostrano che l'AI è abilitata globalmente e nascondono i controlli del provider personale; l'API
+rifiuta anche le modifiche ai provider personali. I provider personali esistenti restano archiviati e tornano disponibili se
+rimuovi la configurazione del server. Le credenziali condivise restano nell'ambiente e non richiedono `ENCRYPTION_SECRET`.
+
+| Variabile                  | Predefinito              | Descrizione                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ENCRYPTION_SECRET`        | non impostata            | Crittografa le chiavi personali AI e di accesso web. Almeno 32 caratteri; generane una con `openssl rand -hex 32` e mantienila diversa da `AUTH_SECRET`. Un valore più corto ferma il server all'avvio. Obbligatoria per salvare le chiavi personali.                                                                                                                                                |
+| `AI_PROVIDER`              | non impostata            | Identificatore del provider condiviso, come `openai`, `anthropic`, `gemini`, `ollama`, `openai-compatible` o `openai-responses-compatible`. Usa gli stessi provider delle impostazioni del provider personale.                                                                                                                                                                                       |
+| `AI_MODEL`                 | non impostata            | Nome del modello condiviso, come `gpt-5-mini`. Obbligatoria con `AI_PROVIDER`.                                                                                                                                                                                                                                                                                                                       |
+| `AI_API_KEY`               | non impostata            | Chiave del provider condiviso. Obbligatoria con `AI_PROVIDER`, tranne che per Ollama e i server compatibili con OpenAI. Non viene mai restituita al browser.                                                                                                                                                                                                                                         |
+| `AI_BASE_URL`              | predefinito del provider | Endpoint facoltativo del provider condiviso; obbligatorio per `openai-compatible` e `openai-responses-compatible`. Gli endpoint locali o privati richiedono `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`.                                                                                                                                                                                                    |
+| `REDIS_URL`                | non impostata            | Stringa di connessione Redis, `redis://` o `rediss://`. Facoltativa.                                                                                                                                                                                                                                                                                                                                 |
+| `AI_TEST_TIMEOUT_MS`       | `30000`                  | Quanto **Salva e prova** attende che un provider risponda, in millisecondi. Aumentalo per i modelli locali che si caricano lentamente al primo uso.                                                                                                                                                                                                                                                  |
+| `AI_REQUEST_TIMEOUT_MS`    | `300000`                 | Quanto una singola azione AI (importare un curriculum, revisionare, migliorare, leggere un annuncio, controllare l'adeguatezza a un lavoro) attende un provider, in millisecondi. Preparare una candidatura condivide un limite di questo tipo tra tutti i suoi passaggi. Aumentalo per i modelli locali lenti.                                                                                      |
+| `AI_AGENT_STEP_TIMEOUT_MS` | `120000`                 | Quanto può durare un singolo passaggio del modello dell'Assistente, in millisecondi. Aumentalo per l'inferenza locale lenta; è indipendente da `AI_REQUEST_TIMEOUT_MS`. Limitato a `300000`: Node smette di attendere un provider che non invia nulla per cinque minuti. Un reverse proxy deve attendere almeno altrettanto per i dati in streaming (l'esempio nginx usa `proxy_read_timeout 300s`). |
+| `AI_AGENT_RUN_TIMEOUT_MS`  | `240000`                 | Quanto può durare un'intera risposta dell'Assistente, in millisecondi. Deve essere almeno il timeout del passaggio, altrimenti il server non si avvia. Aumentalo quando le risposte continuano a raggiungere il messaggio "Limite di tempo raggiunto". Limitato a `600000` in self-hosting e `240000` su Vercel.                                                                                     |
+
+<Warning>
+  Cambiare `ENCRYPTION_SECRET` rende illeggibile ogni chiave AI e di accesso web salvata. Le persone dovranno poi
+  inserire di nuovo le loro chiavi.
+</Warning>
+
+Redis è facoltativo su un singolo server. Senza di esso, tutto funziona, con questi limiti:
+
+- Una risposta dell'Assistente interrotta da un ricaricamento della pagina non può essere ripresa.
+- I limiti di frequenza, **Ferma** su una risposta dell'Assistente in esecuzione e il controllo che conta ogni visualizzazione pubblica di un curriculum una volta all'ora
+  sono mantenuti nella memoria di un processo server.
+- Gli aggiornamenti live dei curriculum ricadono su PostgreSQL `LISTEN`/`NOTIFY`, condividendo una singola connessione per processo server
+  tra tutte le sottoscrizioni attive.
+
+Imposta `REDIS_URL` quando esegui più di un processo server, o quando vuoi che le risposte sopravvivano a un ricaricamento. Quando Redis è
+configurato, l'[endpoint di integrità](/it/self-hosting/docker#check-the-health-endpoint) lo controlla anche.
+
+Per l'autenticazione solo con password (`redis-server --requirepass`), lascia il nome utente vuoto —
+`redis://:<password>@<host>` — oppure usa l'utente ACL integrato, `redis://default:<password>@<host>`. Un nome utente con nome
+funziona solo quando il server ha un utente ACL corrispondente; altrimenti Redis risponde `WRONGPASS invalid username-password
+pair`. Gli utenti ACL senza password (`nopass`) mantengono una password esplicitamente vuota: `redis://<user>:@<host>`.
+
+I provider AI salvati e le conversazioni dell'Assistente sono mantenuti in PostgreSQL, quindi restano disponibili senza Redis.
+
+## Pianificazione Carriera
+
+| Variabile     | Predefinito   | Descrizione                                                                                                                                                                                                                                                                  |
+| ------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CRON_SECRET` | non impostata | Autentica `GET` e `POST /api/career/run` con `Authorization: Bearer <secret>`. Almeno 16 caratteri; generalo con `openssl rand -hex 32`. Obbligatoria per Vercel Cron o uno scheduler HTTP esterno. Node.js/Docker e Cloudflare pianificano internamente senza questo token. |
+
+Senza `CRON_SECRET`, il runner HTTP restituisce `404`; un token bearer non valido restituisce `401`. Su Vercel, imposta il segreto nell'ambiente Production e ridistribuisci così che Vercel Cron possa fornirlo. Gli utenti devono comunque aderire a ogni pianificazione. Vedi [Pianificazione Carriera](/contributing/career-platform#operate-scheduled-work) per tempi di distribuzione e verifica, e [Self-hosting su Vercel](/self-hosting/vercel#scheduled-career-work) per la sua configurazione.
+
+## Accesso web
+
+Il lettore integrato è attivo senza credenziali. La ricerca e la lettura migliorata usano una connessione facoltativa:
+Firecrawl, Tavily o Exa. Le persone possono selezionare un provider e salvare una chiave personale in **Impostazioni → AI →
+Accesso web** quando `ENCRYPTION_SECRET` è configurata. Le connessioni personali usano gli endpoint cloud ufficiali.
+
+Per un servizio condiviso, imposta `WEB_ACCESS_PROVIDER` e `WEB_ACCESS_API_KEY`. Solo Firecrawl accetta un
+`WEB_ACCESS_API_URL` personalizzato, incluso un servizio self-hosted senza chiave. La configurazione del server ha precedenza, le impostazioni dicono
+**Fornito dal server**, e le modifiche personali vengono rifiutate. Le connessioni personali archiviate tornano disponibili
+quando la configurazione condivisa viene rimossa. Le connessioni condivise non richiedono `ENCRYPTION_SECRET`.
+
+La configurazione generica esplicita prevale sulle vecchie variabili Firecrawl. Una configurazione generica incompleta, una chiave mancante
+per Tavily/Exa, o un URL personalizzato per quei provider ferma l'avvio invece di scegliere silenziosamente un'altra connessione.
+
+| Variabile                | Predefinito     | Descrizione                                                                                                                                                                                                                     |
+| ------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEB_ACCESS_PROVIDER`    | non impostata   | Un provider selezionato: `firecrawl`, `tavily` o `exa`.                                                                                                                                                                         |
+| `WEB_ACCESS_API_KEY`     | non impostata   | Chiave del provider condiviso. Obbligatoria tranne che per Firecrawl con un URL personalizzato esplicito.                                                                                                                       |
+| `WEB_ACCESS_API_URL`     | Firecrawl Cloud | URL base Firecrawl facoltativo senza `/v2`, ad es. `http://localhost:3102`. Gli URL dei servizi privati sono controllati dall'operatore. Tavily ed Exa usano sempre i loro endpoint ufficiali.                                  |
+| `WEB_SEARCH_SEARXNG_URL` | non impostata   | URL base SearXNG facoltativo senza `/search`, ad es. `http://searxng:8080`. Invia ogni ricerca web lì invece che alla connessione web; la lettura resta invariata. Gli URL dei servizi privati sono controllati dall'operatore. |
+
+`WEB_SEARCH_SEARXNG_URL` è indipendente dalle variabili `WEB_ACCESS_*`, quindi le connessioni condivise e personali continuano a
+funzionare accanto a essa. Quando è impostata, la ricerca Candidature, la scoperta dei ruoli e la ricerca web dell'assistente vanno a quell'istanza SearXNG
+per ogni utente, con o senza una connessione web, e l'istanza deve elencare `json` in `search.formats`.
+Ogni Paese di ricerca di un utente è una richiesta SearXNG, usando la sua lingua e il suo Paese probabili, come `en-AU`,
+`ja-JP` o `pt-BR`. Questo si applica alla ricerca di annunci, alla ricerca dell'assistente, alla scoperta in background e al test di connessione,
+indipendentemente dalla lingua dell'interfaccia. La lettura usa ancora la connessione web, poi il lettore
+integrato, quindi i siti che bloccano le semplici richieste richiedono ancora Firecrawl, Tavily o Exa. Con essa impostata, **Prova la connessione** prova
+la ricerca contro SearXNG e la lettura contro la connessione. Vedi
+[Cercare direttamente da Agent4Jobs Resume](/self-hosting/job-search-and-ai#search-directly-from-reactive-resume).
+
+Le connessioni abilitano la ricerca per parola chiave in Candidature e gli strumenti web dell'assistente. L'importazione da URL usa il lettore selezionato, poi
+ricade sul lettore integrato in caso di errori recuperabili. Salvare testo incollato e la preparazione manuale funzionano senza
+credenziali di accesso web o AI. La ricerca restituisce fino a cinque link; scegliere un risultato non crea una candidatura
+finché l'utente non la revisiona e la salva.
+
+**Prova la connessione** controlla ricerca e lettura migliorata in modo indipendente, senza fallback del lettore. Renderizzare le impostazioni
+non chiama servizi esterni. Gli errori di quota e autenticazione lasciano disponibili i flussi di lavoro manuali.
+
+Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai) per la configurazione della connessione, la distribuzione di Firecrawl, la ricerca SearXNG facoltativa
+e le indicazioni sul backup. Gli URL delle pagine pubbliche restano protetti contro destinazioni private, reindirizzamenti
+e DNS rebinding. Anche un lettore remoto deve applicare internamente queste protezioni. Le query di ricerca e gli URL selezionati
+vanno al servizio scelto; i dati del curriculum e le chiavi AI no.
+
+## Flag di funzionalità
+
+Tutti i flag sono predefiniti a `false`.
+
+| Variabile                              | Quando è impostata su `true`                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FLAG_DISABLE_SIGNUPS`                 | Non possono essere creati nuovi account, tramite email, accesso social o come ospite. Gli account esistenti continuano a funzionare. Crea prima il tuo account.                                                                                                                                                                                                                                                                    |
+| `FLAG_DISABLE_EMAIL_AUTH`              | Disattiva accesso e registrazione con email e password, insieme a password dimenticata e ripristino password. Le persone accedono solo con provider social o OAuth personalizzati, quindi configurane prima almeno uno.                                                                                                                                                                                                            |
+| `FLAG_ENABLE_GUEST_LOGIN`              | Mostra **Continua come ospite** nella pagina di accesso, così le persone possono creare e scaricare un curriculum senza un account. Un ospite che poi si registra o accede mantiene i suoi curriculum, lettere di presentazione e candidature. Il lavoro da ospite viene perso se prima esce. Non ha effetto mentre `FLAG_DISABLE_SIGNUPS` è `true`.                                                                               |
+| `FLAG_DISABLE_IMAGE_PROCESSING`        | Archivia le immagini caricate così come sono. Normalmente le immagini vengono ridimensionate per rientrare in 800 × 800 pixel e salvate come JPEG. Utile su hardware poco potente come un Raspberry Pi.                                                                                                                                                                                                                            |
+| `FLAG_DISABLE_API_RATE_LIMIT`          | Disattiva la limitazione di frequenza API e di autenticazione, inclusi accesso, registrazione, OAuth, richieste fatte con chiavi API, esportazione PDF e richieste AI. Pensata per installazioni di test.                                                                                                                                                                                                                          |
+| `FLAG_ALLOW_UNSAFE_AI_BASE_URL`        | Consente ai provider AI di usare indirizzi `http://` e indirizzi di rete privati o locali, come un server Ollama sulla tua rete. Senza di essa, l'URL base di un provider deve essere `https://` pubblico.                                                                                                                                                                                                                         |
+| `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI` | Consente ai client MCP e OAuth che si registrano da sé di usare qualsiasi indirizzo di reindirizzamento, inclusi host privati. Per impostazione predefinita un reindirizzamento deve andare all'indirizzo della tua istanza, a un indirizzo loopback `http://` (`localhost`, `127.0.0.1`, `::1`), a un indirizzo `https://` pubblico o allo schema proprio di un'app desktop, come `cursor://anysphere.cursor-mcp/oauth/callback`. |
+| `FLAG_OLACV_SUGGESTION`                | Suggerisce di registrare su OlaCV un dominio `.cv` ricavato dal nome utente o dal nome dell'account alle persone che non hanno collegato un dominio personalizzato. Richiede che i domini personalizzati siano attivi. Con `OLACV_API_KEY`, viene suggerito solo un nome che OlaCV riporta come libero e non premium, con il suo prezzo.                                                                                           |
+
+<Warning>
+  Attiva i due flag `FLAG_ALLOW_UNSAFE_*` solo su un'istanza in cui ti fidi di ogni utente. Su un'istanza condivisa, un
+  URL base AI non sicuro consente agli utenti di far chiamare al tuo server indirizzi di rete interni, e un URI di
+  reindirizzamento non sicuro può essere usato per phishing o per rubare token di accesso.
+</Warning>
+
+## Alias di distribuzione
+
+Su Vercel (quando `VERCEL=1`), il server compila alcune variabili da quelle iniettate dalle integrazioni di Vercel. Un valore
+impostato da te prevale sempre.
+
+| Variabile                | Compilata da                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `APP_URL`                | `https://` più `VERCEL_PROJECT_PRODUCTION_URL` in produzione, oppure `VERCEL_URL` nelle anteprime |
+| `DATABASE_URL`           | `POSTGRES_URL`                                                                                    |
+| `DATABASE_MIGRATION_URL` | `DATABASE_URL_UNPOOLED`, poi `POSTGRES_URL_NON_POOLING`                                           |
+| `REDIS_URL`              | `KV_URL`                                                                                          |
+| `STORAGE_BACKEND`        | `blob`, a meno che siano impostate le credenziali S3                                              |
+| `DEPLOYMENT_NAMESPACE`   | `production`, oppure `VERCEL_BRANCH_URL` nelle anteprime                                          |
+
+Le build Vercel leggono anche `ALLOW_PREVIEW_MIGRATIONS`: le build di anteprima si rifiutano di eseguire le migrazioni a meno che non sia `true`, così un'anteprima
+non può modificare per errore il tuo database di produzione. Vedi [Self-hosting su Vercel](/self-hosting/vercel).
+
+## Solo sviluppo e strumenti
+
+Queste compaiono in `.env.example` ma non sono usate da un server in esecuzione:
+
+| Variabile                                                                                     | Usata da                                                                                                                              |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `GOOGLE_CLOUD_API_KEY`                                                                        | Lo script che rigenera l'elenco dei font.                                                                                             |
+| `CROWDIN_PROJECT_ID`, `CROWDIN_API_TOKEN`                                                     | Strumenti di sincronizzazione delle traduzioni.                                                                                       |
+| `COVER_LETTER_TEST_DATABASE_URL`, `OAUTH_TEST_DATABASE_URL`, `INTEGRATIONS_TEST_DATABASE_URL` | Suite di test che richiedono un database usa e getta. I test delle credenziali di integrazione creano e rimuovono uno schema isolato. |
+
+Vedi [Configurazione di sviluppo](/contributing/development) per lavorare sul codice.
+
+## Pagine correlate
+
+- [Self-hosting con Docker](/it/self-hosting/docker): una configurazione completa con PostgreSQL.
+- [Esempi di distribuzione](/it/self-hosting/examples): reverse proxy, archiviazione S3, Redis e AI locale.
+- [Single sign-on](/self-hosting/sso): configurazione dei provider per le variabili di accesso.
+
+## Cloudflare Workers
+
+Imposta `CLOUDFLARE=1` in Wrangler. Il runtime usa R2 nativo (`STORAGE_BACKEND=r2`), disabilita l'elaborazione nativa delle immagini e riceve la sua connessione PostgreSQL tramite il binding `HYPERDRIVE`. Mantieni `REDIS_URL` non impostata; i Durable Object SQLite forniscono limiti condivisi, aggiornamenti live e annullamento. Vedi [Self-hosting su Cloudflare](/it/self-hosting/cloudflare) per binding obbligatori, segreti, migrazioni e differenze di runtime.

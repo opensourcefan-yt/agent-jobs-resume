@@ -1,0 +1,397 @@
+---
+title: "Self-hosting con Docker"
+description: "Esegui il tuo server Agent4Jobs Resume con Docker Compose e PostgreSQL: configuralo, crea il primo account, controlla lo stato, aggiornalo ed esegui i backup."
+---
+
+Questa guida configura il tuo server Agent4Jobs Resume con Docker Compose. Alla fine avrai due container, l'app e un
+database PostgreSQL, raggiungibili a un indirizzo che scegli tu. È la stessa app che gira su `https://agent4jobs.vercel.app`, e i tuoi dati restano sul
+tuo hardware.
+
+## Prima di iniziare
+
+Ti serve:
+
+- Un host Linux, macOS o Windows con Docker Engine e il plugin Docker Compose (o Docker Desktop).
+- Almeno 1 vCPU e 1 GB di memoria per l'app. Considera 2 GB quando PostgreSQL gira sullo stesso host.
+- Spazio su disco per il database e le immagini caricate. 10 GB sono più che sufficienti per iniziare.
+- Per qualsiasi cosa oltre una prova sulla tua macchina: un nome di dominio e un reverse proxy che lo serva tramite HTTPS. Vedi
+  [Esempi di distribuzione](/it/self-hosting/examples) per Traefik, Caddy e nginx.
+
+## Come si incastrano i pezzi
+
+L'immagine ufficiale esegue un singolo processo Node.js sulla porta `3000`. Serve l'app web, l'API, il server MCP e i
+file caricati da un unico indirizzo. I PDF sono generati dall'app stessa, nel browser o sul server, quindi non c'è un
+servizio di stampa separato.
+
+| Servizio                     | Obbligatorio | Scopo                                                                                                                                 |
+| ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL                   | Sì           | Conserva account, curriculum, lettere di presentazione e candidature. Gira come container proprio o database gestito.                 |
+| Archiviazione dei caricamenti | Sì          | Una cartella montata su `/app/data`, oppure un bucket compatibile con S3.                                                            |
+| Server SMTP                  | No           | Invia le email di verifica e di reimpostazione della password. Senza, nessuna email viene inviata, quindi nessuna delle due può essere completata. |
+| Redis                        | No           | Condivide lo stato tra più processi dell'app e permette alle risposte dell'Assistente di sopravvivere al ricaricamento della pagina. |
+| Firecrawl e un provider AI   | No           | Abilitano la ricerca di lavoro per parole chiave, la lettura degli URL degli annunci e l'estrazione dei dettagli della candidatura. Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai). |
+
+L'immagine è pubblicata su due registri con gli stessi tag:
+
+- Docker Hub: `amruthpillai/reactive-resume`
+- GitHub Container Registry: `ghcr.io/reactive-resume/reactive-resume`
+
+| Tag                    | Contenuto                                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `latest`               | La release più recente.                                                                            |
+| `v6`, `v6.0`, `v6.0.0` | Una release major, minor o esatta. Fissa `v6` per ricevere le correzioni senza passare alla major successiva. |
+| `nightly`              | Il ramo `main` corrente. Solo per le prove.                                                        |
+
+Le immagini sono compilate per `linux/amd64` e `linux/arm64`, quindi girano sulla maggior parte dei server, su Apple silicon e su un Raspberry
+Pi 4 o più recente con un sistema operativo a 64 bit.
+
+## Configurazione con Docker Compose
+
+<Steps>
+  <Step title="Crea una cartella per la tua istanza">
+    ```bash
+    mkdir reactive-resume && cd reactive-resume
+    ```
+
+    I passaggi successivi creano due file al suo interno: `.env` per le impostazioni e `compose.yml` per i container.
+
+  </Step>
+
+  <Step title="Crea il file .env">
+    Crea `.env` con le tre impostazioni obbligatorie:
+
+    ```bash .env
+    # The address people will use to reach your instance.
+    APP_URL="http://localhost:3000"
+
+    # "postgres" is the database service name in compose.yml.
+    POSTGRES_PASSWORD="replace-with-a-database-password"
+    DATABASE_URL="postgresql://postgres:replace-with-a-database-password@postgres:5432/postgres"
+
+    # Generate with: openssl rand -hex 32
+    AUTH_SECRET=""
+    ```
+
+    Genera un valore per `AUTH_SECRET` e una password per il database, poi incollali. Usa la stessa password in
+    `POSTGRES_PASSWORD` e `DATABASE_URL`.
+
+    <CodeGroup>
+    ```bash Linux e macOS
+    openssl rand -hex 32
+    ```
+
+    ```powershell Windows
+    # PowerShell 7 or newer
+    [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower()
+    ```
+    </CodeGroup>
+
+    Se servirai l'istanza da un dominio, imposta ora `APP_URL` su quell'indirizzo, per esempio
+    `https://resume.example.com`. Ogni altra impostazione è facoltativa; il
+    [riferimento delle variabili d'ambiente](/it/self-hosting/environment-variables) le elenca tutte.
+
+  </Step>
+
+  <Step title="Crea compose.yml">
+    ```yaml compose.yml
+    services:
+      postgres:
+        image: postgres:19
+        restart: unless-stopped
+        environment:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        volumes:
+          - postgres_data:/var/lib/postgresql
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+
+      reactive-resume:
+        image: amruthpillai/reactive-resume:latest
+        restart: unless-stopped
+        ports:
+          - "3000:3000"
+        env_file: .env
+        volumes:
+          - reactive_resume_data:/app/data
+        depends_on:
+          postgres:
+            condition: service_healthy
+
+    volumes:
+      postgres_data:
+      reactive_resume_data:
+    ```
+
+    PostgreSQL è raggiungibile solo dal container dell'app, mai dall'esterno. I caricamenti vivono nel
+    volume `reactive_resume_data`, quindi sopravvivono quando il container viene ricreato. L'immagine ha un controllo di stato
+    integrato, quindi Compose segnala l'app come `healthy` una volta che è pronta.
+
+    <Tip>
+      Per usare GitHub Container Registry invece di Docker Hub, cambia l'immagine in
+      `ghcr.io/reactive-resume/reactive-resume:latest`.
+    </Tip>
+
+  </Step>
+
+  <Step title="Avvia i container">
+    ```bash
+    docker compose up -d --wait --wait-timeout 180
+    ```
+
+    Al primo avvio l'app crea le tabelle del suo database. L'opzione `--wait` attende che PostgreSQL e l'app
+    diventino healthy, con un timeout di 180 secondi. Quando riesce, apri il tuo `APP_URL` (in questo esempio,
+    `http://localhost:3000`).
+
+    Se l'avvio fallisce o va in timeout, controlla lo stato dei servizi e i log recenti dell'app:
+
+    ```bash
+    docker compose ps
+    docker compose logs --tail=50 reactive-resume
+    ```
+
+  </Step>
+
+  <Step title="Crea il tuo account">
+    Apri il tuo `APP_URL` in un browser e crea un account; vedi [Creare un account](/it/guides/creating-an-account).
+
+    Hai effettuato l'accesso subito. Agent4Jobs Resume invia anche un'email di verifica, ma non devi aprirla per
+    usare l'app. Senza impostazioni SMTP l'email non viene inviata e l'indirizzo resta non verificato; il log dell'app registra
+    solo destinatario e oggetto, mai il link. Vedi [Email](/it/self-hosting/environment-variables#email) per cosa
+    questo disattiva.
+
+  </Step>
+</Steps>
+
+La tua istanza è in esecuzione. Ora potresti voler:
+
+- **Mantenerla privata.** Dopo che il tuo account esiste, aggiungi `FLAG_DISABLE_SIGNUPS="true"` a `.env` ed esegui
+  `docker compose up -d`. Nessun altro può registrarsi; gli account esistenti continuano a funzionare.
+- **Ospitare in proprio i caratteri del curriculum.** Imposta `FONT_MIRROR_URL` dopo aver preparato un mirror statico dei caratteri. Vedi [Mirror dei caratteri](/it/self-hosting/fonts) per configurazione Docker, copertura client e verifica.
+- **Inviare email vere.** Aggiungi le impostazioni `SMTP_*` dal [riferimento](/it/self-hosting/environment-variables#email).
+- **Attivare ricerca di lavoro e AI.** Collega servizi Firecrawl e AI condivisi, oppure abilita le chiavi personali con
+  `ENCRYPTION_SECRET`. Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+- **Servirla tramite HTTPS.** Metti un reverse proxy davanti e imposta `APP_URL` sull'indirizzo pubblico `https://`. Vedi
+  [Esempi di distribuzione](/it/self-hosting/examples). Imposta `TRUSTED_PROXIES` sull'indirizzo socket privato di quel proxy (per
+  esempio, `TRUSTED_PROXIES="172.30.107.2"` solo quando gli hai assegnato quell'indirizzo), così i visitatori non condividono un unico
+  limite di frequenza basato su IP. Mantieni la porta `3000` privata e segui le regole degli esempi sugli header inoltrati.
+
+<Warning>
+  `APP_URL` deve corrispondere esattamente all'indirizzo nella barra degli indirizzi del browser, incluso `https://`. Se non corrisponde, i reindirizzamenti di accesso vanno nel posto sbagliato e i cookie di sessione non restano.
+</Warning>
+
+## Cosa succede all'avvio
+
+Ogni volta che il container dell'app si avvia:
+
+1. Applica le nuove migrazioni del database. Più container che si avviano contemporaneamente si danno il turno, così migra uno solo.
+2. Confronta lo schema del database con quello che le migrazioni si aspettano. Una discrepanza viene registrata nel log; imposta `STRICT_SCHEMA_CHECK=true`
+   per fermarsi invece.
+3. Con l'archiviazione locale, controlla che `/app/data` (o `LOCAL_STORAGE_PATH`) sia scrivibile, e si ferma se non lo è.
+4. Inizia a servire su `PORT`.
+
+Se il passaggio 1 o 3 fallisce, il container esce con il motivo nel suo log. Quasi sempre è un `DATABASE_URL` sbagliato, un
+database non ancora raggiungibile, o una cartella di archiviazione in cui il container non può scrivere.
+
+## Controlla l'endpoint di stato
+
+`GET /api/health` segnala se l'app può raggiungere il suo database, l'archiviazione e, quando configurato, Redis. Risponde
+`200` quando tutto è healthy e `503` quando un controllo fallisce. Il controllo di stato integrato dell'immagine lo chiama ogni 30
+secondi.
+
+```bash
+curl http://localhost:3000/api/health
+```
+
+```json
+{
+  "service": "reactive-resume",
+  "version": "6.0.0",
+  "status": "healthy",
+  "timestamp": "2026-09-30T09:00:00.000Z",
+  "uptime": "3600.12s",
+  "database": { "status": "healthy", "latencyMs": 2 },
+  "storage": {
+    "type": "local",
+    "status": "healthy",
+    "message": "Local filesystem storage is accessible and has read/write permission.",
+    "latencyMs": 1
+  }
+}
+```
+
+Il campo `redis` appare solo quando `REDIS_URL` è impostato. Quando un controllo fallisce, la sua voce mostra `"status": "unhealthy"`
+e il log dell'app contiene i dettagli. Ogni controllo va in timeout dopo 1,5 secondi.
+
+Usa questo endpoint per i controlli di prontezza di load balancer o orchestratori. Riavviare l'app non risolve un'interruzione del database o
+dell'archiviazione, quindi evita di usarlo per uccidere i container.
+
+## Aggiorna la tua istanza
+
+<Steps>
+  <Step title="Prima esegui il backup">
+    Esegui il backup del database e dei caricamenti prima di ogni aggiornamento. Vedi [Esegui il backup dei tuoi dati](#esegui-il-backup-dei-tuoi-dati).
+  </Step>
+
+<Step title="Scarica la nuova immagine">```bash docker compose pull reactive-resume ```</Step>
+
+  <Step title="Ricrea il container dell'app">
+    ```bash
+    docker compose up -d reactive-resume
+    docker compose logs -f reactive-resume
+    ```
+
+    La nuova versione applica le sue migrazioni all'avvio. PostgreSQL continua a girare.
+
+  </Step>
+</Steps>
+
+<Warning>
+  Il primo avvio dopo che la migrazione `rx110_create_request` è stata rinominata aggiorna automaticamente la sua voce nel registro Drizzle. Se l'hash SQL registrato differisce, l'avvio si ferma. Confronta la migrazione con la release originale prima di riprovare. Dopo un aggiornamento riuscito, riavviare un'immagine più vecchia che usa il vecchio nome della migrazione può rieseguire `CREATE
+  TABLE`. Per tornare indietro attraverso questa modifica, ripristina il backup pre-aggiornamento corrispondente con l'immagine più vecchia.
+</Warning>
+
+Aggiorni da v5? Leggi prima [Migrazione da v5](/self-hosting/upgrading-to-v6). Copre un comando una tantum per i curriculum
+che usano ancora il vecchio editor di stile.
+
+PostgreSQL si aggiorna separatamente. Scaricare una nuova immagine dell'app non cambia mai la versione major del server di database. Per passare
+a una nuova versione major di PostgreSQL, esegui il dump del database, avvia la nuova versione con un volume vuoto e ripristina.
+
+## Esegui il backup dei tuoi dati
+
+I tuoi dati vivono in due posti. Esegui il backup di entrambi, con una pianificazione, e prova che riesci a ripristinarli.
+
+- **Database.** Esegui il dump con `pg_dump`:
+
+  ```bash
+  docker compose exec -T postgres pg_dump -U postgres -d postgres --format=custom > reactive-resume.dump
+  ```
+
+  Ripristina in un database vuoto con `pg_restore`:
+
+  ```bash
+  docker compose exec -T postgres pg_restore -U postgres -d postgres --clean --if-exists < reactive-resume.dump
+  ```
+
+- **Caricamenti.** Con l'archiviazione locale, copia il contenuto del volume `reactive_resume_data` (o della tua cartella
+  montata in bind). Con S3, attiva il versioning del bucket o la replica nel tuo provider.
+
+Conserva anche una copia del tuo `.env`. Senza lo stesso `AUTH_SECRET` ed `ENCRYPTION_SECRET`, un'istanza ripristinata disconnette
+tutti, rompe l'autenticazione a due fattori e perde le chiavi AI e Firecrawl salvate.
+
+## Compila dal repository
+
+Il `compose.yml` del repository compila l'immagine dai sorgenti e avvia anche Redis e SeaweedFS (archiviazione compatibile con S3).
+Legge prima `.env.example` e poi il tuo `.env`.
+
+```bash
+git clone --depth=1 https://github.com/reactive-resume/reactive-resume.git
+cd reactive-resume
+cp .env.example .env    # then set APP_URL, AUTH_SECRET and ENCRYPTION_SECRET
+docker compose up -d --build
+```
+
+<Warning>
+  Prima di sostituire un file Compose esistente, controlla la versione del database **in esecuzione** con `docker compose exec postgres
+  postgres --version` ed [esegui il backup del database](#esegui-il-backup-dei-tuoi-dati). Il repository fissa PostgreSQL 19 per le nuove
+  installazioni. Se il tuo volume usa già PostgreSQL 18, mantieni `image: postgres:18` nel servizio `postgres` prima di
+  avviarlo di nuovo. Se il servizio è fermo, controlla prima il file `PG_VERSION` del volume esistente o i tuoi registri di
+  distribuzione. Cambiare un tag immagine non migra un database. Segui la [guida all'aggiornamento di PostgreSQL](https://www.postgresql.org/docs/current/upgrading.html) per un aggiornamento major pianificato.
+</Warning>
+
+Per aggiornare, scarica il codice più recente e ricompila solo il servizio dell'app:
+
+```bash
+git pull
+docker compose up -d --build --no-deps reactive_resume
+```
+
+<Note>
+  PostgreSQL e SeaweedFS usano password predefinite in questo file, quindi le mantiene sulla rete Docker e non
+  pubblica le loro porte. Per raggiungerli dall'host, decommenta le loro voci `ports`, che si legano solo a `127.0.0.1`. In
+  produzione, il server rifiuta di avviarsi mentre `AUTH_SECRET` o `ENCRYPTION_SECRET` ha ancora il suo valore di esempio da
+  `.env.example`.
+</Note>
+
+## Unraid, Synology e altre piattaforme homelab
+
+Non c'è un template ufficiale dell'app. Usa le impostazioni generiche per container della tua piattaforma:
+
+- Crea due container: uno da `amruthpillai/reactive-resume:latest` e uno da `postgres:19`. Dai a PostgreSQL il suo
+  volume persistente su `/var/lib/postgresql`.
+- Metti entrambi i container sulla stessa rete privata e usa il nome del container PostgreSQL come host in
+  `DATABASE_URL`.
+- Mappa la porta container `3000` dell'app su qualsiasi porta host libera.
+- Mappa una cartella persistente su `/app/data`. L'app gira come utente `node` (UID 1000), quindi quell'utente deve poterci
+  scrivere.
+- Imposta `APP_URL`, `DATABASE_URL` e `AUTH_SECRET` come variabili d'ambiente.
+
+<Note>
+  Dentro il container dell'app, `localhost` significa il container dell'app stesso. Non raggiunge mai un database in un altro
+  container, quindi non usare `localhost` in `DATABASE_URL`.
+</Note>
+
+## Risoluzione dei problemi
+
+<AccordionGroup>
+  <Accordion title="Il container dell'app continua a riavviarsi">
+    Leggi il log con `docker compose logs reactive-resume`. Le ultime righe nominano il problema:
+
+    - `Invalid environment variables`: una variabile obbligatoria manca o è malformata. Il messaggio la nomina.
+    - `Database migrations failed` o `ECONNREFUSED`: `DATABASE_URL` è sbagliato o PostgreSQL non è raggiungibile. Controlla il
+      nome host, la password (codifica in URL i caratteri speciali) e che PostgreSQL sia healthy.
+    - `Local storage path is not writable`: la cartella montata su `/app/data` non è scrivibile da UID 1000. Correggi il suo
+      proprietario, oppure usa un volume con nome.
+
+  </Accordion>
+
+<Accordion title="L'accesso torna in loop alla pagina di accesso">
+  `APP_URL` non corrisponde all'indirizzo che stai usando, oppure sei su `https://` mentre `APP_URL` dice `http://`. Imposta
+  `APP_URL` sull'indirizzo pubblico esatto ed esegui `docker compose up -d`.
+</Accordion>
+
+<Accordion title="Le email di verifica o di reimpostazione della password non arrivano mai">
+  Le email vengono inviate solo quando `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM` sono tutti impostati. Fino ad allora non viene inviato nulla,
+  e il log dell'app mostra solo destinatario e oggetto di ogni email. Se sono impostati, controlla `SMTP_PORT` e
+  `SMTP_SECURE` rispetto alle impostazioni del tuo provider. Un invio fallito registra `There was an error sending mail.` senza la
+  causa, perché gli errori SMTP possono contenere credenziali.
+</Accordion>
+
+<Accordion title="/api/health restituisce 503">
+  Guarda quale voce dice `unhealthy`. Per `storage`, controlla il montaggio `/app/data` o le tue impostazioni S3. Per `redis`,
+  controlla che Redis sia in esecuzione e che `REDIS_URL` sia corretto.
+</Accordion>
+
+<Accordion title="Le immagini caricate scompaiono dopo un aggiornamento">
+  Niente di persistente era montato su `/app/data`, quindi i caricamenti vivevano dentro il vecchio container. Monta lì un volume come
+  nell'esempio sopra. Le immagini caricate prima della modifica sono perse.
+</Accordion>
+
+<Accordion title="Errore S3: getaddrinfo ENOTFOUND bucket.endpoint">
+  L'app sta usando indirizzi virtual-hosted, che mettono il nome del bucket davanti all'endpoint. MinIO, SeaweedFS e
+  la maggior parte dei servizi self-hosted hanno bisogno di indirizzi path-style. Imposta `S3_FORCE_PATH_STYLE="true"`.
+</Accordion>
+
+<Accordion title="L'Assistente dice che non è configurato su questo server">
+  Configura un provider AI condiviso, oppure imposta `ENCRYPTION_SECRET` ad almeno 32 caratteri così gli utenti possono salvare provider
+  personali. Ricrea il container, poi controlla [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+</Accordion>
+
+  <Accordion title="Il download PDF fallisce nel browser">
+    L'editor genera i PDF nel browser con WebAssembly. Se aggiungi la tua Content Security Policy al proxy,
+    consenti `'wasm-unsafe-eval'` in `script-src`. Controlla anche le estensioni del browser che bloccano i download.
+  </Accordion>
+</AccordionGroup>
+
+## Pagine correlate
+
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione, con i valori predefiniti.
+- [Esempi di distribuzione](/it/self-hosting/examples): reverse proxy, archiviazione S3, Redis e AI locale.
+- [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider AI condivisi o personali.
+- [Self-hosting con Kubernetes](/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
+- [Self-hosting su Hostinger](/self-hosting/hostinger): una distribuzione in 1 clic dello stesso stack su un VPS Hostinger.
+- [Controllare lo stato del servizio](/it/guides/checking-service-status): lo stato dell'istanza ospitata.
