@@ -36,11 +36,11 @@ const getColumns = (story: boolean): { id: string; title: string; links: FooterL
 		id: "resources",
 		title: t`Resources`,
 		links: [
-			{ label: t`About`, href: "https://docs.rxresu.me/getting-started" },
-			{ label: t`Documentation`, href: "https://docs.rxresu.me" },
-			{ label: t`Changelog`, href: "https://docs.rxresu.me/changelog" },
+			{ label: t`About`, href: "https://agent4jobs.mintlify.site/getting-started" },
+			{ label: t`Documentation`, href: "https://agent4jobs.mintlify.site" },
+			{ label: t`Changelog`, href: "https://agent4jobs.mintlify.site/changelog" },
 			{ label: t`Source code`, href: githubUrl },
-			{ label: t`Self-hosting`, href: "https://docs.rxresu.me/self-hosting/docker" },
+			{ label: t`Self-hosting`, href: "https://agent4jobs.mintlify.site/self-hosting/docker" },
 		],
 	},
 	{
@@ -60,7 +60,7 @@ const getColumns = (story: boolean): { id: string; title: string; links: FooterL
 		id: "legal",
 		title: t`Legal`,
 		links: [
-			{ label: t`Privacy policy`, href: "https://docs.rxresu.me/legal/privacy-policy" },
+			{ label: t`Privacy policy`, href: "https://agent4jobs.mintlify.site/legal/privacy-policy" },
 			{ label: t`MIT License`, href: licenseUrl },
 		],
 	},
