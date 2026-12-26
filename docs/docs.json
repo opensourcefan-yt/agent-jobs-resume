@@ -10,40 +10,40 @@
 			"destination": "/en/getting-started"
 		},
 		{
-			"source": "/getting-started/:slug*",
-			"destination": "/en/getting-started/:slug*"
+			"source": "/getting-started/*",
+			"destination": "/en/getting-started/*"
 		},
 		{
-			"source": "/guides/:slug*",
-			"destination": "/en/guides/:slug*"
+			"source": "/guides/*",
+			"destination": "/en/guides/*"
 		},
 		{
-			"source": "/changelog/:slug*",
-			"destination": "/en/changelog/:slug*"
+			"source": "/changelog/*",
+			"destination": "/en/changelog/*"
 		},
 		{
-			"source": "/community/:slug*",
-			"destination": "/en/community/:slug*"
+			"source": "/community/*",
+			"destination": "/en/community/*"
 		},
 		{
-			"source": "/comparisons/:slug*",
-			"destination": "/en/comparisons/:slug*"
+			"source": "/comparisons/*",
+			"destination": "/en/comparisons/*"
 		},
 		{
-			"source": "/contributing/:slug*",
-			"destination": "/en/contributing/:slug*"
+			"source": "/contributing/*",
+			"destination": "/en/contributing/*"
 		},
 		{
-			"source": "/legal/:slug*",
-			"destination": "/en/legal/:slug*"
+			"source": "/legal/*",
+			"destination": "/en/legal/*"
 		},
 		{
-			"source": "/self-hosting/:slug*",
-			"destination": "/en/self-hosting/:slug*"
+			"source": "/self-hosting/*",
+			"destination": "/en/self-hosting/*"
 		},
 		{
-			"source": "/use-cases/:slug*",
-			"destination": "/en/use-cases/:slug*"
+			"source": "/use-cases/*",
+			"destination": "/en/use-cases/*"
 		},
 		{
 			"source": "/applying-custom-styles",
@@ -55,16 +55,22 @@
 		"metatags": {
 			"canonical": "https://agent4jobs.mintlify.site"
 		},
-		"paths": {
-			"en/*": {
-				"og:locale": "en_US",
-				"og:description": "Agent4Jobs Resume: a free and open-source resume builder for humans and AI agents."
+		"paths": [
+			{
+				"path": "en",
+				"metatags": {
+					"og:locale": "en_US",
+					"og:description": "Agent4Jobs Resume: a free and open-source resume builder for humans and AI agents."
+				}
 			},
-			"it/*": {
-				"og:locale": "it_IT",
-				"og:description": "Agent4Jobs Resume: creatore di curriculum gratuito e open source per umani e agenti AI."
+			{
+				"path": "it",
+				"metatags": {
+					"og:locale": "it_IT",
+					"og:description": "Agent4Jobs Resume: creatore di curriculum gratuito e open source per umani e agenti AI."
+				}
 			}
-		}
+		]
 	},
 	"fonts": {
 		"heading": {
