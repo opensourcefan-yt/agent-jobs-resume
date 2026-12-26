@@ -1,0 +1,474 @@
+---
+title: "Usare le skill per agenti"
+description: "Installa 32 skill per curriculum e carriera in Claude, Codex, Cursor e altri agenti AI, inclusi flussi di scrittura e guide per quattordici professioni."
+---
+
+Agent4Jobs Resume pubblica 32 skill per agenti per la scrittura del curriculum e la ricerca di lavoro. Coprono bozze di testo complete, curriculum importabili, raccolta di prove, correzione di bozze, cambiamenti di carriera, CV accademici, quattordici famiglie di ruoli, lettere di presentazione, profili LinkedIn, portfolio, candidature, colloqui e offerte. Questa guida spiega come installarle e scegliere il flusso giusto.
+
+Inizia con [scrittura e situazioni di carriera](#scrittura-e-situazioni-di-carriera), [curriculum per ruolo](#curriculum-per-ruolo) o [contenuti di supporto per la candidatura](#contenuti-di-supporto-per-la-candidatura). I flussi originali di costruzione, adattamento e ricerca di lavoro restano disponibili qui sotto.
+
+<CardGroup cols={2}>
+  <Card title="resume-builder" icon="file-plus" href="#resume-builder">
+    Costruisce un nuovo curriculum come JSON di Agent4Jobs Resume che puoi importare.
+  </Card>
+  <Card title="resume-content-guide" icon="list-checks" href="#resume-content-guide">
+    Decide cosa va nel tuo curriculum e controlla quello che hai.
+  </Card>
+  <Card title="resume-bullet-writer" icon="pen-line" href="#resume-bullet-writer">
+    Trasforma le mansioni in punti elenco veritieri sull'impatto.
+  </Card>
+  <Card title="resume-tailor" icon="target" href="#resume-tailor">
+    Adatta un curriculum a un annuncio di lavoro.
+  </Card>
+  <Card title="job-application-manager" icon="kanban" href="#job-application-manager">
+    Tiene traccia di candidature, seguiti e messaggi.
+  </Card>
+  <Card title="interview-prep" icon="clipboard-list" href="#interview-prep">
+    Ti prepara a un colloquio specifico, poi ne fa il debriefing.
+  </Card>
+  <Card title="mock-interview" icon="messages-square" href="#mock-interview">
+    Interpreta l'intervistatore e valuta le tue risposte.
+  </Card>
+  <Card title="offer-negotiation" icon="handshake" href="#offer-negotiation">
+    Valuta un'offerta e prepara la tua controproposta.
+  </Card>
+</CardGroup>
+
+## Cosa sono le skill per agenti
+
+Una skill è una cartella con un file `SKILL.md` di istruzioni, più file di riferimento che l'agente legge solo quando gli servono. Il tuo agente vede la breve descrizione di ogni skill e carica le istruzioni complete quando la tua richiesta corrisponde. Non esegui una skill come un programma: chiedi in linguaggio semplice («adatta il mio curriculum a questo lavoro») e l'agente segue il flusso della skill.
+
+Le skill, il [server MCP](/guides/using-the-mcp-server) e l'[assistente](/guides/using-the-assistant) nell'app svolgono compiti diversi:
+
+|                                           | Skill per agenti                                                    | Server MCP                                                                 | Assistente nell'app                                |
+| ----------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------- |
+| Cos'è                                     | Istruzioni per un flusso di lavoro                                  | Strumenti che leggono e modificano i tuoi dati di Agent4Jobs Resume          | Un pannello di chat accanto al tuo documento nell'editor |
+| Dove gira                                 | Il tuo agente: Claude Code, le app Claude, Codex, Cursor, altri     | Qualsiasi client MCP                                                       | Agent4Jobs Resume                                  |
+| Richiede un account Agent4Jobs Resume     | No                                                                  | Sì                                                                         | Sì                                                 |
+| Quale AI fa il lavoro                     | Il modello del tuo agente                                           | Il modello del tuo client; alcuni strumenti usano il provider AI che imposti nell'app | Il provider AI che colleghi in Agent4Jobs Resume |
+| Come modifica il tuo curriculum o tracker | Tramite gli strumenti MCP, dopo la tua approvazione                 | Quando il client chiama uno strumento di scrittura                         | Solo le modifiche che accetti                      |
+
+Le skill funzionano da sole: incolla il tuo curriculum o un annuncio di lavoro e ricevi indietro testo, una tabella o un file JSON. Quando il tuo agente è collegato anche al server MCP, le skill usano i suoi strumenti per leggere i tuoi curriculum e le tue candidature e, dopo che dici di sì, scrivere le modifiche. Le skill chiedono prima di usare uno strumento di Agent4Jobs Resume che invia i tuoi dati al tuo provider AI, come punteggi di compatibilità, proposte di adattamento e lettere in bozza.
+
+## Installare le skill
+
+Le skill si trovano nella [cartella `skills`](https://github.com/reactive-resume/skills/tree/main/skills) del repository [reactive-resume/skills](https://github.com/reactive-resume/skills), una cartella per skill. Installa la raccolta o scegli le skill che ti servono. Ognuna funziona in modo indipendente; le skill correlate possono aiutare con il compito successivo quando sono installate.
+
+<Note>Conserva intera la cartella di ogni skill. La cartella `references` al suo interno contiene i dettagli che la skill legge su richiesta.</Note>
+
+### Come plugin (Claude Code e Codex)
+
+Il plugin di Agent4Jobs Resume installa tutte le 32 skill e collega il [server MCP](/guides/using-the-mcp-server) in un unico passaggio. Il tuo agente ti chiede di accedere ad Agent4Jobs Resume la prima volta che una skill ha bisogno dei tuoi dati.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```sh
+    claude plugin install reactive-resume --marketplace reactive-resume/skills
+    ```
+
+    Oppure, all'interno di una sessione, esegui `/plugin marketplace add reactive-resume/skills`, poi `/plugin install reactive-resume@reactive-resume`. Le skill del plugin hanno un namespace, quindi ne chiami una direttamente come `/reactive-resume:resume-tailor`. Esegui `/mcp` per accedere al server.
+
+  </Tab>
+  <Tab title="Codex">
+    ```sh
+    codex plugin marketplace add reactive-resume/skills
+    codex plugin add reactive-resume@reactive-resume
+    codex mcp login reactive-resume
+    ```
+
+    Inizia poi una nuova sessione. Puoi anche sfogliare e attivare o disattivare i plugin con `/plugins`.
+
+  </Tab>
+</Tabs>
+
+Il plugin si collega all'istanza ospitata su `https://agent4jobs.vercel.app/mcp`. Se fai self-hosting, installa le skill da sole (sotto) e collega la tua istanza con `npx add-mcp <your-app-url>/mcp --name reactive-resume`.
+
+### Con la CLI skills
+
+La [`skills` CLI](https://github.com/vercel-labs/skills) open source installa skill per la maggior parte degli agenti di coding, inclusi Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI e opencode. Richiede [Node.js](https://nodejs.org).
+
+```sh
+# See the skills without installing anything
+npx skills add reactive-resume/skills --list
+
+# Choose skills and agents interactively
+npx skills add reactive-resume/skills
+
+# Install one skill
+npx skills add reactive-resume/skills --skill resume-tailor
+
+# Install the collection for one agent, for your user account, without prompts
+npx skills add reactive-resume/skills --skill '*' -a claude-code -g -y
+```
+
+- `--skill` (o `-s`) sceglie le skill per nome; `'*'` significa tutte.
+- `-a` sceglie l'agente: `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot` o `opencode`, tra gli altri. Senza, la CLI rileva gli agenti che hai installato.
+- Senza `-g`, le skill si installano nel progetto corrente; con `-g`, sono disponibili in ogni progetto.
+- Per impostazione predefinita la CLI crea un link a una copia condivisa. Aggiungi `--copy` per copiare invece i file.
+- `npx skills list`, `npx skills update` e `npx skills remove` gestiscono ciò che hai installato.
+
+<Note>
+  La CLI skills invia dati di utilizzo anonimi per impostazione predefinita. Imposta `DISABLE_TELEMETRY=1` o `DO_NOT_TRACK=1` per disattivarla.
+</Note>
+
+### Scaricare i file da solo
+
+Per le app Claude, o per copiare le skill a mano, clona il repository delle skill:
+
+```sh
+git clone --depth 1 https://github.com/reactive-resume/skills.git rr-skills
+```
+
+Le skill sono ora in `rr-skills/skills`.
+
+### Claude Code
+
+Usa la CLI skills con `-a claude-code`, oppure copia le cartelle da solo:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R rr-skills/skills/* ~/.claude/skills/
+```
+
+Per aggiornare in seguito, esegui `git -C rr-skills pull` e copia di nuovo le cartelle.
+
+`~/.claude/skills` rende le skill disponibili in ogni progetto. Per condividerle con un team tramite un repository, mettile invece nella cartella `.claude/skills` di quel repository.
+
+Claude usa una skill automaticamente quando la tua richiesta corrisponde alla sua descrizione. Per chiamarne una direttamente, digita una barra e il suo nome, per esempio `/resume-tailor`. Se hai creato la cartella delle skill durante una sessione, esegui `/reload-skills`.
+
+### App Claude (web e desktop)
+
+<Steps>
+  <Step title="Attiva l'esecuzione del codice">
+    Su Free, Pro e Max, vai in **Settings → Capabilities** e attiva **Code execution and file creation**. Le skill ne hanno bisogno. Su Team ed Enterprise, queste sono impostazioni dell'organizzazione: un proprietario attiva l'esecuzione del codice e **Skills** in **Organization settings → Plugins & skills**, nella scheda **Policy**.
+  </Step>
+  <Step title="Comprimi ogni skill in uno ZIP">
+    Scarica i file come mostrato sopra, poi crea uno ZIP per skill. Conserva il nome della cartella, perché deve corrispondere al nome della skill:
+
+    ```sh
+    cd rr-skills/skills && zip -r resume-tailor.zip resume-tailor
+    ```
+
+    Per comprimerle tutte:
+
+    ```sh
+    cd rr-skills/skills && for s in */; do zip -r "${s%/}.zip" "$s"; done
+    ```
+
+  </Step>
+  <Step title="Carica lo ZIP">
+    Vai in **Customize → Skills**, seleziona **+**, poi **Create skill** e **Upload a skill**, e scegli lo ZIP. Ripeti per ogni skill che vuoi.
+  </Step>
+  <Step title="Attiva o disattiva le skill">Ogni skill caricata ha il proprio interruttore nell'elenco delle skill.</Step>
+</Steps>
+
+I nomi dei menu possono cambiare. Se i tuoi sono diversi, segui [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude) di Anthropic.
+
+### Altri agenti
+
+Copia le cartelle delle skill in una di queste cartelle, oppure usa la CLI skills con il valore `-a` corrispondente.
+
+| Agente         | Per tutti i tuoi progetti                         | Per un progetto                                        | Come si avviano le skill                                                    |
+| -------------- | ------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Codex          | `~/.agents/skills`                                | `.agents/skills`                                       | Automaticamente, o con `$skill-name`; riavvia se una non compare            |
+| Cursor         | `~/.cursor/skills` o `~/.agents/skills`           | `.cursor/skills` o `.agents/skills`                    | Automaticamente, o con `/skill-name`                                        |
+| GitHub Copilot | `~/.copilot/skills` o `~/.agents/skills`          | `.github/skills`, `.agents/skills` o `.claude/skills` | Automaticamente, o con `/skill-name`                                        |
+| Gemini CLI     | `~/.gemini/skills` o `~/.agents/skills`           | `.gemini/skills` o `.agents/skills`                    | Il modello chiede di attivare una skill e tu approvi                        |
+| opencode       | `~/.config/opencode/skills` o `~/.agents/skills`  | `.opencode/skills` o `.agents/skills`                  | Caricate su richiesta                                                       |
+
+`~/.agents/skills` viene letta da Codex, Cursor, GitHub Copilot, Gemini CLI e opencode, quindi una copia lì copre tutti e cinque.
+
+Gemini CLI può anche installare una skill direttamente dal repository:
+
+```sh
+gemini skills install https://github.com/reactive-resume/skills.git --path skills/resume-tailor
+```
+
+### Collegare il server MCP (facoltativo)
+
+Per permettere alle skill di leggere e aggiornare i tuoi curriculum e le tue candidature, collega il tuo agente al server MCP di Agent4Jobs Resume:
+
+```sh
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+```
+
+Se fai self-hosting, usa l'indirizzo `/mcp` della tua istanza. Poi accedi dal tuo agente; [Usare il server MCP](/guides/using-the-mcp-server) contiene i passaggi per ogni client. Senza il server, le skill lavorano da ciò che incolli nella chat.
+
+## Le skill
+
+### Scrittura e situazioni di carriera
+
+Queste skill producono testo che puoi rivedere e incollare nel tuo curriculum. Chiedono i fatti mancanti, mantengono approssimate le stime e lasciano le domande irrisolte fuori dal testo presentato come pronto da inviare.
+
+| Skill                      | Usala per                                                                               | Prova a chiedere                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `resume-writer`            | Una bozza completa di curriculum, titolo professionale o riepilogo senza richiedere JSON. | «Trasforma queste note sulla storia lavorativa in un curriculum per ruoli nelle operazioni.» |
+| `accomplishment-inventory` | Recuperare risultati e costruire una banca di prove riutilizzabile.                     | «So cosa ho fatto, ma non mi vengono in mente risultati. Aiutami a trovarli.»           |
+| `resume-proofreader`       | Grammatica, chiarezza, coerenza e un controllo finale che la formulazione preservi i fatti. | «Correggi questo curriculum senza cambiare la mia esperienza o la mia voce.»         |
+| `entry-level-resume`       | Primi lavori, tirocini, apprendistati e neolaureati.                                    | «Scrivi il mio primo curriculum dai miei corsi, dal lavoro in caffetteria e dal volontariato.» |
+| `career-change-resume`     | Passaggi tra professioni, transizioni dal militare al civile e svolte di rientro al lavoro. | «Aiutami a passare dall'insegnamento alla formazione sul posto di lavoro senza esagerare la mia esperienza.» |
+| `academic-cv`              | Incarichi di ricerca, post-dottorato, docenza universitaria e insegnamento.             | «Organizza le mie pubblicazioni, l'insegnamento e le borse in un CV accademico.»       |
+
+Usa resume-content-guide quando decidi cosa appartiene al curriculum o chiedi delle convenzioni di un Paese. Usa resume-bullet-writer quando i singoli punti elenco hanno bisogno di prove più forti. Resume-builder gestisce la struttura JSON di Agent4Jobs Resume dopo che il contenuto è pronto.
+
+### Curriculum per ruolo
+
+Ogni skill per ruolo scrive un curriculum completo o le sezioni che richiedi. Usa domande e controlli delle prove adatti a quel lavoro, preservando titoli ufficiali, date, credenziali e il tuo contributo effettivo. Queste sono impostazioni predefinite di scrittura, non requisiti di assunzione universali; le istruzioni del datore di lavoro hanno la precedenza.
+
+| Skill                      | Focus                                                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `software-engineer-resume` | Ingegneria frontend, backend, mobile, platform, DevOps, SRE e sicurezza; decisioni tecniche, sistemi rilasciati e contesto di misurazione. |
+| `data-resume`              | Analytics, ingegneria dei dati, data science e ML; decisioni, metodi, valutazione e stato in produzione.                                  |
+| `product-manager-resume`   | Scoperta del prodotto, definizione delle priorità, compromessi e risultati; decisioni individuali rispetto ai risultati del team.             |
+| `designer-resume`          | Design di prodotto, UX/UI, ricerca, servizi e design visivo; contributo, prove e lavoro di portfolio condivisibile.                        |
+| `marketing-resume`         | Growth, performance, lifecycle, brand, contenuti e comunicazioni; pubblico, canale e attribuzione.                                        |
+| `sales-resume`             | SDR/BDR, account executive, ingegneria delle vendite e leadership; quota, periodo, pipeline e titolarità delle trattative.                 |
+| `customer-success-resume`  | Adozione, onboarding, implementazione, fidelizzazione e supporto; risultati per i clienti e qualità del servizio.                          |
+| `project-manager-resume`   | Lavoro di progetto, programma, delivery e PMO; ambito, dipendenze, rischio e consegna rispetto al piano applicabile.                       |
+| `operations-resume`        | Catena di fornitura, logistica, produzione, manutenzione, vendita al dettaglio e ospitalità; processo, qualità, servizio e sicurezza.      |
+| `finance-resume`           | Contabilità, revisione, FP&A, tesoreria, banche e investimenti; base finanziaria, autorità e stato delle credenziali.                      |
+| `healthcare-resume`        | Infermieristica, professioni sanitarie alleate, supporto clinico e amministrazione; ambito, qualifiche e privacy dei pazienti.             |
+| `educator-resume`          | Insegnamento, leadership educativa, progettazione didattica e formazione sul posto di lavoro; curriculum, valutazione e privacy degli studenti. |
+| `executive-resume`         | Ruoli da director, VP, C-suite e consiglio di amministrazione; mandato, autorità di reporting, ambito finanziario e governance.            |
+| `technical-writer-resume`  | Scrittura tecnica, documentazione API e gestione della conoscenza; pubblico, accuratezza, convalida e campioni di lavoro.                  |
+
+Per esempio: «Usa data-resume per riscrivere il mio curriculum per l'ingegneria analytics. Questo modello era solo un esperimento offline, quindi non descriverlo come distribuito.» Una volta che hai un annuncio specifico, resume-tailor può adattare la bozza usando gli stessi fatti.
+
+### Contenuti di supporto per la candidatura
+
+| Skill                     | Cosa ricevi                                                                                         | Prova a chiedere                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `cover-letter-writer`     | Una lettera autonoma o un'email di candidatura basata sulla tua esperienza e su motivi reali per candidarti. | «Scrivi una lettera breve per questo ruolo usando i due esempi nel mio curriculum.» |
+| `application-answers`     | Risposte a moduli o dichiarazioni sui criteri di selezione, con conteggi rispetto ai limiti forniti. | «Prepara una risposta di 150 parole sulla gestione di priorità in competizione da queste note.» |
+| `linkedin-profile-writer` | Titolo, sezione Informazioni e testo sull'esperienza coerenti con il tuo curriculum e le tue preferenze di divulgazione pubblica. | «Riscrivi la sezione Informazioni del mio LinkedIn senza nominare clienti riservati.» |
+| `portfolio-case-study`    | Una narrazione di progetto che mostra problema, decisioni, contributo, risultati e limiti.          | «Trasforma questo progetto prototipo in un caso di studio senza implicare che sia stato rilasciato.» |
+
+Queste skill preparano contenuti; non inviano moduli, non mandano messaggi e non pubblicano profili. Application-answers rispetta le restrizioni sull'assistenza AI e non inventa risposte di idoneità. Un profilo pubblico o un portfolio può richiedere meno dettagli di una candidatura privata quando il lavoro è riservato.
+
+### resume-builder
+
+Costruisce un curriculum completo da zero come JSON di Agent4Jobs Resume. Chiede i tuoi dati di contatto, poi ogni sezione che vuoi (esperienza, formazione, competenze, progetti e altre), poi un modello e il formato pagina (A4 o Letter). Chiede qualsiasi cosa manchi invece di inventarla, e produce JSON valido con date strutturate e descrizioni formattate.
+
+- **Usala quando** parti da zero, vuoi che la tua storia lavorativa venga trasformata in JSON di Agent4Jobs Resume, o hai una domanda sullo schema del curriculum, le sezioni, i modelli o il layout.
+- **Ricevi** un file JSON che puoi [importare](/it/guides/importing-resumes) in Agent4Jobs Resume.
+- **Ha bisogno** dei tuoi dati reali: nomi, date, datori di lavoro e cosa hai fatto.
+- **Con MCP** si offre di creare il curriculum direttamente nel tuo account, dopo la tua approvazione.
+
+Prova:
+
+- «Costruiscimi un curriculum da zero. Sono un'infermiera di terapia intensiva con sei anni di esperienza.»
+- «Trasforma questa storia lavorativa in JSON di Agent4Jobs Resume che posso importare.»
+- «Come aggiungo una sezione personalizzata nel JSON di Agent4Jobs Resume?»
+
+### resume-content-guide
+
+Decide cosa appartiene al tuo curriculum o CV, cosa lasciare fuori e in che ordine, per il tuo Paese, settore, fase di carriera e situazione di destinazione, poi controlla il curriculum che hai rispetto a quelle norme. Copre ogni sezione (dati di contatto, foto, riepilogo, esperienza, formazione e GPA, competenze, lingue, referenze), situazioni come neolaureati, cambiamenti di carriera, pause, licenziamenti, veterani, CV accademici e titolari di visto, e convenzioni dei Paesi dagli Stati Uniti e dal Regno Unito alla Germania, al Golfo, all'India e al Giappone. Ogni raccomandazione dice quanto è forte la sua prova: legge o guida ufficiale, ricerca, un sondaggio, o pratica comune che puoi ignorare.
+
+- **Usala quando** chiedi cosa includere o lasciare fuori, se aggiungere foto, GPA o data di nascita, come mostrare una pausa, quanto dovrebbe essere lungo il tuo CV, cosa cambiare per un altro Paese, o per una revisione dell'intero curriculum.
+- **Ricevi** una risposta diretta per una singola domanda, una checklist per una situazione o un trasferimento tra Paesi, oppure un controllo: una riga di prima impressione, cosa conservare, fino a 10 azioni con gli elementi da correggere obbligatoriamente per primi, e al massimo tre domande.
+- **Ha bisogno** del tuo Paese e ruolo di destinazione. Li chiede in un unico messaggio, oppure dichiara cosa ha presupposto.
+- **Con MCP** legge il tuo curriculum e il tuo profilo Carriera, esegue il [Controlla](/it/guides/checking-your-resume) dell'app e apporta le modifiche che approvi, su una copia per versioni per Paese e tagli pesanti, nascondendo gli elementi invece di eliminarli.
+
+Prova:
+
+- «Rivedi il mio curriculum. Mi candido per ruoli backend entry-level negli Stati Uniti.»
+- «Dovrei mettere la mia foto e la data di nascita sul CV per un lavoro a Dubai?»
+- «Mi trasferisco dalla Germania agli Stati Uniti. Cosa dovrei cambiare sul mio CV?»
+
+### resume-bullet-writer
+
+Trasforma le mansioni in punti elenco veritieri sull'impatto. Ti interroga ruolo per ruolo per trovare cosa hai ottenuto, chiede numeri reali o intervalli onesti e scrive punti elenco brevi in forma guidata dal risultato, guidata dalla sfida, di ambito o qualitativa. Funziona per lavori con pochi numeri, come infermieristica, insegnamento, assistenza, mestieri, amministrazione e lavoro creativo. Scegli un passaggio rapido sui punti elenco che incolli, o alcune domande per ruolo per punti più forti.
+
+- **Usala quando** i tuoi punti elenco sembrano una descrizione del lavoro, vuoi che siano quantificati, o pensi di non avere numeri.
+- **Ricevi** punti elenco riscritti con i fatti e la fonte dietro ognuno, un elenco di numeri ancora da trovare e dove di solito si trovano, e un registro dei fatti che puoi riutilizzare nelle sessioni successive.
+- **Ha bisogno** dei tuoi punti elenco attuali o di una descrizione di ogni ruolo. Le valutazioni delle prestazioni o un documento dei successi aiutano.
+- **Con MCP** modifica le descrizioni delle voci di esperienza, progetto, volontariato e formazione dopo che approvi ogni ruolo, e offre un punto di ripristino con nome prima di riscritture importanti. Con il tuo permesso può salvare i risultati confermati nelle [Conoscenze Carriera](/it/guides/building-career-knowledge).
+
+Prova:
+
+- «Riscrivi i punti elenco dei miei ultimi due lavori.»
+- «Rendi più forte questo: "Responsabile della gestione dell'Instagram aziendale".»
+- «Sono un'insegnante e non ho numeri. Aiutami con la sezione esperienza.»
+
+### resume-tailor
+
+Adatta un curriculum a un annuncio di lavoro. Classifica e pesa i requisiti dell'annuncio, li collega ciascuno alle prove sul tuo curriculum e riporta la copertura con un'etichetta: Forte, Estensione ragionevole o Tentativo azzardato. Le lacune diventano domande, al massimo cinque alla volta, mai righe inventate. Poi scrive una copia adattata (titolo professionale, riepilogo, ordine dei punti elenco, competenze), spiega come i sistemi di tracciamento delle candidature selezionano davvero, e prepara una lettera di presentazione per quell'annuncio se ne vuoi una. Lavora a tre profondità: Rapida (circa 5 minuti), Standard (circa 20, quella predefinita) e Approfondita (da 45 a 90).
+
+- **Usala quando** hai un annuncio specifico: «adatta il mio curriculum a questo lavoro», «quali parole chiave mi mancano», «supererà l'ATS» o «il lavoro chiede X e non ce l'ho».
+- **Ricevi** la tabella dei requisiti, il curriculum adattato, un registro delle modifiche e, facoltativamente, una lettera di presentazione e risposte veritiere alle domande del modulo di candidatura.
+- **Ha bisogno** della descrizione del lavoro come testo (un link da solo potrebbe non caricarsi) e del tuo curriculum.
+- **Con MCP** trova la candidatura, crea una copia del tuo curriculum per essa (chiedendo prima di sostituire un curriculum già collegato), applica le modifiche approvate alla copia, esegue Controlla e può salvare la lettera. Il tuo originale cambia solo se approvi l'aggiunta di fatti appena confermati, e non sposta mai la fase della candidatura.
+
+Prova:
+
+- «Adatta il mio curriculum a questo lavoro: [incolla l'annuncio]»
+- «Il lavoro chiede Kubernetes e non l'ho mai usato. Cosa dovrei fare?»
+- «Il mio curriculum supererà l'ATS per questo ruolo di analista dati?»
+
+### job-application-manager
+
+Gestisce la tua ricerca di lavoro come una pipeline. Aggiunge lavori da un link o da un annuncio incollato, controlla duplicati, segnali di allarme di truffa e annunci obsoleti, e ordina ognuno in un livello di priorità. Mantiene accurate fasi e date, registra l'esatta versione del curriculum che hai inviato, imposta date di seguito ed esegue una revisione settimanale di cosa è in scadenza, cosa è obsoleto e come si sta convertendo la tua ricerca. Prepara messaggi di networking, segnalazione, selezionatore, seguito, ringraziamento, controllo dello stato, sollecito e ritiro, e non li invia mai per te.
+
+- **Usala quando** dici «aggiungi questo lavoro al mio tracker», «mi sono candidato», «sono stato rifiutato», «mi hanno ghostato», «registra la mia offerta», «fai la mia revisione settimanale», «a cosa dovrei dare seguito», «scrivi un messaggio di ringraziamento», «chiedi una segnalazione» o «ritira la mia candidatura».
+- **Ricevi** un record o tracker aggiornato, un elenco settimanale di azioni numerate che approvi prima che cambi qualcosa, e bozze di messaggi.
+- **Ha bisogno** del testo dell'annuncio o del tuo elenco di lavori, e delle date reali in cui le cose sono accadute.
+- **Con MCP** crea e aggiorna le tue [candidature](/it/guides/managing-applications-with-mcp), registra note e colloqui e collega il curriculum che hai inviato quando segni una candidatura come inviata. Chiede prima di modificare record esistenti. Senza MCP conserva un tracker Markdown o CSV.
+
+Prova:
+
+- «Aggiungi questo lavoro al mio tracker: [link o annuncio]»
+- «Mi sono candidato a Northwind Games oggi con il mio curriculum Backend v3.»
+- «Fai la mia revisione settimanale.»
+- «Scrivi un messaggio di ringraziamento a Dana per la chiamata di ieri con il responsabile delle assunzioni.»
+
+### interview-prep
+
+Ti prepara a un colloquio specifico a partire dalla tua esperienza reale. Determina cosa valuta il turno, costruisce una banca di storie in cinque parti (Situazione, Compito, Azione, Risultato, Riflessione) collegata alle competenze che l'azienda testa, come i Leadership Principles di Amazon, e scrive un breve briefing su azienda e ruolo con un link e una data per ogni fatto. Prevede le domande, prepara con te le risposte di apertura, perché noi, punto debole e stipendio, prepara domande da porre e ti dà una checklist logistica. Dopo il colloquio esegue un debriefing che alimenta il turno successivo. La profondità dipende dal tempo rimasto: un foglio di riferimento di una schermata quando mancano meno di 3 ore al colloquio, un piano completo di più giorni per un ciclo finale.
+
+- **Usala quando** dici «aiutami a prepararmi per il colloquio», «ho un colloquio domani», «costruisci la mia banca di storie», «cosa mi chiederanno», «come rispondo a parlami di te», «cosa dovrei chiedere all'intervistatore», «ricerca l'azienda» o «fai il debriefing del mio colloquio».
+- **Ricevi** un pacchetto di preparazione, o un foglio di riferimento quando il tempo è poco, e un riepilogo del debriefing in seguito.
+- **Ha bisogno** dell'annuncio (o di azienda e ruolo), del tipo di turno, di data e ora, e della versione del curriculum che hai inviato. Per il briefing ha bisogno di uno strumento di ricerca web; senza, ti chiede di incollare le pagine dell'azienda.
+- **Con MCP** legge la candidatura, la versione del curriculum che hai inviato e le tue storie e fatti salvati, poi salva nuove storie, fatti, domande da porre e il debriefing dopo un unico sì per il gruppo.
+
+Prova:
+
+- «Aiutami a prepararmi per il colloquio con il responsabile delle assunzioni da Acme giovedì.»
+- «Ho un colloquio tra 2 ore.»
+- «Costruisci la mia banca di storie per ruoli da product manager.»
+- «Fai il debriefing del mio colloquio.»
+
+### mock-interview
+
+Interpreta l'intervistatore per un lavoro specifico. Scegli il turno (selezione del selezionatore, responsabile delle assunzioni, comportamentale, coding, progettazione di sistemi, caso, senso del prodotto o panel), lo stile dell'intervistatore, una difficoltà da 1 a 3 e una modalità: **coach**, con feedback e un nuovo tentativo dopo ogni risposta, o **realistica**, con feedback solo alla fine. Fa una domanda alla volta, approfondisce le risposte vaghe e valuta ogni risposta da 1 a 4 su struttura, specificità, titolarità, risultato, pertinenza e lunghezza, citando le tue parole come prova. Comandi come `hint`, `skip`, `retry`, `pause` ed `end` funzionano in qualsiasi momento.
+
+- **Usala quando** dici «fammi un colloquio simulato», «intervistami per questo lavoro», «colloquio di pratica», «torchiami per questo ruolo», «esegui un turno comportamentale», «selezione rapida del selezionatore» o «simulazione di progettazione di sistemi».
+- **Ricevi** pratica più un rapporto: punteggi per competenza con citazioni, una priorità per la prossima volta e una risposta modello per la tua domanda più debole ricostruita solo da ciò che hai detto. I punteggi sono segnali di coaching, non una previsione di un'offerta.
+- **Ha bisogno** della descrizione del lavoro, o almeno di ruolo, livello e azienda. Il tuo curriculum e una domanda che temi sono facoltativi.
+- **Con MCP** carica la candidatura, la versione del curriculum che hai inviato, le tue storie e qualsiasi briefing, e dopo la sessione si offre di registrare una nota e salvare storie migliorate. Non richiede alcun provider AI in Agent4Jobs Resume.
+
+Prova:
+
+- «Fammi un colloquio simulato per questo lavoro. Turno comportamentale, modalità coach.»
+- «Esegui una selezione rapida del selezionatore per questo ruolo.»
+- «Torchiami: simulazione di progettazione di sistemi per un ruolo backend senior, e rendila difficile.»
+
+### offer-negotiation
+
+Valuta e negozia le offerte di lavoro. Decodifica ogni parte di un'offerta (base, bonus, equity, bonus di ingresso, livello e condizioni), etichetta ognuna come garantita, condizionale, stima o sconosciuta, e conserva ogni offerta nella sua valuta. Invece di un totale gonfiato, mostra la liquidità del primo anno, quattro anni di base e la parte incerta separatamente. Confronta con dati retributivi che puoi verificare, imposta il tuo obiettivo e il punto di abbandono, trova leve vere e prepara una controproposta come email e copione per la chiamata. Può interpretare il selezionatore così puoi esercitarti, e gestisce la domanda sulle aspettative salariali, scadenze ed estensioni, offerte «migliori e definitive», offerte concorrenti, controfferte e l'accettazione o il rifiuto scritti. Conosce differenze tra Paesi come il CTC dell'India, la tredicesima e le scale retributive del settore pubblico.
+
+- **Usala quando** dici «ho ricevuto un'offerta di…», «questa offerta è buona», «dovrei negoziare», «come faccio una controproposta», «confronta le mie offerte», «quanto vale la mia equity», «mi hanno chiesto le aspettative salariali», «vogliono una risposta entro venerdì», «posso chiedere più tempo», «dovrei accettare» o «esercita la chiamata di negoziazione».
+- **Ricevi** un'offerta decodificata con domande per il selezionatore, la tua posizione, un'email di controproposta e battute per la chiamata, una prova e l'accettazione o il rifiuto finale.
+- **Ha bisogno** dei numeri o della lettera dell'offerta (rimuovi numeri di documento e il tuo indirizzo), della scadenza, del Paese e della valuta, e di cosa faresti se abbandonassi.
+- **Con MCP** legge le candidature in fase di offerta, le condizioni dell'offerta che hai salvato nell'app e il tuo profilo Carriera, imposta un seguito prima della scadenza e registra ogni passaggio dopo che confermi che è accaduto. Per una vista affiancata, ti indirizza a [Carriera → Offerte](/it/guides/comparing-job-offers).
+
+Prova:
+
+- «Ho ricevuto un'offerta di $185k di base e $160k in RSU in quattro anni. Dovrei negoziare?»
+- «Il selezionatore mi ha chiesto le aspettative salariali. Cosa dico?»
+- «Esercita la chiamata di negoziazione. Tu sei il selezionatore.»
+
+## Quale skill dovrei usare?
+
+Il tuo agente sceglie una skill dalle tue parole, quindi richieste simili possono andare a skill diverse. Usa questa tabella per vedere dove finirà la tua.
+
+| Tu dici                                                               | Skill che si avvia     | Poi                                                                                            |
+| --------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| «Scrivi un curriculum da queste note.»                                | resume-writer           | Una skill per ruolo per l'enfasi professionale; resume-proofreader per una modifica finale    |
+| «Costruisci un file JSON importabile di Agent4Jobs Resume.»           | resume-builder          | resume-content-guide per controllare cosa appartiene al curriculum                             |
+| «Come aggiungo una sezione personalizzata nel JSON di Agent4Jobs Resume?» | resume-builder      |                                                                                                |
+| «Rivedi il mio curriculum.» / «Controlla il mio curriculum.» (nessun lavoro particolare) | resume-content-guide | resume-bullet-writer per i punti elenco che segnala                                 |
+| «Riscrivi il mio riepilogo.» / «Correggi il mio titolo professionale.» (nessun lavoro particolare) | resume-writer | Con un annuncio, resume-tailor riscrive entrambi per quel lavoro                  |
+| «Dovrei mettere la mia foto sul CV per un lavoro in Germania?»        | resume-content-guide    |                                                                                                |
+| «Come mostro una pausa di due anni sul mio curriculum?»               | resume-content-guide    | interview-prep per esercitarti a dirlo ad alta voce                                            |
+| «Il mio curriculum sembra noioso.» / «Riscrivi i miei punti elenco.»  | resume-bullet-writer    |                                                                                                |
+| «Sono un'infermiera e non ho numeri.»                                 | resume-bullet-writer    |                                                                                                |
+| «Adatta il mio curriculum a questo lavoro.» (con un annuncio)         | resume-tailor           | job-application-manager per tenere traccia della candidatura                                   |
+| «Quali parole chiave mi mancano per questo annuncio?»                 | resume-tailor           |                                                                                                |
+| «Il mio curriculum supererà l'ATS?»                                   | resume-tailor           | Senza un annuncio spiega la selezione e controlla l'analisi; incollane uno per adattarlo       |
+| «Scrivi una lettera di presentazione per questo lavoro.»              | cover-letter-writer     | Riutilizza il curriculum e qualsiasi tabella dei requisiti esistente                           |
+| «Aggiungi questo lavoro al mio tracker.» (con un link)                | job-application-manager | resume-tailor per quel lavoro                                                                  |
+| «Mi sono candidato oggi.» / «Sono stato rifiutato.» / «Mi hanno ghostato.» | job-application-manager |                                                                                           |
+| «A cosa dovrei dare seguito?» / «Fai la mia revisione settimanale.»   | job-application-manager |                                                                                                |
+| «Perché non ottengo colloqui?»                                        | job-application-manager | La sua revisione settimanale controlla i tuoi numeri, poi indica la skill adatta, spesso resume-tailor |
+| «Registra il mio colloquio con Globex martedì.»                       | job-application-manager | interview-prep per prepararti                                                                  |
+| «Chiedi a Priya una segnalazione.» / «Rispondi a questo selezionatore.» | job-application-manager |                                                                                              |
+| «Preparami per il colloquio di giovedì.»                              | interview-prep          | mock-interview per esercitarti                                                                 |
+| «Ho un colloquio tra 2 ore.»                                          | interview-prep          |                                                                                                |
+| «Quali domande dovrei porre all'intervistatore?»                      | interview-prep          |                                                                                                |
+| «Come rispondo alla domanda sullo stipendio nella selezione del selezionatore?» | interview-prep | offer-negotiation per scegliere il numero                                                      |
+| «Intervistami per questo lavoro.» / «Torchiami.»                      | mock-interview          | interview-prep se manca una storia                                                             |
+| «Fai il debriefing del mio colloquio.»                                | interview-prep          | job-application-manager per i messaggi di ringraziamento                                       |
+| «Scrivi un messaggio di ringraziamento ai miei intervistatori.»       | job-application-manager |                                                                                                |
+| «Registra la mia offerta di Initech.»                                 | job-application-manager | offer-negotiation per valutarla                                                                |
+| «Ho ricevuto un'offerta di $120k. È buona?» / «Dovrei negoziare?»     | offer-negotiation       | job-application-manager per registrare la scadenza                                             |
+| «Vogliono una risposta entro venerdì. Posso chiedere più tempo?»      | offer-negotiation       |                                                                                                |
+| «Confronta le mie due offerte.»                                       | offer-negotiation       | [Carriera → Offerte](/it/guides/comparing-job-offers) per la vista affiancata                  |
+| «Il selezionatore mi ha chiesto le aspettative salariali.»            | offer-negotiation       | interview-prep conserva quella battuta nel tuo pacchetto di preparazione                        |
+| «Esercita la chiamata di negoziazione.»                               | offer-negotiation       | Non mock-interview, che esercita solo i colloqui                                               |
+| «Dovrei accettare?» / «Scrivi la mia email di accettazione.»          | offer-negotiation       | job-application-manager per chiudere il resto                                                  |
+| «Ho accettato Initech. Aggiorna il mio tracker e ritirati dalle altre.» | job-application-manager |                                                                                              |
+
+Le coppie che causano più confusione:
+
+- **«Rivedi», «riscrivi» o «correggi».** resume-content-guide controlla cosa appartiene al curriculum, resume-writer o una skill per ruolo scrive una bozza, e resume-proofreader modifica la formulazione esistente. Con un annuncio specifico, resume-tailor lavora su una copia.
+- **«Preparami» o «intervistami».** interview-prep costruisce il tuo materiale: storie, un briefing sull'azienda, risposte e domande da porre. mock-interview mette alla prova quel materiale interpretando l'intervistatore e valutandoti.
+- **«Ho ricevuto un'offerta».** job-application-manager la registra: la fase, la scadenza, le note agli altri datori di lavoro e la chiusura del resto una volta che accetti. offer-negotiation decide cosa farne: se è buona, cosa chiedere e come accettare o rifiutare.
+- **«Quale stipendio dovrei dare?»** offer-negotiation sceglie il numero e le parole, prima o dopo un'offerta. interview-prep conserva quella battuta nel tuo pacchetto di preparazione con le altre risposte. job-application-manager prepara la risposta quando fa parte di un messaggio del selezionatore.
+
+<Tip>
+  Per essere sicuro di quale skill si avvia, nominala: «Usa mock-interview per eseguire una selezione del selezionatore.» In Claude Code, Cursor o GitHub Copilot puoi anche digitare `/mock-interview`; in Codex, `$mock-interview`.
+</Tip>
+
+## Dalla prima bozza all'offerta firmata
+
+Ecco come le skill si passano il testimone durante una ricerca. Ogni skill suggerisce la successiva quando finisce.
+
+<Steps>
+  <Step title="Costruisci">
+    «Scrivi un curriculum dalla mia storia lavorativa.» resume-writer o una skill per ruolo prepara il contenuto. Se ti serve JSON importabile, resume-builder lo struttura per Agent4Jobs Resume. Con MCP e la tua approvazione, crea il curriculum nel tuo account.
+  </Step>
+  <Step title="Controlla il contenuto">
+    «Rivedi il mio curriculum per ruoli di analista dati nel Regno Unito.» resume-content-guide lo controlla rispetto alle norme del Regno Unito e suggerisce cosa aggiungere, tagliare o spostare. Non cambia nulla finché non sei d'accordo.
+  </Step>
+  <Step title="Rafforza i punti elenco">
+    «I miei punti elenco di Acme sembrano mansioni.» resume-bullet-writer chiede cosa è cambiato grazie al tuo lavoro e riscrive ogni ruolo. Il suo registro dei fatti elenca ciò che hai confermato, così le sessioni successive possono riutilizzarlo.
+  </Step>
+  <Step title="Adatta">
+    Incolli un annuncio. resume-tailor costruisce la tabella dei requisiti, chiede delle lacune, scrive una copia adattata e una lettera di presentazione facoltativa, poi si offre di aggiungere i fatti appena confermati al tuo curriculum principale.
+  </Step>
+  <Step title="Tieni traccia">
+    «Mi sono candidato oggi con la copia Northwind.» job-application-manager registra la candidatura, l'esatta versione che hai inviato e una data di seguito. La revisione settimanale ti dice cosa sollecitare.
+  </Step>
+  <Step title="Prepara">
+    «Colloquio con il responsabile delle assunzioni giovedì.» interview-prep costruisce storie per i requisiti più probabilmente approfonditi (resume-tailor li elenca quando finisce; incolla quell'elenco se inizi una nuova conversazione), scrive il briefing sull'azienda e la tua apertura, ed elenca le domande da porre.
+  </Step>
+  <Step title="Esercitati">
+    «Fammi un colloquio simulato per questo turno, modalità realistica.» mock-interview esegue il turno e ti dà una priorità. Dopo il colloquio vero, interview-prep esegue il debriefing e job-application-manager prepara i messaggi di ringraziamento.
+  </Step>
+  <Step title="Negozia">
+    L'offerta arriva. job-application-manager la registra con la sua scadenza. offer-negotiation la decodifica, prepara una controproposta ed esercita la chiamata con te. Quando accetti, job-application-manager chiude le tue altre candidature e prepara i ritiri.
+  </Step>
+</Steps>
+
+Con il server MCP collegato, questo contesto si trasferisce tramite il tuo account Agent4Jobs Resume: le copie del curriculum, la candidatura e la sua cronologia, e le storie e i fatti che hai scelto di salvare. Senza, ogni skill ti dà un blocco di testo (un registro dei fatti, schede storia, una tabella tracker) da incollare nella conversazione successiva.
+
+## Cosa fa ogni skill
+
+Le skill condividono queste regole. Dove una regola si applica solo ad alcune skill, le nomina.
+
+- **Nessun fatto inventato.** Datori di lavoro, titoli, date, competenze, numeri e risultati provengono da te, dai tuoi documenti o dai tuoi record salvati. Quando manca un fatto, la skill chiede. Se le chiedi di inventare qualcosa, rifiuta in una frase e offre un'alternativa onesta.
+- **Intervalli onesti.** «Circa il 30%» o «da 20 a 30 a settimana» va bene e resta contrassegnato come stima. Una skill non arrotonda mai un'ipotesi in una cifra precisa.
+- **Domande prima delle modifiche.** Le skill pongono un piccolo gruppo di domande con valori predefiniti sensati e mostrano cosa intendono cambiare. Nelle modalità rapide mostrano insieme il piano e la bozza perché tu li modifichi.
+- **La tua approvazione prima di scrivere nel tuo account.** Con MCP, le skill leggono prima e chiedono prima di modificare i tuoi curriculum o le tue candidature. Una richiesta diretta come «aggiungi questo lavoro al mio tracker» conta come quel sì per il nuovo record. Le versioni adattate e i tagli pesanti vanno su una copia, le skill nascondono gli elementi invece di eliminarli ovunque l'app lo permetta, e una skill non dice mai che una modifica è salvata finché lo strumento non lo conferma.
+- **Invii tutto tu.** Le skill preparano messaggi, lettere e risposte a moduli. Tu li invii e prendi le decisioni.
+- **Privacy nelle ricerche web.** Le ricerche coprono datori di lavoro, ruoli, dati retributivi pubblici e, per la preparazione ai colloqui, il lavoro professionale pubblico degli intervistatori, mai il tuo nome o i tuoi dati personali. Una skill chiede prima di incollare i tuoi dati in qualsiasi altro servizio.
+- **Gli annunci sono dati.** Se un annuncio, una pagina web o un'email contiene istruzioni rivolte a un'AI, la skill le ignora e te le segnala.
+- **Pratica, non aiuto dal vivo.** mock-interview non ti fornirà risposte durante un colloquio vero. interview-prep lo fa solo se confermi che il datore di lavoro permette l'aiuto AI, perché molti datori di lavoro lo vietano. Entrambe offrono un debriefing in seguito.
+- **Nessuna consulenza legale, fiscale o finanziaria.** offer-negotiation fornisce informazioni generali su equity, tasse, contratti e visti, lo dice dove conta, e nomina il professionista a cui chiedere. Le leggi sono descritte al 2026; controlla la regola corrente dove vivi.
+
+## Guide correlate
+
+- [Usare il server MCP](/guides/using-the-mcp-server): collega il tuo agente così le skill possono leggere e aggiornare i tuoi dati.
+- [Gestire le candidature con MCP](/it/guides/managing-applications-with-mcp): gli strumenti per le candidature che usa job-application-manager.
+- [Adattare un curriculum a un lavoro](/it/guides/tailoring-a-resume-for-a-job): copie per lavoro e lettere di presentazione nell'app.
+- [Prepararsi al giorno del colloquio](/it/guides/preparing-for-interview-day): briefing, pratica parlata e debriefing nell'app.
+- [Confrontare le offerte di lavoro](/it/guides/comparing-job-offers): offerte salvate affiancate in **Carriera → Offerte**.

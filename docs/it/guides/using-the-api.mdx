@@ -1,0 +1,317 @@
+---
+title: "Usare l'API"
+description: "Crea una chiave API Agent4Jobs Resume, invia richieste REST autenticate per leggere e modificare i tuoi curriculum e revoca le chiavi che non ti servono più."
+---
+
+L'API REST di Agent4Jobs Resume permette ai tuoi script, alle tue estensioni e alle tue automazioni di leggere e modificare i tuoi documenti e le tue candidature di lavoro. Ti autentichi con una chiave API che crei in Impostazioni. Questa guida ti accompagna nella creazione di una chiave, nella prima richiesta e nella revoca della chiave quando hai finito.
+
+## Prima di iniziare
+
+- Ti serve un account Agent4Jobs Resume. Gli esempi usano l'istanza ospitata su `https://agent4jobs.vercel.app`. Se fai self-hosting, sostituiscila con il tuo indirizzo.
+- Una chiave API agisce come te, con l'accesso che scegli quando la crei. Una chiave **Accesso in sola lettura** può leggere tutto il tuo account; una chiave **Leggi, scrivi e cancella** può anche modificarlo ed eliminarlo. Chiunque abbia una chiave può usarla, quindi trattala come una password.
+
+## Creare una chiave API
+
+<Steps>
+  <Step title="Apri le impostazioni Sviluppatore">
+    Seleziona il tuo nome in fondo alla barra laterale per aprire **Impostazioni**, poi apri **Sviluppatore**. Puoi anche premere <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> su Windows e Linux) e digitare "Chiavi API".
+  </Step>
+  <Step title="Avvia una nuova chiave">
+    Nella sezione **Chiavi API**, seleziona **Nuova chiave**.
+  </Step>
+  <Step title="Dai un nome alla chiave, scegli accesso e scadenza">
+    In **A cosa serve?**, inserisci un nome che ti ricordi dove viene usata la chiave, ad esempio "Script di sincronizzazione curriculum". In **Accesso**, scegli **Accesso in sola lettura** a meno che lo strumento debba modificare i tuoi documenti; **Leggi, scrivi e cancella** gli permette anche di modificarli ed eliminarli. In **Scade**, scegli **30 giorni**, **90 giorni** o **Mai**, poi seleziona **Crea chiave**. Se hai effettuato l'accesso più di un giorno fa, ti viene chiesto prima di accedere di nuovo.
+
+    <Frame caption="Scegli accesso e scadenza di una chiave">
+      <img src="/images/guides/using-the-api/new-api-key-dialog.webp" alt="Finestra Nuova chiave API con A cosa serve, Accesso in sola lettura oppure Leggi, scrivi e cancella e opzioni di scadenza" />
+    </Frame>
+
+  </Step>
+  <Step title="Copia la chiave">
+    Seleziona **Copia**, conserva la chiave in un posto sicuro (un gestore di password o l'archivio dei segreti del tuo deployment), poi seleziona **Fatto**. Le nuove chiavi iniziano con `rr_`, così gli scanner di segreti possono individuare una chiave che finisce in un repository. Invia la chiave nell'header `x-api-key`. Per un client MCP, **Copia la configurazione MCP** copia una voce server pronta da incollare, con l'indirizzo di questa istanza e la chiave nel suo header.
+
+    <Frame caption="Copia una nuova chiave una sola volta; valore di esempio nascosto">
+      <img src="/images/guides/using-the-api/api-key-shown-once.webp" alt="Finestra Nuova chiave API con il valore monouso della chiave nascosto per l'esempio, Copia, un promemoria di inviarla nell'header x-api-key, Copia la configurazione MCP e Fatto" />
+    </Frame>
+
+    <Warning>
+      Agent4Jobs Resume mostra la chiave una sola volta. Se la perdi, revocala e creane una nuova.
+    </Warning>
+
+  </Step>
+</Steps>
+
+Le tue chiavi sono elencate nella tabella **Chiavi API** con il loro accesso (**Accesso in sola lettura** o **Accesso completo**), la data di creazione di ciascuna, la data dell'ultimo utilizzo e quando scade. L'app mobile mostra gli stessi dettagli in **Impostazioni → Account → Chiavi API**. Le chiavi scadute scompaiono dall'elenco e smettono di funzionare.
+
+<Frame caption="Le chiavi API si trovano in Sviluppatore">
+  <img
+    src="/images/guides/using-the-api/api-keys-section.webp"
+    alt="Chiavi API nelle impostazioni Sviluppatore con due chiavi immaginarie e il loro accesso e scadenza"
+  />
+</Frame>
+
+## Impostazioni di condivisione pubblica
+
+I controlli di condivisione appartengono ai metadati del curriculum, fuori dall'oggetto `data` del curriculum:
+
+| Campo                 | Significato                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPublic`            | Pubblica o annulla la pubblicazione della pagina web. Pubblicare una pagina che non era pubblica rende il curriculum principale quando l'account non ha un curriculum principale e la richiesta non imposta `isPrimary`. |
+| `showDownloadButtons` | Permette ai visitatori di scaricare il PDF pubblico. Il proprietario conserva l'accesso al download.                                                                                                          |
+| `allowWordDownload`   | Permette ai visitatori di scaricare il file Word pubblico. Il valore predefinito è `false`.                                                                                                                |
+| `showInSearchEngines` | Include un curriculum pubblicato e non protetto da password nell'indicizzazione dei motori di ricerca. Il valore predefinito è `false`.                                                                                            |
+| `hideContactDetails`  | Oscura i campi di contatto dedicati nelle rappresentazioni pubbliche. Il valore predefinito è `false`.                                                                                                    |
+| `isPrimary`           | Seleziona il curriculum dell'account per `/<username>` e il suo dominio verificato. Solo un curriculum pubblicato può diventare principale.                                                                   |
+
+I valori `slug` nuovi o modificati devono essere di 1–64 caratteri: lettere latine a–z e numeri separati da trattini singoli.
+Un valore non valido restituisce `INVALID_SLUG` (HTTP 400). Letture e aggiornamenti che conservano uno slug legacy invariato restano
+supportati. Le rinomine conservano un vecchio indirizzo per 30 giorni.
+
+Uno slug generato alla creazione dopo questa modifica segue il nome del curriculum finché il curriculum non è mai stato pubblicato: una
+rinomina o il nuovo titolo di un curriculum vuoto lo sposta, senza reindirizzamento, poiché nessuno lo ha ricevuto. Pubblicare il curriculum
+o impostare `slug` mantiene lo slug da quel momento in poi. Gli slug generati saltano gli indirizzi da cui il vecchio indirizzo di un altro curriculum reindirizza ancora.
+Un titolo o un nome senza caratteri scrivibili (ad esempio testo solo CJK o solo emoji) conserva l'indirizzo
+neutro `resume`, oppure il prossimo `resume-N` libero.
+
+Gli slug generati prima di questa modifica non seguono mai il nome. Rinominare un curriculum simile conserva il suo indirizzo.
+
+Le operazioni autenticate sui domini personalizzati si trovano in `/api/openapi`: `GET /custom-domain`, `PUT /custom-domain` con
+`{ "hostname": "resume.example.com" }`, `POST /custom-domain/verify` e `DELETE /custom-domain`.
+Lo stato include il target DNS, nome/valore TXT di proprietà, stato di verifica e ora dell'ultimo controllo. Queste route
+restituiscono `PRECONDITION_FAILED` (HTTP 412) quando l'operatore non ha abilitato i domini personalizzati. Usa la
+scheda Riferimento API per gli schemi completi di richiesta e risposta e
+[Domini di condivisione](/self-hosting/sharing-domains) per i prerequisiti del server.
+
+Letture, pagine e PDF pubblici dei curriculum applicano visibilità e accesso con password e omettono contenuti nascosti e
+note private. Il proprietario che ha effettuato l'accesso è esente dalla propria richiesta di password pubblica. Anche i PDF dei visitatori applicano
+l'impostazione di download. Scaricare il file e registrare un download esplicito del visitatore sono operazioni separate;
+recuperare solo un PDF non registra un evento di download.
+
+I link di anteprima generati dal proprietario sono un modo separato e temporaneo per controllare la resa pubblica prima della pubblicazione.
+Chiunque abbia quel link di anteprima può aprirlo durante la sua durata di 15 minuti, quindi tienilo privato.
+
+## Effettuare la prima richiesta
+
+L'API REST si trova in `/api/openapi` sulla tua istanza. Invia la chiave nell'header `x-api-key`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+La risposta è un array JSON dei tuoi curriculum, senza il loro contenuto completo:
+
+```json
+[
+  {
+    "id": "01a0efa5-6529-745e-950a-521ef5b8afc7",
+    "name": "Game Developer Resume",
+    "slug": "game-developer-resume",
+    "tags": ["games"],
+    "isPublic": false,
+    "showDownloadButtons": true,
+    "isLocked": false,
+    "createdAt": "2026-09-30T00:09:49.101Z",
+    "updatedAt": "2026-09-30T00:09:49.101Z"
+  }
+]
+```
+
+Recupera un curriculum con i suoi dati completi, usando un ID dall'elenco:
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/01a0efa5-6529-745e-950a-521ef5b8afc7" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Per i corpi delle richieste, invia JSON con `Content-Type: application/json`. Ad esempio, crea un curriculum riempito con contenuti di esempio:
+
+```bash
+curl -X POST "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Product Designer Resume", "tags": ["design"], "withSampleData": true }'
+```
+
+La risposta è l'ID del nuovo curriculum come stringa JSON.
+
+<Tip>
+  Per modificare alcuni campi di un curriculum senza inviare l'intero documento, usa [JSON Patch](/guides/using-the-patch-api).
+</Tip>
+
+## Trovare l'endpoint che ti serve
+
+Ogni endpoint, con i suoi parametri, corpo della richiesta e risposte, è elencato nella scheda **Riferimento API** di questa documentazione. Anche la tua istanza serve il documento OpenAPI leggibile dalle macchine su `/api/openapi/spec.json` (ad esempio `https://agent4jobs.vercel.app/api/openapi/spec.json`). Usa la specifica della versione che esegui quando generi un client.
+
+| Area          | Percorsi                                   | Cosa puoi fare                                                                                                                                        |
+| ------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Curriculum       | `/resumes`, `/resumes/{id}`             | Elencare, leggere, creare, importare, aggiornare, applicare patch, bloccare, duplicare, spostare nel Cestino, impostare una password di condivisione, scaricare un PDF, leggere cronologia delle versioni e statistiche |
+| Lettere di presentazione | `/cover-letters`                        | Elencare, leggere, creare, aggiornare, duplicare, esportare e importare lettere, ripristinare versioni, aggiornare il loro design da un curriculum                                 |
+| Documenti     | `/documents`                            | Lavorare su curriculum e lettere: rinominare, aggiungere tag, bloccare, collegare a una candidatura, spostare nel Cestino, ripristinare o eliminare documenti selezionati, svuotare il Cestino           |
+| Candidature  | `/applications`                         | Tenere traccia delle candidature di lavoro: fasi, note, colloqui, PDF allegati, modifiche in blocco, importazione, statistiche                                                     |
+| AI            | `/ai-providers`, `/ai`, `/agent`        | Gestire i tuoi provider AI, eseguire strumenti AI come l'importazione di un curriculum da PDF, lavorare con le conversazioni dell'assistente                                               |
+| Account       | `/auth/account/export`, `/auth/account` | Esportare i dati del tuo account, eliminare il tuo account                                                                                                          |
+
+Altri flussi dell'app hanno endpoint REST:
+
+| Flusso                                                                                | Endpoint                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Importazioni PDF, JSON Resume, Agent4Jobs Resume v4/corrente, LinkedIn                          | `POST /resumes/file-imports`                                                     |
+| Anteprima importazione PDF senza salvataggio                                                       | `POST /resumes/file-previews`                                                    |
+| Esportazioni PDF, Word, OpenDocument, Markdown e JSON                                      | `GET /resumes/{id}/exports/{format}`, `GET /cover-letters/{id}/exports/{format}` |
+| Resa PDF dei dati di curriculum o lettera di presentazione che invii, salvati o no                       | `POST /resumes/pdf-renders`, `POST /cover-letters/pdf-renders`                   |
+| Controlli dei contenuti dell'editor e corrispondenza dei termini del lavoro                                             | `GET /resumes/{id}/checks`, `POST /resumes/{id}/job-matches`                     |
+| Controllo di leggibilità del PDF pubblico                                                          | `POST /pdf-checks`                                                               |
+| Caricamento ed eliminazione di file                                                               | `POST /files`, `DELETE /files`                                                   |
+| Impostazioni dell'integrazione di ricerca web e test di connessione                                    | `/integrations/web-access`                                                       |
+| Accesso, sessioni, profilo, password, autenticazione a due fattori, passkey e chiavi API | `/api/auth/*` (fuori da `/api/openapi`)                                           |
+
+I flussi di autenticazione usano l'API HTTP nativa di Better Auth e il suo contratto di errore. La tua istanza pubblica la loro specifica su `/api/auth/open-api/generate-schema`; usa quella specifica per i metodi di autenticazione abilitati. Interazioni del browser come zoom, finestre di stampa e annullamento locale non richiedono endpoint server separati: usa modifiche ai documenti, versioni ed esportazioni per i flussi di dati corrispondenti.
+
+`GET /api/health` (fuori da `/api/openapi`) riferisce se l'istanza e il suo database e storage sono in salute. Non richiede una chiave.
+
+## Importazioni ed esportazioni
+
+Le importazioni di file accettano un modulo multipart. Il formato è uno tra `PDF`, `REACTIVE_RESUME`, `REACTIVE_RESUME_V4`, `JSON_RESUME` o `LINKEDIN`; la dimensione massima del file è 10 MiB. Le importazioni PDF leggono il livello di testo senza AI. Per visualizzare in anteprima un PDF senza salvarlo, invialo come `file` a `POST /resumes/file-previews`. La risposta include `data`, `source.lines` e `source.links`. Il lettore controlla fino a 30 pagine. Se legge solo parte del file, `source.partial` è `true` e `data` è `null`. Anche un PDF senza righe leggibili restituisce `null` per `data`. L'analisi PDF e Word assistita da AI resta disponibile in `/ai/pdf-parses` e `/ai/docx-parses`; salva i dati risultanti tramite `/resumes/imports`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/file-imports" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -F "format=JSON_RESUME" -F "file=@resume.json"
+
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/RESUME_ID/exports/docx" \
+  -H "x-api-key: YOUR_API_KEY" -o resume.docx
+```
+
+Le esportazioni accettano `pdf`, `docx`, `odt`, `md` o `json` e restituiscono un file scaricabile. Applicano la proprietà del documento. Le rese PDF prendono i `data` del curriculum o una `letter` di presentazione (con `words` facoltativo per localizzarne i saluti) in un corpo JSON di al massimo 4 MiB, restituiscono il PDF e non memorizzano nulla. Il controllo pubblico accetta un `file` multipart (PDF, massimo 25 MB) e testo `jobDescription` facoltativo. Non memorizza nulla, esamina al massimo 30 pagine e riferisce troncamenti o controlli saltati. L'analisi ha una scadenza di 45 secondi. I limiti di richiesta del provider di hosting si applicano comunque.
+
+## Paginazione e aggiornamenti parziali
+
+Gli endpoint di raccolta supportano `limit` (1–100) e `offset` (a base zero). Per le risposte array esistenti, omettere entrambi conserva l'array completo per compatibilità. Fornire solo `offset` seleziona una dimensione di pagina di 20. L'header `X-Total-Count` riferisce il totale prima del taglio; le risposte paginate includono anche `X-Limit` e `X-Offset`. L'elenco delle lettere di presentazione conserva la sua risposta `{ items, total }` esistente e la paginazione predefinita.
+
+Le candidature espongono anche `GET /applications/summary` per le viste elenco. Accetta gli stessi parametri `status`, `tags`, `limit` e `offset` di `GET /applications`, ma restituisce solo campi elenco leggeri e attività di fase/colloquio; descrizioni del lavoro, note, requisiti, metadati AI e campi dei documenti caricati sono omessi. Usa `GET /applications/{id}` quando ti servono i dettagli completi di una candidatura. La risposta originale `/applications` resta invariata per le integrazioni che richiedono l'oggetto candidatura completo.
+
+Imposta `includeInitialDetails` (0–6) per allegare oggetti `initialDetail` completi per le prime candidature negli ordini elenco predefiniti web e mobile. Un valore N include l'unione delle prime N righe di ciascun client, così al massimo 2N righe ricevono dettagli completi; le candidature chiuse sono escluse a meno che non siano selezionate esplicitamente con `status`. Ometti il parametro per mantenere la risposta interamente leggera.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \
+  -H "x-api-key: YOUR_API_KEY" -i
+```
+
+Usa `PATCH` per aggiornamenti parziali di candidatura, colloquio, voce della cronologia e lettera di presentazione. I contenuti del curriculum usano JSON Patch su `/resumes/{id}`; i metadati usano `PATCH /resumes/{id}/metadata`. Percorsi orientati alle risorse come `/resumes/{id}/copies` e `/documents/{type}/{id}/trash` sono preferiti per le nuove integrazioni. Route esistenti basate su verbi, route `PUT` parziali, forme delle risposte e valori enum restano supportati.
+
+Le bozze di lettera di presentazione per una candidatura su `POST /applications/{id}/ai/message-drafts` conservano `text` e `coverLetterId` e aggiungono `reviewRequired: true`, `aiOperationIds` registrati e `aiUsage`. Il corpo della nuova lettera collegata resta vuoto: mostra il testo per l'approvazione prima di salvarlo con `PATCH /cover-letters/{coverLetterId}`, l'`expectedRevision` corrente della lettera e quegli ID di operazione. Converti il testo semplice approvato in paragrafi HTML con escape per `content`. Non trattare l'ID restituito come accettazione del testo generato. La modalità di follow-up restituisce comunque testo senza creare o inviare una lettera.
+
+`POST /applications/{id}/ai/tailored-resumes` conserva `resumeId` e `name`, ma i contenuti generati sono ora in attesa di revisione. Crea una copia privata invariata usando le normali regole di copia per un lavoro, poi chiama l'assistente esistente con curriculum e annuncio, senza note private, Conoscenza o accesso web. `reviewRequired: true` identifica quel confine. `conversation` contiene le proposte canoniche in attesa dell'assistente o le domande di chiarimento e i loro riferimenti originali a modello/richiesta. Apri `/builder/{resumeId}?assistant={conversation.thread.id}` per controllarle nell'app, oppure usa la patch protetta esistente del curriculum e le ricevute delle proposte dopo approvazione esplicita. Le candidature salvate possono collegarsi alla copia; i collegamenti ai documenti inviati sono conservati. Una risposta fallita restituisce `generationStatus: "interrupted"` con la copia invariata e l'eventuale conversazione disponibile. Anche una richiesta annullata può lasciare quella copia in Documenti. Leggi prima di riprovare; ripetere questa operazione può creare un'altra copia. Creare o accettare una proposta non invia mai una candidatura.
+
+## Nuovi tentativi
+
+Le operazioni che cambiano lo stato non implementano `Idempotency-Key`. Tratta le mutazioni come non sicure da riprovare automaticamente, incluse le richieste andate in timeout: la modifica potrebbe essere già avvenuta. Leggi la risorsa corrente prima di decidere se ripetere una scrittura. Ripetere operazioni di creazione, copia, importazione o AI può creare duplicati o comportare addebiti del provider.
+
+Due creazioni accettano un `newId` facoltativo, un UUID scelto da te: creare una candidatura e copiare un curriculum per un lavoro. Ripetere la stessa richiesta con lo stesso `newId` restituisce ciò che la prima ha salvato, senza salvarlo di nuovo. Lo stesso `newId` con una richiesta diversa, uno già usato da un curriculum o da una candidatura, o uno la cui copia o il cui lavoro è stato poi eliminato o spostato nel Cestino restituisce `409` (`CONFLICT`) e non cambia nulla.
+
+Gli spostamenti in blocco `PATCH /applications` accettano `expectedStages` facoltativo: la fase di ciascuna candidatura e l'ID del suo ultimo cambio di fase, quando hai scelto lo spostamento. Una candidatura cambiata da allora resta com'è. La risposta elenca la fase di ciascuna candidatura spostata così come salvata, con il suo ultimo cambio di fase, da inviare come fase attesa di uno spostamento successivo. Contrassegnare una candidatura come inviata (`POST /career/workspace/{applicationId}/submit`) e applicare le modifiche di un messaggio (`POST /career/saved/{id}/apply`) rispondono allo stesso modo, con `stages`. Quando `expectedStages` porta un ID di cambio di fase, la corsia non viene confrontata: uno spostamento di sola corsia aggiunge un cambio di fase, e le candidature di una fase rimossa che passano alla sua sostituta non sono uno spostamento.
+
+## Metodi di autenticazione
+
+L'API accetta tre tipi di credenziali:
+
+1. `x-api-key: <key>`: una chiave API da Impostazioni. Usala per script e server.
+2. `Authorization: Bearer <token>`: un token di accesso OAuth, che i client MCP ottengono quando li colleghi con OAuth. Vedi [Usare il server MCP](/guides/using-the-mcp-server).
+3. Il cookie di sessione di un browser che ha effettuato l'accesso.
+
+I client OAuth devono inviare `resource=<instance origin>` (ad esempio `resource=https://agent4jobs.vercel.app`) nelle richieste di autorizzazione, scambio del token e aggiornamento. Scopri la risorsa esatta su `/.well-known/oauth-protected-resource`. L'autorizzazione senza `resource` viene rifiutata con `invalid_target` prima dell'accesso. L'errore va all'indirizzo di reindirizzamento del client quando il client è abilitato e l'indirizzo corrisponde esattamente alla sua registrazione; altrimenti il server risponde direttamente `400`. Gli account ospite devono creare un account prima di collegarsi.
+
+Invia una credenziale. Quando ne sono presenti più, il server prova chiave API, token bearer, poi cookie di sessione, usando la prima credenziale valida. Le richieste autenticate con cookie con un `Origin` estraneo o metadati di fetch cross-site vengono rifiutate; chiavi API e token bearer espliciti non si affidano ai cookie del browser.
+
+L'eliminazione dell'account (`DELETE /auth/account`) richiede una sessione browser; chiavi API e token OAuth ricevono `403 FORBIDDEN`. Elimina il tuo account in **Impostazioni → Account**.
+
+Una richiesta privata senza credenziali valide riceve `401` con il codice `UNAUTHORIZED`. Le operazioni pubbliche sono contrassegnate con `security: []` nella specifica OpenAPI. I curriculum pubblici applicano comunque visibilità, stato nel Cestino e password di condivisione, e oscurano i dati privati.
+
+Sostituire o rimuovere un allegato PDF esistente di una candidatura richiede `api:delete` oltre ad `api:write`. Le integrazioni di sola scrittura possono allegare il primo file ma non possono eliminarne uno precedente sostituendolo.
+
+Le risposte dati REST usano `Cache-Control: no-store`. Le immagini profilo caricate sono pubbliche; altri file caricati richiedono le credenziali del proprietario, incluse le richieste di download condizionali. Gli allegati dell'assistente non sono esposti tramite l'URL dei caricamenti. URL di file sconosciuti e non autorizzati restituiscono `404`.
+
+## Limiti
+
+| Limite                                                                                           | Valore                                                         |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Richieste per chiave API                                                                            | 1.000 all'ora                                                |
+| Modifiche a un curriculum, documento o candidatura (creazione, aggiornamento, patch, blocco, duplicazione, eliminazione) | 300 al minuto                                                |
+| Download PDF di un curriculum (`GET /resumes/{id}/pdf`)                                           | 5 al minuto                                                  |
+| Download PDF su tutti i tuoi curriculum                                                           | 30 al minuto                                                 |
+| Rese PDF per account (`/resumes/pdf-renders`, `/cover-letters/pdf-renders`)                  | 60 al minuto                                                 |
+| Controlli PDF pubblici per indirizzo client                                                            | 5 al minuto                                                  |
+| Dimensione del corpo della richiesta REST (prima dei limiti specifici dell'endpoint)                                        | 40 MiB                                                        |
+| Richieste AI per account (trascrizione vocale e parlato contano separatamente)                       | 20 al minuto                                                 |
+| Dimensione del corpo della richiesta sulle installazioni Vercel                                                       | 4,5 MB (vedi [Richieste RPC grandi](/it/guides/large-rpc-requests)) |
+
+I limiti di procedura si applicano in produzione. Quando raggiungi un limite, l'API risponde con `429`. Su un'installazione self-hosted, `FLAG_DISABLE_API_RATE_LIMIT` disattiva il limite per chiave insieme ai limiti di accesso; anche i limiti di procedura si disattivano (vedi [Variabili d'ambiente](/self-hosting/environment-variables)).
+
+## Errori
+
+Gli errori tornano come JSON con un `code` leggibile dalle macchine, lo `status` HTTP e un `message`. Gli errori di validazione includono anche i campi non validi in `data.issues`.
+
+```json
+{ "defined": false, "code": "NOT_FOUND", "status": 404, "message": "Not Found" }
+```
+
+Basati su `code` piuttosto che sul testo del messaggio. Input non valido usa `400`, autenticazione mancante `401`, azioni vietate `403`, risorse mancanti o inaccessibili `404`, conflitti `409`, richieste troppo grandi `413`, limiti di frequenza `429` ed errori imprevisti `500`. Gli errori imprevisti non espongono dettagli interni dell'eccezione.
+
+## Revocare una chiave
+
+<Steps>
+  <Step title="Trova la chiave">
+    Apri **Impostazioni**, poi **Sviluppatore**. Nella tabella **Chiavi API**, trova la chiave che vuoi fermare.
+  </Step>
+  <Step title="Revocala">
+    Seleziona **Revocare**. La chiave smette subito di funzionare e un messaggio conferma quale chiave hai revocato.
+
+    <Frame caption="Revoca una chiave che non ti serve più">
+      <img src="/images/guides/using-the-api/revoke-key-undo-toast.webp" alt="Messaggio di revoca della chiave API con Annulla per la chiave immaginaria Script di sincronizzazione curriculum, con un'altra chiave ancora elencata nelle impostazioni correnti con navigazione Profilo autonoma" />
+    </Frame>
+
+  </Step>
+  <Step title="Annulla se hai revocato la chiave sbagliata">
+    Seleziona **Annulla** nel messaggio per riattivare la chiave. Quando il messaggio si chiude, la chiave viene eliminata definitivamente.
+  </Step>
+</Steps>
+
+## L'endpoint RPC
+
+L'app web parla con il server tramite oRPC su `/api/rpc`, usando le stesse procedure, autorizzazione e validazione dell'API REST. Usa il formato wire proprio di oRPC e i nomi delle sue procedure seguono il codice sorgente dell'app piuttosto che un contratto pubblicato. Per le integrazioni, usa l'API REST in `/api/openapi`, che ha una specifica documentata e generata.
+
+## Modifiche rispetto a v5
+
+Se hai sviluppato con l'API v5, controlla queste modifiche:
+
+- **Date strutturate.** Le voci datate hanno un oggetto `dates` (`start`, `end`, `present`). I campi di testo `period` e `date` vengono ancora restituiti, ma il server li riscrive da `dates` a ogni salvataggio, quindi scrivere solo il testo non ha effetto. Vedi [Usare l'API patch](/guides/using-the-patch-api#dates).
+- **Le lettere di presentazione sono documenti propri.** I curriculum non contengono più lettere di presentazione. Usa gli endpoint `/cover-letters`. Se invii un curriculum che contiene ancora una sezione lettera di presentazione (ad esempio una vecchia esportazione), il server salva ciascuna lettera come lettera di presentazione separata e rimuove la sezione dal curriculum.
+- **Collegamento alla candidatura.** `GET /resumes/{id}` include `applicationId` per un curriculum adattato. Cestino e denominazione automatica restano gestiti tramite l'API dei documenti.
+- **Nessun PDF della lettera di presentazione dai curriculum.** `GET /resumes/{id}/pdf` accetta solo `target=resume` (o nessun target). I vecchi link di download firmati che chiedono una lettera di presentazione restituiscono `404`.
+- **L'eliminazione sposta nel Cestino.** `DELETE /resumes/{id}` e `DELETE /cover-letters/{id}` spostano il documento nel Cestino per 30 giorni. Usa gli endpoint `/documents/restore` e `/documents/purge` per riportarlo indietro o eliminarlo subito.
+- **Fasi della candidatura.** La fase `rejected` e il flag `archived` non ci sono più. Chiudi una candidatura con la fase `closed` e un `closedReason` (`not-selected`, `withdrew`, `accepted-other` o `no-response`).
+- **Versioni del curriculum.** Le versioni hanno un `kind` e un `name` facoltativo invece di un'etichetta a testo libero.
+
+Chi fa self-hosting e aggiorna un'installazione può leggere [Migrare da v5](/self-hosting/upgrading-to-v6).
+
+## Guide correlate
+
+<CardGroup cols={2}>
+  <Card title="Usare l'API patch" href="/guides/using-the-patch-api">
+    Modifica singoli campi di un curriculum con JSON Patch.
+  </Card>
+  <Card title="Usare il server MCP" href="/guides/using-the-mcp-server">
+    Permetti a client AI come Claude o Cursor di lavorare con i tuoi documenti.
+  </Card>
+  <Card title="Schema JSON Agent4Jobs Resume" href="/it/guides/json-resume-schema">
+    La struttura dei dati del curriculum, per validazione e generazione di codice.
+  </Card>
+  <Card title="Richieste RPC grandi" href="/it/guides/large-rpc-requests">
+    Come i corpi di richiesta grandi raggiungono le installazioni Vercel.
+  </Card>
+</CardGroup>
+
+Gli eventi di fase possono includere un `writeSequence` assegnato dal server. Registra l'ordine di scrittura indipendentemente dalla data `at` modificabile; gli eventi più vecchi possono ometterlo. Le risposte `stages` di invio Carriera e applicazione del messaggio confermano solo la fase scritta da quella chiamata. Le ripetizioni accettate restituiscono un array vuoto, quindi non possono confermare uno spostamento successivo da un altro dispositivo. Ricarica prima di effettuare un altro spostamento dopo una risposta persa.
+
+`POST /applications/{id}/ai/prepare` restituisce una revisione contenente proposte canoniche in attesa dell'assistente, una bozza di lettera canonica non salvata e bozze per fino a cinque domande di modulo incollate (2.000 caratteri ciascuna). Approva tramite le scritture protette esistenti di curriculum/lettera/area di lavoro. `POST /applications/{id}/ai/evidence-proposal` richiede un fatto Conoscenza attivo di proprietà, esplicitamente mappato alle prove di Adeguatezza. Queste route non inviano mai candidature. I risultati numerici del punteggio di corrispondenza conservano il loro contratto intero con ID di operazione aggiuntivi e provenienza della richiesta provider/modello; la revisione qualitativa di Adeguatezza resta separata.

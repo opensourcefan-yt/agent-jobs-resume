@@ -1,0 +1,112 @@
+---
+title: "Controllare qualsiasi PDF di curriculum con il controllo ATS"
+description: "Scopri se il software di tracciamento delle candidature riesce a leggere il PDF del tuo curriculum. Gratuito, senza bisogno di un account, e il file non lascia mai il tuo browser."
+---
+
+[Sfoglia la galleria gratuita di modelli di curriculum](https://agent4jobs.vercel.app/resume-templates) per confrontare tutti i 18 layout e scaricare PDF di esempio prima di creare un account.
+
+Il controllo ATS risponde a una domanda: il software riesce a leggere il tuo curriculum? Apre un PDF come fa un sistema di tracciamento delle candidature (ATS), ne estrae il testo e ti mostra cosa è sopravvissuto e cosa no. Funziona con un PDF creato con qualsiasi strumento, non solo Agent4Jobs Resume.
+
+Il controllo viene eseguito interamente nel tuo browser. Il file non viene caricato né archiviato, e non ti serve un account.
+
+L'intestazione mantiene **Accedi** e **Crea il tuo curriculum** disponibili anche sui telefoni; i visitatori che hanno effettuato l'accesso vedono **Vai alla dashboard**. Usa la lampadina appesa per cambiare tema, oppure il controllo della lingua per scegliere la lingua del controllo ATS. Il piè di pagina rimanda alle funzionalità, alla documentazione e alla community della pagina principale del prodotto.
+
+## Prima di iniziare
+
+- Tieni a portata di mano il curriculum in PDF, fino a 25 MB. I PDF protetti da password non possono essere controllati; salva prima una copia senza protezione.
+- Facoltativamente, copia il testo di un annuncio di lavoro per cui ti stai candidando.
+
+## Controlla il tuo PDF
+
+<Steps>
+  <Step title="Apri il controllo ATS">
+    Vai a [agent4jobs.vercel.app/ats-checker](https://agent4jobs.vercel.app/ats-checker). Se ospiti Agent4Jobs Resume in autonomia, aggiungi `/ats-checker` al tuo indirizzo.
+  </Step>
+  <Step title="Incolla un annuncio di lavoro (facoltativo)">
+    Incolla l'annuncio in **Annuncio di lavoro**. Il rapporto mostrerà poi quali dei suoi termini il tuo curriculum contiene già. Fallo prima di aggiungere il file.
+  </Step>
+  <Step title="Aggiungi il tuo PDF">
+    Trascina il file sulla casella, oppure seleziona **Scegli un PDF** per selezionarlo. Per vedere prima come funziona il controllo ATS, seleziona **Prova un file di esempio**.
+
+    <Frame caption="Controlla un PDF localmente nel tuo browser">
+      <img src="/images/guides/using-the-ats-checker/drop-zone-and-posting.jpg" alt="Controllo ATS pubblico con Accedi, Crea il tuo curriculum, il cordino del tema, Scegli un PDF, Prova un file di esempio e Annuncio di lavoro facoltativo" />
+    </Frame>
+
+  </Step>
+  <Step title="Attendi i tre passaggi">
+    Il controllo ATS mostra il suo avanzamento: **Apertura del file**, **Lettura del testo**, poi **Controllo di impaginazione e contenuto**. Di solito richiede pochi secondi.
+  </Step>
+</Steps>
+
+## Leggi il rapporto
+
+Il rapporto ha il punteggio e i problemi a sinistra e il tuo file a destra.
+
+<Frame caption="Un punteggio di 99 può comunque avere un problema con punteggio e consigli di scrittura">
+  <img
+    src="/images/guides/using-the-ats-checker/checker-result.webp"
+    alt="Controllo ATS che mostra un esempio fittizio con punteggio 99, Per lo più leggibile, un problema, due consigli e Cosa vede una persona selezionato"
+  />
+</Frame>
+
+**Il punteggio.** Un numero da 0 a 100. **Si legge bene** significa un punteggio di almeno 80 senza problemi con punteggio. **Per lo più leggibile** copre i rapporti rimanenti con punteggio pari o superiore a 50; sotto 50 è **Difficile da leggere per il software**. Combina cinque categorie, e un problema serio (un blocco) lo limita: un PDF senza testo vero non può ottenere un buon punteggio solo perché i suoi margini sono ordinati. Il punteggio riflette quanto in modo affidabile il testo esce dal file, non le tue possibilità di ottenere il lavoro.
+
+**Le righe dei problemi.** Ogni categoria con qualcosa da correggere ha una riga, dalla peggiore alla migliore. Apri una riga per vedere ogni problema in grassetto, seguito da cosa fare al riguardo. Se hai incollato un annuncio, l'ultima riga, **Termini dell'annuncio**, conta i termini trovati (per esempio 4/14) ed elenca quelli mancanti.
+
+Le cinque categorie con punteggio sono:
+
+| Categoria           | Cosa controlla                                                                                                                                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Leggibilità**     | Se il software riesce a recuperare le parole: un livello di testo vero invece di un'immagine, font che corrispondono a lettere, nessun testo nascosto, cifratura o campi modulo di mezzo, e una dimensione sensata di file e pagine. |
+| **Impaginazione**   | Se la geometria della pagina mantiene l'ordine di lettura: colonne, tabelle, righe archiviate fuori ordine, spaziatura stretta, testo molto piccolo e margini stretti.                                          |
+| **Sezioni**         | Se il curriculum è diviso nelle sezioni che il software si aspetta.                                                                                                                                             |
+| **Dati di contatto** | Se un selezionatore può raggiungerti: nome, email, telefono e link sopravvivono intatti.                                                                                                                       |
+| **Date**            | Se la tua cronologia può essere ricostruita dalle date.                                                                                                                                                         |
+
+**Scrittura** offre consigli per la persona che legge il tuo curriculum, come numeri che mostrano l'impatto, pronomi in prima persona e punti elenco lunghi. Questi consigli compaiono nei risultati insieme ai rilievi con punteggio e non influiscono mai sul punteggio.
+
+Vengono controllate solo le prime 30 pagine di un file lungo; il rapporto lo dice quando succede.
+
+## Vedi il tuo file come lo legge il software
+
+Sopra il tuo file, passa da una vista all'altra:
+
+- **Cosa vede una persona** mostra il PDF come appare.
+- **Cosa legge un parser** mostra il testo semplice che un parser estrae, nell'ordine in cui esce. Controlla nell'editor usa gli stessi due nomi.
+
+Confronta le due viste. Cerca una barra laterale che finisce in mezzo alla tua esperienza, dati di contatto divisi tra righe, o icone che diventano caselle vuote.
+
+<Frame caption="Cosa legge un parser mostra il testo estratto in ordine di lettura">
+  <img
+    src="/images/guides/using-the-ats-checker/as-software-reads-it.webp"
+    alt="Controllo ATS con Cosa legge un parser selezionato, che mostra il curriculum fittizio come testo semplice estratto"
+  />
+</Frame>
+
+## Correggi i problemi in Agent4Jobs Resume
+
+Seleziona **Correggi questi nell'editor** per importare lo stesso file in un account gratuito Agent4Jobs Resume. Il file viene letto nel tuo browser, allo stesso modo in cui lo ha letto il controllo, e il nuovo curriculum si apre in **Controlla**. Controlla legge il curriculum che stai ora modificando invece del file originale, quindi i suoi rilievi possono differire: i problemi nel modo in cui il file è stato creato (font, colonne, tag mancanti) non vengono trasferiti, mentre i controlli sul contenuto sì. Se l'importazione non riesce mentre hai effettuato l'accesso, il rapporto resta sullo schermo con il motivo. Se invece hai prima creato un account, il controllo ATS si apre di nuovo con il motivo, e da lì puoi controllare di nuovo il file.
+
+Un PDF senza testo dietro le sue pagine (una scansione o un'immagine) non ha niente da importare. Invece di **Correggi questi nell'editor**, il controllo ATS offre **Inizia un curriculum vuoto**, in cui incollare le tue sezioni, e **Importa invece un file Word**, che apre Documenti. Se non hai effettuato l'accesso, entrambi passano prima dalla registrazione.
+
+- **Se hai effettuato l'accesso,** l'importazione inizia subito.
+- **Se non lo hai fatto,** vieni prima portato a creare un account. Nel frattempo il file attende nel tuo browser e viene importato appena torni, poi rimosso dal browser.
+
+Per ricominciare con un file diverso, seleziona **Controlla un altro file**.
+
+<Note>
+  Nessuno strumento può dirti se una candidatura verrà respinta. Dipende dal sistema del datore di lavoro, dalle
+  domande di selezione e dalla persona che legge. Il controllo ATS misura una cosa: quanto fedelmente il software può
+  estrarre il testo del tuo file.
+</Note>
+
+## Guide correlate
+
+<CardGroup cols={2}>
+  <Card title="Controllare il curriculum prima di candidarti" href="/it/guides/checking-your-resume">
+    La modalità Controlla nell'editor: controlli in tempo reale, corrispondenza con il lavoro e una revisione della scrittura.
+  </Card>
+  <Card title="Importare un curriculum" href="/it/guides/importing-resumes">
+    Porta un curriculum esistente in Agent4Jobs Resume da un file PDF, Word o JSON.
+  </Card>
+</CardGroup>

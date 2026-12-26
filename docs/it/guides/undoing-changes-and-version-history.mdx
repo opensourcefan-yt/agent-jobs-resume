@@ -1,0 +1,155 @@
+---
+title: "Annullare modifiche e cronologia versioni"
+description: "Annulla le modifiche recenti nell'editor di Agent4Jobs Resume, salva versioni con nome e anteprima o ripristina una versione precedente di un curriculum o di una lettera di presentazione."
+---
+
+Agent4Jobs Resume ti offre due modi per tornare indietro. **Annulla** inverte le tue ultime modifiche mentre il curriculum è aperto. **Cronologia**
+conserva le versioni salvate del documento sul server, così puoi guardare il curriculum di ieri, o quello che hai inviato a
+un'azienda, e riportarlo indietro.
+
+## Annulla e ripeti
+
+Nell'editor del curriculum, Annulla torna indietro tra le tue modifiche: digitazione, aggiunta o eliminazione di voci, spostamento di sezioni,
+cambiamenti di modello e design, stili personalizzati e modifiche che accetti dall'Assistente.
+
+| Azione  | Mac                                        | Windows e Linux                                                               |
+| ------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Annulla | <kbd>⌘</kbd> <kbd>Z</kbd>                  | <kbd>Ctrl</kbd> <kbd>Z</kbd>                                                  |
+| Ripeti  | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> o <kbd>Ctrl</kbd> <kbd>Y</kbd> |
+
+Queste scorciatoie annullano le modifiche dell'intero curriculum quando il cursore non è in un campo di testo. Dentro un campo, annullano la digitazione
+in quel campo. Fai prima clic fuori dal campo per annullare una modifica come un cambio di modello.
+
+I pulsanti **Annulla** e **Ripeti** (frecce curve) nella barra dell'editor scorrono sempre la cronologia dell'intero curriculum, anche
+mentre scrivi in un campo, dove le scorciatoie annullano invece la digitazione di quel campo. Nell'app mobile si trovano nella
+barra superiore di ogni scheda. Sono attenuati quando non c'è niente da annullare o ripetere.
+
+Molte azioni mostrano anche un messaggio con un pulsante **Annulla** subito dopo averle compiute, per esempio eliminare una voce,
+cambiare modello, **Adatta a una pagina** o **Ripristina le impostazioni di design predefinite**. Quel pulsante ritira solo quell'azione.
+Se nel frattempo hai modificato qualcos'altro, non annulla la tua modifica più recente: una voce o sezione eliminata, o una sezione svuotata,
+torna dov'era, e per le altre azioni il messaggio ti dice di usare Annulla per tornare indietro tra le tue modifiche.
+
+Come si comporta Annulla:
+
+- **La digitazione si raggruppa in un unico passo.** Le modifiche allo stesso campo a meno di un secondo di distanza si annullano insieme, così un solo annullamento
+  rimuove una frase invece di una lettera.
+- **Fino a 200 passi** vengono conservati.
+- **Annulla dura finché il curriculum è aperto.** Ricaricare la pagina o riaprire il curriculum avvia una nuova cronologia di annullamento.
+  Lo stesso vale per il ripristino di una versione, o per una modifica che arriva da altrove, come un'altra scheda o un client API.
+
+Anche l'editor della lettera di presentazione ha **Annulla** e **Ripeti** nella sua barra dell'editor. Questi ripristinano le modifiche dell'intera lettera; le scorciatoie dentro un campo di testo annullano la digitazione di quel campo.
+
+Un suggerimento **Migliora** accettato è un passo separato. Annulla e Ripeti ripristinano i suoi riferimenti di richiesta insieme alla sua formulazione,
+incluso un suggerimento accettato la cui formulazione è invariata. Le fonti precedenti di importazione o bozza lettera restano allegate.
+Queste azioni non inviano un'altra richiesta AI; l'uso settimanale include comunque il tentativo originale.
+
+<Tip>
+  Le modifiche che non hanno potuto essere salvate, per esempio perché sei andato offline o hai chiuso la scheda, sono conservate sul tuo dispositivo. La
+  prossima volta che apri il curriculum, tornano e vengono salvate, e l'editor ti dice che le ha ripristinate.
+</Tip>
+
+## Apri Cronologia
+
+In una finestra di larghezza desktop, seleziona l'icona **Cronologia** (un orologio) nella barra dell'editor, accanto all'icona Assistente.
+Cronologia prende il posto del pannello corrente, mantenendo il documento visibile. In una finestra più stretta o su un telefono, seleziona il
+nome del curriculum in alto a sinistra per aprire il menu del documento, poi **Cronologia**.
+
+<Frame caption="Cronologia prende il posto del pannello corrente">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-tab.webp"
+    alt="Pannello Cronologia con sessioni di modifica, la versione con nome Prima della riscrittura del riepilogo e versioni inviate accanto al curriculum di Alex Morgan"
+  />
+</Frame>
+
+Ogni versione mostra un titolo, quando è stata salvata (per esempio "Oggi 14:02", "Ieri 09:15" o una data) e come è stata
+salvata. Cronologia mostra le 100 versioni più recenti.
+
+## Cosa viene salvato automaticamente
+
+Non devi salvare niente perché Cronologia funzioni. Le versioni vengono aggiunte quando:
+
+| Titolo in Cronologia       | Salvata quando                                                                                                                                                                                          | Conservata                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Creato** / **Importato** | Crei o importi il curriculum.                                                                                                                                                                           | Finché elimini il curriculum        |
+| **Sessione di modifica**   | Modifichi. Ogni visita all'editor conserva una versione con il suo stato più recente, aggiornata al massimo ogni due minuti.                                                                            | 90 giorni                           |
+| **Modifica AI**            | Una modifica arriva tramite l'API, per esempio da un client MCP o da un altro strumento AI collegato al tuo account. Le modifiche che accetti dall'Assistente nell'editor contano come parte della tua sessione di modifica. | 90 giorni                           |
+| **Inviato a** _azienda_    | Una candidatura collegata a questo curriculum passa per la prima volta a **Inviata**, **Selezione**, **Colloquio** o **Offerta**.                                                                       | Finché elimini il curriculum        |
+| **Prima del ripristino**   | Subito prima di ripristinare una versione.                                                                                                                                                              | Finché elimini il curriculum        |
+| **Versione ripristinata**  | Subito dopo aver ripristinato una versione.                                                                                                                                                             | 90 giorni                           |
+| _Il tuo nome_              | Salvi una versione con nome.                                                                                                                                                                            | Finché la elimini                   |
+
+Curriculum e lettere di presentazione hanno entrambi Cronologia. Le versioni di una lettera funzionano allo stesso modo; compaiono solo i tipi che si applicano alle
+lettere.
+
+## Salva una versione con nome
+
+Dai un nome a una versione prima di un grande cambiamento, o quando invii il curriculum da qualche parte, così è facile ritrovarla in seguito.
+
+<Steps>
+  <Step title="Apri Cronologia">Seleziona l'icona **Cronologia**, oppure apri il menu del nome del documento e scegli **Cronologia**.</Step>
+  <Step title="Scrivi un nome">
+    In **Dai un nome al curriculum così com'è ora**, scrivi un nome breve come "Inviato a Lumen" o "Prima dell'adattamento" (fino a 80
+    caratteri).
+  </Step>
+  <Step title="Salva">
+    Seleziona **Salva versione**. La versione appare nella linea temporale con un'icona segnalibro e il dettaglio "con nome".
+  </Step>
+</Steps>
+
+Per rinominare o eliminare una versione con nome, puntala, seleziona **⋯**, poi scegli **Rinomina…** o **Elimina**. Solo le versioni con nome
+possono essere rinominate o eliminate; le altre sono conservate per il tempo indicato nella tabella sopra.
+
+## Anteprima e ripristino di una versione
+
+<Steps>
+  <Step title="Seleziona una versione">
+    Seleziona una qualsiasi versione nella linea temporale. La pagina mostra quella versione, in sola lettura, e una barra in cima a Cronologia dice
+    quale versione stai guardando.
+  </Step>
+  <Step title="Ripristinala, o torna indietro">
+    Seleziona **Ripristina questa versione** per farla diventare il tuo curriculum attuale, o **Torna a ora** per lasciarla. Anche chiudere il pannello
+    ti riporta a ora.
+  </Step>
+</Steps>
+
+<Frame caption="Anteprima di una versione con nome senza ripristinarla">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-viewing-a-named-version.webp"
+    alt="Editor curriculum che guarda la versione con nome Prima della riscrittura del riepilogo con controlli di ripristino e ritorno"
+  />
+</Frame>
+
+Il ripristino non butta via mai niente. Prima di sostituire il tuo curriculum, Agent4Jobs Resume salva lo stato attuale come
+**Prima del ripristino**, poi aggiunge **Versione ripristinata** dopo di esso. Per annullare un ripristino, ripristina **Prima del ripristino**.
+
+Quando ripristini una versione con nome, entrambe le voci portano il suo nome, come **Prima di ripristinare “Inviato a Lumen”** e
+**Ripristinato “Inviato a Lumen”**, e la conferma dice quale versione è tornata.
+
+<Frame caption="Il ripristino salva prima lo stato precedente">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-after-restoring.webp"
+    alt="Linea temporale Cronologia dopo il ripristino di una versione con nome, incluse le voci Prima del ripristino e Versione ripristinata"
+  />
+</Frame>
+
+<Note>
+  Il ripristino cancella la cronologia di annullamento dell'editor, così <kbd>⌘</kbd> <kbd>Z</kbd> non può invertirlo. Usa **Prima del ripristino**
+  invece. Un curriculum bloccato non può essere ripristinato sopra; seleziona prima **Sblocca modifica** nel menu del documento.
+</Note>
+
+Una versione contiene l'intero curriculum: contenuto, design, stili personalizzati e note private. Le impostazioni del suo link pubblico non ne fanno
+parte.
+
+Per le importazioni AI di PDF e Word, **Cronologia** mostra anche il provider originale, il modello e i tentativi di richiesta della versione salvata, su web e mobile. Copie e punti di ripristino mantengono le fonti abbinate a quel contenuto. Le versioni più vecchie senza fonti registrate mostrano che la cronologia delle richieste non è disponibile; questo non significa che non sia stata usata l'AI. Ripristinare o copiare non esegue mai di nuovo il modello. Le fonti delle richieste restano private e sono incluse in **Esporta tutto**, non nei curriculum pubblici o nei download dei datori di lavoro.
+
+<Accordion title="Copie di recupero del browser">
+  Se il salvataggio di un curriculum fallisce, una copia di recupero può restare in questo browser fino a sette giorni. Una disconnessione riuscita o
+  l'eliminazione dell'account cancella queste copie, le istantanee dei contatti salvate e le bozze Carriera dalla memoria del browser. Salva o esporta
+  il lavoro incompiuto prima di disconnetterti. Le versioni salvate sul server seguono le regole di conservazione di Cronologia qui sopra.
+</Accordion>
+
+## Guide correlate
+
+- [Seguire le candidature di lavoro](/it/guides/tracking-job-applications): le candidature conservano la versione esatta che hai inviato.
+- [Usare l'Assistente](/guides/using-the-assistant): le modifiche accettate possono essere annullate come qualsiasi altro cambiamento.
+- [Scorciatoie da tastiera](/it/guides/keyboard-shortcuts): ogni scorciatoia dell'editor in un unico posto.

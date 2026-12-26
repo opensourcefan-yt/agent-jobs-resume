@@ -1,0 +1,140 @@
+---
+title: "Usare il cestino"
+description: "Ripristina documenti e candidature entro 30 giorni, oppure eliminali definitivamente in modo esplicito."
+---
+
+Quando rimuovi un curriculum, una lettera di presentazione o una candidatura, finisce nel **Cestino** invece di scomparire. Vi resta per 30 giorni, così puoi recuperarlo se cambi idea.
+
+## Spostare un documento nel Cestino
+
+In Documenti, apri il menu **⋯** del documento e scegli **Sposta nel cestino**. Nell'editor, apri il menu del nome del documento in alto a sinistra e scegli **Sposta nel cestino**; torni a Documenti.
+
+Per rimuovere più documenti in una volta, seleziona le loro caselle in Documenti, poi scegli **Sposta nel cestino** nella barra di selezione. Premi <kbd>Esc</kbd> o seleziona **×** per annullare una selezione senza rimuovere niente.
+
+Agent4Jobs Resume non ti chiede conferma, perché lo spostamento può essere annullato. Un messaggio appare in fondo allo schermo. Seleziona **Annulla** per rimettere subito il documento al suo posto.
+
+<Frame caption="Lo spostamento nel Cestino offre Annulla">
+  <img
+    src="/images/guides/using-the-trash/moved-to-trash-toast.webp"
+    alt="Documenti dopo che Frontend Engineer è stato spostato nel Cestino, con un messaggio Annulla"
+  />
+</Frame>
+
+Mentre un curriculum è nel Cestino, il suo link pubblico smette di funzionare. Ripristinarlo lo riporta com'era.
+
+<Note>I documenti bloccati non possono essere spostati nel Cestino. Scegli prima **Sblocca la modifica** nel menu del documento.</Note>
+
+## Aprire il Cestino
+
+**Cestino** appare sempre in fondo alla barra laterale. Selezionalo per aprire la pagina Cestino. Il suo conteggio copre documenti e candidature; non c'è nessun conteggio quando è vuoto. Su un telefono, la barra laterale diventa una barra delle schede, quindi una riga **Cestino** con il conteggio appare invece alla fine di Documenti, come nelle app Android e iPhone.
+
+<Frame caption="Il Cestino resta nella barra laterale">
+  <img
+    src="/images/guides/using-the-trash/trash-in-sidebar.webp"
+    alt="Barra laterale Calm con Cerca, Oggi, Documenti, Candidature, Carriera, Cestino, Scorciatoie e impostazioni account"
+  />
+</Frame>
+
+Puoi anche aprire la [barra dei comandi](/it/guides/using-the-command-bar) con <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> su Windows e Linux) e scegliere **Cestino**, oppure andare a `https://agent4jobs.vercel.app/dashboard/trash`. Chi ospita in proprio usa il proprio indirizzo.
+
+La pagina Cestino ha i filtri **Tutti**, **Documenti** e **Candidature**. Ogni riga mostra il suo tipo, quando è stata spostata nel Cestino e quanti giorni restano. Carica fino a 100 documenti alla volta; usa **Precedente** e **Successivo** sotto le righe per sfogliarne altri. Il conteggio nella barra laterale copre entrambi i tipi di elemento nel Cestino. Quando è vuoto, dice **Il cestino è vuoto**.
+
+Le righe precedenti restano visibili mentre un'altra pagina si carica, ma selezione e azioni aspettano finché la pagina richiesta arriva. Se il caricamento fallisce, scegli **Riprova**; le righe precedenti restano visibili e non disponibili per modifiche.
+
+<Frame caption="L'ultima pagina del Cestino dopo il ripristino di un documento">
+  <img
+    src="/images/guides/using-the-trash/trash-pagination.png"
+    alt="Il Cestino elenca quattro lettere archiviate nella sua ultima pagina, con caselle di selezione, opzioni riga, Svuota il cestino e paginazione che mostra 201–204 di 204"
+  />
+</Frame>
+
+Seleziona la casella di una riga per agire su un documento, oppure selezionane diversi. **Seleziona tutto** sceglie le righe attualmente caricate nella pagina. La barra in fondo offre **Ripristina** e **Elimina definitivamente…** per quella selezione. **Svuota il cestino…** nell'intestazione della pagina è separato: elimina tutto ciò che c'è nel Cestino, non solo le righe che hai selezionato.
+
+<Frame caption="Agisci sugli elementi selezionati nel Cestino">
+  <img
+    src="/images/guides/using-the-trash/trash-page-selection.webp"
+    alt="Cestino condiviso con Old draft selezionato e azioni Seleziona tutto, Ripristina ed Elimina definitivamente"
+  />
+</Frame>
+
+## Ripristinare un documento
+
+<Steps>
+  <Step title="Seleziona i documenti">
+    Spunta la casella accanto a ogni documento che vuoi recuperare, oppure seleziona **Seleziona tutto** per le righe caricate.
+  </Step>
+  <Step title="Scegli Ripristina">
+    Seleziona **Ripristina**. Il ripristino non chiede nessuna conferma. I documenti tornano in Documenti con contenuto, tag
+    e link intatti.
+  </Step>
+</Steps>
+
+Puoi comunque ripristinare un documento dal menu della sua riga. Nella pagina Cestino, seleziona **⋯** alla fine della riga del documento, poi scegli **Ripristina**.
+
+<Frame caption="Ripristina o elimina un elemento dal menu della sua riga">
+  <img
+    src="/images/guides/using-the-trash/trash-page-row-menu.webp"
+    alt="Cestino condiviso con documenti e una candidatura, e il menu riga di Old draft aperto"
+  />
+</Frame>
+
+## Ripristinare una candidatura
+
+Scegli **Sposta nel cestino** dal menu di una candidatura, o dai suoi controlli di selezione multipla. Lo spostamento avviene subito, senza conferma, e un messaggio offre **Annulla**. Questo salva lo spostamento sul server; ricaricare non fa perdere l'opzione di recupero.
+
+Apri **Cestino** nella barra laterale web e scegli **Candidature**, oppure apri **Cestino** nella schermata nativa Candidature. La vista Candidature carica 100 righe alla volta, con **Precedente** e **Successivo** per altre.
+
+Seleziona **Ripristina** accanto alla candidatura. La sua identità, cronologia, link ai documenti, istantanee inviate, spazio di lavoro, Conoscenze specifiche della candidatura, cronologia coach e byte allegati restano intatti. Lo spostamento in sé non cambia nessun documento collegato. Modifiche esplicite successive o l'eliminazione definitiva di un documento collegato possono comunque cambiare quella relazione.
+
+Le candidature restano nel Cestino per 30 giorni, poi vengono eliminate definitivamente. Le candidature già nel Cestino prima che questa regola di conservazione entri in vigore ricevono 30 giorni da quella data; il loro tempo rimanente mostrato può essere più lungo durante la transizione. **Elimina definitivamente…** chiede conferma e rimuove la candidatura e i suoi record dipendenti. Mantiene curriculum, lettere di presentazione collegati e le loro versioni. **Svuota il cestino…** elimina sia documenti sia candidature, anche con un tipo filtrato.
+
+Ripristino ed eliminazione definitiva controllano l'esatta generazione del Cestino elencata. Se un'altra sessione ripristina o rimette nel Cestino la candidatura, un'azione più vecchia fallisce invece di eliminare o ripristinare lo stato più nuovo. Aggiorna l'elenco e controlla la riga corrente prima di riprovare. Se l'annuncio è stato seguito di nuovo mentre questa candidatura era nel Cestino, risolvi quel duplicato prima di ripristinarla.
+
+Pianificazioni e notifiche della candidatura sono nascoste mentre è nel Cestino; il lavoro in coda viene annullato e le esecuzioni coach esistenti ricevono l'annullamento. Il ripristino non riproduce il lavoro annullato. Controlla le pianificazioni in arrivo e riattiva i promemoria del dispositivo dove serve.
+
+<Frame caption="Ripristina una candidatura dal Cestino condiviso">
+  <img
+    src="/images/guides/using-the-trash/application-trash.png"
+    alt="Cestino filtrato su Candidature, con il lavoro fittizio Brightwell e Ripristina"
+  />
+</Frame>
+
+## Eliminare un documento per sempre
+
+I documenti vengono eliminati definitivamente 30 giorni dopo che li hai spostati nel Cestino. Per eliminarli prima:
+
+<Steps>
+  <Step title="Seleziona cosa eliminare">
+    Spunta la casella accanto a ogni documento, oppure usa **Seleziona tutto** per le righe caricate. Per eliminare invece tutto ciò che c'è nel Cestino, scegli **Svuota il cestino…** nell'intestazione della pagina.
+  </Step>
+  <Step title="Conferma">
+    Seleziona **Elimina definitivamente…** o **Svuota il cestino…**, poi seleziona il semplice pulsante **Elimina definitivamente** o **Svuota il cestino** per confermare. Scegli **Mantieni nel cestino** per cambiare idea.
+
+    <Frame caption="L'eliminazione definitiva chiede con un pulsante semplice">
+      <img src="/images/guides/using-the-trash/delete-now-confirmation.webp" alt="Finestra Elimina Old draft definitivamente con pulsanti Mantieni nel cestino ed Elimina definitivamente" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Note>
+  La conferma nomina le righe selezionate per una selezione, e dice **Svuotare il cestino?** con il conteggio totale per **Svuota il
+  cestino…**. La distinzione conta quando solo alcune righe sono caricate: svuotare il cestino copre sempre tutto il Cestino.
+</Note>
+
+<Frame caption="Svuota il cestino copre documenti e candidature">
+  <img
+    src="/images/guides/using-the-trash/empty-trash-confirmation.webp"
+    alt="Conferma Svuota il cestino che nomina tre documenti e una candidatura, con pulsanti Mantieni nel cestino e Svuota il cestino"
+  />
+</Frame>
+
+<Warning>
+  Un documento eliminato non può essere ripristinato, e nemmeno la sua cronologia delle versioni. Se potresti averne di nuovo bisogno, scarica prima una copia JSON
+  (vedi [Scaricare il tuo curriculum](/it/guides/exporting-your-resume)).
+</Warning>
+
+## Guide correlate
+
+- [Gestire i tuoi documenti](/it/guides/managing-documents): rinomina, duplica e blocca documenti.
+- [Esportare i tuoi dati](/it/guides/exporting-your-data): conserva una copia di tutto ciò che c'è nel tuo account.
