@@ -15,7 +15,7 @@ import { CtaLink, SignInLink, Doodle, labelClass } from "./ui";
 import { RollingNumber } from "@/components/ui/rolling-number";
 import { localeMap } from "@/libs/locale";
 
-const crowdinUrl = "https://crowdin.com/project/reactive-resume";
+const crowdinUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales";
 const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 // A fresh self-hosted install has a handful of users; a total that small reads as a joke, so it isn't shown.
 const smallestTotalShown = 100;
