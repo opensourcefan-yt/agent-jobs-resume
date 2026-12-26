@@ -74,7 +74,7 @@ function useDraft(destination: Destination, withResult: boolean): Draft {
 	const contexts: Record<Destination, string> = {
 		answer: t`Apply · Describe a product improvement you led.`,
 		opening: t`Practice · Your opening, about 40 seconds aloud`,
-		reply: t`Messages · Reply to Sam at Fieldnote`,
+		reply: t`Messages · Reply to Sam at Sapia LTD`,
 	};
 	const kept = drafts[destination].filter(([part]) => withResult || part !== "r");
 

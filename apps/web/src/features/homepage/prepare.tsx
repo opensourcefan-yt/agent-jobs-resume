@@ -183,7 +183,7 @@ function MessagesPanel() {
 			<span className="font-martian text-[.74em] font-medium text-ink-3">{t`Messages · Pasted from your email`}</span>
 			<div className="flex flex-col gap-[.15em] border-b border-line pb-[.7em] text-[.92em] text-ink-2">
 				<span>
-					<b className="font-semibold text-ink">{t`From`}</b> {t`Sam, Fieldnote`}
+					<b className="font-semibold text-ink">{t`From`}</b> {t`Sam, Sapia LTD`}
 				</span>
 				<span>
 					<b className="font-semibold text-ink">{t`Subject`}</b> {t`Re: Help Desk Specialist`}
@@ -413,7 +413,7 @@ function PractisePanel({ active }: { active: boolean }) {
 					<span className="font-medium text-accent-text">{t`Contribution clear`}</span>
 				</span>
 			</div>
-			<span className={cn(note, "mt-auto")}>{t`Practice questions are simulated, not from Fieldnote.`}</span>
+			<span className={cn(note, "mt-auto")}>{t`Practice questions are simulated, not from Sapia LTD.`}</span>
 		</div>
 	);
 }
@@ -494,7 +494,7 @@ function Countdown() {
 }
 
 /**
- * 06 Prepare. The resume Share sent off comes back as a reply: Fieldnote confirms an interview today at half past
+ * 06 Prepare. The resume Share sent off comes back as a reply: Sapia LTD confirms an interview today at half past
  * five. The scroll winds a pencil clock through the day while the application's folder moves from tab to tab: the
  * message read, the fit stamped, a plan ticked off, an answer practised. At the interview everything but the clock
  * steps back for a breath, then the debrief comes in as the light goes. The tabs jump to each part of the day.
@@ -667,12 +667,12 @@ export function Prepare() {
 								);
 							})}
 						</div>
-						{/* The folder's label: the same Fieldnote role Tailor applied to, its stage moving on when the change is applied. */}
+						{/* The folder's label: the same Sapia LTD role Tailor applied to, its stage moving on when the change is applied. */}
 						<span className="me-[.6em] mb-[.45em] hidden shrink-0 -rotate-1 items-center gap-[.5em] rounded-paper bg-paper py-[.3em] ps-[.35em] pe-[.7em] text-[.8em] font-medium text-[oklch(0.3_0.01_95)] shadow-e1 @min-[640px]:flex">
 							<span className="font-anybody grid size-[1.6em] place-items-center rounded-[.35em] bg-[oklch(0.22_0.01_95)] text-[1.05em] leading-none text-white">
 								F
 							</span>
-							{t`Fieldnote`}
+							{t`Sapia LTD`}
 							<span className="grid">
 								<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-[calc(1-var(--mc))]">
 									<span className="size-[.5em] rounded-full bg-stage-applied" />
