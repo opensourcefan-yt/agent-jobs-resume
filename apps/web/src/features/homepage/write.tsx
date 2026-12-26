@@ -148,7 +148,7 @@ export function Write() {
 							/>
 							<div
 								inert={kept || step !== 1}
-								className="col-start-1 row-start-1 flex flex-col gap-[9px] rounded-xl border border-[oklch(0.9_0.006_95)] bg-white px-[13px] py-3 opacity-(--card) shadow-[0_12px_30px_-12px_oklch(0.2_0.01_95/.3)]"
+								className="col-start-1 row-start-1 flex flex-col gap-[9px] rounded-xl border border-[oklch(0.9_0.006_95)] bg-white px-[13px] py-3 opacity-(--card) max-[1280px]:[translate:0_calc(var(--cl)*-72px)] shadow-[0_12px_30px_-12px_oklch(0.2_0.01_95/.3)]"
 							>
 								<div className="flex items-center gap-2">
 									<span className="flex size-[22px] items-center justify-center rounded-xs bg-[oklch(0.94_0.035_150)] text-[oklch(0.42_0.1_150)]">
