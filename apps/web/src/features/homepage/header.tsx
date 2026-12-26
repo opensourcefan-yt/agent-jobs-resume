@@ -59,7 +59,7 @@ export function LandingHeader({ languagePicker }: LanguagePickerProps) {
 					className={cn("hidden size-[30px] dark:block", night && "block")}
 				/>
 				{/* The wordmark stays in the DOM for screen readers and crawlers; the logomark is what shows. */}
-				<span className="sr-only">Reactive Resume</span>
+				<span className="sr-only">Agent4Jobs Resume</span>
 			</a>
 
 			{story && (
