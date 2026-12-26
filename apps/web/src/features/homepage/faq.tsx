@@ -68,6 +68,11 @@ function useQuestions(): Question[] {
 			link: { label: t`Read the self-hosting guide`, href: "https://agent4jobs.mintlify.site/self-hosting/docker" },
 		},
 		{
+			id: "gdpr",
+			question: t`Is the site GDPR compliant?`,
+			answer: t`Agent4Jobs is being built as two sites: Agent4Jobs EU for Europe, with the Europass-style template, and Agent4Jobs Global for outside Europe, with the international template. The EU site is designed around GDPR, with our own privacy notice, data processors and EU data region to be verified before full compliance is claimed.`,
+		},
+		{
 			id: "languages",
 			question: t`Which languages does it speak?`,
 			answer: t`The app is translated into ${languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew.`,
