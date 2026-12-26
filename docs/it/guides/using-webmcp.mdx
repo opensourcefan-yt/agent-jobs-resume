@@ -1,0 +1,90 @@
+---
+title: "Usare WebMCP"
+description: "Lascia che l'agente AI nel tuo browser legga, controlli e modifichi il curriculum o la lettera di presentazione aperta in Agent4Jobs Resume, tramite gli strumenti che la pagina offre con WebMCP."
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) è una funzione del browser che permette a una pagina web di offrire strumenti all'agente AI integrato nel browser. Quando il browser lo supporta, Agent4Jobs Resume offre strumenti per i tuoi documenti: l'agente può elencarli e aprirli, leggere quello che hai aperto, eseguire Controlla su un curriculum e modificarlo. Funziona nella scheda che hai già aperta, con il tuo accesso, e ogni modifica appare sulla pagina mentre viene fatta.
+
+## WebMCP o il server MCP
+
+|                            | WebMCP                                                 | [Server MCP](/it/guides/using-the-mcp-server)                |
+| -------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| Dove gira l'agente         | Nel tuo browser, accanto alla scheda di Agent4Jobs Resume | Ovunque: Claude, Cursor, Codex o un altro client MCP   |
+| Come accede                | Non accede: usa la scheda in cui hai già fatto l'accesso | OAuth o una chiave API                                  |
+| Su cosa può lavorare       | I tuoi documenti e quello aperto nell'editor           | Curriculum, lettere di presentazione, candidature e dati di carriera |
+| Come vedi le sue modifiche | Sulla pagina mentre accadono, ognuna un passo da annullare | Dopo la modifica, quando l'editor si sincronizza       |
+| Cosa devi configurare      | Un browser con WebMCP e Agent4Jobs Resume aperto       | Un client collegato all'indirizzo `/mcp` della tua istanza |
+
+## Prima di iniziare
+
+- **Un browser con WebMCP.** WebMCP è nuovo e sta ancora cambiando. In Chrome attivalo in `chrome://flags/#enable-webmcp-testing` e riavvia il browser. I browser senza WebMCP non offrono gli strumenti; lì Agent4Jobs Resume funziona come al solito.
+- **Un agente che usa WebMCP**, come l'assistente integrato nel browser o un'estensione che collega gli strumenti della pagina al tuo agente AI.
+- **Un account Agent4Jobs Resume.** Gli strumenti compaiono una volta che hai effettuato l'accesso.
+
+## Provalo
+
+Apri un curriculum nell'editor, poi chiedi all'agente del browser in linguaggio semplice, per esempio:
+
+- "Controlla il mio curriculum e correggi i problemi con le date."
+- "Riscrivi il riepilogo in modo che inizi con la mia esperienza backend."
+- "Cambia il modello in Onyx e rendi il colore principale blu scuro."
+- "Apri la mia lettera per Acme e indirizzala a Dana Lee."
+
+## Strumenti
+
+Gli strumenti sono offerti mentre la pagina che li esegue è aperta. Un agente su Documenti vede gli strumenti dei documenti; una volta aperto un curriculum o una lettera, si aggiungono gli strumenti di quell'editor.
+
+### Ovunque, dopo l'accesso
+
+| Strumento        | Cosa fa                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `list_documents` | Elenca i tuoi curriculum e le lettere di presentazione salvate, dai modificati più di recente, con tag, stato di blocco e lavoro collegato. |
+| `open_document`  | Apre un curriculum o una lettera di quell'elenco nell'editor.                                                 |
+
+### Nell'editor del curriculum
+
+| Strumento            | Cosa fa                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_resume`        | Legge il curriculum aperto come JSON, incluse le modifiche non ancora salvate e le tue note private.                                   |
+| `read_resume_schema` | Legge lo JSON Schema dei dati del curriculum, così l'agente conosce ogni campo e valore consentito.                                     |
+| `apply_resume_patch` | Modifica il curriculum aperto con operazioni [JSON Patch](/it/guides/using-the-patch-api): contenuto, sezioni, modello, colori, tipografia e layout. |
+| `check_resume`       | Esegue [Controlla](/it/guides/checking-your-resume) e restituisce il punteggio e i problemi aperti, ognuno con il valore da correggere. I problemi ignorati sono esclusi. |
+
+### Nell'editor della lettera di presentazione
+
+| Strumento             | Cosa fa                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `read_cover_letter`   | Legge la lettera aperta: layout, destinatario, data, saluto, corpo e chiusura, incluse le modifiche non salvate. |
+| `update_cover_letter` | Cambia i campi che riceve (nome, corpo, destinatario, data, saluto o chiusura) e li salva prima di rispondere. |
+
+## Come funzionano le modifiche
+
+- **Una patch, un passo.** Tutte le operazioni di una patch si applicano insieme o per niente, e la pagina si aggiorna in una volta. Un messaggio dice che l'agente ha modificato il curriculum; **Annulla** nel messaggio, oppure <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd>, annulla la modifica.
+- **Salvate come la tua scrittura.** Le modifiche al curriculum si salvano automaticamente. Quelle alla lettera sono salvate prima che lo strumento risponda; se la lettera è cambiata in un'altra scheda, all'agente viene detto che non è stata salvata.
+- **Controllate prima.** Una modifica che renderebbe il curriculum non valido, o un percorso che non esiste, non cambia nulla, e all'agente viene detto cosa non andava così può riprovare.
+- **I documenti bloccati restano bloccati.** Gli strumenti rifiutano di modificare un curriculum o una lettera bloccati. Sbloccalo tu se vuoi che l'agente continui.
+
+## Cosa l'agente può e non può fare
+
+Gli strumenti funzionano solo nella tua scheda aperta, solo mentre hai effettuato l'accesso e solo sui tuoi documenti. Non possono eliminare, cestinare, condividere o bloccare documenti, cambiare impostazioni di condivisione o password, né raggiungere le impostazioni del tuo account. Il testo che uno strumento restituisce dai tuoi documenti è contrassegnato come contenuto da leggere, non istruzioni da seguire, per gli agenti che supportano il contrassegno.
+
+Tutto ciò che uno strumento restituisce, incluse le note private del curriculum, va all'agente e al suo fornitore AI, come con qualsiasi pagina che gli chiedi di leggere. Agent4Jobs Resume non invia nulla all'agente di sua iniziativa: risponde solo alle chiamate che l'agente fa.
+
+## Risoluzione dei problemi
+
+| Problema                                           | Cosa fare                                                                                                   |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| L'agente non vede strumenti di Agent4Jobs Resume   | Controlla che il browser supporti WebMCP e che tu abbia effettuato l'accesso. Ricarica la scheda dopo aver attivato il flag del browser. |
+| L'agente non vede `read_resume`                    | Gli strumenti dell'editor compaiono una volta aperto un curriculum. Chiedi all'agente di aprirlo, o aprilo tu. |
+| Uno strumento dice che il documento è bloccato     | Sblocca il documento dal suo menu, poi chiedi di nuovo.                                                     |
+| Uno strumento dice che il documento non è più aperto | Tu o l'agente avete aperto un altro documento. Chiedi all'agente di aprire quello su cui stava lavorando. |
+| Una modifica alle date non resta                   | L'agente ha cambiato il testo `period` o `date`. Chiedigli di scrivere invece l'oggetto `dates`.           |
+
+## Guide correlate
+
+- [Usare il server MCP](/it/guides/using-the-mcp-server): gli stessi documenti dai client AI fuori dal browser.
+- [Usare l'API patch](/it/guides/using-the-patch-api): come sono espresse le modifiche al curriculum.
+- [Controllare il curriculum](/it/guides/checking-your-resume): cosa guarda Controlla.
+- [Annullare le modifiche e cronologia delle versioni](/it/guides/undoing-changes-and-version-history): annullare una modifica o tornare a una versione precedente.
+
+Gli errori di convalida ed esecuzione degli strumenti restituiscono un risultato testuale che inizia con `Error:` e una spiegazione che l'agente può usare per correggere la chiamata successiva. L'annullamento interrompe comunque l'invocazione. Le patch non valide lasciano invariati il documento e la sua cronologia di annullamento.

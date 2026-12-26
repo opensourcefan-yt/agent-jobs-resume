@@ -1,0 +1,342 @@
+---
+title: "Collegare un provider AI"
+description: "Aggiungi la tua chiave di un provider AI in Agent4Jobs Resume, prova la connessione e scegli quale provider usano l'assistente e le altre funzioni AI."
+---
+
+Agent4Jobs Resume non include un modello AI proprio. Per usare l'assistente, le importazioni AI, la redazione e le altre funzioni AI, collega un provider come OpenAI, Anthropic o Google Gemini. Tutto il resto nell'app funziona senza AI.
+
+Su un'istanza self-hosted, l'amministratore può [configurare un provider condiviso](/self-hosting/job-search-and-ai).
+Le impostazioni mostrano poi che l'AI è abilitata globalmente, e i controlli del provider personale sono nascosti. Puoi usare le funzioni AI
+senza inserire la tua chiave. I passaggi qui sotto si applicano quando i provider personali sono disponibili.
+
+## Prima di iniziare
+
+- Ottieni una chiave API dalla dashboard del tuo provider. Paghi direttamente il provider per ciò che usi. Ollama locale e server compatibili con OpenAI come LM Studio possono collegarsi senza chiave.
+- Sappi quale modello vuoi usare, come `gpt-6-luna` o `claude-haiku-5-5`. Agent4Jobs Resume suggerisce un valore predefinito per ogni provider, ma il tuo account potrebbe non avere accesso a ogni modello.
+
+Le impostazioni **AI** personali mostrano un promemoria di fatturazione prima e dopo che colleghi un provider. Il tuo provider può addebitare sul tuo account le richieste fatte con la tua chiave API, secondo il suo piano. Le connessioni gestite dal server mostrano invece **Gestito dal tuo server**.
+
+## Aggiungere un provider
+
+<Steps>
+  <Step title="Apri le impostazioni AI">
+    Seleziona il tuo nome in fondo alla barra laterale per aprire **Impostazioni**, poi scegli **AI**. Puoi anche andare direttamente su `https://agent4jobs.vercel.app/dashboard/settings/ai`. Le istanze self-hosted usano il proprio indirizzo.
+  </Step>
+  <Step title="Inizia ad aggiungere un provider">
+    Sotto **Connessioni**, seleziona **Aggiungi una connessione**.
+  </Step>
+  <Step title="Scegli il provider e compila i campi">
+    Scegli il tuo provider dall'elenco **Provider**. Agent4Jobs Resume suggerisce il suo **Modello** abituale. Usa **Ottieni una chiave API** per aprire le impostazioni della chiave di quel provider, poi incolla la tua chiave in **Chiave API**. Cambiare provider cancella la chiave digitata. Cambia il modello se ne vuoi uno diverso.
+
+    Per un provider con nome, espandi **Nome e URL di base** solo quando vuoi un **Nome** o un **URL di base** personalizzato. Un indirizzo personalizzato esistente viene mostrato quando modifichi la connessione. Per entrambi i provider compatibili con OpenAI, **URL di base (obbligatorio)** resta visibile. Inserisci un indirizzo `http://` o `https://`; un indirizzo non valido o mancante riceve una spiegazione in linea e non può essere salvato. Il server controlla separatamente quali indirizzi permette.
+
+    <Frame caption="Aggiungi una connessione AI in un'unica finestra">
+      <img src="/images/guides/using-ai/add-provider-dialog.webp" alt="Finestra Aggiungi una connessione con provider, chiave, modello, modelli per attività, nome e URL di base, e Salva e prova" />
+    </Frame>
+
+  </Step>
+  <Step title="Salva e prova">
+    Seleziona **Salva e prova**. Agent4Jobs Resume salva il provider, poi gli invia una piccola richiesta per controllare che la chiave, l'indirizzo e ogni modello che hai configurato funzionino. Se la prova riesce, la finestra si chiude e il provider è pronto da usare.
+  </Step>
+</Steps>
+
+Se la prova fallisce, la finestra spiega la causa e il recupero nella tua lingua. Riprovare **Salva e prova** aggiorna la stessa connessione salvata. Puoi anche chiuderla e usare **Modifica** in seguito.
+
+Dopo la tua prima connessione riuscita nelle impostazioni, **L'AI è pronta** offre cinque passaggi successivi su web e mobile:
+
+- **Migliora riga selezionata**: scegli un curriculum, poi seleziona il testo che vuoi migliorare in Scrivi.
+- **Rivedi la scrittura**: scegli un curriculum e apri il suo controllo Scrittura.
+- **Controlla compatibilità**: scegli una candidatura e apri Compatibilità.
+- **Nuova lettera di presentazione**: apri la creazione della lettera, con un curriculum facoltativo.
+- **Chiedi al coach**: apri il coach Carriera.
+
+Se non hai ancora curriculum o candidature, i selettori offrono di creare un curriculum o salvare un lavoro. Aprire un passaggio successivo non genera testo né invia i tuoi documenti all'AI. Ogni azione AI chiede ancora l'approvazione prima dell'invio. Puoi ignorare questi suggerimenti; aggiungere un'altra connessione funzionante non li mostra di nuovo. La configurazione aperta da un compito di modifica o coaching ti mantiene in quel compito.
+
+<Frame caption="Scegli cosa fare dopo aver collegato il tuo primo provider AI">
+  <img
+    src="/images/guides/using-ai/first-connection-next-steps.png"
+    alt="L'AI è pronta offre Migliora riga selezionata, Rivedi la scrittura, Controlla compatibilità, Nuova lettera di presentazione e Chiedi al coach, con un pulsante per ignorare"
+  />
+</Frame>
+
+### I campi
+
+| Campo             | Cosa inserire                                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Provider**      | L'azienda o il servizio che esegue il modello.                                                                                                                                          |
+| **Chiave API**    | La chiave dalla dashboard del tuo provider. Obbligatoria tranne che per Ollama e i servizi compatibili con OpenAI, dove puoi lasciarla vuota per un server locale che non richiede autenticazione. |
+| **Modello**       | Il nome del modello esattamente come lo scrive il tuo provider. Obbligatorio.                                                                                                           |
+| **Modello veloce** | Facoltativo. Il modello per l'importazione del curriculum, Migliora e la lettura degli annunci di lavoro. Lascialo vuoto per usare **Modello**.                                      |
+| **Modello capace** | Facoltativo. Il modello per l'assistente e le bozze di lettera. Lascialo vuoto per usare **Modello**.                                                                                  |
+| **Nome**          | Un'etichetta che riconoscerai, come «Work OpenAI». Sotto **Nome e URL di base** per i provider con nome. Se lo lasci vuoto, viene usato il nome del provider.                        |
+| **URL di base**   | L'indirizzo a cui vanno le richieste. Sotto **Nome e URL di base** per i provider con nome; obbligatorio e visibile per i servizi compatibili con OpenAI. Cambiarlo richiede di nuovo la chiave API. |
+
+### Scegliere un modello
+
+Usa **Scegli modello**, la freccia accanto a **Modello**, per vedere le scelte integrate anche quando un modello è già selezionato. **Consigliato** offre suggerimenti per il lavoro quotidiano e un'alternativa **Più capace**. **Tutti i modelli** contiene le scelte integrate aggiuntive. Sul web, digitare filtra l'elenco; su mobile, il selettore ha un campo di ricerca.
+
+OpenAI inizia con `gpt-6-luna`, un modello veloce e a costo inferiore per il lavoro quotidiano. I valori predefiniti sono suggerimenti di partenza per le nuove connessioni. I modelli salvati restano come li hai impostati finché non li cambi.
+
+<Frame caption="Scegli un modello integrato o inserisci il tuo ID modello">
+  <img
+    src="/images/guides/using-ai/model-choices.webp"
+    alt="Selettore modelli OpenAI con i gruppi Consigliato e Tutti i modelli"
+  />
+</Frame>
+
+L'elenco integrato è curato per testo e uso di strumenti. Il tuo endpoint e piano decidono quali modelli sono disponibili. Puoi inserire qualsiasi ID modello supportato dal tuo endpoint, incluso un modello privato o personalizzato. Alcuni provider non hanno suggerimenti integrati; il loro campo modello resta modificabile. Controlla il supporto alla chiamata di strumenti con il tuo provider quando scegli un modello personalizzato per l'assistente.
+
+### Modelli per attività (facoltativo)
+
+Per un costo inferiore senza cambiare il tuo modello quotidiano, espandi **Modelli per attività** sotto **Modello** su web o mobile e scegli:
+
+- Un **Modello veloce** per l'importazione del curriculum, Migliora e la lettura degli annunci di lavoro.
+- Un **Modello capace** per l'assistente e le bozze di lettera.
+
+Lascia vuoto uno dei due campi per usare il modello sopra. Una connessione con un modello continua quindi a funzionare esattamente come prima, con la stessa chiave, provider e approvazione. I modelli per attività usano quella stessa connessione; Agent4Jobs Resume non passa mai a un altro provider.
+
+**Salva e prova** controlla ogni modello che hai configurato. Se uno non è disponibile, la connessione resta spenta finché non lo correggi o lo cancelli, così un modello non supportato non viene mai usato in silenzio. Cambiare un modello per attività richiede anche una nuova prova, e mette in pausa il lavoro AI pianificato finché non riabiliti ogni pianificazione. Ogni finestra di approvazione nomina il modello che riceverà quell'azione.
+
+<Frame caption="Modelli veloce e capace facoltativi su un'unica connessione provata">
+  <img
+    src="/images/guides/using-ai/task-models.webp"
+    alt="Finestra Aggiungi provider con Modelli per attività (facoltativo) espanso, che mostra campi Modello veloce e Modello capace vuoti sopra Impostazioni avanzate compresse"
+  />
+</Frame>
+
+### Provider supportati
+
+I suggerimenti favoriscono modelli veloci ed economici per i compiti AI quotidiani. Si applicano quando aggiungi un provider; i modelli salvati restano come selezionati. Puoi inserire un altro modello disponibile per il tuo account.
+
+| Provider                    | Modello predefinito                                  | URL di base predefinito                            |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| OpenAI                      | `gpt-6-luna`                                         | `https://api.openai.com/v1`                        |
+| Anthropic Claude            | `claude-haiku-5-5`                                   | `https://api.anthropic.com/v1`                     |
+| Google Gemini               | `gemini-3.5-flash-lite`                              | `https://generativelanguage.googleapis.com/v1beta` |
+| Vercel AI Gateway           | `openai/gpt-6-luna`                                  | `https://ai-gateway.vercel.sh/v3/ai`               |
+| OpenRouter                  | `anthropic/claude-haiku-5.5`                         | `https://openrouter.ai/api/v1`                     |
+| Mistral AI                  | `mistral-small-latest`                               | `https://api.mistral.ai/v1`                        |
+| Cohere                      | `command-r7b-12-2024`                                | `https://api.cohere.com/v2`                        |
+| xAI Grok                    | `grok-4.3`                                           | `https://api.x.ai/v1`                              |
+| Groq                        | `openai/gpt-oss-20b`                                 | `https://api.groq.com/openai/v1`                   |
+| DeepSeek                    | `deepseek-flash`                                     | `https://api.deepseek.com/v1`                      |
+| Together.ai                 | `Qwen/Qwen3.8-Flash`                                 | `https://api.together.xyz/v1`                      |
+| Fireworks                   | `accounts/fireworks/models/deepseek-v4p1-flash-1017` | `https://api.fireworks.ai/inference/v1`            |
+| Cerebras                    | `qwen-3.8-27b`                                       | `https://api.cerebras.ai/v1`                       |
+| Perplexity                  | `sonar`                                              | `https://api.perplexity.ai`                        |
+| Ollama                      | `gpt-oss:20b-cloud`                                  | `https://ollama.com/api`                           |
+| Compatibile con OpenAI      | nessuno, inserisci il tuo                            | nessuno, inserisci il tuo                          |
+| Compatibile con OpenAI Responses | nessuno, inserisci il tuo                       | nessuno, inserisci il tuo                          |
+
+Ollama usa per impostazione predefinita un modello cloud per il suo URL di base ospitato. Per un server Ollama locale, inserisci il nome di un modello installato su quel server e cambia l'URL di base.
+
+Scegli **Compatibile con OpenAI** per un servizio che supporta Chat Completions (`/chat/completions`). Scegli **Compatibile con OpenAI Responses** quando il servizio richiede l'API Responses (`/responses`). Inserisci il modello e l'URL di base, come `https://gateway.example.com/v1`. Agent4Jobs Resume aggiunge il percorso dell'endpoint. Lascia vuota la chiave API solo se il tuo servizio accetta richieste non autenticate.
+
+Per le connessioni Responses, tieni credenziali, parametri di query e frammenti fuori dall'URL di base. Agent4Jobs Resume invia `store: false` con ogni richiesta. Controlla la politica di conservazione del gateway stesso prima di condividere i tuoi dati.
+
+L'URL di base deve iniziare con `https://` e puntare a un indirizzo pubblico. Sull'istanza ospitata, questo significa che un modello in esecuzione sul tuo computer (per esempio, un Ollama locale) non può essere collegato. Chi fa self-hosting può permettere indirizzi locali e `http://`; vedi [Variabili d'ambiente](/self-hosting/environment-variables).
+
+## Provare di nuovo un provider
+
+Ogni provider salvato compare come una riga sotto **Connessioni**, che mostra il suo nome, modello e gli ultimi quattro caratteri della chiave. Quando imposti modelli per attività, la riga mostra anche quale modello usano i compiti veloci e capaci. La riga mostra **Spento** accanto al nome quando il provider non è in uso.
+
+<Frame caption="Le tue connessioni AI">
+  <img
+    src="/images/guides/using-ai/provider-row-connected.png"
+    alt="Impostazioni AI con la connessione immaginaria Work OpenAI"
+  />
+</Frame>
+
+Seleziona **Prova** su una riga per controllarla di nuovo. Il risultato compare separatamente: **Collegato** con il tempo di andata e ritorno (per esempio, **Collegato · 420 ms**), o un errore che spiega cosa controllare. Il pulsante torna a **Prova**, così puoi eseguirla di nuovo. Una prova fallita rende la connessione non disponibile. Una prova riuscita la rende pronta a meno che tu non l'abbia deliberatamente spenta; **Prova** preserva quella scelta. Accendila in **Modifica** quando vuoi usarla di nuovo.
+
+Una prova fallita mostra uno di questi messaggi:
+
+| Messaggio                                                                                      | Cosa controllare                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La chiave è stata rifiutata. Controlla la chiave e prova di nuovo.                             | Il provider ha risposto con 401 o 403, o non è stata inserita alcuna chiave. Incolla di nuovo la chiave e conferma che appartiene a questo provider.                                                                                                                                           |
+| Il modello non era disponibile o non ha potuto completare la prova. Controlla il suo nome o prova un altro modello. | Il provider ha risposto con 404 o non conosce il modello. Controlla l'ID modello, o l'URL di base se l'hai cambiato.                                                                                                                                                                |
+| Non è stato possibile raggiungere il servizio. Controlla l'indirizzo e la connessione, poi riprova. | Il server di Agent4Jobs Resume non ha potuto collegarsi all'URL di base, o il provider non ha risposto entro 30 secondi. Su un'istanza self-hosted, il server ha bisogno di accesso di rete al provider; aumenta [`AI_TEST_TIMEOUT_MS`](/self-hosting/environment-variables#ai-and-redis) per modelli locali lenti. |
+| Inserisci l'URL di base API del tuo servizio e prova di nuovo.                                 | L'URL di base non punta all'API del provider. Usa l'URL di base API dalla documentazione del tuo provider.                                                                                                                                                                                     |
+| Il provider ha limitato questa richiesta. Aspetta e riprova; controlla la quota del tuo account. | Il provider ha risposto con 429. Aspetta, poi controlla quota e fatturazione con il provider.                                                                                                                                                                                                 |
+| Il provider ha segnalato un errore del server. Riprova più tardi.                              | Il provider ha risposto con un errore 5xx. Riprova più tardi.                                                                                                                                                                                                                                   |
+| Non ha risposto. Controlla la chiave, il modello e l'URL di base.                              | La prova è fallita per un altro motivo. Controlla tutti e tre i campi e prova di nuovo.                                                                                                                                                                                                         |
+
+Il menu **⋯** di ogni riga ha **Elimina provider**, così puoi rimuovere una connessione senza aprirla.
+
+## Modificare, spegnere o eliminare un provider
+
+Seleziona **Modifica** sulla riga di un provider.
+
+<Frame caption="Modifica un provider salvato senza esporre la sua chiave">
+  <img
+    src="/images/guides/using-ai/edit-provider-dialog.webp"
+    alt="Finestra Modifica provider per OpenAI personalizzato immaginario con campi Avanzate espansi, un URL di base locale personalizzato e la chiave salvata lasciata vuota"
+  />
+</Frame>
+
+- **Cambia la chiave, il modello, i modelli per attività, il nome o l'URL di base**, poi seleziona **Salva e prova**. Lascia vuota la **Chiave API** per conservare la chiave salvata. Cambiare la chiave, il modello, i modelli per attività o l'URL di base spegne il provider finché la nuova prova non riesce.
+- **Accendilo o spegnilo** con **Usa questo provider**. Solo un provider che ha superato la prova può essere acceso. Un provider spento resta salvato ma non viene offerto da nessuna parte nell'app.
+- **Eliminalo** dal menu **⋯** della riga o dal pulsante **Elimina provider** sotto **Modifica**, poi conferma con il pulsante rosso **Elimina provider**. Scegli **Conserva provider** per conservarlo. Il provider e la sua chiave archiviata vengono rimossi solo dopo la conferma.
+
+<Frame caption="Conferma prima di eliminare un provider salvato">
+  <img
+    src="/images/guides/using-ai/provider-delete-confirmation.png"
+    alt="Conferma Elimina provider per Connessione funzionante immaginaria, con Conserva provider e un pulsante rosso Elimina provider"
+  />
+</Frame>
+
+<Warning>
+  Eliminare un provider non può essere annullato. Le conversazioni conservano la loro cronologia e le modifiche in attesa, ma l'invio si mette in pausa finché non scegli esplicitamente un'altra destinazione. I documenti e le modifiche che hai già accettato non sono interessati.
+</Warning>
+
+## Vedere il tuo utilizzo AI
+
+Apri **Impostazioni → AI → Questa settimana**. Su mobile nativo, apri **Impostazioni → Provider AI**. Il rapporto mostra i tentativi di richiesta registrati per il tuo account, raggruppati per connessione, azione e modello richiesto. Seleziona **Aggiorna utilizzo** per leggere i totali più recenti. Le settimane vanno da lunedì a domenica nel fuso orario salvato del tuo account; il rapporto mostra le sue date e il fuso orario.
+
+Un tentativo di richiesta significa una chiamata al trasporto del provider dopo i controlli di autorizzazione e contesto del server. Un nuovo tentativo conta di nuovo. Se un assistente chiama un modello, esegue uno strumento, poi chiama di nuovo il modello, sono due tentativi. I frammenti di streaming e gli strumenti che non fanno alcuna richiesta AI non ne aggiungono. Un ripiego di ricerca nativo del provider fa una richiesta AI e conta come tentativo aggiuntivo. Copiare, salvare o riaprire un risultato, i controlli deterministici, la voce del browser e le azioni rifiutate prima dell'invio non ne aggiungono. Anche le prove di connessione del provider e il lavoro AI pianificato contano. La ricerca ordinaria tramite servizio web e la lettura di pagine sono fuori da questo rapporto AI. I nuovi tentativi espliciti di ricerca AI Salva lavoro compaiono come **Ricerca web**; i ripieghi di chat restano sotto l'azione di quella conversazione. Le versioni più vecchie dell'app raggruppano i nuovi tentativi autonomi di ricerca AI sotto **Assistente**.
+
+<Frame caption="Gestisci connessioni AI e tentativi di richiesta">
+  <img
+    src="/images/guides/using-ai/weekly-ai-usage.png"
+    alt="Impostazioni AI con la connessione immaginaria Work OpenAI, tentativi di richiesta Questa settimana, Accesso web e preferenza di memoria"
+  />
+</Frame>
+
+I tentativi di trasporto falliti e annullati restano nella cronologia. Questi totali non sono fatturazione del provider, conteggi di token, costi o prova che il provider abbia ricevuto una richiesta. Il server registra un tentativo prima dell'I/O di rete, quindi un'interruzione del server può lasciare un tentativo registrato non inviato. Le richieste precedenti non vengono ricostruite quando la registrazione diventa disponibile per la prima volta.
+
+I risultati salvati **Libreria** dello spazio di lavoro e le revisioni **Controlla → Scrittura** mostrano il loro conteggio di tentativi registrati, etichetta della connessione, tipo di provider e modello richiesto. Anche le bozze accettate del corpo della lettera mostrano le loro fonti nell'editor della lettera e in Cronologia. La selezione precedente di bozze, le revisioni e il recupero preservano i riferimenti corrispondenti. Le fonti di risposte AI riutilizzate conservano la loro provenienza registrata; salvarle o riutilizzarle non fa un'altra richiesta al provider. I risultati più vecchi dicono **Cronologia delle richieste AI non disponibile per questo risultato.** invece di indovinare un conteggio.
+
+Le importazioni PDF e Word AI revisionate conservano le loro fonti in **Cronologia** del curriculum su web e mobile, incluse copie di proprietà e versioni salvate. Le fonti restano fuori dal JSON portatile del curriculum e dai download per il datore di lavoro. I risultati di importazione da server più vecchi possono non avere alcuna fonte registrata; leggerli di nuovo non è automatico. Vedi [Importare un curriculum](/it/guides/importing-resumes#review-what-came-in).
+
+**Migliora** mostra i tentativi registrati del suggerimento revisionato, la connessione originale e il modello. **Sostituisci** conserva quelle fonti con il curriculum o la lettera modificati; **Conserva il mio** lascia il documento invariato. Annulla e Ripeti portano le fonti con la formulazione accettata, incluso un suggerimento con formulazione identica. Le fonti precedenti di importazione o bozza restano. Salvare, recuperare, Annulla e Ripeti non generano mai di nuovo; il rapporto settimanale conta ancora il tentativo originale se scarti o annulli il suo risultato. I suggerimenti da server più vecchi restano utilizzabili con cronologia delle richieste sconosciuta.
+
+Accettare una modifica dell'assistente o una riscrittura **Scrittura** conserva anche le fonti registrate del risultato salvato con il documento. Le modifiche in attesa, rifiutate e non aggiornate non aggiungono fonti. Annulla ripristina il contenuto e le fonti precedenti; accettare di nuovo riutilizza il risultato registrato. Se diverse modifiche accettate condividono una risposta, annullarne solo una conserva la fonte di quella risposta per le altre. Queste azioni non fanno alcuna nuova richiesta al provider, e i record precedenti senza fonti restano sconosciuti.
+
+<Frame caption="La Cronologia conserva la fonte originale della revisione Scrittura accettata dopo che la sua connessione immaginaria viene eliminata.">
+  <img
+    src="/images/guides/using-ai/accepted-writing-sources.png"
+    alt="Cronologia curriculum che mostra un tentativo di richiesta AI da AI Revisione Immaginaria, provider compatibile con OpenAI, modello review-main, e le versioni salvate corrente e precedenti."
+  />
+</Frame>
+
+Rinominare, cambiare o eliminare una connessione non riscrive le sue etichette o modelli storici. L'utilizzo resta leggibile senza un provider AI attivo. L'esportazione dell'account include la cronologia di utilizzo, e eliminare l'account la rimuove. Un server più vecchio senza rapporto mostra un avviso di aggiornamento/nuovo tentativo.
+
+## Quale provider viene usato
+
+Puoi salvare diversi provider, per esempio uno per account o uno per modello.
+
+- Un provider è il tuo **predefinito**, contrassegnato **Predefinito** in **Impostazioni → AI**. Per cambiarlo, scegli **Rendi predefinito** su un altro provider acceso e provato. Ogni funzione AI in cui non scegli un provider usa il predefinito.
+- La prima connessione funzionante diventa il predefinito esplicito. Usare un'altra connessione in una conversazione non lo cambia. Se il predefinito non è disponibile, altre azioni offrono la connessione funzionante più vecchia e ti chiedono di approvare quella destinazione prima dell'invio.
+- Le conversazioni conservano il provider con cui sono iniziate. Quando smette di funzionare, la cronologia e le proposte in attesa restano leggibili. Scegli un altro modello e approva l'invio dei messaggi precedenti lì prima di continuare. La preparazione pianificata usa solo la sua connessione selezionata. Eliminare o spegnere quella connessione, o cambiarne chiave, modello o indirizzo, mette in pausa le pianificazioni associate e annulla il lavoro in coda. Scegli una connessione provata e approvala quando abiliti di nuovo la pianificazione; non passa mai automaticamente al predefinito. Una richiesta già inviata non può essere richiamata.
+- L'aggiornamento alla pianificazione legata al destinatario mette in pausa una volta le pianificazioni esistenti di preparazione al colloquio. Rivedile e abilitale di nuovo per approvare la loro connessione. Se un amministratore cambia i dettagli di una connessione gestita dal server, il lavoro pianificato rifiuta quella destinazione cambiata finché non la approvi di nuovo.
+- In **Usa questo provider**, l'interruttore mostra il risultato salvato di ogni modifica. Se accenderlo o spegnerlo fallisce, l'interruttore resta come salvato e la finestra dice perché.
+- La pratica vocale usa il predefinito quando il suo provider offre modelli vocali, altrimenti un altro provider che li offre, altrimenti il tuo browser.
+- L'**assistente** ti permette di cambiare modello dal menu modello nella sua intestazione in qualsiasi momento. Vedi [Usare l'assistente](/guides/using-the-assistant).
+- **Controlla → Scrittura** ti permette di scegliere il provider per ogni revisione.
+
+## Collegarsi invece dall'assistente
+
+Se nessun provider è ancora collegato, aprire l'assistente nell'editor mostra **Collega un provider AI** con OpenAI, Anthropic e **Altro · Compatibile con OpenAI**. Inserisci lì la tua chiave e modello e seleziona **Collega**. Salva e prova il provider allo stesso modo delle impostazioni. Ogni compito protetto ha anche **Configura AI**, che apre la stessa configurazione senza lasciare il tuo lavoro. Le connessioni salvate esistenti mostrano controlli di riparazione invece del testo di prima esecuzione. Per gli altri provider, usa **AI**.
+
+Se la ricerca della connessione fallisce, riprovala prima di configurare un altro provider. Le tue connessioni salvate non sono cambiate. Le pianificazioni di preparazione al colloquio mostrano un'azione di nuovo tentativo mentre le connessioni non sono disponibili; la configurazione torna dopo una ricerca riuscita.
+
+![La preparazione al colloquio conserva il suo modulo e offre Riprova quando le connessioni AI non possono essere caricate](/images/guides/career/rx98-schedule-lookup-error.png)
+
+<Frame caption="L'assistente ha bisogno di un provider; la modifica manuale resta disponibile">
+  <img
+    src="/images/guides/using-ai/assistant-connect-provider.webp"
+    alt="Scelte di connessione dell'assistente accanto all'editor, senza alcun provider AI collegato"
+  />
+</Frame>
+
+I suggerimenti di provider e modello sono inclusi nell'app. Aprire le impostazioni non richiede loghi o un catalogo da models.dev. Puoi ancora inserire un ID modello personalizzato.
+
+## Come viene archiviata la tua chiave
+
+La tua chiave API personale è crittografata sul server di Agent4Jobs Resume con AES-256-GCM prima di essere salvata, e non viene mai mostrata di nuovo. Le impostazioni mostrano sempre solo gli ultimi quattro caratteri. Quando una funzione ha bisogno della chiave, il server la decrittografa solo il tempo necessario per chiamare il tuo provider.
+
+Le istanze self-hosted crittografano le chiavi con la variabile d'ambiente `ENCRYPTION_SECRET`. Finché non è impostata, **AI** mostra «Le connessioni AI non sono disponibili su questo server finché ENCRYPTION_SECRET non è impostata.» Se il segreto cambia in seguito, le chiavi salvate non possono più essere decrittografate. L'errore ti chiede di inserire di nuovo la chiave: apri **Impostazioni → AI**, seleziona **Modifica** sul provider, incolla la chiave e seleziona **Salva e prova**.
+
+## Cosa viene inviato al tuo provider
+
+Le richieste vanno dal server di Agent4Jobs Resume al provider che hai scelto, usando la tua chiave. Ogni azione interattiva ti chiede di approvare il suo provider, modello e dati prima dell'invio. Annullare mantiene il compito disponibile. Le modifiche alla destinazione mentre l'approvazione è aperta richiedono un'altra approvazione. Le richieste pianificate si eseguono solo dopo che abiliti la pianificazione. Ogni azione spiega i suoi input e la connessione:
+
+| Funzione                     | Cosa viene inviato                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assistente                   | Il tuo messaggio, il curriculum o la lettera aperti (a meno che tu non li rimuova dal messaggio), l'annuncio di lavoro e le tue note sulla candidatura collegata (a meno che tu non rimuova l'annuncio), gli allegati che aggiungi e i messaggi precedenti nella conversazione. |
+| **Migliora riga selezionata** | La riga che stai migliorando e il resto di quel campo.                                                                                                                                                                                         |
+| **Controlla → Scrittura**    | Il testo del tuo curriculum.                                                                                                                                                                                                                      |
+| Importare un file PDF o Word | PDF: il file completo solo dopo aver scelto la lettura AI; la lettura locale non invia nulla. Word: testo del documento estratto dopo l'approvazione.                                                                                             |
+| Redigere una lettera         | Il curriculum collegato e l'annuncio di lavoro della candidatura.                                                                                                                                                                                 |
+| Aggiungere una candidatura   | Testo dell'annuncio di lavoro che incolli o importi da un URL.                                                                                                                                                                                    |
+
+Carriera aggiunge questi usi:
+
+| Azione                            | Cosa viene inviato                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Redazione e revisione dello spazio di lavoro | L'annuncio e i dettagli della candidatura, il colloquio pertinente, le note, i documenti selezionati inviati o correnti, fatti e storie utilizzabili, preferenze e la risposta o il messaggio in revisione. |
+| Coach Carriera                    | Il tuo messaggio, i messaggi precedenti e gli allegati nella conversazione, più il contesto della candidatura e delle Conoscenze che lasci attivo. La ricerca web è un'adesione separata. |
+| Briefing pianificato del colloquio | Il contesto del colloquio e della candidatura usato dalla preparazione al colloquio, tramite la connessione AI scelta dalla pianificazione.                                             |
+| Trascrizione vocale               | La tua registrazione o il file audio scelto, alla connessione vocale nominata accanto all'azione.                                                                                        |
+| Lettura ad alta voce di una domanda di pratica | Il testo della domanda, alla connessione vocale selezionata; può essere usata invece la voce del browser.                                                                       |
+
+Le azioni di testo dello spazio di lavoro usano la tua connessione predefinita. Le **Impostazioni vocali** possono usare un'altra connessione con capacità vocale o la voce del browser. L'utilizzo vocale può essere fatturato separatamente dal coaching testuale. La scoperta automatica dei ruoli usa la tua connessione di ricerca web; non ha bisogno di un modello AI. Vedi [Controlli Carriera e dati](/it/guides/career-workspace-reference#coach-context-and-ai-actions).
+
+Una connessione diretta OpenAI, Anthropic o Google Gemini può riprovare la ricerca dopo che il servizio web rifiuta la sua chiave o esaurisce la sua quota, se approvi quella possibilità nella finestra di condivisione dell'operazione. Il ripiego riceve la query approvata e il Paese di ricerca, senza aggiungere contesto di documenti o Conoscenze. Può aggiungere richieste AI e addebiti. Non si presuppone che endpoint personalizzati e gateway compatibili lo supportino; singoli modelli possono ancora rifiutare. La scoperta pianificata continua a usare il suo servizio web.
+
+Se la ricerca web fallisce in Coach o nell'assistente del documento, il messaggio nomina una chiave rifiutata, una quota esaurita o un limite temporaneo di richieste. **Configura accesso web** apre la riparazione della connessione personale senza perdere il tuo messaggio non inviato. Un servizio gestito dal server ti indirizza invece all'amministratore del server. Se la lettura migliorata della pagina fallisce e il lettore integrato riesce, il messaggio dice quale lettore è stato usato; una ricerca server funzionante resta separata dal tuo lettore di pagine personale.
+
+<Frame caption="Riparare una chiave di ricerca web rifiutata in Coach; conversazione immaginaria">
+  <img
+    src="/images/guides/career/coach-web-recovery.png"
+    alt="Coach nomina una chiave di ricerca web rifiutata, offre Configura accesso web e conserva il prossimo messaggio non inviato nel compositore."
+  />
+</Frame>
+
+Il tuo provider gestisce quei dati secondo i suoi termini e la sua informativa sulla privacy. Agent4Jobs Resume conserva le conversazioni dell'assistente e i loro allegati nel tuo account finché non elimini la conversazione.
+
+## Guide correlate
+
+<CardGroup cols={2}>
+  <Card title="Usare l'assistente" href="/guides/using-the-assistant">
+    Chiedi modifiche e rivedi le modifiche che propone.
+  </Card>
+  <Card title="Strumenti dell'assistente" href="/it/guides/ai-agent-tools">
+    Cosa può leggere e fare l'assistente in una conversazione.
+  </Card>
+  <Card title="Controllare il tuo curriculum" href="/it/guides/checking-your-resume">
+    Ottieni una revisione AI della tua formulazione in modalità Controlla.
+  </Card>
+  <Card title="Importare curriculum" href="/it/guides/importing-resumes">
+    Trasforma un curriculum PDF o Word esistente in uno modificabile.
+  </Card>
+</CardGroup>
+
+<Frame caption="Una prova riuscita preserva una scelta deliberata Spento.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off.png"
+    alt="Provider compatibile immaginario collegato con successo mentre Spento e Predefinito restano visibili, con istruzioni per accenderlo in Modifica."
+  />
+</Frame>
+
+<Frame caption="Controlli di connessione a larghezza telefono, in aspetto chiaro e scuro.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-light.png"
+    alt="Controlli di connessione AI a larghezza telefono con un provider Spento dopo una prova riuscita."
+  />
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-dark.png"
+    alt="Gli stessi controlli di connessione in aspetto scuro."
+  />
+</Frame>
+
+<Frame caption="Una chiave rifiutata mantiene Prova disponibile e spiega cosa controllare.">
+  <img
+    src="/images/guides/using-ai/provider-error-phone.png"
+    alt="Elenco provider a larghezza telefono con la connessione predefinita per prima e una chiave immaginaria rifiutata sotto, con Prova ancora disponibile."
+  />
+</Frame>
+
+Prima di ogni generazione, il server controlla di nuovo i documenti selezionati e le Conoscenze condivise, poi controlla che la connessione AI catturata sia ancora disponibile. Un provider spento o eliminato, o Conoscenze escluse, prima di quell'autorizzazione impedisce la richiesta. L'autorizzazione rilascia i blocchi del database prima di contattare il provider. Una modifica confermata dopo l'autorizzazione può correre in parallelo a una richiesta già autorizzata; non può richiamare dati già inviati. Cambiare il predefinito non reindirizza una richiesta approvata a un'altra connessione.
+
+All'aggiornamento, gli account senza un predefinito esplicito usano il loro provider funzionante più vecchio. Questo può cambiare la destinazione usata dai client API e MCP legacy che in precedenza seguivano il provider usato più di recente. Scegli un predefinito esplicito nelle impostazioni AI per conservare una destinazione specifica.

@@ -1,0 +1,226 @@
+---
+title: "Usare l'API patch"
+description: "Modifica singoli campi di un curriculum Agent4Jobs Resume con JSON Patch (RFC 6902): aggiungi, rimuovi, sostituisci e sposta elementi, imposta le date ed evita di sovrascrivere modifiche."
+---
+
+L'endpoint patch ti consente di apportare modifiche piccole e mirate al contenuto di un curriculum senza inviare l'intero documento. Invii un elenco di operazioni [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902) e il server le applica tutte insieme e restituisce il curriculum aggiornato. È lo stesso meccanismo utilizzato dallo strumento `apply_resume_patch` del server MCP.
+
+## Prima di iniziare
+
+- Crea una chiave API e prova una prima richiesta, come descritto in [Using the API](/guides/using-the-api).
+- Trova l'ID del curriculum con `GET /api/openapi/resumes`, quindi recupera il suo contenuto attuale con `GET /api/openapi/resumes/{id}`. I percorsi nelle tue operazioni puntano all'oggetto `data` di quella risposta.
+- Tieni a portata di mano lo [schema JSON Agent4Jobs Resume](/it/guides/json-resume-schema). Elenca ogni campo, il suo tipo e i campi di cui un nuovo elemento ha bisogno.
+
+## Scegliere PATCH o PUT
+
+| Vuoi                                                        | Usa                             |
+| ----------------------------------------------------------- | ------------------------------- |
+| Modificare un campo, come il titolo professionale o il nome di un'azienda | `PATCH /resumes/{id}`           |
+| Aggiungere, rimuovere o riordinare voci in una sezione      | `PATCH /resumes/{id}`           |
+| Modificare il modello, i colori, i caratteri o il layout   | `PATCH /resumes/{id}`           |
+| Rinominare il curriculum, modificarne lo slug o i tag, o renderlo pubblico | `PUT /resumes/{id}`             |
+| Sostituire l'intero contenuto del curriculum in una volta   | `PUT /resumes/{id}` con `data`  |
+
+PATCH modifica solo `data` del curriculum. Il nome, lo slug, i tag e l'impostazione di pubblicazione si trovano fuori da `data`, quindi modificali con `PUT`, che aggiorna solo i campi che invii.
+
+## Inviare una patch
+
+```http
+PATCH /api/openapi/resumes/{id}
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+```
+
+Il corpo contiene le operazioni e, facoltativamente, la versione del curriculum su cui le hai basate:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }]
+}
+```
+
+| Campo               | Obbligatorio | Descrizione                                                                                                                                                                        |
+| ------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operations`        | Sì           | Almeno un'operazione JSON Patch. Vengono eseguite in ordine.                                                                                                                       |
+| `expectedUpdatedAt` | No           | Il valore `updatedAt` del curriculum quando lo hai letto. Se da allora il curriculum è cambiato, la patch viene rifiutata con `409`. Vedi [Evitare di sovrascrivere altre modifiche](#avoid-overwriting-other-edits). |
+
+Ogni operazione ha queste proprietà:
+
+| Proprietà | Obbligatorio                    | Descrizione                                                                                                             |
+| --------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `op`      | Sì                              | `add`, `remove`, `replace`, `move`, `copy` o `test`                                                                     |
+| `path`    | Sì                              | Un [JSON Pointer (RFC 6901)](https://datatracker.ietf.org/doc/html/rfc6901) nei dati del curriculum, come `/basics/name` |
+| `value`   | Per `add`, `replace` e `test`   | Il valore da scrivere o confrontare                                                                                     |
+| `from`    | Per `move` e `copy`             | Un JSON Pointer all'origine                                                                                             |
+
+Una patch riuscita restituisce `200` con l'intero curriculum aggiornato, incluso il suo nuovo `updatedAt`.
+
+## Esempi
+
+### Sostituire i campi di base
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      { "op": "replace", "path": "/basics/name", "value": "David Kowalski" },
+      { "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }
+    ]
+  }'
+```
+
+### Aggiungere una voce di esperienza
+
+Una nuova voce deve essere un elemento completo: includi ogni campo obbligatorio di quel tipo di elemento, un `id` univoco (un UUID) e `"hidden": false`. Imposta le sue date in `dates` e lascia `period` vuoto; lo compilerà il server.
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      {
+        "op": "add",
+        "path": "/sections/experience/items/0",
+        "value": {
+          "id": "019a0000-0000-7000-8000-000000000001",
+          "hidden": false,
+          "company": "Northwind Games",
+          "position": "Senior Gameplay Engineer",
+          "location": "Remote",
+          "period": "",
+          "dates": { "start": "2024-01", "end": null, "present": true },
+          "website": { "url": "", "label": "" },
+          "description": "<p>Leading the combat systems team.</p>",
+          "roles": []
+        }
+      }
+    ]
+  }'
+```
+
+Un indice numerico inserisce in quella posizione (`0` mette la voce per prima). L'indice speciale `-` aggiunge alla fine, come in `/sections/skills/items/-`.
+
+### Rimuovere una voce
+
+Rimuovi la seconda competenza:
+
+```json
+{ "operations": [{ "op": "remove", "path": "/sections/skills/items/1" }] }
+```
+
+### Spostare una voce all'interno di una sezione
+
+Sposta la prima voce di esperienza alla terza posizione:
+
+```json
+{ "operations": [{ "op": "move", "from": "/sections/experience/items/0", "path": "/sections/experience/items/2" }] }
+```
+
+### Modificare il design
+
+Cambia il modello e il colore primario:
+
+```json
+{
+  "operations": [
+    { "op": "replace", "path": "/metadata/template", "value": "bronzor" },
+    { "op": "replace", "path": "/metadata/design/colors/primary", "value": "rgba(37, 99, 235, 1)" }
+  ]
+}
+```
+
+### Nascondere una sezione
+
+```json
+{ "operations": [{ "op": "replace", "path": "/sections/interests/hidden", "value": true }] }
+```
+
+## Date
+
+Le voci di esperienza (e i suoi ruoli), istruzione, progetti e volontariato, oltre a premi, certificazioni e pubblicazioni, hanno un oggetto `dates` strutturato:
+
+```json
+"dates": { "start": "2022-03", "end": null, "present": true }
+```
+
+| Campo     | Valore                                                                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Un anno (`"2022"`) o un anno e un mese (`"2022-03"`), oppure `null`. Le voci con data singola (premi, certificazioni, pubblicazioni) usano solo `start`. |
+| `end`     | Un anno o un anno e un mese, oppure `null` mentre la voce è in corso o per le date singole.                                                  |
+| `present` | `true` quando la voce è in corso. Viene stampato come "Presente" nella lingua del curriculum.                                                 |
+| `raw`     | Facoltativo. Testo della data personalizzato, o testo importato che non è stato possibile leggere esattamente. Viene stampato così com'è scritto, qualunque sia il formato della data. |
+
+**Scrivi `dates`, non il testo.** Ogni voce ha anche un campo di testo, `period` (intervalli) o `date` (date singole). A ogni salvataggio, il server riscrive quel testo a partire da `dates`, nella lingua e nel formato data del curriculum (`/metadata/page/dateFormat`: `short`, `long`, `numeric` o `iso`). Una patch che modifica solo `period` o `date` viene sovrascritta e il curriculum mantiene le sue vecchie date.
+
+Per modificare le date di una voce, sostituisci l'intero oggetto:
+
+```json
+{
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/sections/experience/items/0/dates",
+      "value": { "start": "2021", "end": "2024-06", "present": false }
+    }
+  ]
+}
+```
+
+Con il formato data `long`, il `period` di quella voce diventa "2021 – giugno 2024". Una voce inviata senza `dates` (ad esempio da un'esportazione più vecchia) le fa leggere dal suo testo.
+
+## Evitare di sovrascrivere altre modifiche
+
+Qualcuno potrebbe modificare il curriculum nel browser tra la tua lettura e la tua scrittura. Due strumenti ti proteggono:
+
+**`expectedUpdatedAt`** rifiuta l'intera patch se il curriculum è cambiato dopo che lo hai letto. Invia il valore `updatedAt` della tua ultima lettura:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Lead Game Developer" }]
+}
+```
+
+Se il curriculum è andato avanti, ricevi `409` con il codice `RESUME_VERSION_CONFLICT` e l'`updatedAt` attuale in `data`. Leggi di nuovo il curriculum, ricostruisci le tue operazioni e riprova.
+
+**`test`** controlla un valore prima che le altre operazioni vengano eseguite. Se non corrisponde, non viene applicato nulla:
+
+```json
+{
+  "operations": [
+    { "op": "test", "path": "/basics/name", "value": "David Kowalski" },
+    { "op": "replace", "path": "/basics/name", "value": "Dave Kowalski" }
+  ]
+}
+```
+
+## Cosa succede quando viene applicata una patch
+
+- **Tutto o niente.** Le operazioni vengono eseguite in ordine all'interno di una sola transazione. Se un'operazione fallisce, o il risultato non corrisponde allo schema del curriculum, nessuna di esse viene salvata.
+- **Validazione.** Il curriculum sottoposto a patch deve superare la stessa validazione di qualsiasi altro salvataggio. Ad esempio, `/metadata/template` deve essere uno dei modelli disponibili. I campi di testo formattato come `description` e `/summary/content` sono stringhe HTML, quindi invia HTML (`<p>…</p>`) anziché testo semplice o Markdown.
+- **Cronologia.** Ogni patch riuscita salva una versione nella cronologia del curriculum. Appare come **Modifica AI**, descritta come "dall'assistente o dall'API", e puoi ripristinare una versione precedente dall'editor. Vedi [Undoing changes and version history](/guides/undoing-changes-and-version-history).
+- **Le lettere di presentazione escono dal curriculum.** Se una patch aggiunge una sezione di tipo `cover-letter`, il server salva la sua lettera come lettera di presentazione separata collegata al curriculum e rimuove la sezione. Gestisci invece le lettere con gli endpoint `/cover-letters`.
+- **I curriculum pubblici si aggiornano subito.** Se il curriculum è pubblico, la modifica è visibile immediatamente sulla sua pagina pubblica.
+
+## Errori
+
+| Stato  | Codice                     | Causa                                                                                                                                                                                                                                     |
+| ------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `BAD_REQUEST`              | Il corpo è malformato, ad esempio `operations` è vuoto o a un'operazione manca `value` o `from`.                                                                                                                                          |
+| `400`  | `INVALID_PATCH_OPERATIONS` | Un'operazione ha come destinazione un percorso che non esiste, un `test` è fallito, o il risultato non corrisponde allo schema. `data` contiene l'`index` non riuscito, l'`operation` e un `code` come `TEST_OPERATION_FAILED` o `OPERATION_PATH_UNRESOLVABLE`. |
+| `401`  | `UNAUTHORIZED`             | La chiave API manca, è stata revocata o è scaduta.                                                                                                                                                                                        |
+| `404`  | `NOT_FOUND`                | Il curriculum non esiste o appartiene a qualcun altro.                                                                                                                                                                                    |
+| `409`  | `RESUME_VERSION_CONFLICT`  | Il curriculum è cambiato dopo `expectedUpdatedAt`.                                                                                                                                                                                        |
+| `403`  | `RESUME_LOCKED`            | Il curriculum è bloccato. Sbloccalo con `POST /resumes/{id}/lock` e `{ "isLocked": false }`, oppure nell'app.                                                                                                                             |
+
+<Note>Le scritture su un curriculum bloccato restituiscono HTTP `403` con codice `RESUME_LOCKED`. Sblocca il curriculum prima di riprovare.</Note>
+
+## Guide correlate
+
+- [Using the API](/guides/using-the-api): chiavi, autenticazione e gli altri endpoint.
+- [Schema JSON Agent4Jobs Resume](/it/guides/json-resume-schema): ogni percorso e tipo di valore a cui puoi applicare una patch.
+- [Using the MCP server](/it/guides/using-the-mcp-server): lascia che un client AI scriva queste patch per te.

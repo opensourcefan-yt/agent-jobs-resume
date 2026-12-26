@@ -1,0 +1,177 @@
+---
+title: "Conoscere l'editor del curriculum"
+description: "Un tour dell'editor Agent4Jobs Resume: barra dell'editor, modalità Scrivi, Design, Controlla e Condividi, tela della pagina, salvataggio automatico e blocco di un curriculum."
+---
+
+L'editor è dove scrivi e dai forma a un curriculum. Questa pagina spiega cosa fa ogni parte, come viene salvato il lavoro e come bloccare un curriculum finito così non cambia per errore.
+
+L'editor ha tre parti:
+
+- **La barra dell'editor** in alto, con nome del documento, selettore modalità e azioni come **Cronologia** e **Scarica PDF**.
+- **Il pannello** a sinistra. Ciò che mostra dipende dalla modalità. In Scrivi, una sezione sostituisce l'indice e una voce sostituisce la sua sezione. Usa il pulsante indietro per tornare. Assistente e Cronologia prendono il posto dello stesso pannello.
+- **La tela della pagina** a destra. Mostra il curriculum esattamente come si stamperà e si aggiorna mentre scrivi.
+
+Per lasciare l'editor, seleziona la freccia indietro all'estrema sinistra della barra. Normalmente legge **Indietro ai documenti**; aperto dall'area di lavoro di una candidatura o dalle sue righe **Cosa hai inviato**, nomina quella candidatura (per esempio **Indietro a Cloudflare**) e torna lì, ma solo dopo aver controllato che la candidatura possieda ancora questo documento.
+
+## La barra dell'editor
+
+Da sinistra a destra:
+
+| Parte                                           | Cosa fa                                                                                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Freccia indietro                                | Torna a Documenti, o alla candidatura da cui hai aperto l'editor. Eventuali modifiche non salvate vengono prima salvate.                                     |
+| Nome del documento                              | Apre il menu del documento (vedi sotto). Sotto il nome c'è lo stato di salvataggio.                                                                          |
+| **Scrivi** · **Design** · **Controlla** · **Condividi** | Cambia il pannello tra modalità. **Controlla** mostra quanti problemi sono aperti, o un segno di spunta quando non ce ne sono. **Condividi** mostra un punto quando il curriculum è pubblico. |
+| **Cronologia** (icona orologio)                 | Sostituisce il pannello corrente con **Cronologia**, dove puoi anteprimere e ripristinare versioni precedenti.                                              |
+| **Assistente** (icona scintilla)                | Apre o chiude l'assistente AI.                                                                                                                               |
+| **Scarica PDF**                                 | Scarica subito il curriculum come PDF. La freccia accanto (**Altri formati di download**) apre il menu di download con altri formati e **Stampa**.           |
+
+Su schermi più stretti alcuni pulsanti mostrano solo l'icona e **Cronologia** si sposta nel menu del documento. Vedi [Modificare su telefono o tablet](/it/guides/editing-on-mobile).
+
+### Il menu del documento
+
+Seleziona il nome del documento per aprire il menu del documento.
+
+<Frame caption="Le azioni documento restano nel menu del nome">
+  <img
+    src="/images/guides/editor-overview/document-menu.webp"
+    alt="Menu documento curriculum con rinomina, duplica, tag, blocco, copia, traduzione, note, dettagli, stampa e Sposta nel cestino"
+  />
+</Frame>
+
+| Voce                                   | Cosa fa                                                                                                                                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rinomina…**                          | Modifica il nome del curriculum sul posto. Premi Invio o lascia il campo per salvare; Esc annulla.                                                                          |
+| **Tag…**                               | Apre modifica tag separata. Seleziona **Salva tag** per salvare i tag.                                                                                                      |
+| **Duplica**                            | Fa una copia del curriculum.                                                                                                                                                |
+| **Blocca modifica** / **Sblocca modifica** | Rende il curriculum di sola lettura, o di nuovo modificabile. Vedi [Bloccare un curriculum](#bloccare-un-curriculum).                                                  |
+| **Note**                               | Apre le tue note private per questo curriculum. Vedi [Usare note private](/guides/using-private-notes).                                                                    |
+| **Dettagli**                           | Mostra quando il curriculum è stato creato e modificato per ultimo, modello, lingua, lunghezza in pagine e se è condiviso.                                                 |
+| **Stampa**                             | Prepara il PDF e apre la finestra di stampa del browser.                                                                                                                   |
+| **Sposta nel cestino**                 | Sposta il curriculum nel Cestino e ti riporta a Documenti. Un messaggio offre **Annulla** e il curriculum resta nel Cestino per 30 giorni. Vedi [Usare il cestino](/guides/using-the-trash). |
+
+## Le quattro modalità
+
+Il selettore modalità al centro della barra cambia ciò che mostra il pannello. La pagina resta in vista in ogni modalità.
+
+- **Scrivi** è per il contenuto: nome e contatti, riepilogo e ogni sezione e voce. Vedi [Compilare i tuoi dati](/it/guides/filling-in-your-details) e [Gestire le sezioni](/guides/managing-sections).
+- **Design** è per l'aspetto della pagina: modello, intestazioni voci, caratteri, colori, formato pagina e layout. Vedi [Scegliere un modello](/it/guides/choosing-a-template) e [Cambiare l'aspetto delle voci](/it/guides/changing-how-entries-look).
+- **Controlla** rivede il curriculum per problemi e può confrontarlo con un annuncio di lavoro. Vedi [Controllare il tuo curriculum](/it/guides/checking-your-resume).
+- **Condividi** pubblica il curriculum come pagina web e imposta indirizzo e privacy. L'area pagina anteprime la pagina web invece del PDF. Vedi [Condividere il tuo curriculum come pagina web](/guides/sharing-your-resume-publicly).
+
+Quando non stai scrivendo in un campo, premi <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> o <kbd>4</kbd> per passare a Scrivi, Design, Controlla o Condividi. La modalità fa parte dell'indirizzo della pagina, quindi ricaricare la pagina o aprire un segnalibro ti mantiene nella stessa modalità.
+
+### L'indirizzo dell'editor
+
+Ogni curriculum ha la propria pagina editor. Il suo indirizzo è l'indirizzo della tua istanza seguito da `/builder/` e l'ID del curriculum, per esempio `https://agent4jobs.vercel.app/builder/01a0efa5-6529-745e-950a-521ef5b8afc7`. Aprire quell'indirizzo carica il curriculum per la modifica; devi aver effettuato l'accesso al tuo account e puoi aprire solo curriculum che ti appartengono. L'ID è lo stesso che l'API usa per un curriculum. Vedi [Usare l'API](/guides/using-the-api).
+
+L'indirizzo può portare impostazioni extra, che l'editor legge quando la pagina si apre:
+
+| Impostazione       | Apre l'editor con                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `?mode=design`     | Il pannello Design. Usa `write`, `design`, `check` o `share` per scegliere qualsiasi modalità.                    |
+| `?version=<id>`    | Una versione passata, di sola lettura. Vedi [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history). |
+| `?assistant=new`   | L'assistente aperto su una nuova conversazione.                                                                    |
+| `?ask=<text>`      | Il compositore dell'assistente compilato, pronto da inviare.                                                       |
+| `?applicationId=`  | L'editor preparato per una candidatura.                                                                            |
+| `?imported=<file>` | Una nota che il curriculum proviene da un file importato.                                                          |
+
+Le lettere di presentazione funzionano allo stesso modo e si aprono a `/builder/letter/<cover-letter-id>`. Vedi [Scrivere una lettera di presentazione](/guides/writing-a-cover-letter).
+
+## La tela della pagina
+
+La pagina a destra è un'anteprima dal vivo del PDF che scaricherai. Ogni pagina ha un'etichetta sopra, come **Pagina 1**.
+
+- **Fai clic su una riga sulla pagina per modificarla.** Passare sopra la pagina tinge il blocco sotto il puntatore. Facendo clic lo selezioni e lo apri nel pannello Scrivi. In **Scrivi**, un'etichetta sul contorno nomina sezione e voce, per esempio **Esperienza · Northwind Labs**. Facendo clic su nome o contatti apri la scheda Base. Premi <kbd>Esc</kbd> per cancellare la selezione.
+- **Modifiche proposte** dall'assistente o da Controlla appaiono sulla pagina, con testo vecchio barrato e testo nuovo evidenziato. Nulla cambia finché non le accetti.
+- **Avviso trabocco.** Se il contenuto scorre su una pagina extra, l'etichetta sopra la prima pagina identifica la pagina pianificata che trabocca, per esempio "Pagina 1 trabocca di circa 6 righe", e offre **Adatta a una pagina**. Un trabocco più lungo mostra il conteggio totale pagine stampate. Vedi [Far entrare il contenuto in una pagina](/it/guides/fitting-content-on-a-page).
+
+### Zoom
+
+Una piccola barra zoom galleggia in fondo alla tela.
+
+<Frame caption="Adatta zooma la pagina alla larghezza disponibile">
+  <img src="/images/guides/editor-overview/zoom-bar.webp" alt="Barra zoom con Riduci zoom, Adatta, Aumenta zoom e conteggio pagine" />
+</Frame>
+
+- Seleziona **−** o **+** per ridurre o aumentare lo zoom, in passi del 10% dal 60% al 300%.
+- Seleziona il pulsante centrale per adattare la pagina alla larghezza della tela. Legge **Adatta** quando la pagina è adattata, e il livello di zoom altrimenti. Puoi anche premere <kbd>⌘</kbd> <kbd>0</kbd> (<kbd>Ctrl</kbd> <kbd>0</kbd> su Windows e Linux).
+- Tieni <kbd>Ctrl</kbd> (<kbd>⌘</kbd> su Mac) e scorri sopra la pagina per aumentare o ridurre lo zoom intorno al puntatore. Scorrere sopra il pannello o il resto dell'app funziona come al solito.
+- Il numero a destra è quante pagine ha il curriculum.
+
+Lo zoom cambia solo ciò che vedi nell'editor. Non ha effetto sul PDF o su qualsiasi altro download.
+
+## Come viene salvato il lavoro
+
+Agent4Jobs Resume salva mentre scrivi. Non c'è pulsante di salvataggio. Le modifiche vengono inviate circa mezzo secondo dopo che smetti di scrivere e lo stato sotto il nome del documento dice dove stanno le cose:
+
+| Stato                              | Significato                                                                                                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Salvato**                        | Tutto ciò che vedi è salvato nel tuo account.                                                                                                                    |
+| **Salvataggio…**                   | La tua ultima modifica è in arrivo.                                                                                                                               |
+| **Offline · salvato su questo dispositivo** | Hai perso la connessione. Le modifiche sono conservate in questo browser e inviate quando torni online.                                                  |
+| **Modificato altrove · Ricarica**  | Il salvataggio è in pausa perché un'altra scheda, dispositivo o app ha salvato una versione più recente. Seleziona **Ricarica** per conservare le tue modifiche come curriculum separato e caricare la versione salvata. |
+| **Non salvato · Riprova**          | Il server non ha potuto salvare le modifiche. Sono conservate in questo browser. Seleziona **Riprova** per riprovare.                                             |
+| **Non salvato · Accedi per salvare** | La sessione è terminata. Le modifiche sono conservate in questa scheda. Seleziona **Accedi per salvare** per accedere di nuovo in un'altra scheda.               |
+
+<Frame caption="Le modifiche offline restano su questo dispositivo finché la sincronizzazione non riprende">
+  <img
+    src="/images/guides/editor-overview/offline-save-status.webp"
+    alt="Editor dopo una modifica offline che mostra Offline, salvato su questo dispositivo, e un avviso che le modifiche si sincronizzeranno quando connesso"
+  />
+</Frame>
+
+Alcune cose da sapere:
+
+- **Puoi continuare a modificare offline.** Un avviso in alto nel pannello spiega che le modifiche si sincronizzano quando torni online. **Condividi** e **Scarica PDF** non sono disponibili fino ad allora.
+- **Le modifiche non salvate sopravvivono a ricaricamento o scheda chiusa.** Se torni a un curriculum le cui ultime modifiche non hanno mai raggiunto il server, l'editor le ripristina e dice "Ripristinate modifiche che non erano ancora state salvate".
+- **Lasciare l'editor attende il salvataggio.** Se il salvataggio richiede più di circa 10 secondi, resti nell'editor e vedi un messaggio che le modifiche sono ancora aperte.
+- Premere <kbd>⌘</kbd> <kbd>S</kbd> (<kbd>Ctrl</kbd> <kbd>S</kbd>) ricorda solo che le modifiche si salvano automaticamente.
+
+Ogni visita in cui fai modifiche lascia anche una versione di salvataggio automatico in Cronologia, così puoi tornare a come appariva il curriculum prima. Dentro una visita, premi <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) mentre non stai scrivendo in un campo per annullare l'ultima modifica, e <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Y</kbd>) per ripeterla. I pulsanti **Annulla** e **Ripeti** nella barra dell'editor funzionano anche mentre un campo è focalizzato. Vedi [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history).
+
+### Modificare in più di un posto
+
+Se lo stesso curriculum cambia altrove mentre lo hai aperto (in un'altra scheda browser, su un altro dispositivo, o tramite un agente AI o app connessa al tuo account), l'editor raccoglie la modifica da solo e mostra un breve messaggio: "Sincronizzate modifiche fatte in un'altra scheda" o "Questo curriculum è stato aggiornato da un agente AI".
+
+- Se in quel momento stai scrivendo in un campo, l'aggiornamento attende finché non lasci il campo, così la scrittura non viene interrotta.
+- Se hai modifiche tue non ancora salvate, il salvataggio si mette in pausa e la barra dice **Modificato altrove · Ricarica**. La tua scrittura resta aperta. Seleziona **Ricarica**, poi **Mantieni una copia e ricarica** per conservarla come curriculum separato nominato **(mio)** in Documenti prima di caricare la versione salvata. Se continui a scrivere mentre la copia viene fatta, l'editor mantiene aperte anche quelle nuove modifiche; seleziona di nuovo **Ricarica** quando sei pronto.
+- Anche una bozza recuperata da una versione più vecchia si mette in pausa invece di sovrascrivere lavoro salvato più recente.
+- Dopo una modifica esterna, <kbd>⌘</kbd> <kbd>Z</kbd> non può annullare oltre quella. Usa Cronologia per andare più indietro.
+
+## Bloccare un curriculum
+
+Blocca un curriculum quando è finito, o quando lo hai inviato per una candidatura e vuoi conservarlo esattamente com'era. Puoi ancora vedere, scaricare, stampare e duplicare un curriculum bloccato, e un link pubblico già fatto continua a funzionare, ma contenuto e design non possono cambiare.
+
+<Steps>
+  <Step title="Apri il menu del documento">Seleziona il nome del documento nella barra dell'editor.</Step>
+  <Step title="Seleziona Blocca modifica">
+    Il curriculum si blocca subito e un messaggio offre **Annulla**. Un'icona lucchetto appare accanto al nome del documento.
+  </Step>
+</Steps>
+
+Mentre un curriculum è bloccato:
+
+- Il pannello Scrivi mostra **Bloccato. Sblocca per modificare.** e ogni campo è di sola lettura.
+- Il pannello Design è di sola lettura.
+- **Rinomina…** e **Sposta nel cestino** non sono disponibili nel menu del documento.
+- Le impostazioni link di condivisione non possono essere cambiate e Cronologia non può ripristinare una versione più vecchia sopra di esso.
+
+<Frame caption="Blocca un curriculum finito per impedire modifiche">
+  <img
+    src="/images/guides/editor-overview/locked-document.webp"
+    alt="Curriculum bloccato con indicatore lucchetto e messaggio Bloccato. Sblocca per modificare"
+  />
+</Frame>
+
+Per modificarlo di nuovo, seleziona **Sblocca** nell'avviso, o scegli **Sblocca modifica** dal menu del documento.
+
+Puoi anche bloccare e sbloccare curriculum dalla pagina Documenti. Vedi [Gestire i documenti](/guides/managing-documents).
+
+## Guide correlate
+
+- [Compilare i tuoi dati](/it/guides/filling-in-your-details): nome, contatti, foto e riepilogo.
+- [Formattare il testo](/it/guides/formatting-text): grassetto, elenchi, link e barra di formattazione.
+- [Modificare su telefono o tablet](/it/guides/editing-on-mobile): come cambia l'editor su schermi più piccoli.
+- [Scorciatoie da tastiera](/guides/keyboard-shortcuts): ogni scorciatoia in un elenco.
+- [Scaricare il tuo curriculum](/it/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown e JSON.

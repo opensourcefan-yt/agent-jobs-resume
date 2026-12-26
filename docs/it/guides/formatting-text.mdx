@@ -1,0 +1,154 @@
+---
+title: "Formattare il testo"
+description: "Formatta riepiloghi e descrizioni con la barra del testo, i menu allineamento e Altra formattazione, scorciatoie da tastiera, link e suggerimenti AI facoltativi."
+---
+
+Il riepilogo e ogni campo descrizione accettano testo formattato. Usalo per rendere i risultati leggibili a colpo d'occhio: un elenco puntato sotto ogni lavoro, una frase in grassetto dove conta, un link a un progetto. Questa pagina copre la barra di formattazione, le scorciatoie Markdown, i link e il pulsante **Migliora**.
+
+## La barra di formattazione
+
+Su computer, la barra sta sempre sopra il testo di un riepilogo o di una descrizione e fare clic sui pulsanti non sposta il cursore. Su telefono si aggancia sopra la tastiera mentre modifichi; vedi [Su telefono](#su-telefono).
+
+Su computer, un campo descrizione parte alto 200 pixel e cresce con il testo. Per renderlo più alto, trascina l'angolo in basso a destra.
+
+<Frame caption="La barra di formattazione attuale sotto Riepilogo">
+  <img
+    src="/images/guides/formatting-text/formatting-toolbar.webp"
+    alt="Campo Riepilogo attivo con controlli Grassetto, Corsivo, Sottolineato, Link, elenco, Allineamento testo, Altra formattazione e Migliora"
+  />
+</Frame>
+
+| Pulsante              | Cosa fa                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Grassetto**         | Rende il testo selezionato in grassetto.                                                                                                |
+| **Corsivo**           | Rende il testo selezionato in corsivo.                                                                                                  |
+| **Sottolineato**      | Sottolinea il testo selezionato.                                                                                                        |
+| **Link**              | Aggiunge, cambia o rimuove un link sul testo selezionato.                                                                               |
+| **Elenco puntato**    | Trasforma il paragrafo attuale in un elenco puntato, o di nuovo in paragrafo.                                                           |
+| **Elenco numerato**   | Trasforma il paragrafo attuale in un elenco numerato, o di nuovo in paragrafo.                                                          |
+| **Allineamento testo** | Apre **Allinea a sinistra**, **Allinea al centro**, **Allinea a destra** e **Giustifica**.                                             |
+| **Altra formattazione** | Apre i controlli aggiuntivi elencati sotto, incluso **Cancella formattazione**.                                                       |
+| **Migliora**          | Suggerisce una versione migliore della riga in cui si trova il cursore. Serve un provider AI. Vedi [Migliorare una riga con l'AI](#migliorare-una-riga-con-lai). |
+
+Un pulsante è evidenziato quando la sua formattazione si applica dove si trova il cursore. Sotto il testo, un piè di pagina mostra un suggerimento per il campo e quanti caratteri contiene.
+
+### Altra formattazione
+
+| Controllo                    | Cosa fa                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| **Barrato**                  | Traccia una linea sul testo selezionato.                                  |
+| **Codice**                   | Dà al testo selezionato uno stile codice in linea.                        |
+| **Evidenzia**                | Aggiunge o rimuove un'evidenziazione dietro il testo selezionato.         |
+| **Colore testo**             | Sceglie un colore del testo; **Predefinito** torna al colore del modello. |
+| **Stile testo**              | Sceglie **Paragrafo**, **Titolo 1**, **Titolo 2** o **Titolo 3**.         |
+| **Rientra**, **Riduci rientro** | Aumenta o riduce il rientro del paragrafo.                             |
+| **Linea orizzontale**        | Inserisce un separatore.                                                  |
+| **Cancella formattazione**   | Rimuove segni di testo, elenchi e allineamento dalla selezione.           |
+
+<Frame caption="Altra formattazione contiene controlli aggiuntivi e Cancella formattazione">
+  <img
+    src="/images/guides/formatting-text/more-formatting.webp"
+    alt="Menu Altra formattazione con Barrato, Codice, Evidenzia, Colore testo, Stile testo, Rientra, Riduci rientro, Linea orizzontale e Cancella formattazione"
+  />
+</Frame>
+
+### Scorciatoie da tastiera e Markdown
+
+La barra del sito è un'unica fermata Tab. Usa i tasti freccia per spostarti tra i controlli, poi Invio o Spazio per applicare la formattazione alla selezione. I menu allineamento e formattazione mantengono quella selezione quando si aprono. Tab esce dalla barra.
+
+Puoi formattare senza la barra:
+
+| Digita o premi                                           | Risultato                   |
+| -------------------------------------------------------- | --------------------------- |
+| <kbd>⌘</kbd> <kbd>B</kbd> (<kbd>Ctrl</kbd> <kbd>B</kbd>) | Grassetto                   |
+| <kbd>⌘</kbd> <kbd>I</kbd> (<kbd>Ctrl</kbd> <kbd>I</kbd>) | Corsivo                     |
+| <kbd>⌘</kbd> <kbd>U</kbd> (<kbd>Ctrl</kbd> <kbd>U</kbd>) | Sottolineato                |
+| `- ` o `* ` a inizio riga                                | Inizia un elenco puntato    |
+| `1. ` a inizio riga                                      | Inizia un elenco numerato   |
+| `**testo**`                                              | Rende «testo» in grassetto  |
+| `*testo*`                                                | Rende «testo» in corsivo    |
+
+Premi <kbd>Invio</kbd> per un nuovo punto elenco e <kbd>Invio</kbd> due volte per chiudere l'elenco.
+
+Dentro un campo di testo, <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) annulla la digitazione in quel campo. Fai clic fuori dal campo, o premi Esc, per annullare le modifiche in tutto il curriculum.
+
+## Aggiungere un link
+
+<Steps>
+  <Step title="Seleziona il testo">Evidenzia le parole da collegare, per esempio il nome di un progetto.</Step>
+  <Step title="Seleziona Link">La finestra **Indirizzo link** si apre con `https://` già inserito.</Step>
+  <Step title="Inserisci l'indirizzo e conferma">
+    Digita o incolla l'indirizzo web completo, poi seleziona **Conferma**. Il testo diventa un link sulla pagina e nel PDF.
+  </Step>
+</Steps>
+
+<Frame caption="Inserire o rimuovere un indirizzo link">
+  <img
+    src="/images/guides/formatting-text/link-address-dialog.webp"
+    alt="Finestra Indirizzo link con campo https://, «Lascialo vuoto per rimuovere il link», Annulla e Conferma"
+  />
+</Frame>
+
+Per cambiare un link, metti il cursore al suo interno e seleziona di nuovo **Link**. Per rimuoverlo, cancella l'indirizzo (o lascia solo `https://`) e seleziona **Conferma**.
+
+I link non si aprono quando ci fai clic nell'editor, così puoi fare clic nel testo collegato per modificarlo.
+
+## Mantenere la formattazione leggibile
+
+Usa titoli, colori ed evidenziazioni con moderazione. Nomi di sezione chiari, paragrafi allineati a sinistra e punti elenco brevi rendono un curriculum più facile da scorrere. Controlla il contrasto e rivedi la [modalità Controlla](/it/guides/checking-your-resume) prima di candidarti; la formattazione decorativa non garantisce che un sistema di tracciamento candidature legga correttamente il documento.
+
+Per rimuovere formattazione indesiderata, seleziona il testo e scegli **Altra formattazione → Cancella formattazione**.
+
+Se una tabella importata non può essere modificata in sicurezza, l'editor ne mantiene la formattazione e mostra «La formattazione originale della tabella è conservata. Questo contenuto è di sola lettura perché non può essere modificato in sicurezza.» Puoi ancora vederla sulla pagina, ma non puoi modificarla nella casella di testo.
+
+## Migliorare una riga con l'AI
+
+**Migliora** riscrive una riga alla volta: un singolo paragrafo del riepilogo o un singolo punto elenco.
+
+<Steps>
+  <Step title="Metti il cursore nella riga">
+    Fai clic in qualsiasi punto della riga da migliorare. **Migliora** non è disponibile finché il cursore non è in una riga con testo.
+  </Step>
+  <Step title="Seleziona Migliora e scegli una modifica">
+    Scegli **Verbo più forte**, **Aggiungi un risultato** o **Rendila più breve**, oppure seleziona **Chiedi qualcos'altro…**, descrivi
+    cosa dovrebbe cambiare e seleziona **Chiedi**. **Aggiungi un risultato** chiede prima cosa è cambiato grazie a questa riga: un numero, un
+    tempo risparmiato, chi l'ha usato. Scrivilo e seleziona **Aggiungi**, oppure seleziona **Non ne ho ancora uno** per far stringere la
+    formulazione senza un risultato. I risultati di altre righe del campo non vengono mai spostati su questa.
+  </Step>
+  <Step title="Approva la destinazione">
+    Controlla provider, modello e dati condivisi indicati, poi seleziona **Consenti questa operazione**. **Non condividere** annulla la
+    richiesta e lascia la scrittura invariata.
+  </Step>
+  <Step title="Rivedi il suggerimento">
+    Seleziona **Sostituisci** per usarlo, **Tieni il mio** per lasciare la riga com'era, o **Prova un altro** per un suggerimento
+    diverso. Se il suggerimento aggiunge fatti, chiede di controllare che siano accurati. Se la richiesta fallisce, il pannello
+    dice perché e **Riprova** invia di nuovo la stessa richiesta.
+  </Step>
+</Steps>
+
+La richiesta invia quella riga, l'intero campo attuale e le eventuali istruzioni di riscrittura al provider AI approvato. In Note, include l'intero campo Note. Cambia solo quella riga, e solo quando selezioni **Sostituisci**. Se modifichi la riga mentre il suggerimento si carica, non viene applicato.
+
+Migliora richiede un provider AI testato e attivo. Sul sito, **Configura AI** nel pannello Migliora ti permette di collegarne uno senza lasciare il campo. Formattazione e modifica manuale funzionano senza AI. Vedi [Collegare un provider AI](/guides/using-ai).
+
+## Su telefono
+
+In un browser su telefono con schermi più stretti di 768 pixel, come telefoni e piccoli tablet in verticale, la barra si aggancia in fondo allo schermo, appena sopra la tastiera, con pulsanti più grandi. Scorri lateralmente i pulsanti di formattazione per raggiungere ogni azione. **Fatto** resta visibile a destra; selezionalo per chiudere la tastiera, oppure tocca fuori dalla casella di testo.
+
+<Frame caption="I controlli di formattazione si agganciano durante la modifica in un browser su telefono">
+  <img
+    src="/images/guides/formatting-text/phone-formatting-toolbar.webp"
+    alt="Campo descrizione in browser su telefono con controlli di formattazione agganciati in fondo e Fatto accanto"
+  />
+</Frame>
+
+Vedi [Modificare su telefono o tablet](/it/guides/editing-on-mobile) per il resto dell'editor mobile.
+
+### Nelle app iOS e Android
+
+Anche la barra nativa si aggancia sopra la tastiera. Scorri per raggiungere **Grassetto**, **Corsivo**, i due controlli elenco, **Link** e **Stile testo**. **Stile testo** contiene **Sottolineato**, **Barrato**, **Paragrafo** e **Titolo 1–3**. **Migliora riga selezionata** e **Fatto** restano accanto ai controlli scorrevoli. Allineamento, colore testo, evidenziazione, codice, rientro, linee orizzontali e cancella formattazione non sono azioni della barra nativa; usa il sito per quei controlli. La formattazione esistente viene mantenuta finché non la modifichi.
+
+## Guide correlate
+
+- [Compilare i tuoi dati](/it/guides/filling-in-your-details): il riepilogo e i dati di contatto.
+- [Modificare le voci](/it/guides/editing-entries): descrizioni per lavori, progetti e altre voci.
+- [Usare l'assistente](/guides/using-the-assistant): riscritture più ampie e domande su tutto il curriculum.

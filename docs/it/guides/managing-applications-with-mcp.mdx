@@ -1,0 +1,212 @@
+---
+title: "Gestire le candidature con MCP"
+description: "Segui le candidature da un client AI collegato ad Agent4Jobs Resume: aggiungi ruoli, sposta fasi, programma colloqui, allega i PDF inviati e prepara bozze di lettere."
+---
+
+Una volta collegato il tuo client AI al server MCP di Agent4Jobs Resume, puoi gestire la ricerca di lavoro da una chat: aggiungi i ruoli che trovi, sposta le candidature tra le fasi, registra note e colloqui, allega i PDF che hai inviato e chiedi punteggi di corrispondenza o curriculum su misura. Questa guida ti dà prompt che funzionano bene e spiega cosa fa ciascuno dietro le quinte.
+
+## Prima di iniziare
+
+- Collega il client al server MCP con OAuth o una chiave API. Vedi [Usare il server MCP](/guides/using-the-mcp-server).
+- Chiedi al client di elencare i suoi strumenti Agent4Jobs Resume. Dovresti vedere `list_applications`, `create_application`, `update_application` e gli altri strumenti per le candidature.
+- Per punteggi di corrispondenza, curriculum su misura, bozze di lettere e compilazione automatica da annuncio, configura e prova un provider AI predefinito in Agent4Jobs Resume. Vedi [Collegare un provider AI](/guides/using-ai). Questi strumenti inviano il tuo curriculum e la descrizione del lavoro a quel provider.
+
+## Come sono organizzate le candidature
+
+Ogni candidatura si trova in una fase: `saved`, `applied`, `screening`, `interview`, `offer` o `closed`. Chiudere una candidatura richiede un motivo: `accepted`, `not-selected`, `withdrew`, `accepted-other` o `no-response`. Ogni candidatura ha anche una cronologia di cambi di fase, note e colloqui, contatti facoltativi, tag, una data di follow-up, un curriculum e una lettera collegati e i PDF del curriculum e della lettera di presentazione che hai inviato.
+
+Se hai aggiunto fasi tue, come **Compito a casa** o **Ghosted**, ciascuna ha un ID e conta come una di quelle sei. Il client legge le tue fasi con `api_applications_lanes_get` e passa l'ID di una fase come `laneId` a `list_applications`, `create_application`, `update_application` o `bulk_update_applications`. Spostare in una fase Chiusa con un esito preimpostato, come **Ghosted**, non richiede un motivo. Vedi [Personalizzare le fasi di candidatura](/it/guides/customizing-application-stages).
+
+Sono le stesse candidature che vedi nelle viste Elenco, Bacheca, Approfondimenti e Calendario dell'app. Vedi [Seguire le candidature](/guides/tracking-job-applications).
+
+## Rivedi prima la tua pipeline
+
+Inizia ogni sessione facendo leggere al client ciò che c'è già. Così avrà ID validi e non creerà duplicati.
+
+```text
+Elenca le mie candidature raggruppate per fase. Per ciascuna mostra azienda, ruolo, tag, data di follow-up e curriculum collegato.
+```
+
+```text
+Quali candidature hanno una data di follow-up questa settimana?
+```
+
+```text
+Mostra i conteggi della mia pipeline per fase e per fonte.
+```
+
+Il client usa `list_applications` (che può filtrare per fase e tag), `read_application` e `get_application_stats`.
+
+## Aggiungi candidature
+
+Quando conosci i dettagli, chiedi direttamente la candidatura. Solo `company` e `role` sono obbligatori.
+
+```text
+Aggiungi una candidatura per Senior Gameplay Engineer presso Northwind Games. Fase: saved. Località: Remote. Fonte: LinkedIn. Tag: unreal, senior. Collega il mio Game Developer Resume.
+```
+
+Se hai un annuncio di lavoro, incollalo e chiedi al client di leggerlo prima. Lo strumento di compilazione automatica lavora sul testo incollato; non apre link.
+
+```text
+Leggi questo annuncio di lavoro con lo strumento di compilazione automatica di Agent4Jobs Resume, poi salvalo come candidatura nella fase saved includendo la descrizione del lavoro.
+
+[Incolla qui l'annuncio di lavoro]
+```
+
+Per inserire molte righe in una volta, incollale e chiedi un'importazione. `import_applications` accetta fino a 500 righe per chiamata.
+
+```text
+Importa queste righe come candidature. Abbina "Rejected" alla fase closed con il motivo not-selected. Salta le righe senza azienda o ruolo e dimmi quali hai saltato.
+
+Company,Role,Stage,Location,Source
+Northwind Games,Gameplay Engineer,applied,Remote,LinkedIn
+Blue Harbor Studio,Technical Designer,interview,Seattle,Referral
+```
+
+Per i fogli di calcolo puoi anche importare un file CSV nell'app web o nell'app mobile nativa. Vedi [Importare candidature da CSV](/it/guides/importing-applications-from-csv).
+
+## Sposta le fasi e aggiungi note
+
+```text
+Sposta la mia candidatura Northwind Games in screening e aggiungi una nota: la chiamata con il recruiter è andata bene, il prossimo passo è un colloquio tecnico.
+```
+
+```text
+Chiudi la candidatura Blue Harbor Studio con il motivo withdrew.
+```
+
+```text
+Aggiungi la recruiter Priya Shah (priya@example.com) come contatto alla candidatura Northwind Games.
+```
+
+Il client usa `update_application` per fasi, contatti, tag e date di follow-up e `add_application_note` per le note. Quando `update_application` cambia un elenco come contatti o tag, l'elenco che invia sostituisce quello vecchio, quindi un client attento legge prima la candidatura e invia l'elenco completo.
+
+Quando una candidatura con un curriculum collegato raggiunge **Inviata** o una fase successiva, Agent4Jobs Resume salva quel curriculum, e la lettera collegata, come versione inviata con il nome dell'azienda. Più tardi puoi vedere esattamente cosa hai inviato.
+
+## Programma i colloqui
+
+```text
+Programma un colloquio tecnico di 45 minuti con Northwind Games l'8 ottobre alle 15:00, ora del Pacifico, su Google Meet.
+```
+
+```text
+Sposta il colloquio Northwind Games al 9 ottobre alla stessa ora.
+```
+
+```text
+Annulla il colloquio in sede con Blue Harbor Studio.
+```
+
+I colloqui hanno un tipo (`screening`, `technical`, `behavioral`, `onsite` o `other`), un'ora di inizio, una durata (60 minuti se non la indichi) e luogo e note facoltativi. Appaiono nella cronologia della candidatura e nel calendario Candidature. Il client usa `add_application_interview`, `update_application_interview` e, per annullare, `delete_application_timeline_entry`. Vedi [Programmare i colloqui](/guides/scheduling-interviews).
+
+## Allega ciò che hai inviato
+
+```text
+Allega questo PDF come curriculum che ho inviato a Northwind Games.
+```
+
+```text
+Rimuovi il PDF della lettera di presentazione dalla candidatura Blue Harbor Studio.
+```
+
+`attach_application_document` accetta un PDF di curriculum e un PDF di lettera di presentazione per candidatura, fino a 10 MiB ciascuno. Il `dataBase64` inline è limitato a 3 MiB di testo codificato (circa 2,25 MiB di byte del file). Per un PDF più grande, caricalo prima nel tuo account e fornisci invece il suo `storagePath` di tua proprietà. Fornisci esattamente uno tra `dataBase64` e `storagePath`; URL esterni e file di altri utenti non possono essere usati. Vedi [Limiti e riferimenti dei file](/guides/using-the-mcp-server#file-limits-and-references).
+
+Allegare un nuovo file sostituisce quello vecchio. Scaricare un PDF allegato richiede l'autenticazione come proprietario con permesso di lettura; le altre richieste ricevono una risposta 404. Allegare un file non lo invia mai a un datore di lavoro.
+
+Se il client non può leggere file dal tuo computer, allega invece il PDF nell'app. Vedi [Gestire una candidatura](/it/guides/managing-an-application).
+
+## Usa l'AI su una candidatura
+
+Questi strumenti richiedono un provider AI predefinito provato. Punteggio e personalizzazione richiedono anche una descrizione del lavoro e un curriculum collegato alla candidatura. La preparazione di bozze li usa quando ci sono.
+
+```text
+Valuta il mio curriculum collegato rispetto alla descrizione del lavoro Northwind Games ed elenca le lacune più grandi. Non cambiare nulla.
+```
+
+```text
+Crea una copia su misura del mio curriculum per la candidatura Northwind Games.
+```
+
+```text
+Prepara una bozza di lettera di presentazione per la candidatura Northwind Games.
+```
+
+```text
+Prepara un breve follow-up per il recruiter di Northwind Games chiedendo i prossimi passi.
+```
+
+| Strumento                       | Cosa cambia                                                                                                                                                                                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `score_application_match`       | Salva un nuovo punteggio di corrispondenza sulla candidatura, sostituendo il precedente. Il punteggio è un aiuto di modifica per trovare lacune, non una probabilità di assunzione né una promessa che un sistema di tracciamento dei candidati accetti il curriculum. |
+| `tailor_resume_for_application` | Crea una copia privata invariata e chiede all'assistente esistente proposte di personalizzazione in attesa. Le candidature salvate idonee si collegano alla copia; i collegamenti ai documenti inviati restano intatti. Nulla di generato viene applicato prima dell'approvazione. |
+| `draft_application_message`     | In modalità lettera di presentazione, restituisce testo di bozza da rivedere e l'ID di una nuova lettera collegata con corpo vuoto. `reviewRequired: true` significa che il corpo non è stato conservato. In modalità follow-up, restituisce solo testo. Non invia mai nulla. |
+| `autofill_application_from_job` | Restituisce azienda, ruolo, località e stipendio suggeriti da un annuncio incollato. Non salva nulla.                                                                                                                                                                      |
+
+La personalizzazione usa gli stessi proprietari di copia e assistente dell'app. Conserva `resumeId` e `name` e restituisce `reviewRequired: true`, `generationStatus` e la conversazione. Il curriculum e l'annuncio vanno al modello capace della tua connessione; note private, Conoscenza e accesso web restano fuori. Una risposta completata può proporre modifiche o chiedere fatti mancanti. Se `generationStatus` è `interrupted`, la copia invariata resta disponibile: aprila e continua qualsiasi conversazione restituita invece di ripetere l'operazione di copia. Anche una richiesta annullata potrebbe aver creato la sua copia invariata; controlla i tuoi documenti prima di riprovare. Le copie ereditano lingua e tag della sorgente.
+
+<Frame caption="Una proposta in attesa da una conversazione di personalizzazione fittizia avviata tramite API, aperta nell'assistente esistente. La copia resta invariata fino ad Accetta.">
+  <img
+    src="/images/guides/career/mcp-tailoring-review.png"
+    alt="Proposta di riepilogo che rimuove Passionate da un'apertura fittizia di sviluppatore di giochi, con un motivo e pulsanti Accetta, Modifica e Rifiuta."
+  />
+</Frame>
+
+Le sue modifiche proposte tornano in attesa, ciascuna con il requisito dell'annuncio che affronta, le citazioni dell'assistente e qualsiasi cosa che nulla di controllato sostiene, oltre ai requisiti dell'annuncio che ha trovato, lacune incluse. Ogni insieme nomina la candidatura per cui è la copia (`tailoredFor`) e registrarne una come accettata su qualsiasi altro curriculum viene rifiutato. Nulla cambia finché non approvi: il tuo client AI applica una modifica approvata a quella copia con `apply_resume_patch`, passando `proposalApplications` e `proposalSafety`, così la decisione viene registrata nella stessa scrittura. Se la formulazione attuale della modifica non è ciò che la patch scrive, o la personalizzazione non la consente su quel curriculum, nulla viene scritto. Un insieme strutturale (una modifica con uno `snapshot`) viene applicato per intero. Invia `snapshot:<edit id>` come suo valore `proposalApplications`; questa ricevuta delimitata identifica la proposta immutabile anche quando il suo riepilogo di revisione è lungo. Le ricevute in prosa nominano l'`after` corrente. Entrambe consentono successivi perfezionamenti dell'utente nello stesso salvataggio. Le vecchie ricevute `true` richiedono che il contenuto salvato corrisponda esattamente alla proposta, incluso l'intero `snapshot.after` per gli insiemi strutturali. Un curriculum con modifiche dell'assistente personalizzate o riformulate rifiuta cambiamenti di contenuto che non inviano `proposalSafety`. Il percorso esplicito `api_documents_copy_for_job` → `api_agent_threads_start` → `api_agent_messages_send` resta disponibile quando vuoi scegliere ogni passaggio.
+
+```text
+Copia il mio curriculum per la candidatura Northwind Games e chiedi all'assistente di Agent4Jobs Resume di personalizzare la copia. Mostrami ogni modifica proposta con il suo requisito, le citazioni e le affermazioni segnalate, e i requisiti con lacune. Applica solo quelle che approvo.
+```
+
+La modalità lettera di presentazione usa il prompt di bozza lettera e le regole di lingua dell'app, inviando l'annuncio e il testo del curriculum collegato senza note private o impostazioni di design. Rivedi il `text` restituito nel tuo client AI. Solo dopo che lo approvi il client dovrebbe leggere la revisione corrente della nuova lettera e chiamare `update_cover_letter` con il corpo approvato come paragrafi HTML con escape, `expectedRevision` e gli `aiOperationIds` restituiti. Quei riferimenti conservano provider e modello originali; salvare il testo approvato non fa una nuova richiesta al modello. Il `coverLetterId` restituito non significa che il corpo della bozza sia stato accettato. Una bozza fallita non crea nessuna lettera. La modalità follow-up non crea una lettera né registra una risposta come inviata.
+
+<Frame caption="Dopo un salvataggio approvato esplicito, la lettera conserva la sua connessione e il suo modello di bozza fittizi anche dopo che quella connessione viene eliminata.">
+  <img
+    src="/images/guides/career/mcp-letter-reviewed-source.png"
+    alt="Corpo della lettera con un paragrafo fittizio sui servizi, un tentativo di richiesta AI da Fictional MCP Letter AI che usa letter-capable e i suoi campi di saluto e chiusura."
+  />
+</Frame>
+
+```text
+Prepara una bozza di lettera di presentazione per Northwind Games. Mostrami prima il testo restituito. Mantieni vuoto il corpo della lettera collegata finché non lo approvo, poi salva quella versione con le sue fonti di richiesta.
+```
+
+Leggi qualsiasi cosa scriva l'AI prima di usarla. Puoi anche personalizzare curriculum e scrivere lettere dall'app; vedi [Personalizzare un curriculum per un lavoro](/guides/tailoring-a-resume-for-a-job).
+
+## Fai pulizia
+
+```text
+Trova le candidature che non sono cambiate da tre settimane e suggerisci su quali fare follow-up e quali chiudere. Non cambiare ancora nulla.
+```
+
+```text
+Aggiungi il tag follow-up a ogni candidatura nella fase applied con una data di follow-up precedente a oggi. Mostrami prima l'elenco.
+```
+
+`bulk_update_applications` sposta fino a 200 candidature in una fase o aggiunge loro tag. `delete_application` e `bulk_delete_applications` spostano le candidature nel Cestino con le loro cronologie e i PDF caricati. Restano lì per 30 giorni, poi vengono eliminate definitivamente. Prima di allora, elencale con `api_applications_list_trash`, ripristinane una con `api_applications_restore` o eliminane una prima con `api_applications_purge`.
+
+## Istruzioni suggerite per il client
+
+Aggiungi questo alle istruzioni di progetto o di sessione del tuo client, così gestirà le tue candidature con attenzione:
+
+```text
+Usa Agent4Jobs Resume MCP per le candidature. Chiama list_applications prima di creare una candidatura, così non ne duplichi una. Prima che update_application cambi contatti o tag, leggi la candidatura e invia l'elenco completo. Chiedimi prima di delete_application, bulk_delete_applications, bulk_update_applications o di sostituire un documento allegato. Valuta o personalizza solo quando la candidatura ha una descrizione del lavoro e non descrivere mai una bozza di lettera o follow-up come inviata.
+```
+
+## Risoluzione dei problemi
+
+| Problema                                                     | Cosa fare                                                                                                                                                                                                 |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Il client non vede gli strumenti per le candidature          | Ricollega il server e chiedi al client di aggiornare i suoi strumenti.                                                                                                                                    |
+| Il client crea duplicati                                     | Chiedigli di elencare prima le candidature e confrontare azienda e ruolo prima di crearne una.                                                                                                            |
+| Un cambio di fase in `rejected` o una richiesta di archivio fallisce | Non esistono più. Usa la fase `closed` con un motivo.                                                                                                                                             |
+| Allegare un documento fallisce                               | Usa un PDF fino a 10 MiB. Il base64 inline consente 3 MiB codificati (circa 2,25 MiB di byte del file); usa uno `storagePath` di tua proprietà per PDF più grandi. Allega dall'app se il client non può leggere il file. |
+| Un PDF allegato restituisce 404                              | Autenticati come proprietario del file con permesso di lettura. L'indirizzo da solo non concede accesso a un browser disconnesso o a un altro account.                                                     |
+| Punteggio, personalizzazione o bozza falliscono              | Controlla che un provider AI predefinito sia configurato e provato. Per punteggio e personalizzazione, controlla anche che la candidatura abbia una descrizione del lavoro e un curriculum collegato. |
+
+## Guide correlate
+
+- [Usare il server MCP](/guides/using-the-mcp-server): collegare un client e l'elenco completo degli strumenti.
+- [Seguire le candidature](/guides/tracking-job-applications): le viste Candidature nell'app.
+- [Gestire una candidatura](/it/guides/managing-an-application): la scheda dettagli della candidatura.
+
+Il vecchio `matchScore` numerico resta una valutazione di compatibilità 0–100, distinta dalla revisione qualitativa Idoneità nell'app; non viene inventata nessuna conversione numerica di Idoneità. Invia il testo visibile del curriculum invece di note private o impostazioni di design. I risultati includono dettagli aggiuntivi sulla fonte della richiesta, salvati con la candidatura e conservati dopo l'eliminazione della connessione. Una candidatura o un curriculum cambiati invalidano un punteggio in corso prima che venga salvato.

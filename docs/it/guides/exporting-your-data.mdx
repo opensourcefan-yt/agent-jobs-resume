@@ -1,0 +1,80 @@
+---
+title: "Esportare i tuoi dati"
+description: "Scarica i record del tuo account, la cronologia dei documenti e i file caricati referenziati in un unico archivio zip, con un manifesto che elenca eventuali file omessi."
+---
+
+**Esporta tutto** scarica i tuoi documenti, le candidature e i dati di Carriera in un unico zip, inclusa la cronologia delle versioni e i file caricati referenziati. Controlla il manifesto dei file per le omissioni. Usa l'archivio come backup, per conservare una copia prima di [eliminare il tuo account](/guides/deleting-your-account), o per portare i tuoi dati altrove.
+
+## Scarica l'archivio
+
+<Steps>
+  <Step title="Apri I tuoi dati">
+    Seleziona il tuo nome in basso nella barra laterale, poi **Impostazioni**. Nella pagina **Account**, scorri fino a **I tuoi dati**.
+  </Step>
+
+  <Step title="Seleziona Esporta">
+    Accanto a **Esporta tutto**, seleziona **Esporta**. Il browser scarica un file chiamato `reactive-resume-` seguito dalla data di oggi, per esempio `reactive-resume-2026-09-30.zip`.
+    Mentre l'archivio si prepara, **Annulla** interrompe l'esportazione.
+  </Step>
+</Steps>
+
+<Frame caption="Controlli account e i tuoi dati">
+  <img
+    src="/images/guides/exporting-your-data/your-data-section.webp"
+    alt="Impostazioni account per Alex Morgan, persona di fantasia"
+  />
+</Frame>
+
+## Cosa c'è nello zip
+
+| File                       | Contenuto                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account.json`             | Il tuo nome, email, nome utente, indirizzo della foto, fuso orario, lingua dell'interfaccia, se la tua email è verificata, e quando l'account è stato creato e aggiornato.    |
+| `application-profile.json` | Il tuo profilo di candidatura privato salvato, le risposte esplicitamente sconosciute, le referenze, la data di ultimo aggiornamento e la revisione, quando esiste un profilo.                      |
+| `applications.json`        | Ogni candidatura con il suo stato, i dettagli del lavoro, le note, i contatti, i follow-up e l'attività.                                                             |
+| `application-stages.json`  | Le tue fasi di candidatura: nomi, colori, ordine, cosa conta ciascuna, e le fasi rimosse che la cronologia precedente nomina ancora.                                  |
+| `resumes/`                 | Un file JSON per curriculum, inclusi quelli nel cestino. Ciascuno contiene il nome del curriculum, l'indirizzo pubblico, i tag, le impostazioni di condivisione e il contenuto completo del curriculum. |
+| `document-versions.json`   | Cronologie salvate di curriculum e lettere, incluse le versioni con nome dei pacchetti per i moduli del datore di lavoro. Sono record, non importazioni automatiche della cronologia.                       |
+| `versions/resumes/`        | Un record JSON di cronologia per ogni versione salvata del curriculum, raggruppato per ID documento. L'istantanea resta nella sua forma originale.                                        |
+| `versions/letters/`        | Un record JSON di cronologia per ogni versione salvata della lettera, raggruppato per ID documento.                                                                                 |
+| `letters/`                 | Un file JSON per lettera di presentazione.                                                                                                                           |
+| `career.json`              | I tuoi dati di Carriera: preferenze, fatti, storie, risposte, risultati salvati, pianificazioni, notifiche, ruoli e conversazioni con il coach (dettagli sotto).           |
+| `ai-content-reports.json`  | Le risposte AI che hai segnalato.                                                                                                                                  |
+| `feedback.json`            | I tuoi link di feedback, le istantanee dei documenti, i commenti e gli eventi.                                                                                             |
+| `uploads/`                 | Byte di foto e allegati archiviati referenziati dai record esportati, inclusi cronologia dei documenti e allegati di conversazioni attive, entro i limiti sotto.  |
+| `upload-manifest.json`     | Percorsi di archiviazione inclusi e conteggi di byte, limiti di esportazione, e il percorso e il motivo di ogni file saltato.                                                     |
+
+In `applications.json`, `appliedAt` è compilato anche per un lavoro che hai solo salvato: inizia come la data in cui lo hai salvato. `status` è la fase corrente. `submittedAt` è il primo momento di invio registrato, o `null` quando nessun invio è registrato. Resta impostato se in seguito riporti il lavoro a Salvato o lo chiudi. Questo registra ciò che hai seguito in Agent4Jobs Resume; non conferma la consegna a un datore di lavoro. Esportazioni di server più vecchi possono omettere `submittedAt`; un campo mancante non prova che tu non ti sia mai candidato.
+
+`career.json` contiene le tue preferenze, i fatti e la loro cronologia di fonte/correzione, le storie, le risposte riutilizzabili revisionate con ambito, fonte e riferimenti alla revisione delle prove, le risposte dello spazio di lavoro e lo stato della checklist, i risultati salvati, le pianificazioni, le notifiche, i ruoli scoperti, le trascrizioni vocali e le conversazioni di carriera con i metadati degli allegati. I file allegati attivi referenziati sono salvati separatamente in `uploads/`. Le registrazioni vocali grezze non sono conservate né esportate.
+
+Include anche `aiRequests` (tentativi di richiesta registrati, azione, etichetta della connessione, tipo di provider, modello richiesto e timestamp) e `writingReviews` (revisioni di formulazione salvate e i loro riferimenti alle fonti). Curriculum, lettere salvati e la loro cronologia includono riferimenti privati alle operazioni che collegano a questi record, come le richieste AI dietro un PDF revisionato o un'importazione Word; i JSON portabili di curriculum e lettera li omettono. I record di utilizzo non contengono prompt, credenziali, URL degli endpoint dei provider, conteggi di token o stime di costo. Eliminare una connessione salvata conserva questi record storici; eliminare l'account li rimuove.
+
+Ogni file di curriculum e lettera è chiamato con il nome del documento più un ID univoco, così due documenti con lo stesso nome non si sovrascrivono.
+
+L'archivio non include la tua password, le passkey, i codici di verifica in due passaggi, le chiavi API o le chiavi dei provider AI. Il JSON dei documenti conserva i suoi indirizzi immagine originali; `upload-manifest.json` mappa i file archiviati inclusi ai loro percorsi dentro l'archivio. Gli indirizzi immagine esterni restano riferimenti: l'esportazione non scarica mai file da un altro sito web. I file non referenziati e gli allegati di conversazione eliminati sono esclusi, inclusi i byte rimasti da una pulizia fallita.
+
+## Controlla la copertura dei file prima di eliminare un account
+
+L'esportazione legge al massimo **500 file archiviati referenziati**, inclusi i tentativi falliti. Ogni file può essere fino a **8 MiB**, con **16 MiB di byte caricati** in totale. L'archivio completo può contenere fino a **64 MiB prima della compressione** e **50.000 voci**, inclusi i record di documenti e cronologia. Questi limiti mantengono la preparazione contenuta su server web, nativi e self-hosted.
+
+I file mancanti, illeggibili, troppo grandi, fuori dal tuo account, da un indirizzo di archiviazione esterno, o oltre il budget di lettura o di byte compaiono in `upload-manifest.json` con un motivo. I riferimenti obsoleti a file di conversazione sono marcati `not-live-attachment` e non vengono mai letti. Se alcuni file sono stati saltati, l'app mostra anche un avviso dopo il download o la condivisione. Un archivio che supera il suo limite complessivo di dimensione o di voci fallisce in modo visibile invece di scaricare un insieme parziale di record. Le esportazioni di singoli documenti contengono solo quel curriculum o quella lettera; omettono candidature, dati di Carriera, feedback e segnalazioni di contenuti AI. Conserva copie di tutti i record che ti servono prima di eliminare il tuo account. Se l'archivio completo fallisce, non trattare le esportazioni individuali come un backup completo dell'account.
+
+Apri il manifesto prima di eliminare il tuo account. Conserva separatamente eventuali file saltati. I byte dei file inclusi e i record delle versioni restano leggibili dopo l'eliminazione dell'account; gli indirizzi remoti possono smettere di funzionare. Ripristinare un singolo documento non ricarica automaticamente le foto o gli allegati archiviati: seleziona quei file manualmente dove serve.
+
+Un server più vecchio può ancora esportare l'archivio JSON originale. Se l'app avvisa che il server esporta solo riferimenti ai file, aggiorna il server prima di fare affidamento sull'archivio per conservare i file caricati.
+
+<Tip>
+  Per ripristinare un curriculum o una lettera, estrai l'archivio e importa il suo singolo file JSON da `resumes/` o `letters/`.
+  Contenuto e design del curriculum sono ripristinati come nuovo documento; impostazioni account, impostazioni di condivisione del documento e link alle candidature
+  non sono ripristinati. L'intero zip è un backup dell'account, non un file di importazione in blocco. Puoi anche scaricare un curriculum
+  come **JSON** dalla freccia accanto a **Scarica PDF**. Vedi [Importare curriculum](/guides/importing-resumes).
+</Tip>
+
+Su mobile nativo, **Esporta tutto** condivide lo stesso zip, con gli stessi file, così puoi estrarlo e importare singoli curriculum e lettere allo stesso modo. **Esporta profilo salvato** in **Profilo → Gestisci profilo** condivide solo quel record. Le esportazioni del profilo privato non si importano in un curriculum. Questi file contengono informazioni personali; scegli la loro destinazione con attenzione. I file temporanei di esportazione mobile sono rimossi alla prossima esportazione, all'eliminazione del profilo, all'avvio dell'app, alla disconnessione o alla scadenza della sessione. Anche accedere a un altro account li cancella. Le copie salvate da chi riceve una condivisione restano fuori dall'app. L'esportazione account MCP conserva solo i riferimenti ai file ed esclude il profilo di candidatura privato e i byte caricati. Usa Impostazioni → Account → Esporta tutto per l'archivio completo, o Impostazioni → Profilo di candidatura sul web per il profilo privato.
+
+## Guide correlate
+
+- [Scaricare il tuo curriculum](/it/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown e JSON per un singolo curriculum.
+- [Importare curriculum](/guides/importing-resumes): porta un file curriculum in Agent4Jobs Resume.
+- [Eliminare il tuo account](/guides/deleting-your-account): rimuovi il tuo account e tutto ciò che contiene.
