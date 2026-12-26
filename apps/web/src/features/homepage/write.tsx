@@ -113,7 +113,7 @@ export function Write() {
 						</div>
 
 						{/* Each line draws its own bullet, so the rewrite keeps one when the original collapses away. */}
-						<ul className="col-start-1 mt-[.3em]">
+						<ul className="col-start-1 mt-0">
 							<li>
 								<span
 									data-line-old
