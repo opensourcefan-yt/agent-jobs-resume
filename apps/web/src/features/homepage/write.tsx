@@ -199,7 +199,7 @@ export function Write() {
 							</div>
 						</div>
 
-												<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
+												<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off)-var(--cl)*var(--cmh-inline,0px))] min-[1280px]:[translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Help Desk, second and third level`}</b>
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
