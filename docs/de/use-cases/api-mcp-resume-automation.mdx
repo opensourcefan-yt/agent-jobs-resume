@@ -1,0 +1,58 @@
+---
+title: "Lebenslauf-Automatisierung mit API und MCP"
+description: "Automatisiere Lebensläufe, Anschreiben und Bewerbungen in Agent4Jobs Resume mit API-Schlüsseln, OpenAPI-Endpunkten, der Patch-API und dem MCP-Server."
+---
+
+Agent4Jobs Resume hat eine authentifizierte API und einen MCP-Server, sodass Skripte, Integrationen und KI-Clients wie Claude oder Cursor mit deinen Dokumenten und Bewerbungen arbeiten können. Beide nutzen dieselben Kontodaten, die du in der App siehst.
+
+## Was du automatisieren kannst
+
+Über die API und den MCP-Server kann ein Client, der als du handelt:
+
+- **Lebensläufe:** auflisten, lesen, erstellen, importieren, duplizieren, patchen, sperren, löschen, als PDF herunterladen und Freigabestatistiken lesen.
+- **Anschreiben:** auflisten, lesen, erstellen, aktualisieren, duplizieren, exportieren, importieren und löschen.
+- **Bewerbungen:** Bewerbungen erstellen und aktualisieren, sie zwischen Phasen verschieben, Notizen und Vorstellungsgespräche hinzufügen, den Aktivitätsverlauf ändern, die gesendeten Dokumente anhängen, in großen Mengen aktualisieren oder löschen und Zeilen aus einer Tabelle importieren.
+- **Stellenbezogene Aktionen:** eine Bewerbung aus einer Anzeige ausfüllen, einen Lebenslauf dagegen bewerten, eine angepasste Kopie des Lebenslaufs erstellen und eine Nachricht wie eine Nachfassnachricht verfassen.
+
+Die stellenbezogenen Aktionen nutzen deinen KI-Anbieter, verbunden in **Einstellungen → KI**.
+
+## API oder MCP?
+
+Verwende die **API** für Skripte, Dienste und Integrationen, die du selbst schreibst. Sie wird durch eine OpenAPI-Spezifikation beschrieben und unterstützt große Anfragen.
+
+Verwende den **MCP-Server**, wenn du möchtest, dass ein KI-Client, der das Model Context Protocol spricht, Lebensläufe über fertige Werkzeuge liest und ändert. Die Adresse, die du in den Client einfügst, wird unter **MCP-Server** in **Einstellungen → Entwickler** angezeigt.
+
+Für gezielte Änderungen am Lebenslauf ziehe die Patch-API (JSON-Patch-Operationen) dem Ersetzen des gesamten Lebenslaufs vor. Sie ändert nur die benannten Felder, sodass es weniger wahrscheinlich ist, etwas versehentlich zu überschreiben.
+
+## Authentifizierung
+
+Erstelle einen API-Schlüssel in **Einstellungen → Entwickler → API-Schlüssel**. Schlüssel handeln als du mit dem gewählten Zugriff. Neue Schlüssel beginnen mit **Nur lesen**; wähle **Lesen, Schreiben und Löschen** nur, wenn der Ablauf Daten ändern muss. Wähle eine Gültigkeit von **30 Tagen**, **90 Tagen** oder **Nie**, der Schlüssel wird einmal angezeigt, und du kannst ihn jederzeit widerrufen. MCP-Clients, die OAuth unterstützen, können sich ohne Schlüssel anmelden.
+
+Wenn du selbst hostest, ersetze `https://agent4jobs.vercel.app` in jedem API- und MCP-Beispiel durch die Adresse deiner Instanz.
+
+<Info>
+  Automatisierte Änderungen sind echte Änderungen an deinem Konto. Teste einen neuen Ablauf zuerst an einem Duplikat eines Lebenslaufs und verwende den Verlauf im Editor, um zurückzugehen, wenn etwas schiefgeht.
+</Info>
+
+## Wann du Automatisierung nicht nutzen solltest
+
+Um einen Lebenslauf von Hand zu bearbeiten, eine Vorlage zu wählen oder das Layout zu prüfen, ist der Editor schneller. Automatisierung lohnt sich, wenn du dieselbe Änderung an vielen Dokumenten wiederholst, Bewerbungen mit einem anderen Werkzeug synchron hältst oder möchtest, dass ein KI-Client für dich schreibt.
+
+## Nächste Schritte
+
+<CardGroup cols={2}>
+  <Card title="Die API verwenden" icon="code" href="/de/guides/using-the-api">
+    Erstelle einen Schlüssel und stelle die erste Anfrage.
+  </Card>
+  <Card title="Die Patch-API verwenden" icon="pen-to-square" href="/de/guides/using-the-patch-api">
+    Ändere bestimmte Felder des Lebenslaufs mit JSON Patch.
+  </Card>
+  <Card title="Den MCP-Server verwenden" icon="robot" href="/de/guides/using-the-mcp-server">
+    Verbinde Claude, Cursor oder einen anderen MCP-Client.
+  </Card>
+  <Card title="Bewerbungen mit MCP verwalten" icon="briefcase" href="/de/guides/managing-applications-with-mcp">
+    Verfolge Bewerbungen aus einem KI-Client heraus.
+  </Card>
+</CardGroup>
+
+Zur Form der Lebenslaufdaten siehe das [JSON-Resume-Schema](/de/guides/json-resume-schema). Zu großen Payloads siehe [Große RPC-Anfragen](/de/guides/large-rpc-requests).

@@ -1,0 +1,247 @@
+---
+title: "Stellensuche und KI"
+description: "Konfigurieren Sie eine optionale Firecrawl-, Tavily- oder Exa-Verbindung und einen KI-Anbieter, ohne manuelles Speichern von Stellen zu blockieren."
+---
+
+Nutzer können eingefügte Stellenbeschreibungen speichern, unterstützte öffentliche Links lesen und Lebensläufe manuell vorbereiten, ohne
+API-Konten hinzuzufügen. Diese Anleitung fügt optionale Stichwortsuche, verbessertes Seitenlesen und KI-Unterstützung zu einer funktionierenden
+[Docker](/de/self-hosting/docker)-, [Kubernetes](/de/self-hosting/kubernetes)- oder [Vercel](/de/self-hosting/vercel)-Bereitstellung hinzu.
+
+| Dienst                   | Was er tut                                                                        | Erforderlich für                                  |
+| ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------- |
+| Eingebauter Leser        | Liest unterstützte öffentliche Seiten.                                            | Aktiv ohne Anmeldedaten.                      |
+| Firecrawl, Tavily oder Exa | Eine ausgewählte Verbindung liefert Suche und verbessertes Lesen.               | Optionale Stichwortsuche und verbessertes Lesen. |
+| SearXNG                  | Durchsucht das Web direkt für Agent4Jobs Resume oder für Ihr selbst gehostetes Firecrawl. | Optionales alternatives Such-Backend. |
+| KI-Anbieter              | Extrahiert Rolle, Unternehmen, Gehalt, Anforderungen und andere Details aus Ausschreibungstext. | KI-Extraktion und andere KI-Funktionen. |
+
+Agent4Jobs Resume ruft den ausgewählten Webdienst, SearXNG und den KI-Anbieter separat auf. Websuche des Assistenten
+erfordert eine konfigurierte Firecrawl-, Tavily- oder Exa-Verbindung oder eine SearXNG-Such-URL. Ohne eines von beiden kann der Assistent
+gelieferte öffentliche URLs mit dem eingebauten Leser lesen oder aus eingefügtem Text arbeiten.
+
+## 1. Gemeinsame Dienste oder persönliche Schlüssel wählen
+
+Setzen Sie für gemeinsamen Webzugang einen Anbieter und Schlüssel auf dem Agent4Jobs-Resume-Server:
+
+```dotenv
+WEB_ACCESS_PROVIDER="tavily" # firecrawl, tavily oder exa
+WEB_ACCESS_API_KEY="replace-with-your-provider-key"
+```
+
+**Einstellungen → KI → Webzugang** sagt dann **Vom Server bereitgestellt**, und Änderungen persönlicher Verbindungen sind
+deaktiviert. Kostenpflichtige Nutzung wird dem gemeinsamen Konto berechnet. Bestehende persönliche Verbindungen bleiben gespeichert und werden wieder verfügbar,
+wenn Sie die gemeinsame Konfiguration entfernen. KI hat ihre eigene bestehende gemeinsame/persönliche Konfiguration.
+
+Um Nutzer stattdessen ihre eigenen Schlüssel mitbringen zu lassen, lassen Sie die Servervariablen dieser Integration nicht gesetzt und konfigurieren Sie
+`ENCRYPTION_SECRET` mit mindestens 32 Zeichen, verschieden von `AUTH_SECRET`. Nutzer wählen **Einen Dienst verbinden**,
+wählen Firecrawl, Tavily oder Exa und speichern einen Schlüssel. Die Verbindung zu ersetzen ersetzt den alten Schlüssel; ungenutzte Anbieter
+behalten keine Schlüssel. Persönliche Verbindungen verwenden immer offizielle Cloud-Endpunkte. Benutzerdefinierte Firecrawl-URLs gehören nur zur
+Betreiberkonfiguration. Gemeinsame Konfiguration braucht `ENCRYPTION_SECRET` nicht.
+
+Sie können diese Entscheidungen mischen, etwa gemeinsamen Webzugang mit persönlichen KI-Schlüsseln. Siehe die
+[Umgebungsreferenz](/de/self-hosting/environment-variables#ki-und-redis) für alle Einstellungen.
+
+## 2. Firecrawl verbinden
+
+Folgen Sie der offiziellen [Anleitung zum Selbst-Hosting von Firecrawl](https://docs.firecrawl.dev/contributing/self-host), um seine
+API und unterstützenden Dienste bereitzustellen. Verwenden Sie die dort empfohlenen Versions- und Compose-Dateien. Agent4Jobs Resume verbindet sich mit
+diesem Dienst über HTTP.
+
+Fügen Sie die Verbindung zur Umgebung von **Agent4Jobs Resume** hinzu:
+
+```dotenv
+# Ersetzen durch die vom Agent4Jobs-Resume-Server erreichbare Adresse.
+WEB_ACCESS_PROVIDER="firecrawl"
+WEB_ACCESS_API_URL="http://firecrawl-api:3002"
+# Set only if your Firecrawl deployment requires a bearer key.
+# WEB_ACCESS_API_KEY="replace-with-your-firecrawl-key"
+```
+
+Verwenden Sie die API-Basis-URL ohne `/v2`. Eine URL allein aktiviert einen schlüssellosen selbst gehosteten Dienst global. Halten Sie einen solchen Dienst
+privat und folgen Sie Firecrawls [Produktionsanleitung](https://docs.firecrawl.dev/contributing/self-host#before-production).
+Halten Sie seine Schutzmaßnahmen gegen private Ziel-URLs, unsichere Weiterleitungen und DNS-Rebinding aktiviert; Stellenausschreibungs-URLs
+in Agent4Jobs Resume müssen auf öffentliche HTTPS-Ziele zeigen.
+
+Verwenden Sie für Firecrawl Cloud seinen [Schnellstart](https://docs.firecrawl.dev/introduction), um einen Schlüssel zu erhalten, setzen Sie nur
+`WEB_ACCESS_PROVIDER="firecrawl"` und `WEB_ACCESS_API_KEY` und lassen Sie `WEB_ACCESS_API_URL` nicht gesetzt. Anfragen gehen dann an
+`https://api.firecrawl.dev`. Tavily und Exa verwenden feste offizielle Endpunkte und erfordern einen Schlüssel. Ihre eigene API-URL zu liefern
+wird abgelehnt. Unvollständige Webzugang-Konfiguration lässt den Start fehlschlagen.
+
+### Container-Netzwerk und lokale Entwicklung
+
+`firecrawl-api` oben ist ein Beispiel-Netzwerk-Alias. Ersetzen Sie ihn durch den tatsächlichen Namen oder Alias Ihres Dienstes. Container in
+separaten Compose-Projekten brauchen ein [gemeinsames externes Netzwerk](https://docs.docker.com/compose/how-tos/networking/#use-an-existing-external-network).
+Innerhalb eines Containers zeigt `localhost` auf diesen Container; verwenden Sie den Container-Port des Dienstes in einem gemeinsamen Netzwerk.
+Verwenden Sie auf Kubernetes oder einer anderen Plattform eine vom Agent4Jobs-Resume-Server erreichbare Adresse.
+
+Veröffentlichen Sie für auf dem Host laufende lokale Entwicklung Firecrawls Container-Port `3002` als Host-Port `3102`, um die E-Mail-Vorschau von Agent4Jobs
+Resume auf `3002` zu vermeiden. Fügen Sie `WEB_ACCESS_PROVIDER="firecrawl"` und
+`WEB_ACCESS_API_URL="http://localhost:3102"` zu Agent4Jobs Resumes `.env.local` hinzu.
+
+## 3. Über SearXNG suchen (optional)
+
+SearXNG kann Websuche auf zwei Arten bereitstellen: Agent4Jobs Resume kann es direkt abfragen, oder Ihr selbst gehostetes Firecrawl kann
+es als sein Such-Backend verwenden. Stellen Sie SearXNG so oder so mit seiner offiziellen [Anleitung zur Container-Installation](https://docs.searxng.org/admin/installation-docker.html) bereit.
+Fügen Sie in seiner `settings.yml` `json` zur bestehenden `search.formats`-Liste hinzu und behalten Sie andere Sucheinstellungen:
+
+```yaml
+search:
+  formats:
+    - html
+    - json
+```
+
+Die [Referenz der Sucheinstellungen](https://docs.searxng.org/admin/settings/settings_search.html) dokumentiert diese Formate.
+
+### Direkt von Agent4Jobs Resume suchen
+
+Fügen Sie Folgendes zur Umgebung von **Agent4Jobs Resume** hinzu, mit einer vom Agent4Jobs-Resume-Server erreichbaren Adresse:
+
+```dotenv
+WEB_SEARCH_SEARXNG_URL="http://searxng:8080"
+```
+
+Verwenden Sie die Basis-URL ohne `/search`; Agent4Jobs Resume hängt es an und fordert JSON an. Jede Websuche geht dann für alle Nutzer an SearXNG,
+ob sie eine Webverbindung haben oder nicht. Gemeinsame und persönliche `WEB_ACCESS_*`-Verbindungen funktionieren weiterhin
+daneben. Jedes Suchland eines Nutzers wird eine SearXNG-Anfrage. Der Server verwendet die wahrscheinliche Sprache dieses Landes
+in `language`, etwa `en-AU`, `ja-JP` oder `pt-BR`, für Bewerbungen, den Assistenten, Entdeckung und Verbindungstests.
+Die Oberflächensprache ändert dieses Ländersignal nicht. Engines, die die Locale ehren, begünstigen dieses Land.
+Eine Suche ohne Land sendet kein `language`, sodass SearXNG seinen eigenen Standard verwendet.
+
+SearXNG sucht nur. Eine Seite zu lesen verwendet weiterhin die Firecrawl-, Tavily- oder Exa-Verbindung des Nutzers oder Servers, dann
+den eingebauten Leser. Einige Stellen-Websites blockieren einfache Abrufe, behalten Sie also eine Anbieterverbindung zum Lesen, wenn Ihre Nutzer sich auf
+diese Websites verlassen. **Verbindung testen** testet dann Suche gegen SearXNG und Lesen gegen diese Verbindung.
+
+SearXNG kann HTTP 200 zurückgeben, selbst wenn Engines fehlschlagen. Leere Antworten, die `unresponsive_engines` enthalten, werden
+als Suchfehlschläge gemeldet, einschließlich in **Verbindung testen**. Nützliche Ergebnisse von funktionierenden Engines werden behalten, und eine saubere leere
+Antwort bedeutet weiterhin keine Ergebnisse. Prüfen Sie SearXNGs Protokolle und das Feld `unresponsive_engines`, wenn Sie Fehlschläge diagnostizieren.
+
+### Über selbst gehostetes Firecrawl suchen
+
+Fügen Sie Folgendes zur Umgebung von **Firecrawl** hinzu, mit einer von seiner API und seinen Workern erreichbaren Adresse:
+
+```dotenv
+SEARXNG_ENDPOINT="http://searxng:8080"
+# Optionale Filter; nicht gesetzt lassen, um Ihre SearXNG-Standards zu verwenden.
+# SEARXNG_ENGINES="google,bing"
+# SEARXNG_CATEGORIES="general"
+```
+
+Ersetzen Sie `searxng` durch Ihren Dienstnamen oder Netzwerk-Alias. Verwenden Sie die Basis-URL ohne `/search`: Firecrawl hängt diesen
+Pfad an und fordert JSON an, wie in seinem [SearXNG-Adapter](https://github.com/firecrawl/firecrawl/blob/v2.11.162/apps/api/src/search/v2/searxng.ts) gezeigt.
+Diese Variablen gehören zu Firecrawl, nicht zu Agent4Jobs Resume.
+
+### JSON-Ausgabe prüfen
+
+Starten Sie SearXNG nach dem Ändern von Einstellungen neu und starten Sie dann Agent4Jobs Resume neu oder erstellen Sie Firecrawls Dienste nach dem Ändern
+ihrer Umgebung neu. Um die JSON-Ausgabe zu prüfen, führen Sie dies von einem Host oder Container aus, der SearXNG erreichen kann, und ersetzen Sie die
+Adresse nach Bedarf:
+
+```bash
+curl --get 'http://searxng:8080/search' \
+  --data-urlencode 'q=software engineer jobs' \
+  --data-urlencode 'format=json'
+```
+
+Erwarten Sie eine JSON-Antwort mit einem `results`-Array. Deaktivierte JSON-Ausgabe gibt `403` zurück; öffentliche Instanzen deaktivieren sie oft.
+Siehe die [SearXNG-Such-API](https://docs.searxng.org/dev/search_api.html).
+
+## 4. OpenAI oder einen anderen KI-Anbieter verbinden
+
+Folgen Sie für OpenAI seinem [API-Schnellstart](https://developers.openai.com/api/docs/quickstart), erstellen Sie einen Schlüssel im
+[API-Dashboard](https://platform.openai.com/api-keys) und aktivieren Sie API-Abrechnung. API-Nutzung wird
+[separat von ChatGPT-Abonnements abgerechnet](https://help.openai.com/en/articles/9039756-managing-billing-settings-on-the-chatgpt-web-and-api-platform).
+
+Setzen Sie diese Variablen auf **Agent4Jobs Resume**:
+
+```dotenv
+AI_PROVIDER="openai"
+AI_MODEL="gpt-5-mini"
+AI_API_KEY="replace-with-your-openai-api-key"
+```
+
+`gpt-5-mini` ist ein Beispiel; wählen Sie ein Modell, das Ihr API-Konto verwenden kann. Prüfen Sie seine
+[Modelldokumentation](https://developers.openai.com/api/docs/models/gpt-5-mini) auf unterstützte Funktionen. Der Assistent von Agent4Jobs
+Resume braucht ein unterstütztes Modell mit Tool Calling. Lassen Sie `AI_BASE_URL` nicht gesetzt
+für OpenAIs Standard-Endpunkt. Die App liest `AI_API_KEY`, nicht `OPENAI_API_KEY`.
+
+Andere [unterstützte Anbieter](/de/guides/using-ai#unterstützte-anbieter) verwenden dieselben gemeinsamen Variablen mit ihrem Anbieter-
+Identifikator und Modell. Ein OpenAI-kompatibles Gateway braucht auch `AI_BASE_URL`. Siehe für ein lokales Modell die
+[Ollama-Einrichtung](/de/self-hosting/examples#ein-lokales-ki-modell-mit-ollama-verwenden) und die
+[KI-Umgebungsreferenz](/de/self-hosting/environment-variables#ki-und-redis). Lokale oder private KI-Endpunkte brauchen
+`FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`; aktivieren Sie es nur, wo Sie jedem Nutzer vertrauen. Ollama und OpenAI-kompatible Server, etwa LM Studio, können `AI_API_KEY` weglassen.
+
+Der KI-Schlüssel gehört für diesen Arbeitsablauf zu Agent4Jobs Resume. Webdienste erhalten Suchanfragen und ausgewählte öffentliche URLs;
+sie brauchen den KI-Anbieterschlüssel oder Kandidaten-Lebenslauf-Daten nicht.
+
+## 5. Einstellungen anwenden und den Arbeitsablauf überprüfen
+
+Legen Sie für die [Einrichtung der Docker-Anleitung](/de/self-hosting/docker) Agent4Jobs-Resume-Variablen in `.env` und führen Sie
+`docker compose up -d reactive-resume` aus. Der Compose-Dienst des Quell-Repositorys heißt stattdessen `reactive_resume`.
+Bearbeiten Sie für lokale Entwicklung `.env.local` und starten Sie `pnpm dev` neu. Aktualisieren Sie auf anderen Plattformen die Umgebung des Servers
+und starten Sie ihn neu oder stellen Sie ihn erneut bereit. Halten Sie Schlüssel in Serverkonfiguration oder Geheimnisspeicherung, niemals in Browser-Build-Variablen.
+
+1. Öffnen Sie **Einstellungen → KI → Webzugang**. Der eingebaute Leser sollte **Aktiv** zeigen. Der ausgewählte Webdienst
+   sollte seinen Anbieter und sein Eigentum zeigen.
+2. Klicken Sie **Verbindung testen**. Suche und Lesen werden separat getestet; ein eingebauter Fallback kann dies nicht bestehen lassen.
+3. Öffnen Sie **Bewerbungen**, geben Sie Suchstichwörter ein, wählen Sie ein Ergebnis und prüfen Sie die Rolle, das Unternehmen und die behaltene Beschreibung.
+4. Speichern Sie die Stelle als **Gespeichert**, bereiten Sie einen ausgewählten Lebenslauf oder eine Kopie vor und bestätigen Sie **Als beworben markieren** nach der Einreichung.
+5. Probieren Sie eine öffentliche Ausschreibungs-URL und eingefügten Text aus. Fehlgeschlagenes Lesen sollte den Entwurf bewahren und Wiederherstellung aus eingefügtem Text anbieten.
+
+`/api/health` prüft Datenbank, Speicherung und konfiguriertes Redis; es überprüft diese Integrationen nicht. Wenn ein Schritt fehlschlägt:
+
+| Symptom                       | Prüfen                                                                                                                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keine Stichwortsuche          | Konfigurieren Sie eine gemeinsame Verbindung, speichern Sie einen persönlichen Schlüssel im Webzugang oder setzen Sie `WEB_SEARCH_SEARXNG_URL`.                                                                                                                  |
+| Verbesserter Zugang schlägt fehl | Testen Sie Suche und Lesen separat. Prüfen Sie Anbieter-Anmeldedaten, Kontingent und Dienstunterstützung. Prüfen Sie für Firecrawl auch seine Netzwerkadresse und [Anleitung zum Selbst-Hosting](https://docs.firecrawl.dev/contributing/self-host). |
+| SearXNG gibt HTML oder `403` zurück | Aktivieren Sie JSON und prüfen Sie Proxy-/Zugangsregeln gegen seine [Such-API](https://docs.searxng.org/dev/search_api.html).                                                                                                      |
+| KI-Extraktion schlägt fehl    | Prüfen Sie Anbieterabrechnung, Schlüssel und Modellzugang; überprüfen Sie alle erforderlichen [KI-Variablen](/de/self-hosting/environment-variables#ki-und-redis).                                                                                   |
+
+Lesefehlschläge können auf den eingebauten Leser zurückfallen, sodass ein erfolgreicher URL-Import allein nicht beweist, dass der externe
+Dienst verwendet wurde. Die relative Lesebestätigung benennt den behaltenen Quellhost, nicht den Abrufdienst, und
+zertifiziert keine Arbeitgeber-Frische. Verwenden Sie den unabhängigen Verbindungstest, um den konfigurierten Dienst zu überprüfen.
+
+## Anmeldedaten-Sicherungen
+
+Persönliche Verbindungen speichern verschlüsselte Schlüssel in `web_access_credentials`. Bewahren Sie `ENCRYPTION_SECRET` mit der
+PostgreSQL-Sicherung auf, damit wiederhergestellte Schlüssel entschlüsselt werden können. Überprüfen Sie wiederhergestellte Verbindungen in einer wegwerfbaren Installation,
+bevor Sie die Live-Installation upgraden. Die stillgelegte Firecrawl-API, Umgebungs-Aliase und Anmeldedaten-Tabelle sind
+entfernt; alle Anbieter verwenden `/integrations/web-access` und die `WEB_ACCESS_*`-Variablen.
+
+## Optionale Live-Verbindungsprüfung
+
+Verwenden Sie ein dediziertes Testkonto des Betreuers und wählen Sie jeden Anbieter unabhängig im Webzugang (oder gemeinsamer Server-
+konfiguration). Sein API-Schlüssel authentifiziert diesen Befehl; der Webdienst-Schlüssel bleibt in verschlüsselten Einstellungen oder Server-
+konfiguration. Die Prüfung führt eine öffentliche Suche und ein Lesen von `https://example.com/` aus, ohne Fallback:
+
+```sh
+APP_URL="http://localhost:3000" WEB_ACCESS_SMOKE_API_KEY="test-account-api-key" \
+  node tooling/web-access/smoke.mjs tavily
+```
+
+Wiederholen Sie mit `firecrawl` und `exa`, nachdem Sie die passende Verbindung ausgewählt haben. Diese Aufrufe verwenden Anbieter-Kontingent. Gemockte
+Tests stellen Anwendungsverhalten fest; ein Live-Anbieter wird nur überprüft, wenn dieser Befehl mit tatsächlichen Test-
+Anmeldedaten gelingt. Committen Sie keine Anmeldedaten oder Shell-Ausgabe, die sie enthält.
+
+## Karriere-Zeitpläne
+
+Dieselbe Webverbindung unterstützt [automatische Rollenentdeckung](/de/guides/finding-roles-automatically). Nutzer aktivieren einen Suchzeitplan in **Heute**. Interview-Briefings verwenden KI separat, und Nutzer müssen auch ihren Vorbereitungszeitplan aktivieren. Arbeit läuft auf dem Server, während der Browser geschlossen ist.
+
+Node.js und Docker betreiben den Scheduler im lang laufenden Server. Vercel verwendet die eingecheckte Cron-Konfiguration und erfordert `CRON_SECRET`; Cloudflare verwendet seinen Cron Trigger. Prüfen Sie Plattformgrenzen und überprüfen Sie eine fällige Erinnerung in einer dedizierten Testinstallation. Siehe [Geplante Arbeit betreiben](/de/contributing/career-platform#verwalte-die-geplante-arbeit) für Einrichtungs-, Liefer- und Wiederholungsdetails.
+
+Optionale E-Mail-Kopien erfordern eine verifizierte Nutzer-E-Mail, ausdrückliche Nutzer-Zustimmung und funktionierendes SMTP. In-App-Ergebnisse bleiben in Heute verfügbar. Eine erfolgreiche Gesundheitsprüfung stellt nicht fest, dass Zeitpläne oder Anbieterverbindungen funktionieren.
+
+## Entdeckungskontext und wiederkehrende Suchen
+
+KI-Rollenvorschläge sind optional und getrennt vom Abruf. Präferenzen erfordern einen ausdrücklich ausgewählten getesteten Anbieter und einen zugestimmten Lebenslauf und/oder aktives gemeinsames Wissen. Vorschläge sind ungespeicherte Entwürfe, bis der Nutzer sie prüft und verwendet; kein Bewerbungsprofil oder keine Antwortbibliothek ist enthalten. Entdeckungszeitpläne senden nur ihre gespeicherte Abfrage und aktuellen Suchländer an den konfigurierten Suchdienst. Sie brauchen keinen KI-Anbieter.
+
+Entdeckung zu aktivieren erfordert verfügbare Websuche. Ein pausierter Zeitplan kann seine Abfrage behalten, während der Anbieter nicht verfügbar ist. In-App-Ergebnisse und Fehlschlagsbenachrichtigungen erscheinen in Heute; E-Mail-Kopien erfordern verifizierte E-Mail und SMTP. Geplante Entdeckung sendet keine Push-Benachrichtigung und bewirbt sich niemals auf eine Stelle. Gespeicherte Zeitplan-Zeitzonen bleiben fest, wenn sich Kontopräferenzen ändern. Wiederholende Läufe bewahren lokale Zeit über Sommerzeitänderungen hinweg und kombinieren verpasste Vorkommen in einen Lauf. Konfiguration allein beweist nicht, dass der Runner Ticks liefert.
+
+Die additive Spalte `career_opportunity.discovery_source` zeichnet die erfolgreiche Ausschreibungs-Prüfzeit und Abfrage für neue oder erneut geprüfte Ergebnisse auf. Null bedeutet, historische Herkunft ist unbekannt. Kontoexport umfasst diese Metadaten und Kontolöschung kaskadiert sie mit Gelegenheiten. Diese Metadaten zertifizieren keine aktuelle Verfügbarkeit, Veröffentlichungsdatum, Vollständigkeit oder Einstellungserfolg. Wenden Sie Migrationen an, bevor Sie das neue Backend und Mobil-Bundle bereitstellen.
+
+## Browser-Erfassung und native Freigaben
+
+Der Browser-Helfer ist standardmäßig agent4jobs.vercel.app. Öffnen Sie vor dem Übertragen einer Ausschreibung **Servereinstellungen**, geben Sie Ihren HTTPS-Ursprung ohne Pfad ein und wählen Sie **Diesen Server verwenden**. Prüfen Sie das Ziel unten im Popup. **Stelle in Bewerbungen prüfen** öffnet Ihr normales authentifiziertes Prüfformular. Es speichert keinen API-Schlüssel oder OAuth-Token und braucht keinen zusätzlichen Backend-Dienst, CORS-Allowlist, breite Host-Berechtigung oder Scraping-Konto. Stellen Sie die gebaute `capture-helper.zip` neben Web-Assets für Chromium-Browser bereit. Firefox erfordert ein [separates Paket](/de/guides/adding-an-application#die-erweiterung-installieren), signiert von Mozilla für dauerhafte Installation. Bauen Sie aus dem Quellcode mit `pnpm exec vp run @reactive-resume/tooling#capture:build`; der normale Web-Build umfasst es. HTTP-Localhost wird nur für Entwicklung unterstützt.
+
+Nutzer können den Helfer trennen und sich erneut mit einer anderen Installation verbinden. Natives mobiles Teilen verwendet die bestehende Serverauswahl und OAuth-Anmeldung der App; es nimmt niemals einen Zielserver aus einer Arbeitgeber-Ausschreibung. Native Empfangsziele erfordern neue App-Store-Binärdateien auf beiden Plattformen. iOS behält Rohtext in der privaten App-Gruppe, macht ihn 15 Minuten zur Prüfung verfügbar, verwirft abgelaufenen Text bei nächster Aktivierung, schließt die Erweiterung normal ab und erfordert, dass der Nutzer die App erneut öffnet. Melden Sie sich ab oder wechseln Sie den Server, um seinen ausstehenden Text und Verbindungskontext zu löschen. Keiner der Erfassungswege überträgt Browser-Cookies oder Sitzungs-Anmeldedaten. Siehe [Erfassen und prüfen](/de/guides/adding-an-application#aus-ihrem-browser-erfassen).
+
+Erfassen, Prüfen und manuelles Speichern erfordern keinen KI-Anbieter. Im Web sendet **Es lesen** die Ausschreibung an die KI-Verbindung des Nutzers. Für einen öffentlichen Link verwendet **Die Seite ohne KI lesen** den Web-Leser allein. In der nativen App sind die entsprechenden Aktionen **Mit KI lesen** und **Ausschreibung lesen**. Gespeicherte Beschreibungen bleiben nicht vertrauenswürdige Quelldaten in nachgelagerten KI-Prompts. Kein neuer Erfassungs-Datenbankeintrag oder Aufbewahrungseinstellung wird eingeführt; bestehender Bewerbungsexport und Kontolöschung decken gespeicherte Ausschreibungen ab.

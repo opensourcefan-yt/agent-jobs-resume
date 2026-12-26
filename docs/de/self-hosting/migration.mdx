@@ -1,0 +1,234 @@
+---
+title: "Von v4 migrieren"
+description: "Verschieben Sie Nutzer und Lebensläufe von einer selbst gehosteten Agent4Jobs-Resume-v4-Instanz zur aktuellen Version, indem Sie Lebensläufe einzeln importieren oder mit den Migrationsskripten."
+---
+
+Agent4Jobs Resume v4 verwendete ein anderes Datenbankschema, sodass Sie eine v4-Installation nicht an Ort und Stelle upgraden können. Stattdessen richten Sie eine neue Installation daneben ein und kopieren Ihre Nutzer und Lebensläufe hinüber. Diese Seite behandelt diesen Umzug. Um eine bestehende v5-Installation zu upgraden, siehe stattdessen [Von v5 migrieren](/de/self-hosting/upgrading-to-v6).
+
+<Warning>
+  Halten Sie Ihre v4-Instanz am Laufen, bis jeder Nutzer und Lebenslauf in der neuen Installation ist und Sie das Ergebnis geprüft haben.
+  Sie ist Ihr Fallback, wenn etwas schiefgeht. Arbeiten Sie nur an Infrastruktur und Sicherungen, die Sie betreiben dürfen.
+</Warning>
+
+## Bevor Sie beginnen
+
+Sie brauchen:
+
+- Ihre laufende v4-Instanz und eine jüngste Sicherung ihrer PostgreSQL-Datenbank.
+- Zugang zur v4-Datenbank (der Quelle) und zu einer neuen, leeren PostgreSQL-Datenbank für die neue Installation (das Ziel).
+- Einen Plan für die neue Installation. [Selbst-Hosting mit Docker](/de/self-hosting/docker) ist die übliche Wahl.
+
+## Eine Methode wählen
+
+| Methode                                                 | Am besten für          | Wie es funktioniert                                                                                     |
+| ------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| [Lebensläufe einzeln importieren](#lebensläufe-einzeln-importieren) | Eine Handvoll Lebensläufe | Jede Person exportiert ihre v4-Lebensläufe als JSON und importiert sie in die neue Installation. |
+| [Die Migrationsskripte ausführen](#die-migrationsskripte-ausführen) | Viele Nutzer und Lebensläufe | Skripte kopieren Nutzer, Anmeldemethoden, Lebensläufe und Statistiken direkt von Datenbank zu Datenbank. |
+
+## Lebensläufe einzeln importieren
+
+Die aktuelle Version liest v4-JSON-Exporte direkt und konvertiert sie.
+
+<Steps>
+  <Step title="Aus v4 exportieren">Öffnen Sie in Ihrer v4-Instanz jeden Lebenslauf und exportieren Sie ihn als JSON.</Step>
+  <Step title="In die neue Installation importieren">
+    Melden Sie sich bei der neuen Installation an (erstellen Sie zuerst ein Konto, falls nötig), wählen Sie **Importieren** in Unterlagen und wählen Sie die
+    JSON-Datei. Agent4Jobs Resume erkennt das v4-Format selbst. Siehe [Lebensläufe importieren](/de/guides/importing-resumes)
+    für Details.
+  </Step>
+  <Step title="Prüfen und wiederholen">
+    Schauen Sie den importierten Lebenslauf durch, besonders Daten und Layout, und wiederholen Sie dann für den nächsten.
+  </Step>
+</Steps>
+
+## Die Migrationsskripte ausführen
+
+Die Skripte leben im Repository bei Tag `v5.0.20`, der letzten Version, die sie umfasst. Sie wurden gegen das Datenbankschema dieser Version geschrieben, sodass Sie die Zieldatenbank zuerst mit dieser Version erstellen, die Skripte ausführen und erst dann die aktuelle Version starten, die die Daten mit ihren eigenen Migrationen vorwärts bringt.
+
+<Warning>
+  Führen Sie die Skripte nicht gegen eine Datenbank aus, die eine neuere Version bereits eingerichtet hat. Sie füllen später hinzugefügte Spalten nicht aus
+  (etwa den Anmelde-`issuer`, hinzugefügt in v5.2.8), sodass migrierte Nutzer sich möglicherweise nicht anmelden können. Die aktuelle
+  Version nach den Skripten zu starten füllt diese Spalten aus.
+</Warning>
+
+### Die Skripte vorbereiten
+
+Installieren Sie `tsx` und einen `.env`-Lader wie `dotenvx` auf der Maschine, die die Skripte ausführt, und checken Sie dann den Tag aus:
+
+```bash
+npm install -g tsx @dotenvx/dotenvx
+git clone --depth=1 --branch v5.0.20 https://github.com/reactive-resume/reactive-resume.git reactive-resume-migration
+cd reactive-resume-migration
+pnpm install
+```
+
+Verwenden Sie diesen Checkout nur, um die Migration auszuführen. Ihre tatsächliche Installation betreibt die aktuelle Version.
+
+Erstellen Sie eine `.env`-Datei im Root des Checkouts:
+
+```bash .env
+# Die NEUE, leere Datenbank (Ziel)
+DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume"
+
+# Die ALTE v4-Datenbank (Quelle)
+PRODUCTION_DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume_v4"
+```
+
+<Warning>
+  Prüfen Sie beide Verbindungszeichenfolgen doppelt. `DATABASE_URL` ist das neue Ziel und `PRODUCTION_DATABASE_URL` ist die alte v4-
+  Quelle. Sie zu vertauschen kann Daten zerstören. `PRODUCTION_DATABASE_URL` wird nur von diesen Skripten verwendet, niemals von der App.
+</Warning>
+
+### Das Zielschema erstellen
+
+Wenden Sie die `v5.0.20`-Migrationen auf die leere Zieldatenbank an:
+
+```bash
+dotenvx run -- pnpm db:migrate
+```
+
+### Nutzer migrieren
+
+```bash
+dotenvx run -- tsx scripts/migration/user.ts
+```
+
+Das Skript:
+
+- Liest v4-Nutzer in Stapeln und erstellt passende Nutzer im Ziel.
+- Kopiert Anmeldemethoden (E-Mail und Passwort, Google, GitHub, benutzerdefiniertes OAuth). Zwei-Faktor-Authentifizierung wird nicht kopiert: Jeder migrierte Nutzer startet mit ihr abgeschaltet.
+- Schreibt `scripts/migration/user-id-map.json`, das jede v4-Nutzer-ID mit ihrer neuen ID verknüpft. Das Lebenslauf-Skript braucht es.
+- Speichert Fortschritt nach jedem Stapel in `scripts/migration/user-progress.json`. Wenn der Lauf stoppt, führen Sie es erneut aus, um vom letzten gespeicherten Stapel fortzufahren.
+
+Es endet mit einer Zusammenfassung erstellter Nutzer, erstellter Konten und übersprungener Nutzer.
+
+<Warning>
+  Migrierte Zwei-Faktor-Authentifizierung ist deaktiviert. Sagen Sie betroffenen Nutzern vor dem Umschalten des Verkehrs, sie auf
+  der neuen Installation wieder zu aktivieren. Behandeln Sie den Übergang als eine Änderung der Kontosicherheit.
+</Warning>
+
+### Lebensläufe migrieren
+
+```bash
+dotenvx run -- tsx scripts/migration/resume.ts
+```
+
+Das Skript:
+
+- Liest v4-Lebensläufe in Stapeln, konvertiert jeden in das neue Format und weist ihn über die ID-Map dem richtigen Nutzer zu.
+- Kopiert Ansichts- und Download-Statistiken, öffentliche oder private Sichtbarkeit und den gesperrten Zustand.
+- Speichert Fortschritt nach jedem Stapel in `scripts/migration/resume-progress.json` und fährt von dort fort, wenn Sie es erneut ausführen.
+
+Es endet mit einer Zusammenfassung erstellter Lebensläufe, übersprungener Lebensläufe und Fehler.
+
+<Tip>
+  Jedes Skript löscht seine Fortschrittsdatei, wenn es fertig ist. Behalten Sie `user-id-map.json` als Aufzeichnung, welcher v4-Nutzer
+  welcher neue Nutzer wurde. Führen Sie die Skripte nicht erneut gegen ein gefülltes Ziel aus, um ein Problem zu „beheben“; prüfen Sie zuerst die Quellsicherung, die
+  Map und das Ziel.
+</Tip>
+
+<Note>
+  Diese historischen Skripte registrieren Aufräumen bei normalem Beenden, nicht bei `SIGINT`. Lassen Sie vorzugsweise einen Stapel fertig werden, bevor Sie
+  ihn stoppen. Behalten Sie nach einer Unterbrechung die Fortschritts- und ID-Map-Dateien und überprüfen Sie den letzten Stapel vor dem Fortfahren.
+</Note>
+
+### Die aktuelle Version starten
+
+Richten Sie eine aktuelle Agent4Jobs-Resume-Installation auf die Zieldatenbank und starten Sie sie. Beim Start wendet sie jede Migration seit `v5.0.20` an, was auch die neuen Spalten für die migrierten Nutzer ausfüllt. Beobachten Sie die Protokolle auf `Database migrations completed`.
+
+## Nach der Migration
+
+<Steps>
+  <Step title="Die Daten prüfen">Melden Sie sich als ein paar Nutzer an und prüfen Sie ihre Lebensläufe stichprobenartig.</Step>
+  <Step title="Das Wesentliche testen">
+    Laden Sie einen Lebenslauf als PDF herunter und melden Sie sich mit E-Mail und Passwort und mit jedem Social-Anbieter an, den Sie verwenden.
+  </Step>
+  <Step title="Verkehr umschalten">Richten Sie Ihr DNS oder Ihren Reverse Proxy auf die neue Installation.</Step>
+  <Step title="v4 stilllegen">Fahren Sie nach einer Gnadenfrist ohne Probleme die v4-Instanz herunter.</Step>
+</Steps>
+
+## Was übertragen wird
+
+<AccordionGroup>
+  <Accordion title="Passwörter">
+    Menschen, die sich mit E-Mail und Passwort registriert haben, behalten ihr Passwort. Kein Zurücksetzen ist nötig.
+  </Accordion>
+  <Accordion title="Profilbilder und Bilder">
+    Die Datenbank speichert Referenzen auf Bilder, nicht die Dateien. Geben Sie der neuen Installation Zugang zu derselben Speicherung (zum
+    Beispiel demselben S3-Bucket), oder Menschen laden ihre Bilder erneut hoch.
+  </Accordion>
+  <Accordion title="Social- und benutzerdefinierte OAuth-Anmeldung">
+    Konfigurieren Sie dieselben Anbieter mit denselben Client-IDs in der neuen Installation. Benutzerdefiniertes OAuth verwendet jetzt eine andere
+    Callback-URL, aktualisieren Sie also Ihren Anbieter wie in [Single Sign-on (SSO)](/de/self-hosting/sso) beschrieben. Bei der ersten
+    Anmeldung wird das Anbieterkonto per E-Mail mit dem migrierten Nutzer verknüpft. Für benutzerdefiniertes OAuth funktioniert das nur, wenn die
+    E-Mail des Nutzers in v4 verifiziert war; sonst stoppt die Anmeldung mit einem Fehler „account not linked“.
+  </Accordion>
+  <Accordion title="Zwei-Faktor-Authentifizierung">
+    Nicht übertragen. Nutzer, die in v4 Zwei-Faktor-Authentifizierung hatten, melden sich allein mit ihrem Passwort an und können sie
+    in **Einstellungen → Konto** erneut einrichten.
+  </Accordion>
+  <Accordion title="Schemaunterschiede">
+    v4s `visibility` wurde ein öffentlich/privat-Flag, der `title` eines Lebenslaufs wurde sein `name`, und Lebenslauf-Daten wurden
+    reorganisiert. Die Skripte und der Importer behandeln diese Konvertierungen.
+  </Accordion>
+</AccordionGroup>
+
+## Die Lebensläufe einer Person später wiederherstellen
+
+Manchmal ändert eine Person einen Lebenslauf in v4 nach der Hauptmigration, oder ein Lebenslauf kam nicht hinüber. Behandeln Sie dies als Wiederherstellungsfall statt die Skripte erneut auszuführen, und überschreiben Sie niemals den Lebenslauf in der neuen Installation.
+
+Behalten Sie eine private Aufzeichnung für jeden Fall, außerhalb von Git, weil sie Konto- und Lebenslauf-Identifikatoren verknüpft:
+
+- Fall-ID und die Erfassungszeit des Quell-Snapshots.
+- Wie Sie überprüft haben, dass die Person das Konto besitzt.
+- Quell-Lebenslauf-ID und zugeordnete Ziel-Lebenslauf-ID, falls es eine gibt.
+- Quell- und Ziel-Inhalts-Hashes und das Ergebnis: `no-op`, `export-copy` oder `blocked`.
+
+<Steps>
+  <Step title="Bestätigen, dass eine Quelle existiert">
+    Prüfen Sie, ob ein Quell-Snapshot existiert, und notieren Sie, wann er genommen wurde. Aufzeichnungen, die in jeder verfügbaren Quelle fehlen, können nicht
+    rekonstruiert werden.
+  </Step>
+  <Step title="Eigentum und Zuordnung überprüfen">
+    Überprüfen Sie den Anforderer durch Ihren genehmigten Prozess für Kontoeigentum und bestätigen Sie die Alt-zu-neu-Nutzerzuordnung. Eine
+    übereinstimmende E-Mail, ein Lebenslauf-Titel oder Benutzername allein ist kein Nachweis. Stoppen Sie, wenn eine der Prüfungen unvollständig ist.
+  </Step>
+  <Step title="Vergleichen ohne zu schreiben">
+    Identischer Inhalt ist ein `no-op`. Inhalt, der nur in der Quelle existiert oder abweicht, ist eine `export-copy`. Fehlender
+    Nachweis, Zuordnung, gültige Daten oder Quelle ist `blocked`. Inhalts-Hashes beweisen nur Gleichheit, niemals Eigentum oder
+    Authentizität.
+  </Step>
+  <Step title="Einen separaten privaten Export liefern">
+    Senden Sie das wiederhergestellte JSON privat über einen genehmigten Kanal, damit die Person es als neuen Lebenslauf importiert. Bestätigen Sie, dass der
+    gelieferte Hash mit der Quelle übereinstimmt.
+  </Step>
+</Steps>
+
+## Fehlerbehebung
+
+<AccordionGroup>
+  <Accordion title="Das Skript sagt, PRODUCTION_DATABASE_URL sei nicht gesetzt">
+    Legen Sie sowohl `DATABASE_URL` als auch `PRODUCTION_DATABASE_URL` in `.env` und führen Sie die Skripte über `dotenvx run --` aus (oder
+    exportieren Sie die Variablen selbst).
+  </Accordion>
+  <Accordion title="Nutzer werden übersprungen">
+    Ein Nutzer wird übersprungen, wenn seine E-Mail oder sein Benutzername bereits im Ziel existiert oder wenn ein früherer Lauf ihn bereits migriert
+    hat. Die Konsolenausgabe gibt den Grund an.
+  </Accordion>
+  <Accordion title="Lebensläufe werden übersprungen">
+    Ein Lebenslauf wird übersprungen, wenn sein Besitzer nicht in der Nutzer-ID-Map ist, wenn der Besitzer bereits einen Lebenslauf mit demselben Slug hat
+    oder wenn ein früherer Lauf ihn bereits migriert hat.
+  </Accordion>
+  <Accordion title="Ein Lebenslauf kommt leer hinüber">
+    Wenn ein v4-Lebenslauf nicht geparst werden kann, können die Skripte leere Standarddaten erstellen. Behandeln Sie das als fehlgeschlagene Konvertierung, nicht
+    als wiederhergestellten Lebenslauf. Behalten Sie den Quellexport und importieren Sie ihn von Hand, sobald Sie bestätigt haben, dass er gültig ist.
+  </Accordion>
+  <Accordion title="Migrierte Nutzer können sich nicht anmelden">
+    Prüfen Sie, ob Sie die aktuelle Version nach den Skripten gegen die Zieldatenbank gestartet haben, damit ihre Migrationen liefen. Das
+    Startprotokoll zeigt `Database migrations completed`.
+  </Accordion>
+  <Accordion title="Die Migration ist langsam">
+    Die Skripte arbeiten in Stapeln, um die Datenbanken zu schonen. Führen Sie sie außerhalb der Spitzenzeiten aus, geben Sie beiden Datenbanken genug Ressourcen oder
+    passen Sie die Stapelgröße in den Skriptdateien an.
+  </Accordion>
+</AccordionGroup>

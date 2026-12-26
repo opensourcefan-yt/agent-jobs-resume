@@ -1,0 +1,113 @@
+---
+title: "Typografie anpassen"
+description: "Wähle Schriftarten, Größen, Gewichte und Zeilenhöhe für Fließtext und Überschriften deines Lebenslaufs und stelle die Seitendichte ein."
+---
+
+Die Kategorie **Typografie** unter Design steuert Schriftarten, Größen, Gewichte und Zeilenhöhe von Fließtext und Überschriften. **Seite** steuert Dichte und Abstände.
+
+## Wähle deine Schriftarten
+
+<Steps>
+  <Step title="Typografie öffnen">
+    Wähle im Editor **Design** (oder drücke <kbd>2</kbd>) und öffne dann **Typografie**.
+  </Step>
+  <Step title="Eine Fließtextschrift wählen">
+    Öffne unter **Fließtext** den Punkt **Schriftart** und suche nach Name. Die Liste ist alphabetisch sortiert und jede Schrift erscheint in ihrer eigenen Schriftart. Wähle eine aus, um sie anzuwenden.
+  </Step>
+  <Step title="Eine Überschriftenschrift wählen">Mache dasselbe unter **Überschriften**.</Step>
+</Steps>
+
+<Frame caption="Fließtext- und Überschriftenschriften getrennt einstellen">
+  <img
+    src="/images/guides/customizing-typography/type-group.webp"
+    alt="Typografie mit Steuerelementen für Schriftart, Gewicht, Größe, Zeilenhöhe und Silbentrennung für Fließtext und Überschriften"
+  />
+</Frame>
+
+## Die Textgröße einstellen
+
+Stelle **Größe** unter **Fließtext** und **Überschriften** getrennt ein. Jede akzeptiert 6 bis 24 pt in Schritten von 0,1 pt. Fließtext um 10–11 pt liest sich auf Bildschirm und Papier angenehm.
+
+<Tip>
+  Das Ziehen eines Reglers zählt als eine Änderung, sodass ein einziges <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Strg</kbd> <kbd>Z</kbd> unter Windows
+  und Linux) den ganzen Zug rückgängig macht.
+</Tip>
+
+## Eine Dichte wählen
+
+Unter **Design → Seite** stellt **Dichte** die Zeilenhöhe deines Fließtexts und die vertikalen Abstände in und zwischen Einträgen ein:
+
+| Dichte      | Zeilenhöhe | Vertikaler Abstand |
+| ----------- | ---------- | ------------------ |
+| **Kompakt** | 1,35       | 4 pt               |
+| **Normal**  | 1,5        | 6 pt               |
+| **Geräumig** | 1,65      | 8 pt               |
+
+Wenn du eine Zeilenhöhe oder einen Abstand für den Fließtext einstellst, die zu keiner Voreinstellung passen, ist keine Dichte ausgewählt.
+
+<Note>
+  Betreiber eigener Instanzen können [alle Katalogschriften von ihrem eigenen Mirror bereitstellen](/de/self-hosting/fonts) für Vorschauen, PDF-
+  Exporte und öffentliche Lebenslaufseiten.
+</Note>
+
+## Jede Schrift verwenden
+
+<Steps>
+  <Step title="Den Schrifteditor öffnen">Öffne **Design → Typografie**.</Step>
+  <Step title="Eine Fließtextschrift wählen">
+    Öffne **Schriftart** unter **Fließtext** und gib einen Teil eines Schriftnamens ein, um zu suchen. Jede Schrift wird in ihrer eigenen Schriftart gezeigt.
+    Wähle eine aus, um sie anzuwenden.
+  </Step>
+  <Step title="Eine Überschriftenschrift wählen">Mache dasselbe unter **Überschriften**.</Step>
+</Steps>
+
+<Frame caption="Schriften nach Name suchen">
+  <img
+    src="/images/guides/customizing-typography/font-family-search.webp"
+    alt="Erweiterte Typografie mit der Schriftfamiliensuche, gefiltert auf Merriweather-Ergebnisse"
+  />
+</Frame>
+
+Die Liste enthält Google Fonts plus die PDF-Standardschriften Helvetica, Courier und Times-Roman. Schriften für chinesischen, japanischen, koreanischen, arabischen, hebräischen, thailändischen, indischen Text (wie Devanagari, Bengali, Tamil und Telugu), Amharisch, Khmer, Georgisch und Armenisch sind enthalten, und fehlende Zeichen fallen auf eine passende Noto-Schrift zurück, sodass sie trotzdem gedruckt werden.
+
+Selbst gehostete Instanzen können diese Schriften von ihrem eigenen [Schrift-Mirror](/de/self-hosting/fonts) bereitstellen. Wenn dieser Mirror nur einen Teil des Katalogs enthält, muss sein Betreiber eine fehlende Familie hinzufügen, bevor sie exportiert werden kann.
+
+Wenn keine der verfügbaren Schriften ein Zeichen zeichnen kann, zeigt das PDF ein Fragezeichen und lässt Platz dafür, sodass der folgende Text lesbar bleibt. Die Exportwarnung nennt das fehlende Zeichen. Dein gespeicherter Text bleibt unverändert, sodass du eine andere Schrift wählen oder das Zeichen bearbeiten und erneut exportieren kannst.
+
+<Frame caption="Ein nicht verfügbares Symbol wird als Fragezeichen gedruckt, ohne den folgenden Text zu überlappen">
+  <img
+    src="/images/guides/customizing-typography/font-replacement.png"
+    alt="Fiktiver Lebenslauf von Avery Morgan mit drei Fragezeichen anstelle nicht verfügbarer Symbole und lesbarem Text danach"
+  />
+</Frame>
+
+### Genaue Typografie-Einstellungen
+
+**Design → Typografie** hat dieselben Felder für **Fließtext** und **Überschriften**, plus einen **Silbentrennung**-Schalter für beide:
+
+<Frame caption="Fließtext- und Überschriftenschriften getrennt einstellen">
+  <img
+    src="/images/guides/customizing-typography/advanced-typography.webp"
+    alt="Typografie mit Steuerelementen für Schriftart, Gewicht, Größe, Zeilenhöhe und Silbentrennung für Fließtext und Überschriften"
+  />
+</Frame>
+
+| Feld                                       | Was es bewirkt                                                                                                                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Schriftart**                             | Die Schrift, aus der vollständigen Liste. Die Wahl einer neuen Familie wählt normale und fette Fließtextgewichte, vorzugsweise 400 und 700, wenn verfügbar, oder ein Überschriftengewicht, vorzugsweise 600. |
+| **Gewichte** (Fließtext) / **Gewicht** (Überschriften) | Welche Gewichte zu verwenden sind, aus denen, die die Schrift anbietet. Fließtext kann mehrere verwenden (zum Beispiel 400 für normal und 700 für fett). |
+| **Größe**                                  | Jede Größe von 6 bis 24 pt, in Schritten von 0,1 pt.                                                                                                                     |
+| **Zeilenhöhe**                             | Ein Vielfaches der Schriftgröße, von 0,5 bis 4.                                                                                                                          |
+| **Silbentrennung** (ein Schalter für allen Text) | Trennt lange Wörter zwischen Silben, mit der unter **Seite** eingestellten Sprache. Nützlich für Sprachen mit langen zusammengesetzten Wörtern, wie Deutsch.        |
+
+Größen werden für Fließtext und Überschriften getrennt gespeichert; die Änderung der einen ändert die andere nicht.
+
+<Note>
+  Anschreiben behalten ihre eigenen Typografie-Steuerelemente im Design-Modus. Siehe [Ein Anschreiben verfassen](/de/guides/writing-a-cover-letter).
+</Note>
+
+## Verwandte Anleitungen
+
+- [Farben wählen](/de/guides/choosing-colors): stelle die Akzentfarbe ein, die Überschriften verwenden.
+- [Inhalt auf eine Seite bringen](/de/guides/fitting-content-on-a-page): nutze Größe und Dichte, um deine Seiten anzupassen.
+- [Benutzerdefinierte Stile anwenden](/de/applying-custom-styles): ändere Stile, die Design nicht abdeckt, mit CSS.

@@ -1,0 +1,90 @@
+---
+title: "Inhalt auf eine Seite bringen"
+description: "Sieh, wann dein Lebenslauf auf eine zusätzliche Seite läuft, bringe ihn mit einem Klick zurück oder füge eine Seite hinzu, oder straffe Textgröße, Dichte, Ränder und Inhalt selbst."
+---
+
+Viele Arbeitgeber erwarten einen einseitigen Lebenslauf oder höchstens zwei Seiten. Agent4Jobs Resume sagt dir, sobald dein Inhalt über die Seiten läuft, die du geplant hast, und kann das Design für dich straffen, bis es passt. Diese Anleitung deckt die automatische Anpassung und die Änderungen ab, die du von Hand machen kannst.
+
+## Wissen, wann Inhalt überläuft
+
+Dein Layout hat eine feste Zahl von Seiten (eine, es sei denn, du fügst mehr hinzu; siehe [Das Layout anordnen](/de/guides/arranging-the-layout)). Wenn der Inhalt mehr als das braucht, zeigen es drei Dinge:
+
+- Eine Warnung über der ersten Seite identifiziert die erste geplante Seite, die überläuft, zum Beispiel „Seite 1 läuft um etwa 6 Zeilen über“, neben einer Schaltfläche **Auf eine Seite einpassen**. Wenn Abschnitte von der letzten Seite überlaufen, sitzt eine Schaltfläche **Seite 2 hinzufügen** daneben. Wenn diese Seite mehrere zusätzliche Blätter braucht, zeigt die Warnung die Gesamtzahl, zum Beispiel „Läuft auf 6 Seiten“.
+- Eine gestrichelte bernsteinfarbene Linie mit der Seitenzahl markiert jede Überlaufseite, einschließlich Überläufen zwischen geplanten Seiten. Zum Beispiel können geplante Seiten 1 und 2 auf gedruckte Seiten 2 und 4 überlaufen; gedruckte Seite 5 kann noch eine geplante Seite sein.
+- Die Zoomleiste unten auf der Seite zeigt die Gesamtzahl der Seiten.
+
+<Frame caption="Überlaufwarnung mit der automatischen Einpassen-Aktion">
+  <img
+    src="/images/guides/fitting-content-on-a-page/overflow-authored-page.png"
+    alt="Über dem fiktiven Lebenslauf erscheint Seite 1 läuft um etwa 12 Zeilen über neben Auf 3 Seiten einpassen"
+  />
+</Frame>
+
+<Frame caption="Eine zusätzliche Seite beginnt an der gestrichelten bernsteinfarbenen Markierung">
+  <img
+    src="/images/guides/fitting-content-on-a-page/page-boundary-marker.webp"
+    alt="Fiktiver Lebenslauf an der gestrichelten bernsteinfarbenen Grenze, die die zusätzliche Seite 4 markiert"
+  />
+</Frame>
+
+<Frame caption="Zoom-Steuerelemente und tatsächliche Seitenzahl">
+  <img
+    src="/images/guides/fitting-content-on-a-page/zoom-bar-page-count.webp"
+    alt="Zoomleiste, die Minus, Einpassen, Plus und 4 Seiten zeigt"
+  />
+</Frame>
+
+Die Schaltfläche **Einpassen** in der Zoomleiste (sie zeigt einen Prozentsatz, nachdem du hinein- oder herauszoomst) zoomt die Seite nur, um auf deinen Bildschirm zu passen. Sie ändert deinen Lebenslauf nicht.
+
+## Es automatisch einpassen
+
+Wähle **Auf eine Seite einpassen** in der Warnung (sie lautet **Auf 2 Seiten einpassen**, **Auf 3 Seiten einpassen** und so weiter, wenn dein Layout mehr Seiten hat). Agent4Jobs Resume strafft das Design einen Schritt auf einmal und prüft das Ergebnis nach jedem Schritt:
+
+1. **Dichte**: Geräumig, dann Normal, dann Kompakt.
+2. **Ränder**: Breit, dann Normal, dann Schmal.
+3. **Textgröße**: einen halben Punkt kleiner jedes Mal, nie unter 9 pt.
+
+Wenn deine Dichte oder Ränder genaue Werte sind statt einer der Voreinstellungen, geht Einpassen direkt zu Kompakt oder Schmal für diesen Schritt. Es stoppt, sobald alles passt, und sagt dir, was es geändert hat, zum Beispiel „Passt auf eine Seite: Kompakt, schmale Ränder, 10 pt“. Wähle **Rückgängig** in dieser Nachricht oder drücke <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Strg</kbd> <kbd>Z</kbd> unter Windows und Linux), um die ganze Anpassung in einem Schritt umzukehren.
+
+Wenn der Inhalt bei 9 pt immer noch nicht passt, setzt Einpassen das Design zurück, wie es war, und sagt das („Konnte nicht auf eine Seite einpassen, selbst bei 9 pt, also ist das Design zurück, wie es war. Füge eine Seite hinzu oder kürze Einträge.“). Wähle **Seite 2 hinzufügen** in dieser Nachricht, um eine zweite Seite zu planen, oder kürze den Inhalt selbst. In der Handy-App lässt Einpassen das Design in diesem Fall unverändert und der Tab Seite zeigt dieselbe Nachricht.
+
+## Stattdessen eine Seite hinzufügen
+
+Wenn zwei Seiten in Ordnung sind, wähle **Seite 2 hinzufügen** in der Warnung (**Seite 3 hinzufügen** und so weiter, wenn dein Layout bereits mehr Seiten hat). Agent4Jobs Resume fügt eine Seite nach der letzten hinzu und verschiebt die Abschnitte, die darauf überlaufen, jeden in der Spalte, in der er war. Wenn kein Abschnitt auf der zusätzlichen Seite beginnt, verschiebt es den, der über den Umbruch läuft. Es ist ein Schritt: wähle **Rückgängig** in der Nachricht, um es zurückzunehmen.
+
+Die Schaltfläche erscheint nur, wenn es einen Abschnitt zu verschieben gibt. Wenn ein langer Abschnitt alles ist, was die Seite enthält, kürze ihn oder teile ihn selbst unter **Design → Layout** über Seiten.
+
+## Das Design selbst straffen
+
+Du kannst dieselben Änderungen von Hand unter **Design** machen, mit seinen Kategorien:
+
+| Änderung                  | Wo                                            | Notizen                                                                                                  |
+| ------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Kleinerer Text            | **Typografie → Fließtext → Größe**            | 10–11 pt liest sich am besten. Unter 9 pt markiert der Prüfen-Modus den Text als zu klein.               |
+| Straffere Zeilen und Abstände | **Seite → Dichte**                        | **Kompakt** spart am meisten Platz.                                                                      |
+| Kleinere Ränder           | **Seite → Ränder**                            | **Schmal** spart am meisten. Der Prüfen-Modus markiert Ränder unter 8 pt.                                |
+| Genaue Werte              | **Design → Typografie** und **Design → Seite** | Zeilenhöhe unter 1,15 wird vom Prüfen-Modus markiert.                                                   |
+| Schmalere Seitenleiste    | **Layout → Seitenleistenbreite**              | Gibt der Hauptspalte mehr Raum bei zweispaltigen Vorlagen.                                               |
+| Eine andere Vorlage       | **Vorlage**                                   | Manche Vorlagen bringen mehr auf eine Seite. Die Miniaturansichten zeigen deinen Inhalt, also vergleiche, wie voll jede aussieht. |
+
+Siehe [Typografie anpassen](/de/guides/customizing-typography) und [Papiergröße, Ränder und Sprache wählen](/de/guides/selecting-page-format) für Details.
+
+## Den Inhalt kürzen oder neu anordnen
+
+Design-Änderungen gehen nur so weit. Ein Lebenslauf, der passt, weil sein Inhalt fokussiert ist, liest sich besser als einer, der in kleine Schrift gequetscht wurde.
+
+- **Einträge kürzen.** Schneide Füllwörter, behalte messbare Ergebnisse und ziele auf drei bis fünf Aufzählungspunkte pro Stelle.
+- **Verstecke, was nicht hilft.** Verstecke ältere oder weniger relevante Einträge und Abschnitte von der Seite, ohne sie zu löschen; siehe [Einträge bearbeiten](/de/guides/editing-entries) und [Abschnitte verwalten](/de/guides/managing-sections).
+- **Kurze Abschnitte in Spalten setzen.** Fähigkeiten, Sprachen und Interessen nehmen in zwei oder drei Spalten weniger Höhe ein; siehe [Das Layout anordnen](/de/guides/arranging-the-layout#die-einträge-eines-abschnitts-in-spalten-anzeigen).
+- **Eine zweite Seite planen.** Wenn zwei Seiten akzeptabel sind, füge eine Seite hinzu und verschiebe weniger wichtige Abschnitte darauf, sodass Seite eins dein stärkstes Material enthält. **Seite 2 hinzufügen** tut dies für die Abschnitte, die überlaufen; **Design → Layout** lässt dich wählen, welche sich verschieben. Die Warnung zählt dann zwei geplante Seiten.
+
+<Tip>
+  Wenn dein Lebenslauf nur auf dem Bildschirm gelesen wird, macht das Papierformat **Freiform** jede Seite so hoch wie ihr Inhalt, sodass
+  nichts je überläuft. Siehe [Papiergröße, Ränder und Sprache wählen](/de/guides/selecting-page-format#freiform-eine-lange-seite).
+</Tip>
+
+## Verwandte Anleitungen
+
+- [Deinen Lebenslauf prüfen](/de/guides/checking-your-resume): der Prüfen-Modus markiert kleinen Text, straffe Ränder und andere Probleme.
+- [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history): zu einem früheren Design zurückkehren.
+- [Deinen Lebenslauf herunterladen](/de/guides/exporting-your-resume): das Ergebnis als PDF herunterladen.

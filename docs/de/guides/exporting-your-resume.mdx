@@ -1,0 +1,124 @@
+---
+title: "Deinen Lebenslauf herunterladen"
+description: "Lade deinen Lebenslauf mit einem Klick als PDF herunter oder als Word, OpenDocument, Markdown oder JSON aus dem Download-Menü. Lerne, welches Format zu verwenden ist und wie du druckst."
+---
+
+Wenn eine Bewerbung nach einer Datei fragt, lade deinen Lebenslauf aus dem Editor herunter. Ein PDF braucht einen Klick. Word-, OpenDocument-, Markdown- und JSON-Dateien sind einen Schritt weiter, im Download-Menü.
+
+## Ein Format wählen
+
+| Format                    | Nutze es für                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PDF** (`.pdf`)          | Bewerbungen auf Stellen und E-Mails an Recruiter. Es sieht genau wie die Seite im Editor aus.                                                                  |
+| **Word** (`.docx`)        | Stellenportale oder Recruiter, die nach einem Word-Dokument fragen. Das Layout ist vereinfacht, sodass es nicht genau zum PDF passen wird.                       |
+| **OpenDocument** (`.odt`) | LibreOffice, OpenOffice und andere Open-Source-Editoren. Das Layout ist vereinfacht, wie Word.                                                                 |
+| **Markdown** (`.md`)      | Klartext mit Überschriften, zum Einfügen in Bewerbungsformulare, Notizen oder KI-Werkzeuge. Siehe [Einen Lebenslauf nach Markdown exportieren](/de/guides/exporting-resume-to-markdown). |
+| **JSON** (`.json`)        | Eine vollständige Sicherung des Lebenslaufs, die du später wieder in Agent4Jobs Resume importieren kannst.                                                      |
+
+Wenn du unsicher bist, wähle PDF. Es ist das Format, das die meisten Arbeitgeber erwarten.
+
+## Ein PDF herunterladen
+
+Wähle in der Editorleiste **PDF herunterladen** oder drücke <kbd>⌘</kbd> <kbd>P</kbd> (<kbd>Strg</kbd> <kbd>P</kbd> unter Windows und Linux). Die Schaltfläche zeigt **Vorbereiten…**, während die Datei erstellt wird, dann speichert dein Browser sie.
+
+<Frame caption="PDF herunterladen und der Pfeil für andere Formate">
+  <img
+    src="/images/guides/exporting-your-resume/download-pdf-button.webp"
+    alt="Editorleiste mit Modi, Rückgängig, Wiederholen, Verlauf, Assistent und geteilter Schaltfläche PDF herunterladen"
+  />
+</Frame>
+
+Die Datei ist nach dem vollständigen Namen auf deinem Lebenslauf benannt, gefolgt vom Wort für Lebenslauf in der Sprache des Lebenslaufs (Design → Seite → Sprache), wie `David-Kowalski-Resume.pdf` oder `David-Kowalski-Lebenslauf.pdf`. Wenn der Lebenslauf noch keinen Namen hat, wird der Name des Dokuments verwendet.
+
+<Note>
+  Im Editor lädt <kbd>⌘</kbd> <kbd>P</kbd> das PDF herunter, statt den Druckdialog deines Browsers zu öffnen. Zum Drucken
+  nutze **Drucken** im Download-Menü (siehe [Deinen Lebenslauf drucken](#deinen-lebenslauf-drucken)).
+</Note>
+
+## Ein anderes Format herunterladen
+
+<Steps>
+  <Step title="Das Download-Menü öffnen">
+    Wähle den Pfeil neben **PDF herunterladen** (**Weitere Download-Formate**) oder drücke <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> (<kbd>Strg</kbd> <kbd>Shift</kbd> <kbd>E</kbd>). Das Download-Menü öffnet sich.
+
+    Der Pfeil behält seine Beschriftung **Weitere Download-Formate** auch auf schmaleren Bildschirmen.
+
+  </Step>
+  <Step title="Ein Format wählen">
+    Jede Option sagt, wofür sie am besten ist. Prüfe den Dateinamen, bevor du ein Format auswählst.
+  </Step>
+  <Step title="Den Dateinamen prüfen">
+    Das Feld **Dateiname** zeigt den Namen, den Recruiter sehen werden. Ändere ihn, wenn du möchtest; die Erweiterung wird für dich hinzugefügt. Zeichen, die Computer in Dateinamen nicht erlauben, wie `/` oder `:`, werden entfernt, während du tippst.
+  </Step>
+  <Step title="Herunterladen">
+    Wähle **PDF**, **Word**, **OpenDocument**, **Markdown** oder **JSON**, um dieses Format herunterzuladen. Eine Nachricht bestätigt den Dateinamen, sobald er gespeichert ist.
+  </Step>
+</Steps>
+
+Einige Dinge, die du in diesem Menü sehen kannst:
+
+- **Prüfen hat _n_ Dinge zu überprüfen. Du kannst trotzdem herunterladen.** Der Prüfen-Modus fand Probleme in deinem Lebenslauf. Sie blockieren nie einen Download; wähle **Überprüfen**, um sie zuerst zu sehen.
+- **Auch das Anschreiben für _Unternehmen_ herunterladen** erscheint, wenn dieser Lebenslauf zu einer Bewerbung gehört, die ein Anschreiben hat. Aktiviere es, um beide Dateien auf einmal zu erhalten, im selben Format.
+- Wenn eine Word-, OpenDocument-, Markdown- oder JSON-Datei nicht erstellt werden kann, sagt eine Nachricht das. Wähle **Erneut versuchen** oder **Stattdessen PDF herunterladen**.
+
+## Was jede Datei enthält
+
+Texthervorhebungen und Inline-Code-Hintergründe erscheinen in der Seitenvorschau und in PDF-, Word- und OpenDocument-Dateien.
+JSON behält ihre ursprüngliche Formatierung für den Reimport. Markdown behält den Text ohne Hintergrundfarben.
+
+- **PDF** behält deine Vorlage, Schriften, Farben, Layout und Seitenumbrüche. Versteckte Abschnitte und Einträge werden ausgelassen.
+- **Word** behält deinen Inhalt, Überschriften und Listen in einem bearbeitbaren Dokument. Visuelle Details wie Spalten, Farben und Symbole sind vereinfacht, dein Foto ist nicht enthalten und versteckter Inhalt wird ausgelassen. Einträge folgen deiner Einstellung **Zeilenreihenfolge**, aber nicht den Kopf-Layouts oder Akzenten; siehe [Ändern, wie Einträge aussehen](/de/guides/changing-how-entries-look).
+- **OpenDocument** behält deinen Inhalt in einem bearbeitbaren, vereinfachten Dokument, gespeichert als offener `.odt`-Standard für LibreOffice, OpenOffice und andere Open-Source-Editoren. Es folgt **Zeilenreihenfolge** ohne die Eintragskopf-Layouts oder Akzente. Dein Foto ist nicht enthalten.
+- **Markdown** behält Überschriften, Listen, Links, fetten und kursiven Text. Es lässt versteckten Inhalt und alles visuelle Design aus.
+- **JSON** behält alles: jeden Abschnitt und Eintrag, versteckte eingeschlossen, deine Design-Einstellungen und deine privaten Notizen. Um es wiederherzustellen, wähle **Importieren** unter Dokumente und wähle die Datei. Importieren erstellt einen neuen Lebenslauf; es überschreibt keinen.
+
+<Warning>
+  Eine JSON-Datei enthält deine privaten Notizen und versteckten Einträge. Behandle sie als Sicherung für dich selbst, nicht als Datei, die du an
+  Arbeitgeber sendest.
+</Warning>
+
+## Deinen Lebenslauf drucken
+
+<Steps>
+  <Step title="Das Download-Menü öffnen">Wähle in der Editorleiste den Pfeil neben **PDF herunterladen**.</Step>
+  <Step title="Drucken auswählen">
+    Wähle **Drucken**. Agent4Jobs Resume bereitet dasselbe PDF vor, das du herunterladen würdest, und öffnet den Druckdialog deines Browsers. Wenn
+    dein Browser das blockiert, öffnet sich das PDF in einem neuen Tab, sodass du von dort drucken kannst.
+  </Step>
+</Steps>
+
+<Frame caption="Ein Format wählen oder aus dem Download-Menü drucken">
+  <img
+    src="/images/guides/exporting-your-resume/document-menu-print.webp"
+    alt="Download-Menü mit Dateiname, PDF, Word, OpenDocument, Markdown, JSON und Drucken"
+  />
+</Frame>
+
+Drucken verwendet das PDF, sodass der Ausdruck zur Datei passt, die Recruiter erhalten.
+
+## Downloads durch Besucher
+
+Wenn dein Lebenslauf einen öffentlichen Link hat, können Besucher das PDF von der öffentlichen Seite herunterladen, es sei denn, du schaltest **Besucher können das PDF herunterladen** aus. Sie können auch eine bearbeitbare Word-Datei herunterladen, wenn du **Besucher können Word herunterladen** einschaltest, was standardmäßig aus ist. Diese Downloads erscheinen in deinen Statistiken. Siehe [Deinen Lebenslauf als Webseite teilen](/de/guides/sharing-your-resume-publicly).
+
+Die öffentlichen PDF- und Word-Dateien folgen den Kontakt-Privatsphäre-Einstellungen der Webseite. Deine eigenen Exporte aus dem Editor behalten deine Kontakt-
+details, also prüfe die Datei, bevor du sie sendest. Als angemeldeter Eigentümer kannst du dein eigenes PDF herunterladen, ohne das Passwort des öffentlichen Links einzugeben, auch wenn Besucher-Downloads deaktiviert sind.
+
+## Aus der nativen App exportieren
+
+Wähle **Herunterladen** im Editor, um **Download & Verlauf** zu öffnen, wähle dann **Dateiformat** und prüfe **Dateiname**.
+Für PDF wähle **PDF teilen**; das System-Teilen-Blatt lässt dich die Datei senden oder bei einem Speicheranbieter speichern. Andere
+Formate und verknüpfte Anschreiben brauchen eine Verbindung. Ein lokales PDF kann offline erstellt werden, wenn seine Schriften und Bilder
+bereits zwischengespeichert sind. **Teilen** ist ein getrennter Editor-Modus zum Veröffentlichen einer Webseite.
+
+<Note>
+  Auf der Website sind **PDF herunterladen**, **Teilen** und ihre Kürzel nicht verfügbar, während du offline bist. Sie kommen zurück,
+  wenn deine Verbindung es tut. Der lokale PDF-Export der nativen App hat die oben beschriebene Offline-Unterstützung.
+</Note>
+
+## Verwandte Anleitungen
+
+- [Einen Lebenslauf nach Markdown exportieren](/de/guides/exporting-resume-to-markdown): wie die Markdown-Datei aussieht und wo sie nützlich ist.
+- [Ein Anschreiben verfassen](/de/guides/writing-a-cover-letter): Anschreiben haben ihr eigenes Download-Menü auf der Website.
+- [Inhalt auf eine Seite bringen](/de/guides/fitting-content-on-a-page): Seitenumbrüche aufräumen, bevor du herunterlädst.
+- [Deine Daten exportieren](/de/guides/exporting-your-data): alles in deinem Konto auf einmal herunterladen.
+- [Lebensläufe importieren](/de/guides/importing-resumes): eine JSON-Sicherung zurück in Agent4Jobs Resume bringen.

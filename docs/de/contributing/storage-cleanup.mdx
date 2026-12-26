@@ -1,0 +1,104 @@
+---
+title: "Jobs zur Speicherbereinigung"
+description: "Inspeziere und stelle die dauerhafte Arbeit zur Speicherlöschung auf einer selbst gehosteten Installation wieder her."
+---
+
+Diese Anleitung ist für diejenigen, die eine selbst gehostete Installation betreiben, und für Mitwirkende, die die Speicherlöschung
+untersuchen.
+
+Die endgültige Löschung eines Dokuments und eines Kontos schreibt `storage_cleanup_job`-Zeilen in derselben Datenbanktransaktion
+wie die Löschung der Zeile. Eine Zeile bleibt, bis ihr Speicherpräfix bei der Überprüfung als leer befunden wird. Die Jobs sind interne Löscharbeit: Sie werden in der Produktoberfläche nicht exponiert.
+
+## Was ausgeführt wird
+
+- Node-Server: `startup/storage-cleanup.ts` jede Minute.
+- Vercel: Der vorhandene Cron `/api/career/run` erledigt auch die Bereinigung.
+- Cloudflare: Der geplante Handler führt die Bereinigung zusammen mit dem Karriere-Runner aus und wartet auf beide, bevor er
+  den Pool schließt.
+- Die unmittelbaren Durchläufe nach der Löschung sind begrenzt; sie reduzieren die Verzögerung, sind aber nicht die Garantie der Dauerhaftigkeit.
+
+Fehler bei der Speicherbereinigung blockieren niemals die Löschung des Dokuments oder des Kontos. Der
+dauerhafte Job ist das Ziel der erneuten Versuche.
+
+## Signale
+
+Die Scheduler protokollieren ein bereinigtes Aggregat, wenn Bereinigungsarbeit übrig bleibt:
+
+```text
+[storage-cleanup] Cleanup work remains. See docs/contributing/storage-cleanup.mdx for inspection and requeue.
+{ completed, missing, failed, partial, abandoned }
+```
+
+Das obige Aggregat enthält keinen Speicherschlüssel, keine Eigentümer-ID und keinen Anbieterfehler.
+Inspeziere die Tabelle direkt, wenn sich das Signal wiederholt.
+
+## Inspektion
+
+Begrenztes Aggregat, sicher in der Produktion auszuführen:
+
+```sql
+SELECT status, count(*)
+FROM storage_cleanup_job
+GROUP BY status
+ORDER BY status;
+```
+
+Die Jobdetails sind privat: `id` kann eine Eigentümer-ID enthalten und `last_error` kann Pfade oder
+Anbieterkennungen enthalten. Inspeziere sie lokal; füge sie nicht in einen Incident-Kanal ein. Jüngste Fehler:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'pending'
+ORDER BY next_attempt_at
+LIMIT 50;
+```
+
+Aufgegebene Jobs, die automatische erneute Versuche nicht mehr aufnehmen:
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'abandoned'
+ORDER BY updated_at
+LIMIT 50;
+```
+
+Dieselbe Beschränkung gilt für `owner_id` und `storage_key`, die Kontokennungen und Speicherpfade
+enthalten.
+
+## Wiederherstellung
+
+Wenn der Speicher wieder gesund ist, stelle aufgegebene Jobs erneut in die Warteschlange. Setze Versuche und Lease-Token zurück,
+sodass der Scheduler einen neuen begrenzten Durchlauf macht. Lass Eigentümer und Schlüssel unverändert:
+
+```sql
+UPDATE storage_cleanup_job
+SET status = 'pending',
+    attempts = 0,
+    claim_token = NULL,
+    next_attempt_at = now(),
+    last_error = NULL
+WHERE status = 'abandoned';
+```
+
+Wartende Jobs versuchen es automatisch erneut. Um einen einzelnen Job in einer kontrollierten Umgebung sofort erneut zu versuchen, setze sein
+`next_attempt_at` auf `now()`, statt seine Versuche zurückzusetzen.
+
+Lösche niemals von Hand eine Bereinigungszeile, es sei denn, ihr Speicherpräfix ist bei der Überprüfung als verschwunden befunden worden.
+Eine Zeile ist das einzige verbleibende Löschziel nach einer erfolgreichen Löschung aus der Datenbank.
+
+## Kontolöschung
+
+Das Löschen eines Benutzers führt einen Datenbank-Trigger aus, der die engeren Jobs dieses Eigentümers durch
+einen einzigen `uploads/<owner-id>`-Job in derselben Transaktion ersetzt. Die Tabelle hat absichtlich keinen Fremdschlüssel zum
+Benutzer, sodass die Kontolöschung das Löschziel nicht kaskadierend entfernen kann. Die
+Löschungen durch Better Auth, Administrator und Gast und der Produktweg zur Kontolöschung verwenden alle diesen Trigger.
+
+Die Veröffentlichung eines Uploads hält dieselbe Eigentümersperre wie die Löschung. Ein begonnener Upload endet, bevor die Löschung committen kann; ein Upload, dessen Konto bereits verschwunden ist, wird abgelehnt.
+Die Verknüpfung des Gastkontos schließt aus ihrer Kopie-Momentaufnahme sowohl wartende als auch aufgegebene Löschpräfixe aus,
+sodass gelöschte Dateien nicht in das Zielkonto entkommen können.
+
+Ältere Serverinstanzen nehmen diese Sperren nicht. Leere während eines Upgrades ihre aktiven Uploads
+und Anfragen zur Kontoverknüpfung, bevor du die neuen Lösch-Worker startest; eine Bereitstellung mit gemischten
+Versionen bietet diese Veröffentlichungsgarantie nicht.

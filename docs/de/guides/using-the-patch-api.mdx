@@ -1,0 +1,226 @@
+---
+title: "Die Patch-API verwenden"
+description: "Ändere einzelne Felder eines Agent4Jobs Resume mit JSON Patch (RFC 6902): füge Elemente hinzu, entferne, ersetze und verschiebe sie, setze Daten und vermeide das Überschreiben von Bearbeitungen."
+---
+
+Der Patch-Endpunkt lässt dich kleine, gezielte Änderungen am Inhalt eines Lebenslaufs machen, ohne das gesamte Dokument zu senden. Du sendest eine Liste von [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902)-Operationen, und der Server wendet sie zusammen an und gibt den aktualisierten Lebenslauf zurück. Dies ist derselbe Mechanismus, den das `apply_resume_patch`-Tool des MCP-Servers verwendet.
+
+## Bevor du beginnst
+
+- Erstelle einen API-Schlüssel und versuche eine erste Anfrage, wie in [Die API verwenden](/de/guides/using-the-api) beschrieben.
+- Finde die ID des Lebenslaufs mit `GET /api/openapi/resumes` und hole dann seinen aktuellen Inhalt mit `GET /api/openapi/resumes/{id}`. Pfade in deinen Operationen zeigen in das `data`-Objekt dieser Antwort.
+- Halte das [Agent4Jobs-Resume-JSON-Schema](/de/guides/json-resume-schema) bereit. Es listet jedes Feld, seinen Typ und welche Felder ein neues Element braucht.
+
+## PATCH oder PUT wählen
+
+| Du möchtest                                                   | Verwende                             |
+| ------------------------------------------------------------- | ------------------------------- |
+| Ein Feld ändern, etwa die Überschrift oder einen Unternehmensnamen      | `PATCH /resumes/{id}`           |
+| Einträge in einem Abschnitt hinzufügen, entfernen oder neu ordnen                   | `PATCH /resumes/{id}`           |
+| Die Vorlage, Farben, Schriften oder das Layout ändern                  | `PATCH /resumes/{id}`           |
+| Den Lebenslauf umbenennen, seinen Slug oder seine Tags ändern oder ihn öffentlich machen | `PUT /resumes/{id}`             |
+| Den gesamten Lebenslaufinhalt auf einmal ersetzen                      | `PUT /resumes/{id}` mit `data` |
+
+PATCH ändert nur die `data` des Lebenslaufs. Der Name, Slug, die Tags und die öffentliche Einstellung sitzen außerhalb von `data`, also ändere sie mit `PUT`, das nur die Felder aktualisiert, die du sendest.
+
+## Einen Patch senden
+
+```http
+PATCH /api/openapi/resumes/{id}
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+```
+
+Der Körper enthält die Operationen und optional die Version des Lebenslaufs, auf der du sie basiert hast:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }]
+}
+```
+
+| Feld               | Erforderlich | Beschreibung                                                                                                                                                                        |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operations`        | Ja      | Mindestens eine JSON-Patch-Operation. Sie laufen in Reihenfolge.                                                                                                                              |
+| `expectedUpdatedAt` | Nein       | Das `updatedAt` des Lebenslaufs, als du ihn gelesen hast. Wenn sich der Lebenslauf seitdem geändert hat, wird der Patch mit `409` abgelehnt. Siehe [Das Überschreiben anderer Bearbeitungen vermeiden](#das-überschreiben-anderer-bearbeitungen-vermeiden). |
+
+Jede Operation hat diese Eigenschaften:
+
+| Eigenschaft | Erforderlich                        | Beschreibung                                                                                                             |
+| -------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `op`     | Ja                             | `add`, `remove`, `replace`, `move`, `copy` oder `test`                                                                    |
+| `path`   | Ja                             | Ein [JSON Pointer (RFC 6901)](https://datatracker.ietf.org/doc/html/rfc6901) in die Lebenslaufdaten, etwa `/basics/name` |
+| `value`  | Für `add`, `replace` und `test` | Der Wert, der zu schreiben oder zu vergleichen ist                                                                                           |
+| `from`   | Für `move` und `copy`           | Ein JSON Pointer zur Quelle                                                                                            |
+
+Ein erfolgreicher Patch gibt `200` mit dem vollständigen aktualisierten Lebenslauf zurück, einschließlich seines neuen `updatedAt`.
+
+## Beispiele
+
+### Grundfelder ersetzen
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      { "op": "replace", "path": "/basics/name", "value": "David Kowalski" },
+      { "op": "replace", "path": "/basics/headline", "value": "Senior Game Developer" }
+    ]
+  }'
+```
+
+### Einen Erfahrungseintrag hinzufügen
+
+Ein neuer Eintrag muss ein vollständiges Element sein: Enthalte jedes erforderliche Feld dieses Elementtyps, eine eindeutige `id` (eine UUID) und `"hidden": false`. Setze seine Daten in `dates` und lasse `period` leer; der Server füllt es aus.
+
+```bash
+curl -X PATCH "https://agent4jobs.vercel.app/api/openapi/resumes/YOUR_RESUME_ID" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operations": [
+      {
+        "op": "add",
+        "path": "/sections/experience/items/0",
+        "value": {
+          "id": "019a0000-0000-7000-8000-000000000001",
+          "hidden": false,
+          "company": "Northwind Games",
+          "position": "Senior Gameplay Engineer",
+          "location": "Remote",
+          "period": "",
+          "dates": { "start": "2024-01", "end": null, "present": true },
+          "website": { "url": "", "label": "" },
+          "description": "<p>Leading the combat systems team.</p>",
+          "roles": []
+        }
+      }
+    ]
+  }'
+```
+
+Ein numerischer Index fügt an dieser Position ein (`0` setzt den Eintrag zuerst). Der spezielle Index `-` hängt ans Ende an, wie in `/sections/skills/items/-`.
+
+### Einen Eintrag entfernen
+
+Entferne die zweite Fähigkeit:
+
+```json
+{ "operations": [{ "op": "remove", "path": "/sections/skills/items/1" }] }
+```
+
+### Einen Eintrag innerhalb eines Abschnitts verschieben
+
+Verschiebe den ersten Erfahrungseintrag an die dritte Position:
+
+```json
+{ "operations": [{ "op": "move", "from": "/sections/experience/items/0", "path": "/sections/experience/items/2" }] }
+```
+
+### Das Design ändern
+
+Wechsle die Vorlage und die Primärfarbe:
+
+```json
+{
+  "operations": [
+    { "op": "replace", "path": "/metadata/template", "value": "bronzor" },
+    { "op": "replace", "path": "/metadata/design/colors/primary", "value": "rgba(37, 99, 235, 1)" }
+  ]
+}
+```
+
+### Einen Abschnitt verbergen
+
+```json
+{ "operations": [{ "op": "replace", "path": "/sections/interests/hidden", "value": true }] }
+```
+
+## Daten
+
+Erfahrung (und ihre Rollen), Bildung, Projekte und Ehrenamtseinträge sowie Auszeichnungen, Zertifizierungen und Publikationen haben ein strukturiertes `dates`-Objekt:
+
+```json
+"dates": { "start": "2022-03", "end": null, "present": true }
+```
+
+| Feld     | Wert                                                                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Ein Jahr (`"2022"`) oder ein Jahr und Monat (`"2022-03"`) oder `null`. Einträge mit einem Datum (Auszeichnungen, Zertifizierungen, Publikationen) verwenden nur `start`. |
+| `end`     | Ein Jahr oder Jahr und Monat oder `null`, während der Eintrag läuft oder für einzelne Daten.                                                          |
+| `present` | `true`, wenn der Eintrag läuft. Es druckt als „Gegenwärtig“ in der Sprache des Lebenslaufs.                                                           |
+| `raw`     | Optional. Benutzerdefinierter Datumstext oder importierter Text, der nicht genau gelesen werden konnte. Es druckt wie geschrieben, unabhängig vom Datumsformat.                  |
+
+**Schreibe `dates`, nicht den Text.** Jeder Eintrag hat auch ein Textfeld, `period` (Bereiche) oder `date` (einzelne Daten). Bei jedem Speichern schreibt der Server diesen Text aus `dates` um, in der Sprache und dem Datumsformat des Lebenslaufs (`/metadata/page/dateFormat`: `short`, `long`, `numeric` oder `iso`). Ein Patch, der nur `period` oder `date` ändert, wird überschrieben, und der Lebenslauf behält seine alten Daten.
+
+Um die Daten eines Eintrags zu ändern, ersetze das gesamte Objekt:
+
+```json
+{
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/sections/experience/items/0/dates",
+      "value": { "start": "2021", "end": "2024-06", "present": false }
+    }
+  ]
+}
+```
+
+Mit dem `long`-Datumsformat wird die `period` dieses Eintrags zu „2021 – June 2024“. Ein Eintrag, der ohne `dates` gesendet wird (zum Beispiel aus einem älteren Export), erhält sie aus seinem Text gelesen.
+
+## Das Überschreiben anderer Bearbeitungen vermeiden
+
+Jemand könnte den Lebenslauf im Browser zwischen deinem Lesen und deinem Schreiben bearbeiten. Zwei Tools schützen dich:
+
+**`expectedUpdatedAt`** lehnt den gesamten Patch ab, wenn sich der Lebenslauf geändert hat, nachdem du ihn gelesen hast. Sende den `updatedAt`-Wert aus deinem letzten Lesen:
+
+```json
+{
+  "expectedUpdatedAt": "2026-09-30T00:10:08.197Z",
+  "operations": [{ "op": "replace", "path": "/basics/headline", "value": "Lead Game Developer" }]
+}
+```
+
+Wenn der Lebenslauf weitergegangen ist, erhältst du `409` mit dem Code `RESUME_VERSION_CONFLICT` und dem aktuellen `updatedAt` in `data`. Lies den Lebenslauf erneut, baue deine Operationen neu und versuche es erneut.
+
+**`test`** prüft einen Wert, bevor die anderen Operationen laufen. Wenn er nicht übereinstimmt, wird nichts angewendet:
+
+```json
+{
+  "operations": [
+    { "op": "test", "path": "/basics/name", "value": "David Kowalski" },
+    { "op": "replace", "path": "/basics/name", "value": "Dave Kowalski" }
+  ]
+}
+```
+
+## Was geschieht, wenn ein Patch angewendet wird
+
+- **Alles oder nichts.** Die Operationen laufen in Reihenfolge innerhalb einer Transaktion. Wenn irgendeine Operation fehlschlägt oder das Ergebnis nicht mit dem Lebenslauf-Schema übereinstimmt, wird keine von ihnen gespeichert.
+- **Validierung.** Der gepatchte Lebenslauf muss dieselbe Validierung bestehen wie jedes andere Speichern. Zum Beispiel muss `/metadata/template` eine der verfügbaren Vorlagen sein. Rich-Text-Felder wie `description` und `/summary/content` sind HTML-Zeichenfolgen, also sende HTML (`<p>…</p>`) statt Klartext oder Markdown.
+- **Verlauf.** Jeder erfolgreiche Patch speichert eine Version im Verlauf des Lebenslaufs. Sie erscheint als **KI-Bearbeitung**, beschrieben als „vom Assistenten oder der API“, und du kannst eine frühere Version aus dem Editor wiederherstellen. Siehe [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history).
+- **Anschreiben verlassen den Lebenslauf.** Wenn ein Patch einen Abschnitt vom Typ `cover-letter` hinzufügt, speichert der Server sein Schreiben als getrenntes Anschreiben, das mit dem Lebenslauf verknüpft ist, und entfernt den Abschnitt. Verwalte Schreiben stattdessen mit den `/cover-letters`-Endpunkten.
+- **Öffentliche Lebensläufe aktualisieren sich sofort.** Wenn der Lebenslauf öffentlich ist, ist die Änderung sofort auf seiner öffentlichen Seite sichtbar.
+
+## Fehler
+
+| Status | Code                       | Ursache                                                                                                                                                                                                                                     |
+| ------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `BAD_REQUEST`              | Der Körper ist fehlerhaft, zum Beispiel ist `operations` leer oder einer Operation fehlt `value` oder `from`.                                                                                                                                         |
+| `400`  | `INVALID_PATCH_OPERATIONS` | Eine Operation zielt auf einen Pfad, der nicht existiert, ein `test` ist fehlgeschlagen oder das Ergebnis stimmt nicht mit dem Schema überein. `data` enthält den fehlgeschlagenen `index`, die `operation` und einen `code` wie `TEST_OPERATION_FAILED` oder `OPERATION_PATH_UNRESOLVABLE`. |
+| `401`  | `UNAUTHORIZED`             | Der API-Schlüssel fehlt, ist widerrufen oder abgelaufen.                                                                                                                                                                                               |
+| `404`  | `NOT_FOUND`                | Der Lebenslauf existiert nicht oder gehört jemand anderem.                                                                                                                                                                                      |
+| `409`  | `RESUME_VERSION_CONFLICT`  | Der Lebenslauf hat sich nach `expectedUpdatedAt` geändert.                                                                                                                                                                                             |
+| `403`  | `RESUME_LOCKED`            | Der Lebenslauf ist gesperrt. Entsperre ihn mit `POST /resumes/{id}/lock` und `{ "isLocked": false }` oder in der App.                                                                                                                                |
+
+<Note>Schreibvorgänge auf gesperrte Lebensläufe geben HTTP `403` mit Code `RESUME_LOCKED` zurück. Entsperre den Lebenslauf, bevor du es erneut versuchst.</Note>
+
+## Verwandte Anleitungen
+
+- [Die API verwenden](/de/guides/using-the-api): Schlüssel, Authentifizierung und die anderen Endpunkte.
+- [Agent4Jobs-Resume-JSON-Schema](/de/guides/json-resume-schema): jeder Pfad und Werttyp, den du patchen kannst.
+- [Den MCP-Server verwenden](/de/guides/using-the-mcp-server): lasse einen KI-Client diese Patches für dich schreiben.

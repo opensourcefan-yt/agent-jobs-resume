@@ -1,0 +1,151 @@
+---
+title: "Sharing-Domains"
+description: "Stellen Sie öffentliche Lebenslauf-Seiten auf einer Alias-Domain bereit, aktivieren Sie eigene Domains der Nutzer mit DNS-Überprüfung und HTTPS und beheben Sie Sharing-Probleme nach einem Upgrade."
+---
+
+Verwenden Sie diese Anleitung, wenn Sie einen Agent4Jobs-Resume-Server betreiben und eine kürzere öffentliche Adresse möchten oder möchten, dass Nutzer
+ihre eigenen Domains verbinden. Gewöhnliche öffentliche Lebenslauf-Links funktionieren mit `APP_URL` allein. Domain-Einstellungen sind optional.
+
+## Wählen Sie, welche Adresse Sie brauchen
+
+| Adresse                                                      | Zweck                                         | Was sie bereitstellt                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| `APP_URL`, etwa `https://resume.example.com`                 | Ihre Haupt-Anwendungsadresse                  | Anmeldung, Editor, öffentliche Seiten und API                                   |
+| `APP_ALIAS_URL`, etwa `https://cv.example.com`               | Eine kürzere Adresse für alle                 | Dieselben öffentlichen Seiten; Anmeldung und Editor leiten zu `APP_URL` weiter  |
+| Die verifizierte Domain eines Nutzers, etwa `https://jane.example.net` | Die persönliche Lebenslauf-Site eines Kontos | Der primäre Lebenslauf dieses Kontos unter `/`                        |
+| `ROOT_RESUME_ID`                                             | Die Startseite Ihrer Instanz in einen Lebenslauf verwandeln | Der ausgewählte öffentliche Lebenslauf unter `/`, während die Anwendung ihre üblichen Routen behält |
+
+Ein Alias verschiebt keine Konten und erstellt keine andere Datenbank. Eine benutzerdefinierte Domain hostet den Editor nicht. Wählen Sie
+`ROOT_RESUME_ID` für eine persönliche Instanz, die nur ihre eigene Startseite braucht; siehe
+[Einen Lebenslauf unter Ihrer Root-Adresse zeigen](/de/self-hosting/examples#einen-lebenslauf-unter-ihrer-root-adresse-zeigen).
+
+## Eine Alias-Domain hinzufügen
+
+1. Richten Sie das DNS der Alias-Domain auf denselben Server wie Ihre Hauptdomain.
+2. Konfigurieren Sie Ihren Reverse Proxy, um beide Hostnamen zu akzeptieren, beide an Agent4Jobs Resume zu senden und gültige HTTPS-
+   Zertifikate für beide bereitzustellen. Bewahren Sie den eingehenden Hostnamen, damit die App sie unterscheiden kann.
+3. Fügen Sie den Alias zur Umgebung der App hinzu und erstellen Sie die App neu oder stellen Sie sie erneut bereit:
+
+   ```dotenv
+   APP_URL=https://resume.example.com
+   APP_ALIAS_URL=https://cv.example.com
+   ```
+
+4. Öffnen Sie einen veröffentlichten Lebenslauf unter `https://cv.example.com/<username>/<slug>`. Er sollte dieselbe Seite zeigen wie die Haupt-
+   adresse. Öffnen Sie `/auth/login` auf dem Alias; es sollte zu Ihrer Hauptdomain weiterleiten.
+
+Der Modus **Teilen** kopiert den Alias, wenn konfiguriert. Öffentliche Seiten, die Startseite und Marketingseiten bleiben
+auf beiden Domains verfügbar. Kanonische Metadaten weisen Suchmaschinen auf `APP_URL`, außer wenn ein primärer Lebenslauf seine eigene
+verifizierte benutzerdefinierte Domain hat. Behalten Sie `APP_URL` als Anmelde-Ursprung; Cookies, Passkeys und OAuth-Callbacks gehören dorthin.
+
+## Benutzerdefinierte Domains der Nutzer aktivieren
+
+### Bevor Sie beginnen
+
+- Steuern Sie einen öffentlichen DNS-Hostnamen wie `domains.example.com`, der auf Ihren Server zeigt. Dies ist das CNAME-Ziel,
+  das Nutzer sehen werden; es ist selbst keine benutzerdefinierte Domain eines Nutzers.
+- Haben Sie einen Reverse Proxy, der verifizierte Hostnamen routen und ein Zertifikat für jeden ausstellen kann. Die App liefert
+  Router-Konfiguration für Traefiks HTTP-Anbieter; Umgebungsvariablen allein konfigurieren DNS oder TLS nicht.
+- Starten Sie von einer funktionierenden HTTPS-Bereitstellung, etwa dem [Traefik-Beispiel](/de/self-hosting/examples#traefik), mit einem benannten
+  Backend-Dienst, HTTPS-Einstiegspunkt und Zertifikat-Resolver.
+
+### Die Umgebung der App setzen
+
+```dotenv
+CUSTOM_DOMAIN_TARGET=domains.example.com
+CUSTOM_DOMAIN_PROVIDER_SECRET=<a-generated-secret-of-at-least-32-characters>
+```
+
+Verwenden Sie einen Hostnamen für `CUSTOM_DOMAIN_TARGET`, ohne Schema, Pfad oder Port. Generieren Sie das Anbieter-Geheimnis in Ihrem
+Geheimnis-Manager, übergeben Sie es sowohl an die App als auch den Proxy und erstellen Sie die App neu. Beide Variablen müssen gesetzt sein, bevor die
+Steuerelemente für benutzerdefinierte Domains auf Web und Mobil verfügbar werden. Halten Sie das Geheimnis aus URLs, öffentlicher Konfiguration und Protokollen heraus.
+
+### Den Reverse Proxy verbinden
+
+Konfigurieren Sie Traefiks HTTP-Anbieter, um den Endpunkt der App abzufragen, wobei Sie die eigenen Namen Ihrer Bereitstellung übergeben:
+
+```text
+GET /api/internal/traefik?service=reactive-resume%40docker&entryPoint=websecure&certResolver=letsencrypt
+X-Provider-Secret: <the-same-provider-secret>
+```
+
+Das Beispiel bezieht sich auf den `reactive-resume`-Dienst vom Docker-Anbieter. Ersetzen Sie den Dienst, Einstiegspunkt und
+Resolver durch Ihre tatsächlichen Namen. Verwenden Sie eine vom Proxy erreichbare App-URL und setzen Sie den Header in der Konfiguration des Anbieters.
+Der Endpunkt gibt nur Router zurück; der Backend-Dienst, Einstiegspunkt, Zertifikat-Resolver und
+die HTTP-zu-HTTPS-Weiterleitung müssen bereits in Ihrer Proxy-Konfiguration existieren.
+
+Eine authentifizierte Anfrage gibt JSON mit `http.routers` zurück. Bevor ein Nutzer eine Domain verifiziert, wird eine leere Router-Map
+erwartet. Fehlende oder falsche Anbieter-Anmeldedaten geben `404` zurück. Ungültige Bereitstellungsnamen geben `400` zurück.
+Erlauben Sie dem Proxy, den Endpunkt zu erreichen, während Sie seine Anmeldedaten privat halten. Folgen Sie weiterhin der
+[Konfiguration vertrauenswürdiger Proxies](/de/self-hosting/environment-variables) Ihrer Bereitstellung für die Behandlung von Client-IPs.
+
+### Eine Domain durchgängig verifizieren
+
+1. Veröffentlichen Sie einen Test-Lebenslauf und schalten Sie **Primärer Lebenslauf** in **Teilen** ein.
+2. Geben Sie unter **Ihre Domain** eine Domain ein, die Sie steuern, und wählen Sie **Verbinden**.
+3. Fügen Sie beim DNS-Anbieter der Domain den genauen Eigentums-TXT-Eintrag hinzu, der in Teilen gezeigt wird, plus seinen Routing-Eintrag:
+
+   | Eintrag | Name                                                    | Wert                                                   |
+   | ------ | ------------------------------------------------------- | ------------------------------------------------------- |
+   | CNAME  | Die gewählte Subdomain, etwa `resume.jane.example.net`  | Ihr `CUSTOM_DOMAIN_TARGET`                             |
+   | TXT    | `_rx-verify.resume.jane.example.net`                    | Der kontospezifische `rx-verify=…`-Wert, der in Teilen gezeigt wird |
+
+   Verwenden Sie für eine Root-Domain A- und/oder AAAA-Einträge statt CNAME. Jede für die benutzerdefinierte Domain zurückgegebene Adresse muss
+   unter den aktuellen Adressen des Ziel-Hostnamens sein. Behalten Sie auch den TXT-Eintrag. Wenn ein DNS-Dienst den Eintrag proxyt
+   und die Zieladressen verbirgt, verwenden Sie Nur-DNS-Einträge für diese Prüfung.
+
+4. Wählen Sie **DNS prüfen**. Warten Sie auf die DNS-Verbreitung und versuchen Sie es erneut, wenn die Einträge noch nicht sichtbar sind.
+5. Erlauben Sie nach der Verifizierung dem Hostnamen-Cache der App (bis zu einer Minute), der nächsten Anbieter-Abfrage Ihres Proxys und der Zertifikat-
+   ausstellung, sich abzuschließen. Öffnen Sie `https://<custom-domain>/` aus einem abgemeldeten Browser.
+6. Prüfen Sie, ob der primäre Lebenslauf erscheint, seine Passwort- und Kontakteinstellungen gelten und seine PDF-Downloads
+   **Besucher können das PDF herunterladen** folgen. Prüfen Sie HTTPS separat: Erfolgreiche DNS-Verifizierung beweist nicht, dass ein Zertifikat
+   ausgestellt wurde.
+
+Jedes Konto speichert eine Domain. Die Verifizierung beweist Eigentum mit dem TXT-Eintrag und Routing mit CNAME oder
+Adressen. Eine verifizierte Domain kann nur zu einem anderen Konto wechseln, nachdem dieses Konto seinen eigenen gültigen DNS-Nachweis liefert.
+Andere Pfade als `/`, öffentliche PDF-Routen und Favicons leiten zur Hauptanwendung weiter, außer `/robots.txt`.
+
+### Domains funktionsfähig halten
+
+Lassen Sie die Eigentums-TXT- und Routing-Einträge an Ort und Stelle. Anbieter-Abfrage löst Hintergrund-Neuprüfungen für verifizierte
+Domains aus, die nicht innerhalb eines Tages geprüft wurden. Nachdem das DNS einer Domain sieben Tage kontinuierlich die Verifizierung fehlschlägt, werden ihre Verifizierung
+und ihr Router entfernt. DNS wiederherzustellen und **DNS prüfen** zu wählen verbindet sie erneut. Ohne Anbieter-Abfrage laufen diese
+Hintergrund-Neuprüfungen nicht.
+
+Den öffentlichen Link eines Lebenslaufs abzuschalten hält die Domain verbunden, zeigt aber eine nicht verfügbare Seite. Den primären
+Lebenslauf zu ändern verschiebt die Startseite der Domain zu diesem Lebenslauf. Die Domain in Teilen zu entfernen entfernt die Verbindung; normale
+öffentliche Lebenslauf-Adressen funktionieren weiter. Ein Hostname kann bis zu einer Minute im Cache der App bleiben.
+
+## Eine bestehende Installation upgraden
+
+v6.0.7 fügt eine `custom_domain`-Tabelle und die Lebenslauf-Spalten `show_in_search_engines`, `hide_contact_details` und `is_primary`
+hinzu. Sichern Sie Ihre Datenbank und starten Sie dann den neuen Server, damit Startmigrationen laufen. Stellen Sie das Backend vor
+Mobil-Updates bereit, die die neuen Sharing-Steuerelemente verwenden.
+
+Bestehende Lebensläufe behalten den öffentlichen/privaten Status und Download-Einstellungen. Suchindexierung und Kontaktverbergung sind standardmäßig
+aus, und kein Lebenslauf wird automatisch primär. Bestehende öffentliche Adressen bleiben gültig, einschließlich älterer
+Adressen, die länger als 64 Zeichen sind. Neue oder geänderte Adressen verwenden Kleinbuchstaben und Zahlen, getrennt durch
+einzelne Bindestriche, bis zu 64 Zeichen. Eine umbenannte Adresse leitet 30 Tage weiter.
+
+Keine neuen Domain-Variablen sind erforderlich, wenn Sie Ihre Hauptadresse weiter verwenden. Bestehende öffentliche Links zeigen jetzt responsive
+HTML-Lebenslauf-Seiten; das öffentliche PDF bleibt ein separater Download. Prüfen Sie Ihre Proxy-Regeln, damit sowohl Lebenslauf-Pfade als auch
+ihre `/api/resumes/…`-Anfragen die App erreichen. Wenn Sie einen API-Client pflegen, siehe
+[Sharing-API-Verhalten](/de/guides/using-the-api#einstellungen-für-öffentliche-freigabe).
+
+## Fehlerbehebung
+
+| Symptom                                   | Prüfen                                                                                                                                                    |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ihre Domain** fehlt                     | Setzen Sie beide Variablen für benutzerdefinierte Domains und starten Sie die App neu.                                                                   |
+| **DNS prüfen** sagt, Einträge seien nicht sichtbar | Überprüfen Sie den genauen TXT-Namen/-Wert, das CNAME-Ziel oder alle A/AAAA-Adressen und die DNS-Verbreitung. Behalten Sie Nur-DNS-Routing, wo ein Proxy diese Einträge verbirgt. |
+| Domain ist verbunden, aber HTTPS schlägt fehl | Prüfen Sie die Antwort des HTTP-Anbieters, Dienstnamen, Abfrage, Zertifikat-Resolver und Erreichbarkeit der Zertifikat-Challenge.                      |
+| Domain öffnet eine nicht verfügbare Seite | Veröffentlichen Sie einen Lebenslauf und machen Sie ihn primär; prüfen Sie auch, ob er im Papierkorb ist.                                                |
+| Alias öffnet die falsche Site             | Routen Sie den Alias zum selben Backend, bewahren Sie seinen Hostnamen und stellen Sie sein Zertifikat aus.                                               |
+| Eigentümer-Besuch wird gezählt            | Anmelde-Cookies gehören zum Haupt-Ursprung; ein Alias oder eine benutzerdefinierte Domain kann einen anonymen Besucher sehen.                             |
+
+## Verwandte Seiten
+
+- [Ihren Lebenslauf als Webseite teilen](/de/guides/sharing-your-resume-publicly): die Veröffentlichungs- und Datenschutz-Steuerelemente des Nutzers.
+- [Umgebungsvariablen](/de/self-hosting/environment-variables): Domain- und Proxy-Einstellungen.
+- [Bereitstellungsbeispiele](/de/self-hosting/examples): funktionierende HTTPS-Grundlagen.
+- [Selbst-Hosting mit Docker](/de/self-hosting/docker): Upgrades und Sicherungen.

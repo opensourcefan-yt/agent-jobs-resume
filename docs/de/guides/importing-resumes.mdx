@@ -1,0 +1,177 @@
+---
+title: "Einen Lebenslauf importieren"
+description: "Verwandle einen bestehenden Lebenslauf in ein bearbeitbares Agent4Jobs-Resume-Dokument aus einer PDF-, Word-Datei, einem LinkedIn-Export, JSON Resume oder einer Agent4Jobs-Resume-JSON-Datei."
+---
+
+Wenn du bereits einen Lebenslauf hast, musst du ihn nicht neu tippen. Importiere die Datei und Agent4Jobs Resume erstellt daraus einen neuen, bearbeitbaren Lebenslauf, Abschnitt für Abschnitt. Deine ursprüngliche Datei wird nie geändert.
+
+## Unterstützte Dateien
+
+Agent4Jobs Resume ermittelt das Format aus dem Inhalt der Datei, sodass du keinen Typ wählst.
+
+| Datei                                       | Braucht einen KI-Anbieter? | Notizen                                                                                      |
+| ------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------- |
+| **Agent4Jobs Resume JSON** (Versionen 5 und 6) | Nein                    | Am besten für Sicherungen und Umzug zwischen Konten oder Servern. Behält alles, einschließlich Design. |
+| **Agent4Jobs Resume v4 JSON**               | Nein                       | Exporte aus der alten Version-4-App.                                                         |
+| **JSON Resume** (`.json`)                   | Nein                       | Dateien, die dem offenen [JSON Resume](https://jsonresume.org)-Standard folgen.              |
+| **LinkedIn-Datenexport** (`.zip`)           | Nein                       | Liest dein Profil, Positionen, Ausbildung, Fähigkeiten, Sprachen und Zertifizierungen.       |
+| **PDF**                                     | Optional                   | Wähle lokales Lesen oder genehmige ausdrücklich KI-Lesen.                                    |
+| **Word** (`.docx`)                          | Ja                         | Von deinem KI-Anbieter gelesen.                                                              |
+
+Ein Anschreiben, das aus Agent4Jobs Resume als JSON exportiert wurde, importiert als Anschreiben, nicht als Lebenslauf.
+
+<Info>
+  Ein KI-Anbieter ist ein KI-Dienst, den du unter **Einstellungen → KI** verbindest. Nur ein Anbieter, der eingeschaltet ist und seinen
+  Verbindungstest bestanden hat, zählt. Siehe [Einen KI-Anbieter verbinden](/de/guides/using-ai).
+</Info>
+
+## Eine Datei importieren
+
+Auf der Importseite lässt dich **Lebenslaufsprache** die Sprache des importierten Dokuments wählen, bevor du speicherst. Lass es bei **Standard**, um die eigene Sprache einer Agent4Jobs-Resume-JSON-Datei zu behalten. Formate ohne gespeicherte Sprache verwenden deine Oberflächensprache. Eine ausdrückliche Wahl ändert generierte Überschriften, Datumswörter und Textrichtung; sie übersetzt importierten Inhalt nicht. PDF- und Word-Prüfung lässt dich diese Wahl auch vor **Lebenslauf erstellen** ändern. Dort **Standard** zu wählen, verwendet deine aktuelle Oberflächensprache, auch wenn du früher eine andere Sprache gewählt hast. Deine Quelldatei und bestehende Lebensläufe bleiben unverändert.
+
+<Steps>
+  <Step title="Den Import öffnen">
+    Wähle unter Dokumente **Importieren**, um `/dashboard/documents/import` zu öffnen, und wähle dann **Eine Datei wählen**. Die Seite listet unterstützte Formate auf und welche KI brauchen. Wähle deine Datei, prüfe **Lebenslaufsprache** und fahre fort.
+  </Step>
+  <Step title="Oder die Datei fallen lassen">
+    Ziehe die Datei von deinem Computer irgendwo auf die Dokumentseite. Die Seite zeigt **Fallen lassen, um zu importieren**; lass los, wähle **Lebenslaufsprache** und drücke **Importieren**, um fortzufahren. **Abbrechen** lässt deine Dokumente unverändert.
+
+    <Frame caption="Import hat seine eigene Seite">
+      <img src="/images/guides/importing-resumes/drop-to-import.webp" alt="Seite Einen Lebenslauf importieren mit einem Fallenlass-Bereich, Eine Datei wählen und unterstützten Formaten" />
+    </Frame>
+
+  </Step>
+  <Frame caption="Die Sprache wählen, bevor du eine fallengelassene Datei importierst">
+    <img src="/images/guides/importing-resumes/dropped-import-language.png" alt="Dialog Einen Lebenslauf importieren für fictional.json mit Spanisch als Lebenslaufsprache ausgewählt und Steuerelementen Importieren und Abbrechen" />
+  </Frame>
+  <Step title="Lokales oder KI-Lesen wählen">
+    Im Web bietet PDF **Auf diesem Gerät lesen (kostenlos)** an. Auf dem Handy ist der KI-Schalter standardmäßig aus und die Textebene wird auf deinem Server ohne KI-Anbieter gelesen. Wähle KI-Lesen nur, wenn du möchtest, dass das vollständige PDF an den genannten Anbieter gesendet wird. Nachdem du eine Word-Datei gewählt hast, erklärt die Seite, dass sie KI braucht, und bietet **KI einrichten** an, ohne deine Aufgabe zu verlassen. KI-Lesen bittet dich, das Ziel zu genehmigen, bevor es sendet; Word sendet extrahierten Dokumenttext. JSON- und LinkedIn-Importe verwenden nie einen KI-Anbieter.
+  </Step>
+  <Step title="Auf die drei Schritte warten">
+    Die Importseite zeigt **Die Datei lesen**, **Abschnitte finden** und **Einträge ausfüllen**, mit einer Notiz neben jedem, wenn er fertig ist. JSON- und LinkedIn-Dateien dauern einen Moment; PDF- und Word-Dateien, die von einem KI-Anbieter gelesen werden, können länger dauern. Wähle **Abbrechen** oder schließe den Import, um das Lesen zu stoppen. Ein KI-Lesen trennt sich vom Anbieter; der Anbieter kann noch für bereits geleistete Arbeit Kosten berechnen. Kein Lebenslauf wird erstellt, bis du **Lebenslauf erstellen** wählst.
+  </Step>
+  <Step title="Prüfen, was gefunden wurde">
+    Für PDF- und Word-Dateien wird nichts erstellt, bis du gesehen hast, was hereinkam. Die Importseite listet jeden Abschnitt auf, den sie fand, mit seiner Zahl von Einträgen. Im Web und auf dem Handy listet sie auch alle lesbaren Zeilen deiner Datei auf, die nicht in einem Abschnitt landeten, wie ein Patente-Abschnitt oder eine Referenz. Lass **Sie als Abschnitt namens „Mehr aus deiner Datei“ hinzufügen, um später zu sortieren** eingeschaltet, um sie als einen Abschnitt hereinzubringen, den du verschieben oder löschen kannst, oder schalte es aus, um sie auszulassen. Wenn kein Name, keine E-Mail oder kein Telefon durchkam, sagt sie das: füge sie unter Basisdaten hinzu. Wähle **Lebenslauf erstellen** oder **Eine andere Datei wählen**.
+
+    Word-Dateien werden mit ihren Seitenköpfen und -füßen gelesen, wo viele Vorlagen den Namen und die Kontaktdetails behalten. Für PDFs erhält ein Profil wie LinkedIn seine Adresse aus dem Link hinter seinem Namen und eine leere E-Mail aus einem Mail-Link. Handy liest diesen Quelltext auf deinem Server ohne eine weitere KI-Anfrage.
+
+    Wenn nur ein Teil der Datei verglichen werden konnte, nennt die Prüfung diese Grenze, auch wenn sie übrig gebliebene Zeilen auflistet. Dies kann bei einer langen Datei, einer Seite, deren Text nicht gelesen werden konnte, oder Linkzielen geschehen, die nicht gelesen werden konnten. Ein Scan, fehlgeschlagener Vergleich oder älterer Server kann keinen Quelltext zum Vergleichen nach einem KI-Lesen lassen; die Prüfung sagt das und bittet dich, die Datei selbst zu prüfen. Das Lesen eines PDFs ohne KI erfordert einen Server, der Vorschauen und vollständigen lesbaren Quelltext und Links unterstützt; aktualisiere einen älteren Server oder teile ein PDF, das länger als 30 Seiten ist, bevor du es erneut versuchst. Nichts wird gespeichert bis **Lebenslauf erstellen**.
+
+    <Frame caption="Web-Prüfung eines fiktiven PDFs, bevor der Lebenslauf erstellt wird">
+      <img src="/images/guides/importing-resumes/pdf-review.png" alt="Dialog Prüfen, was gefunden wurde für Avery-Morgan.pdf, der zwei Profileinträge und einen Ausbildungseintrag auflistet, mit Steuerelementen Eine andere Datei wählen und Lebenslauf erstellen" />
+    </Frame>
+
+  </Step>
+  <Step title="Den neuen Lebenslauf öffnen">
+    Wenn der Import fertig ist, sagt dir die Seite, wie viele Abschnitte und Einträge sie fand. Wähle **Im Editor öffnen**, um mit dem Prüfen zu beginnen, oder **Hier bleiben**, um weiter an Dokumenten zu arbeiten. Der neue Lebenslauf hat ein **Neu**-Abzeichen auf seiner Karte.
+
+    <Frame caption="Die Importzusammenfassung prüfen, bevor du den Lebenslauf öffnest">
+      <img src="/images/guides/importing-resumes/import-finished.webp" alt="Abgeschlossener Importdialog für Fictional-Resume.json mit Abschnitts- und Eintragszahlen, Hier bleiben und Im Editor öffnen" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Frame caption="KI-Verbindungssuche verwendet den Symbolplatz der Import-Kachel">
+  <img
+    src="/images/guides/importing-resumes/new-loading.png"
+    alt="Neu-Dialog mit einem Spinner im Symbolplatz Einen Lebenslauf importieren, neben den Wahlen Einen Lebenslauf für eine Stelle kopieren und Leer beginnen"
+  />
+</Frame>
+
+<Frame caption="Eine Verbindungssuche erneut versuchen, ohne die Neu-Wahlen zu verschieben">
+  <img
+    src="/images/guides/importing-resumes/new-lookup-error.png"
+    alt="Neu-Dialog mit seinem KI-Verbindungssuche-Fehler und Schaltfläche Erneut versuchen unter den Dokumentwahlen"
+  />
+</Frame>
+
+## Prüfen, was hereinkam
+
+Nach einem KI-PDF- oder Word-Import zeigt **Verlauf** im Web und auf dem Handy die ursprüngliche Verbindung, den Anbieter, das Modell und Anfrageversuche für den gespeicherten Lebenslauf und seine Versionen. Das Erstellen des geprüften Lebenslaufs, sein Kopieren oder das Wiederherstellen einer Version macht keine zusätzliche KI-Anfrage. Das Umbenennen oder Entfernen der Verbindung schreibt diese gespeicherten Quellen nicht um. Ein älterer Server kann den Lebenslauf ohne Quellenverlauf zurückgeben; die App wiederholt das KI-Lesen nicht, um ihn wiederherzustellen.
+
+Diese privaten Quellen bleiben bei eigenen Kopien und **Alles exportieren**, außerhalb des portablen JSON des Lebenslaufs, der öffentlichen Seite und Arbeitgeber-Downloads. Das Importieren einer portablen JSON-Datei stellt Anfrageverlauf aus einem anderen Konto oder Server nicht wieder her.
+
+<Frame caption="Web-Verlauf für einen geprüften fiktiven Word-Import">
+  <img
+    src="/images/guides/importing-resumes/ai-import-history.png"
+    alt="Verlauf, der eine Version Importierter Lebenslauf mit einem KI-Anfrageversuch und dem ursprünglichen fiktiven Anbieter und import-fast-Modell zeigt, nachdem die Verbindung entfernt wurde"
+  />
+</Frame>
+
+Wenn du einen importierten Lebenslauf von der Importseite öffnest, beginnt das **Schreiben**-Panel mit einer Notiz, die die Datei nennt, die du importiert hast, und ihre Abschnitte und Einträge zählt.
+
+<Frame caption="Den importierten Lebenslauf im Editor prüfen">
+  <img
+    src="/images/guides/importing-resumes/imported-from-note.webp"
+    alt="Editor, geöffnet nach dem Importieren des fiktiven JSON-Lebenslaufs, mit seiner Importstatus-Nachricht"
+  />
+</Frame>
+
+Daten, die nicht genau gelesen werden konnten, wie „Sommer 2019“, werden wie geschrieben behalten. Diese Einträge öffnen sich mit eingeschaltetem **Benutzerdefinierter Datumstext** und drucken die ursprüngliche Wortwahl. Wenn ein Teil dieses Textes überhaupt nicht als Datum gelesen werden kann, sagt die Notiz, wie viele Felder einen Blick brauchen, und jedes dieser Datumsfelder zeigt eine Warnung **Wie geschrieben gespeichert**, weil Datumsprüfungen und Sortierung für diesen Text nicht funktionieren. Behalte den Text oder gib einen lesbaren Monat und ein Jahr ein und schalte **Benutzerdefinierter Datumstext** aus. Siehe [Daten eingeben](/de/guides/entering-dates#benutzerdefinierter-datumstext). Schließe die Notiz mit **×**, wenn du fertig bist.
+
+Der importierte Lebenslauf ist nach der Person darin benannt. Wenn du bereits einen Lebenslauf mit diesem Namen hast, wird die Schlagzeile hinzugefügt („Morgan Chen — Engineering lead“), dann eine Zahl, sodass zwei Importe in Dokumenten und in Auswählern getrennt bleiben.
+
+Gehe durch jeden Abschnitt, bevor du den Lebenslauf sendest. PDF- und Word-Dateien speichern nicht, welcher Text wohin gehört, sodass Teile im falschen Abschnitt landen, Formatierung verlieren oder leicht umformuliert herauskommen können. Strukturierte Dateien (Agent4Jobs Resume JSON, JSON Resume, LinkedIn) kommen weit zuverlässiger herein.
+
+## Notizen zu jedem Format
+
+<AccordionGroup>
+  <Accordion title="Agent4Jobs Resume JSON">
+    Lade es von einem anderen Lebenslauf mit **Herunterladen** und dem JSON-Format herunter oder extrahiere eine einzelne Lebenslauf-JSON-Datei
+    aus **Alles exportieren** (siehe [Deinen Lebenslauf herunterladen](/de/guides/exporting-your-resume)). Benutzerdefinierte Stile, die für das
+    ältere Styling-System geschrieben wurden, kommen umgewandelt ins aktuelle herein. Wenn ein Version-5-Lebenslauf Anschreiben enthielt, wird jedes
+    eines sein eigenes Anschreiben in Dokumenten, verknüpft mit dem importierten Lebenslauf.
+  </Accordion>
+  <Accordion title="LinkedIn-Datenexport">
+    Fordere in LinkedIns Einstellungen eine Kopie deiner Daten an und lade das Archiv herunter, wenn LinkedIn dir eine E-Mail sendet. Importiere die
+    `.zip`-Datei, wie sie ist; entpacke sie nicht. Agent4Jobs Resume liest `Profile.csv`, `Positions.csv`, `Education.csv`,
+    `Skills.csv`, `Languages.csv` und `Certifications.csv` und ignoriert alles andere, wie Nachrichten. Die Datei verlässt nie
+    deinen Browser.
+  </Accordion>
+  <Accordion title="PDF">
+    Wähle KI-Lesen, um das PDF (bis zu 10 MB) an den genannten Anbieter zu senden. Lokales Lesen liest den Text des PDFs in deinem
+    Browser und sortiert ihn selbst in Abschnitte, auch wenn ein Anbieter verbunden ist. Dies funktioniert am besten für einfache, einspaltige
+    Lebensläufe. Ein gescanntes PDF (ein Bild einer Seite) hat keinen Text zu lesen und kann auf diese Weise nicht importiert werden. Mit KI-Lesen nimmt eine
+    Überschrift, die nur ihren Abschnitt nennt („EXPERIENCE“), den eigenen Titel der Vorlage in der Sprache deines Lebenslaufs, und
+    andere Überschriften in Großbuchstaben kommen in Satzschreibweise herein („Selected projects“).
+  </Accordion>
+  <Accordion title="Word">
+    Word-Dateien werden immer von deinem KI-Anbieter gelesen, also richte zuerst einen ein. Nutze das moderne `.docx`-Format; ältere `.doc`-
+    Dateien werden vor dem Parsen abgelehnt. Öffne sie in Word und speichere als `.docx`. Dateien können bis zu 10 MB groß sein.
+  </Accordion>
+</AccordionGroup>
+
+## Fehlerbehebung
+
+**„Dieser Dateityp kann nicht importiert werden.“** Die Datei ist keiner der unterstützten Typen. Exportiere deinen Lebenslauf als PDF, Word oder JSON oder nutze deinen LinkedIn-Datenexport.
+
+**Word braucht KI.** Nutze nach der Wahl einer Word-Datei **KI einrichten** und teste die Verbindung oder wähle **Zurück** und importiere stattdessen eine PDF- oder JSON-Version. Wenn eine fallengelassene Datei den Fehler **Das Lesen von Word-Dateien braucht einen KI-Anbieter** erreicht, lässt dich **Eine andere Datei wählen** eine andere Datei wählen, ohne die Importseite zu verlassen, und **Leer beginnen** gibt dir einen leeren Lebenslauf.
+
+<Frame caption="Word-Lesen bietet KI-Einrichtung an; PDF und JSON bieten eine lokale Alternative">
+  <img
+    src="/images/guides/importing-resumes/import-word-needs-ai.webp"
+    alt="Fiktive Word-Datei in Wähle, wie diese Datei zu lesen ist, mit der KI-Anforderung, KI einrichten und Zurück"
+  />
+</Frame>
+
+**„Konnte das ganze PDF nicht lesen.“** Prüfe, dass jede Seite lesbaren Text hat. Wenn Text oder Linkziele nicht gelesen werden können, versuche, eine frische Kopie zu exportieren; das Teilen einer Datei wird unlesbaren Inhalt nicht reparieren. Textebenen-Import unterstützt bis zu 30 Seiten, also teile ein längeres PDF in kleinere Dateien und importiere jede getrennt. Eine Teil-Datei wird nie als vollständiger Lebenslauf importiert.
+
+**„Dieses PDF ist ein gescanntes Bild.“** Versuche die Word-Version des Lebenslaufs, richte einen KI-Anbieter ein oder beginne leer und füge deine Abschnitte ein.
+
+**„Diese ZIP ist kein LinkedIn-Datenexport.“** Stelle sicher, dass du das Archiv von LinkedIns Seite **Eine Kopie deiner Daten erhalten** importierst. Es muss `Profile.csv`, `Positions.csv` oder `Education.csv` enthalten.
+
+**„Dieses PDF ist passwortgeschützt.“** Speichere eine Kopie ohne Passwort und importiere stattdessen diese.
+
+**„Die Datei konnte nicht als Lebenslauf gelesen werden“** (oder **„Die Datei konnte nicht als gültiger Lebenslauf gelesen werden“**, gefolgt von den Feldern, die sie nicht lesen konnte). Die JSON-Datei ist beschädigt oder ist kein Lebenslauf. Prüfe, dass sie von Agent4Jobs Resume kam oder dem JSON-Resume-Standard folgt.
+
+**„Das Enddatum für deine Stelle bei … ist kein Datum.“** Ein JSON-Resume-Datum muss ein Jahr, ein Jahr und Monat oder ein vollständiges Datum sein (`2024`, `2024-03` oder `2024-03-15`). Korrigiere diesen Eintrag in der Datei oder importiere stattdessen ein PDF. Ein leeres Datum (`""`), das viele Exporter für eine aktuelle Stelle schreiben, ist in Ordnung: die Stelle importiert als aktuell.
+
+**„Konnte den KI-Anbieter nicht erreichen.“** Dein Anbieter antwortete nicht. Versuche es in einem Moment erneut oder teste die Verbindung unter **Einstellungen → KI**.
+
+## Verwandte Anleitungen
+
+- [Deinen ersten Lebenslauf erstellen](/de/guides/creating-your-first-resume): stattdessen von Grund auf beginnen.
+- [Daten eingeben](/de/guides/entering-dates): Daten korrigieren, die einen Blick brauchen.
+- [Abschnitte verwalten](/de/guides/managing-sections): importierte Abschnitte umbenennen, verstecken oder neu ordnen.
+- [JSON-Resume-Schema](/de/guides/json-resume-schema): die Struktur des JSON-Formats von Agent4Jobs Resume.

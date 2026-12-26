@@ -1,0 +1,150 @@
+---
+title: "Anmelden"
+description: "Melden Sie sich bei Agent4Jobs Resume mit Ihrer E-Mail oder Ihrem Benutzernamen, einem Passkey oder einem sozialen Konto an, setzen Sie ein vergessenes Passwort zurück und geben Sie zweistufige Codes ein."
+---
+
+Diese Anleitung behandelt jeden Weg in Ihr Konto, einschließlich was zu tun ist, wenn Sie Ihr Passwort vergessen oder Ihre Authenticator-App verloren haben.
+
+## Sich mit Ihrem Passwort anmelden
+
+<Steps>
+  <Step title="Die Anmeldeseite öffnen">
+    Gehen Sie zu [agent4jobs.vercel.app](https://agent4jobs.vercel.app) und wählen Sie **Anmelden** neben **Erstellen Sie Ihren Lebenslauf** in der Kopfzeile. Der abschließende Abschnitt nahe am Ende der Startseite hat auch einen Link **Anmelden**. Jeder öffnet **Melden Sie sich bei Ihrem Konto an** direkt.
+  </Step>
+
+<Step title="Ihre E-Mail oder Ihren Benutzernamen eingeben">Tippen Sie eines von beiden in das Feld **E-Mail oder Benutzername**.</Step>
+
+  <Step title="Ihr Passwort eingeben und Anmelden auswählen">
+    Wählen Sie das Augensymbol neben dem Feld, um zu prüfen, was Sie getippt haben.
+  </Step>
+</Steps>
+
+Wenn Sie bereits angemeldet sind, sagen die Hauptschaltflächen der Startseite **Weiter zum Dashboard** und kehren zu Ihrem Arbeitsbereich zurück.
+
+<Frame caption="Direkte Anmeldung von der Startseite">
+  <img
+    src="/images/guides/signing-in/homepage-sign-in.png"
+    alt="Telefon-Startseitenkopfzeile mit Anmelden neben Erstellen Sie Ihren Lebenslauf"
+  />
+</Frame>
+
+Wenn Sie die zweistufige Verifizierung eingeschaltet haben, fragt Agent4Jobs Resume als Nächstes nach einem Code. Siehe [Einen zweistufigen Code eingeben](#einen-zweistufigen-code-eingeben) unten.
+
+Wenn E-Mail, Benutzername oder Passwort nicht übereinstimmen, prüfen Sie, was Sie getippt haben, oder wählen Sie **Passwort vergessen?**. Der Wiederherstellungslink
+ist per Tastatur erreichbar und behält die Seite, die Sie zu öffnen versucht haben.
+
+<Frame caption="Melden Sie sich bei Ihrem Konto an">
+  <img
+    src="/images/guides/signing-in/sign-in-page.webp"
+    alt="Ruhige Anmeldeseite mit E-Mail, Passwort und Gastzugriff"
+  />
+</Frame>
+
+## Sich mit einem Passkey anmelden
+
+Wenn Sie [einen Passkey hinzugefügt haben](/de/guides/setting-up-passkeys), wählen Sie **Passkey** unter **oder fortfahren mit** und bestätigen Sie mit Fingerabdruck, Gesicht, Geräte-PIN oder Sicherheitsschlüssel. Viele Browser bieten Ihren Passkey auch als Vorschlag an, wenn Sie auf das Feld **E-Mail oder Benutzername** klicken.
+
+Die Anmeldung mit einem Passkey überspringt das Passwort und den zweistufigen Code.
+
+## Sich mit Google, GitHub oder LinkedIn anmelden
+
+Wählen Sie die Schaltfläche des Anbieters und genehmigen Sie die Anfrage auf seiner Website. Die Schaltflächen erscheinen nur, wenn die Website sie eingerichtet hat. Selbst gehostete Kopien können stattdessen eine einzelne Schaltfläche zeigen, die nach dem Anmeldedienst Ihrer Organisation benannt ist.
+
+Eine soziale Schaltfläche meldet Sie bei dem Konto an, das [mit diesem Anbieter verknüpft ist](/de/guides/linking-social-accounts). Wenn noch kein Konto diese E-Mail verwendet, wird ein neues erstellt, außer die Website hat neue Registrierungen ausgeschaltet. Ein bestehendes Konto mit derselben E-Mail wird nur automatisch verknüpft, wenn der Anbieter bestätigt, dass die E-Mail-Adresse verifiziert ist; melden Sie sich andernfalls an und verknüpfen Sie den Anbieter aus den Einstellungen.
+
+## Ein vergessenes Passwort zurücksetzen
+
+<Steps>
+  <Step title="Passwort vergessen? auswählen">
+    Der Link sitzt neben der Beschriftung **Passwort** auf der Anmeldeseite.
+  </Step>
+
+<Step title="Ihre E-Mail eingeben und den Link senden">
+  Tippen Sie die E-Mail-Adresse Ihres Kontos und wählen Sie **Link zum Zurücksetzen senden**. Ein Bildschirm **Prüfen Sie Ihre E-Mails** bestätigt, dass ein
+  Link zum Zurücksetzen unterwegs ist, wenn ein Konto diese Adresse verwendet. Wählen Sie **Erneut senden**, wenn er nicht eintrifft, oder **Zurück zur
+  Anmeldung**, um zurückzukehren.
+</Step>
+
+  <Step title="Den Link in der E-Mail öffnen">
+    Die Seite **Setzen Sie Ihr Passwort zurück** sagt, was ein Zurücksetzen entfernt. Geben Sie ein **Neues Passwort** mit mindestens 8 Zeichen ein und wählen Sie **Passwort zurücksetzen**. Sie werden auch in diesem Browser abgemeldet und kehren zur Anmeldeseite zurück, wo Sie das neue Passwort verwenden können.
+  </Step>
+</Steps>
+
+<Frame caption="Ein Zurücksetzen des Passworts anfordern">
+  <img src="/images/guides/signing-in/forgot-password.webp" alt="Seite zum Anfordern des Zurücksetzens des Passworts mit einem E-Mail-Feld" />
+</Frame>
+
+Das Zurücksetzen Ihres Passworts meldet Sie überall ab und entfernt Ihre Passkeys, API-Schlüssel und die Apps, die Sie verbunden haben, sodass jeder,
+der in Ihr Konto gelangt ist, den Zugriff verliert. Erstellen Sie danach neue Schlüssel und verbinden Sie Apps erneut. Wenn Sie Ihre E-Mail-Adresse nie bestätigt hatten,
+entfernt das Zurücksetzen auch die zweistufige Anmeldung und verknüpfte soziale Konten, die davor hinzugefügt wurden.
+
+Ein abgelaufener oder bereits verwendeter Link bleibt auf der Seite zum Zurücksetzen mit einer Erklärung. Wählen Sie **Neuen Link senden**, um eine
+andere E-Mail anzufordern. Wenn eine zweistufige Anmeldung abläuft, werden Sie mit einer Erklärung zur Anmeldung zurückgebracht; geben Sie Ihr Passwort erneut ein.
+
+<Frame caption="Fordern Sie einen weiteren Link an, wenn ein Link zum Zurücksetzen abgelaufen ist">
+  <img
+    src="/images/guides/signing-in/expired-reset.png"
+    alt="Seite zum Zurücksetzen, die erklärt, dass der Link abgelaufen ist oder bereits verwendet wurde, mit Neuem Link senden"
+  />
+</Frame>
+
+<Note>
+  Das Zurücksetzen des Passworts braucht E-Mail-Zustellung. Bei einer selbst gehosteten Kopie ohne eingerichtete E-Mail sagt **Passwort vergessen?**, dass das Zurücksetzen dort nicht
+  verfügbar ist; bitten Sie die Person, die sie betreibt, um Hilfe.
+</Note>
+
+## Einen zweistufigen Code eingeben
+
+Nach Ihrem Passwort fragt die Seite **Zweistufige Verifizierung** nach dem 6-stelligen Code aus Ihrer Authenticator-App. Tippen Sie ihn ein. Die Seite reicht ein, sobald die sechste Ziffer eingegeben ist, oder Sie können **Verifizieren** wählen.
+
+Das erste Feld hat den Fokus, sodass Sie sofort mit dem Tippen beginnen können. Ein falscher Code wird gelöscht, bereit für den nächsten Versuch.
+
+**Diesem Gerät 30 Tage lang vertrauen** überspringt den Code in diesem Browser 30 Tage lang. Das Ändern Ihres Passworts oder Abmelden von anderen Geräten beendet es nicht früh; das Ausschalten der zweistufigen Verifizierung beendet es in dem Browser, den Sie verwenden.
+
+<Frame caption="Geben Sie den aktuellen Authenticator-Code ein">
+  <img
+    src="/images/guides/signing-in/two-factor-code.webp"
+    alt="Zweistufige Verifizierung in Telefonbreite mit dem ersten von sechs leeren Codefeldern fokussiert, Diesem Gerät 30 Tage lang vertrauen und Zugriff auf Ihren Authenticator verloren"
+  />
+</Frame>
+
+### Stattdessen einen Wiederherstellungscode verwenden
+
+Wenn Sie Ihre Authenticator-App nicht haben, wählen Sie **Zugriff auf Ihren Authenticator verloren?**, geben Sie einen der Wiederherstellungscodes ein, die Sie gespeichert haben, als Sie die zweistufige Verifizierung eingeschaltet haben, und wählen Sie **Verifizieren**.
+
+Das Feld für den Wiederherstellungscode hat den Fokus, wenn die Seite geöffnet wird, sodass Sie sofort tippen können.
+
+Jeder Wiederherstellungscode funktioniert einmal. Sie können ihn wie gezeigt einfügen, einschließlich Bindestrich, oder die zwei Gruppen zusammen tippen (`K7QXM-4PZR2` oder `K7QXM4PZR2`). Codes, die seit November 2026 erstellt wurden, verwenden Großbuchstaben ohne ähnlich aussehende Zeichen, und Sie können sie in Kleinbuchstaben tippen. Ältere Codes mischen Groß- und Kleinbuchstaben: Tippen Sie diese genau wie gespeichert.
+
+Wenn Sie Ihre Wiederherstellungscodes auch verloren haben, wählen Sie **Auch keine Wiederherstellungscodes?** Wenn Sie Ihre E-Mail-Adresse nie verifiziert haben, schaltet ein Zurücksetzen des Passworts die zweistufige Verifizierung aus. Andernfalls behält ein Zurücksetzen sie eingeschaltet, also bitten Sie die Person, die den Server betreibt, sie für Ihr Konto auszuschalten, melden Sie sich dann an und richten Sie sie erneut ein.
+
+<Frame caption="Verwenden Sie einen Wiederherstellungscode, wenn Ihr Authenticator nicht verfügbar ist">
+  <img
+    src="/images/guides/signing-in/backup-code.webp"
+    alt="Anmeldung mit Wiederherstellungscode in Telefonbreite mit dem leeren Codefeld fokussiert und Diesem Gerät 30 Tage lang vertrauen"
+  />
+</Frame>
+
+## Wenn Ihre Sitzung endet
+
+Wenn Ihre Sitzung endet, während Sie arbeiten, bietet ein Hinweis **Erneut anmelden** in einem anderen Tab an. Behalten Sie den ursprünglichen Tab offen:
+Ihre Formulare und ungespeicherten Lebenslauf-Bearbeitungen bleiben dort. Melden Sie sich beim selben Konto an, kehren Sie zum ursprünglichen Tab zurück und versuchen Sie das
+Speichern erneut. Die Speicherzeile des Lebenslaufs sagt **Nicht gespeichert · Zum Speichern anmelden**, bis die Anmeldung wiederhergestellt ist. Die Anmeldung bei einem anderen
+Konto löscht die offene Arbeit des vorherigen Kontos, sodass sie nicht unter dem falschen Konto gespeichert werden kann.
+
+<Frame caption="Melden Sie sich erneut an, während Sie Ihren ursprünglichen Arbeitstab offen behalten">
+  <img
+    src="/images/guides/signing-in/session-ended.png"
+    alt="Fiktive Seite Unterlagen mit Hinweis Ihre Sitzung ist beendet und Aktion Erneut anmelden"
+  />
+</Frame>
+
+## Abmelden
+
+Wählen Sie Ihren Namen unten in der Seitenleiste, dann **Abmelden**. Sie können **Abmelden** auch unten in **Einstellungen → Konto** finden. In jedem Fall meldet Agent4Jobs Resume Sie ab und öffnet die Startseite.
+
+## Verwandte Anleitungen
+
+- [Ein Konto erstellen](/de/guides/creating-an-account): Registrieren Sie sich, wenn Sie noch kein Konto haben.
+- [Zweistufige Verifizierung einrichten](/de/guides/setting-up-two-factor-authentication): Codes ein- oder ausschalten und Wiederherstellungscodes erhalten.
+- [Passkeys einrichten](/de/guides/setting-up-passkeys): Sich ohne Passwort anmelden.

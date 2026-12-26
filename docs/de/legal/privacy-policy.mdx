@@ -1,0 +1,264 @@
+---
+title: "Datenschutzerklärung"
+description: "Wie der gehostete Dienst Agent4Jobs Resume personenbezogene Daten, Kontoinformationen, hochgeladene Dateien, Cookies, Statistiken und PDF-Druck behandelt."
+---
+
+## Überblick
+
+Diese Datenschutzerklärung erklärt, wie **Agent4Jobs Resume** (der „Dienst“) Informationen erhebt, verwendet, speichert und teilt, wenn du ihn nutzt.
+
+Agent4Jobs Resume ist Open Source und kann auf unterschiedliche Weise betrieben werden (zum Beispiel durch den offiziellen gehosteten Dienst oder durch eine Organisation oder in eigener Installation). Der Verantwortliche für die Verarbeitung bei deiner Nutzung hängt davon ab, wer die Instanz betreibt, die du verwendest.
+
+- **Betreiber des Dienstes**: Davide Savo
+- **Kontakt**: opensourcefan.yt+agent4jobs@gmail.com
+- **URL des Dienstes**: https://agent4jobs.vercel.app
+- **Wirksam ab**: 2026-12-23
+- **Zuletzt aktualisiert**: 2026-12-23
+
+Wenn du selbst hostest, bist **du** der Betreiber des Dienstes und für die Einhaltung der Vorschriften verantwortlich (einschließlich der angemessenen Konfiguration von E-Mail-Versand, Speicherung und Protokollen).
+
+<Note>
+  **Hinweis für eigene Installationen:** Wenn du den offiziellen gehosteten Dienst auf <code>agent4jobs.vercel.app</code> verwendest, ist der vom Projekt veröffentlichte Supportkontakt <code>opensourcefan.yt+agent4jobs@gmail.com</code>. Ersetze die obigen Daten durch die korrekten Betreiberdaten für deine Installation, wenn du selbst hostest.
+</Note>
+
+---
+
+## Was der Dienst tut
+
+Agent4Jobs Resume ist ein Lebenslauf-Generator, der es dir ermöglicht:
+
+- Lebensläufe und Anschreiben in einem Editor im Browser zu erstellen und zu bearbeiten
+- Dokumente in einem Konto zu speichern, einen Lebenslauf optional öffentlich zu machen und ihn über einen Link zu teilen
+- Lebensläufe und Anschreiben zu exportieren (zum Beispiel als PDF, DOCX, Markdown oder JSON)
+- Bewerbungen zu verfolgen, einschließlich Notizen, Kontakten, Vorstellungsgesprächen und gesendeten Dokumenten
+- Dateien wie Profilfotos (und andere in einem Lebenslauf verwendete Ressourcen) hochzuladen
+- Optional deinen eigenen KI-Anbieter (zum Beispiel OpenAI, Anthropic, Google Gemini oder einen anderen unterstützten Anbieter) für KI-Funktionen wie den Assistenten zu verbinden
+- Optional KI-Agenten und -Apps (zum Beispiel Claude, ChatGPT, Codex oder Cursor) über den MCP-Server oder die API des Dienstes mit deinem Konto zu verbinden
+
+---
+
+## Informationen, die wir erheben
+
+### Kontoinformationen
+
+Wenn du ein Konto erstellst oder dich anmeldest, speichert der Dienst:
+
+- **Identität und Profil**: Name, E-Mail-Adresse, Benutzername/Anzeigename, optionales Profilbild
+- **Authentifizierungsstatus**: ob die E-Mail bestätigt ist; ob die Zwei-Faktor-Authentifizierung aktiv ist
+
+Wenn du die Anmeldung über Social Media verwendest (zum Beispiel Google, GitHub, LinkedIn oder einen benutzerdefinierten OAuth-Anbieter), speichert der Dienst Kennungen und Token, die nötig sind, um diese Anmeldung zu verbinden und aufrechtzuerhalten.
+
+### Authentifizierungs- und Sicherheitsdaten
+
+Um dein Konto sicher zu halten und dich angemeldet zu lassen, speichert der Dienst:
+
+- **Sitzungsdaten**: Sitzungstoken, Sitzungsablauf und (falls bereitgestellt) IP-Adresse und User Agent
+- **Bestätigungsdaten**: Werte, die für E-Mail-Bestätigung, Passwortzurücksetzung oder E-Mail-Änderung verwendet werden
+- **Zwei-Faktor-Authentifizierung**: 2FA-Geheimnis und Backup-Codes (wenn du 2FA aktivierst)
+- **Passkeys** (wenn du sie verwendest): öffentlicher Schlüssel, Credential-ID, Geräte-Metadaten, Zähler und verknüpfte Felder
+
+Der Betreiber des Dienstes kann auch **transaktionale E-Mails** senden (zum Beispiel Passwortzurücksetzung oder E-Mail-Bestätigung). Je nach Installation können diese E-Mails über einen E-Mail-Anbieter zugestellt werden oder (in Entwicklung/Tests) die Links können in der Serverausgabe protokolliert werden.
+
+### Inhalt von Lebenslauf und Anschreiben
+
+Wenn du einen Lebenslauf oder ein Anschreiben erstellst oder importierst, speichert der Dienst die Daten, die du bereitstellst, die personenbezogene Daten enthalten können wie:
+
+- Kontakte, Ort, Zusammenfassung
+- Arbeit, Ausbildung, Projekte, Links und andere Abschnitte des Lebenslaufs
+- Text des Anschreibens und Empfängerdaten
+- Jeden anderen Inhalt, den du hinzufügst (einschließlich formatiertem Text und privaten Notizen)
+
+Lebensläufe können auch Metadaten wie Tags, Slug, Sichtbarkeit (öffentlich/privat) und ein optionales Lebenslauf-Passwort haben (wenn du einen Lebenslauf mit einem Passwort schützt). Der Dienst führt auch einen Versionsverlauf der Dokumente, sodass du frühere Versionen wiederherstellen kannst.
+
+### Bewerbungen
+
+Wenn du das Bewerbungsregister verwendest, speichert der Dienst die Bewerbungsdetails, die du eingibst oder importierst, wie Unternehmen, Rolle, Details der Anzeige, Phasen, Vorstellungsgespräche, Notizen, Kontakte und welchen Lebenslauf oder welches Anschreiben du gesendet hast.
+
+### Öffentlicher Zugriff auf den Lebenslauf und Statistiken
+
+Wenn du einen Lebenslauf veröffentlichst, können andere über einen öffentlichen Link darauf zugreifen. Der Dienst kann auch einfache Statistiken führen wie:
+
+- Anzahl der Aufrufe und Downloads, einschließlich Tagessummen
+- Zeiten des letzten Aufrufs/Downloads
+
+### Hochgeladene Dateien (zum Beispiel Profilfotos)
+
+Wenn du Dateien hochlädst, speichert der Dienst sie:
+
+- Auf dem **lokalen Dateisystem** des Servers (Standard: in einem Ordner `data/`), oder
+- In **S3-kompatibler Objektspeicherung**, wenn vom Betreiber des Dienstes konfiguriert, oder
+- In der **Vercel-Blob**-Speicherung, wenn der Dienst auf Vercel läuft
+
+Je nach Konfiguration können hochgeladene Dateien öffentlich zugänglich sein (zum Beispiel können einige S3-Konfigurationen standardmäßig öffentliches Lesen für hochgeladene Objekte haben). Der Betreiber des Dienstes ist dafür verantwortlich, angemessene Zugriffskontrollen für Uploads zu wählen.
+
+### Im Dienst erstellte API-Schlüssel
+
+Wenn der Betreiber des Dienstes API-Schlüssel aktiviert, kann der Dienst speichern:
+
+- Metadaten des API-Schlüssels und Zähler für Ratenbegrenzungen
+- Die gehashte Form des API-Schlüssels, verwendet zu seiner Überprüfung
+
+### Verbundene KI-Agenten und -Anwendungen
+
+Wenn du einen KI-Agenten oder eine KI-Anwendung mit deinem Konto verbindest (zum Beispiel Claude, ChatGPT, Codex, Cursor oder das Agent4Jobs-Resume-Plugin) über den MCP-Server oder die API des Dienstes, speichert der Dienst:
+
+- Details der Anwendungsregistrierung, wie Name und Weiterleitungsadressen
+- Deine Einwilligung zu dieser Anwendung, gewährte Berechtigungen (Scopes) und Token, die nötig sind, um die Verbindung aktiv zu halten
+- Zähler für Ratenbegrenzungen für Anfragen, die über die Verbindung gestellt werden
+
+### Nur lokale Einstellungen und Präferenzen
+
+Einige Einstellungen werden auf deinem Gerät gespeichert:
+
+- **Cookies**: Oberflächenpräferenzen wie `theme` und `locale`
+- **Lokale Speicherung**: einige clientseitige Zustände, wie Anzeigepräferenzen und nicht gespeicherte Entwürfe
+
+Diese nur lokalen Werte werden im Browser gespeichert und nicht notwendigerweise an den Betreiber des Dienstes übermittelt, es sei denn, du entscheidest dich, verbundene Funktionen zu nutzen.
+
+---
+
+## Browser-Erweiterung von Agent4Jobs Resume
+
+Wenn du die **Agent4Jobs-Resume**-Erweiterung öffnest, liest sie die Adresse des aktiven Tabs, Metadaten der Stellenanzeige und jeden sichtbaren Text, den du auswählst. Das Popup zeigt eine Vorschau der Anzeige lokal an. Sie speichert nur deine Serverpräferenz in der Erweiterungsspeicherung. Die Rückkehr zu agent4jobs.vercel.app löscht diese Präferenz.
+
+Die Wahl von **Stelle in Bewerbungen prüfen** oder **Nur Link prüfen** öffnet die ausgewählte Agent4Jobs-Resume-Site mit den Details, die du einzuschließen wählst. Die App entfernt die Anzeige aus der Adressleiste, aber der lokale oder synchronisierte Browserverlauf kann die URL behalten. Gespeicherte Stellen folgen den Aufbewahrungs- und Kontolöschregeln des ausgewählten Dienstes. Die Erweiterung sendet den Browserverlauf nicht an einen Statistikdienst und verkauft deine Daten nicht.
+
+**Ein Formular ausfüllen** ist optional. Wenn du ein Bewerbungspaket wählst, liest die Erweiterung die Datei lokal. Erst nachdem du das Ausfüllen genehmigst, fügt sie unterstützte Antworten, Kontakte und Anhänge in die genaue Arbeitgeberseite ein, die du geprüft hast. Diese Seite kann diese Werte sofort lesen, auch vor dem Absenden. Die Datenschutzerklärung ihres Betreibers gilt. Das Schließen des Popups löscht das Paket im Speicher. Der ursprüngliche Download bleibt auf dem Gerät, bis du ihn entfernst.
+
+---
+
+## Native iOS- und Android-App
+
+Die mobile App verbindet sich mit dem Agent4Jobs-Resume-Server, den du auswählst. Kontodaten, Dokumente, Bewerbungen, Uploads und KI-Anfragen gehen an diesen Server; ein selbst gehosteter Server hat seinen eigenen Betreiber und eigene Datenpraktiken. Diese Erklärung beschreibt den offiziellen gehosteten Dienst, nicht jede eigene Installation.
+
+Die App speichert Zugriffstoken in der sicheren Speicherung des Betriebssystems. Die private App-Speicherung enthält Präferenzen, nicht gespeicherte Entwürfe und zwischengespeicherte Dokumente, Schriften, Bilder und Exporte. PDF-Vorschauen und PDF-Exporte werden auf dem Gerät gerendert. Andere Exporte und Dokumentprüfungen können Inhalt an den ausgewählten Server senden. Das Laden von Remote-Bildern und -Schriften stellt auch Netzwerkanfragen an deren Hosts.
+
+Vor einer KI-Operation identifiziert die App den ausgewählten Server und Anbieter und bittet um Erlaubnis, die für diese Operation nötigen Daten zu teilen. Ablehnen blockiert diese Operation. Das Aktivieren einer automatischen Karriereplanung autorisiert ihre wiederkehrende Verarbeitung, solange die Planung aktiv bleibt; deaktiviere sie, um künftige Ausführungen zu stoppen.
+
+Die Fotoauswahl verwendet die Systemauswahl. Der Kamerazugriff ist optional und wird verwendet, wenn du dich entscheidest, ein Profilfoto aufzunehmen. Das Üben von Vorstellungsgesprächen bittet um Mikrofonzugriff, wenn du eine Antwort aufnimmst. Wenn du Transkription wählst, wird die Aufnahme über deinen Server an den ausgewählten Transkriptionsanbieter hochgeladen; generierte Sprache sendet ihren Text über deinen Server an den ausgewählten Sprachanbieter. Diese Funktionen sind keine Spracherkennung auf dem Gerät. Die Einstellung Audio behalten steuert die lokale Aufbewahrung der Aufnahme, nicht die Aufbewahrung durch deinen Server oder Anbieter.
+
+Optionale Erinnerungen verwenden lokale Benachrichtigungen des Betriebssystems. Die App registriert sich nicht für Remote-Push-Benachrichtigungen. Du kannst Kamera-, Mikrofon- und Benachrichtigungsberechtigungen in den Geräteeinstellungen verwalten.
+
+Du kannst unsichere KI-generierte Inhalte in der App melden, auch über **Einstellungen → KI → KI-Inhalt melden**. Eine Meldung speichert nur den Inhalt, den du zu senden wählst, Kategorie, Erklärung, Kontokennung und Prüfzeiten auf dem ausgewählten Server zur privaten Prüfung durch den Betreiber. Meldungen werden nicht an einen KI-Anbieter gesendet. Sie sind im Kontoexport enthalten und werden mit dem Konto gelöscht oder können vom Betreiber nach der Prüfung früher entfernt werden.
+
+Der native Betrachter für geteilte Lebensläufe erlaubt es dir auch, einen geteilten Lebenslauf an den Serverbetreiber zu melden und seinen Autor zu blockieren. Das Meldeformular beginnt bei der öffentlichen URL des Lebenslaufs; nur das, was du sendest, wird gemäß den obigen Meldungsbedingungen gespeichert. Präferenzen für blockierte Autoren bleiben auf dem Gerät, begrenzt auf Konto und Server. Blockieren verbirgt die geteilten Lebensläufe dieses Autors im nativen Betrachter; es entfernt seinen Inhalt nicht von der Website oder anderen Geräten. Öffne einen blockierten Link und wähle **Autor entsperren**, um den Zugriff wiederherzustellen.
+
+Um das Konto zu löschen, öffne **Einstellungen → Konto → Konto löschen**. Die App öffnet die Löschbestätigung im Browser des ausgewählten Servers; möglicherweise musst du dich erneut anmelden. Die Bestätigung der Löschung entfernt das Konto und die zugehörigen Daten gemäß den untenstehenden Aufbewahrungsbedingungen. Das Entfernen der App vom Gerät löscht das Konto nicht.
+
+---
+
+## Wie wir Informationen verwenden
+
+Wir verwenden die obigen Informationen, um:
+
+- Den Dienst bereitzustellen und zu betreiben (Kontozugriff, Bearbeitung von Lebensläufen, Speicherung, Teilen)
+- Benutzer zu authentifizieren und Missbrauch/Betrug zu verhindern (Sitzungen, Sicherheitsprotokolle/-metadaten)
+- PDFs, Vorschauen und andere Exporte zu generieren, die du anforderst
+- Grundfunktionen wie Lokalisierung und Designpräferenzen aufrechtzuerhalten
+- Support zu bieten und auf Benutzeranfragen zu antworten (wenn du den Betreiber des Dienstes kontaktierst)
+
+---
+
+## Cookies und ähnliche Technologien
+
+Der Dienst verwendet Cookies hauptsächlich für die Funktionalität:
+
+- **Authentifizierungs-Cookies**: um dich angemeldet zu lassen
+- **Präferenz-Cookies**: Design (`theme`) und Sprache (`locale`)
+
+Der Dienst enthält standardmäßig keine integrierte verhaltensbasierte Werbung und keine Statistiken Dritter. (Zum Beispiel ist die integrierte Telemetrie der Authentifizierungsebene in diesem Code deaktiviert.)
+
+---
+
+## Teilen und Dritte
+
+Wir teilen Informationen nur, soweit es nötig ist, um den Dienst bereitzustellen:
+
+### PDF-Generierung
+
+Wenn du ein PDF aus dem Editor herunterlädst, rendert der Dienst das Dokument direkt im Browser mit der PDF-Engine Forme, die als WebAssembly im Browser läuft. Der Inhalt des Lebenslaufs wird zu diesem Zweck lokal auf dem Gerät verarbeitet. Wenn ein Besucher das PDF eines öffentlichen Lebenslaufs herunterlädt oder wenn ein PDF über die API angefordert wird, rendert der Server des Dienstes selbst es mit derselben Engine. In keinem Fall ist ein „Druck“-Dienst Dritter oder ein Browser ohne Oberfläche beteiligt.
+
+### Speicheranbieter (optional)
+
+Wenn konfiguriert, können hochgeladene Dateien in einem S3-kompatiblen Anbieter oder in Vercel Blob gespeichert werden. In diesem Fall verarbeitet und speichert der Speicheranbieter Dateidaten im Namen des Betreibers des Dienstes.
+
+### OAuth-Anbieter (optional)
+
+Wenn du dich über OAuth anmeldest (Google/GitHub/LinkedIn/benutzerdefiniert), erhalten diese Anbieter Authentifizierungsanfragen und geben Profilinformationen (wie E-Mail/Name) an den Dienst zurück, wie es die Einstellungen deines Anbieters erlauben.
+
+### KI-Agenten und -Anwendungen, die du verbindest (optional)
+
+Wenn du einen KI-Agenten oder eine KI-Anwendung mit deinem Konto verbindest und seinen Zugriff genehmigst, kann er die Daten lesen und ändern, die von seinen Berechtigungen abgedeckt sind: Profil (Name, E-Mail-Adresse und Benutzername), Lebensläufe, Anschreiben, Bewerbungen (einschließlich Kontakten, Notizen und Vorstellungsgesprächen), Versionsverlauf, Dokumentstatistiken und gespeicherte Karriereinformationen wie Fakten, Geschichten und Angebote. Der Dienst sendet diese Daten nur dann an die Anwendung, wenn die Anwendung sie in deinem Namen anfordert.
+
+Sobald die Daten die Anwendung erreichen, werden sie vom Anbieter dieser Anwendung verarbeitet (zum Beispiel Anthropic für Claude oder OpenAI für ChatGPT und Codex) gemäß den eigenen Bedingungen und der eigenen Datenschutzerklärung dieses Anbieters, nicht dieser. Der Betreiber des Dienstes kontrolliert nicht, wie diese Anbieter sie speichern oder verwenden. Der Dienst verkauft diese Daten nicht und nutzt sie nicht für Werbung.
+
+Du kannst verbundene Anwendungen jederzeit in **Einstellungen → Entwickler → Verbundene Anwendungen** sehen und widerrufen. Das Widerrufen des Zugriffs macht vorhandene Zugriffs- und Aktualisierungstoken der Anwendung ungültig.
+
+### Seiten mit Stellenanzeigen (optional)
+
+Wenn du den Dienst bittest, eine Bewerbung aus einem Anzeigenlink auszufüllen, ruft der Dienst diese öffentliche Seite ab. Wenn du oder der Betreiber des Dienstes einen Webzugriffsanbieter konfiguriert (Firecrawl, Tavily oder Exa), werden der Link oder die Suchbegriffe an diesen Anbieter gesendet, um die Seite zu lesen oder zu suchen.
+
+### KI-Anbieter (optional, vom Benutzer bereitgestellt)
+
+Wenn du KI-Funktionen aktivierst und deinen eigenen API-Schlüssel bereitstellst, speichert der Dienst die Anbietereinstellungen und speichert den API-Schlüssel verschlüsselt. Wenn du KI-Funktionen nutzt, sendet der Dienst Prompts, relevanten Dokumentinhalt und jede Datei, die du anhängst, an den ausgewählten KI-Anbieter (zum Beispiel OpenAI, Anthropic oder Google Gemini), gemäß deiner Nutzung dieser Funktionen und den Richtlinien des Anbieters. Der Dienst speichert Assistenten-Gespräche, Anhänge und vorgeschlagene Änderungen in deinem Konto, bis du sie löschst oder das Konto löschst.
+
+---
+
+## Datenaufbewahrung
+
+Die Aufbewahrung hängt von der Konfiguration des Betreibers des Dienstes und von deinen Handlungen ab.
+
+Als Grundlage:
+
+- Konto- und Lebenslaufdaten werden gespeichert, bis du sie löschst (oder das Konto gelöscht wird).
+- Sitzungs- und Sicherheitsdaten können so lange gespeichert werden, wie es für Authentifizierung und Sicherheit nötig ist.
+- Hochgeladene Dateien werden gespeichert, bis sie gelöscht werden (zum Beispiel wenn du ein Foto entfernst oder Lebenslauf/Konto löschst).
+- Registrierungen verbundener Anwendungen, Einwilligungen und Token werden gespeichert, bis du den Zugriff widerrufst, die Token ablaufen oder das Konto gelöscht wird.
+- In den Papierkorb verschobene Dokumente werden nach 30 Tagen endgültig gelöscht, es sei denn, sie werden früher wiederhergestellt oder gelöscht.
+
+Der Betreiber des Dienstes kann auch Backups und Protokolle für begrenzte Zeiträume aufbewahren.
+
+---
+
+## Sicherheit
+
+Wir ergreifen angemessene Maßnahmen, um Daten zu schützen (Authentifizierung, Zugriffskontrollen und Trennung der Speicherung). Keine Übertragungs- oder Speichermethode ist zu 100 % sicher; du solltest starke Passwörter verwenden und 2FA/Passkeys aktivieren, wo verfügbar.
+
+Wenn du selbst hostest, bist du verantwortlich für:
+
+- Den Schutz von Infrastruktur, Datenbank und Speicher-Containern
+- Die Verwendung von HTTPS und sicheren Cookie-Einstellungen
+- Die Konfiguration von Zugriffskontrollen für die Objektspeicherung (und die Vermeidung unbeabsichtigten öffentlichen Zugriffs)
+
+---
+
+## Internationale Übertragungen
+
+Wenn der Betreiber des Dienstes (oder seine Anbieter) Daten in anderen Ländern speichert oder verarbeitet, können deine Informationen international übertragen werden. Der Betreiber des Dienstes ist dafür verantwortlich, angemessene Garantien bereitzustellen, wo das Gesetz es verlangt.
+
+---
+
+## Deine Wahlmöglichkeiten und Rechte
+
+Je nachdem, wo du dich befindest, kannst du Rechte haben, auf deine personenbezogenen Daten zuzugreifen, sie zu korrigieren, zu löschen, zu exportieren oder ihre Verarbeitung einzuschränken. Oft kannst du diese Rechte direkt im Dienst ausüben (zum Beispiel durch Bearbeiten oder Löschen von Lebensläufen) oder indem du den Betreiber des Dienstes kontaktierst.
+
+---
+
+## Datenschutz von Kindern
+
+Der Dienst ist nicht für Kinder unter 13 Jahren bestimmt (oder das in deiner Rechtsordnung erforderliche Mindestalter). Wenn du glaubst, dass ein Kind personenbezogene Daten bereitgestellt hat, kontaktiere den Betreiber des Dienstes.
+
+---
+
+## Änderungen an dieser Erklärung
+
+Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Änderungen werden auf dieser Seite mit einem aktualisierten Wirksamkeitsdatum veröffentlicht.
+
+---
+
+## Kontakt
+
+Für Datenschutzanfragen oder -fragen kontaktiere:
+
+- **Betreiber des Dienstes**: Davide Savo
+- **E-Mail**: opensourcefan.yt+agent4jobs@gmail.com

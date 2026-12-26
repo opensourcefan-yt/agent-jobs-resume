@@ -1,0 +1,76 @@
+---
+title: "Werkzeuge des Assistenten"
+description: "Referenz für die Werkzeuge, die der Assistent von Agent4Jobs Resume aufrufen kann: Ihr Dokument und Anhänge lesen, Bearbeitungen vorschlagen, Fragen stellen und im Web suchen."
+---
+
+Der Assistent arbeitet über eine kleine, feste Auswahl von Werkzeugen. Sie rufen sie niemals selbst auf: Der Assistent wählt eines aus, wenn Ihre Anfrage es erfordert, und die Unterhaltung zeigt für jeden Schritt eine kurze Statuszeile. Diese Seite führt jedes Werkzeug auf, was es tut und wann es verfügbar ist.
+
+<Frame caption="Werkzeugschritte erscheinen über Bearbeitungen, die auf Ihre Prüfung warten">
+  <img
+    src="/images/guides/ai-agent-tools/tool-status-in-conversation.webp"
+    alt="Unterhaltung mit dem Assistenten mit abgehaktem „Lebenslauf lesen“ und einer nicht angenommenen vorgeschlagenen Bearbeitung des lokalen Beispielanbieters"
+  />
+</Frame>
+
+## Werkzeuge
+
+| Werkzeug            | Was es tut                                                                                                                                                                                                                                                 | In der Unterhaltung angezeigt als                                               | Verfügbar, wenn                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `read_resume`       | Liest den geöffneten Lebenslauf: seinen sichtbaren Text und strukturierte Felder/Einträge sowie jede Stelle, auf die sich eine Bearbeitung beziehen kann (jeder Absatz der Zusammenfassung, jeder Aufzählungspunkt oder Absatz der Beschreibung eines Eintrags), jeweils mit einer ID. Ausgeblendete Abschnitte und Einträge werden ausgelassen. | **Lebenslauf lesen**                                                             | Sie befinden sich in einem Lebenslauf und der Dokument-Chip ist in Ihrer Nachricht enthalten.                     |
+| `read_letter`       | Liest den Text, Absender und Empfänger des geöffneten Anschreibens sowie den Text des Lebenslaufs, mit dem es verknüpft ist, falls vorhanden. Anrede und Grußformel können über den Assistenten nicht bearbeitet werden.                                                                               | **Brief lesen**                                                             | Sie befinden sich in einem Brief und der Dokument-Chip ist in Ihrer Nachricht enthalten.                     |
+| `propose_edits`     | Schlägt bis zu 24 typisierte Änderungen am Lebenslauf vor: Text, unterstützte Felder, Einträge oder Abschnitte. Brief-Sets enthalten bis zu 12 Bearbeitungen des Haupttextes. Jede Änderung hat eine Begründung. Es ändert sich nichts, bis Sie annehmen.                                                                    | **Bearbeitungen werden vorbereitet…**, dann die Karte mit den vorgeschlagenen Bearbeitungen                              | Wie beim Lesewerkzeug.                                                                    |
+| `ask_user_question` | Stellt Ihnen eine kurze Frage mit bis zu vier vorgeschlagenen Antworten, bevor der Assistent fortfährt.                                                                                                                                                                | Eine blaue Fragenkarte                                                            | Immer.                                                                                   |
+| `read_attachment`   | Liest eine Datei, die an eine Nachricht angehängt ist. Text-, Markdown-, JSON- und Word-Dateien (`.docx`) geben ihren Inhalt zurück (bis zu 40.000 Zeichen).                                                                                                                            | **Anhang lesen**                                                         | Immer; nur nützlich, wenn die Nachricht Anhänge hat.                                     |
+| `search_web`        | Sucht mit der SearXNG Ihres Servers, wenn der Betreiber eine eingerichtet hat, andernfalls mit Ihrer ausgewählten Webverbindung von Firecrawl, Tavily oder Exa.                                                                                                                           | **Web wird durchsucht…**, dann **Web durchsucht** und **Quellen**               | Der Server verfügt über SearXNG oder eine optionale Webverbindung ist konfiguriert.                      |
+| `read_page`         | Liest eine angegebene öffentliche URL mit Ihrem ausgewählten Lesewerkzeug und greift auf das integrierte Lesewerkzeug zurück, wenn das erweiterte Lesen fehlschlägt.                                                                                                                                      | **Seite wird gelesen…**, dann **Seite gelesen**, mit Warnungen zum Abschneiden, wenn solche erkannt werden | Verfügbar mit den benutzerdefinierten Dokumentwerkzeugen des Assistenten, auch ohne Webverbindung. |
+
+## Wie Bearbeitungen platziert werden
+
+Reine Textvorschläge beziehen sich über die IDs, die das Lesewerkzeug zurückgegeben hat, auf Absätze oder Aufzählungspunkte. Felder, Einträge und Abschnitte des Lebenslaufs verwenden ihre eigenen sichtbaren Ziele. Ein Set mit strukturellen Änderungen wird gemeinsam geprüft und als ein Schritt angenommen, den Sie rückgängig machen können; reine Textbearbeitungen können einzeln angenommen werden. Siehe [Den Assistenten verwenden](/de/guides/using-the-assistant#vorgeschlagene-bearbeitungen-prüfen).
+
+Ausgeblendete Zusammenfassung, Abschnitte und Einträge sind aus der Dokumentansicht des Assistenten ausgeschlossen und können nicht Ziel seiner Vorschläge sein. Vollständige Anwendungsschnappschüsse verbleiben in Ihrem eigenen Dokument-/Unterhaltungsspeicher zur Prüfung, für Aktualitätsprüfungen und zum Rückgängigmachen; sie werden nicht an Ihren KI-Anbieter gesendet. Das Modell erhält die sichtbare Leseansicht und eine Bestätigung über Vorbereitung/Status. Früherer Text von Ihnen/dem Assistenten und Fakten, die Sie bereits geteilt haben, bleiben Kontext der Unterhaltung.
+
+Erstellen oder öffnen Sie ein Anschreiben über **Dokumente** und verwenden Sie dann seinen Brief-Assistenten. Ein Anschreiben ist ein eigenständiges Dokument; der Lebenslauf-Assistent kann es nicht als Abschnitt eines Lebenslaufs erstellen.
+
+Wenn Sie oder eine andere Änderung eine Stelle bearbeiten, nachdem der Assistent sie gelesen hat, kann die Bearbeitung nicht mehr platziert werden. Auf der Karte steht dann zum Beispiel: „1 Änderung konnte nicht vorbereitet werden. Speichern Sie Ihre neuesten Änderungen und fragen Sie erneut, oder öffnen Sie Schreiben, um sie direkt zu bearbeiten.“ Angenommene Bearbeitungen bleiben **Angewendet**, wenn Sie ihre Formulierung verfeinern. **Veraltet: Der Text hat sich seitdem geändert.** gilt für einen Vorschlag, dessen ursprüngliche Stelle nicht mehr platziert werden kann.
+
+Der Assistent ist angewiesen, nur umzuschreiben, was Ihr Dokument bereits sagt: Er fügt keine Arbeitgeber, Titel, Daten, Zahlen, Fähigkeiten oder Leistungen hinzu, die nicht im Dokument oder in der Unterhaltung stehen. Wenn eine Stellenausschreibung etwas verlangt, das Ihr Dokument nicht erwähnt, verwendet er zuerst `ask_user_question` und entwirft es nur auf Grundlage Ihrer Antwort.
+
+## Was der Assistent außerdem sieht
+
+Neben dem, was die Werkzeuge zurückgeben, kann jede Nachricht Folgendes enthalten:
+
+- **Die Stellenausschreibung**: die Rolle, das Unternehmen, die Stellenbeschreibung (oder ihre Anforderungsliste) und Ihre Notizen aus der verknüpften Bewerbung. Ein Lebenslauf verwendet die Bewerbung, für die er erstellt wurde, oder andernfalls die zuletzt aktualisierte Bewerbung, mit der er verknüpft ist. Ein Brief verwendet nur die Bewerbung, für die er erstellt wurde. Das Entfernen des Ausschreibungs-Chips lässt sie weg.
+- **Anhänge**: Bilder, PDFs und MP3- oder WAV-Audio werden direkt an das Modell übergeben, wenn der Anbieter sie unterstützt. Andere Typen werden nur mit Namen aufgeführt.
+- **Die bisherige Unterhaltung**: frühere Nachrichten, Werkzeugergebnisse und Ihre Antworten.
+
+## Unterstützung der Websuche
+
+Die Suche über `search_web` kommt von der SearXNG des Servers, wenn der Betreiber eine eingerichtet hat, andernfalls von einer ausgewählten Verbindung für **Webzugriff**, unabhängig davon, welchen KI-Anbieter Sie verwenden. Pro Antwort wird nur ein Suchmechanismus angeboten. Das Lesen eines angegebenen Links verwendet `read_page`; für das integrierte Lesen ist kein kommerzielles Webkonto erforderlich.
+
+Nach ausdrücklicher Freigabe zur Weitergabe kann `search_web` einen Authentifizierungs- oder Kontingentfehler über die native Suche der ausgewählten direkten Verbindung zu OpenAI, Anthropic oder Google Gemini erneut versuchen. Es werden dieselbe genehmigte Abfrage und dasselbe Land verwendet, ohne zusätzlichen Dokument- oder Wissenskontext. Nur abgerufene URL-Quellen werden zu Ergebnissen; Links in generierter Prosa nicht. Modelle können die native Suche ablehnen, und benutzerdefinierte Endpunkte oder kompatible Gateways sind ausgeschlossen. KI-Fallback-Anfragen sind in der [KI-Nutzung](/de/guides/using-ai#deine-ki-nutzung-sehen) enthalten. Andere Fehler und ein Abbruch lösen sie nicht aus.
+
+Ohne Webverbindung kann der Assistent `read_page` wählen, um eine angegebene öffentliche URL mit dem integrierten Lesewerkzeug abzurufen. Wenn die Seite nicht gelesen werden kann, fügen Sie den relevanten Text ein. Das KI-Modell ruft Seiteninhalte nicht allein anhand einer URL ab.
+
+Die Quellenliste kombiniert erfolgreiche Such-/Leseergebnisse, entfernt doppelte Links und bleibt beim erneuten Öffnen der Unterhaltung erhalten. Links, die im Antworttext erfunden wurden, werden nicht als abgerufene Quellen hinzugefügt. Fehlgeschlagene oder unterbrochene Webwerkzeuge zeigen dieses Ergebnis; sie zeigen keine erfolgreiche Suche. Bestehende Unterhaltungen behalten Quellennachweise aus früheren nativen Suchen.
+
+## Grenzen
+
+| Grenze                                       | Wert                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Änderungen pro Vorschlagsset für einen Lebenslauf             | 24                                                                                      |
+| Bearbeitungen des Haupttextes pro Vorschlagsset für einen Brief          | 12                                                                                      |
+| Werkzeugschritte pro Antwort                        | 30                                                                                      |
+| Kombinierte benutzerdefinierte Such-/Leseaufrufe pro Antwort | 6                                                                                       |
+| An das Modell zurückgegebener Seitentext             | 20.000 Zeichen; Abschneiden wird gemeldet                                                 |
+| Länge einer Antwort                         | Etwa 4 Minuten, dann „Zeitlimit erreicht. Ihr Fortschritt ist gespeichert. Bitten Sie mich fortzufahren.“ |
+| Anhänge pro Nachricht                     | 10                                                                                      |
+| Größe pro Anhang                         | 25 MB                                                                                   |
+| Anhänge pro Unterhaltung                | 100 MB insgesamt (1 GB über alle Unterhaltungen)                                         |
+| Aus einem Anhang gelesener Text               | 40.000 Zeichen                                                                       |
+
+Das Stoppen einer Antwort bricht ausstehende Suche und ausstehendes Lesen ebenso ab wie die Modellanfrage.
+
+## Prüfung der Veröffentlichung
+
+Verwenden Sie die [Prüfung der Live-Verbindung](/de/self-hosting/job-search-and-ai#optionale-live-verbindungsprüfung) an einer eigenen Testinstallation, um Suche und Lesen mit jedem konfigurierten Webdienst zu prüfen. Simulierte SDK-Prüfungen decken den Endpunkt des Assistenten und die Serialisierung der Funktionswerkzeuge ab; sie beweisen nicht das Live-Konto oder den Modellzugriff eines Betreuers.

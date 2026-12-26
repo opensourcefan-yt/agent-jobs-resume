@@ -1,0 +1,51 @@
+---
+title: "Selbst gehosteter Lebenslauf-Builder"
+description: "Betreibe Agent4Jobs Resume auf deinem eigenen Server mit Docker, Kubernetes oder Vercel: PostgreSQL, lokale oder S3-Speicherung, Single Sign-On und der volle Funktionsumfang von v6."
+---
+
+Du kannst Agent4Jobs Resume auf deiner eigenen Infrastruktur betreiben, statt [agent4jobs.vercel.app](https://agent4jobs.vercel.app) zu verwenden. Eine selbst gehostete Instanz hat dieselben Funktionen wie die gehostete App: Lebensläufe, Anschreiben, Prüfen-Modus, öffentliche Links, Bewerbungs-Tracker, KI-Assistent, API und MCP-Server.
+
+## Wann Selbst-Hosting passt
+
+Hoste selbst, wenn du steuern musst, wo Daten leben, wer zugreifen kann und mit welchen externen Diensten die App spricht. Häufige Gründe sind ein Unternehmen oder eine Schule, die ihr eigenes Lebenslauf-Werkzeug möchte, strenge Regeln zur Datenresidenz oder ein persönlicher Server, den du bereits betreibst.
+
+Wenn du nur einen Lebenslauf für dich brauchst, erfordert die gehostete App weniger Arbeit.
+
+## Was eine Bereitstellung erfordert
+
+Das Produktions-Image führt einen einzelnen Node.js-Prozess auf Port 3000 aus, der App, API und MCP-Server bereitstellt. Darum herum brauchst du:
+
+- **PostgreSQL** für Konten, Dokumente und Bewerbungen. Datenbankmigrationen starten automatisch beim Serverstart.
+- **Dateispeicherung** für Fotos und Uploads: lokaler Ordner, jeder S3-kompatible Dienst oder Vercel Blob.
+- **SMTP** für Konto-E-Mails. Ohne SMTP wird keine E-Mail gesendet, sodass Passwort-Reset, E-Mail-Bestätigung und E-Mail-Änderungen nicht funktionieren (der Server protokolliert nur Empfänger und Betreff jeder E-Mail). Für Tests ist das in Ordnung.
+- **Optional: Redis und Verschlüsselungsgeheimnis.** Beide werden für gespeicherte KI-Anbieter und den Assistenten benötigt. Die Kernfunktionen für Lebensläufe funktionieren ohne sie.
+- **Optional: Single Sign-On** über Google, GitHub, LinkedIn oder einen benutzerdefinierten OpenID-Connect-Anbieter.
+
+Das PDF-Rendering erfordert keine zusätzlichen Dienste: Es gibt keinen Headless-Browser zu betreiben.
+
+## Wege zur Bereitstellung
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/de/self-hosting/docker">
+    Hauptweg: Docker Compose mit PostgreSQL.
+  </Card>
+  <Card title="Kubernetes" icon="dharmachakra" href="/de/self-hosting/kubernetes">
+    Führe dasselbe Image in einem Cluster aus.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/de/self-hosting/vercel">
+    Stelle Frontend und Backend als Vercel Services bereit.
+  </Card>
+  <Card title="Beispiele" icon="layer-group" href="/de/self-hosting/examples">
+    Fertige Konfigurationen mit Reverse Proxy und Speicherung.
+  </Card>
+</CardGroup>
+
+Jede Einstellung ist in [Umgebungsvariablen](/de/self-hosting/environment-variables) aufgeführt. Zu Anmeldeanbietern siehe [Single Sign-On](/de/self-hosting/sso).
+
+## Eine vorhandene Instanz aktualisieren
+
+Führst du bereits v5 aus? Lies [Migration von v5](/de/self-hosting/upgrading-to-v6), bevor du das neue Image herunterlädst. Sie behandelt, was sich in Datenbank, API und MCP-Server ändert. Zu älteren v4-Instanzen siehe [Migration von v4](/de/self-hosting/migration).
+
+<Tip>
+  Wenn du API-, MCP- oder Teilen-Beispielen in dieser Dokumentation folgst, ersetze `https://agent4jobs.vercel.app` durch die Adresse deiner Instanz.
+</Tip>

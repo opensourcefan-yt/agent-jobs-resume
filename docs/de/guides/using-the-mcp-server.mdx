@@ -1,0 +1,344 @@
+---
+title: "Den MCP-Server verwenden"
+description: "Verbinde Claude, Cursor, Codex oder jeden MCP-Client mit Agent4Jobs Resume über OAuth oder einen API-Schlüssel und sieh jedes Tool, jeden Prompt und jede Ressource, die er anbietet."
+---
+
+Agent4Jobs Resume betreibt einen [Model Context Protocol (MCP)](https://modelcontextprotocol.io)-Server, sodass KI-Clients wie Claude, Cursor und Codex deine Lebensläufe, Anschreiben und Bewerbungen lesen und bearbeiten können, wenn du sie in einfacher Sprache darum bittest. Diese Anleitung zeigt dir, wie du einen Client verbindest, und listet alles auf, was der Server anbietet.
+
+## Bevor du beginnst
+
+- Du brauchst ein dauerhaftes Agent4Jobs-Resume-Konto. Gastkonten müssen ein Konto erstellen, bevor sie Apps verbinden.
+- Dein MCP-Client muss Remote-Server über Streamable HTTP unterstützen oder in der Lage sein, die [`mcp-remote`](https://www.npmjs.com/package/mcp-remote)-Brücke auszuführen.
+- Entscheide, wie sich der Client anmeldet:
+  - **OAuth (empfohlen).** Du genehmigst den Client in deinem Browser. Kein Geheimnis wird irgendwohin kopiert.
+  - **API-Schlüssel.** Für Clients, die kein OAuth können, aber einen benutzerdefinierten Header senden können. Erstelle zuerst einen Schlüssel, wie in [Die API verwenden](/de/guides/using-the-api) beschrieben.
+
+## Deine Serveradresse finden
+
+Die Serveradresse ist die Adresse deiner Instanz gefolgt von `/mcp`. Auf der gehosteten Instanz ist sie `https://agent4jobs.vercel.app/mcp`. Du kannst sie aus **Einstellungen** → **Entwickler**, im Abschnitt **MCP-Server**, kopieren.
+
+<Frame caption="API-Schlüssel, verbundene Anwendungen und MCP leben in Entwickler">
+  <img
+    src="/images/guides/using-the-mcp-server/mcp-server-settings.webp"
+    alt="Einstellungen Entwickler mit zwei fiktiven API-Schlüsseln, einer verbundenen Claude-Anwendung und der lokalen MCP-Adresse"
+  />
+</Frame>
+
+## Mit OAuth verbinden
+
+<Steps>
+  <Step title="Den Server zu deinem Client hinzufügen">
+    Führe für Coding-Agenten aus:
+
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+    ```
+
+    Füge andernfalls einen Remote-MCP-Server mit der Adresse `https://agent4jobs.vercel.app/mcp` und ohne Header hinzu. Client-spezifische Schritte sind in [Beliebte Clients einrichten](#beliebte-clients-einrichten).
+
+  </Step>
+  <Step title="Sich bei Agent4Jobs Resume anmelden">
+    Dein Client öffnet ein Browserfenster. Wenn du nicht angemeldet bist, bittet Agent4Jobs Resume dich, dich zuerst anzumelden; die Anmeldeseite nennt die Anwendung, die wartet, zum Beispiel „Melde dich an, um Claude zu verbinden.“
+  </Step>
+  <Step title="Die Verbindung genehmigen">
+    Prüfe den Anwendungsnamen unter **Eine Anwendung verbinden**, lies, was sie tun können wird, und wähle **Zugriff erlauben**. Wähle **Zugriff ablehnen**, wenn du die Anwendung nicht erkennst. Du kannst sie jederzeit in **Einstellungen → Entwickler** trennen.
+
+    <Frame caption="Angeforderten Zugriff prüfen, bevor ein Client erlaubt wird">
+      <img src="/images/guides/using-the-mcp-server/oauth-consent.webp" alt="Zustimmungsseite Eine Anwendung verbinden für Beispiel-Client der Dokumentation mit angeforderten Konto- und Offline-Zugriffsberechtigungen, Ablehnen und Erlauben" />
+    </Frame>
+
+  </Step>
+  <Step title="Zu deinem Client zurückkehren">
+    Der Browser gibt die Kontrolle an deinen Client zurück, der jetzt die Agent4Jobs-Resume-Tools verwenden kann.
+  </Step>
+</Steps>
+
+## Mit einem API-Schlüssel verbinden
+
+Wenn dein Client kein OAuth kann, sende deinen API-Schlüssel im `x-api-key`-Header. Für Coding-Agenten schreibt `add-mcp` den Header für dich:
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume --header "x-api-key: YOUR_API_KEY"
+```
+
+Um die Konfiguration selbst zu bearbeiten:
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "url": "https://agent4jobs.vercel.app/mcp",
+      "headers": { "x-api-key": "YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Wenn dein Client nur lokale Befehle ausführt, verwende `mcp-remote` als Brücke. Es braucht eine aktuelle Version von [Node.js](https://nodejs.org):
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://agent4jobs.vercel.app/mcp", "--header", "x-api-key:YOUR_API_KEY"]
+    }
+  }
+}
+```
+
+<Warning>
+  Ein API-Schlüssel in einer Konfigurationsdatei gewährt seine konfigurierten Berechtigungen. Wähle Nur-Lesen-Zugriff, wenn Bearbeitungen unnötig sind.
+  Halte die Datei privat und widerrufe den Schlüssel in Einstellungen, wenn er leckt.
+</Warning>
+
+Ein Nur-Lesen-Schlüssel oder eine Nur-Lesen-Verbindung listet nur die Tools auf, die lesen, sodass dein Client keinen Kontext für Tools ausgibt, die er nicht verwenden kann. Das Aufrufen eines Tools, das trotzdem schreibt, antwortet mit dem Zugriff, den es braucht. Wenn du einen Schlüssel erstellst, kopiert **MCP-Konfiguration kopieren** den obigen Servereintrag mit der Adresse dieser Instanz und deinem Schlüssel ausgefüllt.
+
+## Beliebte Clients einrichten
+
+Für Coding-Agenten fügt die Open-Source-[`add-mcp`](https://github.com/neon-solutions/add-mcp)-CLI den Server in einem Schritt zur Konfiguration jedes Agenten hinzu. Sie braucht [Node.js](https://nodejs.org), erkennt die Agenten, die du verwendest, und lässt dich wählen:
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+```
+
+- `-a` wählt einen Agenten, zum Beispiel `-a claude-code -a cursor -a codex`. Sie unterstützt [über 20 Agenten](https://github.com/neon-solutions/add-mcp#supported-agents), darunter Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf und Zed.
+- Ohne `-g` fügt sie den Server zur Konfiguration des aktuellen Projekts hinzu; mit `-g` zu deiner Benutzerkonfiguration für jedes Projekt.
+- `-y` überspringt die Rückfragen.
+
+Melde dich dann von deinem Agenten aus an, wie unten beschrieben.
+
+<AccordionGroup>
+  <Accordion title="Claude (Web, Desktop und Mobilgeräte)">
+    Füge einen benutzerdefinierten Konnektor mit der URL `https://agent4jobs.vercel.app/mcp` hinzu, verbinde ihn dann und genehmige den Zugriff im Browser. Siehe Anthropics Anleitung zu [benutzerdefinierten Konnektoren](https://claude.com/docs/connectors/custom/remote-mcp).
+  </Accordion>
+  <Accordion title="Claude Code">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a claude-code -g
+    ```
+
+    Führe dann `/mcp` innerhalb von Claude Code aus und wähle **reactive-resume**, um dich anzumelden. Lasse `-g` weg, um ihn stattdessen zur `.mcp.json` des Projekts hinzuzufügen.
+
+  </Accordion>
+  <Accordion title="Cursor">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a cursor
+    ```
+
+    Dies fügt den Server zu `.cursor/mcp.json` in deinem Projekt hinzu; füge `-g` für `~/.cursor/mcp.json` und alle Projekte hinzu. Cursor bietet an, sich anzumelden, wenn es sich zuerst verbindet; Agent4Jobs Resume akzeptiert die Rückrufe, die Cursor registriert, einschließlich `cursor://anysphere.cursor-mcp/oauth/callback`. Um stattdessen einen API-Schlüssel zu verwenden, füge `--header "x-api-key: YOUR_API_KEY"` hinzu oder füge `"headers": { "x-api-key": "YOUR_API_KEY" }` zum Servereintrag in `.cursor/mcp.json` hinzu. Wähle Nur-Lesen-Berechtigungen, außer du brauchst Bearbeitungen. Siehe [Cursors MCP-Dokumentation](https://cursor.com/docs/context/mcp).
+
+  </Accordion>
+  <Accordion title="Codex">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a codex -g
+    codex mcp login reactive-resume
+    ```
+
+Dies fügt den Server zu `~/.codex/config.toml` hinzu. Um statt der Anmeldung einen API-Schlüssel zu verwenden, füge `--header "x-api-key: YOUR_API_KEY\"` hinzu.
+
+  </Accordion>
+  <Accordion title="Andere Clients">
+    Führe `npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume` aus und wähle deinen Agenten aus der Liste. Wenn dein Client nicht aufgelistet ist, verwende die Serveradresse mit seiner Remote-MCP-Option (Streamable HTTP). Wenn er nach einem Transport fragt, wähle HTTP. Wenn er kein OAuth kann, sende den `x-api-key`-Header.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Selbst-Hosting? Ersetze `https://agent4jobs.vercel.app` überall auf dieser Seite durch deine eigene Adresse, zum Beispiel
+  `https://resume.example.com/mcp`.
+</Note>
+
+## Es versuchen
+
+Bitte deinen Client um etwas wie:
+
+- „Liste meine Lebensläufe auf.“
+- „Ändere die Überschrift auf meinem Game-Developer-Lebenslauf zu Senior Game Developer.“
+- „Füge Unreal Engine 5 zu meinen Fähigkeiten mit der Stufe Experte hinzu.“
+- „Mache eine Kopie meines Game-Developer-Lebenslaufs für eine Technical-Designer-Rolle.“
+- „Prüfe meinen Lebenslauf und gib mir eine Punktzahl.“ (verwendet den `review_resume`-Prompt)
+
+Bevor er bearbeitet, liest der Client den Lebenslauf mit `read_resume` und ändert ihn dann mit `apply_resume_patch`. Jede Änderung, die er macht, erscheint im Verlauf des Lebenslaufs als **KI-Bearbeitung**, sodass du eine frühere Version wiederherstellen kannst. Siehe [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history).
+
+Für Bewerbungen siehe [Bewerbungen mit MCP verwalten](/de/guides/managing-applications-with-mcp).
+
+<Tip>
+  Installiere für geführte Workflows wie das Anpassen eines Lebenslaufs oder die Vorbereitung auf ein Vorstellungsgespräch die [Agenten-
+  Skills](/de/guides/using-agent-skills). Sie verwenden diese Tools, wenn der Server verbunden ist.
+</Tip>
+
+## Werkzeuge
+
+Der Server behält die ursprünglichen 43 Tool-Namen und fügt API-abgeleitete Tools für die übrigen Workflows hinzu. Jedes kündigt Eingabe-/Ausgabeschemata, strukturierte Ergebnisse und MCP-Anmerkungen an. Clients sollten diese Hinweise verwenden, um zu entscheiden, wann sie Bestätigung anfordern; der Server setzt Authentifizierung, Berechtigungen und Eigentum unabhängig durch. Verwende `tools/list` oder die Serverkarte für den aktuellen Katalog.
+
+### Lebensläufe
+
+| Tool                    | Was es tut                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_resumes`          | Listet deine Lebensläufe auf (ID, Name, Slug, Tags, öffentlicher und gesperrter Status, Daten). Filtere nach `tags`, sortiere nach `lastUpdatedAt`, `createdAt` oder `name`.                      |
+| `list_resume_tags`      | Listet jedes Tag auf, das über deine Lebensläufe verwendet wird.                                                                                                                          |
+| `read_resume`           | Gibt vollständige Daten zurück, mit ID, Name und `updatedAt` in `structuredContent`.                                                                                           |
+| `download_resume_pdf`   | Gibt einen signierten PDF-Download-Link zurück, der in 10 Minuten abläuft.                                                                                                     |
+| `create_resume`         | Erstellt einen Lebenslauf mit einem `name` und `slug`, leer oder mit Beispielinhalt (`withSampleData`).                                                                        |
+| `import_resume`         | Erstellt einen Lebenslauf aus einem vollständigen Lebenslauf-Datenobjekt, etwa einem JSON-Export.                                                                                            |
+| `duplicate_resume`      | Kopiert einen Lebenslauf unter einem neuen `name` und `slug`.                                                                                                                     |
+| `apply_resume_patch`    | Ändert Inhalt mit JSON Patch; liefere `expectedUpdatedAt` aus `read_resume`, um veraltete Bearbeitungen abzulehnen. Siehe [Die Patch-API verwenden](/de/guides/using-the-patch-api).      |
+| `update_resume`         | Ändert den Namen, Slug, Tags oder die öffentliche Einstellung und gibt die öffentliche Adresse zurück. Um ein Freigabepasswort zu setzen, öffnet `api_resume_set_password` den Lebenslauf im Editor. |
+| `delete_resume`         | Verschiebt einen Lebenslauf in den Papierkorb, wo er 30 Tage bleibt.                                                                                                               |
+| `lock_resume`           | Sperrt einen Lebenslauf, sodass er nicht bearbeitet oder gelöscht werden kann.                                                                                                                   |
+| `unlock_resume`         | Entsperrt einen Lebenslauf.                                                                                                                                                  |
+| `get_resume_statistics` | Gibt Ansichts- und Downloadzählungen zurück und wann der Lebenslauf zuletzt angesehen und heruntergeladen wurde.                                                                              |
+
+### Anschreiben
+
+| Tool                         | Was es tut                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `list_cover_letters`         | Listet deine Anschreiben auf. Filtere nach Name (`search`), `resumeId` oder `applicationId`.                                  |
+| `read_cover_letter`          | Gibt ein Schreiben zurück, einschließlich seiner `revision`.                                                                        |
+| `create_cover_letter`        | Erstellt ein Schreiben, optional verknüpft mit einem Lebenslauf (für seine Absenderdetails und sein Design) oder einer Bewerbung.               |
+| `update_cover_letter`        | Ändert den Text, Empfänger, die Vorlage, Sprache, Links oder unverknüpfte Absenderdetails eines Schreibens. Braucht `expectedRevision`. |
+| `refresh_cover_letter_style` | Kopiert das Design eines Lebenslaufs und, wenn verknüpft, seine Absenderdetails. Behält den Text und die Vorlage. Braucht `expectedRevision`.  |
+| `duplicate_cover_letter`     | Kopiert ein Schreiben.                                                                                                     |
+| `delete_cover_letter`        | Verschiebt ein Schreiben für 30 Tage in den Papierkorb. Braucht `expectedRevision`.                                                       |
+| `export_cover_letter`        | Gibt ein Schreiben als versioniertes Anschreiben-JSON zurück.                                                                     |
+| `import_cover_letter`        | Erstellt ein Schreiben aus Anschreiben-JSON, das von `export_cover_letter` erzeugt wurde.                                           |
+
+### Bewerbungen
+
+| Tool                                | Was es tut                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_applications`                 | Listet deine Bewerbungen mit Kontakten, Dokumenten und Zeitleiste auf. Filtere nach Phase (`status`), Phasen-ID (`laneId`) oder `tags`.                  |
+| `read_application`                  | Gibt eine Bewerbung vollständig zurück.                                                                                                           |
+| `list_application_tags`             | Listet jedes Tag auf, das über Bewerbungen verwendet wird.                                                                                                  |
+| `get_application_stats`             | Zählt Bewerbungen nach Phase und Quelle.                                                                                                   |
+| `create_application`                | Erstellt eine Bewerbung. `company` und `role` sind erforderlich.                                                                                 |
+| `update_application`                | Ändert Felder, verschiebt die Phase, bearbeitet Kontakte, Nachfassen und Tags oder verknüpft einen Lebenslauf und ein Schreiben. Listen, die du sendest, ersetzen die alten.    |
+| `add_application_note`              | Fügt eine Notiz zur Aktivitätszeitleiste hinzu.                                                                                                      |
+| `add_application_interview`         | Plant ein Vorstellungsgespräch (`screening`, `technical`, `behavioral`, `onsite` oder `other`).                                                      |
+| `update_application_interview`      | Plant ein Vorstellungsgespräch neu oder bearbeitet es.                                                                                                         |
+| `update_application_timeline_entry` | Ändert das Datum eines Phasen- oder Notizeneintrags oder den Text einer Notiz.                                                                               |
+| `delete_application_timeline_entry` | Löscht eine Notiz, ein Vorstellungsgespräch oder einen älteren Phaseneintrag.                                                                                      |
+| `delete_application`                | Verschiebt eine Bewerbung in den Papierkorb und behält ihre Zeitleiste und hochgeladenen PDFs.                                                                     |
+| `bulk_update_applications`          | Verschiebt mehrere Bewerbungen zu einer Phase oder fügt ihnen Tags hinzu.                                                                                |
+| `bulk_delete_applications`          | Verschiebt bis zu 200 Bewerbungen in den Papierkorb.                                                                                                     |
+| `import_applications`               | Erstellt bis zu 500 Bewerbungen aus geparsten Zeilen.                                                                                           |
+| `attach_application_document`       | Hängt ein PDF unter Verwendung begrenzten Inline-Base64 oder einer eigenen Speicherreferenz an (bis zu 10 MiB).                                                   |
+| `remove_application_document`       | Entfernt ein angehängtes PDF.                                                                                                                   |
+| `autofill_application_from_job`     | Liest eine eingefügte Stellenanzeige mit deinem KI-Anbieter und schlägt Unternehmen, Rolle, Ort und Gehalt vor.                                          |
+| `score_application_match`           | Bewertet den verknüpften Lebenslauf gegen die Stellenbeschreibung mit deinem KI-Anbieter.                                                                |
+| `tailor_resume_for_application`     | Macht eine unveränderte private Kopie des verknüpften Lebenslaufs und bittet den Assistenten um Anpassungsvorschläge, die du prüfst, bevor irgendetwas angewendet wird. |
+| `draft_application_message`         | Entwirft ein Anschreiben zur Prüfung (sein neues verknüpftes Schreiben beginnt leer) oder ein Personalvermittler-Nachfassen mit deinem KI-Anbieter.                 |
+
+Die letzten vier Tools senden Daten an den KI-Anbieter, den du in Agent4Jobs Resume eingerichtet hast, und brauchen einen getesteten Standardanbieter. Siehe [Einen KI-Anbieter verbinden](/de/guides/using-ai).
+
+### Zusätzliche API-Workflows
+
+Zusätzliche Tools verwenden `api_` gefolgt vom API-Router-Pfad in Snake Case. Eingaben kommen aus denselben validierten Verträgen wie die API. Vorhandene Tool-Namen bleiben verfügbar.
+
+Einzeln aufgelistet machen diese Tools den größten Teil der `tools/list` des Servers aus. Selbst gehostete Instanzen können `MCP_API_TOOLS="search"` setzen, um sie durch zwei Tools zu ersetzen: `api_search` findet Operationen nach Schlüsselwörtern und gibt ihre Eingabeschemata zurück, und `api_execute` führt eine nach Name mit validierten Argumenten aus. Jede Operation bleibt verfügbar. `MCP_API_TOOLS="none"` lässt sie vollständig weg; der Standard, `"all"`, listet jede auf.
+
+| Bereich                       | Beispiele                                                                                       | Abdeckung                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Lebenslaufverlauf und Freigabe | `api_resume_list_versions`, `api_resume_restore_version`, `api_resume_set_password`            | Versionen auflisten/lesen/erstellen/umbenennen/löschen/wiederherstellen; Passwortentfernung, Slug-Verfügbarkeit, öffentliche Lesevorgänge und tägliche Statistiken   |
+| Schreibverlauf und Entwürfe  | `api_cover_letters_get_version`, `api_cover_letters_draft`                                     | Alle Versionsaktionen; Entwurf, kürzere und persönliche Varianten; vorhandenes Aktualisierungs-Tool akzeptiert vollständige Designfelder             |
+| Dokumentbibliothek           | `api_documents_list`, `api_documents_copy_for_job`, `api_documents_purge_expired`              | Zählungen, Namen, Tags, Sperren, Bewerbungsverknüpfungen, Papierkorb, Wiederherstellung, dauerhafte Löschung und Bereinigung abgelaufenen Papierkorbs               |
+| Dateien und Exporte          | `api_rest_document_exports_resume`, `api_rest_document_exports_letter`, `api_rest_file_upload` | PDF-, DOCX-, ODT-, Markdown- und JSON-Exporte; Datei-Upload/Löschung und unterstützte Dateiimporte                                  |
+| Prüfungen und KI              | `api_rest_check_resume`, `api_rest_check_pdf`, `api_rest_match_resume`, `api_ai_improve`       | Deterministische Prüfungen und Abgleich; PDF/DOCX-Parsen, qualitative Prüfung, Zeilenumschreibungen, Stellensuche und Anzeigenextraktion |
+| Assistent                  | `api_agent_threads_start`, `api_agent_messages_send`, `api_agent_attachments_create`           | Threads, Nachrichten, Abbruch, fortsetzbare Antworten, Status vorgeschlagener Bearbeitungen und Anhänge                                  |
+| Konto und Instanz       | `api_auth_export_data`, `api_auth_delete_account`, `api_flags_get`                             | Kontoexport, Browser-Übergabe für Kontolöschung, aktivierte Auth-Anbieter und Plattformstatistiken                      |
+| Integrationen               | `api_ai_providers_list`, `api_web_access_status`                                               | Anbieterliste/Test/Löschung und Webverbindungsstatus/Test/Löschung; Anmeldedateneingabe verwendet Browser-Übergaben                   |
+| Bewerbungsphasen         | `api_applications_lanes_get`, `api_applications_lanes_create`, `api_applications_lanes_retire` | Phasen lesen, hinzufügen, umbenennen, umfärben, neu ordnen und entfernen; frühere unbeantwortete Bewerbungen bei einem Unternehmen auflisten                  |
+
+Lebenslauf- und Schreibexporte geben authentifizierte REST-URLs zurück. Lade mit deinen vorhandenen Anmeldedaten herunter oder öffne in deinem angemeldeten Browser. Lokalisierungswörter für Schreiben sind in der URL kodiert. Keine erzeugte Datei wird vom Export-Tool dauerhaft in den Speicher kopiert.
+
+Listen verwenden standardmäßig 20 Ergebnisse und akzeptieren `limit` (bis zu 100) und `offset`; fahre mit dem Blättern fort, bis keine weiteren Ergebnisse da sind. Array-Ergebnisse verwenden `{ items: [...] }` in `structuredContent`. Skalare Ergebnisse verwenden `{ result: ... }`. Daten verwenden ISO 8601. Lebenslaufbearbeitungen können optimistische Nebenläufigkeit mit `expectedUpdatedAt` verwenden; Schreibbearbeitungen erfordern `expectedRevision`. Lies nach einem Konflikt erneut, bevor du es erneut versuchst.
+
+Dokumentauflistung löscht nie abgelaufenen Papierkorb. Führe `api_documents_purge_expired` ausdrücklich aus, um Dokumente dauerhaft zu entfernen, die vor mehr als 30 Tagen in den Papierkorb verschoben wurden. Einzelne dauerhafte Löschung erfordert, das Dokument zuerst in den Papierkorb zu verschieben.
+
+Um in einem Aufruf auf mehrere Dokumente im Papierkorb zu wirken, verwende `api_documents_restore_many` oder `api_documents_purge_many` mit bis zu 5.000 Dokumenten. Beide überspringen Dokumente, die aktiv, bereits gelöscht oder im Besitz eines anderen Kontos sind. `api_documents_empty_trash` löscht jedes Dokument in deinem Papierkorb dauerhaft, nicht nur die, die du aufgelistet hast.
+
+### Dateilimits und Referenzen
+
+Das Streamable-HTTP-JSON-Anfragelimit beträgt 4 MiB. Inline-Base64 ist auf 3 MiB kodierten Texts begrenzt (ungefähr 2,25 MiB Dateibytes), was Platz für JSON-Metadaten lässt. Größere Dateien verwenden einen eigenen `storagePath`, der vom REST-Datei-Upload oder Assistenten-Anhang-Endpunkt zurückgegeben wird:
+
+```json
+{
+  "file": {
+    "name": "resume.pdf",
+    "contentType": "application/pdf",
+    "storagePath": "uploads/YOUR_USER_ID/pictures/FILE_ID.pdf"
+  }
+}
+```
+
+Der Server liest den Speicher direkt und verifiziert das Kontopräfix und die Pfadsegmente. Externe URLs und Dateien anderer Benutzer können nicht als Referenzen verwendet werden. Die API validiert weiterhin Dateityp und -größe jeder Operation: gewöhnliche Uploads/Importe und Bewerbungs-PDFs erlauben 10 MiB, PDF-Prüfung erlaubt 25.000.000 Bytes und Assistenten-Anhänge erlauben 25 MiB. Lade größere Assistenten-Anhänge über ihren REST-Endpunkt hoch, bevor du sie referenzierst. Kleine Bewerbungsanhänge verwenden `fileName`, `contentType` und entweder `dataBase64` oder `storagePath`.
+
+### Browser- und Streaming-Workflows
+
+`open_account_settings` öffnet Konto, Sicherheit, KI, Entwicklerintegrationen, API-Schlüssel, verbundene Anwendungen oder Präferenzen. Verwende das `page`-Argument, etwa `{"page":"api-keys"}`; `section` und andere unbekannte Felder werden abgelehnt. Ältere Seitennamen `profile` und `authentication` funktionieren weiterhin. Anbietereerstellung/-aktualisierung und Web-Anmeldedateneingabe geben ihre authentifizierte Einstellungsseite zurück. `api_resume_set_password` gibt den Editor-Link des Lebenslaufs zurück, wo du sein Freigabepasswort setzt, änderst oder entfernst, und `api_resume_verify_password` gibt den Link eines passwortgeschützten öffentlichen Lebenslaufs zurück, wo ein Besucher das Passwort eingibt. Kontolöschung, Passwortänderungen, Passkeys, Zwei-Faktor-Authentifizierung und Anbieter-Anmeldedaten erfordern Benutzerinteraktion in diesem Browser. Browserpräferenzen, lokales Rückgängig und Dokumentauswahl bleiben Browser-Workflows; dauerhafte Bearbeitungen und Verlauf sind über MCP verfügbar.
+
+MCP ist zustandslos und akzeptiert POST-Anfragen mit JSON-Antworten. GET/DELETE geben 405 zurück; es gibt kein eigenständiges SSE-Abonnement. Entwurf-/Nachrichten-Streams werden bis zu 500.000 Zeichen gesammelt; `truncated` identifiziert längere Antworten. Lies den Assistenten-Thread für persistierte Antworten. Um einen Lebenslauf auf Änderungen zu beobachten, frage `read_resume` ab und vergleiche `updatedAt`.
+
+Das installierte SDK verwendet seine unterstützte MCP-1.x-Protokollverhandlung, einschließlich `2025-11-25`. Protokollrevisionen darüber hinaus erfordern ein getrenntes SDK-/Kompatibilitäts-Upgrade; dieser Server beansprucht keine Unterstützung für ungetestete zukünftige Versionen.
+
+Browser-Anfragen müssen die konfigurierte Anwendungs-Origin verwenden; native Clients lassen Origin normalerweise weg. Antworten sind privat und unzwischengespeichert. Anfrage-/Benutzer-Ratenlimits ergänzen die eigenen Limits jeder API-Operation; signierte PDF-Downloads teilen das Renderer-Limit mit REST-Exporten.
+
+## Prompts
+
+Prompts sind fertige Anweisungen, von denen dein Client ausgehen kann. Jeder nimmt eine Lebenslauf-`id` und enthält diesen Lebenslauf und das Schema.
+
+| Prompt           | Was er tut                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `build_resume`   | Führt dich Abschnitt für Abschnitt durch das Erstellen eines Lebenslaufs.                                                  |
+| `improve_resume` | Schlägt konkrete Verbesserungen zu Formulierung, Wirkung und Struktur vor.                                         |
+| `review_resume`  | Gibt eine strukturierte Kritik mit einer Punktkarte und priorisierten Empfehlungen, ohne irgendetwas zu ändern. |
+
+## Ressourcen
+
+| URI                     | Inhalt                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resume://_meta/schema` | Das JSON Schema der Lebenslaufdaten, aufgelistet in `resources/list` und auch geliefert unter `/schema.json`. Clients verwenden es, um gültige Patches zu erstellen; Tool-Schemata zeigen darauf, statt es zu wiederholen, für Lebenslaufdaten und für das Design eines Anschreibens. Tool-Ergebnisse fassen auch Bewerbungs-Zeitleisteneinträge, Anzeigenquellen und den Kontoexport zusammen; ihre vollständigen Formen sind in `/api/openapi/spec.json`. |
+| `resume://{id}`         | Die vollständigen Daten eines Lebenslaufs als JSON. Dies ist eine Ressourcenvorlage (`resources/templates/list`); finde IDs mit `list_resumes`.                                                                                                                                                                                                                                                                  |
+
+Deine Instanz veröffentlicht auch eine Serverkarte unter `/.well-known/mcp/server-card.json`, die die Tools, Prompts und Ressourcen zusammenfasst, für Clients, die Server entdecken, ohne sich zu verbinden. Ein [Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/)-Katalog unter `/.well-known/ard.json` (auch geliefert unter dem älteren `/.well-known/ai-catalog.json`) zeigt Agentenregistern auf diese Karte.
+
+## Wie Authentifizierung funktioniert
+
+Dieser Abschnitt ist für Client-Entwickler und Selbst-Hostende.
+
+- Der Server prüft zuerst `x-api-key: YOUR_API_KEY`, dann den `Authorization: Bearer <token>`-Header.
+- Eine Anfrage mit keinem von beiden erhält `401` und einen `WWW-Authenticate: Bearer realm="<instance>/.well-known/oauth-protected-resource"`-Header. OAuth-Clients verwenden ihn, um den Autorisierungsserver zu entdecken.
+- Metadaten des Autorisierungsservers sind unter `/.well-known/oauth-authorization-server`. Der Autorisierungsserver unterstützt dynamische Client-Registrierung und PKCE mit `S256`.
+- Sende `resource=<instance origin>` bei Autorisierungs-, Token-Austausch- und Aktualisierungsanfragen. Die Metadaten der geschützten Root-Ressource liefern den Wert; `/mcp` wird auch akzeptiert. Autorisierung ohne `resource` wird vor der Anmeldung abgelehnt: Die registrierte `redirect_uri` des Clients erhält `error=invalid_target` mit `state` und `iss`, oder der Server antwortet `400 invalid_target`, wenn der Client oder die Weiterleitungsadresse nicht mit einer Registrierung übereinstimmt.
+- Dynamische Registrierung akzeptiert `https://`-Rückrufe auf öffentlichen Hosts, `http://`-Rückrufe auf `localhost`, `127.0.0.1` oder `[::1]` und App-Rückrufe auf einem benutzerdefinierten Schema mit Host und Pfad (`cursor://anysphere.cursor-mcp/oauth/callback`) oder der Reverse-Domain-Form (`com.example.app:/callback`). Eine Registrierung ohne `application_type`, die einen Loopback- oder benutzerdefinierten Schema-Rückruf auflistet, wird als `native` registriert. Skript-, Datei- und browserinterne Schemata, Anmeldedaten, Fragmente und `https://`-Hosts in privaten Netzwerken werden abgelehnt. Autorisierung erfordert den genau registrierten Rückruf; nur ein Loopback-Port darf abweichen.
+- Neue OAuth-Clients können `api:read`, `api:write` und `api:delete` anfordern. Der Zustimmungsbildschirm beschreibt diese Berechtigungen neben Identitäts-Scopes. Vorhandene nur-Identität-Gewährungen und Legacy-Schlüssel ohne Berechtigungsaussagen behalten kontoweiten Zugriff zur Kompatibilität.
+- Der Server prüft den Benutzer, Client und die Zustimmungsgewährung bei jeder authentifizierten Anfrage. Tokens mit `offline_access` überleben die Browsersitzung, die sie genehmigt hat; andere Tokens bleiben an ihre Anmeldesitzung gebunden. Deaktivierte Clients, gesperrte Konten und widerrufene Gewährungen können signierte Tokens nicht weiter verwenden. Nachweisgebundene DPoP-Tokens werden abgelehnt: Dieser Endpunkt unterstützt gewöhnliche Bearer-Zugriffstokens.
+- Das Widerrufen eines Aktualisierungstokens oder Abmelden in der App lässt bereits ausgegebene JWT-Zugriffstokens bis zu 1 Stunde gültig. Das Widerrufen der Zustimmung unter Verbundene Anwendungen blockiert sie sofort.
+- Trenne eine Verbindung unter Einstellungen → Entwickler → Verbundene Anwendungen. Prüfe ihre benannten Berechtigungen und das Verbindungsdatum, wähle **Trennen** und bestätige dann die benannte Anwendung. Eine Meldung bestätigt das Ergebnis. Dies kann nicht rückgängig gemacht werden; verbinde dich erneut aus der Anwendung, um es wieder zu erlauben. Auf Mobilgeräten listet **Einstellungen → KI & Entwickler → Verbundene Anwendungen** dieselben Verbindungen mit **Trennen** auf; die eigene Anmeldung der App ist als **(diese App)** markiert und meldet sich stattdessen aus **Einstellungen** ab. Das Trennen der Anwendungsgewährung macht vorhandene Zugriffs- und Aktualisierungstokens ungültig. Der Autorisierungsanbieter unterstützt das Widerrufen eines eigenständigen JWT unabhängig von seiner Gewährung nicht.
+
+<Frame caption="Das Bestätigen einer Trennung nennt die Anwendung und erklärt, wie man sich erneut verbindet">
+  <img
+    src="/images/guides/using-the-mcp-server/disconnect-app.png"
+    alt="Bestätigung Beispiel-Desktop-Assistent trennen, die erklärt, dass der Zugriff jetzt stoppt und erneutes Verbinden das Verbinden aus der App erfordert, mit Aktionen Abbrechen und Trennen"
+  />
+</Frame>
+
+## Fehlerbehebung
+
+| Problem                                                       | Was zu tun ist                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| „Nicht autorisiert“ und kein Anmeldefenster                          | Dein Client unterstützt kein MCP-OAuth. Verbinde dich mit einem API-Schlüssel.                                       |
+| Das Anmeldefenster sagt, die Anfrage ist ungültig oder abgelaufen | Beginne die Verbindung erneut von deinem Client.                                                          |
+| `401` mit einem API-Schlüssel                                         | Der Schlüssel ist falsch, widerrufen oder abgelaufen. Erstelle einen neuen in **Einstellungen** → **Entwickler**.               |
+| Ein Tool sagt, der Lebenslauf ist gesperrt                              | Entsperre ihn in der App oder bitte den Client, `unlock_resume` auszuführen.                                       |
+| Ein Tool sagt, eine ID wurde nicht gefunden                                | Bitte den Client, zuerst Lebensläufe, Schreiben oder Bewerbungen aufzulisten, um gültige IDs zu erhalten.                       |
+| Eine Bearbeitung von Daten bleibt nicht                                | Der Client hat den `period`- oder `date`-Text geändert. Bitte ihn, stattdessen das `dates`-Objekt zu schreiben.           |
+| Ein Tool lehnt eine große Datei ab                                   | Lade über den REST-Datei-/Anhang-Endpunkt hoch und übergib eine eigene Speicherreferenz.                 |
+| Eine selbst gehostete Verbindung, die vor einem Upgrade gemacht wurde, funktioniert nicht mehr | Entferne den Server aus deinem Client und füge ihn erneut hinzu, sodass er sich frisch registriert und du ihn erneut genehmigst. |
+
+## Verwandte Anleitungen
+
+- [Bewerbungen mit MCP verwalten](/de/guides/managing-applications-with-mcp): Prompts zum Verfolgen deiner Stellensuche aus einem KI-Client.
+- [Die Patch-API verwenden](/de/guides/using-the-patch-api): wie Lebenslaufbearbeitungen ausgedrückt werden.
+- [Die API verwenden](/de/guides/using-the-api): API-Schlüssel und die REST-API.
+- [Agenten-Skills verwenden](/de/guides/using-agent-skills): geführte Workflows, die diese Tools verwenden.
+- [WebMCP verwenden](/de/guides/using-webmcp): Tools für den KI-Agenten in deinem Browser, auf dem Dokument, das du geöffnet hast.

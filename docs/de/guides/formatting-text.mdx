@@ -1,0 +1,154 @@
+---
+title: "Text formatieren"
+description: "Formatiere Zusammenfassungen und Beschreibungen mit der Textleiste, Ausrichtungs- und Weitere-Formatierung-Menüs, Tastaturkürzeln, Links und optionalen KI-Vorschlägen."
+---
+
+Deine Zusammenfassung und jedes Beschreibungsfeld akzeptieren formatierten Text. Nutze ihn, um Erfolge überfliegbar zu machen: eine Aufzählungsliste unter jeder Stelle, eine fette Phrase, wo es wichtig ist, einen Link zu einem Projekt. Diese Seite deckt die Formatierungsleiste, Markdown-Kürzel, Links und die Schaltfläche **Verbessern** ab.
+
+## Die Formatierungsleiste
+
+Auf einem Computer sitzt die Leiste immer über dem Text einer Zusammenfassung oder Beschreibung, und das Klicken ihrer Schaltflächen bewegt deinen Cursor nicht. Auf einem Handy dockt sie über der Tastatur an, während du bearbeitest; siehe [Auf einem Handy](#auf-einem-handy).
+
+Auf einem Computer beginnt ein Beschreibungsfeld 200 Pixel hoch und wächst mit deinem Text. Um es höher zu machen, ziehe seine untere rechte Ecke.
+
+<Frame caption="Die aktuelle Formatierungsleiste unter Zusammenfassung">
+  <img
+    src="/images/guides/formatting-text/formatting-toolbar.webp"
+    alt="Fokussiertes Zusammenfassungsfeld mit Steuerelementen Fett, Kursiv, Unterstrichen, Link, Liste, Textausrichtung, Weitere Formatierung und Verbessern"
+  />
+</Frame>
+
+| Schaltfläche        | Was sie bewirkt                                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fett**            | Macht den ausgewählten Text fett.                                                                                                            |
+| **Kursiv**          | Macht den ausgewählten Text kursiv.                                                                                                          |
+| **Unterstrichen**   | Unterstreicht den ausgewählten Text.                                                                                                         |
+| **Link**            | Fügt einen Link zum ausgewählten Text hinzu, ändert oder entfernt ihn.                                                                       |
+| **Aufzählungsliste** | Verwandelt den aktuellen Absatz in eine Aufzählungsliste oder zurück in einen Absatz.                                                       |
+| **Nummerierte Liste** | Verwandelt den aktuellen Absatz in eine nummerierte Liste oder zurück in einen Absatz.                                                     |
+| **Textausrichtung** | Öffnet **Links ausrichten**, **Zentriert ausrichten**, **Rechts ausrichten** und **Blocksatz**.                                              |
+| **Weitere Formatierung** | Öffnet die unten aufgeführten zusätzlichen Steuerelemente, einschließlich **Formatierung löschen**.                                     |
+| **Verbessern**      | Schlägt eine bessere Version der Zeile vor, in der dein Cursor ist. Braucht einen KI-Anbieter. Siehe [Eine Zeile mit KI verbessern](#eine-zeile-mit-ki-verbessern). |
+
+Eine Schaltfläche ist hervorgehoben, wenn ihre Formatierung dort gilt, wo dein Cursor ist. Unter dem Text zeigt eine Fußzeile einen Hinweis für das Feld und wie viele Zeichen es enthält.
+
+### Weitere Formatierung
+
+| Steuerelement           | Was es bewirkt                                                          |
+| ----------------------- | ----------------------------------------------------------------------- |
+| **Durchgestrichen**     | Zieht eine Linie durch ausgewählten Text.                               |
+| **Code**                | Gibt ausgewähltem Text einen Inline-Code-Stil.                          |
+| **Hervorheben**         | Fügt eine Hervorhebung hinter ausgewähltem Text hinzu oder entfernt sie. |
+| **Textfarbe**           | Wählt eine Textfarbe; **Standard** kehrt zur Farbe der Vorlage zurück.  |
+| **Textstil**            | Wählt **Absatz**, **Überschrift 1**, **Überschrift 2** oder **Überschrift 3**. |
+| **Einrücken**, **Ausrücken** | Erhöht oder verringert die Absatzeinrückung.                       |
+| **Horizontale Linie**   | Fügt ein Trennzeichen ein.                                              |
+| **Formatierung löschen** | Entfernt Textmarken, Listen und Ausrichtung von der Auswahl.           |
+
+<Frame caption="Weitere Formatierung enthält zusätzliche Steuerelemente und Formatierung löschen">
+  <img
+    src="/images/guides/formatting-text/more-formatting.webp"
+    alt="Menü Weitere Formatierung mit Durchgestrichen, Code, Hervorheben, Textfarbe, Textstil, Einrücken, Ausrücken, Horizontale Linie und Formatierung löschen"
+  />
+</Frame>
+
+### Tastatur- und Markdown-Kürzel
+
+Die Website-Leiste ist ein Tab-Stopp. Nutze die Pfeiltasten, um dich zwischen ihren Steuerelementen zu bewegen, dann Enter oder Leertaste, um Formatierung auf die Auswahl anzuwenden. Die Ausrichtungs- und Formatierungsmenüs behalten diese Auswahl, wenn sie öffnen. Tab verlässt die Leiste.
+
+Du kannst ohne die Leiste formatieren:
+
+| Tippe oder drücke                                        | Ergebnis               |
+| -------------------------------------------------------- | ---------------------- |
+| <kbd>⌘</kbd> <kbd>B</kbd> (<kbd>Strg</kbd> <kbd>B</kbd>) | Fett                   |
+| <kbd>⌘</kbd> <kbd>I</kbd> (<kbd>Strg</kbd> <kbd>I</kbd>) | Kursiv                 |
+| <kbd>⌘</kbd> <kbd>U</kbd> (<kbd>Strg</kbd> <kbd>U</kbd>) | Unterstrichen          |
+| `- ` oder `* ` am Anfang einer Zeile                     | Beginnt eine Aufzählungsliste |
+| `1. ` am Anfang einer Zeile                              | Beginnt eine nummerierte Liste |
+| `**text**`                                               | Macht „text“ fett      |
+| `*text*`                                                 | Macht „text“ kursiv    |
+
+Drücke <kbd>Enter</kbd> für einen neuen Aufzählungspunkt und <kbd>Enter</kbd> zweimal, um die Liste zu beenden.
+
+Innerhalb eines Textfelds macht <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Strg</kbd> <kbd>Z</kbd>) dein Tippen in diesem Feld rückgängig. Klicke außerhalb des Felds oder drücke Escape, um Änderungen über den ganzen Lebenslauf rückgängig zu machen.
+
+## Einen Link hinzufügen
+
+<Steps>
+  <Step title="Den Text auswählen">Markiere die Wörter, die du verlinken möchtest, zum Beispiel einen Projektnamen.</Step>
+  <Step title="Link auswählen">Der Dialog **Linkadresse** öffnet sich mit ausgefülltem `https://`.</Step>
+  <Step title="Die Adresse eingeben und bestätigen">
+    Gib die vollständige Webadresse ein oder füge sie ein und wähle dann **Bestätigen**. Der Text wird ein Link auf der Seite und im PDF.
+  </Step>
+</Steps>
+
+<Frame caption="Eine Linkadresse eingeben oder entfernen">
+  <img
+    src="/images/guides/formatting-text/link-address-dialog.webp"
+    alt="Linkadressen-Dialog mit einem https://-Feld, Lass es leer, um den Link zu entfernen, Abbrechen und Bestätigen"
+  />
+</Frame>
+
+Um einen Link zu ändern, setze deinen Cursor hinein und wähle **Link** erneut. Um ihn zu entfernen, lösche die Adresse (oder lass nur `https://`) und wähle **Bestätigen**.
+
+Links öffnen sich nicht, wenn du sie im Editor anklickst, sodass du in verlinkten Text klicken kannst, um ihn zu bearbeiten.
+
+## Formatierung lesbar halten
+
+Nutze Überschriften, Farben und Hervorhebungen sparsam. Klare Abschnittsnamen, links ausgerichtete Absätze und kurze Aufzählungspunkte machen einen Lebenslauf leichter zu überfliegen. Prüfe Kontrast und überprüfe den [Prüfen-Modus](/de/guides/checking-your-resume), bevor du dich bewirbst; dekorative Formatierung garantiert nicht, dass ein Bewerbermanagementsystem das Dokument korrekt lesen wird.
+
+Um unerwünschte Formatierung zu entfernen, wähle den Text und wähle **Weitere Formatierung → Formatierung löschen**.
+
+Wenn eine importierte Tabelle nicht sicher bearbeitet werden kann, behält der Editor ihre Formatierung und zeigt „Ursprüngliche Tabellenformatierung wird behalten. Dieser Inhalt ist schreibgeschützt, weil er nicht sicher bearbeitet werden kann.“ Du kannst sie noch auf der Seite sehen, aber du kannst sie im Textfeld nicht bearbeiten.
+
+## Eine Zeile mit KI verbessern
+
+**Verbessern** schreibt eine Zeile auf einmal um: einen einzelnen Absatz deiner Zusammenfassung oder einen einzelnen Aufzählungspunkt.
+
+<Steps>
+  <Step title="Deinen Cursor in die Zeile setzen">
+    Klicke irgendwo in die Zeile, die du verbessern möchtest. **Verbessern** ist nicht verfügbar, bis der Cursor in einer Zeile mit Text ist.
+  </Step>
+  <Step title="Verbessern auswählen und eine Änderung wählen">
+    Wähle **Stärkeres Verb**, **Ein Ergebnis hinzufügen** oder **Kürzer machen** oder wähle **Um etwas anderes bitten…**, beschreibe,
+    was sich ändern soll, und wähle **Bitten**. **Ein Ergebnis hinzufügen** fragt zuerst, was sich wegen dieser Zeile geändert hat: eine Zahl, eine
+    gesparte Zeit, wer es verwendet hat. Gib es ein und wähle **Hinzufügen** oder wähle **Ich habe noch keines**, um die Wortwahl
+    ohne ein Ergebnis straffen zu lassen. Ergebnisse aus anderen Zeilen im Feld werden nie auf diese verschoben.
+  </Step>
+  <Step title="Das Ziel genehmigen">
+    Prüfe den genannten Anbieter, das Modell und die geteilten Daten und wähle dann **Diese Operation erlauben**. **Nicht teilen** bricht die
+    Anfrage ab und lässt dein Schreiben unverändert.
+  </Step>
+  <Step title="Den Vorschlag prüfen">
+    Wähle **Ersetzen**, um ihn zu verwenden, **Meines behalten**, um deine Zeile zu lassen, wie sie war, oder **Ein anderes versuchen** für einen anderen
+    Vorschlag. Wenn der Vorschlag Fakten hinzufügt, bittet er dich zu prüfen, dass sie genau sind. Wenn die Anfrage fehlschlägt, sagt das Panel
+    warum, und **Erneut versuchen** sendet dieselbe Anfrage erneut.
+  </Step>
+</Steps>
+
+Die Anfrage sendet diese Zeile, das gesamte aktuelle Feld und alle Umschreib-Anweisungen an den genehmigten KI-Anbieter. In Notizen schließt das das gesamte Notizen-Feld ein. Nur diese eine Zeile ändert sich, und nur, wenn du **Ersetzen** wählst. Wenn du die Zeile bearbeitest, während der Vorschlag lädt, wird er nicht angewendet.
+
+Verbessern braucht einen getesteten, aktivierten KI-Anbieter. Auf der Website lässt dich **KI einrichten** im Verbessern-Panel einen verbinden, ohne das Feld zu verlassen. Formatierung und manuelles Bearbeiten funktionieren ohne KI. Siehe [Einen KI-Anbieter verbinden](/de/guides/using-ai).
+
+## Auf einem Handy
+
+In einem Handy-Browser auf Bildschirmen schmaler als 768 Pixel, wie Handys und kleinen aufrecht gehaltenen Tablets, dockt die Leiste am unteren Bildschirmrand an, direkt über der Tastatur, mit größeren Schaltflächen. Wische die Formatierungsschaltflächen seitwärts, um jede Aktion zu erreichen. **Fertig** bleibt rechts sichtbar; wähle es, um die Tastatur zu schließen, oder tippe außerhalb des Textfelds.
+
+<Frame caption="Formatierungs-Steuerelemente docken an, während du in einem Handy-Browser bearbeitest">
+  <img
+    src="/images/guides/formatting-text/phone-formatting-toolbar.webp"
+    alt="Beschreibungsfeld im Handy-Browser mit unten angedockten Formatierungs-Steuerelementen und Fertig daneben"
+  />
+</Frame>
+
+Siehe [Auf einem Handy oder Tablet bearbeiten](/de/guides/editing-on-mobile) für den Rest des mobilen Editors.
+
+### In den iOS- und Android-Apps
+
+Die native Leiste dockt auch über der Tastatur an. Wische, um **Fett**, **Kursiv**, die zwei Listen-Steuerelemente, **Link** und **Textstil** zu erreichen. **Textstil** enthält **Unterstrichen**, **Durchgestrichen**, **Absatz** und **Überschrift 1–3**. **Ausgewählte Zeile verbessern** und **Fertig** bleiben neben den scrollenden Steuerelementen. Ausrichtung, Textfarbe, Hervorheben, Code, Einrückung, horizontale Linien und Formatierung löschen sind keine nativen Leisten-Aktionen; nutze die Website für diese Steuerelemente. Bestehende Formatierung wird behalten, bis du sie bearbeitest.
+
+## Verwandte Anleitungen
+
+- [Deine Details ausfüllen](/de/guides/filling-in-your-details): die Zusammenfassung und deine Kontaktdetails.
+- [Einträge bearbeiten](/de/guides/editing-entries): Beschreibungen für Stellen, Projekte und andere Einträge.
+- [Den Assistenten verwenden](/de/guides/using-the-assistant): größere Umschreibungen und Fragen zu deinem ganzen Lebenslauf.

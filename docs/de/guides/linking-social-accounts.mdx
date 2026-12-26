@@ -1,0 +1,56 @@
+---
+title: "Soziale Konten verknüpfen"
+description: "Verbinden Sie Google, GitHub oder LinkedIn mit Ihrem Agent4Jobs-Resume-Konto, damit Sie sich damit anmelden können, und trennen Sie einen Anbieter, den Sie nicht mehr verwenden."
+---
+
+Durch das Verknüpfen eines sozialen Kontos können Sie sich mit einem Klick anmelden, statt ein Passwort zu tippen. Sie können mehrere Anbieter mit demselben Konto verknüpfen und sie jederzeit trennen.
+
+Wählen Sie in der nativen App **Einstellungen → Konto → Verknüpfte Konten**, um den Abschnitt im authentifizierten In-App-Browser zu öffnen. [Verwenden Sie dasselbe Konto wie die App](/de/guides/updating-your-profile#anmeldesicherheit-in-der-nativen-app-verwalten).
+
+## Bevor Sie beginnen
+
+Die soziale Anmeldung funktioniert nur, wenn die Website sie eingerichtet hat. Auf [agent4jobs.vercel.app](https://agent4jobs.vercel.app) erscheinen die verfügbaren Anbieter in **Einstellungen → Konto**. Bei einer selbst gehosteten Kopie sehen Sie möglicherweise keine, einige oder einen Anbieter, der nach dem Anmeldedienst Ihrer Organisation benannt ist. Wenn ein Anbieter nicht aufgeführt ist, ist er auf dieser Website nicht verfügbar.
+
+## Einen Anbieter verbinden
+
+<Steps>
+  <Step title="Anmeldung und Sicherheit öffnen">
+    Wählen Sie Ihren Namen unten in der Seitenleiste, um **Einstellungen** zu öffnen. Scrollen Sie auf der Seite **Konto** zu **Anmeldung und Sicherheit**.
+  </Step>
+
+<Step title="Verbinden auswählen">
+  Jeder verfügbare Anbieter hat eine eigene Zeile, etwa **Google**, **GitHub** oder **LinkedIn**. Wählen Sie **Verbinden** neben
+  dem gewünschten aus.
+</Step>
+
+  <Step title="Die Anfrage genehmigen">
+    Melden Sie sich beim Anbieter an, falls gefragt, und erlauben Sie den Zugriff. Sie kehren zu **Einstellungen → Konto** zurück, und in der Zeile steht nun **Verbunden**.
+  </Step>
+</Steps>
+
+<Frame caption="Die Anmeldesteuerelemente hängen von den Methoden ab, die Ihre Instanz konfiguriert hat">
+  <img
+    src="/images/guides/linking-social-accounts/sign-in-and-security-providers.webp"
+    alt="Kontoeinstellungen mit Steuerelementen für Passwort, zweistufige Verifizierung und Passkeys; keine Zeilen für soziale Anbieter sind sichtbar"
+  />
+</Frame>
+
+Von nun an wählen Sie die Schaltfläche dieses Anbieters auf der Anmeldeseite, um hineinzukommen.
+
+<Tip>
+  Wenn Sie sich mit Google, GitHub oder LinkedIn mit derselben E-Mail-Adresse anmelden wie bei Ihrem bestehenden Konto, verknüpft Agent4Jobs Resume
+  den Anbieter mit diesem Konto, wenn die E-Mail sowohl in Agent4Jobs Resume als auch beim Anbieter verifiziert ist. Andernfalls
+  melden Sie sich bei Ihrem bestehenden Konto an und wählen Sie **Verbinden** in den Einstellungen, oder verifizieren Sie die E-Mail, bevor Sie es erneut versuchen.
+</Tip>
+
+## Einen Anbieter trennen
+
+Wählen Sie in **Anmeldung und Sicherheit** **Trennen** neben einem verbundenen Anbieter. Sie können sich damit nicht mehr anmelden, aber Ihr Konto und Ihre Dokumente bleiben, wie sie sind.
+
+Sie können Ihre letzte Anmeldemethode nicht trennen. Wenn Sie sich mit einem sozialen Konto registriert haben und nur einen Anbieter haben, [legen Sie ein Passwort fest](/de/guides/updating-your-profile#dein-passwort-ändern) oder verbinden Sie zuerst einen anderen Anbieter. Ein Passkey zählt hier nicht.
+
+## Verwandte Anleitungen
+
+- [Anmelden](/de/guides/signing-in): Alle Wege in Ihr Konto.
+- [Passkeys einrichten](/de/guides/setting-up-passkeys): Melden Sie sich mit Fingerabdruck, Gesicht oder Geräte-PIN an.
+- [Single Sign-on für Self-Hoster](/de/self-hosting/sso): Wie der Website-Betreiber Anbieter einschaltet.

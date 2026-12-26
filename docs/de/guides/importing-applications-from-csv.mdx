@@ -1,0 +1,163 @@
+---
+title: "Bewerbungen aus CSV importieren"
+description: "Verschiebe Bewerbungen aus einer Tabelle mit CSV-Import in Agent4Jobs Resume, prüfe, wie Spalten abgeglichen werden, und exportiere deine Bewerbungen zurück nach CSV."
+---
+
+Importiere CSV-Dateien in der Web- oder nativen Handy-App. Um deine Bewerbungsliste nach CSV zu exportieren, nutze die Web-App.
+
+Wenn du deine Stellensuche in einer Tabelle verfolgt hast, kannst du sie auf einmal in **Bewerbungen** bringen. Speichere das Blatt als CSV, füge es ein oder lade es hoch, prüfe, wie die Spalten abgeglichen wurden, und importiere. Du kannst deine Bewerbungen auch jederzeit nach CSV exportieren.
+
+## Bewerbungen importieren
+
+<Steps>
+  <Step title="Import aus CSV öffnen">
+    Wähle unter **Bewerbungen** den Punkt **Mehr** neben **Stelle speichern** und dann **CSV importieren…**. Wenn du noch keine Bewerbungen hast,
+    wähle **Aus CSV importieren** auf der leeren Seite. Wähle in der nativen App **Aus CSV importieren** (das Datei-Upload-Symbol)
+    in der Bewerbungen-Überschrift; es ist in Liste, Board, Kalender und Einblicke verfügbar.
+  </Step>
+  <Step title="Deine Zeilen hinzufügen">
+    Wähle **.csv hochladen**, um eine Datei zu wählen, oder füge Zeilen in **CSV-Daten** ein. Die erste Zeile muss die Spaltenüberschriften sein.
+    Wähle **Beispiel verwenden**, um ein Beispiel zu sehen.
+  </Step>
+  <Step title="Die Spaltenübereinstimmungen prüfen">
+    Unter **Spalten** zeigt jede Überschrift aus deiner Datei auf das Feld, in das sie geht. Agent4Jobs Resume gleicht gebräuchliche
+    Überschriften automatisch ab. Ändere jede Übereinstimmung mit ihrem Menü oder wähle **Auslassen**, um eine Spalte zu überspringen. Sobald Zeilen
+    geladen sind, erscheinen Spaltenübereinstimmungen und die Importzusammenfassung vor dem kompakten **CSV-Daten**-Editor in beiden Apps.
+  </Step>
+  <Step title="Die Zusammenfassung prüfen">
+    Die Zusammenfassung sagt, wie viele Bewerbungen bereit zum Importieren sind und wie viele Zeilen oder Kontakte übersprungen werden. Ungültige
+    Werte für Phase, Bewerbungsdatum, Phasendatum oder Anzeigenquelle werden nach Zeile aufgeführt; korrigiere sie oder wähle Auslassen für
+    diese Spalte, bevor du importierst.
+  </Step>
+  <Step title="Importieren">Wähle **_n_ Bewerbungen importieren**. Sie werden sofort zu deinen Bewerbungen hinzugefügt.</Step>
+</Steps>
+
+<Frame caption="Die Spaltenzuordnung vor dem Importieren prüfen">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-review.png"
+    alt="CSV-Prüfung mit Übereinstimmungen für Unternehmen, Stelle, Phase, Spur und Spur-Kategorie über dem CSV-Daten-Editor"
+  />
+</Frame>
+
+<Frame caption="Die Bereit-Zusammenfassung vor dem Importieren prüfen">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-ready.png"
+    alt="CSV-Prüfung mit zwei fiktiven Bewerbungen, bereit zum Importieren, und Wahlen für die Phasen Pairing session und Portfolio review"
+  />
+</Frame>
+
+<Frame caption="CSV-Warnungen vor dem Importieren korrigieren">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-validation.png"
+    alt="CSV-Prüfungswarnung für eine fiktive Zeile mit einer nicht unterstützten Phase und einem ungültigen Phasendatum"
+  />
+</Frame>
+
+## Deine Tabelle vorbereiten
+
+Jede Zeile wird eine Bewerbung. Nur **Unternehmen** und **Stelle** sind erforderlich; Zeilen, denen eines fehlt, werden übersprungen. Wähle **Sie herunterladen** in der Zusammenfassung, um die übersprungenen Zeilen als CSV-Datei zu erhalten, korrigiere sie und importiere sie erneut.
+
+Dies sind die Felder, denen du Spalten zuordnen kannst, mit den Überschriften, die automatisch übereinstimmen (Großbuchstaben und zusätzliche Leerzeichen sind egal):
+
+| Feld                                                                                        | Automatisch übereinstimmende Überschriften                             | Notizen                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unternehmen**                                                                             | Company, Employer, Organization                                        | Erforderlich.                                                                                                                                                                                                                                                                                                                                                 |
+| **Stelle**                                                                                  | Role, Title, Position, Job Title                                       | Erforderlich.                                                                                                                                                                                                                                                                                                                                                 |
+| **Phase**                                                                                   | Stage, Status                                                          | Eine von `saved`, `applied`, `screening`, `interview`, `offer` oder `closed`. Namen anderer Tracker werden auch gelesen: Wishlist als Gespeichert, Phone Screen als Screening, Interviewing als Interview; Rejected, Ghosted und Withdrawn als Geschlossen mit diesem Ergebnis. Andere nicht leere Werte blockieren den Import, bis sie korrigiert oder ausgelassen werden. Zeilen ohne Phase importieren als **Gespeichert**. |
+| **Ergebnis**                                                                                | Closed Reason                                                          | Für eine geschlossene Bewerbung: `accepted`, `not-selected`, `withdrew`, `accepted-other` oder `no-response`. Für andere Phasen ignoriert.                                                                                                                                                                                                                   |
+| **Bewerbungsdatum**                                                                         | Applied Date, Application Date, Date Applied, Applied On               | Das Datum, an dem du die Bewerbung gesendet hast: `YYYY-MM-DD`, `10/15/2026`, `15/10/2026` oder `15.10.2026` (die Schrägstrich-Daten einer Spalte sind Tag-zuerst, wenn eines von ihnen nur so sein kann). Getrennt von ihrem aktuellen Phasendatum behalten. Ungültige Daten blockieren den Import. |
+| **Phasendatum**                                                                             | Stage Date, Stage Entered At                                           | Das Datum, an dem die Bewerbung ihre aktuelle Phase betrat, in denselben Formaten. Es kann nicht vor dem Bewerbungsdatum liegen. Leer bedeutet unbekannt; für Beworben datiert ein geliefertes Bewerbungsdatum auch diese Phase. Unbekannte Daten starten keine Warteuhr oder Keine-Antwort-Erinnerung. |
+| **Ort**                                                                                     | Location                                                               |                                                                                                                                                                                                                                                                                                                                                               |
+| **Gehalt**                                                                                  | Salary, Salary Range, Compensation                                     |                                                                                                                                                                                                                                                                                                                                                               |
+| **Quelle**                                                                                  | Source                                                                 | Zeigt sich im Quellen-Diagramm der Einblicke.                                                                                                                                                                                                                                                                                                                 |
+| **Link**                                                                                    | URL, Link, Job URL, Job Posting                                        | Die Adresse der Stellenanzeige.                                                                                                                                                                                                                                                                                                                               |
+| **Notizen**                                                                                 | Notes, Note                                                            |                                                                                                                                                                                                                                                                                                                                                               |
+| **Tags**                                                                                    | Tags                                                                   | Trenne Tags mit Kommas, Semikolons oder vertikalen Strichen, wie `remote;unity`.                                                                                                                                                                                                                                                                              |
+| **Kontaktname**, **Kontaktstelle**, **Kontaktbeschriftung**, **Kontakt-E-Mail**, **Kontakttelefon** | Contact Name, Contact Role, Contact Type, Contact Email, Contact Phone | Ein Kontakt pro Zeile.                                                                                                                                                                                                                                                                                                                                        |
+| **Archiviert (schließt sie)**                                                               | Archived                                                               | Für Dateien, die aus älteren Versionen exportiert wurden: `true` importiert die Bewerbung als geschlossen.                                                                                                                                                                                                                                                    |
+
+Ein Kontakt braucht einen Namen, und seine E-Mail muss eine gültige Adresse sein. Wenn nicht, zählt die Zusammenfassung ihn als übersprungen und die Bewerbung importiert ohne ihn.
+
+Hier ist ein kleines Beispiel:
+
+```csv
+Company,Role,Stage,Application Date,Stage Date,Location,Source,Tags,Contact Name,Contact Email
+Orchard Lane Games,Gameplay Programmer,applied,2026-09-02,2026-09-02,Remote,LinkedIn,remote;unity,Nadia Brooks,nadia@orchardlane.example
+Silverpine Interactive,AI Programmer,screening,2026-08-24,2026-08-28,Stockholm,Referral,ai,,
+```
+
+Eine importierte Phase ohne Datum erscheint als **Importiert · _Phase_** und **Nicht aufgezeichnet** in Aktivität im Web und auf dem Handy. Ein bekanntes Bewerbungsdatum bleibt im Verlauf als **Beworben**. Bearbeite den importierten Eintrag, wenn du sein tatsächliches Datum kennst; Einblicke verwendet dann dieses Datum für Antwort-Timing.
+
+<Frame caption="Das Einreichungsdatum wird behalten, während das Angebotsdatum unbekannt bleibt">
+  <img
+    src="/images/guides/career/imported-unknown-stage-date.png"
+    alt="Aktivität für eine fiktive Bewerbung, die Importiert · Angebot mit Nicht aufgezeichnet und Verschoben zu Beworben am 30. Sep zeigt"
+  />
+</Frame>
+
+## Große Dateien importieren
+
+Bis zu 500 Bewerbungen importieren auf einmal. Wenn deine Datei mehr hat, sagt die Zusammenfassung, wie viele ausgelassen wurden. Teile die Datei und importiere den Rest getrennt.
+
+<Tip>
+  Nutze nach dem Importieren die Checkboxen der Listenansicht, um viele Bewerbungen auf einmal zu taggen, zu verschieben oder zu schließen. Siehe [Bewerbungen verfolgen](/de/guides/tracking-job-applications#mehrere-bewerbungen-auf-einmal-bearbeiten).
+</Tip>
+
+## Bewerbungen nach CSV exportieren
+
+Öffne die Web-App für diese Export-Steuerelemente.
+
+<Steps>
+  <Step title="Export nach CSV öffnen">Wähle **Mehr** und dann **CSV exportieren…**.</Step>
+  <Step title="Wählen, was zu exportieren ist">
+    Wähle unter **Zu exportierende Bewerbungen** den Punkt **Aktuelle Filter**, um Bewerbungen zu exportieren, die zu deiner Suche und deiner Einstellung **Geschlossene zeigen**
+    passen. Geschlossene Bewerbungen sind nur enthalten, wenn **Geschlossene Bewerbungen zeigen** eingeschaltet ist. Wähle **Alle
+    Bewerbungen (einschließlich geschlossener)**, um jede Bewerbung unabhängig von diesen Einstellungen einzuschließen.
+  </Step>
+  <Step title="Nach Datum begrenzen, wenn du möchtest">
+    Stelle **Bewerbungsdatum von** und **Bewerbungsdatum bis** ein, um nur Bewerbungen aus diesem Zeitraum zu exportieren. Lass sie
+    leer, um jedes Datum einzuschließen. Bewerbungen mit unbekannten Einreichungsdaten sind nur enthalten, wenn beide Datumsgrenzen
+    leer sind.
+  </Step>
+  <Step title="Herunterladen">Prüfe die Zahl der zu exportierenden Bewerbungen und wähle dann **CSV herunterladen**.</Step>
+</Steps>
+
+<Frame caption="Wählen, welche Bewerbungszeilen zu exportieren sind">
+  <img
+    src="/images/guides/importing-applications-from-csv/export-applications-sheet.webp"
+    alt="Dialog Bewerbungen exportieren mit Filter- und Datumsbereich-Optionen und einer Exportaktion"
+  />
+</Frame>
+
+Die Datei heißt `applications-YYYY-MM-DD.csv` und öffnet sich in jeder Tabellen-App. Sie hat diese Spalten: Company, Role, Stage, Lane, Lane Category, Lane Closed Reason, Stage Date, Application Date, Location, Salary, Source, URL, Job Description, Posting Source, Tags, Contacts, Notes, Closed Reason, Stage History, Timeline, Created At und Updated At.
+
+Unbekannte Werte für **Phasendatum** und **Bewerbungsdatum** bleiben in Exporten leer; der Phasenverlauf beschriftet unbekannte Daten als **Datum nicht aufgezeichnet**.
+
+**Stellenbeschreibung** enthält den gespeicherten Anzeigentext. **Anzeigenquelle** enthält ihre Quellen-Metadaten als JSON, wie wie und wann sie abgerufen wurde und ob sie gekürzt wurde, wenn verfügbar. Der Export enthält auch deine Kontakte, Notizen und Zeitlinie, also behandle die heruntergeladene Datei als private Bewerbungsdaten und prüfe sie, bevor du sie teilst.
+
+**Phase** ist immer eine der Standardphasen, sodass andere Tabellen und ältere Versionen sie lesen können. **Spur** ist der Name deiner eigenen Phase, **Spur-Kategorie**, als was sie zählt, und **Spur-Schließgrund** ihr voreingestelltes Ergebnis, falls vorhanden.
+
+Du kannst eine exportierte Datei erneut importieren; die meisten Spalten stimmen automatisch überein. Wenn eine Datei Phasen nennt (eine **Lane**-Spalte), fragt die **Phasen**-Liste, wohin jede geht: eine deiner Phasen, die gleich zählt, oder **„_Name_“ als neue Phase hinzufügen**. Übereinstimmende Namen werden vorgeschlagen, aber nichts importiert, bis jede Phase eine Wahl hat, sodass keine Bewerbung still in der falschen Phase landet. Eine Phase, die dem **Stage**-Wert der Zeile widerspricht, wird als ungültig aufgeführt. Auf einem Server ohne benutzerdefinierte Phasen werden die Namen nicht behalten und Zeilen importieren mit ihrer Standardphase. Um alles in deinem Konto herunterzuladen, einschließlich Dokumenten, siehe [Deine Daten exportieren](/de/guides/exporting-your-data).
+
+## Fehlerbehebung
+
+<AccordionGroup>
+  <Accordion title="Manche Zeilen wurden übersprungen">
+    Jede Zeile braucht ein Unternehmen und eine Stelle. Prüfe, dass diese Spalten unter **Spalten** abgeglichen sind, und fülle dann die
+    fehlenden Werte aus. **Sie herunterladen** gibt dir die übersprungenen Zeilen.
+  </Accordion>
+  <Accordion title="Eine Spalte wurde nicht erkannt">
+    Wähle das richtige Feld aus dem Menü der Spalte unter **Spalten** oder benenne die Überschrift in deiner Datei in eine aus der
+    Tabelle oben um.
+  </Accordion>
+  <Accordion title="Eine Phase oder ein Datum importierte nicht">
+    Nutze einen der oben aufgeführten Phasenwerte und ein Datum in einem der Formate oben, wie `2026-09-02`. Der Fehler
+    nennt die zu korrigierende Zeile. Du kannst **Auslassen** für eine Spalte wählen, wenn du absichtlich stattdessen ihren Standard möchtest.
+  </Accordion>
+  <Accordion title="Tags teilten sich nicht korrekt">
+    Trenne Tags mit Kommas, Semikolons oder vertikalen Strichen. Wenn du Kommas verwendest, setze die ganze Zelle in doppelte Anführungszeichen, wie
+    `"remote,unity"`, sodass die Kommas nicht als neue Spalten gelesen werden.
+  </Accordion>
+</AccordionGroup>
+
+MCP-Clients können Bewerbungen auch importieren. Siehe [Bewerbungen mit MCP verwalten](/de/guides/managing-applications-with-mcp).

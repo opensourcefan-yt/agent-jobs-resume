@@ -1,0 +1,80 @@
+---
+title: "Deine Daten exportieren"
+description: "Lade deine Kontodatensätze, den Dokumentverlauf und referenzierte hochgeladene Dateien in einem Zip-Archiv herunter, mit einem Manifest, das alle ausgelassenen Dateien auflistet."
+---
+
+**Alles exportieren** lädt deine Dokumente, Bewerbungen und Karriere-Daten in einer Zip-Datei herunter, einschließlich Versionsverlauf und referenzierter hochgeladener Dateien. Prüfe das Dateimanifest auf Auslassungen. Nutze das Archiv als Sicherung, um eine Aufzeichnung zu behalten, bevor du [dein Konto löschst](/de/guides/deleting-your-account), oder um deine Daten anderswohin mitzunehmen.
+
+## Das Archiv herunterladen
+
+<Steps>
+  <Step title="Deine Daten öffnen">
+    Wähle deinen Namen unten in der Seitenleiste und dann **Einstellungen**. Scrolle auf der Seite **Konto** zu **Deine Daten**.
+  </Step>
+
+  <Step title="Exportieren auswählen">
+    Wähle neben **Alles exportieren** den Punkt **Exportieren**. Dein Browser lädt eine Datei herunter, die `reactive-resume-` gefolgt vom heutigen Datum heißt, zum Beispiel `reactive-resume-2026-09-30.zip`.
+    Während das Archiv vorbereitet wird, stoppt **Abbrechen** den Export.
+  </Step>
+</Steps>
+
+<Frame caption="Kontosteuerelemente und deine Daten">
+  <img
+    src="/images/guides/exporting-your-data/your-data-section.webp"
+    alt="Kontoeinstellungen für den fiktiven Alex Morgan"
+  />
+</Frame>
+
+## Was in der Zip-Datei ist
+
+| Datei                      | Inhalt                                                                                                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account.json`             | Dein Name, deine E-Mail, dein Benutzername, deine Fotoadresse, Zeitzone, Oberflächensprache, ob deine E-Mail verifiziert ist und wann das Konto erstellt und aktualisiert wurde. |
+| `application-profile.json` | Dein gespeichertes privates Bewerbungsprofil, ausdrückliche unbekannte Antworten, Referenzen, Datum der letzten Aktualisierung und Revision, wenn ein Profil existiert. |
+| `applications.json`        | Jede Bewerbung mit ihrem Status, Stellendetails, Notizen, Kontakten, Nachfassaktionen und Aktivität.                                                      |
+| `application-stages.json`  | Deine Bewerbungsphasen: Namen, Farben, Reihenfolge, als was jede zählt, und entfernte Phasen, die früherer Verlauf noch nennt.                            |
+| `resumes/`                 | Eine JSON-Datei pro Lebenslauf, einschließlich der im Papierkorb. Jede enthält den Namen des Lebenslaufs, seine öffentliche Adresse, Tags, Teilen-Einstellungen und den vollständigen Lebenslaufinhalt. |
+| `document-versions.json`   | Gespeicherte Lebenslauf- und Anschreiben-Verläufe, einschließlich benannter Versionen von Arbeitgeber-Formularpaketen. Dies sind Datensätze, keine automatischen Verlaufsimporte. |
+| `versions/resumes/`        | Ein JSON-Verlaufsdatensatz pro gespeicherter Lebenslaufversion, gruppiert nach Dokument-ID. Der Snapshot bleibt in seiner ursprünglichen Form.            |
+| `versions/letters/`        | Ein JSON-Verlaufsdatensatz pro gespeicherter Anschreiben-Version, gruppiert nach Dokument-ID.                                                             |
+| `letters/`                 | Eine JSON-Datei pro Anschreiben.                                                                                                                          |
+| `career.json`              | Deine Karriere-Daten: Voreinstellungen, Fakten, Geschichten, Antworten, gespeicherte Ergebnisse, Zeitpläne, Benachrichtigungen, Stellen und Coach-Gespräche (Details unten). |
+| `ai-content-reports.json`  | KI-Antworten, die du gemeldet hast.                                                                                                                       |
+| `feedback.json`            | Deine Feedback-Links, Dokument-Snapshots, Kommentare und Ereignisse.                                                                                      |
+| `uploads/`                 | Gespeicherte Foto- und Anhang-Bytes, die von exportierten Datensätzen referenziert werden, einschließlich Dokumentverlauf und Anhängen laufender Gespräche, innerhalb der unten genannten Grenzen. |
+| `upload-manifest.json`     | Enthaltene Speicherpfade und Bytezahlen, Exportgrenzen und Pfad und Grund für jede übersprungene Datei.                                                   |
+
+In `applications.json` ist `appliedAt` auch für eine Stelle ausgefüllt, die du nur gespeichert hast: es beginnt als das Datum, an dem du sie gespeichert hast. `status` ist die aktuelle Phase. `submittedAt` ist die erste aufgezeichnete Einreichungszeit oder `null`, wenn keine Einreichung aufgezeichnet ist. Es bleibt gesetzt, wenn du die Stelle später zu Gespeichert zurückbringst oder sie schließt. Dies zeichnet auf, was du in Agent4Jobs Resume verfolgt hast; es bestätigt keine Zustellung an einen Arbeitgeber. Ältere Server-Exporte können `submittedAt` auslassen; ein fehlendes Feld beweist nicht, dass du dich nie beworben hast.
+
+`career.json` enthält deine Voreinstellungen, Fakten und ihren Quellen-/Korrekturverlauf, Geschichten, geprüfte wiederverwendbare Antworten mit Umfang, Quelle und Evidenz-Revisionsreferenzen, Arbeitsbereichs-Antworten und Checklisten-Status, gespeicherte Ergebnisse, Zeitpläne, Benachrichtigungen, entdeckte Stellen, Sprachtranskripte und Karriere-Gespräche mit Anhang-Metadaten. Referenzierte laufende Anhangdateien werden getrennt unter `uploads/` gespeichert. Rohe Sprachaufzeichnungen werden nicht behalten oder exportiert.
+
+Es enthält auch `aiRequests` (aufgezeichnete Anfrageversuche, Aktion, Verbindungsbeschriftung, Anbietertyp, angefordertes Modell und Zeitstempel) und `writingReviews` (gespeicherte Wortwahlprüfungen und ihre Quellenreferenzen). Gespeicherte Lebensläufe, Anschreiben und ihr Verlauf enthalten private Operationsreferenzen, die auf diese Datensätze verlinken, wie die KI-Anfragen hinter einem geprüften PDF- oder Word-Import; portable Lebenslauf- und Anschreiben-JSON lassen sie aus. Nutzungsdatensätze enthalten keine Prompts, Zugangsdaten, Anbieter-Endpunkt-URLs, Tokenzahlen oder Kostenschätzungen. Das Löschen einer gespeicherten Verbindung behält diese historischen Datensätze; das Löschen des Kontos entfernt sie.
+
+Jede Lebenslauf- und Anschreiben-Datei ist nach dem Dokument plus einer eindeutigen ID benannt, sodass zwei Dokumente mit demselben Namen einander nicht überschreiben.
+
+Das Archiv enthält nicht dein Passwort, deine Passkeys, Codes für die zweistufige Verifizierung, API-Schlüssel oder KI-Anbieter-Schlüssel. Dokument-JSON behält seine ursprünglichen Bildadressen; `upload-manifest.json` bildet enthaltene gespeicherte Dateien auf ihre Pfade innerhalb des Archivs ab. Externe Bildadressen bleiben Referenzen: der Export lädt niemals Dateien von einer anderen Website herunter. Nicht referenzierte Dateien und gelöschte Gesprächsanhänge sind ausgeschlossen, einschließlich Bytes, die von einer fehlgeschlagenen Bereinigung zurückgelassen wurden.
+
+## Dateideckung prüfen, bevor du ein Konto löschst
+
+Der Export liest höchstens **500 referenzierte gespeicherte Dateien**, einschließlich fehlgeschlagener Versuche. Jede Datei kann bis zu **8 MiB** groß sein, mit insgesamt **16 MiB hochgeladenen Bytes**. Das vollständige Archiv kann bis zu **64 MiB vor Komprimierung** und **50.000 Einträge** enthalten, einschließlich Dokument- und Verlaufsdatensätzen. Diese Grenzen halten die Vorbereitung auf Web-, nativen und selbst gehosteten Servern begrenzt.
+
+Dateien, die fehlen, unlesbar, zu groß, außerhalb deines Kontos, von einer externen Speicheradresse oder jenseits des Lese- oder Bytebudgets sind, erscheinen in `upload-manifest.json` mit einem Grund. Veraltete Gesprächsdatei-Referenzen sind als `not-live-attachment` markiert und werden nie gelesen. Wenn Dateien übersprungen wurden, zeigt die App auch eine Warnung nach dem Download oder Teilen. Ein Archiv, das seine Gesamtgrößen- oder Eintragsgrenze überschreitet, schlägt sichtbar fehl, statt einen teilweisen Satz von Datensätzen herunterzuladen. Einzelne Dokumentexporte enthalten nur diesen Lebenslauf oder dieses Anschreiben; sie lassen Bewerbungen, Karriere-Daten, Feedback und KI-Inhaltsmeldungen aus. Behalte Kopien aller Datensätze, die du brauchst, bevor du dein Konto löschst. Wenn das vollständige Archiv fehlschlägt, behandle einzelne Exporte nicht als vollständige Kontosicherung.
+
+Öffne das Manifest, bevor du dein Konto löschst. Behalte alle übersprungenen Dateien getrennt. Enthaltene Dateibytes und Versionsdatensätze bleiben nach der Kontolöschung lesbar; entfernte Adressen können aufhören zu funktionieren. Das Wiederherstellen eines einzelnen Dokuments lädt die archivierten Fotos oder Anhänge nicht automatisch erneut hoch: wähle diese Dateien manuell, wo nötig.
+
+Ein älterer Server kann noch das ursprüngliche JSON-Archiv exportieren. Wenn die App warnt, dass der Server nur Dateireferenzen exportiert, aktualisiere den Server, bevor du dich auf das Archiv verlässt, um hochgeladene Dateien zu behalten.
+
+<Tip>
+  Um einen Lebenslauf oder ein Anschreiben wiederherzustellen, entpacke das Archiv und importiere seine einzelne JSON-Datei aus `resumes/` oder `letters/`.
+  Lebenslaufinhalt und Design werden als neues Dokument wiederhergestellt; Kontoeinstellungen, Dokument-Teilen-Einstellungen und Bewerbungs-
+  links werden nicht wiederhergestellt. Die ganze Zip-Datei ist eine Kontosicherung, keine Massenimport-Datei. Du kannst einen Lebenslauf auch
+  als **JSON** vom Pfeil neben **PDF herunterladen** herunterladen. Siehe [Lebensläufe importieren](/de/guides/importing-resumes).
+</Tip>
+
+Auf nativem Handy teilt **Alles exportieren** dieselbe Zip-Datei, mit denselben Dateien, sodass du sie entpacken und einzelne Lebensläufe und Anschreiben auf dieselbe Weise importieren kannst. **Gespeichertes Profil exportieren** unter **Profil → Profil verwalten** teilt nur diesen Datensatz. Private Profilexporte importieren nicht in einen Lebenslauf. Diese Dateien enthalten persönliche Informationen; wähle ihr Ziel bewusst. Temporäre Handy-Exportdateien werden beim nächsten Export, bei Profil-Löschung, App-Start, Abmeldung oder Sitzungsablauf entfernt. Das Anmelden in einem anderen Konto löscht sie auch. Kopien, die von einem Teilen-Empfänger gespeichert wurden, bleiben außerhalb der App. Der MCP-Kontoexport behält nur Dateireferenzen und schließt das private Bewerbungsprofil und hochgeladene Bytes aus. Nutze Einstellungen → Konto → Alles exportieren für das vollständige Archiv oder Einstellungen → Bewerbungsprofil im Web für das private Profil.
+
+## Verwandte Anleitungen
+
+- [Deinen Lebenslauf herunterladen](/de/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown und JSON für einen einzelnen Lebenslauf.
+- [Lebensläufe importieren](/de/guides/importing-resumes): eine Lebenslaufdatei in Agent4Jobs Resume hereinbringen.
+- [Dein Konto löschen](/de/guides/deleting-your-account): dein Konto und alles darin entfernen.

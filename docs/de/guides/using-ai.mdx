@@ -1,0 +1,343 @@
+---
+title: "Einen KI-Anbieter verbinden"
+description: "Füge deinen eigenen KI-Anbieterschlüssel in Agent4Jobs Resume hinzu, teste die Verbindung und wähle, welchen Anbieter der Assistent und andere KI-Funktionen verwenden."
+---
+
+Agent4Jobs Resume enthält kein eigenes KI-Modell. Um den Assistenten, KI-Importe, Entwürfe und die anderen KI-Funktionen zu verwenden, verbinde einen Anbieter wie OpenAI, Anthropic oder Google Gemini. Alles andere in der App funktioniert ohne KI.
+
+Auf einer selbst gehosteten Instanz kann der Administrator einen [gemeinsamen Anbieter konfigurieren](/de/self-hosting/job-search-and-ai).
+Die Einstellungen zeigen dann, dass KI global aktiviert ist, und persönliche Anbietersteuerelemente sind verborgen. Du kannst KI-Funktionen
+verwenden, ohne deinen eigenen Schlüssel einzugeben. Die folgenden Schritte gelten, wenn persönliche Anbieter verfügbar sind.
+
+## Bevor du beginnst
+
+- Hole dir einen API-Schlüssel aus dem Dashboard deines Anbieters. Du zahlst dem Anbieter direkt für das, was du verwendest. Lokales Ollama und OpenAI-kompatible Server wie LM Studio können sich ohne Schlüssel verbinden.
+- Wisse, welches Modell du verwenden möchtest, etwa `gpt-6-luna` oder `claude-haiku-5-5`. Agent4Jobs Resume schlägt für jeden Anbieter einen Standard vor, aber dein Konto hat möglicherweise keinen Zugriff auf jedes Modell.
+
+Persönliche **KI**-Einstellungen zeigen vor und nach dem Verbinden eines Anbieters eine Abrechnungserinnerung. Dein Anbieter kann deinem Konto Anfragen in Rechnung stellen, die mit deinem API-Schlüssel gemacht werden, gemäß seinem Plan. Vom Server verwaltete Verbindungen zeigen stattdessen **Von deinem Server verwaltet**.
+
+## Einen Anbieter hinzufügen
+
+<Steps>
+  <Step title="KI-Einstellungen öffnen">
+    Wähle deinen Namen unten in der Seitenleiste, um **Einstellungen** zu öffnen, und wähle dann **KI**. Du kannst auch direkt zu `https://agent4jobs.vercel.app/dashboard/settings/ai` gehen. Selbst gehostete Instanzen verwenden ihre eigene Adresse.
+  </Step>
+  <Step title="Beginnen, einen Anbieter hinzuzufügen">
+    Wähle unter **Verbindungen** die Option **Verbindung hinzufügen**.
+  </Step>
+  <Step title="Den Anbieter wählen und die Felder ausfüllen">
+    Wähle deinen Anbieter aus der Liste **Anbieter**. Agent4Jobs Resume schlägt sein übliches **Modell** vor. Verwende **API-Schlüssel holen**, um die Schlüsseleinstellungen dieses Anbieters zu öffnen, und füge dann deinen Schlüssel in **API-Schlüssel** ein. Das Wechseln des Anbieters löscht den eingegebenen Schlüssel. Ändere das Modell, wenn du ein anderes möchtest.
+
+    Erweitere für einen benannten Anbieter **Name und Basis-URL** nur, wenn du einen benutzerdefinierten **Namen** oder eine **Basis-URL** möchtest. Eine vorhandene benutzerdefinierte Adresse wird gezeigt, wenn du die Verbindung bearbeitest. Bei beiden OpenAI-kompatiblen Anbietern bleibt **Basis-URL (erforderlich)** sichtbar. Gib eine `http://`- oder `https://`-Adresse ein; eine ungültige oder fehlende Adresse erhält eine Inline-Erklärung und kann nicht gespeichert werden. Der Server prüft getrennt, welche Adressen er erlaubt.
+
+    <Frame caption="Eine KI-Verbindung in einem Dialog hinzufügen">
+      <img src="/images/guides/using-ai/add-provider-dialog.webp" alt="Dialog Verbindung hinzufügen mit Anbieter, Schlüssel, Modell, Aufgabenmodellen, Name und Basis-URL sowie Speichern und testen" />
+    </Frame>
+
+  </Step>
+  <Step title="Speichern und testen">
+    Wähle **Speichern und testen**. Agent4Jobs Resume speichert den Anbieter und sendet ihm dann eine winzige Anfrage, um zu prüfen, dass der Schlüssel, die Adresse und jedes Modell, das du konfiguriert hast, funktionieren. Wenn der Test besteht, schließt sich der Dialog und der Anbieter ist einsatzbereit.
+  </Step>
+</Steps>
+
+Wenn der Test fehlschlägt, erklärt der Dialog die Ursache und Wiederherstellung in deiner Sprache. Das erneute Versuchen von **Speichern und testen** aktualisiert dieselbe gespeicherte Verbindung. Du kannst ihn auch schließen und später **Bearbeiten** verwenden.
+
+Nach deiner ersten erfolgreichen Verbindung in den Einstellungen bietet **KI ist bereit** fünf nächste Schritte auf Web und Mobilgeräten an:
+
+- **Ausgewählte Zeile verbessern**: Wähle einen Lebenslauf und dann den Text, den du in Schreiben verbessern möchtest.
+- **Schreiben prüfen**: Wähle einen Lebenslauf und öffne seine Schreibprüfung.
+- **Passung prüfen**: Wähle eine Bewerbung und öffne Passung.
+- **Neues Anschreiben**: Öffne die Schreiberstellung, mit einem optionalen Lebenslauf.
+- **Den Coach fragen**: Öffne den Karriere-Coach.
+
+Wenn du noch keine Lebensläufe oder Bewerbungen hast, bieten die Auswahlfelder an, einen Lebenslauf zu erstellen oder eine Stelle zu speichern. Das Öffnen eines nächsten Schritts erzeugt keinen Text und sendet deine Dokumente nicht an KI. Jede KI-Aktion bittet weiterhin vor dem Senden um Genehmigung. Du kannst diese Vorschläge verwerfen; das Hinzufügen einer weiteren funktionierenden Verbindung zeigt sie nicht erneut. Eine Einrichtung, die aus einer Bearbeitungs- oder Coaching-Aufgabe geöffnet wird, hält dich in dieser Aufgabe.
+
+<Frame caption="Wähle, was nach dem Verbinden deines ersten KI-Anbieters zu tun ist">
+  <img
+    src="/images/guides/using-ai/first-connection-next-steps.png"
+    alt="KI ist bereit bietet Ausgewählte Zeile verbessern, Schreiben prüfen, Passung prüfen, Neues Anschreiben und Den Coach fragen an, mit einer Verwerfen-Schaltfläche"
+  />
+</Frame>
+
+### Die Felder
+
+| Feld             | Was einzugeben ist                                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Anbieter**      | Das Unternehmen oder der Dienst, der das Modell betreibt.                                                                                                                                             |
+| **API-Schlüssel**       | Der Schlüssel aus dem Dashboard deines Anbieters. Erforderlich außer für Ollama und OpenAI-kompatible Dienste, wo du ihn für einen lokalen Server leer lassen kannst, der keine Authentifizierung erfordert. |
+| **Modell**         | Der Modellname genau so, wie dein Anbieter ihn schreibt. Erforderlich.                                                                                                                            |
+| **Schnelles Modell**    | Optional. Das Modell für Lebenslaufimport, Verbessern und das Lesen von Stellenanzeigen. Lasse es leer, um **Modell** zu verwenden.                                                                               |
+| **Fähiges Modell** | Optional. Das Modell für den Assistenten und Schreibentwürfe. Lasse es leer, um **Modell** zu verwenden.                                                                                               |
+| **Name**          | Eine Bezeichnung, die du erkennen wirst, etwa „Arbeits-OpenAI“. Unter **Name und Basis-URL** für benannte Anbieter. Wenn du es leer lässt, wird der Name des Anbieters verwendet.                                   |
+| **Basis-URL**      | Die Adresse, an die Anfragen gehen. Unter **Name und Basis-URL** für benannte Anbieter; erforderlich und sichtbar für OpenAI-kompatible Dienste. Das Ändern erfordert den API-Schlüssel erneut.                  |
+
+### Ein Modell wählen
+
+Verwende **Modell wählen**, den Pfeil neben **Modell**, um die eingebauten Auswahlmöglichkeiten zu sehen, selbst wenn bereits ein Modell ausgewählt ist. **Empfohlen** bietet Vorschläge für die tägliche Arbeit und eine Alternative **Fähiger**. **Alle Modelle** enthält die zusätzlichen eingebauten Auswahlmöglichkeiten. Im Web filtert das Tippen die Liste; auf Mobilgeräten hat die Auswahl ein Suchfeld.
+
+OpenAI beginnt mit `gpt-6-luna`, einem schnellen, kostengünstigeren Modell für die tägliche Arbeit. Standards sind Startvorschläge für neue Verbindungen. Gespeicherte Modelle bleiben so, wie du sie gesetzt hast, bis du sie änderst.
+
+<Frame caption="Ein eingebautes Modell wählen oder deine eigene Modell-ID eingeben">
+  <img
+    src="/images/guides/using-ai/model-choices.webp"
+    alt="OpenAI-Modellauswahl mit den Gruppen Empfohlen und Alle Modelle"
+  />
+</Frame>
+
+Die eingebaute Liste ist für Text- und Tool-Nutzung kuratiert. Dein Endpunkt und Plan entscheiden, welche Modelle verfügbar sind. Du kannst jede Modell-ID eingeben, die dein Endpunkt unterstützt, einschließlich eines privaten oder benutzerdefinierten Modells. Einige Anbieter haben keine eingebauten Vorschläge; ihr Modellfeld bleibt bearbeitbar. Prüfe die Unterstützung für Tool-Aufrufe bei deinem Anbieter, wenn du ein benutzerdefiniertes Modell für den Assistenten wählst.
+
+### Aufgabenmodelle (optional)
+
+Erweitere für niedrigere Kosten, ohne dein tägliches Modell zu ändern, **Aufgabenmodelle** unter **Modell** im Web oder auf Mobilgeräten und wähle:
+
+- Ein **Schnelles Modell** für Lebenslaufimport, Verbessern und das Lesen von Stellenanzeigen.
+- Ein **Fähiges Modell** für den Assistenten und Schreibentwürfe.
+
+Lasse eines der Felder leer, um das Modell darüber zu verwenden. Eine Verbindung mit einem Modell funktioniert daher genau wie zuvor weiter, mit demselben Schlüssel, Anbieter und derselben Genehmigung. Aufgabenmodelle verwenden dieselbe Verbindung; Agent4Jobs Resume wechselt nie zu einem anderen Anbieter.
+
+**Speichern und testen** prüft jedes Modell, das du konfiguriert hast. Wenn eines nicht verfügbar ist, bleibt die Verbindung aus, bis du es korrigierst oder löschst, sodass ein nicht unterstütztes Modell nie stillschweigend verwendet wird. Das Ändern eines Aufgabenmodells braucht ebenfalls einen frischen Test und pausiert geplante KI-Arbeit, bis du jeden Zeitplan erneut aktivierst. Jeder Genehmigungsdialog nennt das Modell, das diese Aktion erhalten wird.
+
+<Frame caption="Optionale schnelle und fähige Modelle auf einer getesteten Verbindung">
+  <img
+    src="/images/guides/using-ai/task-models.webp"
+    alt="Dialog Anbieter hinzufügen mit erweiterten Aufgabenmodellen (optional), der leere Felder für Schnelles Modell und Fähiges Modell über eingeklappten Erweiterten Einstellungen zeigt"
+  />
+</Frame>
+
+### Unterstützte Anbieter
+
+Vorschläge bevorzugen schnelle, kosteneffiziente Modelle für tägliche KI-Aufgaben. Sie gelten beim Hinzufügen eines Anbieters; gespeicherte Modelle bleiben wie ausgewählt. Du kannst ein anderes Modell eingeben, das deinem Konto verfügbar ist.
+
+| Anbieter                    | Standardmodell                                        | Standard-Basis-URL                                   |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| OpenAI                      | `gpt-6-luna`                                         | `https://api.openai.com/v1`                        |
+| Anthropic Claude            | `claude-haiku-5-5`                                   | `https://api.anthropic.com/v1`                     |
+| Google Gemini               | `gemini-3.5-flash-lite`                              | `https://generativelanguage.googleapis.com/v1beta` |
+| Vercel AI Gateway           | `openai/gpt-6-luna`                                  | `https://ai-gateway.vercel.sh/v3/ai`               |
+| OpenRouter                  | `anthropic/claude-haiku-5.5`                         | `https://openrouter.ai/api/v1`                     |
+| Mistral AI                  | `mistral-small-latest`                               | `https://api.mistral.ai/v1`                        |
+| Cohere                      | `command-r7b-12-2024`                                | `https://api.cohere.com/v2`                        |
+| xAI Grok                    | `grok-4.3`                                           | `https://api.x.ai/v1`                              |
+| Groq                        | `openai/gpt-oss-20b`                                 | `https://api.groq.com/openai/v1`                   |
+| DeepSeek                    | `deepseek-flash`                                     | `https://api.deepseek.com/v1`                      |
+| Together.ai                 | `Qwen/Qwen3.8-Flash`                                 | `https://api.together.xyz/v1`                      |
+| Fireworks                   | `accounts/fireworks/models/deepseek-v4p1-flash-1017` | `https://api.fireworks.ai/inference/v1`            |
+| Cerebras                    | `qwen-3.8-27b`                                       | `https://api.cerebras.ai/v1`                       |
+| Perplexity                  | `sonar`                                              | `https://api.perplexity.ai`                        |
+| Ollama                      | `gpt-oss:20b-cloud`                                  | `https://ollama.com/api`                           |
+| OpenAI-kompatibel           | keines, gib dein eigenes ein                                 | keines, gib deine eigene ein                               |
+| OpenAI-Responses-kompatibel | keines, gib dein eigenes ein                                 | keines, gib deine eigene ein                               |
+
+Ollama verwendet standardmäßig ein Cloud-Modell für seine gehostete Basis-URL. Gib für einen lokalen Ollama-Server den Namen eines auf diesem Server installierten Modells ein und ändere die Basis-URL.
+
+Wähle **OpenAI-kompatibel** für einen Dienst, der Chat Completions (`/chat/completions`) unterstützt. Wähle **OpenAI-Responses-kompatibel**, wenn der Dienst die Responses API (`/responses`) erfordert. Gib das Modell und die Basis-URL ein, etwa `https://gateway.example.com/v1`. Agent4Jobs Resume fügt den Endpunktpfad hinzu. Lasse den API-Schlüssel nur leer, wenn dein Dienst nicht authentifizierte Anfragen akzeptiert.
+
+Halte bei Responses-Verbindungen Anmeldedaten, Abfrageparameter und Fragmente aus der Basis-URL heraus. Agent4Jobs Resume sendet `store: false` mit jeder Anfrage. Prüfe die eigene Aufbewahrungsrichtlinie des Gateways, bevor du deine Daten teilst.
+
+Die Basis-URL muss mit `https://` beginnen und auf eine öffentliche Adresse zeigen. Auf der gehosteten Instanz bedeutet das, dass ein Modell, das auf deinem eigenen Computer läuft (zum Beispiel ein lokales Ollama), nicht verbunden werden kann. Selbst-Hostende können lokale und `http://`-Adressen erlauben; siehe [Umgebungsvariablen](/de/self-hosting/environment-variables).
+
+## Einen Anbieter erneut testen
+
+Jeder gespeicherte Anbieter erscheint als Zeile unter **Verbindungen** und zeigt seinen Namen, sein Modell und die letzten vier Zeichen des Schlüssels. Wenn du Aufgabenmodelle setzt, zeigt die Zeile auch, welches Modell schnelle und fähige Aufgaben verwenden. Die Zeile zeigt **Aus** neben dem Namen, wenn der Anbieter nicht in Gebrauch ist.
+
+<Frame caption="Deine KI-Verbindungen">
+  <img
+    src="/images/guides/using-ai/provider-row-connected.png"
+    alt="KI-Einstellungen mit der fiktiven Verbindung Arbeits-OpenAI"
+  />
+</Frame>
+
+Wähle **Testen** auf einer Zeile, um sie erneut zu prüfen. Das Ergebnis erscheint getrennt: **Verbunden** mit der Umlaufzeit (zum Beispiel **Verbunden · 420 ms**) oder ein Fehler, der erklärt, was zu prüfen ist. Die Schaltfläche kehrt zu **Testen** zurück, sodass du es erneut ausführen kannst. Ein fehlgeschlagener Test macht die Verbindung nicht verfügbar. Ein bestandener Test macht sie bereit, außer du hast sie absichtlich ausgeschaltet; **Testen** bewahrt diese Wahl. Schalte sie in **Bearbeiten** ein, wenn du sie wieder verwenden möchtest.
+
+Ein fehlgeschlagener Test zeigt eine dieser Meldungen:
+
+| Meldung                                                                                        | Was zu prüfen ist                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Der Schlüssel wurde abgelehnt. Prüfe den Schlüssel und teste erneut.                                            | Der Anbieter hat mit 401 oder 403 geantwortet oder es wurde kein Schlüssel eingegeben. Füge den Schlüssel erneut ein und bestätige, dass er zu diesem Anbieter gehört.                                                                                                                                                                      |
+| Das Modell war nicht verfügbar oder konnte den Test nicht abschließen. Prüfe seinen Namen oder versuche ein anderes Modell. | Der Anbieter hat mit 404 geantwortet oder kennt das Modell nicht. Prüfe die Modell-ID oder die Basis-URL, wenn du sie geändert hast.                                                                                                                                                                                |
+| Der Dienst konnte nicht erreicht werden. Prüfe die Adresse und Verbindung und versuche es dann erneut.             | Der Agent4Jobs-Resume-Server konnte sich nicht mit der Basis-URL verbinden oder der Anbieter hat nicht innerhalb von 30 Sekunden geantwortet. Auf einer selbst gehosteten Instanz braucht der Server Netzwerkzugriff auf den Anbieter; erhöhe [`AI_TEST_TIMEOUT_MS`](/de/self-hosting/environment-variables#ki-und-redis) für langsame lokale Modelle. |
+| Gib die API-Basis-URL deines Dienstes ein und teste erneut.                                         | Die Basis-URL zeigt nicht auf die API des Anbieters. Verwende die API-Basis-URL aus der Dokumentation deines Anbieters.                                                                                                                                                                                      |
+| Der Anbieter hat diese Anfrage begrenzt. Warte und versuche es erneut; prüfe dein Kontokontingent.               | Der Anbieter hat mit 429 geantwortet. Warte und prüfe dann dein Kontingent und deine Abrechnung beim Anbieter.                                                                                                                                                                                                      |
+| Der Anbieter hat einen Serverfehler gemeldet. Versuche es später erneut.                                         | Der Anbieter hat mit einem 5xx-Fehler geantwortet. Versuche es später erneut.                                                                                                                                                                                                                                        |
+| Er hat nicht geantwortet. Prüfe den Schlüssel, das Modell und die Basis-URL.                                   | Der Test ist aus einem anderen Grund fehlgeschlagen. Prüfe alle drei Felder und teste erneut.                                                                                                                                                                                                                      |
+
+Das **⋯**-Menü jeder Zeile hat **Anbieter löschen**, sodass du eine Verbindung entfernen kannst, ohne sie zu öffnen.
+
+## Einen Anbieter bearbeiten, ausschalten oder löschen
+
+Wähle **Bearbeiten** auf der Zeile eines Anbieters.
+
+<Frame caption="Einen gespeicherten Anbieter bearbeiten, ohne seinen Schlüssel offenzulegen">
+  <img
+    src="/images/guides/using-ai/edit-provider-dialog.webp"
+    alt="Dialog Anbieter bearbeiten für Fiktives benutzerdefiniertes OpenAI mit erweiterten Erweitert-Feldern, einer benutzerdefinierten lokalen Basis-URL und dem gespeicherten Schlüssel leer gelassen"
+  />
+</Frame>
+
+- **Ändere den Schlüssel, das Modell, die Aufgabenmodelle, den Namen oder die Basis-URL** und wähle dann **Speichern und testen**. Lasse **API-Schlüssel** leer, um den gespeicherten Schlüssel zu behalten. Das Ändern des Schlüssels, Modells, der Aufgabenmodelle oder der Basis-URL schaltet den Anbieter aus, bis der neue Test besteht.
+- **Schalte ihn ein oder aus** mit **Diesen Anbieter verwenden**. Nur ein Anbieter, der seinen Test bestanden hat, kann eingeschaltet werden. Ein Anbieter, der aus ist, bleibt gespeichert, wird aber nirgendwo in der App angeboten.
+- **Lösche ihn** aus dem **⋯**-Menü der Zeile oder der Schaltfläche **Anbieter löschen** unter **Bearbeiten** und bestätige dann mit der roten Schaltfläche **Anbieter löschen**. Wähle **Anbieter behalten**, um ihn zu behalten. Der Anbieter und sein gespeicherter Schlüssel werden nur nach der Bestätigung entfernt.
+
+<Frame caption="Bestätigen, bevor ein gespeicherter Anbieter gelöscht wird">
+  <img
+    src="/images/guides/using-ai/provider-delete-confirmation.png"
+    alt="Bestätigung zum Löschen des Anbieters für Fiktive funktionierende Verbindung, mit Anbieter behalten und einer roten Schaltfläche Anbieter löschen"
+  />
+</Frame>
+
+<Warning>
+  Das Löschen eines Anbieters kann nicht rückgängig gemacht werden. Unterhaltungen behalten ihren Verlauf und ausstehende Bearbeitungen, aber das Senden pausiert, bis du
+  ausdrücklich ein anderes Ziel wählst. Dokumente und Bearbeitungen, die du bereits übernommen hast, sind nicht betroffen.
+</Warning>
+
+## Deine KI-Nutzung sehen
+
+Öffne **Einstellungen → KI → Diese Woche**. Öffne auf nativen Mobilgeräten **Einstellungen → KI-Anbieter**. Der Bericht zeigt aufgezeichnete Anfrageversuche für dein Konto, gruppiert nach Verbindung, Aktion und angefordertem Modell. Wähle **Nutzung aktualisieren**, um die neuesten Summen zu lesen. Wochen laufen von Montag bis Sonntag in deiner gespeicherten Konto-Zeitzone; der Bericht zeigt seine Daten und Zeitzone.
+
+Ein Anfrageversuch bedeutet einen Aufruf an den Anbietertransport nach den Autorisierungs- und Kontextprüfungen des Servers. Ein erneuter Versuch zählt erneut. Wenn ein Assistent ein Modell aufruft, ein Tool ausführt und dann das Modell erneut aufruft, sind das zwei Versuche. Stream-Chunks und Tools, die keine KI-Anfrage machen, fügen keine hinzu. Ein anbietereigener Such-Fallback macht eine KI-Anfrage und zählt als zusätzlicher Versuch. Das Kopieren, Speichern oder erneute Öffnen eines Ergebnisses, deterministische Prüfungen, Browsersprache und Aktionen, die vor dem Versand abgelehnt werden, fügen keine hinzu. Anbieter-Verbindungstests und geplante KI-Arbeit zählen auch. Gewöhnliche Webdienst-Suche und Seitenlesen liegen außerhalb dieses KI-Berichts. Explizite KI-Such-Wiederholungen beim Speichern einer Stelle erscheinen als **Webrecherche**; Chat-Fallbacks bleiben unter der Aktion dieser Unterhaltung. Ältere App-Versionen gruppieren eigenständige KI-Such-Wiederholungen unter **Assistent**.
+
+<Frame caption="KI-Verbindungen und Anfrageversuche verwalten">
+  <img
+    src="/images/guides/using-ai/weekly-ai-usage.png"
+    alt="KI-Einstellungen mit der fiktiven Verbindung Arbeits-OpenAI, Anfrageversuchen dieser Woche, Webzugriff und Speichereinstellung"
+  />
+</Frame>
+
+Fehlgeschlagene und abgebrochene Transportversuche bleiben im Verlauf. Diese Summen sind keine Anbieterabrechnung, Token-Zählungen, Kosten oder ein Beweis, dass der Anbieter eine Anfrage erhalten hat. Der Server zeichnet einen Versuch vor der Netzwerk-E/A auf, sodass eine Serverunterbrechung einen aufgezeichneten Versuch ungesendet lassen kann. Frühere Anfragen werden nicht rekonstruiert, wenn die Aufzeichnung erstmals verfügbar wird.
+
+Gespeicherte **Bibliothek**-Ergebnisse des Arbeitsbereichs und **Prüfen → Schreiben**-Prüfungen zeigen ihre aufgezeichnete Versuchszahl, Verbindungsbezeichnung, den Anbietertyp und das angeforderte Modell. Übernommene Entwürfe des Schreibens-Körpers zeigen ihre Quellen auch im Schreibeditor und Verlauf. Frühere Entwurfsauswahl, Überarbeitungen und Wiederherstellung bewahren die entsprechenden Verweise. Wiederverwendete KI-Antwortquellen behalten ihre aufgezeichnete Abstammung; das Speichern oder Wiederverwenden macht keine weitere Anbieteranfrage. Ältere Ergebnisse sagen **KI-Anfrageverlauf für dieses Ergebnis nicht verfügbar.** statt eine Zahl zu erraten.
+
+Geprüfte KI-Importe aus PDF und Word behalten ihre Quellen im Lebenslauf-**Verlauf** auf Web und Mobilgeräten, einschließlich eigener Kopien und gespeicherter Versionen. Quellen bleiben aus tragbarem Lebenslauf-JSON und Arbeitgeber-Downloads heraus. Importergebnisse älterer Server haben möglicherweise keine aufgezeichnete Quelle; sie erneut zu lesen ist nicht automatisch. Siehe [Einen Lebenslauf importieren](/de/guides/importing-resumes#prüfen-was-hereinkam).
+
+**Verbessern** zeigt die aufgezeichneten Versuche des geprüften Vorschlags, die ursprüngliche Verbindung und das Modell. **Ersetzen** behält diese Quellen beim bearbeiteten Lebenslauf oder Schreiben; **Meines behalten** lässt das Dokument unverändert. Rückgängig und Wiederholen tragen die Quellen mit der übernommenen Formulierung, einschließlich eines Vorschlags mit identischer Formulierung. Frühere Import- oder Entwurf-Quellen bleiben. Speichern, Wiederherstellung, Rückgängig und Wiederholen erzeugen nie erneut; der Wochenbericht zählt weiterhin den ursprünglichen Versuch, wenn du sein Ergebnis verwirfst oder rückgängig machst. Vorschläge älterer Server bleiben mit unbekanntem Anfrageverlauf nutzbar.
+
+Das Übernehmen einer Assistenten-Bearbeitung oder einer **Schreiben**-Umschreibung behält ebenfalls die aufgezeichneten Quellen des gespeicherten Ergebnisses beim Dokument. Ausstehende, abgelehnte und veraltete Bearbeitungen fügen keine Quellen hinzu. Rückgängig stellt den früheren Inhalt und die Quellen wieder her; das erneute Übernehmen verwendet das aufgezeichnete Ergebnis wieder. Wenn mehrere übernommene Bearbeitungen eine Antwort teilen, behält das Rückgängigmachen nur einer die Quelle dieser Antwort für die anderen. Diese Aktionen machen keine neue Anbieteranfrage, und frühere Datensätze ohne Quellen bleiben unbekannt.
+
+<Frame caption="Der Verlauf behält die ursprüngliche Quelle der übernommenen Schreiben-Prüfung, nachdem ihre fiktive Verbindung gelöscht wurde.">
+  <img
+    src="/images/guides/using-ai/accepted-writing-sources.png"
+    alt="Lebenslauf-Verlauf, der einen KI-Anfrageversuch von Fiktiver Prüf-KI, OpenAI-kompatiblem Anbieter, Modell review-main sowie die aktuelle und frühere gespeicherte Version zeigt."
+  />
+</Frame>
+
+Das Umbenennen, Ändern oder Löschen einer Verbindung schreibt ihre historischen Bezeichnungen oder Modelle nicht um. Die Nutzung bleibt ohne aktiven KI-Anbieter lesbar. Der Kontoexport enthält den Nutzungsverlauf, und das Löschen des Kontos entfernt ihn. Ein älterer Server ohne Berichterstattung zeigt einen Hinweis zum Aktualisieren/Wiederholen.
+
+## Welcher Anbieter verwendet wird
+
+Du kannst mehrere Anbieter speichern, zum Beispiel einen pro Konto oder einen pro Modell.
+
+- Ein Anbieter ist dein **Standard**, markiert als **Standard** in **Einstellungen → KI**. Um ihn zu ändern, wähle **Zum Standard machen** bei einem anderen Anbieter, der an und getestet ist. Jede KI-Funktion, bei der du keinen Anbieter wählst, verwendet den Standard.
+- Die erste funktionierende Verbindung wird der ausdrückliche Standard. Die Verwendung einer anderen Verbindung in einer Unterhaltung ändert ihn nicht. Wenn der Standard nicht verfügbar ist, bieten andere Aktionen die älteste funktionierende Verbindung an und bitten dich, dieses Ziel vor dem Senden zu genehmigen.
+- Unterhaltungen behalten den Anbieter, mit dem sie begonnen haben. Wenn er aufhört zu funktionieren, bleiben Verlauf und ausstehende Vorschläge lesbar. Wähle ein anderes Modell und genehmige das Senden früherer Nachrichten dorthin, bevor du fortfährst. Geplante Vorbereitung verwendet nur ihre ausgewählte Verbindung. Das Löschen oder Ausschalten dieser Verbindung oder das Ändern ihres Schlüssels, Modells oder ihrer Adresse pausiert zugehörige Zeitpläne und bricht in der Warteschlange stehende Arbeit ab. Wähle eine getestete Verbindung und genehmige sie, wenn du den Zeitplan erneut aktivierst; sie wechselt nie automatisch zum Standard. Eine bereits gesendete Anfrage kann nicht zurückgerufen werden.
+- Das Upgrade auf empfängergebundene Planung pausiert vorhandene Zeitpläne zur Vorbereitung auf Vorstellungsgespräche einmal. Prüfe und aktiviere sie erneut, um ihre Verbindung zu genehmigen. Wenn ein Administrator die Details einer vom Server verwalteten Verbindung ändert, verweigert geplante Arbeit dieses geänderte Ziel, bis du es erneut genehmigst.
+- In **Diesen Anbieter verwenden** zeigt der Schalter das gespeicherte Ergebnis jeder Änderung. Wenn das Ein- oder Ausschalten fehlschlägt, bleibt der Schalter wie gespeichert und der Dialog sagt, warum.
+- Sprachübung verwendet den Standard, wenn sein Anbieter Sprachmodelle anbietet, sonst einen anderen Anbieter, der dies tut, sonst deinen Browser.
+- Der **Assistent** lässt dich jederzeit Modelle aus dem Modellmenü in seiner Kopfzeile wechseln. Siehe [Den Assistenten verwenden](/de/guides/using-the-assistant).
+- **Prüfen → Schreiben** lässt dich den Anbieter für jede Prüfung wählen.
+
+## Stattdessen aus dem Assistenten verbinden
+
+Wenn noch kein Anbieter verbunden ist, zeigt das Öffnen des Assistenten im Editor **KI-Anbieter verbinden** mit OpenAI, Anthropic und **Andere · OpenAI-kompatibel**. Gib dort deinen Schlüssel und dein Modell ein und wähle **Verbinden**. Es speichert und testet den Anbieter genauso wie die Einstellungen. Jede geschützte Aufgabe hat auch **KI einrichten**, das dieselbe Einrichtung öffnet, ohne deine Arbeit zu verlassen. Vorhandene gespeicherte Verbindungen zeigen Reparatursteuerelemente statt Text für den ersten Lauf. Verwende für die anderen Anbieter **KI**.
+
+Wenn die Verbindungssuche fehlschlägt, versuche sie erneut, bevor du einen anderen Anbieter einrichtest. Deine gespeicherten Verbindungen haben sich nicht geändert. Zeitpläne zur Vorbereitung auf Vorstellungsgespräche zeigen eine Aktion zum erneuten Versuchen, während Verbindungen nicht verfügbar sind; die Einrichtung kehrt nach einer erfolgreichen Suche zurück.
+
+![Die Vorbereitung auf Vorstellungsgespräche behält ihr Formular und bietet Erneut versuchen an, wenn KI-Verbindungen nicht geladen werden können](/images/guides/career/rx98-schedule-lookup-error.png)
+
+<Frame caption="Der Assistent braucht einen Anbieter; manuelle Bearbeitung bleibt verfügbar">
+  <img
+    src="/images/guides/using-ai/assistant-connect-provider.webp"
+    alt="Verbindungsauswahl des Assistenten neben dem Editor, ohne verbundenen KI-Anbieter"
+  />
+</Frame>
+
+Anbieter- und Modellvorschläge werden mit der App ausgeliefert. Das Öffnen der Einstellungen fordert keine Logos oder einen Katalog von models.dev an. Du kannst weiterhin eine benutzerdefinierte Modell-ID eingeben.
+
+## Wie dein Schlüssel gespeichert wird
+
+Dein persönlicher API-Schlüssel wird auf dem Agent4Jobs-Resume-Server mit AES-256-GCM verschlüsselt, bevor er gespeichert wird, und er wird nie wieder gezeigt. Die Einstellungen zeigen immer nur die letzten vier Zeichen. Wenn eine Funktion den Schlüssel braucht, entschlüsselt der Server ihn nur lange genug, um deinen Anbieter aufzurufen.
+
+Selbst gehostete Instanzen verschlüsseln Schlüssel mit der Umgebungsvariablen `ENCRYPTION_SECRET`. Bis sie gesetzt ist, zeigt **KI** „KI-Verbindungen sind auf diesem Server nicht verfügbar, bis ENCRYPTION_SECRET gesetzt ist.“ Wenn sich das Geheimnis später ändert, können gespeicherte Schlüssel nicht mehr entschlüsselt werden. Der Fehler bittet dich, den Schlüssel erneut einzugeben: Öffne **Einstellungen → KI**, wähle **Bearbeiten** beim Anbieter, füge den Schlüssel ein und wähle **Speichern und testen**.
+
+## Was an deinen Anbieter gesendet wird
+
+Anfragen gehen vom Agent4Jobs-Resume-Server an den Anbieter, den du gewählt hast, unter Verwendung deines Schlüssels. Jede interaktive Aktion bittet dich, ihren Anbieter, ihr Modell und ihre Daten vor dem Senden zu genehmigen. Das Abbrechen hält die Aufgabe verfügbar. Änderungen am Ziel, während die Genehmigung offen ist, erfordern eine weitere Genehmigung. Geplante Anfragen laufen nur, nachdem du den Zeitplan aktiviert hast. Jede Aktion erklärt ihre Eingaben und Verbindung:
+
+| Funktion                      | Was gesendet wird                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assistent                    | Deine Nachricht, der offene Lebenslauf oder das Schreiben (außer du entfernst es aus der Nachricht), die Stellenanzeige und deine Notizen zur verknüpften Bewerbung (außer du entfernst die Anzeige), Anhänge, die du hinzufügst, und die früheren Nachrichten in der Unterhaltung. |
+| **Ausgewählte Zeile verbessern**    | Die Zeile, die du verbesserst, und der Rest dieses Felds.                                                                                                                                                                                         |
+| **Prüfen → Schreiben**          | Der Text deines Lebenslaufs.                                                                                                                                                                                                                      |
+| Importieren einer PDF- oder Word-Datei | PDF: die vollständige Datei nur nach der Wahl des KI-Lesens; lokales Lesen sendet nichts. Word: extrahierter Dokumenttext nach Genehmigung.                                                                                                             |
+| Ein Schreiben entwerfen            | Der verknüpfte Lebenslauf und die Stellenanzeige der Bewerbung.                                                                                                                                                                                          |
+| Eine Bewerbung hinzufügen        | Stellenanzeigentext, den du einfügst oder aus einer URL importierst.                                                                                                                                                                                              |
+
+Karriere fügt diese Verwendungen hinzu:
+
+| Aktion                            | Was gesendet wird                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entwerfen und Prüfen im Arbeitsbereich     | Die Anzeige und Details der Bewerbung, relevantes Vorstellungsgespräch, Notizen, ausgewählte gesendete oder aktuelle Dokumente, nutzbare Fakten und Geschichten, Präferenzen und die Antwort oder Nachricht, die geprüft wird. |
+| Karriere-Coach                      | Deine Nachricht, frühere Nachrichten und Anhänge in der Unterhaltung plus der Bewerbungs- und Wissenskontext, den du eingeschaltet lässt. Webrecherche ist ein getrenntes Opt-in.               |
+| Geplantes Briefing zum Vorstellungsgespräch      | Der Kontext von Vorstellungsgespräch und Bewerbung, den die Vorbereitung auf Vorstellungsgespräche verwendet, über die gewählte KI-Verbindung des Zeitplans.                                                                             |
+| Sprachtranskription               | Deine Aufnahme oder gewählte Audiodatei, an die Sprachverbindung, die neben der Aktion genannt ist.                                                                                                 |
+| Eine Übungsfrage laut vorlesen | Der Fragetext, an die ausgewählte Sprachverbindung; Browsersprache kann stattdessen verwendet werden.                                                                                              |
+
+Textaktionen im Arbeitsbereich verwenden deine Standardverbindung. **Spracheinstellungen** können eine andere sprachfähige Verbindung oder Browsersprache verwenden. Sprachnutzung kann getrennt vom Text-Coaching abgerechnet werden. Automatische Rollenentdeckung verwendet deine Websuchverbindung; sie braucht kein KI-Modell. Siehe [Karriere-Steuerelemente und Daten](/de/guides/career-workspace-reference#coach-kontext-und-ki-aktionen).
+
+Eine direkte OpenAI-, Anthropic- oder Google-Gemini-Verbindung kann die Suche erneut versuchen, nachdem der Webdienst ihren Schlüssel abgelehnt oder sein Kontingent erschöpft hat, wenn du diese Möglichkeit im Freigabedialog der Operation genehmigst. Der Fallback erhält die genehmigte Abfrage und das Suchland, ohne Dokument- oder Wissenskontext hinzuzufügen. Er kann KI-Anfragen und Gebühren hinzufügen. Von benutzerdefinierten Endpunkten und kompatiblen Gateways wird nicht angenommen, dass sie ihn unterstützen; einzelne Modelle können sich weiterhin weigern. Geplante Entdeckung verwendet weiterhin ihren Webdienst.
+
+Wenn Webrecherche im Coach oder Dokumentassistenten fehlschlägt, nennt die Meldung einen abgelehnten Schlüssel, erschöpftes Kontingent oder eine vorübergehende Anfragebegrenzung. **Webzugriff einrichten** öffnet die Reparatur der persönlichen Verbindung, ohne deine ungesendete Nachricht zu verlieren. Ein vom Server verwalteter Dienst verweist dich stattdessen an den Serveradministrator. Wenn verbessertes Seitenlesen fehlschlägt und der eingebaute Leser erfolgreich ist, sagt die Meldung, welcher Leser verwendet wurde; eine funktionierende Serversuche bleibt von deinem persönlichen Seitenleser getrennt.
+
+<Frame caption="Einen abgelehnten Websuchschlüssel im Coach reparieren; fiktive Unterhaltung">
+  <img
+    src="/images/guides/career/coach-web-recovery.png"
+    alt="Der Coach nennt einen abgelehnten Websuchschlüssel, bietet Webzugriff einrichten an und behält die nächste ungesendete Nachricht im Verfasser."
+  />
+</Frame>
+
+Dein Anbieter behandelt diese Daten unter seinen eigenen Bedingungen und seiner Datenschutzrichtlinie. Agent4Jobs Resume behält Assistenten-Unterhaltungen und ihre Anhänge in deinem Konto, bis du die Unterhaltung löschst.
+
+## Verwandte Anleitungen
+
+<CardGroup cols={2}>
+  <Card title="Den Assistenten verwenden" href="/de/guides/using-the-assistant">
+    Bitte um Änderungen und prüfe die Bearbeitungen, die er vorschlägt.
+  </Card>
+  <Card title="Assistenten-Tools" href="/de/guides/ai-agent-tools">
+    Was der Assistent in einer Unterhaltung lesen und tun kann.
+  </Card>
+  <Card title="Deinen Lebenslauf prüfen" href="/de/guides/checking-your-resume">
+    Erhalte eine KI-Prüfung deiner Formulierung im Prüfmodus.
+  </Card>
+  <Card title="Lebensläufe importieren" href="/de/guides/importing-resumes">
+    Verwandle einen vorhandenen PDF- oder Word-Lebenslauf in einen bearbeitbaren.
+  </Card>
+</CardGroup>
+
+<Frame caption="Ein bestandener Test bewahrt eine absichtliche Aus-Wahl.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off.png"
+    alt="Fiktiver kompatibler Anbieter erfolgreich verbunden, während Aus und Standard sichtbar bleiben, mit Anweisungen, ihn in Bearbeiten einzuschalten."
+  />
+</Frame>
+
+<Frame caption="Verbindungssteuerelemente in Telefonbreite, in hellem und dunklem Aussehen.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-light.png"
+    alt="KI-Verbindungssteuerelemente in Telefonbreite mit einem Aus-Anbieter nach einem erfolgreichen Test."
+  />
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-dark.png"
+    alt="Dieselben Verbindungssteuerelemente in dunklem Aussehen."
+  />
+</Frame>
+
+<Frame caption="Ein abgelehnter Schlüssel hält Testen verfügbar und erklärt, was zu prüfen ist.">
+  <img
+    src="/images/guides/using-ai/provider-error-phone.png"
+    alt="Anbieterliste in Telefonbreite mit der Standardverbindung zuerst und einem abgelehnten fiktiven Schlüssel darunter, mit Testen weiterhin verfügbar."
+  />
+</Frame>
+
+Vor jeder Erzeugung prüft der Server die ausgewählten Dokumente und das geteilte Wissen erneut und prüft dann, dass die erfasste KI-Verbindung noch verfügbar ist. Ein Anbieter, der ausgeschaltet oder gelöscht wurde, oder Wissen, das ausgeschlossen wurde, vor dieser Autorisierung verhindert die Anfrage. Die Autorisierung gibt Datenbanksperren frei, bevor sie den Anbieter kontaktiert. Eine Änderung, die nach der Autorisierung festgeschrieben wird, kann mit einer bereits autorisierten Anfrage konkurrieren; sie kann bereits gesendete Daten nicht zurückrufen. Das Ändern des Standards leitet eine genehmigte Anfrage nicht an eine andere Verbindung um.
+
+Beim Upgrade verwenden Konten ohne ausdrücklichen Standard ihren ältesten funktionierenden Anbieter. Dies kann das Ziel ändern, das von älteren API- und MCP-Clients verwendet wird, die zuvor dem zuletzt verwendeten Anbieter folgten. Wähle einen ausdrücklichen Standard in den KI-Einstellungen, um ein bestimmtes Ziel zu behalten.

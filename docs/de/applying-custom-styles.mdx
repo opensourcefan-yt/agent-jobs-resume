@@ -1,0 +1,491 @@
+---
+title: "Benutzerdefinierte Stile anwenden"
+description: "Schreiben Sie CSS-Regeln, die das Aussehen Ihres Lebenslauf-PDFs verändern: Wählen Sie ein Element auf der Seite, gestalten Sie es und erfahren Sie, was die PDF-Engine unterstützt."
+---
+
+Mit benutzerdefinierten Stilen können Sie Details ändern, die die Design-Steuerelemente nicht abdecken, etwa die Farbe eines Eintrags, den Abstand
+zwischen Fähigkeiten oder einen Rahmen unter jeder Abschnittsüberschrift. Sie schreiben sie in einer CSS-ähnlichen Sprache namens Semantic CSS,
+und sie gelten für das PDF: die Seitenvorschau, PDF-Downloads und Ihren öffentlichen Lebenslauf. DOCX- und Markdown-Exporte
+verwenden sie nicht.
+
+Probieren Sie zuerst die regulären **Design**-Steuerelemente aus (Vorlage, Einträge, Schrift, Farbe, Seite und Layout). Sie decken die meisten Änderungen ab und
+funktionieren weiterhin, wenn Sie die Vorlage wechseln. Greifen Sie zu benutzerdefinierten Stilen, wenn Sie etwas Bestimmtes möchten.
+
+## Bevor Sie beginnen
+
+- Benutzerdefinierte Stile gelten pro Lebenslauf. Jeder Lebenslauf hat sein eigenes Stylesheet.
+- Der Editor meldet fatale Stylesheet-Grenzen. Nicht unterstützte Deklarationen oder Selektoren können dennoch übersprungen werden; die
+  Grenzen der Engine sind neben dem Editor aufgeführt. Wenn Sie keine Änderung auf der Seite sehen, prüfen Sie diese Grenzen. Siehe [Wenn eine Regel keine Wirkung hat](#wenn-eine-regel-keine-wirkung-hat).
+- Benutzerdefinierte Stile können keinen Inhalt hinzufügen, keine Schriften oder Bilder laden oder ändern, was ein Abschnitt enthält. Sie gestalten nur neu, was
+  bereits auf der Seite ist.
+
+## Öffnen Sie den Stylesheet-Editor
+
+<Steps>
+  <Step title="Zu Design wechseln">
+    Öffnen Sie Ihren Lebenslauf und wählen Sie **Design** oben im Editor oder drücken Sie <kbd>2</kbd>, wenn Sie nicht in ein
+    Feld tippen.
+  </Step>
+  <Step title="Benutzerdefiniertes CSS öffnen">
+    Wählen Sie **Benutzerdefiniertes CSS** in der Liste der Design-Kategorien. Der Stylesheet-Editor ersetzt die Liste im Panel.
+  </Step>
+</Steps>
+
+<Frame caption="Benutzerdefiniertes CSS hat seine eigene Design-Kategorie">
+  <img
+    src="/images/guides/applying-custom-styles/custom-styles-editor.webp"
+    alt="Editor für benutzerdefiniertes CSS mit Formatieren, Fokusmodus, unterstützten Zielen und Benutzerdefiniertes CSS löschen"
+  />
+</Frame>
+
+Auf der Telefon-Website öffnen Sie **Design → Benutzerdefiniertes CSS**. Die nativen Apps bewahren benutzerdefinierte Stile unter **Seite → Erweitert** auf.
+
+<Note>
+  **Design auf Standardwerte zurücksetzen** berührt Ihre benutzerdefinierten Stile nicht. Es setzt das Aussehen zurück (Schriften, Farben, Abstände) und behält
+  Ihr Stylesheet, Papierformat, Sprache, Datumsformat und Abschnittslayout.
+</Note>
+
+## Einen Abschnitt oder Eintrag gestalten
+
+Der schnellste Weg zu beginnen ist, die Sache auf der Seite auszuwählen, die Sie ändern möchten.
+
+<Steps>
+  <Step title="Klicken Sie es auf der Seite an">
+    Klicken Sie bei geöffnetem Editor für benutzerdefinierte Stile auf der Seite auf die Lebenslauf-Kopfzeile, einen Eintrag (zum Beispiel eine Stelle unter Erfahrung) oder einen
+    Abschnitt ohne Einträge (wie Zusammenfassung).
+  </Step>
+  <Step title="Geben Sie Ihre Deklarationen ein">
+    Der Editor fügt am Ende Ihres Stylesheets eine Regel dafür hinzu, mit einem Kommentar, der benennt, was Sie ausgewählt haben, und setzt den
+    Cursor in die Regel. Geben Sie die gewünschten Deklarationen ein, zum Beispiel `color: #0f766e;`.
+  </Step>
+  <Step title="Prüfen Sie die Seite">
+    Die Seite aktualisiert sich während der Eingabe. Während sich Ihr Cursor in einer Regel befindet, ist alles, was die Regel gestaltet, auf der Seite mit einer
+    gestrichelten Linie umrandet.
+  </Step>
+</Steps>
+
+<Frame caption="Benutzerdefiniertes CSS hat seine eigene Design-Kategorie">
+  <img
+    src="/images/guides/applying-custom-styles/pick-an-entry-on-the-page.webp"
+    alt="Editor für benutzerdefiniertes CSS mit Formatieren, Fokusmodus, unterstützten Zielen und Benutzerdefiniertes CSS löschen"
+  />
+</Frame>
+
+Eine ausgewählte Regel sieht so aus:
+
+```css
+/* Education › University of Washington */
+section[id="education"] item[id="019bef5a-93e4-7746-ad39-48455f6cef9e"] {
+  color: #0f766e;
+}
+```
+
+Wenn das Stylesheet bereits eine Regel mit genau diesem Selektor hat, bewegt ein Klick auf das Element Ihren Cursor in die bestehende
+Regel, statt eine weitere hinzuzufügen.
+
+Auf diese Weise erstellte Regeln verwenden die ID des Eintrags, sodass sie nur diesen einen Eintrag in diesem Lebenslauf betreffen. Um jeden Eintrag einer
+Art zu gestalten, verwenden Sie stattdessen den Abschnittstyp (siehe [Den richtigen Teil Ihres Lebenslaufs ansteuern](#den-richtigen-teil-ihres-lebenslaufs-ansteuern)).
+
+## Einen Eintrag nach Namen finden
+
+Sie können den Selektor eines Eintrags auch hinzufügen, ohne auf die Seite zu klicken. Wo ein Selektor hingehört (außerhalb von `{ }`), beginnen Sie,
+einen Teil des Eintragstitels einzugeben, etwa `Senior`. Die Vorschläge umfassen passende Abschnitte und Einträge, angezeigt als
+„Abschnitt › Eintrag“. Wählen Sie einen aus, um seinen Selektor einzufügen.
+
+<Frame caption="Finden Sie einen Eintrag nach Namen und wählen Sie seinen Selektor">
+  <img
+    src="/images/guides/applying-custom-styles/find-an-entry-by-name.webp"
+    alt="Semantic-CSS-Editor mit eingegebenem Senior und Autovervollständigung, die Erfahrung > Senior Game Developer und andere passende Einträge anbietet"
+  />
+</Frame>
+
+Die Autovervollständigung schlägt auch Elementnamen und Attribute in Selektoren, Eigenschaftsnamen innerhalb einer Regel und Werte nach
+einem Doppelpunkt vor, einschließlich Ihrer eigenen Variablen und der schreibgeschützten `--resume-*`-Variablen. Drücken Sie <kbd>Ctrl</kbd>
+
+<kbd>Space</kbd>, um die Vorschläge ohne Tippen zu öffnen.
+
+Ein paar weitere Editor-Helfer:
+
+- **Fahren Sie** über einen Elementnamen, eine Eigenschaft oder eine `--resume-*`-Variable, um eine kurze Beschreibung zu sehen.
+- **Farbfelder** erscheinen nach Farbwerten. Klicken Sie auf eines, um eine Farbe aus Vorgaben oder einer benutzerdefinierten Auswahl zu wählen; der Wert
+  in Ihrem CSS ändert sich damit.
+- **Suchen** mit <kbd>⌘</kbd> <kbd>F</kbd> (<kbd>Ctrl</kbd> <kbd>F</kbd> unter Windows und Linux).
+
+## Die Editor-Symbolleiste verwenden
+
+| Schaltfläche                                    | Was sie tut                                                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lebenslauf-Änderung rückgängig machen** / **Lebenslauf-Änderung wiederholen** | Geht durch die Änderungen Ihres Lebenslaufs zurück oder vorwärts.                                                                                  |
+| **Stylesheet kopieren**                         | Kopiert das gesamte Stylesheet in Ihre Zwischenablage.                                                                                        |
+| **Stylesheet formatieren**                      | Ordnet Einrückung und Abstände.                                                                                                       |
+| **Fokusmodus öffnen**                           | Öffnet den Editor in einem größeren Seitenpanel mit dem Titel **Semantic-CSS-Stylesheet**. Wählen Sie **Fokusmodus verlassen** oder schließen Sie das Panel, um zurückzugehen. |
+
+Während Sie im Stylesheet-Editor tippen, verwenden <kbd>⌘</kbd> <kbd>Z</kbd> und <kbd>⌘</kbd> <kbd>Shift</kbd>
+
+<kbd>Z</kbd> den lokalen Textverlauf des Editors. Die Schaltflächen der Symbolleiste verwenden den gemeinsamen Verlauf Ihres Lebenslaufs, sodass sie auch
+einen Vorlagenwechsel oder eine andere Lebenslauf-Änderung rückgängig machen können. Siehe [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history).
+
+Ihr Stylesheet wird automatisch mit dem Rest des Lebenslaufs gespeichert und ist Teil jeder gespeicherten Version im **Verlauf**.
+
+## Wenn eine Regel keine Wirkung hat
+
+Fatale Stylesheet-Fehler erscheinen über dem Editor. Bei einzelnen Regeln wendet die PDF-Engine an, was sie versteht, und überspringt den Rest: Eine
+nicht unterstützte Deklaration wird für sich übersprungen, und eine Regel mit einem ungültigen Selektor wird als Ganzes übersprungen. Wenn eine Änderung
+nicht angezeigt wird:
+
+1. **Prüfen Sie, ob der Selektor etwas trifft.** Setzen Sie Ihren Cursor in die Regel. Wenn auf der Seite nichts umrandet ist, trifft der
+   Selektor nichts. Prüfen Sie die Schreibweise (Namen sind kleingeschrieben und unterscheiden Groß- und Kleinschreibung), Attributwerte und ob
+   die aktuelle Vorlage diesen Teil hat.
+2. **Prüfen Sie, ob die Eigenschaft unterstützt wird** für dieses Element. Siehe die [Eigenschaften](#eigenschaften) und
+   [Grenzen der Engine](#grenzen-der-engine) unten. Zum Beispiel funktioniert `background-color` auf Containern wie `section` und
+   `header`, aber nicht auf Textelementen wie `field`.
+3. **Vereinfachen Sie.** Reduzieren Sie die Regel auf einen Selektor und eine Deklaration, bestätigen Sie, dass sie funktioniert, und fügen Sie dann mehr hinzu.
+4. **Prüfen Sie die Grenzmeldung.** Mehr als 128 KB, 1.024 Regeln, 8.192 Deklarationen, 64 Selektoren in einer Regel oder vier verschachtelte Media-Blöcke machen das gesamte Stylesheet unbrauchbar; der Editor meldet dies.
+
+<Warning>
+  Prüfen Sie das heruntergeladene PDF, bevor Sie einen Lebenslauf mit benutzerdefinierten Stilen senden oder teilen. Seitenumbrüche und vorlagenspezifische
+  Details können eine Regel anders aussehen lassen, als Sie beabsichtigt haben.
+</Warning>
+
+### Grenzen der Engine
+
+Die PDF-Engine akzeptiert diese ohne Fehler, zeichnet sie aber nicht:
+
+- Drehung (`transform: rotate(...)`). Die Fotoeinstellungen haben kein Drehungs-Steuerelement, solange der PDF-Engine die Unterstützung fehlt.
+- Gestrichelte und gepunktete Rahmen. Sie werden als durchgezogene Linien gezeichnet.
+- Prozentsätze für Padding, Margin, Abstände und Schriftgrößen. Prozentsätze funktionieren nur für `width`, `height`, ihre `min-`- und
+  `max-`-Formen, `flex-basis`, `left` und `right`.
+- `z-index`, `max-lines`, `text-indent`, `vertical-align`, `object-position` und `-resume-min-presence-ahead`.
+
+Zwei Textgrenzen gelten, ob Sie benutzerdefinierte Stile verwenden oder nicht: Von rechts nach links laufende Zeilen werden von links nach rechts angeordnet und dann
+rechts ausgerichtet, und Zeichen außerhalb des Basisbereichs, wie die meisten Emojis, werden nicht gezeichnet.
+
+## Stile in einen anderen Lebenslauf kopieren
+
+Abschnittstypen, Elementnamen und Feldnamen funktionieren in jedem Lebenslauf. Regeln, die die `id` eines Eintrags verwenden, treffen nur diesen
+Eintrag, und Vorlagenteile existieren nur in ihrer Vorlage.
+
+1. Wählen Sie im Quell-Lebenslauf **Stylesheet kopieren**.
+2. Öffnen Sie im anderen Lebenslauf **Design → Benutzerdefiniertes CSS** und fügen Sie ein.
+3. Entfernen oder schreiben Sie Regeln mit `item[id=...]`-Selektoren und Vorlagenteil-Regeln für eine andere Vorlage um.
+4. Prüfen Sie die Seite und das heruntergeladene PDF.
+
+## Referenz
+
+### Den richtigen Teil Ihres Lebenslaufs ansteuern
+
+Semantic-CSS-Selektoren beschreiben Lebenslauf-Inhalt, nicht das interne Layout einer Vorlage. Elementnamen und Attributnamen
+sind kleingeschrieben und unterscheiden Groß- und Kleinschreibung.
+
+**Lebenslauf-Struktur**
+
+| Element           | Ziele                                                | Typische Verwendung                                     |
+| ----------------- | ---------------------------------------------------- | ------------------------------------------------------- |
+| `resume`          | Der gesamte Lebenslauf                               | Eine Regel auf eine Vorlage beschränken.                |
+| `page`            | Eine erstellte Layoutseite und ihre Überlaufseiten   | Eine Seitengröße oder Hintergrundfarbe festlegen.       |
+| `region`          | Der Kopf-, Haupt-, Seitenleisten- oder hervorgehobene Bereich einer Seite | Einen Layoutbereich gestalten.        |
+| `header`          | Die Lebenslauf-Kopfzeile                             | Den Namens- und Kontaktbereich gestalten.               |
+| `section`         | Ein Abschnitt                                        | Einen Abschnittstyp oder eine Platzierung ansteuern.    |
+| `section-heading` | Der Titel eines Abschnitts                           | Die Überschriftenschrift ändern oder eine Linie darunter hinzufügen. |
+| `section-items`   | Die Einträge in einem Abschnitt                      | Eintrags-Layout und Abstände anpassen.                  |
+| `item`            | Ein Eintrag                                          | Eine Stelle, ein Projekt oder einen ähnlichen Eintrag mit Abstand versehen oder zusammenhalten. |
+| `item-header`     | Die oberste Zeile eines Eintrags                     | Den Titel, das Unternehmen, Daten oder ähnliche Details ausrichten. |
+
+**Kopf- und Eintragsinhalt**
+
+| Element                        | Ziele                                               |
+| ------------------------------ | --------------------------------------------------- |
+| `picture`                      | Das Profilbild.                                     |
+| `name`, `headline`             | Der Name und die Überschrift in der Kopfzeile.      |
+| `contact-list`, `contact-item` | Die Kontaktdaten in der Kopfzeile.                  |
+| `combined-text`                | Ein Wert, den die Vorlage aus mehreren Feldern bildet. |
+| `field`                        | Ein benanntes Feld, etwa eine Position, ein Unternehmen oder ein Datum. |
+| `link`                         | Ein Link.                                           |
+| `icon`, `level`                | Ein Symbol oder ein Fähigkeits- oder Sprachniveau-Indikator. |
+
+**Rich Text und Listen**
+
+| Element                                                                  | Ziele                                                                    |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `rich-text`, `rich-heading`, `blockquote`, `paragraph`                   | Formatierte Textblöcke in Beschreibungen und der Zusammenfassung.         |
+| `list`, `list-item`, `list-marker`, `list-item-content`                  | Eine Liste, eine Listenreihe, ihr Aufzählungszeichen oder ihre Nummer und ihr Text. |
+| `strong`, `emphasis`, `underline`, `strike`, `code`, `text-span`, `mark` | Inline-Formatierung.                                                     |
+| `hard-break`, `horizontal-rule`                                          | Ein Zeilenumbruch oder eine horizontale Linie.                           |
+| `template-part`                                                          | Ein vorlagenspezifisches Detail. Schützen Sie es immer mit einer Vorlage (siehe unten). |
+
+### Einen Selektor mit Attributen eingrenzen
+
+| Attribut      | Verwenden Sie es mit                                      | Beispiel                             |
+| ------------- | --------------------------------------------------------- | ------------------------------------ |
+| `type`        | `section`, `icon`                                         | `section[type="experience"]`         |
+| `placement`   | `region`, `section`                                       | `region[placement="sidebar"]`        |
+| `region`      | `region`, `header`                                        | `region[region="featured"]`          |
+| `origin`      | `section`                                                 | `section[origin="main"]`             |
+| `part`        | `region`, `section`, `contact-item`, `item-header`        | `region[part~="sidebar-background"]` |
+| `template`    | `resume`                                                  | `resume[template="azurill"]`         |
+| `name`        | `field`, `contact-item`, `combined-text`, `template-part` | `field[name="position"]`             |
+| `level`       | `rich-heading`                                            | `rich-heading[level="2"]`            |
+| `direction`   | `list-item-content`                                       | `list-item-content[direction="rtl"]` |
+| `page-number` | `page`                                                    | `page[page-number="1"]`              |
+| `id`          | Jedes Element, das eines hat                              | `section[id="projects"]`             |
+| `role`        | Jedes Element mit Rollen                                  | `field[role~="secondary-text"]`      |
+
+Attribut-Matcher `=`, `~=`, `^=` und `*=` werden unterstützt. `#projects` ist eine Kurzform für `[id="projects"]`, wenn die ID
+ein einfaches Wort ist (Abschnitts-IDs wie `experience` sind es; Eintrags-IDs sind es nicht, verwenden Sie also `item[id="..."]`).
+
+Selektoren können mit Kommas kombiniert werden sowie mit den Kombinatoren Nachfahre (Leerzeichen), Kind (`>`), nächster Geschwister (`+`) und
+späterer Geschwister (`~`). Unterstützte Pseudoklassen: `:root`, `:first-child`, `:last-child`, `:only-child`,
+`:nth-child()`, `:nth-of-type()`, `:is()`, `:where()` und `:not()`. `:nth-of-type` zählt Elemente derselben Art,
+sodass `item:nth-of-type(1)` der erste Eintrag ist.
+
+```css
+section[type="experience"] > section-heading {
+  border-bottom: 1pt solid #0f766e;
+}
+
+region[placement="sidebar"] {
+  background-color: #f8fafc;
+  padding: 18pt;
+}
+
+section[type="experience"] item:nth-of-type(1) {
+  margin-bottom: 12pt;
+}
+```
+
+Um den Hintergrund der zweiten Seite in **Layout** zu ändern, verwenden Sie:
+
+```css
+page[page-number="2"] {
+  background-color: var(--resume-primary-color);
+}
+```
+
+Der Hintergrund bedeckt die gesamte Seite, einschließlich ihrer Ränder. `page-number` zählt Seiten in **Layout**, nicht
+physische PDF-Seiten: Wenn eine erstellte Seite überläuft, verwenden ihre generierten Fortsetzungsseiten denselben Hintergrund.
+
+### Ihre Design-Einstellungen wiederverwenden
+
+Ihre Design-Einstellungen sind als schreibgeschützte `--resume-*`-Variablen verfügbar. Definieren Sie Ihre eigenen Variablen in `:root` und
+verwenden Sie die Werte des Lebenslaufs wieder, sodass Ihre Stile folgen, wenn Sie eine Farbe oder Größe in Design ändern.
+
+```css
+:root {
+  --accent: var(--resume-primary-color);
+  --rule: #cbd5e1;
+}
+
+section-heading {
+  color: var(--accent);
+  border-bottom: 1pt solid var(--rule);
+  letter-spacing: 0.4pt;
+}
+```
+
+Weisen Sie einer `--resume-*`-Variable keinen Wert zu; erstellen Sie stattdessen Ihre eigene, etwa `--accent`.
+
+| Design-Einstellung | Schreibgeschützte Variablen                                                                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Farben          | `--resume-primary-color`, `--resume-text-color`, `--resume-background-color`                                                                                                                                                                                |
+| Schrift         | `--resume-body-font-size`, `--resume-body-line-height`, `--resume-heading-font-size`, `--resume-heading-line-height`                                                                                                                                        |
+| Seite und Layout | `--resume-page-gap-x`, `--resume-page-gap-y`, `--resume-page-margin-x`, `--resume-page-margin-y`, `--resume-page-width`, `--resume-page-height`, `--resume-sidebar-width`                                                                                   |
+| Bild            | `--resume-picture-size`, `--resume-picture-rotation`, `--resume-picture-aspect-ratio`, `--resume-picture-border-radius`, `--resume-picture-border-width`, `--resume-picture-border-color`, `--resume-picture-shadow-width`, `--resume-picture-shadow-color` |
+
+Verwenden Sie `pt` für vorhersehbare Größen in einem PDF. Längen akzeptieren auch `px`, `in`, `mm`, `cm`, `em` und `rem` sowie `%`, wo die
+[Grenzen der Engine](#grenzen-der-engine) es erlauben. `inherit` und `initial` funktionieren als Werte, und `!important` wird respektiert.
+`line-height` nimmt eine Zahl oder einen Prozentsatz (ein Vielfaches der Schriftgröße des Textes) oder eine Länge wie `14pt`.
+
+### Eigenschaften
+
+| Ziel             | Eigenschaften                                                                                                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text             | `color`, `font-size`, `font-style`, `font-weight`, `letter-spacing`, `line-height`, `text-align`, `text-decoration`, `text-transform`, `text-overflow`, `direction`                    |
+| Abstand und Größe | `margin`, `padding` (und ihre Seitenformen), `gap`, `row-gap`, `column-gap`, `width`, `height`, `min-width`, `max-width`, `min-height`, `max-height`, `aspect-ratio`                    |
+| Layout           | `display` (`flex` oder `none`), `flex`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-self`, `order`, `position`, `top`, `right`, `bottom`, `left`, `overflow` |
+| Aussehen         | `background-color`, `border` (und seine Seiten-, Breiten-, Stil-, Farb- und Radiusformen), `opacity`, `transform`, `transform-origin`                                                          |
+| Bild             | `object-fit`, `-resume-shadow-color`, `-resume-shadow-width`                                                                                                                           |
+| Seitenumbrüche   | `break-before`, `break-inside`, `orphans`, `widows`, `size` (nur auf `page`)                                                                                                           |
+
+`background-color` und Rahmen gelten für Container-Elemente (wie `header`, `section`, `item`, `region`), nicht für
+Textelemente. `display: none` verbirgt ein Element, das bereits da ist; um Inhalt zu entfernen, verbergen Sie ihn stattdessen in **Schreiben**,
+sodass er auch aus Exporten weggelassen wird.
+
+Vererbte Texteigenschaften wie `color`, `font-size`, `font-weight` und `text-align` gelten für Container wie
+`section` und `item-header`. Text innerhalb des Containers erbt den Wert, sofern eine Regel auf einem Nachfahren ihn nicht überschreibt.
+Die Stylesheet-Engine löst auch `text-indent` auf Containern auf. Der PDF-Renderer ignoriert es, wie in den
+[Grenzen der Engine](#grenzen-der-engine) beschrieben. Nicht vererbte Eigenschaften wie `text-decoration` und `text-overflow` gelten nur für
+Textelemente.
+
+Hintergründe müssen flache Farben sein. Farbverläufe wie `linear-gradient(...)` werden nicht unterstützt:
+
+```css
+header {
+  background-color: #1e293b;
+}
+```
+
+### Gängige Details gestalten
+
+Listenreihen, Markierungen und Text:
+
+```css
+rich-text list-item {
+  gap: 4pt;
+}
+
+list-marker {
+  color: var(--resume-primary-color);
+}
+
+list-item-content {
+  line-height: 1.35;
+}
+```
+
+Abstand zwischen den Niveausymbolen einer Fähigkeit (`gap` funktioniert auch; `row-gap` ändert diese einzelne Reihe nicht):
+
+```css
+section[type="skills"] level {
+  column-gap: 4pt;
+}
+```
+
+Benannte Felder innerhalb von Einträgen:
+
+```css
+section[type="experience"] field[name="position"] {
+  font-weight: 600;
+}
+
+section[type="experience"] field[name="company"] {
+  color: var(--resume-primary-color);
+}
+```
+
+Jeder Abschnittstyp hat seine eigenen Feldnamen. Ein Feld ist nur auf der Seite, wenn der Eintrag einen Wert dafür hat.
+
+| Abschnittstyp    | Feldnamen                                                              |
+| ---------------- | ------------------------------------------------------------------------ |
+| `summary`        | `content`                                                                |
+| `profiles`       | `network`, `username`                                                    |
+| `experience`     | `company`, `position`, `location`, `period`, `description`               |
+| `education`      | `school`, `area`, `degree`, `grade`, `location`, `period`, `description` |
+| `projects`       | `name`, `period`, `description`                                          |
+| `skills`         | `name`, `proficiency`, `keywords`                                        |
+| `languages`      | `language`, `fluency`                                                    |
+| `interests`      | `name`, `keywords`                                                       |
+| `awards`         | `title`, `date`, `awarder`, `description`                                |
+| `certifications` | `title`, `date`, `issuer`, `description`                                 |
+| `publications`   | `title`, `date`, `publisher`, `description`                              |
+| `volunteer`      | `organization`, `location`, `period`, `description`                      |
+| `references`     | `name`, `position`, `phone`, `description`                               |
+
+Um zum Beispiel zu verhindern, dass Fähigkeitsnamen fett gedruckt werden:
+
+```css
+section[type="skills"] field[name="name"] {
+  font-weight: normal;
+}
+```
+
+In der Kopfzeile hat jedes `contact-item` einen `name` von `email`, `phone`, `location`, `website` oder `custom` (für benutzerdefinierte
+Felder), sodass `contact-item[name="email"]` die E-Mail-Adresse ansteuert.
+
+Symbole erscheinen in Kontaktelementen, Abschnittsüberschriften, Eintragsköpfen (bei Fähigkeiten, Profilen und Interessen) sowie Fähigkeits- oder
+Sprachniveaus. Sie akzeptieren `color`, `opacity` und `font-size`, was die Größe des Symbols festlegt:
+
+```css
+header icon {
+  color: var(--resume-primary-color);
+}
+
+section-heading icon {
+  font-size: 12pt;
+}
+```
+
+`display: none` gilt nicht für Symbole. Um sie zu verbergen, verwenden Sie stattdessen die Symbol-Einstellungen in **Design → Seite** (siehe
+[Seitenformat auswählen](/de/guides/selecting-page-format#symbole-und-link-unterstreichungen-zeigen-oder-ausblenden)).
+
+### Seitenumbrüche und Seitengröße steuern
+
+Beginnen Sie einen Abschnitt auf einer neuen Seite, halten Sie Einträge ganz oder legen Sie eine benutzerdefinierte Seitengröße fest. Prüfen Sie das heruntergeladene PDF nach jeder
+Änderung.
+
+```css
+page {
+  size: 210mm 297mm;
+}
+
+section[type="projects"] {
+  break-before: page;
+}
+
+item {
+  break-inside: avoid;
+}
+```
+
+`size` nimmt `A4`, `letter` oder eine Breite und Höhe. Es gilt nur für `page` und kann nicht innerhalb von `@media` stehen.
+
+`@media`-Abfragen verwenden die Abmessungen der PDF-Seite, nicht Ihr Browserfenster. Unterstützte Merkmale sind `width`, `min-width`,
+`max-width`, `height`, `min-height`, `max-height` und `orientation` (`portrait` oder `landscape`).
+
+```css
+@media (max-width: 600pt) {
+  region[placement="sidebar"] {
+    padding: 12pt;
+  }
+}
+```
+
+### Vorlagenspezifische Teile
+
+Einige Vorlagen legen zusätzliche Details offen, die andere nicht haben. Schützen Sie diese Regeln immer mit `resume[template="..."]`, damit
+sie nach einem Vorlagenwechsel nicht versehentlich gelten.
+
+```css
+resume[template="azurill"] template-part[name="timeline-line"] {
+  background-color: #94a3b8;
+}
+```
+
+| Vorlage   | Selektoren                                                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Azurill   | `template-part[name="timeline-content"]`, `template-part[name="timeline-dot"]`, `template-part[name="timeline-line"]`, `template-part[name="timeline-marker"]` |
+| Bronzor   | `section[part~="interleaved-section-row"]`                                                                                                                     |
+| Chikorita | `template-part[name="contact-row-primary"]`, `template-part[name="contact-row-secondary"]`                                                                     |
+| Ditgar    | `template-part[name="featured-summary"]`, `item-header[part~="item-header-border"]`, `region[part~="sidebar-background"]`                                      |
+| Ditto     | `template-part[name="contact-offset"]`, `template-part[name="header-band"]`, `template-part[name="picture-anchor"]`                                            |
+| Gengar    | `template-part[name="featured-summary"]`, `region[part~="sidebar-background"]`                                                                                 |
+| Glalie    | `template-part[name="sidebar-background"]`                                                                                                                     |
+| Leafish   | `template-part[name="header-body"]`, `template-part[name="header-contact-band"]`, `template-part[name="header-intro"]`                                         |
+| Pikachu   | `template-part[name="header-divider"]`                                                                                                                         |
+| Rhyhorn   | `template-part[name="contact-item-content"]`, `contact-item[part~="contact-item-last"]`                                                                        |
+| Scizor    | `template-part[name="header-name-rule"]`                                                                                                                       |
+| Smeargle  | `template-part[name="featured-summary"]`                                                                                                                       |
+
+Kakuna, Lapras, Meowth, Onyx und Porygon haben keine vorlagenspezifischen Teile.
+
+Jede Vorlage hat auch `template-part[name="item-header-row"]`: die Reihe mit dem Titel und Datum in Einträgen zu Auszeichnungen,
+Zertifizierungen, Projekten und Publikationen. Sie braucht keinen Vorlagenschutz.
+
+Wenn **Design → Einträge → Kopf-Layout** auf **Eine Zeile** steht, hat jede Vorlage auch die Teile dieser einzeiligen Kopfzeile in
+Einträgen zu Erfahrung, Ausbildung und Ehrenamt: `template-part[name="inline-item-header-leading"]`,
+`template-part[name="inline-item-header-middle"]` und `template-part[name="inline-item-header-trailing"]`, plus
+`template-part[name="education-grade-row"]` für die Note und den Ort unter einer Ausbildungskopfzeile. Sie existieren nur in
+Abschnitten, die die einzeilige Kopfzeile verwenden, nicht in der Seitenleiste oder in Abschnitten mit mehr als einer Spalte. Benutzerdefinierte Stile gewinnen weiterhin
+gegenüber den **Einträge**-Einstellungen, sodass eine Regel auf `item-header` den Akzent neu gestalten oder entfernen kann.
+
+### Nicht unterstützt
+
+Klassen, Pseudoelemente (`::before`, `::after`), CSS Grid, `@import`, `@font-face` und andere At-Regeln außer
+`@media`, `url()` und jede externe Datei, Farbverläufe, allgemeine Box-Schatten, Filter, Animationen und Übergänge. Verwenden Sie die
+Design-Steuerelemente für Schriften, das Bild und größere Layout-Änderungen.
+
+## Verwandte Anleitungen
+
+- [Eine Vorlage wählen](/de/guides/choosing-a-template): Eine andere Vorlage bringt Sie vielleicht den größten Teil des Weges ohne CSS.
+- [Typografie anpassen](/de/guides/customizing-typography): Schriften, Größen und Zeilenhöhe aus Design.
+- [Das Layout anordnen](/de/guides/arranging-the-layout): Spalten, Seitenleiste und Seitenumbrüche ohne CSS.
+- [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history): Kehren Sie zu einem Stylesheet zurück, das funktioniert hat.

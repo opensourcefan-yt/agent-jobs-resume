@@ -1,0 +1,64 @@
+---
+title: "Bewerbungseinblicke ansehen"
+description: "Sieh, wie weit deine Bewerbungen kommen, wie oft und wie schnell Menschen antworten, ob angepasste Lebensläufe besser abschneiden, und exportiere ein Bild deiner Stellensuche-Pipeline."
+---
+
+Die **Einblicke**-Ansicht verwandelt deine Bewerbungen in einige einfache Zahlen und Diagramme. Verwende sie, um zu erkennen, wo Dinge stocken, zum Beispiel viele Bewerbungen, aber wenige Antworten, und um zu sehen, ob sich das Anpassen deines Lebenslaufs auszahlt.
+
+Um sie zu öffnen, gehe zu **Bewerbungen** und wähle den Tab **Einblicke**. Ohne Filter zählt Einblicke alle deine Bewerbungen, einschließlich geschlossener. Suche und **Braucht dich** engen jedes Diagramm und jede Quellensumme auf die übereinstimmenden Bewerbungen ein. Schalte **Braucht dich** aus und lösche die Suche, um zu den vollständigen Kontozahlen zurückzukehren.
+
+<Info>
+  Einblicke erscheint, sobald mindestens eine Bewerbung **Beworben** erreicht hat. Bis dahin siehst du stattdessen eine kurze Meldung.
+</Info>
+
+## Die Diagramme lesen
+
+<Frame caption="Deine Bewerbungsgeschichte in Einblicke prüfen">
+  <img
+    src="/images/guides/viewing-application-insights/insights-funnel-and-reply-figures.webp"
+    alt="Bewerbungseinblicke für die fiktive Persona, mit Pipeline- und Antwortzahlen"
+  />
+</Frame>
+
+Deine eigenen Phasen zählen als die Standardphase, zu der sie gehören (siehe [Bewerbungsphasen anpassen](/de/guides/customizing-application-stages)), sodass das Umbenennen oder Neuordnen dieser Zahlen nicht ändert. Der Trichter und das Pipeline-Bild beschriften jede Phase mit dem Namen, den du ihrer Standardphase gegeben hast, etwa **Personalvermittler-Anruf** für ein umbenanntes **Vorauswahl**.
+
+- **Wie weit Bewerbungen kommen**: Für jede Phase von **Beworben** bis **Angebot**, die Anzahl der Bewerbungen, die sie jemals erreicht haben. Dies verwendet den Phasenverlauf jeder Bewerbung, sodass eine Bewerbung, die **Vorstellungsgespräch** erreicht hat und später geschlossen wurde, immer noch für **Beworben**, **Vorauswahl** und **Vorstellungsgespräch** zählt.
+- **Rückmeldung erhalten**: Der Anteil gesendeter Bewerbungen, die eine Antwort erhalten haben. Eine Antwort bedeutet, dass die Bewerbung zu **Vorauswahl** oder später weitergegangen ist oder als **Nicht ausgewählt** geschlossen wurde.
+- **Median bis zur ersten Antwort**: Die typische Anzahl von Tagen zwischen dem Senden einer Bewerbung und dieser ersten Antwort. Es erfordert ein bekanntes Sendedatum und eine getrennte, datierte Antwort in **Aktivität**. Eine importierte spätere Phase mit unbekanntem Datum zählt immer noch als Antwort, trägt aber keine Antwortzeit bei. Eine echte Antwort, die am Sendetag aufgezeichnet wurde, zählt als null Tage. Bearbeite Aktivitätsdaten, wenn du weißt, was geschehen ist.
+- **Angepasster vs. Basislebenslauf**: Vergleicht Bewerbungen, die mit einem für diese Stelle gemachten Lebenslauf gesendet wurden (mit **Einen Lebenslauf anpassen** oder **Für eine Stelle kopieren…**), gegen solche, die mit einem anderen Lebenslauf gesendet wurden. Es zählt nur Bewerbungen mit einem verknüpften Lebenslauf. Mit weniger als 10 davon erinnert es dich, dass die Zahlen klein sind.
+
+## Das Pipeline-Bild
+
+**Wohin deine Bewerbungen gegangen sind** zeichnet deine Pipeline als Fluss von **Gespeichert** bis **Angebot**. Die Zahl über jedem Balken ist, wie viele deiner aktuellen, nicht geschlossenen Bewerbungen bei dieser Phase oder darüber sind, und der Prozentsatz darunter ist, wie viele es von der Phase davor weiter geschafft haben. Die oberste Zeile zeigt, wie viele Bewerbungen aktiv sind, mit geschlossenen Bewerbungen getrennt gezählt. Die Balken verwenden dieselben Phasenfarben wie die Tafel und Liste, auf der eigenen Oberfläche der Seite, sodass das Bild sowohl im hellen als auch im dunklen Design zur App gehört. Phasenbezeichnungen sind die Namen, die du deinen Phasen gegeben hast.
+
+<Frame caption="Deine Bewerbungsgeschichte in Einblicke prüfen">
+  <img
+    src="/images/guides/viewing-application-insights/insights-pipeline-chart.webp"
+    alt="Bewerbungseinblicke für die fiktive Persona, mit Pipeline- und Antwortzahlen"
+  />
+</Frame>
+
+Wähle **PNG exportieren**, um das Bild als `pipeline-flow.png` herunterzuladen, ein hochauflösendes Bild mit einer kleinen Agent4Jobs-Resume-Markierung in der Ecke. Der Export löst die Phasenfarben und Oberfläche aus dem Design auf, das du verwendest, sodass das Bild lesbar bleibt, ob du hell oder dunkel exportierst. Es ist zum Teilen gemacht, zum Beispiel mit einem Mentor oder Karriere-Coach.
+
+<Note>
+  Das Pipeline-Bild zählt nur Bewerbungen, die nicht geschlossen sind, während **Wie weit Bewerbungen kommen** geschlossene
+  enthält. Deshalb können ihre Zahlen abweichen.
+</Note>
+
+## Wöchentliche Aktivität und Quellen
+
+<Frame caption="Deine Bewerbungsgeschichte in Einblicke prüfen">
+  <img
+    src="/images/guides/viewing-application-insights/insights-weekly-and-source-charts.webp"
+    alt="Bewerbungseinblicke für die fiktive Persona, mit Pipeline- und Antwortzahlen"
+  />
+</Frame>
+
+- **Bewerbungen im Zeitverlauf**: Wie viele Bewerbungen du jede Woche über die letzten 8 Wochen gesendet hast, datiert nach ihrem ersten aufgezeichneten **Beworben**-Datum. Importe ohne bekanntes Sendedatum werden aus wöchentlichen Summen ausgelassen. Bewerbungen, die später geschlossen wurden, zählen immer noch; Stellen, die nie **Beworben** erreicht haben, nicht.
+- **Woher Bewerbungen kommen**: Wie viele Bewerbungen jede **Quelle** haben, etwa LinkedIn oder Empfehlung. Fülle die Quelle auf jeder Bewerbung aus, um dies nützlich zu machen. Bewerbungen ohne Quelle werden nicht gezeigt.
+
+## Verwandte Anleitungen
+
+- [Eine Bewerbung verwalten](/de/guides/managing-an-application): Phasendaten und Quellen korrigieren, sodass die Zahlen stimmen.
+- [Einen Lebenslauf für eine Stelle anpassen](/de/guides/tailoring-a-resume-for-a-job): angepasste Kopien machen, um sie gegen deinen Basislebenslauf zu vergleichen.
+- [Bewerbungen verfolgen](/de/guides/tracking-job-applications): die anderen Ansichten.

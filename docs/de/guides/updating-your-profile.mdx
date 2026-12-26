@@ -1,0 +1,105 @@
+---
+title: "Deine Kontodaten aktualisieren"
+description: "Ändere dein Kontofoto, deinen Namen, Benutzernamen, deine E-Mail-Adresse und dein Passwort in den Einstellungen von Agent4Jobs Resume und erfahre, was jede Änderung betrifft."
+---
+
+Deine Kontodaten sind der Name, das Foto, der Benutzername und die E-Mail, die mit deinem Konto verknüpft sind. Du kannst jeden davon in **Einstellungen → Konto** ändern. Diese Seite behandelt auch das Ändern deines Passworts.
+
+<Note>
+  Deine Kontodaten sind von deinen Lebensläufen getrennt. Das Ändern deines Kontonamens oder -fotos ändert nicht den Namen oder das
+  Foto auf irgendeinem Lebenslauf. Diese befinden sich im Abschnitt **Grundlagen** jedes Lebenslaufs.
+</Note>
+
+## Deine Kontodaten öffnen
+
+Wähle deinen Namen unten in der Seitenleiste, um **Einstellungen** zu öffnen. **Konto** öffnet sich zuerst.
+
+Auf einem Telefon öffnet **Einstellungen** zuerst eine kurze Liste. Tippe auf **Konto**.
+
+<Frame caption="Kontosteuerelemente und deine Daten">
+  <img
+    src="/images/guides/updating-your-profile/profile-section.webp"
+    alt="Kontoeinstellungen für den fiktiven Alex Morgan"
+  />
+</Frame>
+
+## Anmeldesicherheit in der nativen App verwalten
+
+Öffne in der iOS- oder Android-App **Einstellungen → Konto** und wähle **E-Mail**, **Passwort**, **Verifizierung in zwei Schritten**, **Passkeys** oder **Verknüpfte Konten**. Jedes öffnet seinen eigenen Abschnitt im authentifizierten Browser-Tab deines Servers innerhalb der App. Die native Anmeldung kopiert deine App-Anmeldedaten nicht in den Browser; du musst dich dort möglicherweise anmelden.
+
+Der Browser muss dasselbe Konto wie die App verwenden. Wenn ein anderes Konto angemeldet ist, bleiben die Verwaltungssteuerelemente verborgen. Wähle **Erneut anmelden** und melde dich mit dem Konto an, das die Einstellungen geöffnet hat. Du kehrst zu dem Abschnitt zurück, den du ausgewählt hast. Das Schließen des Browsers, ohne etwas zu ändern, lässt dein Konto unverändert.
+
+<Frame caption="Ein anderes Browser-Konto muss sich erneut anmelden, bevor es die Sicherheit verwalten kann">
+  <img
+    src="/images/guides/updating-your-profile/native-browser-account-check.png"
+    alt="Kontoeinstellungen, die Verwaltungssteuerelemente verbergen und darum bitten, sich mit dem Konto anzumelden, das diese Einstellungen geöffnet hat, mit einer Schaltfläche Erneut anmelden"
+  />
+</Frame>
+
+Passwortprüfungen, die Genehmigung der aktuellen Adresse, die Passkey-Verifizierung und die Einschränkung, deine letzte Anmeldemethode nicht trennen zu können, gelten weiterhin. Die Verifizierung in zwei Schritten braucht ein Passwort; Server ohne Anbieter für soziale Anmeldung sagen das unter **Verknüpfte Konten**. Wenn du den Browser schließt, aktualisiert die App dein Profil und deine API-Schlüssel-Liste, wenn das öffnende Konto noch angemeldet ist.
+
+## Deinen Namen, Benutzernamen oder deine E-Mail ändern
+
+Wähle **Bearbeiten** oder **Ändern** neben dem Wert, gib den neuen Wert ein und wähle dann **Speichern**. **Abbrechen** behält den gespeicherten Wert.
+
+Wenn ein Wert nicht gespeichert werden kann, bleibt er mit dem Grund darunter im Feld, zum Beispiel wenn ein Benutzername bereits vergeben ist.
+
+- **Name**: bis zu 64 Zeichen. Wird in der App angezeigt, nicht auf deinen Lebensläufen.
+- **Benutzername**: 3 bis 64 Zeichen, mit lateinischen Buchstaben a–z, Zahlen, Punkten, Bindestrichen und Unterstrichen. Das Feld zeigt deine Website-Adresse davor, weil der Benutzername Teil jedes öffentlichen Lebenslauf-Links ist.
+- **E-Mail**: siehe unten. Das Ändern erfordert einen zusätzlichen Schritt.
+
+<Warning>
+  Das Ändern deines Benutzernamens ändert die Adresse jedes öffentlichen Lebenslaufs. Wenn irgendein Lebenslauf öffentlich ist, sagt Agent4Jobs Resume zuerst,
+  wie viele Links sich ändern werden; wähle **Benutzernamen ändern**, um fortzufahren, oder **Benutzernamen behalten**, um den alten wieder einzusetzen. Für
+  30 Tage bleibt dein alter Benutzername für dich reserviert, und Links, die du bereits geteilt hast, etwa der auf einer
+  Bewerbung, senden Besucher an die neue Adresse. Danach funktionieren sie nicht mehr, also teile vorher die neuen Links.
+</Warning>
+
+### Eine neue E-Mail-Adresse bestätigen
+
+Wenn du die **E-Mail** änderst und deine aktuelle Adresse verifiziert ist, sendet Agent4Jobs Resume zuerst einen Genehmigungslink an die aktuelle Adresse, damit niemand sonst dein Konto verschieben kann. Öffne ihn und öffne dann den Bestätigungslink, der an der neuen Adresse eintrifft. Dein Konto behält die alte Adresse, bis beides erledigt ist, sodass das Feld sie wieder zeigt, mit einer Zeile darunter, die die Adresse nennt, auf die die Änderung wartet. Wähle **Erneut senden**, um den Link noch einmal zu senden, oder **Abbrechen**, um die Anfrage auf diesem Gerät zu vergessen; die Links funktionieren nach einer Stunde nicht mehr. Prüfe beide Posteingänge, einschließlich Spam. Auf einem Server, der keine E-Mail senden kann, kann die Adresse in der App nicht geändert werden.
+
+Wenn deine aktuelle Adresse nicht verifiziert ist, geht der Bestätigungslink direkt an die neue Adresse.
+
+Wenn deine aktuelle Adresse noch nicht verifiziert ist, ist **E-Mail** als **Nicht verifiziert** markiert, mit **Link erneut senden** daneben. Bei selbst gehosteten Kopien ohne E-Mail-Zustellung erscheint kein Link zum erneuten Senden. Die Zeile sagt, dass der Server keine E-Mail senden kann, sodass die Adresse dort nicht geändert werden kann, und bittet dich, die Person zu kontaktieren, die ihn betreibt.
+
+## Dein Foto ändern
+
+Wähle **Foto ändern** und wähle ein Bild. Es wird sofort hochgeladen und ersetzt deine Initialen in der gesamten App. Bilder bis zu 10 MB funktionieren; die Website verkleinert sie normalerweise auf 800 × 800 Pixel. Wähle **Foto entfernen**, um zu deinen Initialen zurückzukehren.
+
+## Dein Passwort ändern
+
+<Steps>
+  <Step title="Den Passwortdialog öffnen">
+    Wähle in **Anmeldung und Sicherheit** neben **Passwort** die Option **Ändern**.
+  </Step>
+
+<Step title="Dein aktuelles und neues Passwort eingeben">
+  Fülle **Aktuelles Passwort** und **Neues Passwort** aus. Das neue Passwort muss sich vom aktuellen unterscheiden und mindestens 8 Zeichen lang sein. Wähle **Von allen anderen Geräten abmelden**, um deine anderen Sitzungen beim Ändern zu widerrufen.
+</Step>
+
+  <Step title="Passwort ändern wählen">
+    Eine Meldung bestätigt die Änderung. Du bleibst auf diesem Gerät angemeldet.
+  </Step>
+</Steps>
+
+<Frame caption="Dein Passwort aus Konto ändern">
+  <img
+    src="/images/guides/updating-your-profile/update-password-dialog.webp"
+    alt="Dialog zum Ändern des Passworts mit Feldern für aktuelles und neues Passwort"
+  />
+</Frame>
+
+Wenn du dich mit einem sozialen Konto registriert hast, lautet die Zeile **Passwort** **Du meldest dich ohne eines an**, und die Schaltfläche sagt **Passwort festlegen**. Gib ein neues Passwort ein und wähle **Passwort festlegen**, um es als weitere Anmeldemöglichkeit hinzuzufügen. Anders als bei einer Passwortzurücksetzung bleibst du auf deinen anderen Geräten angemeldet und behältst deine Passkeys, API-Schlüssel und verbundenen Apps. Du musst dich innerhalb der letzten 24 Stunden angemeldet haben.
+
+## Sehen, wo du angemeldet bist
+
+Die Zeile **Sitzungen** in **Anmeldung und Sicherheit** zeigt, wie viele Geräte in deinem Konto angemeldet sind. Wähle **Verwalten**, um sie aufzulisten, die zuletzt aktiven zuerst. Jeder Eintrag nennt den Browser und das System, etwa **Chrome auf macOS**, mit dem Zeitpunkt der letzten Aktivität. Das Gerät, das du verwendest, ist als **Dieses Gerät** markiert.
+
+Wähle **Abmelden** neben einem beliebigen anderen Gerät, um seine Sitzung zu beenden. Um dich überall sonst auf einmal abzumelden, ändere dein Passwort und wähle **Von allen anderen Geräten abmelden**.
+
+## Verwandte Anleitungen
+
+- [Soziale Konten verknüpfen](/de/guides/linking-social-accounts): Melde dich mit Google, GitHub oder LinkedIn an.
+- [Aussehen und Sprache ändern](/de/guides/changing-appearance-and-language): Design und Oberflächensprache.
+- [Deine Angaben ausfüllen](/de/guides/filling-in-your-details): Der Name, das Foto und die Kontaktdaten auf einem Lebenslauf.

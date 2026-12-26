@@ -1,0 +1,99 @@
+---
+title: "Große RPC-Anfragen"
+description: "Referenz für das Staged-Body-Protokoll, mit dem RPC-Anfragen, die größer als Vercels Anfragegrenze von 4,5 MB sind, eine Agent4Jobs-Resume-Installation erreichen."
+---
+
+Vercel begrenzt den Anfragetext einer Function auf 4,5 MB. Bei einer auf Vercel gehosteten Agent4Jobs-Resume-Installation werden größere RPC-Anfragen, etwa große Datei-Uploads oder Assistenten-Anhänge, zuerst in einen privaten Blob-Speicher hochgeladen. Der Server stellt dann die ursprüngliche Anfrage wieder her und führt sie mit der üblichen Authentifizierung, Validierung und den üblichen Grenzen aus.
+
+Die Web-App erledigt das für Sie: Sie stellt jeden RPC-Anfragetext ab 3 MiB bereit und sendet kleinere Texte direkt. Sie brauchen diese Seite nur, wenn Sie einen eigenen Client für `/api/rpc` gegen eine Vercel-Installation schreiben.
+
+## Geltungsbereich
+
+| Punkt               | Wert                                                                                                                                                                                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gilt für            | Nur `POST /api/rpc/...`                                                                                                                                                                                                                              |
+| Gilt nicht für      | Die REST-API (`/api/openapi`) und MCP (`/mcp`). Ihre Texte unterliegen auf Vercel weiterhin der Grenze von 4,5 MB.                                                                                                                                  |
+| Verfügbar auf       | Installationen, die auf Vercel mit Blob-Speicher laufen (`STORAGE_BACKEND=blob`, dort der Standard). Überall sonst gibt der Vorbereitungsschritt `404` zurück, und Sie senden die Anfrage direkt. Die Bereitstellung braucht auch Redis; ohne Redis gibt der Vorbereitungsschritt `503` zurück. |
+| Maximale bereitgestellte Größe | 160 MiB serialisierte Anfrage-Bytes, einschließlich Base64 und RPC-Framing                                                                                                                                                                |
+| Lebensdauern        | Upload-URL: 5 Minuten. Bereitstellungsreferenz: 10 Minuten.                                                                                                                                                                                          |
+| Nutzungsanzahl      | Eine. Die Referenz ist verbraucht, sobald eine Finalisierungsanfrage die Benutzer- und Pfadprüfungen besteht, unabhängig davon, ob der RPC-Aufruf danach gelingt oder fehlschlägt.                                                                  |
+| Rate-Limit          | 30 Vorbereitungsanfragen pro Benutzer und Minute                                                                                                                                                                                                     |
+
+## Protokoll
+
+### 1. Vorbereiten
+
+Teilen Sie dem Server mit, was Sie senden werden.
+
+```http
+POST /api/storage/stage
+Content-Type: application/json
+x-api-key: YOUR_API_KEY
+
+{ "path": "/api/rpc/storage/uploadFile", "contentType": "multipart/form-data; boundary=...", "size": 10485861 }
+```
+
+| Feld          | Typ     | Beschreibung                                                                        |
+| ------------- | ------- | ----------------------------------------------------------------------------------- |
+| `path`        | string  | Pfadname und Query-String der ursprünglichen RPC-Anfrage. Muss mit `/api/rpc` beginnen. |
+| `contentType` | string  | Der `Content-Type`-Header der ursprünglichen Anfrage, einschließlich einer eventuellen Multipart-Grenze. |
+| `size`        | integer | Genaue Byte-Länge des serialisierten ursprünglichen Textes. Höchstens 167.772.160 (160 MiB). |
+
+Authentifizieren Sie sich mit einem `x-api-key`-Header, einem OAuth-Bearer-Token oder einem Sitzungs-Cookie. Wenn die Anfrage einen `Origin`-Header trägt, muss er mit der eigenen Origin der Installation übereinstimmen.
+
+Antwort `200`:
+
+```json
+{ "id": "3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44", "url": "https://..." }
+```
+
+Wenn Sie `404` erhalten, stellt die Installation keine Texte bereit (zum Beispiel läuft sie in Docker). Senden Sie die ursprüngliche Anfrage unverändert und überspringen Sie die Bereitstellung auch bei späteren Anfragen.
+
+### 2. Hochladen
+
+Laden Sie die genauen Text-Bytes an die URL aus Schritt 1 hoch.
+
+```http
+PUT <url from step 1>
+Content-Type: application/octet-stream
+
+<exact serialized body bytes>
+```
+
+Senden Sie Ihre Agent4Jobs-Resume-Zugangsdaten nicht an diese URL. Der Text muss genau `size` Bytes umfassen und als `application/octet-stream` gesendet werden.
+
+### 3. Finalisieren
+
+Senden Sie die ursprüngliche Anfrage mit leerem Text und der Bereitstellungsreferenz im Header `x-resume-staged-body`:
+
+```http
+POST /api/rpc/storage/uploadFile
+x-api-key: YOUR_API_KEY
+x-resume-staged-body: 3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44
+```
+
+Verwenden Sie denselben `path` (einschließlich Query-String) und denselben Benutzer wie in Schritt 1. Der Server ersetzt den Text durch die bereitgestellten Bytes, setzt `Content-Type` auf den gespeicherten `contentType`, löscht das bereitgestellte Objekt und gibt die normale RPC-Antwort zurück.
+
+## Fehler
+
+| Status | Schritt              | Ursache                                                                                                                         |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | Vorbereiten          | Ungültiges JSON, ein `path` außerhalb von `/api/rpc` oder auf einer anderen Origin, oder `size` über dem Maximum.              |
+| `400`  | Finalisieren         | Fehlerhafte Referenz, eine andere Methode als `POST`, Bereitstellung auf dieser Installation nicht verfügbar oder das bereitgestellte Objekt fehlt. |
+| `401`  | Vorbereiten, Finalisieren | Nicht authentifiziert, oder der `Origin`-Header stimmt nicht überein.                                                      |
+| `403`  | Finalisieren         | Die Referenz gehört einem anderen Benutzer oder einem anderen Pfad.                                                            |
+| `404`  | Vorbereiten          | Die Bereitstellung ist auf dieser Installation nicht verfügbar.                                                                 |
+| `409`  | Finalisieren         | Eine parallele Anfrage hat die Referenz bereits verwendet.                                                                      |
+| `410`  | Finalisieren         | Die Referenz ist abgelaufen oder wurde bereits verwendet.                                                                       |
+| `413`  | Finalisieren         | Die hochgeladene Byte-Anzahl unterscheidet sich von `size`.                                                                     |
+| `429`  | Vorbereiten          | Rate-Limit überschritten.                                                                                                       |
+| `503`  | Vorbereiten          | Redis ist nicht verfügbar.                                                                                                      |
+
+Ein `404` bei der Vorbereitung lässt die Web-App den RPC direkt senden. Andere erfolglose Vorbereitungsantworten und erfolglose Byte-Upload-Antworten stoppen vor der Finalisierung und zeigen einen übersetzten Fehler mit dem HTTP-Status. Wenn eine Anfrage fehlschlägt, bevor eine Antwort eintrifft, ist kein HTTP-Status verfügbar.
+
+Eine Referenz kann nicht erneut versucht werden. Wenn eine Finalisierungsantwort verloren geht, prüfen Sie, ob die Änderung gespeichert wurde, bevor Sie die Anfrage erneut bereitstellen und senden.
+
+## Verwandte Seiten
+
+- [Die API verwenden](/de/guides/using-the-api): Die REST-API, die die meisten Integrationen verwenden sollten.
+- [Auf Vercel bereitstellen](/de/self-hosting/vercel): Hosting-Anforderungen, einschließlich Blob-Speicher und Redis.

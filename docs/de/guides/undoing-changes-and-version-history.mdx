@@ -1,0 +1,155 @@
+---
+title: "Änderungen rückgängig machen und Versionsverlauf"
+description: "Mache die letzten Bearbeitungen im Editor von Agent4Jobs Resume rückgängig, speichere benannte Versionen und sieh dir eine frühere Version eines Lebenslaufs oder Anschreibens in der Vorschau an oder stelle sie wieder her."
+---
+
+Agent4Jobs Resume gibt dir zwei Wege zurück. **Rückgängig** macht deine letzten Bearbeitungen rückgängig, solange der Lebenslauf geöffnet ist. **Verlauf**
+bewahrt gespeicherte Versionen des Dokuments auf dem Server auf, sodass du dir den Lebenslauf von gestern oder den an ein
+Unternehmen gesendeten ansehen und zurückholen kannst.
+
+## Rückgängig und Wiederholen
+
+Im Lebenslauf-Editor geht Rückgängig deine Änderungen Schritt für Schritt zurück: Tippen, Hinzufügen oder Löschen von Einträgen, Verschieben von Abschnitten,
+Vorlagen- und Designänderungen, benutzerdefinierte Stile und Bearbeitungen, die du vom Assistenten übernimmst.
+
+| Aktion      | Mac                                        | Windows und Linux                                                             |
+| ----------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Rückgängig  | <kbd>⌘</kbd> <kbd>Z</kbd>                  | <kbd>Ctrl</kbd> <kbd>Z</kbd>                                                  |
+| Wiederholen | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> oder <kbd>Ctrl</kbd> <kbd>Y</kbd> |
+
+Diese Tastenkombinationen machen Änderungen am gesamten Lebenslauf rückgängig, wenn sich dein Cursor nicht in einem Textfeld befindet. Innerhalb eines Felds machen sie dein Tippen
+in diesem Feld rückgängig. Klicke zuerst außerhalb des Felds, um eine Änderung wie einen Vorlagenwechsel rückgängig zu machen.
+
+Die Schaltflächen **Rückgängig** und **Wiederholen** (geschwungene Pfeile) in der Editorleiste gehen immer durch den Verlauf des gesamten Lebenslaufs, selbst
+während du in einem Feld tippst, wo die Tastenkombinationen stattdessen das Tippen in diesem Feld rückgängig machen. In der mobilen App befinden sie sich in der
+oberen Leiste jedes Tabs. Sie sind abgeblendet, wenn es nichts rückgängig zu machen oder zu wiederholen gibt.
+
+Viele Aktionen zeigen außerdem direkt nach dem Ausführen eine Meldung mit einer Schaltfläche **Rückgängig**, zum Beispiel das Löschen eines Eintrags,
+der Wechsel der Vorlage, **Auf eine Seite anpassen** oder **Design-Standardeinstellungen zurücksetzen**. Diese Schaltfläche nimmt nur diese Aktion zurück.
+Wenn du seitdem etwas anderes bearbeitet hast, macht sie deine neuere Bearbeitung nicht rückgängig: Ein gelöschter Eintrag oder Abschnitt oder ein geleerter Abschnitt
+kommt dorthin zurück, wo er war, und bei anderen Aktionen sagt dir die Meldung, dass du Rückgängig verwenden sollst, um deine Änderungen Schritt für Schritt zurückzugehen.
+
+So verhält sich Rückgängig:
+
+- **Tippen wird zu einem Schritt zusammengefasst.** Bearbeitungen desselben Felds im Abstand von weniger als einer Sekunde werden zusammen rückgängig gemacht, sodass ein Rückgängig
+  einen Satz statt eines Buchstabens entfernt.
+- **Bis zu 200 Schritte** werden aufbewahrt.
+- **Rückgängig gilt, solange der Lebenslauf geöffnet ist.** Das Neuladen der Seite oder das erneute Öffnen des Lebenslaufs beginnt einen neuen Rückgängig-Verlauf.
+  Dasselbe gilt für das Wiederherstellen einer Version oder eine Änderung, die von woanders eintrifft, etwa aus einem anderen Tab oder einem API-Client.
+
+Der Anschreiben-Editor hat ebenfalls **Rückgängig** und **Wiederholen** in seiner Editorleiste. Diese stellen Änderungen am gesamten Schreiben wieder her; Tastenkombinationen innerhalb eines Textfelds machen das Tippen in diesem Feld rückgängig.
+
+Ein übernommener **Verbessern**-Vorschlag ist ein eigener Schritt. Rückgängig und Wiederholen stellen seine Anfrageverweise zusammen mit seiner Formulierung wieder her,
+einschließlich eines übernommenen Vorschlags, dessen Formulierung unverändert ist. Frühere Import- oder Entwurf-Quellen des Schreibens bleiben angehängt.
+Diese Aktionen senden keine weitere KI-Anfrage; die wöchentliche Nutzung enthält weiterhin den ursprünglichen Versuch.
+
+<Tip>
+  Änderungen, die nicht gespeichert werden konnten, zum Beispiel weil du offline gegangen bist oder den Tab geschlossen hast, werden auf deinem Gerät aufbewahrt. Beim
+  nächsten Öffnen des Lebenslaufs kommen sie zurück und werden gespeichert, und der Editor teilt dir mit, dass er sie wiederhergestellt hat.
+</Tip>
+
+## Verlauf öffnen
+
+Wähle in einem Fenster mit Desktop-Breite das **Verlauf**-Symbol (eine Uhr) in der Editorleiste neben dem Assistenten-Symbol.
+Der Verlauf nimmt den Platz des aktuellen Panels ein und hält das Dokument sichtbar. Wähle in einem schmaleren Fenster oder auf einem Telefon den
+Namen des Lebenslaufs oben links, um das Dokumentmenü zu öffnen, und dann **Verlauf**.
+
+<Frame caption="Der Verlauf nimmt den Platz des aktuellen Panels ein">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-tab.webp"
+    alt="Verlauf-Panel mit Bearbeitungssitzungen, der benannten Version Vor der Zusammenfassungs-Überarbeitung und gesendeten Versionen neben dem Lebenslauf von Alex Morgan"
+  />
+</Frame>
+
+Jede Version zeigt einen Titel, wann sie gespeichert wurde (zum Beispiel „Heute 14:02“, „Gestern 09:15“ oder ein Datum) und wie sie
+gespeichert wurde. Der Verlauf zeigt die 100 neuesten Versionen.
+
+## Was automatisch gespeichert wird
+
+Du musst nichts speichern, damit der Verlauf funktioniert. Versionen werden hinzugefügt, wenn:
+
+| Titel im Verlauf           | Gespeichert, wenn                                                                                                                                                                                              | Aufbewahrt                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Erstellt** / **Importiert** | Du den Lebenslauf erstellst oder importierst.                                                                                                                                                                        | Bis du den Lebenslauf löschst |
+| **Bearbeitungssitzung**        | Du bearbeitest. Jeder Besuch im Editor behält eine Version mit ihrem neuesten Stand, höchstens alle zwei Minuten aktualisiert.                                                                                        | 90 Tage                     |
+| **KI-Bearbeitung**                | Eine Änderung über die API eintrifft, zum Beispiel von einem MCP-Client oder einem anderen mit deinem Konto verbundenen KI-Tool. Bearbeitungen, die du im Editor vom Assistenten übernimmst, zählen als Teil deiner Bearbeitungssitzung. | 90 Tage                     |
+| **Gesendet an** _Unternehmen_      | Eine mit diesem Lebenslauf verknüpfte Bewerbung erstmals zu **Beworben**, **Vorauswahl**, **Vorstellungsgespräch** oder **Angebot** wechselt.                                                                                             | Bis du den Lebenslauf löschst |
+| **Vor der Wiederherstellung**         | Unmittelbar bevor du eine Version wiederherstellst.                                                                                                                                                                      | Bis du den Lebenslauf löschst |
+| **Version wiederhergestellt**     | Direkt nachdem du eine Version wiederhergestellt hast.                                                                                                                                                                      | 90 Tage                     |
+| _Dein Name_                | Du eine benannte Version speicherst.                                                                                                                                                                               | Bis du sie löschst         |
+
+Lebensläufe und Anschreiben haben beide einen Verlauf. Die Versionen eines Schreibens funktionieren genauso; es erscheinen nur die Arten, die für
+Schreiben gelten.
+
+## Eine benannte Version speichern
+
+Benenne eine Version vor einer großen Änderung oder wenn du den Lebenslauf irgendwohin sendest, damit sie später leicht zu finden ist.
+
+<Steps>
+  <Step title="Verlauf öffnen">Wähle das **Verlauf**-Symbol oder öffne das Menü mit dem Dokumentnamen und wähle **Verlauf**.</Step>
+  <Step title="Einen Namen eingeben">
+    Gib unter **Den Lebenslauf so benennen, wie er jetzt ist** einen kurzen Namen ein, etwa „An Lumen gesendet“ oder „Vor der Anpassung“ (bis zu 80
+    Zeichen).
+  </Step>
+  <Step title="Speichern">
+    Wähle **Version speichern**. Die Version erscheint in der Zeitleiste mit einem Lesezeichen-Symbol und dem Detail „benannt“.
+  </Step>
+</Steps>
+
+Um eine benannte Version umzubenennen oder zu löschen, zeige darauf, wähle **⋯** und dann **Umbenennen…** oder **Löschen**. Nur benannte
+Versionen können umbenannt oder gelöscht werden; die anderen werden so lange aufbewahrt, wie es die obige Tabelle angibt.
+
+## Eine Version in der Vorschau ansehen und wiederherstellen
+
+<Steps>
+  <Step title="Eine Version auswählen">
+    Wähle eine beliebige Version in der Zeitleiste. Die Seite zeigt diese Version schreibgeschützt, und eine Leiste oben im Verlauf sagt,
+    welche Version du ansiehst.
+  </Step>
+  <Step title="Sie wiederherstellen oder zurückgehen">
+    Wähle **Diese Version wiederherstellen**, um sie zu deinem aktuellen Lebenslauf zu machen, oder **Zurück zu jetzt**, um sie zu verlassen. Das Schließen des Panels
+    bringt dich ebenfalls zu jetzt zurück.
+  </Step>
+</Steps>
+
+<Frame caption="Eine benannte Version in der Vorschau ansehen, ohne sie wiederherzustellen">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-viewing-a-named-version.webp"
+    alt="Lebenslauf-Editor beim Ansehen der benannten Version Vor der Zusammenfassungs-Überarbeitung mit Steuerelementen zum Wiederherstellen und Zurückkehren"
+  />
+</Frame>
+
+Das Wiederherstellen wirft nie etwas weg. Bevor es deinen Lebenslauf ersetzt, speichert Agent4Jobs Resume den aktuellen Stand als
+**Vor der Wiederherstellung** und fügt danach **Version wiederhergestellt** hinzu. Um eine Wiederherstellung rückgängig zu machen, stelle **Vor der Wiederherstellung** wieder her.
+
+Wenn du eine benannte Version wiederherstellst, tragen beide Einträge ihren Namen, etwa **Vor der Wiederherstellung von „An Lumen gesendet“** und
+**„An Lumen gesendet“ wiederhergestellt**, und die Bestätigung sagt, welche Version zurückgekommen ist.
+
+<Frame caption="Das Wiederherstellen speichert zuerst den vorherigen Stand">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-after-restoring.webp"
+    alt="Verlauf-Zeitleiste nach dem Wiederherstellen einer benannten Version, einschließlich der Einträge Vor der Wiederherstellung und Version wiederhergestellt"
+  />
+</Frame>
+
+<Note>
+  Das Wiederherstellen leert den Rückgängig-Verlauf des Editors, sodass <kbd>⌘</kbd> <kbd>Z</kbd> es nicht umkehren kann. Verwende stattdessen **Vor der Wiederherstellung**.
+  Ein gesperrter Lebenslauf kann nicht überschrieben wiederhergestellt werden; wähle zuerst **Bearbeitung entsperren** im Dokumentmenü.
+</Note>
+
+Eine Version enthält den gesamten Lebenslauf: Inhalt, Design, benutzerdefinierte Stile und private Notizen. Ihre Einstellungen für den öffentlichen Link sind kein
+Teil davon.
+
+Bei KI-Importen aus PDF und Word zeigt der **Verlauf** auf Web und Mobilgeräten außerdem den ursprünglichen Anbieter, das Modell und die Anfrageversuche der gespeicherten Version. Kopien und Wiederherstellungspunkte behalten die mit diesem Inhalt gepaarten Quellen. Ältere Versionen ohne aufgezeichnete Quellen zeigen, dass der Anfrageverlauf nicht verfügbar ist; das bedeutet nicht, dass keine KI verwendet wurde. Das Wiederherstellen oder Kopieren führt das Modell nie erneut aus. Anfragequellen bleiben privat und sind in **Alles exportieren** enthalten, nicht in öffentlichen Lebensläufen oder Downloads für Arbeitgeber.
+
+<Accordion title="Wiederherstellungskopien im Browser">
+  Wenn das Speichern eines Lebenslaufs fehlschlägt, kann eine Wiederherstellungskopie bis zu sieben Tage in diesem Browser bleiben. Erfolgreiches Abmelden oder
+  das Löschen des Kontos entfernt diese Kopien, gespeicherte Kontakt-Schnappschüsse und Karriereentwürfe aus dem Browser-Speicher. Speichere oder exportiere
+  unfertige Arbeit, bevor du dich abmeldest. Auf dem Server gespeicherte Versionen folgen den obigen Aufbewahrungsregeln des Verlaufs.
+</Accordion>
+
+## Verwandte Anleitungen
+
+- [Bewerbungen verfolgen](/de/guides/tracking-job-applications): Bewerbungen behalten die genaue Version, die du gesendet hast.
+- [Den Assistenten verwenden](/de/guides/using-the-assistant): Übernommene Bearbeitungen können wie jede andere Änderung rückgängig gemacht werden.
+- [Tastenkombinationen](/de/guides/keyboard-shortcuts): Jede Editor-Tastenkombination an einem Ort.

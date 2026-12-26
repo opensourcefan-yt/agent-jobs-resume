@@ -1,0 +1,212 @@
+---
+title: "Bewerbungen mit MCP verwalten"
+description: "Verfolgen Sie Stellenbewerbungen aus einem KI-Client, der mit Agent4Jobs Resume verbunden ist: Positionen hinzufügen, Phasen verschieben, Vorstellungsgespräche planen, gesendete PDFs anhängen und Anschreiben entwerfen."
+---
+
+Sobald Ihr KI-Client mit dem MCP-Server von Agent4Jobs Resume verbunden ist, können Sie Ihre Stellensuche aus einem Chat führen: Positionen hinzufügen, die Sie finden, Bewerbungen durch ihre Phasen bewegen, Notizen und Vorstellungsgespräche protokollieren, die PDFs anhängen, die Sie gesendet haben, und Match-Bewertungen oder angepasste Lebensläufe anfordern. Diese Anleitung gibt Ihnen Prompts, die gut funktionieren, und erklärt, was jeder hinter den Kulissen tut.
+
+## Bevor Sie beginnen
+
+- Verbinden Sie Ihren Client mit OAuth oder einem API-Schlüssel mit dem MCP-Server. Siehe [Den MCP-Server verwenden](/de/guides/using-the-mcp-server).
+- Bitten Sie den Client, seine Agent4Jobs-Resume-Werkzeuge aufzulisten. Sie sollten `list_applications`, `create_application`, `update_application` und die anderen Bewerbungswerkzeuge sehen.
+- Richten Sie für Match-Bewertungen, angepasste Lebensläufe, entworfene Anschreiben und das automatische Ausfüllen aus Stellenanzeigen einen Standard-KI-Anbieter in Agent4Jobs Resume ein und testen Sie ihn. Siehe [Einen KI-Anbieter verbinden](/de/guides/using-ai). Diese Werkzeuge senden Ihren Lebenslauf und die Stellenbeschreibung an diesen Anbieter.
+
+## Wie Bewerbungen organisiert sind
+
+Jede Bewerbung sitzt in einer Phase: `saved`, `applied`, `screening`, `interview`, `offer` oder `closed`. Das Schließen einer Bewerbung braucht einen Grund: `accepted`, `not-selected`, `withdrew`, `accepted-other` oder `no-response`. Jede Bewerbung hat außerdem eine Zeitachse aus Phasenwechseln, Notizen und Vorstellungsgesprächen, optionale Kontakte, Tags, ein Follow-up-Datum, einen verknüpften Lebenslauf und ein Anschreiben sowie die Lebenslauf- und Anschreiben-PDFs, die Sie gesendet haben.
+
+Wenn Sie eigene Phasen hinzugefügt haben, etwa **Aufgabe für zu Hause** oder **Kontakt abgebrochen**, hat jede eine ID und zählt als eine dieser sechs. Der Client liest Ihre Phasen mit `api_applications_lanes_get` und übergibt die ID einer Phase als `laneId` an `list_applications`, `create_application`, `update_application` oder `bulk_update_applications`. Das Wechseln in eine Phase Geschlossen mit voreingestelltem Ergebnis, etwa **Kontakt abgebrochen**, braucht keinen Grund. Siehe [Bewerbungsphasen anpassen](/de/guides/customizing-application-stages).
+
+Dies sind dieselben Bewerbungen, die Sie in den Ansichten Listenansicht, Kanban-Board, Einblicke und Kalender der App sehen. Siehe [Stellenbewerbungen verfolgen](/de/guides/tracking-job-applications).
+
+## Zuerst Ihre Pipeline prüfen
+
+Beginnen Sie jede Sitzung damit, den Client lesen zu lassen, was bereits da ist. Dadurch erhält er gültige IDs und erstellt keine Duplikate.
+
+```text
+Liste meine Bewerbungen gruppiert nach Phase auf. Zeige für jede Unternehmen, Position, Tags, Follow-up-Datum und verknüpften Lebenslauf.
+```
+
+```text
+Welche Bewerbungen haben diese Woche ein Follow-up-Datum?
+```
+
+```text
+Zeige meine Pipeline-Zahlen nach Phase und nach Quelle.
+```
+
+Der Client verwendet `list_applications` (das nach Phase und Tags filtern kann), `read_application` und `get_application_stats`.
+
+## Bewerbungen hinzufügen
+
+Wenn Sie die Details kennen, bitten Sie direkt um die Bewerbung. Nur `company` und `role` sind erforderlich.
+
+```text
+Füge eine Bewerbung für Senior Gameplay Engineer bei Northwind Games hinzu. Phase: saved. Standort: Remote. Quelle: LinkedIn. Tags: unreal, senior. Verknüpfe meinen Game Developer Resume.
+```
+
+Wenn Sie eine Stellenanzeige haben, fügen Sie sie ein und bitten Sie den Client, sie zuerst zu lesen. Das Werkzeug zum automatischen Ausfüllen arbeitet mit eingefügtem Text; es öffnet keine Links.
+
+```text
+Lies diese Stellenanzeige mit dem Werkzeug zum automatischen Ausfüllen von Agent4Jobs Resume und speichere sie dann als Bewerbung in der Phase saved, einschließlich der Stellenbeschreibung.
+
+[Stellenanzeige hier einfügen]
+```
+
+Um viele Zeilen auf einmal hereinzubringen, fügen Sie sie ein und bitten Sie um einen Import. `import_applications` nimmt bis zu 500 Zeilen pro Aufruf.
+
+```text
+Importiere diese Zeilen als Bewerbungen. Ordne "Rejected" der Phase closed mit dem Grund not-selected zu. Überspringe Zeilen ohne Unternehmen oder Position und sage mir, welche du übersprungen hast.
+
+Company,Role,Stage,Location,Source
+Northwind Games,Gameplay Engineer,applied,Remote,LinkedIn
+Blue Harbor Studio,Technical Designer,interview,Seattle,Referral
+```
+
+Für Tabellenkalkulationen können Sie auch eine CSV-Datei in der Web-App oder der nativen mobilen App importieren. Siehe [Bewerbungen aus CSV importieren](/de/guides/importing-applications-from-csv).
+
+## Phasen verschieben und Notizen hinzufügen
+
+```text
+Verschiebe meine Northwind-Games-Bewerbung zu screening und füge eine Notiz hinzu: Das Recruiter-Gespräch lief gut, der nächste Schritt ist ein technisches Vorstellungsgespräch.
+```
+
+```text
+Schließe die Blue-Harbor-Studio-Bewerbung mit dem Grund withdrew.
+```
+
+```text
+Füge die Recruiterin Priya Shah (priya@example.com) als Kontakt zur Northwind-Games-Bewerbung hinzu.
+```
+
+Der Client verwendet `update_application` für Phasen, Kontakte, Tags und Follow-up-Daten und `add_application_note` für Notizen. Wenn `update_application` eine Liste wie Kontakte oder Tags ändert, ersetzt die gesendete Liste die alte, sodass ein sorgfältiger Client die Bewerbung zuerst liest und die vollständige Liste sendet.
+
+Wenn eine Bewerbung mit verknüpftem Lebenslauf **Beworben** oder eine spätere Phase erreicht, speichert Agent4Jobs Resume diesen Lebenslauf und das verknüpfte Anschreiben als gesendete Version, die nach dem Unternehmen benannt ist. Sie können später genau sehen, was Sie gesendet haben.
+
+## Vorstellungsgespräche planen
+
+```text
+Plane ein 45-minütiges technisches Vorstellungsgespräch mit Northwind Games am 8. Oktober um 15 Uhr Pacific, über Google Meet.
+```
+
+```text
+Verschiebe das Northwind-Games-Vorstellungsgespräch auf den 9. Oktober zur selben Zeit.
+```
+
+```text
+Sage das Vor-Ort-Vorstellungsgespräch mit Blue Harbor Studio ab.
+```
+
+Vorstellungsgespräche haben einen Typ (`screening`, `technical`, `behavioral`, `onsite` oder `other`), eine Startzeit, eine Dauer (60 Minuten, wenn Sie nichts sagen) und optional einen Ort und Notizen. Sie erscheinen in der Zeitachse der Bewerbung und im Bewerbungskalender. Der Client verwendet `add_application_interview`, `update_application_interview` und zum Absagen `delete_application_timeline_entry`. Siehe [Vorstellungsgespräche planen](/de/guides/scheduling-interviews).
+
+## Anhängen, was Sie gesendet haben
+
+```text
+Hänge dieses PDF als den Lebenslauf an, den ich an Northwind Games gesendet habe.
+```
+
+```text
+Entferne das Anschreiben-PDF aus der Blue-Harbor-Studio-Bewerbung.
+```
+
+`attach_application_document` akzeptiert ein Lebenslauf-PDF und ein Anschreiben-PDF pro Bewerbung, bis zu je 10 MiB. Inline-`dataBase64` ist auf 3 MiB kodierten Text begrenzt (etwa 2,25 MiB Dateibytes). Laden Sie ein größeres PDF zuerst unter Ihrem Konto hoch und geben Sie stattdessen seinen eigenen `storagePath` an. Geben Sie genau eines von `dataBase64` oder `storagePath` an; externe URLs und Dateien anderer Benutzer können nicht verwendet werden. Siehe [Dateigrenzen und Referenzen](/de/guides/using-the-mcp-server#dateilimits-und-referenzen).
+
+Das Anhängen einer neuen Datei ersetzt die alte. Das Herunterladen eines angehängten PDFs erfordert Authentifizierung als sein Besitzer mit Leseberechtigung; andere Anfragen erhalten eine 404-Antwort. Das Anhängen einer Datei sendet sie nie an einen Arbeitgeber.
+
+Wenn Ihr Client keine Dateien von Ihrem Computer lesen kann, hängen Sie das PDF stattdessen in der App an. Siehe [Eine Bewerbung verwalten](/de/guides/managing-an-application).
+
+## KI bei einer Bewerbung verwenden
+
+Diese Werkzeuge brauchen einen getesteten Standard-KI-Anbieter. Bewertung und Anpassung brauchen außerdem eine Stellenbeschreibung und einen verknüpften Lebenslauf bei der Bewerbung. Das Entwerfen verwendet sie, wenn sie da sind.
+
+```text
+Bewerte meinen verknüpften Lebenslauf anhand der Northwind-Games-Stellenbeschreibung und liste die größten Lücken auf. Ändere nichts.
+```
+
+```text
+Erstelle eine angepasste Kopie meines Lebenslaufs für die Northwind-Games-Bewerbung.
+```
+
+```text
+Entwirf ein Anschreiben für die Northwind-Games-Bewerbung.
+```
+
+```text
+Entwirf ein kurzes Follow-up an den Recruiter bei Northwind Games und frage nach den nächsten Schritten.
+```
+
+| Werkzeug                        | Was es ändert                                                                                                                                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `score_application_match`       | Speichert eine neue Match-Bewertung bei der Bewerbung und ersetzt die vorherige. Die Bewertung ist eine Bearbeitungshilfe zum Finden von Lücken, keine Einstellungs-Wahrscheinlichkeit oder ein Versprechen, dass ein Bewerber-Tracking-System den Lebenslauf akzeptiert. |
+| `tailor_resume_for_application` | Erstellt eine unveränderte private Kopie und bittet den bestehenden Assistenten um ausstehende Anpassungsvorschläge. Geeignete gespeicherte Bewerbungen verknüpfen sich mit der Kopie; eingereichte Dokumentverknüpfungen bleiben intakt. Nichts Generiertes wird vor Genehmigung angewendet. |
+| `draft_application_message`     | Gibt im Anschreiben-Modus Entwurfstext zur Prüfung und die ID eines neuen verknüpften Anschreibens mit leerem Text zurück. `reviewRequired: true` bedeutet, dass der Text nicht behalten wurde. Im Follow-up-Modus gibt es nur Text zurück. Es sendet nie etwas. |
+| `autofill_application_from_job` | Gibt vorgeschlagenes Unternehmen, Position, Standort und Gehalt aus einer eingefügten Stellenanzeige zurück. Es speichert nichts.                                                                                                    |
+
+Die Anpassung verwendet dieselben Kopie- und Assistenten-Besitzer wie die App. Sie behält `resumeId` und `name` und gibt `reviewRequired: true`, `generationStatus` und die Unterhaltung zurück. Der Lebenslauf und die Stellenanzeige gehen an das fähige Modell Ihrer Verbindung; private Notizen, Wissen und Webzugriff bleiben draußen. Eine abgeschlossene Antwort kann Änderungen vorschlagen oder nach fehlenden Fakten fragen. Wenn `generationStatus` `interrupted` ist, bleibt die unveränderte Kopie verfügbar: Öffnen Sie sie und setzen Sie eine zurückgegebene Unterhaltung fort, statt den Kopiervorgang zu wiederholen. Eine abgebrochene Anfrage kann ihre unveränderte Kopie ebenfalls erstellt haben; prüfen Sie Ihre Dokumente, bevor Sie es erneut versuchen. Kopien erben Sprache und Tags der Quelle.
+
+<Frame caption="Ein ausstehender Vorschlag aus einer per API gestarteten fiktiven Anpassungsunterhaltung, geöffnet im bestehenden Assistenten. Die Kopie bleibt bis Annehmen unverändert.">
+  <img
+    src="/images/guides/career/mcp-tailoring-review.png"
+    alt="Zusammenfassungsvorschlag, der Passionate aus einer fiktiven Eröffnung eines Spieleentwicklers entfernt, mit Grund und Schaltflächen Annehmen, Bearbeiten und Ablehnen."
+  />
+</Frame>
+
+Ihre vorgeschlagenen Änderungen kommen ausstehend zurück, jede mit der Stellenanforderung, die sie adressiert, den Zitaten des Assistenten und allem, was nichts Geprüftes stützt, plus den gefundenen Stellenanforderungen, einschließlich Lücken. Jede Menge benennt die Bewerbung, für deren Kopie sie ist (`tailoredFor`), und das Erfassen einer als angenommen bei einem anderen Lebenslauf wird abgelehnt. Nichts ändert sich, bis Sie genehmigen: Ihr KI-Client wendet eine genehmigte Änderung mit `apply_resume_patch` auf diese Kopie an und übergibt `proposalApplications` und `proposalSafety`, sodass die Entscheidung im selben Schreiben erfasst wird. Wenn die aktuelle Formulierung der Änderung nicht das ist, was der Patch schreibt, oder die Anpassung sie bei diesem Lebenslauf nicht erlaubt, wird nichts geschrieben. Eine strukturelle Menge (eine Änderung mit einem `snapshot`) wird als Ganzes angewendet. Senden Sie `snapshot:<edit id>` als ihren `proposalApplications`-Wert; diese begrenzte Quittung identifiziert den unveränderlichen Vorschlag, auch wenn seine Prüfungszusammenfassung lang ist. Prosa-Quittungen benennen das aktuelle `after`. Beide erlauben spätere Verfeinerungen durch den Benutzer im selben Speichern. Ältere `true`-Quittungen erfordern, dass der gespeicherte Inhalt genau mit dem Vorschlag übereinstimmt, einschließlich des gesamten `snapshot.after` bei strukturellen Mengen. Ein Lebenslauf mit angepassten oder umformulierten Assistenten-Änderungen lehnt Inhaltsänderungen ab, die kein `proposalSafety` senden. Der ausdrückliche Weg `api_documents_copy_for_job` → `api_agent_threads_start` → `api_agent_messages_send` bleibt verfügbar, wenn Sie jeden Schritt wählen möchten.
+
+```text
+Kopiere meinen Lebenslauf für die Northwind-Games-Bewerbung und bitte den Agent4Jobs-Resume-Assistenten, die Kopie anzupassen. Zeige mir jede vorgeschlagene Änderung mit ihrer Anforderung, Zitaten und markierten Behauptungen sowie die Anforderungen mit Lücken. Wende nur die an, die ich genehmige.
+```
+
+Der Anschreiben-Modus verwendet den Anschreiben-Entwurfs-Prompt und die Sprachregeln der App und sendet den Text der Stellenanzeige und des verknüpften Lebenslaufs ohne private Notizen oder Design-Einstellungen. Prüfen Sie den zurückgegebenen `text` in Ihrem KI-Client. Erst nachdem Sie ihn genehmigt haben, sollte der Client die aktuelle Revision des neuen Anschreibens lesen und `update_cover_letter` mit dem genehmigten Text als maskierten HTML-Absätzen, `expectedRevision` und den zurückgegebenen `aiOperationIds` aufrufen. Diese Referenzen behalten den ursprünglichen Anbieter/das ursprüngliche Modell; das Speichern genehmigten Textes stellt keine neue Modellanfrage. Die zurückgegebene `coverLetterId` bedeutet nicht, dass der Entwurfstext akzeptiert wurde. Ein fehlgeschlagener Entwurf erstellt kein Anschreiben. Der Follow-up-Modus erstellt weder ein Anschreiben noch protokolliert er eine Antwort als gesendet.
+
+<Frame caption="Nach einem ausdrücklichen genehmigten Speichern behält das Anschreiben seine fiktive Entwurfsverbindung und sein Modell, auch nachdem diese Verbindung gelöscht wurde.">
+  <img
+    src="/images/guides/career/mcp-letter-reviewed-source.png"
+    alt="Anschreibentext mit einem fiktiven Dienstleistungsabsatz, einem KI-Anfrageversuch von Fictional MCP Letter AI mit letter-capable und seinen Feldern für Anrede und Grußformel."
+  />
+</Frame>
+
+```text
+Entwirf ein Anschreiben für Northwind Games. Zeige mir zuerst den zurückgegebenen Text. Halte den Text des verknüpften Anschreibens leer, bis ich ihn genehmige, und speichere dann diese Version mit ihren Anfragequellen.
+```
+
+Lesen Sie alles, was die KI schreibt, bevor Sie es verwenden. Sie können Lebensläufe auch aus der App anpassen und Anschreiben schreiben; siehe [Einen Lebenslauf für eine Stelle anpassen](/de/guides/tailoring-a-resume-for-a-job).
+
+## Aufräumen
+
+```text
+Finde Bewerbungen, die sich seit drei Wochen nicht geändert haben, und schlage vor, bei welchen ich nachfassen und welche ich schließen sollte. Ändere noch nichts.
+```
+
+```text
+Füge das Tag follow-up zu jeder Bewerbung in der Phase applied mit einem Follow-up-Datum vor heute hinzu. Zeige mir zuerst die Liste.
+```
+
+`bulk_update_applications` verschiebt bis zu 200 Bewerbungen in eine Phase oder fügt ihnen Tags hinzu. `delete_application` und `bulk_delete_applications` verschieben Bewerbungen mit ihren Zeitachsen und hochgeladenen PDFs in den Papierkorb. Sie bleiben dort 30 Tage und werden dann endgültig gelöscht. Listen Sie sie vorher mit `api_applications_list_trash` auf, stellen Sie eine mit `api_applications_restore` wieder her oder löschen Sie eine früher mit `api_applications_purge`.
+
+## Vorgeschlagene Client-Anweisungen
+
+Fügen Sie dies zu den Projekt- oder Sitzungsanweisungen Ihres Clients hinzu, damit er Ihre Bewerbungen sorgfältig behandelt:
+
+```text
+Verwende Agent4Jobs Resume MCP für Stellenbewerbungen. Rufe list_applications auf, bevor du eine Bewerbung erstellst, damit du keine duplizierst. Bevor update_application Kontakte oder Tags ändert, lies die Bewerbung und sende die vollständige Liste. Frage mich vor delete_application, bulk_delete_applications, bulk_update_applications oder dem Ersetzen eines angehängten Dokuments. Bewerte oder passe nur an, wenn die Bewerbung eine Stellenbeschreibung hat, und beschreibe ein entworfenes Anschreiben oder Follow-up nie als gesendet.
+```
+
+## Fehlerbehebung
+
+| Problem                                                  | Was zu tun ist                                                                                                                                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Der Client kann Bewerbungswerkzeuge nicht sehen          | Verbinden Sie den Server erneut und bitten Sie den Client, seine Werkzeuge zu aktualisieren.                                                                                                      |
+| Der Client erstellt Duplikate                            | Bitten Sie ihn, Bewerbungen zuerst aufzulisten und nach Unternehmen und Position abzugleichen, bevor er eine erstellt.                                                                             |
+| Ein Phasenwechsel zu `rejected` oder eine Archivierungsanfrage schlägt fehl | Diese existieren nicht mehr. Verwenden Sie die Phase `closed` mit einem Grund.                                                                                                       |
+| Das Anhängen eines Dokuments schlägt fehl                | Verwenden Sie ein PDF bis zu 10 MiB. Inline-Base64 erlaubt 3 MiB kodiert (etwa 2,25 MiB Dateibytes); verwenden Sie einen eigenen `storagePath` für größere PDFs. Hängen Sie aus der App an, wenn Ihr Client die Datei nicht lesen kann. |
+| Ein angehängtes PDF gibt 404 zurück                      | Authentifizieren Sie sich als Besitzer der Datei mit Leseberechtigung. Die Adresse allein gewährt keinem abgemeldeten Browser oder anderen Konto Zugriff.                                          |
+| Bewertung, Anpassung oder Entwerfen schlägt fehl         | Prüfen Sie, ob ein Standard-KI-Anbieter eingerichtet und getestet ist. Prüfen Sie bei Bewertung und Anpassung auch, ob die Bewerbung eine Stellenbeschreibung und einen verknüpften Lebenslauf hat. |
+
+## Verwandte Anleitungen
+
+- [Den MCP-Server verwenden](/de/guides/using-the-mcp-server): Einen Client verbinden und die vollständige Werkzeugliste.
+- [Stellenbewerbungen verfolgen](/de/guides/tracking-job-applications): Die Bewerbungsansichten in der App.
+- [Eine Bewerbung verwalten](/de/guides/managing-an-application): Das Details-Blatt der Bewerbung.
+
+Die ältere numerische `matchScore` bleibt eine Kompatibilitätsbewertung von 0–100, getrennt von der qualitativen Passungsprüfung in der App; es wird keine numerische Umrechnung der Passung erfunden. Sie sendet sichtbaren Lebenslauftext statt privater Notizen oder Design-Einstellungen. Ergebnisse enthalten zusätzliche Details zur Anfragequelle, die mit der Bewerbung gespeichert und nach dem Löschen der Verbindung behalten werden. Eine geänderte Bewerbung oder ein geänderter Lebenslauf macht eine laufende Bewertung ungültig, bevor sie gespeichert wird.

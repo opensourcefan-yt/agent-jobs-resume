@@ -1,0 +1,286 @@
+---
+title: "Von v5 migrieren"
+description: "Upgraden Sie eine selbst gehostete Agent4Jobs-Resume-v5-Installation auf v6: sichern, die Startmigrationen ausführen, alte Stile konvertieren und API- und MCP-Änderungen prüfen."
+---
+
+Agent4Jobs Resume v6 ist ein vollständiges Redesign. Für Menschen, die es verwenden, sieht fast alles anders aus; für Sie als Betreiber ist das Upgrade ein normales Image- oder Bereitstellungs-Update mit ein paar Dingen, für die zu planen ist. Diese Seite führt durch das Upgrade und führt auf, was sich in der Datenbank, den Routen, der API und dem MCP-Server ändert. Für die nutzerseitigen Änderungen siehe [Neuigkeiten in v6](/de/guides/whats-new-in-v6).
+
+Diese Seite ist für Installationen, die bereits auf v5 sind. Kommen Sie von v4? Folgen Sie zuerst [Von v4 migrieren](/de/self-hosting/migration).
+
+## Was zu erwarten ist
+
+- **Migrationen laufen beim Start**, wie in v5. Eine v6-Migration fügt Spalten und Tabellen hinzu, verschiebt Daten und lässt zwei Legacy-Spalten fallen. Sie führen nichts von Hand aus.
+- **v5 kann nicht gegen die upgegradete Datenbank laufen.** Die v6-Migration entfernt Spalten, die v5 liest, stoppen Sie also jede v5-Instanz, bevor die erste v6-Instanz startet. Es gibt kein gemischtes v5- und v6-Rolling-Update.
+- **Anschreiben verlassen Lebensläufe.** Jedes innerhalb eines Lebenslaufs gespeicherte Anschreiben wird ein eigenes gespeichertes Anschreiben.
+- **Alte Stil-Editor-Stile brauchen eine einmalige manuelle Konvertierung**, mit einem Skript, das Sie selbst ausführen. Nichts konvertiert sie automatisch.
+- **Neue optionale Umgebungsvariablen** konfigurieren Server-KI und Webzugang. Bestehende v5.3-Einstellungen funktionieren weiterhin. Reverse Proxies brauchen `TRUSTED_PROXIES`, um besucherbezogene Authentifizierungsgrenzen zu bewahren; `REDIS_URL` ist jetzt für den Assistenten außerhalb von Vercel optional.
+- **Vercel-Projekte müssen zum Services-Framework-Preset wechseln**, bevor sie v6 bereitstellen.
+
+## Bevor Sie upgraden
+
+<Steps>
+  <Step title="Die Datenbank und Dateien sichern">
+    Nehmen Sie eine vollständige PostgreSQL-Sicherung (zum Beispiel mit `pg_dump`) und sichern Sie Ihre Uploads: das lokale Speicherverzeichnis,
+    den S3-Bucket oder den Blob-Speicher. Prüfen Sie, ob Sie die Sicherung wiederherstellen können. Eine Sicherung ist der einfachste Weg zurück, wenn
+    etwas schiefgeht; siehe [Auf v5 zurückrollen](#auf-v5-zurückrollen).
+  </Step>
+  <Step title="Ihre Integrationen prüfen">
+    Wenn Skripte, Automatisierungen oder KI-Clients die API oder den MCP-Server verwenden, lesen Sie [API-Änderungen](#api-änderungen) und [MCP-
+    Änderungen](#mcp-änderungen). Einige Felder und Werkzeuge wurden entfernt.
+  </Step>
+  <Step title="Eine kurze Ausfallzeit planen">
+    Migrationen sind normalerweise in Sekunden fertig, aber die Anschreiben-Migration scannt jeden Lebenslauf. Rechnen Sie bei großen Installationen mit ein
+    paar Minuten und upgraden Sie, wenn der Verkehr niedrig ist.
+  </Step>
+</Steps>
+
+## Aktualisierung
+
+<Tabs>
+  <Tab title="Docker">
+    Ändern Sie das Image-Tag zur v6-Version (`v6`, eine bestimmte Version wie `v6.0.0` oder `latest`) und erstellen Sie dann den Container neu:
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    docker compose logs -f reactive-resume
+    ```
+
+    Verwenden Sie Ihren eigenen Dienstnamen, wenn er nicht `reactive-resume` ist. Beobachten Sie das Protokoll auf `Running database migrations...`, gefolgt von `Database migrations completed`. Der Server beginnt erst danach bereitzustellen.
+
+    Bauen Sie stattdessen aus der `compose.yml` des Repositorys? Siehe [Selbst-Hosting mit Docker](/de/self-hosting/docker) für den Build-Befehl.
+
+  </Tab>
+  <Tab title="Kubernetes">
+    Skalieren Sie das v5-Deployment auf null oder setzen Sie die Update-Strategie des Deployments auf `Recreate`, damit kein v5-Pod neben einem v6-Pod läuft. Ändern Sie dann das Image-Tag und wenden Sie an. Der erste v6-Pod nimmt eine Datenbank-Advisory-Sperre und wendet die Migrationen an; andere Pods warten auf ihn.
+
+    Siehe [Selbst-Hosting mit Kubernetes](/de/self-hosting/kubernetes) für die Manifeste.
+
+  </Tab>
+  <Tab title="Vercel">
+    1. Öffnen Sie im Vercel-Projekt **Settings → Build and Deployment**, setzen Sie **Framework Preset** auf **Services** und speichern Sie.
+    2. Synchronisieren Sie Ihren Fork mit der v6-Version und stellen Sie erneut bereit.
+
+    Migrationen laufen im Build-Schritt, bevor die neue Bereitstellung Verkehr erhält. Stufen Sie danach keine ältere v5-Bereitstellung hoch; sie kann nicht gegen die migrierte Datenbank laufen. Siehe [Selbst-Hosting auf Vercel](/de/self-hosting/vercel).
+
+  </Tab>
+</Tabs>
+
+## Das Upgrade prüfen
+
+1. Öffnen Sie `/api/health`. `status` sollte `healthy` sein und `version` sollte mit `6` beginnen.
+2. Melden Sie sich an. Sie landen auf **Heute**. Öffnen Sie **Unterlagen** für Lebensläufe und Anschreiben.
+3. Wenn ein Lebenslauf früher ein Anschreiben enthielt, erscheint dieses Anschreiben jetzt in **Unterlagen** als eigenes Dokument, benannt nach dem Lebenslauf.
+4. Wenn das Serverprotokoll `Database schema verification failed` zeigt, lesen Sie [Schemaprüfung](#schemaprüfung).
+
+## Stile aus dem alten Stil-Editor konvertieren
+
+Bevor benutzerdefinierte Stile CSS wurden, hatte v5 einen visuellen Stil-Editor, der seine eigenen Stilregeln speicherte. v6 rendert diese Regeln nicht mehr. Bis Sie sie konvertieren, drucken Lebensläufe und Anschreiben, die sie noch verwenden, mit dem Standardaussehen ihrer Vorlage.
+
+Die Konvertierung schreibt das Stylesheet jedes betroffenen Dokuments als benutzerdefinierte Stile (CSS) um, das das alte Aussehen reproduziert. Sie läuft nur, wenn Sie sie starten, sie arbeitet in vier Tabellen (`resume`, `resume_version`, `cover_letter`, `cover_letter_version`), und sie ändert nur das Stylesheet: Die alten Regeln bleiben in den Daten. Dateien, die später aus alten JSON-Exporten importiert werden, werden im Browser konvertiert, während sie importiert werden, sodass sie das Skript nicht brauchen.
+
+Das Skript ist `apps/server/dist/migrate-legacy-styles.mjs`, enthalten im Docker-Image. Es verbindet sich mit der `DATABASE_URL` des Servers.
+
+<Steps>
+  <Step title="Trockenlauf">
+    Konvertiert jede betroffene Zeile im Speicher und druckt Zählungen. Nichts wird geschrieben.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs
+    ```
+
+  </Step>
+  <Step title="Konvertieren, mit einer Sicherungsdatei">
+    Jedes Stylesheet, das es ersetzt, wird an die Sicherungsdatei angehängt (ein JSON-Objekt pro Zeile), bevor seine Zeile geschrieben wird. Legen Sie die Datei auf dauerhafte Speicherung, etwa das `/app/data`-Volume.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --apply --backup /app/data/legacy-styles-backup.ndjson
+    ```
+
+    Es ist sicher, es erneut auszuführen, zum Beispiel nach einer Unterbrechung: Konvertierte Zeilen werden übersprungen. Sie können dieselbe Sicherungsdatei wiederverwenden oder eine neue beginnen.
+
+  </Step>
+  <Step title="Rückgängig machen, falls nötig">
+    Legt die in der Sicherungsdatei aufgezeichneten Stylesheets zurück, außer bei Dokumenten, deren Stylesheet seither bearbeitet wurde.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --restore /app/data/legacy-styles-backup.ndjson
+    ```
+
+  </Step>
+</Steps>
+
+Jeder Lauf endet mit einer Zusammenfassung pro Tabelle:
+
+| Zählung      | Bedeutung                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| `candidates` | Zeilen, die noch die alten Stilregeln verwenden.                                              |
+| `migrated`   | Konvertierte Zeilen (oder, in einem Trockenlauf, Zeilen, die es wären).                        |
+| `changed`    | Zeilen, die bearbeitet wurden, während das Skript lief. Sie wurden in Ruhe gelassen; führen Sie das Skript erneut aus, um sie aufzunehmen. |
+| `failed`     | Zeilen, deren Daten nicht gelesen werden konnten. Sie wurden gelassen, wie sie sind, und das Protokoll benennt jede. |
+
+Auf Kubernetes führen Sie dieselben Befehle mit `kubectl exec deploy/<your-deployment> -- node apps/server/dist/migrate-legacy-styles.mjs ...` aus. Auf Vercel gibt es keinen Container: Legen Sie aus einem Checkout derselben Version die Produktionsvariablen in die Root-`.env` (zum Beispiel mit `vercel env pull .env --environment production`), setzen Sie `DATABASE_URL` auf die direkte, ungepoolte Verbindung, führen Sie `pnpm install` und `pnpm build --filter=server` aus und führen Sie dann das Skript mit `node apps/server/dist/migrate-legacy-styles.mjs` aus.
+
+## Legacy-PostgreSQL-Volumes prüfen
+
+Einige v5-Compose-Beispiele hängten PostgreSQL 17 unter `/var/lib/postgresql` ein. Sofern Sie `PGDATA` nicht ausdrücklich geändert haben, speichert PostgreSQL 17 seine Datenbank unter `/var/lib/postgresql/data`, sodass Docker dort ein anonymes Volume erstellte, statt die übergeordnete Einhängung zu verwenden. Siehe die [offizielle Anleitung zu PostgreSQL-Image-Volumes](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+
+Bevor Sie diesen Container neu erstellen, inspizieren Sie seine Einhängungen und machen Sie eine logische Datenbanksicherung von der laufenden Instanz. Behalten Sie den alten Container und seine Volumes, bis Sie die Sicherung wiederhergestellt und geprüft haben. Führen Sie während des Upgrades kein `docker compose down -v` aus und löschen Sie keine anonymen Volumes.
+
+PostgreSQL 18 ändert das Standard-Datenlayout. Das Image-Tag allein zu ändern migriert eine PostgreSQL-17-Datenbank nicht; stellen Sie die logische Sicherung in ein frisches PostgreSQL-18-Volume wieder her oder folgen Sie PostgreSQLs unterstütztem Hauptversions-Upgrade-Verfahren.
+
+## Was die Migrationen ändern
+
+Bestehende v5-Migrationen bleiben unverändert. Die v6-Änderungen sind in `20261001042749_v6_release` konsolidiert, generiert aus dem aktuellen Schema mit den einmal enthaltenen v5-Datenkonvertierungen. Sie läuft unter einer Advisory-Sperre und liefert eine `rollback.sql` neben `migration.sql`.
+
+| Bereich         | Was sich ändert                                                                                                                                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lebenslauf-Versionen | Fügt `kind`, `name` und Sitzungsfelder hinzu, füllt Arten aus alten Labels und entfernt dann `label`.                                                                                                                                                   |
+| Öffentliche Links | Fügt `resume_slug_redirect` hinzu, damit umbenannte öffentliche Links 30 Tage weiter funktionieren.                                                                                                                                                                |
+| Dokumente       | Fügt Papierkorb zu Lebensläufen und Anschreiben, Tags und Sperren zu Anschreiben und Links von Lebensläufen zu Bewerbungen hinzu.                                                                                                                                       |
+| Bewerbungen     | Fügt die Geschlossen-Stufe und den Grund, gesendete Dokumentversionen und Prüfungswert, Anforderungen und Ausschreibungsherkunft hinzu. Konvertiert abgelehnte und archivierte Bewerbungen einmal, aktualisiert ihre Zeitlinie, verknüpft eindeutige Anschreiben und entfernt dann `archived`. |
+| Anschreiben     | Fügt strukturierte Empfängerfelder, Live-Links zu Lebenslauf-Details und Design und Versionsverlauf hinzu. Speichert eingebettete Lebenslauf-Anschreiben als separate Dokumente und entfernt ihre Abschnitte aus Lebensläufen und Seitenlayouts.                                 |
+| Assistent       | Fügt Konversationen über Anschreiben und Zählungen vorgeschlagener und angenommener Bearbeitungen hinzu.                                                                                                                                                                   |
+| Webzugang       | Erstellt `web_access_credentials` direkt für verschlüsselte nutzerbezogene Verbindungen.                                                                                                                                                                 |
+
+### Sharing-Aktualisierungen in v6.0.7
+
+Von einer früheren v6-Version zu upgraden fügt die `custom_domain`-Tabelle und die Lebenslauf-Spalten
+`show_in_search_engines`, `hide_contact_details` und `is_primary` hinzu. Der Start wendet diese zusätzliche Migration an;
+nehmen Sie vor dem Upgrade eine frische Datenbanksicherung. Bestehende öffentliche Links und Download-Einstellungen bleiben, während Such-
+indexierung, Kontaktverbergung und Primärstatus standardmäßig aus sind.
+
+Öffentliche Links öffnen jetzt responsive Webseiten, mit PDF als separatem Download. Neue Adressen haben ein Limit von 64 Zeichen;
+unveränderte Legacy-Adressen funktionieren weiter. `APP_ALIAS_URL` ist optional, und benutzerdefinierte Domains der Nutzer erfordern
+beide Domain-Variablen plus einen konfigurierten Reverse Proxy und Zertifikate. Siehe
+[Sharing-Domains](/de/self-hosting/sharing-domains) für die Upgrade-Prüfungen und Einrichtung. Stellen Sie das Backend bereit, bevor Sie
+Mobil-Clients aktualisieren, die von diesen Steuerelementen abhängen.
+
+### Anschreiben verlassen Lebensläufe
+
+In v5 konnte ein Lebenslauf Anschreiben als Abschnitt halten. Die v6-Migration verschiebt jedes von ihnen, versteckte eingeschlossen, in ein gespeichertes Anschreiben:
+
+- Das Anschreiben wird nach dem Lebenslauf und dem Abschnitt benannt, zum Beispiel „Product Designer — Cover letter“.
+- Es ist mit dem Lebenslauf verknüpft und nimmt seine Absenderdetails und sein Design von ihm, sodass es aussieht wie innerhalb des Lebenslaufs.
+- Wenn ein Lebenslauf genau ein Anschreiben hielt und genau eine Bewerbung diesen Lebenslauf ohne ein Anschreiben verwendete, wird das Anschreiben zum Anschreiben dieser Bewerbung.
+- Der Versionsverlauf des Lebenslaufs behält seine älteren Versionen, wie sie waren. Eine wiederherzustellen speichert ihre Anschreiben erneut als Anschreiben (einmal), statt sie zurück in den Lebenslauf zu legen.
+
+Von da an wird bei jedem Lebenslauf, der den Server mit einem Anschreiben-Abschnitt erreicht, durch einen alten Browser-Tab, eine importierte Datei, eine wiederhergestellte Version oder einen API-Client, der Abschnitt im selben Speichervorgang in ein gespeichertes Anschreiben verwandelt. Ein Anschreiben mit demselben Text aus demselben Abschnitt wird nicht zweimal gespeichert.
+
+### Strukturierte Daten
+
+Daten auf Einträgen (Erfahrung und ihre Rollen, Ausbildung, Projekte, Ehrenamt, Auszeichnungen, Zertifizierungen und Publikationen) werden jetzt als strukturierte `dates` gespeichert: ein Start- und Endjahr oder Jahr-Monat und ob es laufend ist. Keine Migration ändert dafür gespeicherte Daten. Stattdessen füllt jedes Lesen `dates` aus dem alten Text aus, und jedes Speichern schreibt den Text (`period` oder `date`) aus `dates`. Text, der nicht genau gelesen werden konnte, etwa „Summer 2016“, wird als benutzerdefinierter Datumstext behalten und druckt weiter wie eingegeben. Das Datumsformat wird daraus abgeleitet, wie die Daten eingegeben wurden. Siehe [Daten eingeben](/de/guides/entering-dates).
+
+### Papierkorb
+
+Einen Lebenslauf oder ein Anschreiben zu löschen verschiebt ihn jetzt in den Papierkorb. Dokumente im Papierkorb hören auf, öffentlich geteilt zu werden, und ihre öffentliche Adresse bleibt reserviert. Sie werden 30 Tage später endgültig gelöscht, mit ihren Dateien. Es gibt keinen geplanten Job dafür: Es passiert das nächste Mal, wenn der Besitzer seine Dokumente öffnet, sodass Speicherung dann freigegeben wird. Siehe [Den Papierkorb verwenden](/de/guides/using-the-trash).
+
+## Entfernte und weitergeleitete Routen
+
+Diese v5-Adressen leiten zu ihrem v6-Ort weiter, sodass Lesezeichen und alte Links durch die 6.0-Versionen weiter funktionieren. Aktualisieren Sie alle Links, die Sie steuern.
+
+| v5-Adresse                                                                                           | Geht jetzt zu                                                                                               |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/dashboard/resumes`                                                                                 | `/dashboard/documents?type=resume` (Tags, Sortierung und Listenansicht werden übertragen)                |
+| `/dashboard/cover-letters`                                                                           | `/dashboard/documents?type=letter`                                                                        |
+| `/dashboard/settings/authentication`                                                                 | `/dashboard/settings/account`                                                                             |
+| `/dashboard/settings/integrations`, `/dashboard/settings/api-keys`, `/dashboard/settings/job-search` | `/dashboard/settings/ai`                                                                                  |
+| `/agent`                                                                                             | `/dashboard/documents`                                                                                    |
+| `/agent/new?resumeId=<id>`                                                                           | `/builder/<id>?assistant=new` (or `/dashboard` without a resume)                                          |
+| `/agent/<threadId>`                                                                                  | Das Dokument der Konversation im Editor, mit geöffnetem Assistenten. `/dashboard`, wenn das Dokument weg ist. |
+
+Anschreiben öffnen jetzt in ihrem eigenen Editor unter `/builder/letter/<id>`. API-, MCP-, Auth- und öffentliche Lebenslauf-Adressen (`/<username>/<slug>`) sind unverändert.
+
+## API-Änderungen
+
+Basispfade, Authentifizierung und API-Schlüssel sind unverändert. Diese Änderungen können bestehende Clients betreffen. Die [API-Referenz](/de/guides/using-the-api) hat die vollständige Liste.
+
+**Lebenslauf-Daten**
+
+- Datierte Elemente tragen `dates` (`start`, `end`, `present` und `raw` für benutzerdefinierten Datumstext oder Text, der nicht gelesen werden konnte). Schreiben Sie `dates`. Der Text in `period` oder `date` wird bei jedem Speichern aus `dates` umgeschrieben, sodass eine Änderung am Text allein überschrieben wird. Elemente, die ohne `dates` gesendet werden, erhalten sie aus ihrem Text.
+- `metadata.page.dateFormat` (`short`, `long`, `numeric` oder `iso`) legt fest, wie Daten drucken.
+- Lebensläufe halten keine benutzerdefinierten `cover-letter`-Abschnitte mehr. Alle, die Sie senden, werden als Anschreiben gespeichert und aus dem Lebenslauf entfernt.
+
+**Lebensläufe und Dokumente**
+
+- `DELETE /resumes/{id}` und `DELETE /cover-letters/{id}` verschieben das Dokument jetzt in den Papierkorb. Neue `documents`-Endpunkte führen Lebensläufe und Anschreiben zusammen auf, benennen sie um, taggen, sperren, werfen sie in den Papierkorb, stellen sie wieder her und löschen sie endgültig (`/documents/purge`).
+- Einen Lebenslauf zu erstellen oder zu duplizieren braucht keinen `slug` mehr; einer wird aus dem Namen generiert. `GET /resumes/{resumeId}/slug-check` validiert einen Slug (Kleinbuchstaben und Zahlen, verbunden durch einzelne Bindestriche) und schlägt einen vor.
+- Versionseinträge haben `kind` und `name` statt `label`. Neue Endpunkte erhalten, erstellen (benannt), benennen um und löschen Lebenslauf-Versionen, und Anschreiben haben dieselbe Menge unter `/cover-letters/{id}/versions`.
+- Lebenslauf-PDF-Downloads akzeptieren nur den Lebenslauf. Das `cover-letter`-Ziel ist weg, und alte signierte Links, die danach fragen, geben `404` zurück. Laden Sie Anschreiben über `/cover-letters` herunter.
+
+**Anschreiben**
+
+- `POST /cover-letters/from-resume` (`copyEmbedded`) ist entfernt, da Lebensläufe keine Anschreiben mehr enthalten.
+- Anschreiben erhalten `layout`, `recipientName`, `recipientCompany`, `letterDate`, `senderLinked` und `designLinked` und einen `draft`-Endpunkt, der den Anschreiben-Körper mit dem KI-Anbieter des Nutzers entwirft.
+
+**Bewerbungen**
+
+- Die `rejected`-Stufe und das `archived`-Flag sind weg. Verwenden Sie `status: "closed"` mit `closedReason` (`not-selected`, `withdrew`, `accepted-other` oder `no-response`). CSV-Import liest `rejected` und `archived` aus älteren Exporten weiterhin als geschlossen.
+- Bewerbungen aufzuführen gibt auch geschlossene zurück; `includeArchived` ist entfernt. Filtern Sie stattdessen nach `status`.
+- Neue Interview-Endpunkte (`/applications/{id}/interviews`) und neue Felder für das verknüpfte Anschreiben, was gesendet wurde (`sentResumeVersionId`, `sentCoverLetterVersionId`, `sentCheckScore`) und `requirements`.
+- Der Kontodatenexport umfasst jetzt Bewerbungen.
+
+**Assistent**
+
+- `POST /agent/threads/for-resume`, `POST /agent/threads/{id}/archive` und `POST /agent/actions/{id}/revert` sind entfernt. Starten Sie eine Konversation mit `POST /agent/threads` und übergeben Sie entweder `resumeId` oder `coverLetterId`.
+
+## MCP-Änderungen
+
+- Entfernt: `copy_embedded_cover_letter`.
+- `download_resume_pdf` nimmt kein `target` mehr; es gibt immer den Lebenslauf zurück.
+- `delete_resume` und `delete_cover_letter` verschieben das Dokument jetzt in den Papierkorb.
+- Hinzugefügt: `add_application_interview` und `update_application_interview`.
+- `list_applications` nimmt kein `includeArchived` mehr. `update_application` nimmt kein `archived` mehr und akzeptiert `closedReason` mit der `closed`-Stufe.
+- Lebenslauf-Patch-Pfade dokumentieren das neue `dates`-Feld. Die Lebenslauf-Schema-Ressource, wie `/schema.json`, wird jetzt aus dem Live-Schema generiert.
+
+Siehe [Den MCP-Server verwenden](/de/guides/using-the-mcp-server) und [Bewerbungen mit MCP verwalten](/de/guides/managing-applications-with-mcp).
+
+## Umgebungsvariablen
+
+Bestehende Variablen bleiben unterstützt. Neue Einstellungen sind optional, sofern Ihre Bereitstellung die entsprechende Funktion nicht verwendet:
+
+- `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY` und `AI_BASE_URL` konfigurieren einen Server-KI-Anbieter. Setzen Sie Anbieter, Modell und Schlüssel zusammen; Ollama und OpenAI-kompatible Server können den Schlüssel weglassen. `openai-compatible` erfordert auch eine Basis-URL. Diesen gemeinsamen Anbieter zu konfigurieren deaktiviert persönliche KI-Anbieter. Lassen Sie diese nicht gesetzt, um nutzerkonfigurierte Anbieter weiter zu verwenden.
+- `WEB_ACCESS_PROVIDER`, `WEB_ACCESS_API_KEY` und `WEB_ACCESS_API_URL` konfigurieren Server-Webzugang. Anbieter sind Firecrawl, Tavily und Exa. Setzen Sie Anbieter und Schlüssel zusammen; nur Firecrawl akzeptiert eine benutzerdefinierte API-URL, die schlüssellos sein kann.
+- `TRUSTED_PROXIES` führt durch Kommas getrennte Proxy-IP-Adressen oder CIDRs auf. Schließen Sie hinter nginx, Caddy oder Traefik den unmittelbaren Proxy und alle vertrauenswürdigen Zwischen-Hops ein. Der Proxy muss `X-Forwarded-For` mit der tatsächlichen Client-Adresse anhängen oder ersetzen. Lassen Sie dies für direkte Verbindungen nicht gesetzt. Schließen Sie niemals öffentliche Client-Netzwerke ein: Weitergeleitete Header werden nur durch konfigurierte Proxy-Adressen vertraut.
+- `FLAG_DISABLE_API_RATE_LIMIT` deaktiviert jetzt alle API- und Authentifizierungsgrenzen, einschließlich PDF-Exporten und KI-Anfragen. Halten Sie es auf öffentlichen Installationen auf `false`.
+- `REDIS_URL` ist für den Assistenten optional. Ohne Redis können Antworten nach einem Neuladen der Seite nicht fortsetzen, und **Stopp** erreicht nur eine Antwort, die auf demselben Server läuft. `ENCRYPTION_SECRET` ist weiterhin für KI-Anbieter und den Assistenten erforderlich. Vercel erfordert weiterhin Redis.
+- Der Web-Build erzeugt jetzt auch `apps/web/dist-prerender` (lokalisierte Marketingseiten). Das Docker-Image umfasst es. Wenn Sie den Server selbst bauen und bereitstellen, kopieren Sie es neben `apps/web/dist`; ohne es rendern diese Seiten stattdessen im Browser.
+
+Siehe [Umgebungsvariablen](/de/self-hosting/environment-variables) für die vollständige Liste.
+
+## Schemaprüfung
+
+Nach den Migrationen vergleicht der Server die Live-Datenbank mit den Tabellen und Spalten, die er erwartet. Wenn etwas fehlt, zum Beispiel nach einer teilweisen Wiederherstellung, protokolliert er `Database schema verification failed` und läuft weiter, was später zu Fehlern führen kann.
+
+Setzen Sie `STRICT_SCHEMA_CHECK=true`, um den Start stattdessen fehlschlagen zu lassen. Das ist eine gute Wahl für Produktion: Ein fehlgeschlagener Start ist leichter zu bemerken als Fehler mitten am Tag. Um Drift zu beheben, stellen Sie eine konsistente Sicherung wieder her oder erstellen Sie die fehlenden Objekte neu und starten Sie dann neu.
+
+## Auf v5 zurückrollen
+
+Die Sicherung wiederherzustellen, die Sie vor dem Upgrade genommen haben, ist der sicherste Weg zurück und der einzige, der alles rückgängig macht. Stoppen Sie zuerst v6, stellen Sie die Datenbank wieder her (und Dateien, wenn sie sich geändert haben) und starten Sie dann v5.
+
+Wenn Sie seit dem Upgrade geschriebene Daten behalten müssen, können Sie die Migrationen, mit denen v5 nicht leben kann, von Hand rückgängig machen, bevor Sie v5 starten:
+
+1. Stoppen Sie jede v6-Instanz.
+2. Führen Sie das konsolidierte Rollback-Skript mit `psql` aus:
+
+   ```bash
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/20261001042749_v6_release/rollback.sql
+   ```
+
+   Das Skript legt Anschreiben zurück in die Lebensläufe, aus denen sie kamen (ein Abschnitt pro Lebenslauf pro Lauf; führen Sie es erneut für einen Lebenslauf aus, der mehrere hatte), stellt `application.archived` und `resume_version.label` wieder her und verwandelt geschlossene Bewerbungen zurück in `rejected` oder archiviert. Es entfernt den Schreib-Trigger für benutzerdefinierte Stufen, damit v5 seine älteren Statuswerte verwenden kann; Stufendefinitionen und Referenzen bleiben. Diese Schritte laufen in einer Transaktion.
+
+3. Starten Sie v5.
+
+Von v6 hinzugefügte Spalten und Tabellen bleiben; v5 ignoriert sie. Die aus Lebensläufen gespeicherten Anschreiben bleiben auch, sodass in v5 jedes sowohl innerhalb seines Lebenslaufs als auch in der Anschreiben-Bibliothek erscheint. Dokumente im Papierkorb erscheinen in v5 wieder, weil v5 den Papierkorb nicht kennt. Wenn Sie alte Stile konvertiert haben, bleiben die konvertierten Stylesheets, und `--restore` mit Ihrer Sicherungsdatei legt die Originale zurück.
+
+<Warning>
+  Das Rollback-Skript ändert das Migrations-Hauptbuch nicht, sodass die v6-Migration als angewendet aufgezeichnet bleibt. Dieselbe
+  Datenbank erneut auf v6 zu upgraden wird sie nicht erneut ausführen. Nehmen Sie eine frische Sicherung und fragen Sie in [GitHub-
+  Diskussionen](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions), bevor Sie es versuchen.
+</Warning>
+
+## Verwandte Seiten
+
+- [Neuigkeiten in v6](/de/guides/whats-new-in-v6): die nutzerseitigen Änderungen.
+- [Selbst-Hosting mit Docker](/de/self-hosting/docker): eine Container-Installation aktualisieren und sichern.
+- [Benutzerdefinierte Stile](/de/applying-custom-styles): wie konvertierte Stile aussehen und wie man sie bearbeitet.

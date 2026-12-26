@@ -1,0 +1,222 @@
+---
+title: "Lebenslauf-Schriften selbst hosten"
+description: "Stellen Sie Lebenslauf-Schriften aus Ihrem eigenen Spiegel über Vorschauen, Exporte und öffentliche Seiten bereit."
+---
+
+Setzen Sie `FONT_MIRROR_URL`, um alle Katalogschriften von Ihrem eigenen statischen Host bereitzustellen. Aktuelle Web- und Mobil-Clients,
+servergenerierte PDFs, Vorschauen der Schriftauswahl, öffentliches Lebenslauf-HTML und Social-Vorschaukarten verwenden denselben Spiegel.
+Die Standardbereitstellung verwendet weiterhin die ursprünglichen Schrifthosts.
+
+Der Spiegel ist ein Verzeichnis vorbereiteter Dateien. Rendering lädt niemals eine fehlende Datei von Google oder jsDelivr herunter.
+PDF-Export meldet fehlende Schriften; Beschriftungen der Schriftauswahl und öffentliches HTML können auf Systemschriften zurückfallen, wenn Dateien
+nicht laden können. Katalog-Schriftcontainer werden vor dem Cachen auf erforderliche Tabellen, gültige Offsets und Tabellen-Prüfsummen geprüft. Dies lehnt
+abgeschnittene Dateien und mit HTTP 200 zurückgegebene HTML-Fallbacks ab; es zertifiziert nicht jede OpenType-Tabelle oder Glyphe.
+Die Typografie des gespeicherten Lebenslaufs wird nicht geändert.
+
+## Die Dateien vorbereiten
+
+Verwenden Sie einen Quell-Checkout, der zur bereitgestellten Version passt (Node 26 und sein festgelegtes pnpm). Inspizieren Sie den vollständigen Katalog:
+
+```sh
+pnpm fonts:mirror --all --plan
+```
+
+Bereiten Sie ein neues Verzeichnis vor; das Werkzeug weigert sich, ein bestehendes Verzeichnis zu überschreiben:
+
+```sh
+pnpm fonts:mirror --all --out data/font-mirror-v1
+```
+
+Das Werkzeug lädt Vorschau, Gewichte und Kursivschriften jeder ausgewählten Familie herunter, kopiert ursprüngliche Lizenzhinweise und
+schreibt `manifest.json` mit Quell-URLs, Größen und SHA-256-Prüfsummen erst, nachdem jeder Download gelingt. Vier
+Dateien laden gleichzeitig herunter; jede Datei hat ein Größenlimit und ein Timeout. Bereiten Sie online vor und übertragen Sie dann das
+gesamte Verzeichnis, einschließlich `licenses/`, auf den statischen Host. Keine Schriftdateien werden zum Anwendungs-Image hinzugefügt.
+
+Für eine kleinere Installation oder einen Test wählen Sie Familien und Lebenslauf-Sprachen:
+
+```sh
+pnpm fonts:mirror --family "Source Sans 3" --family "Computer Modern Bright" \
+  --locale en-US --locale zh-CN --locale ar-SA --out data/font-mirror-v1
+```
+
+Dies umfasst die ausgewählten Familien und die Satzzeichen-, Symbol-, Emoji- und angeforderten Sprach-
+Fallbacks des Renderers. Eine Teilmenge beschränkt die Schriftauswahl nicht: Eine andere Familie zu wählen, einen bestehenden Lebenslauf zu importieren
+oder ein anderes Schriftsystem hinzuzufügen kann zusätzliche Dateien erfordern. Verwenden Sie `--all` für den vollständigen Katalog. Schließen Sie alle
+Familien ein, die Ihre Lebensläufe und Anschreiben verwenden, und wiederholen Sie die Vorbereitung nach Katalogänderungen bei einem Upgrade.
+
+Wenn der ursprüngliche Lizenzhinweis einer Schrift nicht gefunden werden kann, stoppt die Vorbereitung. Beschaffen Sie den Hinweis dieser Schrift aus ihrem
+Upstream-Projekt und legen Sie ihn als `<family>.txt` in ein Verzeichnis, übergeben Sie dann `--licenses <directory>`. Keine Lizenz wird
+abgeleitet oder ersetzt. Ein fehlgeschlagenes Vorbereitungsverzeichnis ist unvollständig; verwenden Sie ein neues Verzeichnis für den nächsten Versuch.
+
+Der Quellhost und Pfad bilden den Spiegelpfad, zum Beispiel:
+
+```text
+font-mirror-v1/
+├── fonts.gstatic.com/s/roboto/v51/…ttf
+├── cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+├── licenses/
+└── manifest.json
+```
+
+Halten Sie Dateinamen und Verzeichnis-Groß-/Kleinschreibung unverändert. Stellen Sie Bytes direkt bereit, ohne Authentifizierung oder Weiterleitungen.
+
+## Die Instanz konfigurieren
+
+```dotenv
+FONT_MIRROR_URL=https://fonts.example.com/resume
+```
+
+Diese Adresse muss von **beiden**, Browsern/Geräten und dem App-Server, erreichbar sein. Ein Docker-Dienstname wie
+`http://fonts` ist aus dem Browser eines Besuchers nicht erreichbar. Verwenden Sie HTTPS, wenn die Anwendung HTTPS verwendet, und stellen Sie den
+Spiegel mit CORS bereit, das Schriftlesevorgänge von der Anwendung, öffentlichen/benutzerdefinierten Lebenslauf-Domains und Sandboxed-Vorschauen erlaubt.
+Da Schriften öffentliche Assets sind, ist `Access-Control-Allow-Origin: *` geeignet, wenn keine Anmeldedaten erforderlich sind.
+Die Einstellung akzeptiert eine absolute HTTP(S)-URL mit einem optionalen Pfad, ohne Anmeldedaten, Abfrage oder Fragment.
+
+Fügen Sie für Docker die Variable zur Umgebung der App hinzu und starten Sie den App-Container neu/erstellt ihn neu. Kein Frontend-Neubau
+ist nötig. Legen Sie als ein Beispiel für lokale Entwicklung einen statischen nginx-Container auf Port 8080 offen, mit dem vorbereiteten
+Ordner schreibgeschützt unter `/usr/share/nginx/html` eingehängt. Verwenden Sie eine Konfiguration wie:
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    location / {
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+}
+```
+
+Setzen Sie `FONT_MIRROR_URL` auf die extern erreichbare Adresse dieses Servers, zum Beispiel
+`http://192.168.1.20:8080` in einem vertrauenswürdigen lokalen HTTP-Entwicklungsnetzwerk. Stellen Sie für Produktion dasselbe Verzeichnis
+über Ihren HTTPS-Statik-Host bereit. Setzen Sie auf Vercel die Backend-Umgebungsvariable und stellen Sie erneut bereit; der Spiegel bleibt
+auf dem externen statischen Host.
+
+`FONT_MIRROR_URL` hat Vorrang vor dem Legacy-`WEB_FONT_BASE_URL`. Entfernen Sie es und starten Sie neu, um zum
+vorherigen Schriftverhalten zurückzukehren. Die Konfiguration erreicht aktuelle Clients über den öffentlichen Flags-Endpunkt; sie enthält keine
+Anmeldedaten. Laden Sie Web-Clients nach dem Ändern neu. Die native App zeigt PDFs, die der Server rendert, sodass die
+Einstellung des Servers ihre Vorschauen und Exporte abdeckt. Zuvor installierte Mobilversionen verstehen diese
+Einstellung nicht und müssen aktualisiert werden.
+
+Wenn Sie Schrift-Bytes ersetzen, veröffentlichen Sie einen versionierten Spiegelpfad (zum Beispiel `/resume/v2`) und aktualisieren Sie die Einstellung.
+Schrift-Caches schlüsseln nach der aufgelösten URL; eine Datei unter derselben URL zu überschreiben macht laufende Clients nicht ungültig.
+Halten Sie den vorherigen Spiegelpfad während der Einführung für Clients verfügbar, die noch die vorherige Konfiguration verwenden.
+
+## Lieferung überprüfen
+
+Beginnen Sie mit geleerten Schrift-/Browser-Caches. Blockieren Sie Anfragen an `fonts.gstatic.com`, `fonts.gstatic.cn` und
+`cdn.jsdelivr.net`, öffnen Sie dann die Schriftauswahl, bearbeiten Sie einen Lebenslauf, exportieren Sie sein PDF und besuchen Sie seine öffentliche Seite. Prüfen Sie
+**versuchte** Anfragen, einschließlich Fehlschlägen; nur Ihr konfigurierter Spiegel sollte Schriftanfragen erhalten. Schließen Sie
+Fett, Kursiv, die Sprachen des Lebenslaufs, Pfeile und Symbole ein. Testen Sie auch ein Anschreiben und einen Mobil-Client.
+
+Entfernen Sie vorübergehend eine erforderliche gespiegelte Datei: Die PDF-Generierung sollte einen Schriftfehler melden, ohne erneuten Versuch an einem
+ursprünglichen Schrifthost. Legen Sie die Datei zurück und versuchen Sie es erneut. Spiegel-Schriftabrufe lehnen Weiterleitungen ab; die Schrift-CSP des öffentlichen HTML
+beschränkt Schriftladevorgänge auf die Anwendungs- und Spiegel-Ursprünge. Bilder und optionale KI-Dienste haben ihr eigenes
+Netzwerkverhalten: Diese Einstellung steuert Katalogschriften, nicht jede externe Ressource auf einem Lebenslauf.
+
+## Legacy-Computer-Modern-Serverspiegel
+
+Setzen Sie `WEB_FONT_BASE_URL`, wenn Sie möchten, dass der Node.js-Server Computer-Modern-Schriftdateien von einem
+Spiegel abruft, den Sie steuern. Sie brauchen eine laufende Agent4Jobs-Resume-Instanz und einen HTTP(S)-Server, der statische Dateien bereitstellen kann.
+
+<Warning>
+  Diese Einstellung macht das Schriftladen nicht offline oder Google-frei. Sie deckt nur fünf Computer-Modern-Familien in
+  servergenerierten PDFs ab. Die anderen Katalogfamilien, einschließlich Noto-Fallback-Schriften, behalten ihre Google-URLs. Browser-PDF-
+  Rendering und Vorschauen der Schriftauswahl behalten alle ihre ursprünglichen URLs, selbst für Computer-Modern-Schriften.
+</Warning>
+
+### 1. Den Spiegel vorbereiten
+
+Kopieren Sie das `font/`-Verzeichnis aus der `bitmaks/cm-web-fonts`-Quelle, die von `packages/fonts/src/webfontlist.json` Ihrer Version
+verwendet wird, auf Ihren statischen Dateiserver. Behalten Sie die Verzeichnisnamen, Dateinamen und Groß-/Kleinschreibung:
+
+```text
+cm/
+└── font/
+    ├── Bright/
+    ├── Concrete/
+    ├── Sans/
+    ├── Serif/
+    └── Typewriter/
+```
+
+Diese Verzeichnisse liefern Computer Modern Bright, Concrete, Sans, Serif und Typewriter. Spiegeln Sie jede referenzierte
+Gewichts- und Kursivdatei, nicht nur die Vorschau-Schrift. Die App bündelt diese Dateien nicht und füllt Ihren Spiegel nicht.
+Behalten Sie die Upstream-Lizenzhinweise bei Ihrem Spiegel.
+
+Zum Beispiel wird mit einer Basis-URL von `https://fonts.example.com/cm` diese ursprüngliche URL:
+
+```text
+https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+```
+
+zu:
+
+```text
+https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Verwenden Sie eine absolute HTTP(S)-URL ohne Abfragezeichenfolge oder Fragment. Umgebende Leerzeichen und abschließende Schrägstriche werden entfernt. Schließen Sie
+das `font/`-Segment nicht in die Basis-URL ein: Der Resolver hängt es an. Verwenden Sie eine vom App-Server erreichbare Adresse; innerhalb von
+Docker bezieht sich `localhost` auf den App-Container selbst. Der Spiegel muss Schrift-Bytes ohne Anmeldeseite bereitstellen.
+
+### 2. Die Bereitstellung konfigurieren
+
+```dotenv
+WEB_FONT_BASE_URL="https://fonts.example.com/cm"
+```
+
+| Bereitstellung  | Wo es zu setzen ist                                                          | Die Änderung anwenden                                                                      |
+| --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Docker Compose  | Die `.env`-Datei der App, geladen über `env_file`.                           | Führen Sie `docker compose up -d` aus, um den App-Container neu zu erstellen. Kein Image-Neubau ist nötig. |
+| Kubernetes      | Das Umgebungs-Secret oder die ConfigMap der App.                             | Starten Sie die App-Bereitstellung neu, damit die neuen Pods es lesen.                |
+| Quell-Checkout  | Root-`.env` für den Produktionsserver oder `.env.local` für `pnpm dev`.       | Starten Sie den Server oder Entwicklungsbefehl neu.                                   |
+| Vercel          | Die Umgebungsvariablen des Projekts für die beabsichtigte Bereitstellungsumgebung. | Stellen Sie das Backend erneut bereit.                                          |
+
+Der Server validiert die URL beim Start. Ein nicht gesetzter oder leerer Wert bewahrt die ursprünglichen URLs. Entfernen Sie die Variable
+und starten Sie neu oder stellen Sie erneut bereit, um zum Standard-CDN zurückzukehren.
+
+Setzen Sie diesen Wert, bevor Sie den Server starten. Der Server-PDF-Eintrag liefert ihn an den Schriftlader; der gemeinsame Schrift-
+katalog liest keine Umgebungsvariablen. Diese Einstellung wird der Vite-Browser-App nicht offen gelegt; die Web-App neu zu bauen
+aktiviert keine Browser-Spiegelung.
+Die Cloudflare-Workers-Bereitstellung wird von dieser Node.js-Server-Einrichtung nicht abgedeckt.
+
+### 3. Lieferung prüfen
+
+Fordern Sie aus dem Netzwerk des App-Servers eine gespiegelte Datei an:
+
+```bash
+curl --fail --output /dev/null https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Generieren Sie dann ein PDF über den Server für einen Lebenslauf, der Computer Modern Bright verwendet. Prüfen Sie die Zugriffsprotokolle des Spiegels
+auf Anfragen an `font/Bright/`. Wiederholen Sie mit allen anderen Computer-Modern-Familien, die Sie verwenden. Eine fehlende Gewichts- oder Kursiv-
+datei kann das PDF-Rendering fehlschlagen lassen; der Spiegel wird nicht erneut gegen das ursprüngliche CDN versucht.
+
+Schriftabrufe von Server zu Server erfordern keine CORS-Header. Wenn eine andere Browser-Anwendung Ihren Spiegel auch verwendet,
+konfigurieren Sie diesen Host, um ihren Ursprung zu erlauben und den geeigneten Schrift-Inhaltstyp bereitzustellen. CORS-Header allein
+aktivieren diese Einstellung in der Browser-App von Agent4Jobs Resume nicht.
+
+Externe Google-Anfragen können weiterhin für Satzzeichen-, Symbol-, Emoji- oder Sprach-Fallback-Schriften auftreten, selbst wenn
+die gewählten Überschriften- und Textschriften Computer Modern sind. Browser-Netzwerkanfragen an die ursprünglichen Schrifthosts werden
+mit der aktuellen Implementierung ebenfalls erwartet.
+
+## Verwandte Seiten
+
+- [Umgebungsvariablen](/de/self-hosting/environment-variables#schriftspiegel): der Standardwert der Einstellung und URL-Beschränkungen.
+- [Selbst-Hosting mit Docker](/de/self-hosting/docker): den Anwendungs-Container konfigurieren.
+- [Typografie anpassen](/de/guides/customizing-typography): Überschriften- und Textschriften wählen.
+
+## Smoke-Test aus dem Quell-Checkout
+
+Führen Sie mit der vorbereiteten und bereitgestellten mehrsprachigen Beispiel-Teilmenge den dedizierten Browser-Test gegen die wegwerfbare
+lokale Datenbank aus. Er prüft die tatsächlichen Laufzeit-Flags, Browser-PDF-Download, Server-PDF-Export und öffentliches HTML, während er
+Browser-Anfragen an die ursprünglichen Schrifthosts blockiert. Er erfordert Chromium, Popplers `pdftotext` und lokales
+PostgreSQL, wie in [Entwicklungseinrichtung](/de/contributing/development) beschrieben:
+
+```sh
+FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts
+```
+
+Dieser Betreibertest wird übersprungen, wenn `FONT_MIRROR_URL` nicht gesetzt ist. Unit-Tests decken Standard- und gespiegelte Auflösung,
+Worker-/Hauptthread-Übergabe, nativen Serverwechsel, Offline-Konfiguration, fehlende Schriften und abgelehnte Weiterleitungen ab.

@@ -1,0 +1,120 @@
+---
+title: "Zweistufige Verifizierung einrichten"
+description: "Schalten Sie die zweistufige Verifizierung in Agent4Jobs Resume mit einer Authenticator-App ein, speichern Sie Ihre Wiederherstellungscodes und schalten Sie sie wieder aus, wenn Sie müssen."
+---
+
+Die zweistufige Verifizierung (auch Zwei-Faktor-Authentifizierung oder 2FA genannt) fügt eine zweite Prüfung hinzu, wenn Sie sich anmelden: Nach Ihrem Passwort geben Sie einen 6-stelligen Code aus einer Authenticator-App auf Ihrem Telefon oder Computer ein. Jemand, der Ihr Passwort erfährt, kommt ohne ihn trotzdem nicht hinein.
+
+Wählen Sie in der nativen App **Einstellungen → Konto → Zweistufige Verifizierung**, um den Abschnitt im authentifizierten In-App-Browser zu öffnen. [Verwenden Sie dasselbe Konto wie die App](/de/guides/updating-your-profile#anmeldesicherheit-in-der-nativen-app-verwalten).
+
+## Bevor Sie beginnen
+
+- Installieren Sie eine Authenticator-App, etwa Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden oder Authy.
+- Ihr Konto braucht ein Passwort. Wenn Sie sich mit einem sozialen Konto registriert haben, bittet die Zeile **Zweistufige Verifizierung** Sie, [ein Passwort festzulegen](/de/guides/updating-your-profile#dein-passwort-ändern).
+
+## Zweistufige Verifizierung einschalten
+
+<Steps>
+  <Step title="Anmeldung und Sicherheit öffnen">
+    Wählen Sie Ihren Namen unten in der Seitenleiste, um **Einstellungen** zu öffnen. Finden Sie auf der Seite **Konto** **Zweistufige Verifizierung** unter **Anmeldung und Sicherheit**.
+  </Step>
+
+  <Step title="Den Schalter einschalten und Ihr Passwort eingeben">
+    Der Dialog **Zweistufige Verifizierung aktivieren** fragt nach Ihrem **Passwort**. Geben Sie es ein und wählen Sie **Weiter**.
+
+    <Frame caption="Zweistufige Verifizierung beginnen">
+      <img src="/images/guides/setting-up-two-factor-authentication/enter-password.webp" alt="Passwortbestätigung vor dem Einrichten der zweistufigen Verifizierung" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Ihre Wiederherstellungscodes speichern">
+    **Speichern Sie Ihre Backup-Codes** zeigt 10 Einmalcodes, in Großbuchstaben und Ziffern, die sich nicht ähneln. Wählen Sie **Codes herunterladen**, um sie als Textdatei zu speichern, oder **Codes kopieren**, um sie an einem sicheren Ort einzufügen, etwa in Ihrem Passwortmanager. Wählen Sie dann **Weiter**.
+
+    <Frame caption="Speichern Sie Ihre Wiederherstellungscodes; Beispielgeheimnisse verborgen">
+      <img src="/images/guides/setting-up-two-factor-authentication/backup-codes.webp" alt="Dialog Speichern Sie Ihre Backup-Codes mit zehn verborgenen Beispielcodewerten, Codes herunterladen, Codes kopieren und Weiter" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Agent4Jobs Resume zu Ihrer Authenticator-App hinzufügen">
+    Scannen Sie in **Authenticator-App einrichten** den QR-Code mit Ihrer App. Wenn Sie ihn nicht scannen können, verwenden Sie den Schlüssel unter **Können Sie nicht scannen? Geben Sie diesen Schlüssel in der App ein**: Er wird in Vierergruppen gezeigt, und die Kopierschaltfläche daneben kopiert den ganzen Schlüssel.
+
+    <Frame caption="Scannen oder kopieren Sie Ihr Authenticator-Geheimnis; Beispielgeheimnisse verborgen">
+      <img src="/images/guides/setting-up-two-factor-authentication/scan-qr-code.webp" alt="Dialog zum Einrichten des Authenticators mit einem verborgenen QR-Code über einem verborgenen geheimen Schlüssel, Geheimnis kopieren, sechs Codefeldern, Abbrechen und Weiter" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Den 6-stelligen Code eingeben">
+    Tippen Sie den Code, den Ihre App für Agent4Jobs Resume zeigt; das erste Feld hat bereits den Fokus. Der Dialog verifiziert ihn, sobald der Code vollständig ist, oder Sie können **Weiter** wählen. Ein falscher Code wird gelöscht, sodass Sie den nächsten tippen können. Ein akzeptierter Code schaltet die zweistufige Verifizierung ein und schließt den Dialog.
+  </Step>
+</Steps>
+
+Der Schalter zeigt nun, dass die zweistufige Verifizierung eingeschaltet ist. Ab Ihrer nächsten Anmeldung fragt Agent4Jobs Resume nach Ihrem Passwort nach einem Code.
+
+<Frame caption="Zweistufige Verifizierung eingeschaltet">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/two-step-verification-on.webp"
+    alt="Kontoeinstellungen mit aktivierter zweistufiger Verifizierung und eigenständiger Profilnavigation"
+  />
+</Frame>
+
+<Warning>
+  Speichern Sie die Wiederherstellungscodes, bevor Sie zum Authenticator-Schritt fortfahren. Sie werden nur einmal gezeigt. Die zweistufige Verifizierung
+  bleibt aus, bis Ihr Authenticator-Code akzeptiert wird. Wenn Sie später Ihre Authenticator-App verlieren und keine Wiederherstellungs-
+  codes haben, können Sie sich mit Ihrem Passwort nicht anmelden.
+</Warning>
+
+## Sich mit einem Code anmelden
+
+Geben Sie nach Ihrem Passwort den Code aus Ihrer App auf der Seite **Zweistufige Verifizierung** ein. Wenn Sie Ihre App nicht haben, wählen Sie **Zugriff auf Ihren Authenticator verloren?** und geben Sie einen Wiederherstellungscode ein. Jeder Wiederherstellungscode funktioniert einmal. Siehe [Anmelden](/de/guides/signing-in#einen-zweistufigen-code-eingeben) für Details.
+
+Die Anmeldung mit einem [Passkey](/de/guides/setting-up-passkeys) oder einem verknüpften sozialen Konto fragt nicht nach einem Code.
+
+## Neue Wiederherstellungscodes erstellen
+
+Wenn Sie Ihre Wiederherstellungscodes aufgebraucht oder verloren haben, erstellen Sie einen neuen Satz, solange Sie sich noch anmelden können. Solange die zweistufige Verifizierung eingeschaltet ist, zeigt **Anmeldung und Sicherheit** eine Zeile **Wiederherstellungscodes**.
+
+<Steps>
+  <Step title="Neue Codes auswählen">
+    Wählen Sie neben **Wiederherstellungscodes** **Neue Codes**.
+  </Step>
+
+<Step title="Mit Ihrem Passwort bestätigen">
+  Geben Sie in **Neue Wiederherstellungscodes** Ihr **Passwort** ein und wählen Sie **Neue Codes generieren**. Wählen Sie **Meine Codes behalten**, um
+  Ihre aktuellen Codes unverändert zu lassen.
+</Step>
+
+  <Step title="Die neuen Codes speichern">
+    Wählen Sie **Codes herunterladen** oder **Codes kopieren**, dann **Erledigt**. Die neuen Codes werden nur einmal gezeigt.
+  </Step>
+</Steps>
+
+Der neue Satz ersetzt den alten. Wiederherstellungscodes, die Sie vorher gespeichert haben, hören auf zu funktionieren.
+
+## Zweistufige Verifizierung ausschalten
+
+<Steps>
+  <Step title="Den Schalter ausschalten">
+    Schalten Sie in **Anmeldung und Sicherheit** **Zweistufige Verifizierung** aus.
+  </Step>
+
+  <Step title="Mit Ihrem Passwort bestätigen">
+    Geben Sie in **Zweistufige Verifizierung deaktivieren?** Ihr **Passwort** ein und wählen Sie **Zweistufige Verifizierung deaktivieren**.
+  </Step>
+</Steps>
+
+<Frame caption="Das Ausschalten der zweistufigen Verifizierung braucht Ihr Passwort">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/disable-dialog.webp"
+    alt="Dialog Zweistufige Verifizierung deaktivieren mit einem leeren Passwortfeld und Bestätigungsschaltfläche"
+  />
+</Frame>
+
+Um auf ein neues Telefon zu wechseln, schalten Sie die zweistufige Verifizierung aus und wieder ein und scannen Sie dann den neuen QR-Code auf dem neuen Gerät. Ihre alten Codes und Wiederherstellungscodes hören auf zu funktionieren.
+
+## Verwandte Anleitungen
+
+- [Passkeys einrichten](/de/guides/setting-up-passkeys): Eine schnellere Anmeldung, die auch Phishing widersteht.
+- [Ihre Kontodetails aktualisieren](/de/guides/updating-your-profile#dein-passwort-ändern): Ihr Passwort ändern oder festlegen.

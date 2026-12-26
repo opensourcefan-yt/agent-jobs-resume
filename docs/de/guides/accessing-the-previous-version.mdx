@@ -1,0 +1,70 @@
+---
+title: "Auf die vorherige Version zugreifen"
+description: "Ihre Lebensläufe aus der v5 wurden in Agent4Jobs Resume v6 übernommen. Erfahren Sie, wie Sie Lebensläufe aus einer Kopie der v5 oder v4 per JSON-Export und -Import in die v6 übertragen."
+---
+
+Agent4Jobs Resume v6 hat die v5 auf agent4jobs.vercel.app ersetzt. Diese Seite erklärt, was mit Ihrer Arbeit aus der v5 geschehen ist und wie Sie Lebensläufe
+aus einer älteren Kopie von Agent4Jobs Resume (v5 oder v4) übernehmen, auf die Sie noch Zugriff haben.
+
+## Ihre Arbeit aus der v5 ist bereits in der v6
+
+Wenn Sie die v5 auf agent4jobs.vercel.app verwendet haben, müssen Sie nichts tun. Ihr Konto, Ihre Lebensläufe, Anschreiben und Bewerbungen wurden
+automatisch in die v6 übertragen. Melden Sie sich wie bisher unter [agent4jobs.vercel.app](https://agent4jobs.vercel.app) an, um sie unter **Dokumente** und
+**Bewerbungen** zu finden.
+
+Einige Dinge sehen nach dem Umzug anders aus:
+
+- Anschreiben, die Abschnitte innerhalb eines Lebenslaufs waren, sind jetzt eigenständige Briefe unter **Dokumente** und mit diesem Lebenslauf verknüpft.
+- Daten wurden in Monate und Jahre umgewandelt. Jedes Datum, das nicht exakt gelesen werden konnte, wird weiterhin so gedruckt, wie Sie es geschrieben haben.
+
+[Neuerungen in der v6](/de/guides/whats-new-in-v6) erklärt diese und die übrigen Änderungen.
+
+## Ist die v5 noch verfügbar?
+
+Es gibt keine gehostete Kopie der v5, auf die Sie sich verlassen können. Wenn Sie einen Lebenslauf genau so benötigen, wie er in der v5 war, ist Ihre beste Option eine
+JSON-Datei, die Sie früher aus der v5 heruntergeladen haben, oder eine Kopie der v5, die Sie oder Ihre Organisation betreiben.
+
+Personen, die Agent4Jobs Resume selbst hosten, können die v5 weiter betreiben, indem sie das Image-Tag `v5` festlegen (zum Beispiel
+`amruthpillai/reactive-resume:v5`) und eine Datenbank verwenden, die noch nicht aktualisiert wurde. Die v5 ist nicht dafür vorgesehen, mit einer Datenbank zu laufen, die die v6
+bereits aktualisiert hat; sichern Sie die Datenbank daher zuerst. Serverbetreiber sollten vor der Aktualisierung
+[Migration von der v5](/de/self-hosting/upgrading-to-v6) lesen.
+
+## Einen Lebenslauf von der v5 in die v6 übertragen
+
+Wenn Sie Zugriff auf eine Kopie der v5 haben, exportieren Sie dort jeden Lebenslauf und importieren Sie ihn in die v6.
+
+<Steps>
+  <Step title="Den Lebenslauf aus der v5 exportieren">
+    Öffnen Sie in der v5 den Lebenslauf und laden Sie ihn als **JSON** herunter. Wiederholen Sie dies für jeden Lebenslauf, den Sie behalten möchten.
+  </Step>
+  <Step title="Import in der v6 öffnen">
+    Melden Sie sich unter [agent4jobs.vercel.app](https://agent4jobs.vercel.app) (oder unter Ihrer eigenen Adresse) an und wählen Sie unter Dokumente **Importieren**.
+  </Step>
+  <Step title="Die Datei importieren">
+    Wählen Sie **Eine Datei auswählen** und wählen Sie die JSON-Datei. Agent4Jobs Resume erkennt das Format und zeigt, wie viele Abschnitte
+    und Einträge gefunden wurden. Wählen Sie **Im Editor öffnen**.
+  </Step>
+  <Step title="Prüfen, was übernommen wurde">
+    Der Editor teilt Ihnen mit, was importiert wurde, einschließlich aller zu prüfenden Daten. Wenn der Lebenslauf ein Anschreiben enthielt, wird es
+    als eigenständiger Brief unter **Dokumente** gespeichert.
+  </Step>
+</Steps>
+
+Der Import erstellt immer einen neuen Lebenslauf. Er ersetzt niemals einen, den Sie bereits haben; vergleichen Sie daher beide, bevor Sie
+einen davon löschen. Weitere Informationen zum Import, einschließlich anderer Dateitypen, finden Sie unter [Lebensläufe importieren](/de/guides/importing-resumes).
+
+## Lebensläufe aus der v4
+
+Version 4 ist zwei Versionen alt. Zum Zeitpunkt der Erstellung dieses Textes ist eine Kopie möglicherweise noch unter
+[v4.agent4jobs.vercel.app](https://v4.agent4jobs.vercel.app) erreichbar, ihre Verfügbarkeit ist jedoch nicht garantiert. Wenn Sie sich dort anmelden können, öffnen Sie jeden Lebenslauf,
+exportieren Sie ihn als JSON und importieren Sie ihn wie oben beschrieben in die v6. Die v6 erkennt Dateien aus der v4 automatisch.
+
+Serverbetreiber, die eine selbst gehostete Installation der v4 übertragen, sollten zuerst [Migration von der v4](/de/self-hosting/migration)
+und dann [Migration von der v5](/de/self-hosting/upgrading-to-v6) folgen.
+
+## Wenn etwas fehlt
+
+Wenn ein Lebenslauf, den Sie erwarten, in der v6 fehlt, bitten Sie in den
+[GitHub Discussions](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a) um Hilfe. Beschreiben Sie, was
+fehlt und ungefähr, wann Sie es zuletzt bearbeitet haben. Veröffentlichen Sie keine Inhalte von Lebensläufen, Passwörter, Links zum Zurücksetzen oder andere private
+Details.

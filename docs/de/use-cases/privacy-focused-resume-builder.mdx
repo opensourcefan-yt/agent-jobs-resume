@@ -1,0 +1,51 @@
+---
+title: "Datenschutzorientierter Lebenslauf-Builder"
+description: "Wie Agent4Jobs Resume Lebenslaufdaten schützt: standardmäßig privat, passwortgeschützte Links, ATS-Prüfungen im Browser, dein eigener KI-Anbieter und Selbst-Hosting."
+---
+
+Agent4Jobs Resume ist ein datenschutzorientierter Lebenslauf-Builder. Dokumente sind privat, bis du dich entscheidest, sie zu teilen, die KI funktioniert nur, wenn du deinen eigenen Anbieter verbindest, und der Code ist Open Source, sodass du diese Aussagen selbst prüfen oder deine eigene Instanz betreiben kannst.
+
+## Standardmäßig privat
+
+- **Dokumente bleiben in deinem Konto.** Niemand sonst kann Lebensläufe oder Anschreiben sehen. Ein Lebenslauf wird erst sichtbar, wenn du ihn in **Teilen** veröffentlichst. Anschreiben haben keinen öffentlichen Link.
+- **Suchmaschinen sind deine Entscheidung.** Webseiten bitten Suchmaschinen, sie nicht zu listen, es sei denn, du aktivierst **In Suchmaschinen anzeigen** für diesen Lebenslauf.
+- **Kontakte können verborgen bleiben.** Blende E-Mail, Telefon und Standort von Seite, ihrem PDF und Suchergebnissen aus.
+- **Links können ein Passwort verlangen.** Füge eines in Teilen hinzu und schalte den Link jederzeit aus, um den Zugriff sofort zu stoppen.
+- **Private Notizen bleiben privat.** Notizen, die du zu einem Lebenslauf führst, erscheinen niemals auf Seite, PDF oder öffentlichem Link. Auch verborgene Abschnitte und Einträge werden aus dem öffentlichen Link entfernt.
+
+## Prüfungen, die den Browser nie verlassen
+
+Die öffentliche [ATS-Prüfung](/de/guides/using-the-ats-checker) liest das PDF im Browser. Die Datei wird nicht hochgeladen, und ein Konto ist nicht nötig. Auch im Editor funktionieren Wert, Probleme und Stellenübereinstimmung des Prüfen-Modus, ohne den Lebenslauf an einen KI-Dienst zu senden.
+
+## KI nur zu deinen Bedingungen
+
+Agent4Jobs Resume enthält kein eingebautes KI-Modell. KI-Funktionen funktionieren erst, nachdem du einen Anbieter deiner Wahl in **Einstellungen → KI** verbunden hast, mit deinem Schlüssel, und der Text geht nur an diesen Anbieter, wenn du eine KI-Funktion nutzt. Ohne Anbieter werden PDF-Importe im Browser gelesen. Entferne den Schlüssel jederzeit, um die KI abzuschalten.
+
+## Kontosicherheit und deine Daten
+
+Schütze das Konto mit [Zwei-Faktor-Authentifizierung](/de/guides/setting-up-two-factor-authentication) oder [Passkeys](/de/guides/setting-up-passkeys). Du kannst [alle Daten exportieren](/de/guides/exporting-your-data) als Zip jederzeit, und das Löschen des Kontos entfernt Dokumente und Bewerbungen dauerhaft.
+
+## Volle Kontrolle mit Selbst-Hosting
+
+Wenn du entscheiden musst, wo Daten gespeichert werden, wer zugreifen kann und mit welchen Diensten die App spricht, betreibe deine eigene Instanz. Der Quellcode ist auf [GitHub](https://github.com/reactive-resume/reactive-resume), und selbst gehostete Instanzen können deine eigene Datenbank, Dateispeicherung, deinen E-Mail-Server und deinen Single-Sign-On-Anbieter nutzen.
+
+<Info>
+  Der gehostete Dienst auf agent4jobs.vercel.app wird durch seine [Datenschutzerklärung](/de/legal/privacy-policy) abgedeckt. Wenn du selbst hostest, bist du dafür verantwortlich, wie deine Bereitstellung Daten speichert und behandelt.
+</Info>
+
+## Nächste Schritte
+
+<CardGroup cols={2}>
+  <Card title="Den Lebenslauf als Webseite teilen" icon="share" href="/de/guides/sharing-your-resume-publicly">
+    Steuere Adresse, Passwort und Downloads.
+  </Card>
+  <Card title="KI-Anbieter verbinden" icon="plug" href="/de/guides/using-ai">
+    Sieh, was an den Anbieter gesendet wird und wann.
+  </Card>
+  <Card title="Selbst-Hosting mit Docker" icon="docker" href="/de/self-hosting/docker">
+    Betreibe Agent4Jobs Resume auf deiner Infrastruktur.
+  </Card>
+  <Card title="Single Sign-On" icon="key" href="/de/self-hosting/sso">
+    Verwende den Identitätsanbieter deiner Organisation.
+  </Card>
+</CardGroup>

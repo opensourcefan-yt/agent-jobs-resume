@@ -1,0 +1,90 @@
+---
+title: "WebMCP verwenden"
+description: "Lasse den KI-Agenten in deinem Browser den in Agent4Jobs Resume offenen Lebenslauf oder das Anschreiben lesen, prüfen und bearbeiten, durch die Tools, die die Seite mit WebMCP anbietet."
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) ist eine Browserfunktion, die eine Webseite Tools dem KI-Agenten anbieten lässt, der in deinen Browser eingebaut ist. Wenn dein Browser es unterstützt, bietet Agent4Jobs Resume Tools für deine Dokumente an: Der Agent kann sie auflisten und öffnen, das lesen, das du geöffnet hast, Prüfen auf einem Lebenslauf ausführen und ihn bearbeiten. Es funktioniert in dem Tab, den du bereits geöffnet hast, mit deiner eigenen Anmeldung, und jede Änderung zeigt sich auf der Seite, während sie gemacht wird.
+
+## WebMCP oder der MCP-Server
+
+|                         | WebMCP                                              | [MCP-Server](/de/guides/using-the-mcp-server)            |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Wo der Agent läuft    | In deinem Browser, neben dem Agent4Jobs-Resume-Tab     | Überall: Claude, Cursor, Codex oder ein anderer MCP-Client |
+| Wie er sich anmeldet         | Er tut es nicht: Er verwendet den Tab, in dem du angemeldet bist     | OAuth oder ein API-Schlüssel                                   |
+| Woran er arbeiten kann     | Deine Dokumente und das im Editor offene      | Lebensläufe, Anschreiben, Bewerbungen und Karrieredaten  |
+| Wie du seine Bearbeitungen siehst   | Auf der Seite, während sie geschehen, jede ein Schritt zum Rückgängigmachen | Nach der Bearbeitung, wenn der Editor synchronisiert                 |
+| Was du einrichten musst | Ein Browser mit WebMCP und Agent4Jobs Resume offen     | Ein Client, der mit der `/mcp`-Adresse deiner Instanz verbunden ist  |
+
+## Bevor du beginnst
+
+- **Ein Browser mit WebMCP.** WebMCP ist neu und ändert sich noch. Schalte es in Chrome unter `chrome://flags/#enable-webmcp-testing` ein und starte den Browser neu. Browser ohne es bieten die Tools nicht an; Agent4Jobs Resume funktioniert dort wie üblich.
+- **Ein Agent, der WebMCP verwendet**, etwa der eingebaute Assistent deines Browsers oder eine Erweiterung, die Seitentools mit deinem KI-Agenten verbindet.
+- **Ein Agent4Jobs-Resume-Konto.** Die Tools erscheinen, sobald du angemeldet bist.
+
+## Es versuchen
+
+Öffne einen Lebenslauf im Editor und bitte dann den Agenten deines Browsers in einfacher Sprache, zum Beispiel:
+
+- „Prüfe meinen Lebenslauf und behebe die Datumsprobleme.“
+- „Schreibe die Zusammenfassung um, sodass sie mit meiner Backend-Erfahrung beginnt.“
+- „Wechsle die Vorlage zu Onyx und mache die Primärfarbe dunkelblau.“
+- „Öffne mein Schreiben für Acme und adressiere es an Dana Lee.“
+
+## Werkzeuge
+
+Tools werden angeboten, während die Seite, die sie ausführt, offen ist. Ein Agent auf Dokumente sieht die Dokument-Tools; sobald er einen Lebenslauf oder ein Schreiben öffnet, werden die Tools dieses Editors hinzugefügt.
+
+### Überall, sobald du angemeldet bist
+
+| Tool             | Was es tut                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `list_documents` | Listet deine Lebensläufe und gespeicherten Anschreiben auf, die zuletzt bearbeiteten zuerst, mit Tags, Sperrzustand und verknüpfter Stelle. |
+| `open_document`  | Öffnet einen Lebenslauf oder ein Schreiben aus dieser Liste im Editor.                                                        |
+
+### Im Lebenslauf-Editor
+
+| Tool                 | Was es tut                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_resume`        | Liest den offenen Lebenslauf als JSON, einschließlich Bearbeitungen, die noch nicht gespeichert wurden, und deiner privaten Notizen.                                                         |
+| `read_resume_schema` | Liest das JSON Schema der Lebenslaufdaten, sodass der Agent jedes Feld und jeden erlaubten Wert kennt.                                                               |
+| `apply_resume_patch` | Bearbeitet den offenen Lebenslauf mit [JSON Patch](/de/guides/using-the-patch-api)-Operationen: Inhalt, Abschnitte, Vorlage, Farben, Typografie und Layout.          |
+| `check_resume`       | Führt [Prüfen](/de/guides/checking-your-resume) aus und gibt die Punktzahl und die offenen Probleme zurück, jedes zeigt auf den zu behebenden Wert. Ignorierte Probleme werden ausgelassen. |
+
+### Im Anschreiben-Editor
+
+| Tool                  | Was es tut                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `read_cover_letter`   | Liest das offene Schreiben: sein Layout, Empfänger, Datum, Gruß, Körper und Abschluss, einschließlich noch nicht gespeicherter Bearbeitungen.     |
+| `update_cover_letter` | Ändert die Felder, die ihm gegeben werden (Name, Körper, Empfänger, Datum, Gruß oder Abschluss) und speichert sie, bevor es zurückkehrt. |
+
+## Wie Bearbeitungen funktionieren
+
+- **Ein Patch, ein Schritt.** Alle Operationen eines Patches wenden sich zusammen an oder gar nicht, und die Seite aktualisiert sich sofort. Eine Meldung sagt, der Agent hat den Lebenslauf bearbeitet; **Rückgängig** darin oder <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> nimmt die Bearbeitung zurück.
+- **Gespeichert wie dein eigenes Tippen.** Lebenslaufbearbeitungen speichern automatisch. Schreibbearbeitungen werden gespeichert, bevor das Tool zurückkehrt; wenn sich das Schreiben in einem anderen Tab geändert hat, wird dem Agenten gesagt, dass es nicht gespeichert wurde.
+- **Zuerst geprüft.** Eine Bearbeitung, die den Lebenslauf ungültig lassen würde, oder ein Pfad, der nicht existiert, ändert nichts, und dem Agenten wird gesagt, was falsch war, sodass er es erneut versuchen kann.
+- **Gesperrte Dokumente bleiben gesperrt.** Die Tools weigern sich, einen gesperrten Lebenslauf oder ein gesperrtes Schreiben zu bearbeiten. Entsperre es selbst, wenn du möchtest, dass der Agent fortfährt.
+
+## Was der Agent tun kann und nicht kann
+
+Die Tools funktionieren nur in deinem offenen Tab, nur während du angemeldet bist und nur auf deinen eigenen Dokumenten. Sie können Dokumente nicht löschen, in den Papierkorb verschieben, teilen oder sperren, Freigabeeinstellungen oder Passwörter ändern oder deine Kontoeinstellungen erreichen. Text, den ein Tool aus deinen Dokumenten zurückgibt, ist als Inhalt zum Lesen markiert, nicht als Anweisungen zum Befolgen, für Agenten, die die Markierung unterstützen.
+
+Alles, was ein Tool zurückgibt, einschließlich der privaten Notizen deines Lebenslaufs, geht an den Agenten und seinen KI-Anbieter, wie bei jeder Seite, die du ihn zu lesen bittest. Agent4Jobs Resume sendet von sich aus nichts an den Agenten: Es antwortet nur auf die Tool-Aufrufe, die der Agent macht.
+
+## Fehlerbehebung
+
+| Problem                                    | Was zu tun ist                                                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Der Agent sieht keine Agent4Jobs-Resume-Tools    | Prüfe, dass dein Browser WebMCP unterstützt und du angemeldet bist. Lade den Tab neu, nachdem du das Browser-Flag eingeschaltet hast. |
+| Der Agent sieht `read_resume` nicht        | Die Editor-Tools erscheinen, sobald ein Lebenslauf offen ist. Bitte den Agenten, ihn zu öffnen, oder öffne ihn selbst.                   |
+| Ein Tool sagt, das Dokument ist gesperrt         | Entsperre das Dokument aus seinem Menü und bitte dann erneut.                                                              |
+| Ein Tool sagt, das Dokument ist nicht mehr offen | Du oder der Agent hat ein anderes Dokument geöffnet. Bitte den Agenten, das zu öffnen, an dem er gearbeitet hat.                      |
+| Eine Bearbeitung von Daten bleibt nicht             | Der Agent hat den `period`- oder `date`-Text geändert. Bitte ihn, stattdessen das `dates`-Objekt zu schreiben.                      |
+
+## Verwandte Anleitungen
+
+- [Den MCP-Server verwenden](/de/guides/using-the-mcp-server): dieselben Dokumente aus KI-Clients außerhalb des Browsers.
+- [Die Patch-API verwenden](/de/guides/using-the-patch-api): wie Lebenslaufbearbeitungen ausgedrückt werden.
+- [Deinen Lebenslauf prüfen](/de/guides/checking-your-resume): was Prüfen ansieht.
+- [Änderungen rückgängig machen und Versionsverlauf](/de/guides/undoing-changes-and-version-history): eine Bearbeitung zurücknehmen oder zu einer früheren Version zurückgehen.
+
+Tool-Validierungs- und Ausführungsfehler geben ein Textergebnis zurück, das mit `Error:` beginnt, und eine Erklärung, die der Agent verwenden kann, um seinen nächsten Aufruf zu korrigieren. Abbruch bricht den Aufruf weiterhin ab. Ungültige Patches lassen das Dokument und seinen Rückgängig-Verlauf unverändert.

@@ -1,0 +1,57 @@
+---
+title: "Lebenslauf-Builder mit KI"
+description: "Verwende Agent4Jobs Resume als Lebenslauf-Builder mit KI: Verbinde deinen eigenen Anbieter wie OpenAI, Anthropic, Gemini oder Ollama, um Lebensläufe zu verfassen, zu prüfen und anzupassen."
+---
+
+Agent4Jobs Resume ist ein Lebenslauf-Builder mit KI, der deinen eigenen KI-Anbieter nutzt. Du verbindest einen Anbieter und einen Schlüssel in **Einstellungen → KI**, und Assistent, Schreibprüfung, Entwürfe für Anschreiben und Dateiimporte laufen alle darüber. Alles andere in Agent4Jobs Resume funktioniert ohne KI.
+
+## Was die KI in Agent4Jobs Resume kann
+
+Sobald ein Anbieter verbunden ist, erscheint die KI an diesen Stellen:
+
+- **Der Assistent.** Öffne ihn über die Editorleiste oder mit <kbd>⌘</kbd> <kbd>J</kbd> auf dem Mac. Er liest den geöffneten Lebenslauf oder das geöffnete Anschreiben und antwortet in einer Seitenleiste. Wenn er etwas ändern möchte, schlägt er Änderungen vor, die du prüfst, bevor du sie annimmst oder ablehnst. Textänderungen nimmst du einzeln an; Änderungen an Feldern, Einträgen oder Abschnitten nimmst du als einen Satz an. Du kannst Dateien anhängen, und er kann dir vor dem Schreiben eine Rückfrage stellen.
+- **Schreibprüfung in Prüfen.** Die Registerkarte **Schreiben** im Prüfen-Modus sendet den Text des Lebenslaufs an deinen Anbieter und liefert vorgeschlagene Neuformulierungen für schwache Stellen zurück.
+- **Anpassung an eine Stelle.** Von einer gespeicherten Bewerbung aus erstellt **Lebenslauf anpassen** eine Kopie des Lebenslaufs, die mit dieser Stelle verknüpft ist. Assistent und Prüfen arbeiten dann mit deren Stellenanzeige, sodass du Änderungen gezielt für diese Rolle anfordern kannst.
+- **Entwürfe für Anschreiben.** In einem neuen Anschreiben schreibt **Entwurf aus der Anzeige** einen ersten Entwurf aus der verknüpften Bewerbung und dem Lebenslauf. Ohne Bewerbung verfasst **Entwurf aus dem Lebenslauf** nur aus dem Lebenslauf. Danach bearbeitest du den Entwurf.
+- **Dateiimport.** Word-Dateien benötigen zum Import einen Anbieter. Bei einem PDF wählst du jedes Mal: ohne KI lesen, auch mit verbundenem Anbieter, oder mit KI lesen für einen getreueren Import von Spalten und Tabellen, wobei die Datei an den Anbieter gesendet wird.
+
+Die Lebenslaufprüfungen im Prüfen-Modus (Lesbarkeitswert, Probleme, Übereinstimmung mit der Stelle) und die öffentliche [ATS-Prüfung](/de/guides/using-the-ats-checker) funktionieren ohne KI.
+
+## Bring deinen eigenen Anbieter mit
+
+Agent4Jobs Resume verkauft keine KI-Credits und betreibt kein Modell für dich. Du wählst Anbieter, Modell und Schlüssel. **Einstellungen → KI** listet 16 Optionen: OpenAI, Anthropic, Google Gemini, Vercel AI Gateway, OpenRouter, Mistral, Cohere, xAI, Groq, DeepSeek, Together AI, Fireworks AI, Cerebras, Perplexity, Ollama und jeden OpenAI-kompatiblen Endpunkt (etwa ein Modell, das du selbst betreibst).
+
+Das bedeutet:
+
+- Der Anbieter rechnet dir direkt ab, was du nutzt, zu seinen Preisen.
+- Der Text des Lebenslaufs geht nur an den gewählten Anbieter, mit deinem Schlüssel, und nur, wenn du eine KI-Funktion nutzt.
+- Du kannst den Anbieter jederzeit wechseln oder den Schlüssel entfernen.
+
+## Wann du die KI nutzen solltest
+
+Die KI hilft am meisten, wenn du echtes Material hast, von dem du ausgehen kannst: einen vorhandenen Lebenslauf, eine Stellenanzeige oder rohe Notizen zu deiner Erfahrung. Bitte den Assistenten, eine Zusammenfassung zu straffen, Stichpunkte um Ergebnisse herum neu zu schreiben oder einen Entwurf gegen eine Anzeige zu prüfen, und prüfe dann jede vorgeschlagene Änderung, bevor du sie annimmst.
+
+## Wann du die KI nicht nutzen solltest
+
+Überspringe die KI-Funktionen, wenn du nicht möchtest, dass Inhalte des Lebenslaufs an einen Drittanbieter gesendet werden, oder wenn deine Instanz keine KI eingerichtet hat (selbst gehostete Server benötigen ein Verschlüsselungsgeheimnis und Redis für gespeicherte Anbieter und den Assistenten). Sende KI-Ausgaben niemals an einen Arbeitgeber, ohne sie zu lesen: Du bist für jede Aussage im Lebenslauf verantwortlich.
+
+<Warning>
+  Prüfe jeden KI-Vorschlag, bevor du ihn annimmst. Modelle können Details, Daten oder Zahlen erfinden, die nicht stimmen.
+</Warning>
+
+## Nächste Schritte
+
+<CardGroup cols={2}>
+  <Card title="KI-Anbieter verbinden" icon="plug" href="/de/guides/using-ai">
+    Füge Anbieter und Schlüssel in den Einstellungen hinzu und teste dann die Verbindung.
+  </Card>
+  <Card title="Den Assistenten verwenden" icon="sparkles" href="/de/guides/using-the-assistant">
+    Fordere Änderungen an und nimm jede vorgeschlagene Änderung an oder lehne sie ab.
+  </Card>
+  <Card title="Den Lebenslauf prüfen" icon="list-check" href="/de/guides/checking-your-resume">
+    Erhalte Lesbarkeitswert, Probleme und KI-Schreibprüfung.
+  </Card>
+  <Card title="Einen Lebenslauf an eine Stelle anpassen" icon="bullseye" href="/de/guides/tailoring-a-resume-for-a-job">
+    Starte eine angepasste Kopie oder ein Anschreiben aus einer gespeicherten Bewerbung.
+  </Card>
+</CardGroup>

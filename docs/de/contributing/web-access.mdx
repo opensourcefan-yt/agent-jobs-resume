@@ -1,0 +1,58 @@
+---
+title: "Webzugriffs-Adapter"
+description: "Gemeinsame Verträge für Suche und Lesen, Zuständigkeit der Anbieter, Sicherheit und Prüfungen für Mitwirkende."
+---
+
+Applications und der Assistent teilen sich `searchWeb` und `readPage` in
+`packages/api/src/features/web-access/`. Behalte das generische Abrufen dort; die Analyse von JobPosting und das Abfrage-Suffix
+`job posting` gehören zu Applications. Alle drei Anbieter verwenden den gemeinsamen, begrenzten JSON-Transport mit
+validierten Antworten. Wähle einen Adapter über den Diskriminator des Anbieters, ohne Plugin-Register und ohne Auffächerung
+zu kostenpflichtigen Anbietern.
+
+## Gemeinsamer Vertrag
+
+Beide Funktionen erhalten eine vom Server aufgelöste `WebAccessConnection`, die authentifizierte Benutzer-ID und ein optionales
+Abbruchsignal. Die Suche gibt öffentliche URL, Titel und optionalen Ausschnitt zurück. Das Lesen gibt begrenzten Inhalt, Format,
+angeforderte und aufgelöste URL, Zeitpunkt des Abrufs, Zeitpunkt des Abrufs durch den Anbieter, wenn bereitgestellt, Methode,
+Kürzung und Vollständigkeit zurück. Das optionale HTML bleibt serverseitig für den JobPosting-Parser. Inhalt jetzt zu erhalten beweist nicht,
+dass er jetzt von der Quelle abgerufen wurde, und ein HTTP 200 beweist keine vollständige Stellenbeschreibung.
+
+Löse die ausgewählte Verbindung pro Anfrage oder pro Ausführung des Assistenten über `webAccessService` auf. Akzeptiere niemals
+Anmeldedaten, Benutzer-IDs, beliebige Header oder Anbieter-URLs aus den Eingaben der Modellwerkzeuge. Persönliche Verbindungen haben feste offizielle Endpunkte; nur die vom Betreiber kontrollierte Firecrawl-Konfiguration akzeptiert eine benutzerdefinierte Dienst-URL.
+
+## Sicherheit und Verhalten
+
+Die gemeinsame Grenze besitzt die Ratenbegrenzungen, die Gesamtfrist, die Validierung öffentlicher Ziele und die
+begrenzten Ergebnisse. Bewahre die DNS-, Private-Adressen- und Weiterleitungskontrollen im integrierten Leser. Externe Leser
+brauchen gleichwertige Schutzmaßnahmen innerhalb ihrer Dienste, weil eine anfängliche URL-Kontrolle das
+Netzwerkverhalten eines entfernten Lesers nicht erzwingen kann. Abbruch und unsichere URLs stoppen sofort. Behebbare Fehler beim externen Lesen
+können den integrierten Leser innerhalb desselben Budgets verwenden; die Suche wechselt niemals still zu einem anderen
+kostenpflichtigen Anbieter.
+
+Der gemeinsame HTTP-Transport meldet `401`/`403` als Authentifizierungsfehler, `402` als erschöpftes Kontingent und `429` als temporäre
+Anfragebegrenzung. Fehlerkörper der Anbieter werden verworfen. Eine Anfragebegrenzung markiert gespeicherte Anmeldedaten nicht als ungültig. Suchclients aktualisieren den gespeicherten Status nach einem Fehler und bieten die Reparatur der
+persönlichen Verbindung an Ort und Stelle an; die vom Betreiber bereitgestellte Suche benennt stattdessen die Wiederherstellung durch den Administrator.
+
+Die gemeinsamen Eigentümer des Web-/nativen Chats aktualisieren den Webstatus bei Abschluss und bei Fehler innerhalb des
+anfordernden Kontos. Nachrichten von Coach und Dokumenten dekodieren die protokollierten Fehler der Webwerkzeuge und die
+Fallback-Ergebnisse des integrierten Lesers; Modellprosa kann keinen Reparaturhinweis erzeugen. Ein Fehler des persönlichen Lesers
+bleibt getrennt von einem funktionierenden Suchdienst des Betreibers. Die Reparatur bewahrt den nicht gesendeten Entwurf im Composer.
+
+Lehne fehlerhafte, leere und Zugriffsherausforderungs-Ergebnisse ab. Verwende für Tavily die vollständige Markdown-Extraktion ohne
+abfragebasierte Neuordnung und inspiziere Fehler pro URL, auch wenn der HTTP-Status 200 ist. Fordere für Exa den Seitentext und
+die aktuellen Frischekontrollen statt des veralteten `livecrawl`, Hervorhebungen oder Zusammenfassungen. Halte Suchantworten klein und lies eine ausgewählte Seite nur, wenn es verlangt wird. Entfernter Inhalt ist nicht vertrauenswürdige Daten, auch in der Ausgabe der
+Assistentenwerkzeuge.
+
+Verbindungstests rufen `probeWebAccess` auf, das Suche und Lesen des Anbieters unabhängig ohne integriertes Fallback sondiert. Statusabfragen rufen die Anbieter nicht auf. Protokolle können Anbieter, Operation, Dauer, sichere Fehlerkategorie und
+Fallback-Ergebnis enthalten; sie dürfen niemals Schlüssel, rohe Seiten oder private Lebenslaufinhalte enthalten.
+
+## Prüfungen für Mitwirkende
+
+Erweitere die gemeinsamen tabellenbasierten simulierten HTTP-Tests um Zuordnung, Fehler pro URL, Authentifizierungs-/Kontingentfehler, fehlerhafte/leere Ergebnisse, Timeouts, Antwortbegrenzungen und Abbruch. Bewahre die integrierten Tests zu
+URL/DNS/Weiterleitungen und Fallback. Die Integrationsprüfungen der Anmeldedaten verwenden `INTEGRATIONS_TEST_DATABASE_URL` mit
+isolierten Schemas in einer Wegwerfdatenbank. Führe die betroffenen Typprüfungen, das nicht mutierende Lint, die Paketgrenzen
+und die Prüfungen der Produktions-/Serverless-Kompilierung aus.
+
+Führe die [optionale Live-Verbindungsprüfung](/de/self-hosting/job-search-and-ai#optionale-live-verbindungsprüfung)
+getrennt für jeden unterstützten Anbieter mit den Testanmeldedaten des Betreuers aus. Protokolliere, welche Live-Prüfungen bestanden haben und welche nicht
+verfügbar waren; simulierte Prüfungen verifizieren kein kostenpflichtiges Konto, Kontingent oder die Bereitstellung eines entfernten Dienstes.

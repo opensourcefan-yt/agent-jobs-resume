@@ -1,0 +1,316 @@
+---
+title: "Die API verwenden"
+description: "Erstelle einen Agent4Jobs-Resume-API-Schlüssel, sende authentifizierte REST-Anfragen, um deine Lebensläufe zu lesen und zu bearbeiten, und widerrufe Schlüssel, die du nicht mehr brauchst."
+---
+
+Die Agent4Jobs-Resume-REST-API lässt deine eigenen Skripte, Erweiterungen und Automatisierungen deine Dokumente und Bewerbungen lesen und ändern. Du authentifizierst dich mit einem API-Schlüssel, den du in den Einstellungen erstellst. Diese Anleitung führt dich durch das Erstellen eines Schlüssels, das Stellen deiner ersten Anfrage und das Widerrufen des Schlüssels, wenn du fertig bist.
+
+## Bevor du beginnst
+
+- Du brauchst ein Agent4Jobs-Resume-Konto. Die Beispiele verwenden die gehostete Instanz unter `https://agent4jobs.vercel.app`. Wenn du selbst hostest, ersetze sie durch deine eigene Adresse.
+- Ein API-Schlüssel handelt als du mit dem Zugriff, den du beim Erstellen wählst. Ein **Nur Lesen**-Schlüssel kann dein gesamtes Konto lesen; ein **Lesen, Schreiben und Löschen**-Schlüssel kann es auch ändern und löschen. Jeder, der einen Schlüssel hat, kann ihn verwenden, also behandle ihn wie ein Passwort.
+
+## Einen API-Schlüssel erstellen
+
+<Steps>
+  <Step title="Entwicklereinstellungen öffnen">
+    Wähle deinen Namen unten in der Seitenleiste, um **Einstellungen** zu öffnen, und öffne dann **Entwickler**. Du kannst auch <kbd>⌘</kbd> <kbd>K</kbd> drücken (<kbd>Ctrl</kbd> <kbd>K</kbd> unter Windows und Linux) und „API-Schlüssel“ eingeben.
+  </Step>
+  <Step title="Einen neuen Schlüssel beginnen">
+    Wähle im Abschnitt **API-Schlüssel** die Option **Neuer Schlüssel**.
+  </Step>
+  <Step title="Den Schlüssel benennen, seinen Zugriff und Ablauf wählen">
+    Gib unter **Wofür ist er?** einen Namen ein, der dich daran erinnert, wo der Schlüssel verwendet wird, etwa „Lebenslauf-Synchronisierungsskript“. Wähle unter **Zugriff** die Option **Nur Lesen**, außer das Tool muss deine Dokumente ändern; **Lesen, Schreiben und Löschen** lässt es sie auch ändern und löschen. Wähle unter **Läuft ab** die Option **30 Tage**, **90 Tage** oder **Nie** und wähle dann **Schlüssel erstellen**. Wenn du dich vor mehr als einem Tag angemeldet hast, wirst du gebeten, dich zuerst erneut anzumelden.
+
+    <Frame caption="Zugriff und Ablauf eines Schlüssels wählen">
+      <img src="/images/guides/using-the-api/new-api-key-dialog.webp" alt="Dialog Neuer API-Schlüssel mit Wofür ist er, Nur Lesen oder Lesen, Schreiben und Löschen sowie Ablaufmöglichkeiten" />
+    </Frame>
+
+  </Step>
+  <Step title="Den Schlüssel kopieren">
+    Wähle **Kopieren**, speichere den Schlüssel an einem sicheren Ort (einem Passwortmanager oder dem Geheimnisspeicher deiner Bereitstellung) und wähle dann **Fertig**. Neue Schlüssel beginnen mit `rr_`, sodass Geheimnis-Scanner einen erkennen können, der in ein Repository leckt. Sende den Schlüssel im `x-api-key`-Header. Für einen MCP-Client kopiert **MCP-Konfiguration kopieren** einen einfügefertigen Servereintrag mit der Adresse dieser Instanz und dem Schlüssel in seinem Header.
+
+    <Frame caption="Einen neuen Schlüssel einmal kopieren; Beispielwert verborgen">
+      <img src="/images/guides/using-the-api/api-key-shown-once.webp" alt="Dialog Neuer API-Schlüssel mit dem einmaligen Schlüsselwert für das Beispiel verborgen, Kopieren, einer Erinnerung, ihn im x-api-key-Header zu senden, MCP-Konfiguration kopieren und Fertig" />
+    </Frame>
+
+    <Warning>
+      Agent4Jobs Resume zeigt den Schlüssel nur einmal. Wenn du ihn verlierst, widerrufe ihn und erstelle einen neuen.
+    </Warning>
+
+  </Step>
+</Steps>
+
+Deine Schlüssel sind in der Tabelle **API-Schlüssel** mit ihrem Zugriff (**Nur Lesen** oder **Voller Zugriff**), dem Datum, an dem jeder erstellt wurde, dem Datum, an dem er zuletzt verwendet wurde, und wann er abläuft, aufgelistet. Die mobile App zeigt dieselben Details unter **Einstellungen → Konto → API-Schlüssel**. Abgelaufene Schlüssel verschwinden aus der Liste und funktionieren nicht mehr.
+
+<Frame caption="API-Schlüssel leben in Entwickler">
+  <img
+    src="/images/guides/using-the-api/api-keys-section.webp"
+    alt="API-Schlüssel in den Entwicklereinstellungen mit zwei fiktiven Schlüsseln und ihrem Zugriff und Ablauf"
+  />
+</Frame>
+
+## Einstellungen für öffentliche Freigabe
+
+Freigabesteuerelemente gehören zu den Lebenslauf-Metadaten, außerhalb des `data`-Objekts des Lebenslaufs:
+
+| Feld                 | Bedeutung                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPublic`            | Veröffentlicht die Webseite oder hebt ihre Veröffentlichung auf. Das Veröffentlichen einer Seite, die nicht öffentlich war, macht den Lebenslauf primär, wenn das Konto keinen primären Lebenslauf hat und die Anfrage `isPrimary` nicht setzt. |
+| `showDownloadButtons` | Erlaubt Besuchern, das öffentliche PDF herunterzuladen. Der Eigentümer behält Downloadzugriff.                                                                                                          |
+| `allowWordDownload`   | Erlaubt Besuchern, die öffentliche Word-Datei herunterzuladen. Standardmäßig `false`.                                                                                                                |
+| `showInSearchEngines` | Meldet einen veröffentlichten, nicht passwortgeschützten Lebenslauf zur Suchindizierung an. Standardmäßig `false`.                                                                                            |
+| `hideContactDetails`  | Schwärzt dedizierte Kontaktfelder aus öffentlichen Darstellungen. Standardmäßig `false`.                                                                                                    |
+| `isPrimary`           | Wählt den Lebenslauf des Kontos für `/<username>` und seine verifizierte Domain aus. Nur ein veröffentlichter Lebenslauf kann primär werden.                                                                   |
+
+Neue oder geänderte `slug`-Werte müssen 1–64 Zeichen lang sein: lateinische Buchstaben a–z und Zahlen, getrennt durch einzelne Bindestriche.
+Ein ungültiger Wert gibt `INVALID_SLUG` (HTTP 400) zurück. Lese- und Aktualisierungsvorgänge, die einen unveränderten Legacy-Slug behalten, bleiben
+unterstützt. Umbenennungen bewahren eine alte Adresse für 30 Tage.
+
+Ein bei der Erstellung nach dieser Änderung erzeugter Slug folgt dem Namen des Lebenslaufs, solange der Lebenslauf nie veröffentlicht wurde: Eine
+Umbenennung oder die neue Überschrift eines leeren Lebenslaufs verschiebt ihn, ohne Weiterleitung, da er niemandem gesendet wurde. Das Veröffentlichen des Lebenslaufs
+oder das Setzen von `slug` behält den Slug von da an. Erzeugte Slugs überspringen Adressen, von denen die alte Adresse eines anderen Lebenslaufs noch
+weiterleitet. Eine Überschrift oder ein Name ohne schreibbare Zeichen (zum Beispiel nur CJK- oder nur Emoji-Text) behält die
+neutrale `resume`-Adresse oder das nächste freie `resume-N`.
+
+Vor dieser Änderung erzeugte Slugs folgen nie dem Namen. Das Umbenennen eines solchen Lebenslaufs behält seine Adresse.
+
+Authentifizierte Operationen für benutzerdefinierte Domains leben unter `/api/openapi`: `GET /custom-domain`, `PUT /custom-domain` mit
+`{ "hostname": "resume.example.com" }`, `POST /custom-domain/verify` und `DELETE /custom-domain`.
+Der Status enthält das DNS-Ziel, den TXT-Namen/Wert für Eigentum, den Verifizierungsstatus und die letzte Prüfzeit. Diese Routen
+geben `PRECONDITION_FAILED` (HTTP 412) zurück, wenn der Betreiber benutzerdefinierte Domains nicht aktiviert hat. Verwende den
+Tab API-Referenz für vollständige Anfrage- und Antwortschemata und
+[Freigabe-Domains](/de/self-hosting/sharing-domains) für Servervoraussetzungen.
+
+Öffentliche Lebenslauf-Lesevorgänge, Seiten und PDFs setzen Sichtbarkeit und Passwortzugriff durch und lassen verborgenen Inhalt und
+private Notizen weg. Der angemeldete Eigentümer ist von seiner eigenen öffentlichen Passwortabfrage ausgenommen. Besucher-PDFs setzen auch die Download-Einstellung durch. Das Herunterladen der Datei und das Aufzeichnen eines ausdrücklichen Besucher-Downloads sind getrennte Operationen;
+das Abrufen eines PDFs allein zeichnet kein Download-Ereignis auf.
+
+Vom Eigentümer erzeugte Vorschaulinks sind eine getrennte, vorübergehende Möglichkeit, die öffentliche Darstellung vor der Veröffentlichung zu prüfen.
+Jeder, der diesen Vorschaulink hält, kann ihn während seiner 15-minütigen Lebensdauer öffnen, also halte ihn privat.
+
+## Deine erste Anfrage stellen
+
+Die REST-API lebt unter `/api/openapi` auf deiner Instanz. Sende deinen Schlüssel im `x-api-key`-Header.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Die Antwort ist ein JSON-Array deiner Lebensläufe, ohne ihren vollständigen Inhalt:
+
+```json
+[
+  {
+    "id": "01a0efa5-6529-745e-950a-521ef5b8afc7",
+    "name": "Game Developer Resume",
+    "slug": "game-developer-resume",
+    "tags": ["games"],
+    "isPublic": false,
+    "showDownloadButtons": true,
+    "isLocked": false,
+    "createdAt": "2026-09-30T00:09:49.101Z",
+    "updatedAt": "2026-09-30T00:09:49.101Z"
+  }
+]
+```
+
+Hole einen Lebenslauf mit seinen vollständigen Daten unter Verwendung einer ID aus der Liste:
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/01a0efa5-6529-745e-950a-521ef5b8afc7" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Sende für Anfragekörper JSON mit `Content-Type: application/json`. Erstelle zum Beispiel einen Lebenslauf, der mit Beispielinhalt gefüllt ist:
+
+```bash
+curl -X POST "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Product Designer Resume", "tags": ["design"], "withSampleData": true }'
+```
+
+Die Antwort ist die ID des neuen Lebenslaufs als JSON-Zeichenfolge.
+
+<Tip>
+  Um einige Felder in einem Lebenslauf zu ändern, ohne das gesamte Dokument zu senden, verwende [JSON Patch](/de/guides/using-the-patch-api).
+</Tip>
+
+## Den Endpunkt finden, den du brauchst
+
+Jeder Endpunkt, mit seinen Parametern, seinem Anfragekörper und seinen Antworten, ist im Tab **API-Referenz** dieser Dokumentation aufgelistet. Deine eigene Instanz liefert auch das maschinenlesbare OpenAPI-Dokument unter `/api/openapi/spec.json` (zum Beispiel `https://agent4jobs.vercel.app/api/openapi/spec.json`). Verwende die Spezifikation aus der Version, die du betreibst, wenn du einen Client erzeugst.
+
+| Bereich          | Pfade                                   | Was du tun kannst                                                                                                                                        |
+| ------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lebensläufe       | `/resumes`, `/resumes/{id}`             | Auflisten, lesen, erstellen, importieren, aktualisieren, patchen, sperren, duplizieren, in den Papierkorb verschieben, ein Freigabepasswort setzen, ein PDF herunterladen, Versionsverlauf und Statistiken lesen |
+| Anschreiben | `/cover-letters`                        | Schreiben auflisten, lesen, erstellen, aktualisieren, duplizieren, exportieren und importieren, Versionen wiederherstellen, ihr Design aus einem Lebenslauf aktualisieren                                 |
+| Dokumente     | `/documents`                            | Über Lebensläufe und Schreiben hinweg arbeiten: umbenennen, markieren, sperren, mit einer Bewerbung verknüpfen, in den Papierkorb verschieben, ausgewählte Dokumente wiederherstellen oder löschen, Papierkorb leeren           |
+| Bewerbungen  | `/applications`                         | Bewerbungen verfolgen: Phasen, Notizen, Vorstellungsgespräche, angehängte PDFs, Massenänderungen, Import, Statistiken                                                     |
+| KI            | `/ai-providers`, `/ai`, `/agent`        | Deine KI-Anbieter verwalten, KI-Tools wie Lebenslaufimport aus PDF ausführen, mit Assistenten-Unterhaltungen arbeiten                                               |
+| Konto       | `/auth/account/export`, `/auth/account` | Deine Kontodaten exportieren, dein Konto löschen                                                                                                          |
+
+Zusätzliche App-Workflows haben REST-Endpunkte:
+
+| Workflow                                                                                | Endpunkt                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| PDF-, JSON-Resume-, Agent4Jobs-Resume-v4/aktuelle, LinkedIn-Importe                          | `POST /resumes/file-imports`                                                     |
+| PDF-Importvorschau ohne Speichern                                                       | `POST /resumes/file-previews`                                                    |
+| PDF-, Word-, OpenDocument-, Markdown- und JSON-Exporte                                      | `GET /resumes/{id}/exports/{format}`, `GET /cover-letters/{id}/exports/{format}` |
+| PDF-Darstellungen von Lebenslauf- oder Anschreibendaten, die du sendest, gespeichert oder nicht                       | `POST /resumes/pdf-renders`, `POST /cover-letters/pdf-renders`                   |
+| Editor-Inhaltsprüfungen und Abgleich von Stellenbegriffen                                             | `GET /resumes/{id}/checks`, `POST /resumes/{id}/job-matches`                     |
+| Öffentlicher PDF-Lesbarkeitsprüfer                                                          | `POST /pdf-checks`                                                               |
+| Datei-Uploads und -Löschung                                                               | `POST /files`, `DELETE /files`                                                   |
+| Einstellungen für Websuchintegration und Verbindungstests                                    | `/integrations/web-access`                                                       |
+| Anmeldung, Sitzungen, Profil, Passwörter, Zwei-Faktor-Authentifizierung, Passkeys und API-Schlüssel | `/api/auth/*` (außerhalb von `/api/openapi`)                                           |
+
+Authentifizierungs-Workflows verwenden Better Auths native HTTP-API und ihren eigenen Fehlervertrag. Deine Instanz veröffentlicht ihre Spezifikation unter `/api/auth/open-api/generate-schema`; verwende diese Spezifikation für die aktivierten Authentifizierungsmethoden. Browser-Interaktionen wie Zoom, Druckdialoge und lokales Rückgängig erfordern keine getrennten Serverendpunkte: Verwende Dokumentänderungen, Versionen und Exporte für die entsprechenden Daten-Workflows.
+
+`GET /api/health` (außerhalb von `/api/openapi`) berichtet, ob die Instanz und ihre Datenbank und ihr Speicher gesund sind. Es braucht keinen Schlüssel.
+
+## Importe und Exporte
+
+Dateiimporte akzeptieren ein Multipart-Formular. Das Format ist eines von `PDF`, `REACTIVE_RESUME`, `REACTIVE_RESUME_V4`, `JSON_RESUME` oder `LINKEDIN`; die maximale Dateigröße beträgt 10 MiB. PDF-Importe lesen die Textebene ohne KI. Um ein PDF in der Vorschau anzusehen, ohne es zu speichern, sende es als `file` an `POST /resumes/file-previews`. Die Antwort enthält `data`, `source.lines` und `source.links`. Der Leser prüft bis zu 30 Seiten. Wenn er nur einen Teil der Datei liest, ist `source.partial` `true` und `data` ist `null`. Ein PDF ohne lesbare Zeilen gibt auch `null` für `data` zurück. KI-unterstütztes PDF- und Word-Parsen bleibt unter `/ai/pdf-parses` und `/ai/docx-parses` verfügbar; speichere die resultierenden Daten über `/resumes/imports`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/file-imports" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -F "format=JSON_RESUME" -F "file=@resume.json"
+
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/RESUME_ID/exports/docx" \
+  -H "x-api-key: YOUR_API_KEY" -o resume.docx
+```
+
+Exporte akzeptieren `pdf`, `docx`, `odt`, `md` oder `json` und geben eine herunterladbare Datei zurück. Sie setzen Dokumenteneigentum durch. PDF-Darstellungen nehmen Lebenslauf-`data` oder ein Anschreiben-`letter` (mit optionalen `words`, um seine Grüße zu lokalisieren) in einem JSON-Körper von höchstens 4 MiB, geben das PDF zurück und speichern nichts. Der öffentliche Prüfer akzeptiert ein Multipart-`file` (PDF, maximal 25 MB) und optionalen `jobDescription`-Text. Er speichert nichts, untersucht höchstens 30 Seiten und berichtet Kürzung oder übersprungene Prüfungen. Das Parsen hat eine Frist von 45 Sekunden. Anfragelimits des Hosting-Anbieters gelten weiterhin.
+
+## Paginierung und Teilaktualisierungen
+
+Sammlungsendpunkte unterstützen `limit` (1–100) und `offset` (nullbasiert). Bei vorhandenen Array-Antworten bewahrt das Weglassen beider das vollständige Array zur Kompatibilität. Das Angeben nur von `offset` wählt eine Seitengröße von 20. Der `X-Total-Count`-Header berichtet die Gesamtsumme vor dem Schneiden; paginierte Antworten enthalten auch `X-Limit` und `X-Offset`. Die Anschreibenliste behält ihre vorhandene `{ items, total }`-Antwort und Standardpaginierung.
+
+Bewerbungen stellen auch `GET /applications/summary` für Listenansichten bereit. Es akzeptiert dieselben `status`-, `tags`-, `limit`- und `offset`-Parameter wie `GET /applications`, gibt aber nur leichte Listenfelder und Phasen-/Vorstellungsgesprächsaktivität zurück; Stellenbeschreibungen, Notizen, Anforderungen, KI-Metadaten und Felder hochgeladener Dokumente werden weggelassen. Verwende `GET /applications/{id}`, wenn du die vollständigen Details einer Bewerbung brauchst. Die ursprüngliche `/applications`-Antwort bleibt unverändert für Integrationen, die das vollständige Bewerbungsobjekt brauchen.
+
+Setze `includeInitialDetails` (0–6), um vollständige `initialDetail`-Objekte für die ersten wenigen Bewerbungen in den Standard-Listenreihenfolgen von Web und Mobilgeräten anzuhängen. Ein Wert von N enthält die Vereinigung der ersten N Zeilen jedes Clients, sodass höchstens 2N Zeilen vollständige Details erhalten; geschlossene Bewerbungen werden ausgeschlossen, außer sie werden ausdrücklich mit `status` ausgewählt. Lasse den Parameter weg, um die Antwort vollständig leicht zu halten.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \
+  -H "x-api-key: YOUR_API_KEY" -i
+```
+
+Verwende `PATCH` für Teilaktualisierungen von Bewerbungen, Vorstellungsgesprächen, Zeitleisteneinträgen und Anschreiben. Lebenslaufinhalt verwendet JSON Patch unter `/resumes/{id}`; Metadaten verwenden `PATCH /resumes/{id}/metadata`. Ressourcenorientierte Pfade wie `/resumes/{id}/copies` und `/documents/{type}/{id}/trash` werden für neue Integrationen bevorzugt. Vorhandene verb-basierte Routen, Teil-`PUT`-Routen, Antwortformen und Enum-Werte bleiben unterstützt.
+
+Entwürfe von Bewerbungs-Anschreiben unter `POST /applications/{id}/ai/message-drafts` behalten `text` und `coverLetterId` und fügen `reviewRequired: true`, aufgezeichnete `aiOperationIds` und `aiUsage` hinzu. Der Körper des neuen verknüpften Schreibens bleibt leer: Zeige den Text zur Genehmigung, bevor du ihn mit `PATCH /cover-letters/{coverLetterId}`, der aktuellen `expectedRevision` des Schreibens und diesen Operations-IDs speicherst. Wandle genehmigten Klartext in maskierte HTML-Absätze für `content` um. Behandle die zurückgegebene ID nicht als Annahme des erzeugten Texts. Der Nachfassmodus gibt weiterhin Text zurück, ohne ein Schreiben zu erstellen oder zu senden.
+
+`POST /applications/{id}/ai/tailored-resumes` behält `resumeId` und `name`, aber erzeugter Inhalt wartet jetzt auf Prüfung. Es erstellt eine unveränderte private Kopie unter Verwendung der normalen Regeln für Kopien für Stellen und ruft dann den vorhandenen Assistenten mit dem Lebenslauf und der Anzeige auf, ohne private Notizen, Wissen oder Webzugriff. `reviewRequired: true` identifiziert diese Grenze. `conversation` enthält die kanonischen ausstehenden Vorschläge oder klärenden Fragen und ihre ursprünglichen Modell-/Anfrageverweise. Öffne `/builder/{resumeId}?assistant={conversation.thread.id}`, um sie in der App zu prüfen, oder verwende den vorhandenen geschützten Lebenslauf-Patch und Vorschlagsbelege nach ausdrücklicher Genehmigung. Gespeicherte Bewerbungen können mit der Kopie verknüpft sein; eingereichte Dokumentlinks werden bewahrt. Eine fehlgeschlagene Antwort gibt `generationStatus: "interrupted"` mit der unveränderten Kopie und jeder verfügbaren Unterhaltung zurück. Eine abgebrochene Anfrage kann diese Kopie auch in Dokumente lassen. Lies, bevor du es erneut versuchst; das Wiederholen dieser Operation kann eine weitere Kopie erstellen. Das Erstellen oder Übernehmen eines Vorschlags reicht nie eine Bewerbung ein.
+
+## Wiederholungen
+
+Zustandsändernde Operationen implementieren `Idempotency-Key` nicht. Behandle Mutationen als unsicher für automatische Wiederholung, einschließlich Anfragen, die eine Zeitüberschreitung hatten: Die Änderung könnte bereits geschehen sein. Lies die aktuelle Ressource, bevor du entscheidest, ob du ein Schreiben wiederholst. Das Wiederholen von Erstellungs-, Kopier-, Import- oder KI-Operationen kann Duplikate erstellen oder Anbietergebühren verursachen.
+
+Zwei Erstellungen nehmen eine optionale `newId`, eine UUID, die du wählst: das Erstellen einer Bewerbung und das Kopieren eines Lebenslaufs für eine Stelle. Das Wiederholen derselben Anfrage mit derselben `newId` gibt zurück, was die erste gespeichert hat, ohne es erneut zu speichern. Dieselbe `newId` mit einer anderen Anfrage, eine bereits von einem Lebenslauf oder einer Bewerbung verwendete oder eine, deren Kopie oder Stelle seitdem gelöscht oder in den Papierkorb verschoben wurde, gibt `409` (`CONFLICT`) zurück und ändert nichts.
+
+Massenverschiebungen mit `PATCH /applications` nehmen optionale `expectedStages`: die Phase jeder Bewerbung und die ID ihres neuesten Phasenwechsels, als du die Verschiebung gewählt hast. Eine Bewerbung, die sich seitdem geändert hat, wird so gelassen, wie sie ist. Die Antwort listet die Phase jeder verschobenen Bewerbung wie gespeichert auf, mit ihrem neuesten Phasenwechsel, um sie als erwartete Phase einer späteren Verschiebung zu senden. Das Markieren einer Bewerbung als beworben (`POST /career/workspace/{applicationId}/submit`) und das Anwenden der Änderungen einer Nachricht (`POST /career/saved/{id}/apply`) antworten auf dieselbe Weise, mit `stages`. Wenn `expectedStages` eine Phasenwechsel-ID trägt, wird die Spur nicht verglichen: Eine nur die Spur betreffende Verschiebung fügt einen Phasenwechsel hinzu, und Bewerbungen einer entfernten Phase, die zu ihrem Ersatz wechseln, sind keine Verschiebung.
+
+## Authentifizierungsmethoden
+
+Die API akzeptiert drei Arten von Anmeldedaten:
+
+1. `x-api-key: YOUR_API_KEY`: ein API-Schlüssel, den du in **Einstellungen → Entwickler** erstellt hast.
+2. `Authorization: Bearer <token>`: ein OAuth-Zugriffstoken, das MCP-Clients erhalten, wenn du sie mit OAuth verbindest. Siehe [Den MCP-Server verwenden](/de/guides/using-the-mcp-server).
+3. Das Sitzungs-Cookie eines angemeldeten Browsers.
+
+OAuth-Clients müssen `resource=<instance origin>` (zum Beispiel `resource=https://agent4jobs.vercel.app`) bei Autorisierungs-, Token-Austausch- und Aktualisierungsanfragen senden. Entdecke die genaue Ressource unter `/.well-known/oauth-protected-resource`. Autorisierung ohne `resource` wird mit `invalid_target` vor der Anmeldung abgelehnt. Der Fehler geht an die Weiterleitungsadresse des Clients, wenn der Client aktiviert ist und die Adresse genau mit seiner Registrierung übereinstimmt; andernfalls antwortet der Server direkt mit `400`. Gastkonten müssen ein Konto erstellen, bevor sie sich verbinden.
+
+Sende eine Anmeldedatenart. Wenn mehrere vorhanden sind, versucht der Server API-Schlüssel, Bearer-Token, dann Sitzungs-Cookie, unter Verwendung der ersten gültigen Anmeldedaten. Cookie-authentifizierte Anfragen mit einem fremden `Origin` oder Cross-Site-Fetch-Metadaten werden abgelehnt; ausdrückliche API-Schlüssel und Bearer-Tokens verlassen sich nicht auf Browser-Cookies.
+
+Kontolöschung (`DELETE /auth/account`) erfordert eine Browsersitzung; API-Schlüssel und OAuth-Tokens erhalten `403 FORBIDDEN`. Lösche dein Konto in **Einstellungen → Konto**.
+
+Eine private Anfrage ohne gültige Anmeldedaten erhält `401` mit dem Code `UNAUTHORIZED`. Öffentliche Operationen sind mit `security: []` in der OpenAPI-Spezifikation markiert. Öffentliche Lebensläufe setzen weiterhin Sichtbarkeit, Papierkorbstatus und Freigabepasswörter durch und schwärzen private Daten.
+
+Das Ersetzen oder Entfernen eines vorhandenen PDF-Anhangs einer Bewerbung erfordert `api:delete` sowie `api:write`. Nur-Schreiben-Integrationen können die erste Datei anhängen, aber eine frühere nicht löschen, indem sie sie ersetzen.
+
+REST-Datenantworten verwenden `Cache-Control: no-store`. Hochgeladene Profilbilder sind öffentlich; andere hochgeladene Dateien erfordern die Anmeldedaten des Eigentümers, einschließlich bedingter Download-Anfragen. Assistenten-Anhänge werden nicht über die Uploads-URL offengelegt. Unbekannte und nicht autorisierte Datei-URLs geben `404` zurück.
+
+## Grenzwerte
+
+| Grenzwert                                                                                           | Wert                                                         |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Anfragen pro API-Schlüssel                                                                            | 1.000 pro Stunde                                                |
+| Änderungen an einem Lebenslauf, Dokument oder einer Bewerbung (erstellen, aktualisieren, patchen, sperren, duplizieren, löschen) | 300 pro Minute                                                |
+| PDF-Downloads eines Lebenslaufs (`GET /resumes/{id}/pdf`)                                           | 5 pro Minute                                                  |
+| PDF-Downloads über alle deine Lebensläufe                                                           | 30 pro Minute                                                 |
+| PDF-Darstellungen pro Konto (`/resumes/pdf-renders`, `/cover-letters/pdf-renders`)                  | 60 pro Minute                                                 |
+| Öffentliche PDF-Prüfungen pro Client-Adresse                                                            | 5 pro Minute                                                  |
+| REST-Anfragekörpergröße (vor endpunktspezifischen Limits)                                        | 40 MiB                                                        |
+| KI-Anfragen pro Konto (Sprachtranskription und Sprache zählen getrennt)                       | 20 pro Minute                                                 |
+| Anfragekörpergröße auf Vercel-Installationen                                                       | 4,5 MB (siehe [Große RPC-Anfragen](/de/guides/large-rpc-requests)) |
+
+Prozedur-Limits gelten in der Produktion. Wenn du ein Limit erreichst, antwortet die API mit `429`. Auf einer selbst gehosteten Installation schaltet `FLAG_DISABLE_API_RATE_LIMIT` das Limit pro Schlüssel zusammen mit den Anmelde-Limits aus; die Prozedur-Limits schalten sich auch aus (siehe [Umgebungsvariablen](/de/self-hosting/environment-variables)).
+
+## Fehler
+
+Fehler kommen als JSON mit einem maschinenlesbaren `code`, dem HTTP-`status` und einer `message` zurück. Validierungsfehler enthalten auch die fehlgeschlagenen Felder in `data.issues`.
+
+```json
+{ "defined": false, "code": "NOT_FOUND", "status": 404, "message": "Not Found" }
+```
+
+Verzweige nach `code` statt nach dem Meldungstext. Ungültige Eingabe verwendet `400`, fehlende Authentifizierung `401`, verbotene Aktionen `403`, fehlende oder unzugängliche Ressourcen `404`, Konflikte `409`, übergroße Anfragen `413`, Ratenlimits `429` und unerwartete Fehler `500`. Unerwartete Fehler legen keine internen Ausnahme-Details offen.
+
+## Einen Schlüssel widerrufen
+
+<Steps>
+  <Step title="Den Schlüssel finden">
+    Öffne **Einstellungen**, dann **Entwickler**. Finde in der Tabelle **API-Schlüssel** den Schlüssel, den du stoppen möchtest.
+  </Step>
+  <Step title="Ihn widerrufen">
+    Wähle **Widerrufen**. Der Schlüssel funktioniert sofort nicht mehr, und eine Meldung bestätigt, welchen Schlüssel du widerrufen hast.
+
+    <Frame caption="Einen Schlüssel widerrufen, den du nicht mehr brauchst">
+      <img src="/images/guides/using-the-api/revoke-key-undo-toast.webp" alt="Meldung zum Widerrufen eines API-Schlüssels mit Rückgängig für den fiktiven Schlüssel Lebenslauf-Synchronisierungsskript, mit einem anderen Schlüssel, der noch in den aktuellen Einstellungen mit eigenständiger Profilnavigation aufgelistet ist" />
+    </Frame>
+
+  </Step>
+  <Step title="Rückgängig machen, wenn du den falschen Schlüssel widerrufen hast">
+    Wähle **Rückgängig** in der Meldung, um den Schlüssel wieder einzuschalten. Wenn sich die Meldung schließt, ist der Schlüssel endgültig gelöscht.
+  </Step>
+</Steps>
+
+## Der RPC-Endpunkt
+
+Die Web-App spricht mit dem Server über oRPC unter `/api/rpc`, unter Verwendung derselben Prozeduren, Autorisierung und Validierung wie die REST-API. Es verwendet oRPCs eigenes Drahtformat, und seine Prozedurnamen folgen dem Quellcode der App statt einem veröffentlichten Vertrag. Verwende für Integrationen die REST-API unter `/api/openapi`, die eine dokumentierte, erzeugte Spezifikation hat.
+
+## Änderungen gegenüber v5
+
+Wenn du gegen die v5-API gebaut hast, prüfe diese Änderungen:
+
+- **Strukturierte Daten.** Datierte Einträge haben ein `dates`-Objekt (`start`, `end`, `present`). Die Textfelder `period` und `date` werden weiterhin zurückgegeben, aber der Server schreibt sie bei jedem Speichern aus `dates` um, sodass das Schreiben nur des Texts keine Wirkung hat. Siehe [Die Patch-API verwenden](/de/guides/using-the-patch-api#daten).
+- **Anschreiben sind ihre eigenen Dokumente.** Lebensläufe halten keine Anschreiben mehr. Verwende die `/cover-letters`-Endpunkte. Wenn du einen Lebenslauf sendest, der noch einen Anschreiben-Abschnitt enthält (zum Beispiel einen alten Export), speichert der Server jedes Schreiben als getrenntes Anschreiben und entfernt den Abschnitt aus dem Lebenslauf.
+- **Bewerbungsverknüpfung.** `GET /resumes/{id}` enthält `applicationId` für einen angepassten Lebenslauf. Papierkorb und automatische Benennung bleiben über die Dokumente-API verwaltet.
+- **Kein Anschreiben-PDF aus Lebensläufen.** `GET /resumes/{id}/pdf` akzeptiert nur `target=resume` (oder kein Ziel). Alte signierte Download-Links, die nach einem Anschreiben fragen, geben `404` zurück.
+- **Löschen verschiebt in den Papierkorb.** `DELETE /resumes/{id}` und `DELETE /cover-letters/{id}` verschieben das Dokument für 30 Tage in den Papierkorb. Verwende die `/documents/restore`- und `/documents/purge`-Endpunkte, um es zurückzuholen oder sofort zu löschen.
+- **Bewerbungsphasen.** Die `rejected`-Phase und das `archived`-Flag sind weg. Schließe eine Bewerbung mit der `closed`-Phase und einem `closedReason` (`not-selected`, `withdrew`, `accepted-other` oder `no-response`).
+- **Lebenslaufversionen.** Versionen haben einen `kind` und einen optionalen `name` statt einer Freitextbezeichnung.
+
+Selbst-Hostende, die eine Installation aktualisieren, können [Von v5 migrieren](/de/self-hosting/upgrading-to-v6) lesen.
+
+## Verwandte Anleitungen
+
+<CardGroup cols={2}>
+  <Card title="Die Patch-API verwenden" href="/de/guides/using-the-patch-api">
+    Ändere einzelne Felder eines Lebenslaufs mit JSON Patch.
+  </Card>
+  <Card title="Den MCP-Server verwenden" href="/de/guides/using-the-mcp-server">
+    Lasse KI-Clients wie Claude oder Cursor mit deinen Dokumenten arbeiten.
+  </Card>
+  <Card title="Agent4Jobs-Resume-JSON-Schema" href="/de/guides/json-resume-schema">
+    Die Struktur von Lebenslaufdaten, für Validierung und Codeerzeugung.
+  </Card>
+  <Card title="Große RPC-Anfragen" href="/de/guides/large-rpc-requests">
+    Wie große Anfragekörper Vercel-Installationen erreichen.
+  </Card>
+</CardGroup>
+
+Phasenereignisse können eine vom Server zugewiesene `writeSequence` enthalten. Sie zeichnet die Schreibreihenfolge unabhängig vom bearbeitbaren `at`-Datum auf; ältere Ereignisse können sie weglassen. Antworten zu Karrierereinreichung und Nachrichtenanwendung `stages` bestätigen nur die Phase, die von diesem Aufruf geschrieben wurde. Übernommene Wiederholungen geben ein leeres Array zurück, sodass sie eine spätere Verschiebung von einem anderen Gerät nicht bestätigen können. Lade neu, bevor du nach einer verlorenen Antwort eine weitere Verschiebung machst.
+
+`POST /applications/{id}/ai/prepare` gibt eine Prüfung zurück, die ausstehende kanonische Assistenten-Vorschläge, einen ungespeicherten kanonischen Schreibentwurf und Entwürfe für bis zu fünf eingefügte Formularfragen (je 2.000 Zeichen) enthält. Genehmige über die vorhandenen geschützten Lebenslauf-/Schreiben-/Arbeitsbereich-Schreibvorgänge. `POST /applications/{id}/ai/evidence-proposal` erfordert einen aktiven eigenen Wissensfakt, der ausdrücklich auf Passungsbelege abgebildet ist. Diese Routen reichen nie Bewerbungen ein. Numerische Übereinstimmungsbewertungs-Ergebnisse behalten ihren ganzzahligen Vertrag mit additiven Operations-IDs und Anbieter-/Modell-Anfrageherkunft; die qualitative Passungsprüfung bleibt getrennt.

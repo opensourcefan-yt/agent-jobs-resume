@@ -1,0 +1,111 @@
+---
+title: "Jedes Lebenslauf-PDF mit dem ATS-Prüfer prüfen"
+description: "Finde heraus, ob Software für Bewerberverfolgung dein Lebenslauf-PDF lesen kann. Kostenlos, kein Konto nötig, und die Datei verlässt nie deinen Browser."
+---
+
+[Durchsuche die kostenlose Galerie der Lebenslaufvorlagen](https://agent4jobs.vercel.app/resume-templates), um alle 18 Layouts zu vergleichen und Beispiel-PDFs herunterzuladen, bevor du ein Konto erstellst.
+
+Der ATS-Prüfer beantwortet eine Frage: Kann Software deinen Lebenslauf lesen? Er öffnet ein PDF so, wie es ein Bewerbermanagementsystem (ATS) tut, zieht den Text heraus und zeigt dir, was überlebt hat und was nicht. Er funktioniert mit einem PDF, das in jedem Tool gemacht wurde, nicht nur Agent4Jobs Resume.
+
+Die Prüfung läuft vollständig in deinem Browser. Die Datei wird nicht hochgeladen oder gespeichert, und du brauchst kein Konto.
+
+Die Kopfzeile hält **Anmelden** und **Erstelle deinen Lebenslauf** auch auf Telefonen verfügbar; angemeldete Besucher erhalten **Zum Dashboard gehen**. Verwende die hängende Glühbirne, um das Design zu ändern, oder das Sprachsteuerelement, um die Sprache des Prüfers zu wählen. Die Fußzeile verlinkt zu den Funktionen, der Dokumentation und der Community der Produkthomepage.
+
+## Bevor du beginnst
+
+- Habe deinen Lebenslauf als PDF, bis zu 25 MB. Passwortgeschützte PDFs können nicht geprüft werden; speichere zuerst eine ungeschützte Kopie.
+- Kopiere optional den Text einer Stellenanzeige, für die du dich bewirbst.
+
+## Dein PDF prüfen
+
+<Steps>
+  <Step title="Den Prüfer öffnen">
+    Gehe zu [agent4jobs.vercel.app/ats-checker](https://agent4jobs.vercel.app/ats-checker). Wenn du Agent4Jobs Resume selbst hostest, füge `/ats-checker` zu deiner eigenen Adresse hinzu.
+  </Step>
+  <Step title="Eine Stellenanzeige einfügen (optional)">
+    Füge die Anzeige in **Stellenanzeige** ein. Der Bericht zeigt dann, welche ihrer Begriffe dein Lebenslauf bereits hat. Tue dies, bevor du die Datei hinzufügst.
+  </Step>
+  <Step title="Dein PDF hinzufügen">
+    Ziehe die Datei auf das Feld oder wähle **Ein PDF wählen**, um sie auszuwählen. Um zuerst zu sehen, wie der Prüfer funktioniert, wähle **Eine Beispieldatei versuchen**.
+
+    <Frame caption="Ein PDF lokal in deinem Browser prüfen">
+      <img src="/images/guides/using-the-ats-checker/drop-zone-and-posting.jpg" alt="Öffentlicher ATS-Prüfer mit Anmelden, Erstelle deinen Lebenslauf, der Designschnur, Ein PDF wählen, Eine Beispieldatei versuchen und optionaler Stellenanzeige" />
+    </Frame>
+
+  </Step>
+  <Step title="Auf die drei Schritte warten">
+    Der Prüfer zeigt seinen Fortschritt: **Die Datei öffnen**, **Den Text lesen**, dann **Layout und Inhalt prüfen**. Dies dauert normalerweise einige Sekunden.
+  </Step>
+</Steps>
+
+## Den Bericht lesen
+
+Der Bericht hat die Punktzahl und Probleme links und deine Datei rechts.
+
+<Frame caption="Eine Punktzahl von 99 kann immer noch ein bewertetes Problem und Schreibtipps haben">
+  <img
+    src="/images/guides/using-the-ats-checker/checker-result.webp"
+    alt="ATS-Prüfer, der ein fiktives Beispiel mit Punktzahl 99, Größtenteils lesbar, einem Problem, zwei Tipps und ausgewähltem Was eine Person sieht zeigt"
+  />
+</Frame>
+
+**Die Punktzahl.** Eine Zahl von 0 bis 100. **Liest sich sauber** bedeutet eine Punktzahl von mindestens 80 ohne bewertete Probleme. **Größtenteils lesbar** deckt die übrigen Berichte mit Punktzahl 50 oder darüber ab; unter 50 ist **Schwer für Software zu lesen**. Sie kombiniert fünf Kategorien, und ein ernstes Problem (ein Blocker) begrenzt sie: Ein PDF ohne echten Text kann nicht gut punkten, weil seine Ränder ordentlich sind. Die Punktzahl spiegelt wider, wie zuverlässig Text aus der Datei kommt, nicht deine Chancen, die Stelle zu bekommen.
+
+**Die Problemzeilen.** Jede Kategorie mit etwas zu Behebendem erhält eine Zeile, die schlimmste zuerst. Öffne eine Zeile, um jedes Problem fett zu sehen, gefolgt von dem, was dagegen zu tun ist. Wenn du eine Anzeige eingefügt hast, zählt die letzte Zeile, **Begriffe aus der Anzeige**, die gefundenen Begriffe (zum Beispiel 4/14) und listet die fehlenden auf.
+
+Die fünf bewerteten Kategorien sind:
+
+| Kategorie            | Was sie prüft                                                                                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lesbarkeit**     | Ob Software die Wörter überhaupt wiederherstellen kann: eine echte Textebene statt eines Bilds, Schriften, die sich auf Buchstaben abbilden, kein verborgener Text, Verschlüsselung oder Formularfelder im Weg und eine vernünftige Datei- und Seitengröße. |
+| **Layout**          | Ob die Seitengeometrie die Lesereihenfolge behält: Spalten, Tabellen, Zeilen, die außer Reihenfolge gespeichert sind, enger Abstand, sehr kleiner Text und schmale Ränder.                                                           |
+| **Abschnitte**        | Ob der Lebenslauf in Abschnitte aufgeteilt ist, die Software erwartet.                                                                                                                                                 |
+| **Kontaktdaten** | Ob ein Personalvermittler dich erreichen kann: Name, E-Mail, Telefon und Links überleben intakt.                                                                                                                             |
+| **Daten**           | Ob deine Zeitleiste aus den Daten rekonstruiert werden kann.                                                                                                                                                  |
+
+**Schreiben** gibt Rat für die Person, die deinen Lebenslauf liest, etwa Zahlen, die Wirkung zeigen, Pronomen der ersten Person und lange Stichpunkte. Diese Tipps erscheinen in den Ergebnissen neben den bewerteten Befunden und beeinflussen nie die Punktzahl.
+
+Nur die ersten 30 Seiten einer langen Datei werden geprüft; der Bericht sagt dies, wenn das geschieht.
+
+## Deine Datei sehen, wie Software sie liest
+
+Wechsle über deiner Datei zwischen zwei Ansichten:
+
+- **Was eine Person sieht** zeigt das PDF, wie es aussieht.
+- **Was ein Parser liest** zeigt den Klartext, den ein Parser extrahiert, in der Reihenfolge, in der er herauskommt. Die Prüfung des Editors verwendet dieselben zwei Namen.
+
+Vergleiche die beiden. Suche nach einer Seitenleiste, die in der Mitte deiner Erfahrung landet, Kontaktdaten, die über Zeilen aufgeteilt sind, oder Symbolen, die sich in leere Felder verwandeln.
+
+<Frame caption="Was ein Parser liest zeigt extrahierten Text in Lesereihenfolge">
+  <img
+    src="/images/guides/using-the-ats-checker/as-software-reads-it.webp"
+    alt="ATS-Prüfer mit ausgewähltem Was ein Parser liest, der den fiktiven Lebenslauf als extrahierten Klartext zeigt"
+  />
+</Frame>
+
+## Die Probleme in Agent4Jobs Resume beheben
+
+Wähle **Diese im Editor beheben**, um dieselbe Datei in ein kostenloses Agent4Jobs-Resume-Konto zu importieren. Die Datei wird in deinem Browser gelesen, auf dieselbe Weise, wie die Prüfung sie gelesen hat, und der neue Lebenslauf öffnet sich in **Prüfen**. Prüfen liest den Lebenslauf, den du jetzt bearbeitest, statt der ursprünglichen Datei, sodass seine Befunde abweichen können: Probleme darin, wie die Datei gemacht wurde (Schriften, Spalten, fehlende Tags), übertragen sich nicht, während Inhaltsprüfungen es tun. Wenn der Import fehlschlägt, während du angemeldet bist, bleibt der Bericht mit dem Grund auf dem Bildschirm. Wenn du zuerst ein Konto erstellt hast, öffnet sich der Prüfer stattdessen erneut mit dem Grund, und du kannst die Datei von dort erneut prüfen.
+
+Ein PDF ohne Text hinter seinen Seiten (ein Scan oder ein Bild) hat nichts zu importieren. Statt **Diese im Editor beheben** bietet der Prüfer **Einen leeren Lebenslauf beginnen** an, um deine Abschnitte einzufügen, und **Stattdessen eine Word-Datei importieren**, das Dokumente öffnet. Wenn du abgemeldet bist, gehen beide zuerst durch die Registrierung.
+
+- **Wenn du angemeldet bist,** beginnt der Import sofort.
+- **Wenn du es nicht bist,** wirst du zuerst zum Erstellen eines Kontos gebracht. Die Datei wartet in der Zwischenzeit in deinem Browser und wird importiert, sobald du zurück bist, dann aus dem Browser entfernt.
+
+Um mit einer anderen Datei von vorne zu beginnen, wähle **Eine andere Datei prüfen**.
+
+<Note>
+  Kein Tool kann dir sagen, ob eine Bewerbung abgelehnt wird. Das hängt vom System des Arbeitgebers, den Aussortier-
+  fragen und der lesenden Person ab. Der Prüfer misst eine Sache: wie treu Software den Text deiner Datei extrahieren kann.
+</Note>
+
+## Verwandte Anleitungen
+
+<CardGroup cols={2}>
+  <Card title="Deinen Lebenslauf prüfen, bevor du dich bewirbst" href="/de/guides/checking-your-resume">
+    Prüfmodus im Editor: Live-Prüfungen, Stellenabgleich und eine Schreibprüfung.
+  </Card>
+  <Card title="Lebensläufe importieren" href="/de/guides/importing-resumes">
+    Bringe einen vorhandenen Lebenslauf aus einer PDF-, Word- oder JSON-Datei in Agent4Jobs Resume.
+  </Card>
+</CardGroup>
