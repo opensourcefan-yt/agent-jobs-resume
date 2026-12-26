@@ -62,10 +62,15 @@ export function Share() {
 
 	useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
-	const copy = () => {
-		setCopied(true);
-		window.clearTimeout(copiedTimer.current);
-		copiedTimer.current = window.setTimeout(() => setCopied(false), 1600);
+	const copy = async () => {
+		try {
+			await navigator.clipboard.writeText(`https://${address}`);
+			setCopied(true);
+			window.clearTimeout(copiedTimer.current);
+			copiedTimer.current = window.setTimeout(() => setCopied(false), 1600);
+		} catch {
+			setCopied(false);
+		}
 	};
 
 	const formats = [
