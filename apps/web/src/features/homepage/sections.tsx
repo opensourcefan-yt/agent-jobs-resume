@@ -287,8 +287,22 @@ const receiptButtonClass =
 	"flex h-[42px] items-center justify-between rounded-md px-3.5 font-semibold text-sm transition-colors";
 
 /** 10 Support: the case for donations, printed as a receipt that totals nothing. */
+const receiptCurrencies: Record<string, string> = {
+	"af-ZA": "ZAR", "am-ET": "ETB", "ar-SA": "SAR", "az-AZ": "AZN", "bg-BG": "BGN", "bn-BD": "BDT",
+	"ca-ES": "EUR", "cs-CZ": "CZK", "da-DK": "DKK", "de-DE": "EUR", "el-GR": "EUR", "en-GB": "GBP",
+	"en-US": "USD", "es-ES": "EUR", "fa-IR": "IRR", "fi-FI": "EUR", "fr-FR": "EUR", "he-IL": "ILS",
+	"hi-IN": "INR", "hu-HU": "HUF", "hy-AM": "AMD", "id-ID": "IDR", "it-IT": "EUR", "ja-JP": "JPY",
+	"km-KH": "KHR", "kn-IN": "INR", "ko-KR": "KRW", "lt-LT": "EUR", "lv-LV": "EUR", "ml-IN": "INR",
+	"mr-IN": "INR", "ms-MY": "MYR", "ne-NP": "NPR", "nl-NL": "EUR", "no-NO": "NOK", "or-IN": "INR",
+	"pl-PL": "PLN", "pt-BR": "BRL", "pt-PT": "EUR", "ro-RO": "RON", "ru-RU": "RUB", "sk-SK": "EUR",
+	"sl-SI": "EUR", "sq-AL": "ALL", "sr-SP": "RSD", "sv-SE": "SEK", "ta-IN": "INR", "te-IN": "INR",
+	"th-TH": "THB", "tr-TR": "TRY", "uk-UA": "UAH", "uz-UZ": "UZS", "vi-VN": "VND", "zh-CN": "CNY",
+	"zh-TW": "TWD", "zu-ZA": "ZAR",
+};
+
 export function Support() {
 	const { i18n } = useLingui();
+	const receiptCurrency = receiptCurrencies[i18n.locale] ?? "EUR";
 	// oxlint-disable-next-line react/purity -- The receipt shows the current calendar date on each render, including after midnight.
 	const receiptDate = new Date();
 	const nothing = i18n.number(0, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -389,7 +403,7 @@ export function Support() {
 							</dl>
 							<p className="mt-2.5 flex justify-between border-t-[1.5px] border-dashed border-[oklch(0.7_0.01_95)] pt-2.5 text-base font-bold">
 								<span className="">{t`Total`}</span>
-								<span>{i18n.number(0, { style: "currency", currency: "USD" })}</span>
+								<span>{i18n.number(0, { style: "currency", currency: receiptCurrency })}</span>
 							</p>
 							<p className="mt-2.5 border-t-[1.5px] border-dashed border-[oklch(0.7_0.01_95)] pt-3 text-[oklch(0.4_0.01_95)]">
 								{t`Hosting and development are paid for by people like you. Optional tip:`}
