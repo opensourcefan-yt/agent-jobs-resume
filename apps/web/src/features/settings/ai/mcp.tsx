@@ -38,7 +38,7 @@ export function McpSection() {
 					<Swap swapped={copied} from={<Trans>Copy</Trans>} to={<Trans>Copied</Trans>} />
 				</Button>
 				<a
-					href="https://docs.rxresu.me/guides/using-the-mcp-server"
+					href="https://agent4jobs.mintlify.site/guides/using-the-mcp-server"
 					target="_blank"
 					rel="noopener noreferrer"
 					className="flex h-9 items-center gap-1.5 px-3.5 text-sm font-medium text-ink-2 hover:underline"
