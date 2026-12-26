@@ -138,7 +138,7 @@ export function Write() {
 							data-write-comment
 							className={cn(
 								// Below 1280px the comment stays inline so the resume keeps a readable column width.
-								"relative col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[1280px]:[translate:0_calc(var(--wov)+var(--wnv)-var(--oh,0px)-var(--nh,0px))] max-[1280px]:[clip-path:inset(0_0_calc(100%-var(--wcv))_0)] min-[1280px]:col-start-2 min-[1280px]:row-start-2",
+								"relative z-10 col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[1280px]:[translate:0_calc(var(--wov)+var(--wnv)-var(--oh,0px)-var(--nh,0px))] max-[1280px]:[clip-path:inset(0_0_calc(100%-var(--wcv))_0)] min-[1280px]:col-start-2 min-[1280px]:row-start-2",
 								!active && "pointer-events-none",
 							)}
 						>
@@ -199,7 +199,7 @@ export function Write() {
 							</div>
 						</div>
 
-												<div className="col-start-1 mt-[1.2em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
+												<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Help Desk, second and third level`}</b>
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
@@ -207,7 +207,7 @@ export function Write() {
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
 							<ul className="mt-[.3em] list-disc ps-[1.1em]"><li><ResearchBullet /></li></ul>
 						</div>
-						<div className="col-start-1 mt-[1.2em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
+						<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Client workstation technician`}</b>
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{t`2017 – 2021`}</span>
