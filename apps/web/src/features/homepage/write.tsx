@@ -98,7 +98,7 @@ export function Write() {
 					 * translated: --oh, --nh and --cmh-* are their measured heights (scroll.ts), the --w*v values how much of each
 					 * shows, and --row-off how far everything beneath has to rise to sit where the old reflow put it.
 					 */}
-					<div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[3vw] gap-y-[.5em] [--row-off:calc((1-var(--ti))*max(0px,var(--cmh-side,0px)-var(--oh,0px))+var(--ti)*max(var(--oh,0px),var(--cmh-side,0px)-var(--nh,0px))+var(--cmh-inline,0px)-var(--wcv)-(1-var(--ti))*3.15em-var(--ti)*(1-var(--ti))*8em)] [--wcv:min(var(--cmh-inline,0px),calc(var(--cm)*16em))] [--wnv:min(var(--nh,0px),calc(clamp(0,var(--ti)*40,1)*(1.6em+var(--ti)*6.4em)))] [--wov:min(var(--oh,0px),calc((1-var(--oc))*(1.6em+var(--ta)*6.4em)))] min-[1280px]:grid-cols-[minmax(0,1fr)_minmax(0,max(15vw,210px))]">
+					<div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[3vw] gap-y-[.5em] [--row-off:calc((1-var(--ti))*max(0px,var(--cmh-side,0px)-var(--oh,0px))+var(--ti)*max(var(--oh,0px),var(--cmh-side,0px)-var(--nh,0px))+var(--cmh-inline,0px)-var(--wcv)-(1-var(--ti))*3.15em-var(--ti)*var(--ti)*(1-var(--ti))*24em)] [--wcv:min(var(--cmh-inline,0px),calc(var(--cm)*16em))] [--wnv:min(var(--nh,0px),calc(clamp(0,var(--ti)*40,1)*(1.6em+var(--ti)*6.4em)))] [--wov:min(var(--oh,0px),calc((1-var(--oc))*(1.6em+var(--ta)*6.4em)))] min-[1280px]:grid-cols-[minmax(0,1fr)_minmax(0,max(15vw,210px))]">
 						<div className="col-start-1 flex flex-col gap-[.25em]">
 							<span className="font-martian mb-[.8em] border-b border-[oklch(0.45_0.1_150/.35)] pb-[.6em] text-[.7em] leading-[1.4] text-[oklch(0.45_0.1_150)]">
 								{t`Experience`}
