@@ -1,0 +1,110 @@
+---
+title: "Personalizzare la tipografia"
+description: "Scegli caratteri, dimensioni, pesi e interlinea per corpo e titoli del curriculum e imposta la densità della pagina."
+---
+
+La categoria **Tipografia** in Design controlla caratteri, dimensioni, pesi e interlinea di corpo e titoli. **Pagina** controlla densità e spaziatura.
+
+## Scegli i caratteri
+
+<Steps>
+  <Step title="Apri Tipografia">
+    Nell'editor, seleziona **Design** (o premi <kbd>2</kbd>), poi apri **Tipografia**.
+  </Step>
+  <Step title="Scegli un carattere per il corpo">
+    Sotto **Corpo**, apri **Carattere** e cerca per nome. L'elenco è alfabetico e ogni carattere appare nel proprio stile. Selezionane uno per applicarlo.
+  </Step>
+  <Step title="Scegli un carattere per i titoli">Fai lo stesso sotto **Titoli**.</Step>
+</Steps>
+
+<Frame caption="Imposta separatamente caratteri di corpo e titoli">
+  <img
+    src="/images/guides/customizing-typography/type-group.webp"
+    alt="Tipografia con controlli Carattere, peso, dimensione e interlinea per Corpo e Titoli e Sillabazione"
+  />
+</Frame>
+
+## Imposta la dimensione del testo
+
+Imposta **Dimensione** separatamente sotto **Corpo** e **Titoli**. Entrambe accettano da 6 a 24 pt in passi di 0,1 pt. Un testo del corpo intorno a 10–11 pt si legge comodamente su schermo e carta.
+
+<Tip>
+  Trascinare un cursore conta come una sola modifica, quindi un singolo <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> su Windows e Linux) annulla l'intero trascinamento.
+</Tip>
+
+## Scegli una densità
+
+In **Design → Pagina**, **Densità** imposta l'interlinea del testo del corpo e la spaziatura verticale dentro e tra le voci:
+
+| Densità      | Interlinea | Spaziatura verticale |
+| ------------ | ---------- | -------------------- |
+| **Compatta** | 1.35       | 4 pt                 |
+| **Normale**  | 1.5        | 6 pt                 |
+| **Ampia**    | 1.65       | 8 pt                 |
+
+Se imposti un'interlinea o una spaziatura del corpo che non corrisponde a un preset, nessuna densità risulta selezionata.
+
+<Note>
+  Chi ospita in proprio può [servire tutti i caratteri del catalogo dal proprio mirror](/self-hosting/fonts) per anteprime, esportazioni PDF e pagine pubbliche del curriculum.
+</Note>
+
+## Usa qualsiasi carattere
+
+<Steps>
+  <Step title="Apri l'editor dei caratteri">Apri **Design → Tipografia**.</Step>
+  <Step title="Scegli un carattere per il corpo">
+    Apri **Carattere** sotto **Corpo** e scrivi parte del nome di un carattere per cercarlo. Ogni carattere è mostrato nel proprio stile. Scegline uno per applicarlo.
+  </Step>
+  <Step title="Scegli un carattere per i titoli">Fai lo stesso sotto **Titoli**.</Step>
+</Steps>
+
+<Frame caption="Cerca i caratteri per nome">
+  <img
+    src="/images/guides/customizing-typography/font-family-search.webp"
+    alt="Tipografia avanzata con ricerca famiglia di caratteri filtrata sui risultati Merriweather"
+  />
+</Frame>
+
+L'elenco contiene Google Fonts più i caratteri standard PDF Helvetica, Courier e Times-Roman. Sono inclusi caratteri per testi in cinese, giapponese, coreano, arabo, ebraico, thailandese, scritture indiche (come devanagari, bengalese, tamil e telugu), amarico, khmer, georgiano e armeno, e i caratteri mancanti passano a un carattere Noto corrispondente così si stampano comunque.
+
+Le istanze ospitate in proprio possono servire questi caratteri dal proprio [mirror dei caratteri](/self-hosting/fonts). Se quel mirror contiene solo una parte del catalogo, chi lo gestisce deve aggiungere una famiglia mancante prima che possa essere esportata.
+
+Se nessuno dei caratteri disponibili può disegnare un carattere, il PDF mostra un punto interrogativo e lascia spazio così il testo seguente resta leggibile. L'avviso di esportazione nomina il carattere mancante. Il testo salvato resta invariato, quindi puoi scegliere un altro carattere o modificare il carattere ed esportare di nuovo.
+
+<Frame caption="Un simbolo non disponibile si stampa come punto interrogativo senza sovrapporsi al testo seguente">
+  <img
+    src="/images/guides/customizing-typography/font-replacement.png"
+    alt="Curriculum fittizio di Avery Morgan con tre punti interrogativi al posto di simboli non disponibili e testo leggibile dopo"
+  />
+</Frame>
+
+### Impostazioni tipografiche esatte
+
+**Design → Tipografia** ha gli stessi campi per **Corpo** e **Titoli**, più un interruttore **Sillabazione** per entrambi:
+
+<Frame caption="Imposta separatamente caratteri di corpo e titoli">
+  <img
+    src="/images/guides/customizing-typography/advanced-typography.webp"
+    alt="Tipografia con controlli Carattere, peso, dimensione e interlinea per Corpo e Titoli e Sillabazione"
+  />
+</Frame>
+
+| Campo                                          | Cosa fa                                                                                                                                                               |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Carattere**                                  | Il carattere, dall'elenco completo. Scegliere una nuova famiglia seleziona pesi normale e grassetto per il corpo, preferibilmente 400 e 700 se disponibili, o un peso per i titoli, preferibilmente 600. |
+| **Pesi** (corpo) / **Peso** (titoli)           | Quali pesi usare, tra quelli offerti dal carattere. Il testo del corpo può usarne diversi (per esempio 400 per normale e 700 per grassetto).                        |
+| **Dimensione**                                 | Qualsiasi dimensione da 6 a 24 pt, in passi di 0,1 pt.                                                                                                                |
+| **Interlinea**                                 | Un multiplo della dimensione del carattere, da 0,5 a 4.                                                                                                               |
+| **Sillabazione** (un interruttore per tutto il testo) | Spezza le parole lunghe tra sillabe, usando la lingua impostata in **Pagina**. Utile per lingue con parole composte lunghe, come il tedesco.                     |
+
+Le dimensioni sono salvate separatamente per testo del corpo e titoli; cambiare una non cambia l'altra.
+
+<Note>
+  Le lettere di presentazione mantengono i propri controlli Tipografia in modalità Design. Vedi [Scrivere una lettera di presentazione](/guides/writing-a-cover-letter).
+</Note>
+
+## Guide correlate
+
+- [Scegliere i colori](/it/guides/choosing-colors): imposta il colore di accento usato dai titoli.
+- [Far entrare il contenuto in una pagina](/it/guides/fitting-content-on-a-page): usa dimensione e densità per far entrare le pagine.
+- [Applicare stili personalizzati](/applying-custom-styles): cambia con CSS gli stili che Design non copre.
