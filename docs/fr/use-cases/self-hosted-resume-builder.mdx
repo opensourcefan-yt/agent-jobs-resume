@@ -1,0 +1,52 @@
+---
+title: "Créateur de CV auto-hébergé"
+description: "Exécutez Agent4Jobs Resume sur votre propre serveur avec Docker, Kubernetes ou Vercel : PostgreSQL, stockage local ou S3, authentification unique et l'ensemble complet des fonctions v6."
+---
+
+Vous pouvez exécuter Agent4Jobs Resume sur votre propre infrastructure au lieu d'utiliser [agent4jobs.vercel.app](https://agent4jobs.vercel.app). Une instance auto-hébergée a les mêmes fonctions que l'application hébergée : CV, lettres de motivation, mode Vérification, liens publics, suivi des candidatures, assistant IA, API et serveur MCP.
+
+## Quand l'auto-hébergement convient
+
+Auto-hébergez lorsque vous devez contrôler où vivent les données, qui peut se connecter et à quels services externes l'application parle. Les raisons courantes sont une entreprise ou une école qui veut son propre outil de CV, des règles strictes de résidence des données, ou un serveur personnel que vous exécutez déjà.
+
+Si vous avez seulement besoin d'un CV pour vous-même, l'application hébergée demande moins de travail.
+
+## Ce dont un déploiement a besoin
+
+L'image de production exécute un seul processus Node.js sur le port 3000 qui sert l'application, l'API et le serveur MCP. Autour, il vous faut :
+
+- **PostgreSQL** pour les comptes, documents et candidatures. Les migrations de base de données s'exécutent automatiquement au démarrage du serveur.
+- **Stockage de fichiers** pour les photos et les téléversements : un dossier local, tout service compatible S3, ou Vercel Blob.
+- **SMTP** pour les e-mails de compte. Sans lui, aucun e-mail n'est envoyé, donc la réinitialisation du mot de passe, la vérification de l'e-mail et les changements d'e-mail ne fonctionnent pas (le serveur ne journalise que le destinataire et l'objet de chaque e-mail). C'est acceptable pour tester.
+- **Facultatif : Redis et un secret de chiffrement.** Les deux sont nécessaires pour les fournisseurs d'IA enregistrés et l'assistant. Les fonctions de base du CV fonctionnent sans eux.
+- **Facultatif : authentification unique** via Google, GitHub, LinkedIn ou un fournisseur OpenID Connect personnalisé.
+
+Le rendu des PDF ne nécessite aucun service supplémentaire : il n'y a pas de navigateur headless à exécuter.
+
+## Façons de déployer
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/fr/self-hosting/docker">
+    La voie principale : Docker Compose avec PostgreSQL.
+  </Card>
+  <Card title="Kubernetes" icon="dharmachakra" href="/fr/self-hosting/kubernetes">
+    Exécutez la même image dans un cluster.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/fr/self-hosting/vercel">
+    Déployez le frontend et le backend comme Vercel Services.
+  </Card>
+  <Card title="Exemples" icon="layer-group" href="/fr/self-hosting/examples">
+    Configurations prêtes à l'emploi avec proxies inverses et stockage.
+  </Card>
+</CardGroup>
+
+Chaque réglage est listé dans [Variables d'environnement](/fr/self-hosting/environment-variables). Pour les fournisseurs de connexion, voir [Authentification unique](/fr/self-hosting/sso).
+
+## Mettre à niveau une instance existante
+
+Vous exécutez déjà la v5 ? Lisez [Migrer depuis la v5](/fr/self-hosting/upgrading-to-v6) avant de tirer la nouvelle image. Cela couvre ce qui change dans la base de données, l'API et le serveur MCP. Pour les anciennes instances v4, voir [Migrer depuis la v4](/fr/self-hosting/migration).
+
+<Tip>
+  Lorsque vous suivez les exemples d'API, de MCP ou de partage dans cette documentation, remplacez `https://agent4jobs.vercel.app` par l'adresse de votre propre
+  instance.
+</Tip>

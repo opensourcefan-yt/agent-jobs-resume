@@ -1,0 +1,155 @@
+---
+title: "Annuler des modifications et historique des versions"
+description: "Annulez les modifications récentes dans l'éditeur Agent4Jobs Resume, enregistrez des versions nommées et prévisualisez ou restaurez une version antérieure d'un CV ou d'une lettre de motivation."
+---
+
+Agent4Jobs Resume vous offre deux façons de revenir en arrière. **Annuler** inverse vos dernières modifications pendant que le CV est ouvert. **Historique**
+conserve les versions enregistrées du document sur le serveur, afin que vous puissiez consulter le CV d'hier, ou celui que vous avez envoyé à une
+entreprise, et le récupérer.
+
+## Annuler et rétablir
+
+Dans l'éditeur de CV, Annuler remonte vos modifications : saisie, ajout ou suppression d'entrées, déplacement de sections,
+changements de modèle et de design, styles personnalisés et modifications que vous acceptez de l'Assistant.
+
+| Action   | Mac                                        | Windows et Linux                                                              |
+| -------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Annuler  | <kbd>⌘</kbd> <kbd>Z</kbd>                  | <kbd>Ctrl</kbd> <kbd>Z</kbd>                                                  |
+| Rétablir | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> ou <kbd>Ctrl</kbd> <kbd>Y</kbd> |
+
+Ces raccourcis annulent les modifications de l'ensemble du CV lorsque votre curseur n'est pas dans un champ de texte. Dans un champ, ils annulent votre saisie
+dans ce champ. Cliquez d'abord en dehors du champ pour annuler une modification telle qu'un changement de modèle.
+
+Les boutons **Annuler** et **Rétablir** (flèches courbes) dans la barre de l'éditeur parcourent toujours l'historique de l'ensemble du CV, même
+pendant que vous tapez dans un champ, où les raccourcis annulent plutôt la saisie de ce champ. Dans l'application mobile, ils se trouvent dans la
+barre supérieure de chaque onglet. Ils sont grisés lorsqu'il n'y a rien à annuler ou à rétablir.
+
+De nombreuses actions affichent aussi un message avec un bouton **Annuler** juste après que vous les avez effectuées, par exemple supprimer une entrée,
+changer de modèle, **Adapter à une page** ou **Réinitialiser les paramètres de design par défaut**. Ce bouton ne retire que cette action.
+Si vous avez modifié autre chose entre-temps, il n'annule pas votre modification plus récente : une entrée ou une section supprimée, ou une section vidée,
+revient à sa place, et pour les autres actions, le message vous indique d'utiliser Annuler pour remonter vos modifications.
+
+Comment se comporte Annuler :
+
+- **La saisie se regroupe en une seule étape.** Les modifications du même champ à moins d'une seconde d'intervalle s'annulent ensemble, de sorte qu'une seule annulation
+  supprime une phrase plutôt qu'une lettre.
+- **Jusqu'à 200 étapes** sont conservées.
+- **Annuler dure tant que le CV est ouvert.** Recharger la page ou rouvrir le CV démarre un nouvel historique d'annulation.
+  Il en va de même pour la restauration d'une version, ou pour une modification arrivant d'ailleurs, comme un autre onglet ou un client API.
+
+L'éditeur de lettre de motivation possède aussi **Annuler** et **Rétablir** dans sa barre d'éditeur. Ils restaurent les modifications de l'ensemble de la lettre ; les raccourcis dans un champ de texte annulent la saisie de ce champ.
+
+Une suggestion **Améliorer** acceptée constitue une étape distincte. Annuler et Rétablir restaurent ses références de demande avec sa formulation,
+y compris une suggestion acceptée dont la formulation est inchangée. Les sources antérieures d'importation ou de brouillon de lettre restent jointes.
+Ces actions n'envoient pas une autre demande d'IA ; l'utilisation hebdomadaire inclut tout de même la tentative d'origine.
+
+<Tip>
+  Les modifications qui n'ont pas pu être enregistrées, par exemple parce que vous êtes passé hors ligne ou avez fermé l'onglet, sont conservées sur votre appareil. La
+  prochaine fois que vous ouvrez le CV, elles reviennent et sont enregistrées, et l'éditeur vous indique qu'il les a restaurées.
+</Tip>
+
+## Ouvrir l'Historique
+
+Dans une fenêtre de largeur bureau, sélectionnez l'icône **Historique** (une horloge) dans la barre de l'éditeur, à côté de l'icône Assistant.
+L'Historique prend la place du panneau actuel, en gardant le document visible. Dans une fenêtre plus étroite ou sur un téléphone, sélectionnez le
+nom du CV en haut à gauche pour ouvrir le menu du document, puis **Historique**.
+
+<Frame caption="L'Historique prend la place du panneau actuel">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-tab.webp"
+    alt="Panneau Historique avec des sessions de modification, la version nommée Avant la réécriture du résumé et des versions envoyées à côté du CV d'Alex Morgan"
+  />
+</Frame>
+
+Chaque version affiche un titre, le moment où elle a été enregistrée (par exemple « Aujourd'hui 14:02 », « Hier 09:15 » ou une date), et la façon dont elle a été
+enregistrée. L'Historique affiche les 100 versions les plus récentes.
+
+## Ce qui est enregistré automatiquement
+
+Vous n'avez rien à enregistrer pour que l'Historique fonctionne. Des versions sont ajoutées lorsque :
+
+| Titre dans l'Historique    | Enregistrée lorsque                                                                                                                                                                                              | Conservée                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Créé** / **Importé** | Vous créez ou importez le CV.                                                                                                                                                                        | Jusqu'à ce que vous supprimiez le CV |
+| **Session de modification**        | Vous modifiez. Chaque visite dans l'éditeur conserve une version avec son état le plus récent, actualisée au maximum toutes les deux minutes.                                                                                        | 90 jours                     |
+| **Modification IA**                | Une modification arrive via l'API, par exemple d'un client MCP ou d'un autre outil d'IA connecté à votre compte. Les modifications que vous acceptez de l'Assistant dans l'éditeur comptent comme faisant partie de votre session de modification. | 90 jours                     |
+| **Envoyé à** _entreprise_      | Une candidature liée à ce CV passe pour la première fois à **Postulé**, **Présélection**, **Entretien** ou **Offre**.                                                                                             | Jusqu'à ce que vous supprimiez le CV |
+| **Avant restauration**         | Juste avant que vous restauriez une version.                                                                                                                                                                      | Jusqu'à ce que vous supprimiez le CV |
+| **Version restaurée**     | Juste après que vous restauriez une version.                                                                                                                                                                      | 90 jours                     |
+| _Votre nom_                | Vous enregistrez une version nommée.                                                                                                                                                                               | Jusqu'à ce que vous la supprimiez         |
+
+Les CV et les lettres de motivation ont tous deux un Historique. Les versions d'une lettre fonctionnent de la même manière ; seuls les types qui s'appliquent aux
+lettres apparaissent.
+
+## Enregistrer une version nommée
+
+Nommez une version avant un grand changement, ou lorsque vous envoyez le CV quelque part, afin qu'elle soit facile à retrouver plus tard.
+
+<Steps>
+  <Step title="Ouvrir l'Historique">Sélectionnez l'icône **Historique**, ou ouvrez le menu du nom du document et choisissez **Historique**.</Step>
+  <Step title="Saisir un nom">
+    Dans **Nommez le CV tel qu'il est maintenant**, saisissez un nom court tel que « Envoyé à Lumen » ou « Avant adaptation » (jusqu'à 80
+    caractères).
+  </Step>
+  <Step title="Enregistrer">
+    Sélectionnez **Enregistrer la version**. La version apparaît dans la chronologie avec une icône de signet et le détail « nommée ».
+  </Step>
+</Steps>
+
+Pour renommer ou supprimer une version nommée, pointez-la, sélectionnez **⋯**, puis choisissez **Renommer…** ou **Supprimer**. Seules les versions nommées
+peuvent être renommées ou supprimées ; les autres sont conservées aussi longtemps que l'indique le tableau ci-dessus.
+
+## Prévisualiser et restaurer une version
+
+<Steps>
+  <Step title="Sélectionner une version">
+    Sélectionnez n'importe quelle version dans la chronologie. La page affiche cette version, en lecture seule, et une barre en haut de l'Historique indique
+    quelle version vous consultez.
+  </Step>
+  <Step title="La restaurer, ou revenir">
+    Sélectionnez **Restaurer cette version** pour en faire votre CV actuel, ou **Retour à maintenant** pour la quitter. Fermer le panneau
+    vous ramène aussi à maintenant.
+  </Step>
+</Steps>
+
+<Frame caption="Prévisualiser une version nommée sans la restaurer">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-viewing-a-named-version.webp"
+    alt="Éditeur de CV affichant la version nommée Avant la réécriture du résumé avec les contrôles de restauration et de retour"
+  />
+</Frame>
+
+La restauration ne jette jamais rien. Avant de remplacer votre CV, Agent4Jobs Resume enregistre l'état actuel sous
+**Avant restauration**, puis ajoute **Version restaurée** après. Pour annuler une restauration, restaurez **Avant restauration**.
+
+Lorsque vous restaurez une version nommée, les deux entrées portent son nom, telles que **Avant restauration de « Envoyé à Lumen »** et
+**« Envoyé à Lumen » restaurée**, et la confirmation indique quelle version est revenue.
+
+<Frame caption="La restauration enregistre d'abord l'état précédent">
+  <img
+    src="/images/guides/undoing-changes-and-version-history/history-after-restoring.webp"
+    alt="Chronologie de l'Historique après la restauration d'une version nommée, y compris les entrées Avant restauration et Version restaurée"
+  />
+</Frame>
+
+<Note>
+  La restauration efface l'historique d'annulation de l'éditeur, de sorte que <kbd>⌘</kbd> <kbd>Z</kbd> ne peut pas l'inverser. Utilisez **Avant restauration**
+  à la place. Un CV verrouillé ne peut pas être restauré par-dessus ; sélectionnez d'abord **Déverrouiller la modification** dans le menu du document.
+</Note>
+
+Une version contient l'ensemble du CV : contenu, design, styles personnalisés et notes privées. Ses paramètres de lien public n'en font pas
+partie.
+
+Pour les importations IA en PDF et Word, **Historique** affiche aussi le fournisseur, le modèle et les tentatives de demande d'origine de la version enregistrée sur le web et le mobile. Les copies et les points de restauration conservent les sources associées à ce contenu. Les anciennes versions sans sources enregistrées indiquent que l'historique des demandes n'est pas disponible ; cela ne signifie pas qu'aucune IA n'a été utilisée. Restaurer ou copier ne relance jamais le modèle. Les sources des demandes restent privées et sont incluses dans **Tout exporter**, pas dans les CV publics ni les téléchargements des employeurs.
+
+<Accordion title="Copies de récupération du navigateur">
+  Si l'enregistrement d'un CV échoue, une copie de récupération peut rester dans ce navigateur jusqu'à sept jours. Une déconnexion réussie ou la
+  suppression du compte efface ces copies, les instantanés de contact enregistrés et les brouillons de carrière du stockage du navigateur. Enregistrez ou exportez le
+  travail inachevé avant de vous déconnecter. Les versions enregistrées sur le serveur suivent les règles de conservation de l'Historique ci-dessus.
+</Accordion>
+
+## Guides associés
+
+- [Suivre les candidatures](/fr/guides/tracking-job-applications) : les candidatures conservent la version exacte que vous avez envoyée.
+- [Utiliser l'Assistant](/fr/guides/using-the-assistant) : les modifications acceptées peuvent être annulées comme tout autre changement.
+- [Raccourcis clavier](/fr/guides/keyboard-shortcuts) : tous les raccourcis de l'éditeur au même endroit.

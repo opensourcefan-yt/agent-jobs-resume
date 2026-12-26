@@ -1,0 +1,53 @@
+---
+title: "Adaptateurs d'accès web"
+description: "Contrats partagés de recherche et de lecture, propriété des fournisseurs, sécurité et vérifications de contribution."
+---
+
+Les Candidatures et l'Assistant partagent `searchWeb` et `readPage` dans
+`packages/api/src/features/web-access/`. Gardez la récupération générique là ; l'analyse JobPosting et le suffixe de requête `job posting`
+appartiennent aux Candidatures. Les trois fournisseurs utilisent le transport JSON borné partagé avec des réponses validées.
+Sélectionnez un adaptateur par le discriminant du fournisseur, sans registre de plugins ni diffusion vers des fournisseurs payants.
+
+## Contrat partagé
+
+Les deux fonctions reçoivent une `WebAccessConnection` résolue côté serveur, l'ID de l'utilisateur authentifié et un signal d'abandon
+facultatif. La recherche renvoie l'URL publique, le titre et un extrait facultatif. La lecture renvoie un contenu borné, le format,
+les URL demandée et résolue, l'heure de récupération, l'heure de récupération du fournisseur lorsqu'elle est fournie, la méthode, la
+troncature et la complétude. Le HTML facultatif reste côté serveur pour l'analyseur JobPosting. Recevoir du contenu maintenant ne
+prouve pas qu'il a été récupéré depuis l'origine maintenant, et un HTTP 200 ne prouve pas une description d'emploi complète.
+
+Résolvez la connexion sélectionnée par requête ou exécution de l'assistant via `webAccessService`. N'acceptez jamais d'identifiants, d'ID
+d'utilisateur, d'en-têtes arbitraires ou d'URL de fournisseur depuis les entrées d'outils du modèle. Les connexions personnelles ont des
+points de terminaison officiels fixes ; seule la configuration Firecrawl contrôlée par l'exploitant accepte une URL de service personnalisée.
+
+## Sécurité et comportement
+
+La frontière partagée possède les limites de débit, l'échéance de bout en bout, la validation des cibles publiques et les résultats bornés. Préservez
+les vérifications DNS, d'adresse privée et de redirection dans le lecteur intégré. Les lecteurs externes ont besoin de protections équivalentes au sein de
+leurs services car une vérification initiale d'URL ne peut pas imposer le comportement réseau d'un lecteur distant. L'annulation et
+les URL dangereuses s'arrêtent immédiatement. Les échecs de lecture externe récupérables peuvent utiliser le lecteur intégré dans le même budget ;
+la recherche ne bascule jamais silencieusement vers un autre fournisseur payant.
+
+Le transport HTTP partagé signale `401`/`403` comme échec d'authentification, `402` comme quota épuisé et `429` comme limite de requête temporaire. Les corps d'erreur des fournisseurs sont rejetés. Une limite de requête ne marque pas les identifiants enregistrés comme invalides. Les clients de recherche actualisent le statut enregistré après un échec et offrent la réparation de la connexion personnelle sur place ; la recherche fournie par l'exploitant nomme plutôt la récupération par l'administrateur.
+
+Les propriétaires partagés du chat web/natif actualisent le statut web à l'achèvement et à l'échec au sein du compte demandeur. Les messages du coach et des documents décodent les échecs d'outils web enregistrés et les résultats de repli du lecteur intégré ; la prose du modèle ne peut pas créer un avis de réparation. Un échec de lecteur personnel reste séparé d'un service de recherche d'exploitant fonctionnel. La réparation conserve le brouillon du compositeur non envoyé.
+
+Rejetez les résultats malformés, vides et de défi d'accès. Pour Tavily, utilisez l'extraction Markdown complète sans reclassement basé sur la
+requête et inspectez les échecs par URL même lorsque le statut HTTP est 200. Pour Exa, demandez le texte de la page et les contrôles de
+fraîcheur actuels plutôt que le `livecrawl` obsolète, les points saillants ou les résumés. Gardez les réponses de recherche petites et ne
+lisez une page sélectionnée que sur demande. Le contenu distant est une donnée non fiable, y compris dans la sortie des outils de l'assistant.
+
+Les tests de connexion appellent `probeWebAccess`, qui sonde indépendamment la recherche et la lecture du fournisseur sans repli
+intégré. Les requêtes de statut n'appellent pas les fournisseurs. Les journaux peuvent contenir le fournisseur, l'opération, la durée,
+une catégorie d'échec sûre et le résultat du repli ; ils ne doivent jamais contenir de clés, de pages brutes ou de contenu privé de CV.
+
+## Vérifications de contribution
+
+Étendez les tests HTTP simulés partagés pilotés par tableaux pour le mappage, les échecs par URL, les échecs d'authentification/quota,
+les résultats malformés/vides, le délai d'attente, les limites de réponse et l'abandon. Préservez les tests d'URL/DNS/redirection intégrés et de repli.
+Les vérifications d'intégration des identifiants utilisent `INTEGRATIONS_TEST_DATABASE_URL` avec des schémas isolés dans une base de données jetable.
+Exécutez les vérifications de types affectées, le lint non mutant, les limites de paquets et les vérifications de build de production/sans serveur.
+
+Exécutez le [contrôle de connexion en direct facultatif](/fr/self-hosting/job-search-and-ai#opt-in-live-connection-check) séparément pour
+chaque fournisseur pris en charge avec des identifiants de test du mainteneur. Enregistrez quels contrôles en direct ont réussi et lesquels étaient indisponibles ;
+les vérifications simulées ne vérifient pas un compte payant, un quota ou un déploiement de service distant.

@@ -1,0 +1,56 @@
+---
+title: "Lier des comptes sociaux"
+description: "Connectez Google, GitHub ou LinkedIn à votre compte Agent4Jobs Resume pour pouvoir vous connecter avec eux, et déconnectez un fournisseur que vous n'utilisez plus."
+---
+
+Lier un compte social vous permet de vous connecter en un clic au lieu de taper un mot de passe. Vous pouvez lier plusieurs fournisseurs au même compte et les déconnecter à tout moment.
+
+Dans l'application native, sélectionnez **Paramètres → Compte → Comptes liés** pour ouvrir sa section dans le navigateur intégré authentifié. [Utilisez le même compte que l'application](/fr/guides/updating-your-profile#manage-sign-in-security-in-the-native-app).
+
+## Avant de commencer
+
+La connexion sociale ne fonctionne que lorsque le site l'a configurée. Sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app), les fournisseurs disponibles apparaissent dans **Paramètres → Compte**. Sur une copie auto-hébergée, vous pouvez n'en voir aucun, certains, ou un fournisseur nommé d'après le service de connexion de votre organisation. Si un fournisseur n'est pas répertorié, il n'est pas disponible sur ce site.
+
+## Connecter un fournisseur
+
+<Steps>
+  <Step title="Ouvrir Connexion et sécurité">
+    Sélectionnez votre nom en bas de la barre latérale pour ouvrir **Paramètres**. Sur la page **Compte**, faites défiler jusqu'à **Connexion et sécurité**.
+  </Step>
+
+<Step title="Sélectionner Se connecter">
+  Chaque fournisseur disponible a sa propre ligne, comme **Google**, **GitHub** ou **LinkedIn**. Sélectionnez **Se connecter** à côté de
+  celui que vous voulez.
+</Step>
+
+  <Step title="Approuver la demande">
+    Connectez-vous au fournisseur si on vous le demande, et autorisez l'accès. Vous revenez à **Paramètres → Compte**, et la ligne affiche maintenant **Connecté**.
+  </Step>
+</Steps>
+
+<Frame caption="Les contrôles de connexion dépendent des méthodes configurées par votre instance">
+  <img
+    src="/images/guides/linking-social-accounts/sign-in-and-security-providers.webp"
+    alt="Paramètres du compte avec les contrôles Mot de passe, Vérification en deux étapes et Passkeys ; aucune ligne de fournisseur social n'est visible"
+  />
+</Frame>
+
+Désormais, sélectionnez le bouton de ce fournisseur sur la page de connexion pour entrer.
+
+<Tip>
+  Si vous vous connectez avec Google, GitHub ou LinkedIn en utilisant la même adresse e-mail que votre compte existant, Agent4Jobs Resume
+  lie le fournisseur à ce compte lorsque l'e-mail est vérifié à la fois dans Agent4Jobs Resume et par le fournisseur. Sinon,
+  connectez-vous à votre compte existant et sélectionnez **Se connecter** dans les paramètres, ou vérifiez l'e-mail avant de réessayer.
+</Tip>
+
+## Déconnecter un fournisseur
+
+Dans **Connexion et sécurité**, sélectionnez **Déconnecter** à côté d'un fournisseur connecté. Vous ne pouvez plus vous connecter avec lui, mais votre compte et vos documents restent tels quels.
+
+Vous ne pouvez pas déconnecter votre dernière méthode de connexion. Si vous vous êtes inscrit avec un compte social et n'avez qu'un seul fournisseur, [définissez un mot de passe](/fr/guides/updating-your-profile#change-your-password) ou connectez d'abord un autre fournisseur. Une passkey ne compte pas ici.
+
+## Guides associés
+
+- [Se connecter](/fr/guides/signing-in) : toutes les façons d'accéder à votre compte.
+- [Configurer les passkeys](/fr/guides/setting-up-passkeys) : connectez-vous avec votre empreinte digitale, votre visage ou le code PIN de votre appareil.
+- [Authentification unique pour les auto-hébergeurs](/fr/self-hosting/sso) : comment le propriétaire du site active les fournisseurs.

@@ -1,0 +1,218 @@
+---
+title: "Auto-héberger les polices de CV"
+description: "Servez les polices de CV depuis votre propre miroir à travers les aperçus, les exports et les pages publiques."
+---
+
+Définissez `FONT_MIRROR_URL` pour servir toutes les polices du catalogue depuis votre propre hôte statique. Les clients web et mobiles actuels,
+les PDF générés par le serveur, les aperçus du sélecteur de polices, le HTML de CV public et les cartes d'aperçu social utilisent le même miroir.
+Le déploiement par défaut continue d'utiliser les hôtes de polices d'origine.
+
+Le miroir est un répertoire de fichiers préparés. Le rendu ne télécharge jamais un fichier manquant depuis Google ou jsDelivr.
+L'export PDF signale les polices manquantes ; les étiquettes du sélecteur de polices et le HTML public peuvent revenir aux polices système quand les fichiers
+ne peuvent pas se charger. Les conteneurs de polices du catalogue sont vérifiés pour les tables requises, les décalages valides et les sommes de contrôle des tables avant mise en cache. Cela rejette
+les fichiers tronqués et les replis HTML renvoyés avec HTTP 200 ; cela ne certifie pas chaque table OpenType ou glyphe.
+La typographie du CV enregistré n'est pas modifiée.
+
+## Préparer les fichiers
+
+Utilisez un checkout source correspondant à la version déployée (Node 26 et son pnpm épinglé). Inspectez le catalogue complet :
+
+```sh
+pnpm fonts:mirror --all --plan
+```
+
+Préparez un nouveau répertoire ; l'outil refuse d'écraser un répertoire existant :
+
+```sh
+pnpm fonts:mirror --all --out data/font-mirror-v1
+```
+
+L'outil télécharge l'aperçu, les graisses et les italiques de chaque famille sélectionnée, copie les avis de licence d'origine et
+écrit `manifest.json` avec les URL source, les tailles et les sommes de contrôle SHA-256 uniquement après que chaque téléchargement réussit. Quatre
+fichiers se téléchargent simultanément ; chaque fichier a une limite de taille et un délai d'expiration. Préparez en ligne, puis transférez tout
+le répertoire, y compris `licenses/`, vers l'hôte statique. Aucun fichier de police n'est ajouté à l'image de l'application.
+
+Pour une installation plus petite ou un test, sélectionnez des familles et des langues de CV :
+
+```sh
+pnpm fonts:mirror --family "Source Sans 3" --family "Computer Modern Bright" \
+  --locale en-US --locale zh-CN --locale ar-SA --out data/font-mirror-v1
+```
+
+Cela inclut les familles sélectionnées et les replis de ponctuation, symboles, emoji et langue demandée du moteur de rendu. Un sous-ensemble ne restreint pas le sélecteur de polices : choisir une autre famille, importer un CV existant,
+ou ajouter un autre système d'écriture peut nécessiter des fichiers supplémentaires. Utilisez `--all` pour le catalogue complet. Incluez toutes les
+familles utilisées par vos CV et lettres, et répétez la préparation après les changements de catalogue lors d'une mise à niveau.
+
+Si l'avis de licence d'origine d'une police ne peut pas être localisé, la préparation s'arrête. Obtenez l'avis de cette police depuis son
+projet amont et mettez-le dans un répertoire sous `<family>.txt`, puis passez `--licenses <directory>`. Aucune licence n'est
+déduite ou substituée. Un répertoire de préparation échoué est incomplet ; utilisez un nouveau répertoire pour la prochaine tentative.
+
+L'hôte et le chemin source forment le chemin du miroir, par exemple :
+
+```text
+font-mirror-v1/
+├── fonts.gstatic.com/s/roboto/v51/…ttf
+├── cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+├── licenses/
+└── manifest.json
+```
+
+Gardez les noms de fichiers et la casse des répertoires inchangés. Servez les octets directement, sans authentification ni redirections.
+
+## Configurer l'instance
+
+```dotenv
+FONT_MIRROR_URL=https://fonts.example.com/resume
+```
+
+Cette adresse doit être accessible depuis **à la fois** les navigateurs/appareils et le serveur de l'application. Un nom de service Docker comme
+`http://fonts` n'est pas accessible depuis le navigateur d'un visiteur. Utilisez HTTPS quand l'application utilise HTTPS, et servez le
+miroir avec CORS permettant les lectures de polices depuis l'application, les domaines de CV publics/personnalisés et les aperçus en bac à sable.
+Puisque les polices sont des ressources publiques, `Access-Control-Allow-Origin: *` convient quand aucun identifiant n'est requis.
+Le réglage accepte une URL HTTP(S) absolue avec un chemin facultatif, sans identifiants, requête ou fragment.
+
+Pour Docker, ajoutez la variable à l'environnement de l'application et redémarrez/recréez le conteneur de l'application. Aucune recompilation du frontend
+n'est nécessaire. Comme exemple de développement local, exposez un conteneur nginx statique sur le port 8080 avec le dossier préparé
+monté en lecture seule à `/usr/share/nginx/html`. Utilisez une configuration comme :
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    location / {
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+}
+```
+
+Définissez `FONT_MIRROR_URL` sur l'adresse accessible de l'extérieur de ce serveur, par exemple
+`http://192.168.1.20:8080` sur un réseau de développement HTTP local de confiance. Pour la production, servez le même répertoire
+via votre hôte statique HTTPS. Sur Vercel, définissez la variable d'environnement du backend et redéployez ; le miroir reste
+sur l'hôte statique externe.
+
+`FONT_MIRROR_URL` a priorité sur l'ancien `WEB_FONT_BASE_URL`. Retirez-le et redémarrez pour revenir au
+comportement de police précédent. La configuration atteint les clients actuels via le point de terminaison public des drapeaux ; il ne contient aucun
+identifiant. Rechargez les clients web après l'avoir changé. L'application native montre les PDF que le serveur rend, donc le
+réglage du serveur couvre ses aperçus et exports. Les versions mobiles précédemment installées ne comprennent pas ce
+réglage et doivent être mises à jour.
+
+Quand vous remplacez les octets de police, publiez un chemin de miroir versionné (par exemple `/resume/v2`) et mettez à jour le réglage.
+Les caches de polices sont indexés par l'URL résolue ; écraser un fichier à la même URL n'invalide pas les clients en cours d'exécution.
+Gardez l'ancien chemin de miroir disponible pendant le déploiement pour les clients utilisant encore l'ancienne configuration.
+
+## Vérifier la livraison
+
+Commencez avec des caches de polices/navigateur effacés. Bloquez les requêtes vers `fonts.gstatic.com`, `fonts.gstatic.cn` et
+`cdn.jsdelivr.net`, puis ouvrez le sélecteur de polices, modifiez un CV, exportez son PDF et visitez sa page publique. Vérifiez les
+requêtes **tentées**, y compris les échecs ; seul votre miroir configuré devrait recevoir des requêtes de polices. Incluez
+gras, italiques, les langues du CV, flèches et symboles. Testez aussi une lettre et un client mobile.
+
+Retirez temporairement un fichier miroir requis : la génération PDF devrait signaler une erreur de police, sans nouvel essai vers un
+hôte de polices d'origine. Remettez le fichier et réessayez. Les récupérations de polices du miroir refusent les redirections ; la CSP de polices du HTML public
+restreint les chargements de polices aux origines de l'application et du miroir. Les images et les services IA facultatifs ont leur propre
+comportement réseau : ce réglage contrôle les polices du catalogue, pas chaque ressource externe sur un CV.
+
+## Ancien miroir serveur Computer Modern
+
+Définissez `WEB_FONT_BASE_URL` quand vous voulez que le serveur Node.js récupère les fichiers de police Computer Modern depuis un
+miroir que vous contrôlez. Il vous faut une instance Agent4Jobs Resume en cours d'exécution et un serveur HTTP(S) qui peut servir des fichiers statiques.
+
+<Warning>
+  Ce réglage ne rend pas le chargement des polices hors ligne ou sans Google. Il ne couvre que cinq familles Computer Modern dans les
+  PDF générés par le serveur. Les autres familles du catalogue, y compris les polices de repli Noto, gardent leurs URL Google. Le rendu PDF dans le navigateur
+  et les aperçus du sélecteur de polices gardent toutes leurs URL d'origine, même pour les polices Computer Modern.
+</Warning>
+
+### 1. Préparer le miroir
+
+Copiez le répertoire `font/` depuis la source `bitmaks/cm-web-fonts` utilisée par le
+`packages/fonts/src/webfontlist.json` de votre version vers votre serveur de fichiers statiques. Gardez les noms de répertoires, noms de fichiers et casse :
+
+```text
+cm/
+└── font/
+    ├── Bright/
+    ├── Concrete/
+    ├── Sans/
+    ├── Serif/
+    └── Typewriter/
+```
+
+Ces répertoires fournissent Computer Modern Bright, Concrete, Sans, Serif et Typewriter. Miroitez chaque fichier de
+graisse et italique référencé, pas seulement la police d'aperçu. L'application ne regroupe pas ces fichiers et ne remplit pas votre miroir.
+Gardez les avis de licence amont avec votre miroir.
+
+Par exemple, avec une URL de base de `https://fonts.example.com/cm`, cette URL d'origine :
+
+```text
+https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Bright/cmunbmr.woff
+```
+
+devient :
+
+```text
+https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Utilisez une URL HTTP(S) absolue sans chaîne de requête ni fragment. Les espaces environnants et les barres obliques finales sont retirés. N'incluez pas
+le segment `font/` dans l'URL de base : le résolveur l'ajoute. Utilisez une adresse accessible depuis le serveur de l'application ; dans
+Docker, `localhost` renvoie au conteneur de l'application lui-même. Le miroir doit servir les octets de police sans page de connexion.
+
+### 2. Configurer le déploiement
+
+```dotenv
+WEB_FONT_BASE_URL="https://fonts.example.com/cm"
+```
+
+| Déploiement      | Où le définir                                                              | Appliquer le changement                                                                      |
+| --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Docker Compose  | Le fichier `.env` de l'application, chargé via `env_file`.                            | Exécutez `docker compose up -d` pour recréer le conteneur de l'application. Aucune recompilation d'image n'est nécessaire. |
+| Kubernetes      | Le Secret ou ConfigMap d'environnement de l'application.                                   | Redémarrez le déploiement de l'application afin que les nouveaux pods le lisent.                                   |
+| Checkout source | `.env` racine pour le serveur de production, ou `.env.local` pour `pnpm dev`.       | Redémarrez le serveur ou la commande de développement.                                            |
+| Vercel          | Les variables d'environnement du projet pour l'environnement de déploiement prévu. | Redéployez le backend.                                                                 |
+
+Le serveur valide l'URL au démarrage. Une valeur non définie ou vide préserve les URL d'origine. Retirez la variable
+et redémarrez ou redéployez pour revenir au CDN par défaut.
+
+Définissez cette valeur avant de démarrer le serveur. L'entrée PDF du serveur la fournit au chargeur de polices ; le catalogue de polices partagé
+ne lit pas les variables d'environnement. Ce réglage n'est pas exposé à l'application navigateur Vite ; recompiler l'application
+web n'active pas le miroir dans le navigateur.
+Le déploiement Cloudflare Workers n'est pas couvert par cette configuration de serveur Node.js.
+
+### 3. Vérifier la livraison
+
+Depuis le réseau du serveur de l'application, demandez un fichier miroir :
+
+```bash
+curl --fail --output /dev/null https://fonts.example.com/cm/font/Bright/cmunbmr.woff
+```
+
+Puis générez un PDF via le serveur pour un CV utilisant Computer Modern Bright. Vérifiez les journaux d'accès du miroir
+pour les requêtes vers `font/Bright/`. Répétez avec toute autre famille Computer Modern que vous utilisez. Un fichier de graisse ou italique manquant
+peut faire échouer le rendu PDF ; le miroir n'est pas réessayé contre le CDN d'origine.
+
+Les récupérations de polices serveur à serveur ne nécessitent pas d'en-têtes CORS. Si une autre application navigateur utilise aussi votre miroir,
+configurez cet hôte pour permettre son origine et servir le type de contenu de police approprié. Les en-têtes CORS seuls n'activent pas
+ce réglage dans l'application navigateur d'Agent4Jobs Resume.
+
+Des requêtes Google externes peuvent encore se produire pour les polices de repli de ponctuation, symboles, emoji ou langue, même quand les polices de titre et de corps choisies sont Computer Modern. Les requêtes réseau du navigateur vers les hôtes de polices d'origine sont
+aussi attendues avec l'implémentation actuelle.
+
+## Pages associées
+
+- [Variables d'environnement](/fr/self-hosting/environment-variables#font-mirror) : la valeur par défaut du réglage et les contraintes d'URL.
+- [Auto-hébergement avec Docker](/fr/self-hosting/docker) : configurez le conteneur de l'application.
+- [Personnaliser la typographie](/fr/guides/customizing-typography) : choisissez les polices de titre et de corps.
+
+## Test de fumée du checkout source
+
+Avec l'exemple de sous-ensemble multilingue préparé et servi, exécutez le test navigateur dédié contre la base de données locale jetable. Il vérifie les drapeaux d'exécution réels, le téléchargement PDF dans le navigateur, l'export PDF serveur et le HTML public tout en
+bloquant les requêtes du navigateur vers les hôtes de polices d'origine. Il nécessite Chromium, `pdftotext` de Poppler et PostgreSQL local, comme décrit dans [Configuration de développement](/fr/contributing/development) :
+
+```sh
+FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts
+```
+
+Ce test d'opérateur est ignoré quand `FONT_MIRROR_URL` n'est pas défini. Les tests unitaires couvrent la résolution par défaut et miroir,
+le transfert worker/fil principal, le basculement serveur natif, la configuration hors ligne, les polices manquantes et les redirections refusées.

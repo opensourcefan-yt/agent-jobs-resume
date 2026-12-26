@@ -1,0 +1,256 @@
+---
+title: "Authentification unique (SSO)"
+description: "Laissez les gens se connecter à votre Agent4Jobs Resume auto-hébergé via Authentik, Authelia, Keycloak, ou tout fournisseur d'identité OpenID Connect ou OAuth 2.0."
+---
+
+Ce guide connecte un Agent4Jobs Resume auto-hébergé à votre propre fournisseur d'identité, afin que les gens se connectent avec leur compte d'entreprise ou homelab. Il fonctionne avec tout fournisseur OpenID Connect (OIDC), et avec les fournisseurs OAuth 2.0 simples qui exposent un point de terminaison d'informations utilisateur. Vous le configurez avec des variables d'environnement et un redémarrage ; il n'y a rien à configurer dans l'application.
+
+<Info>C'est pour les installations auto-hébergées. Sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app), utilisez les options de connexion intégrées.</Info>
+
+## Avant de commencer
+
+Il vous faut :
+
+- Un accès administrateur à votre fournisseur d'identité, afin de pouvoir enregistrer une application (client).
+- L'adresse publique de votre installation, définie comme `APP_URL`, par exemple `https://resume.example.com`. Chaque URL de rappel est construite à partir d'elle.
+- Un fournisseur qui renvoie une adresse e-mail pour chaque utilisateur. Agent4Jobs Resume identifie les comptes par e-mail et refuse les connexions sans.
+
+## Enregistrer Agent4Jobs Resume auprès de votre fournisseur
+
+Créez un client OAuth 2.0 / OIDC confidentiel dans votre fournisseur avec ces réglages :
+
+| Réglage                     | Valeur                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| URI de redirection (URL de rappel) | `{APP_URL}/api/auth/callback/custom`, for example `https://resume.example.com/api/auth/callback/custom` |
+| Type d'octroi                  | Code d'autorisation                                                                                      |
+| Portées                      | `openid profile email`                                                                                  |
+
+Copiez l'ID client et le secret client. Le rappel doit correspondre exactement, y compris `https`, le port et l'absence de barre oblique finale.
+
+<Warning>
+  Vous mettez à niveau depuis une version avant v5.2.8 ? Le chemin de rappel a changé de `/api/auth/oauth2/callback/custom` à
+  `/api/auth/callback/custom`. Mettez à jour l'URI de redirection dans votre fournisseur, ou la connexion échoue après la mise à niveau.
+</Warning>
+
+## Configurer les variables d'environnement
+
+Définissez les identifiants client et une façon de trouver les points de terminaison du fournisseur, puis redémarrez Agent4Jobs Resume.
+
+<Tabs>
+  <Tab title="Découverte OIDC (recommandé)">
+    La plupart des fournisseurs modernes publient un document de découverte. Pointez Agent4Jobs Resume vers lui et il y lit les points de terminaison d'autorisation, de jeton et d'informations utilisateur.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://sso.example.com/.well-known/openid-configuration"
+    ```
+
+  </Tab>
+  <Tab title="Points de terminaison manuels">
+    Pour les fournisseurs sans découverte, définissez les trois URL de point de terminaison.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Company SSO"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_AUTHORIZATION_URL="https://sso.example.com/oauth/authorize"
+    OAUTH_TOKEN_URL="https://sso.example.com/oauth/token"
+    OAUTH_USER_INFO_URL="https://sso.example.com/oauth/userinfo"
+    ```
+
+  </Tab>
+</Tabs>
+
+| Variable                                                            | Requis               | Description                                                              |
+| ------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------ |
+| `OAUTH_CLIENT_ID`                                                   | Oui                    | ID client de votre fournisseur.                                            |
+| `OAUTH_CLIENT_SECRET`                                               | Oui                    | Secret client de votre fournisseur.                                        |
+| `OAUTH_DISCOVERY_URL`                                               | Une des deux méthodes | L'URL `/.well-known/openid-configuration` du fournisseur.                  |
+| `OAUTH_AUTHORIZATION_URL`, `OAUTH_TOKEN_URL`, `OAUTH_USER_INFO_URL` | Une des deux méthodes | Les trois, quand le fournisseur n'a pas de document de découverte.                  |
+| `OAUTH_PROVIDER_NAME`                                               | Non                     | Étiquette sur le bouton de connexion et dans **Paramètres**. Par défaut `Custom OAuth`. |
+| `OAUTH_SCOPES`                                                      | Non                     | Portées séparées par des espaces. Par défaut `openid profile email`.                  |
+
+Toutes les URL doivent utiliser `http` ou `https`. Sur Docker, redémarrez le conteneur après avoir changé `.env` ; sur Vercel, ajoutez les variables au projet et redéployez.
+
+<Note>
+  Le bouton de connexion n'apparaît que quand `OAUTH_CLIENT_ID` et `OAUTH_CLIENT_SECRET` sont définis avec
+  `OAUTH_DISCOVERY_URL` ou les trois URL de point de terminaison manuelles. S'il est manquant, vérifiez cette configuration et redémarrez le
+  serveur.
+</Note>
+
+## Vérifier que ça fonctionne
+
+1. Ouvrez la page de connexion de votre installation. Sous **ou continuez avec**, un bouton avec une icône de clé montre votre `OAUTH_PROVIDER_NAME`.
+2. Sélectionnez-le, connectez-vous chez votre fournisseur et approuvez l'accès. Vous arrivez sur **Aujourd'hui**.
+3. Dans **Paramètres → Compte**, la section **Connexion et sécurité** répertorie votre fournisseur comme **Connecté**.
+
+Les gens qui ont déjà un compte peuvent ajouter ou retirer SSO depuis le même endroit avec **Connecter** et **Déconnecter**. Voir [Lier des comptes sociaux](/fr/guides/linking-social-accounts).
+
+## Comment les profils sont mappés
+
+Quand quelqu'un se connecte pour la première fois, Agent4Jobs Resume crée son compte à partir du profil du fournisseur :
+
+| Champ Agent4Jobs Resume | Pris de, dans l'ordre                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| E-mail (requis)      | `email`                                                                                       |
+| Nom                  | `name`, puis `preferred_username`, puis la partie de l'e-mail avant `@`                      |
+| Nom d'utilisateur              | `preferred_username`, puis la partie de l'e-mail avant `@`. Un nombre est ajouté s'il est pris. |
+| Photo               | `image`, puis `picture`, puis `avatar_url`                                                    |
+
+Si l'e-mail appartient déjà à un compte, la connexion est liée à ce compte, qui garde son nom et nom d'utilisateur. Cela ne fonctionne que quand l'adresse e-mail de ce compte est vérifiée dans Agent4Jobs Resume, protégeant un compte existant d'une correspondance e-mail non vérifiée. Si ce n'est pas le cas (courant sur les installations sans SMTP, où les e-mails de vérification n'arrivent jamais), la connexion s'arrête avec une erreur « account not linked ». Vérifiez l'e-mail du compte existant avant de réessayer SSO, ou connectez-vous à ce compte et connectez le fournisseur dans **Paramètres → Compte**.
+
+## Faire de SSO la seule façon d'entrer
+
+Deux drapeaux de fonctionnalité transforment Agent4Jobs Resume en installation SSO uniquement :
+
+| Variable                       | Effet                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `FLAG_DISABLE_EMAIL_AUTH=true` | Masque la connexion et l'inscription par e-mail et mot de passe.                                         |
+| `FLAG_DISABLE_SIGNUPS=true`    | Bloque les nouveaux comptes par chaque méthode, y compris SSO. Les utilisateurs existants peuvent toujours se connecter. |
+
+Ne définissez que `FLAG_DISABLE_EMAIL_AUTH` si les nouvelles personnes doivent toujours obtenir un compte à leur première connexion SSO.
+
+## Exemples de fournisseurs
+
+Remplacez les noms d'hôte par les vôtres. L'URI de redirection est toujours `{APP_URL}/api/auth/callback/custom`.
+
+<AccordionGroup>
+  <Accordion title="Authentik">
+    1. Dans l'interface d'administration, ouvrez **Applications → Providers** et créez un **OAuth2/OpenID Provider**. Définissez **Client type** sur **Confidential** et ajoutez l'URI de redirection.
+    2. Ouvrez **Applications → Applications**, créez une application avec le slug `reactive-resume` et sélectionnez le fournisseur.
+    3. Copiez l'ID client et le secret du fournisseur.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authentik"
+    OAUTH_CLIENT_ID="your-client-id"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/application/o/reactive-resume/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Authelia">
+    Ajoutez un client au `configuration.yml` d'Authelia. Stockez-y un secret haché, généré avec `authelia crypto hash generate pbkdf2 --variant sha512`.
+
+    ```yaml
+    identity_providers:
+      oidc:
+        clients:
+          - client_id: reactive-resume
+            client_name: Agent4Jobs Resume
+            client_secret: "the-hashed-secret"
+            public: false
+            authorization_policy: two_factor
+            redirect_uris:
+              - https://resume.example.com/api/auth/callback/custom
+            scopes:
+              - openid
+              - profile
+              - email
+            token_endpoint_auth_method: client_secret_post
+    ```
+
+    Donnez à Agent4Jobs Resume le secret **en texte clair**, pas le hachage :
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Authelia"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="the-plain-text-secret"
+    OAUTH_DISCOVERY_URL="https://auth.example.com/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+
+  <Accordion title="Keycloak">
+    1. Dans votre realm, ouvrez **Clients → Create client** et définissez **Client ID** sur `reactive-resume`.
+    2. Activez **Client authentication** et gardez **Standard flow** activé.
+    3. Ajoutez l'URI de redirection sous **Valid redirect URIs**.
+    4. Copiez le secret de l'onglet **Credentials**.
+
+    ```bash .env
+    OAUTH_PROVIDER_NAME="Keycloak"
+    OAUTH_CLIENT_ID="reactive-resume"
+    OAUTH_CLIENT_SECRET="your-client-secret"
+    OAUTH_DISCOVERY_URL="https://keycloak.example.com/realms/myrealm/.well-known/openid-configuration"
+    ```
+
+  </Accordion>
+</AccordionGroup>
+
+## Fournisseurs intégrés
+
+La connexion Google, GitHub et LinkedIn s'active chacune quand leurs deux variables sont définies, et peut fonctionner à côté de votre propre fournisseur :
+
+| Fournisseur | Variables                                      | URL de rappel                           |
+| -------- | ---------------------------------------------- | -------------------------------------- |
+| Google   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | `{APP_URL}/api/auth/callback/google`   |
+| GitHub   | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`     | `{APP_URL}/api/auth/callback/github`   |
+| LinkedIn | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | `{APP_URL}/api/auth/callback/linkedin` |
+
+## Mettre à niveau une installation qui utilise la découverte OIDC {#upgrading-an-install-that-uses-oidc-discovery}
+
+Depuis v5.2.8, les comptes liés sont identifiés par l'émetteur que votre fournisseur annonce. La migration de base de données qui a introduit cela ne peut pas connaître votre émetteur, elle a donc rempli les comptes SSO existants avec le espace réservé `local:oauth:custom`. Si vous avez utilisé `OAUTH_DISCOVERY_URL` avant v5.2.8, exécutez ceci une fois après la mise à niveau, avec la valeur `issuer` de votre document de découverte :
+
+```sql
+UPDATE account SET issuer = 'https://auth.example.com/realms/main' WHERE provider_id = 'custom';
+```
+
+Sans cela, les utilisateurs existants qui se connectent via votre fournisseur ne correspondent plus à leur compte. Aucune donnée n'est perdue. Les installations qui utilisent les trois URL manuelles ont déjà la bonne valeur et n'ont besoin de rien.
+
+## URL et proxys inverses
+
+- Définissez `APP_URL` sur l'adresse publique exacte que les gens utilisent, avec `https` en production. Les URL de rappel, cookies sécurisés et origines de confiance viennent tous d'elle.
+- Seule l'origine `APP_URL` (plus `localhost` et `127.0.0.1` sur le port 3000) est de confiance. Les autres domaines pointant vers la même installation ne le sont pas.
+- Derrière un proxy inverse, transmettez les en-têtes `Host` et `X-Forwarded-Proto` inchangés.
+
+## Dépannage
+
+<AccordionGroup>
+  <Accordion title="Le fournisseur n'a pas renvoyé d'adresse e-mail">
+    La connexion échoue, et le serveur journalise « OAuth Provider provider did not return an email address ». Incluez la
+    portée `email`, assurez-vous que votre fournisseur libère la revendication e-mail, et vérifiez que l'utilisateur a une adresse e-mail dans le
+    fournisseur.
+  </Accordion>
+  <Accordion title="Discordance d'URI de redirection">
+    Le rappel enregistré dans votre fournisseur doit égaler `{APP_URL}/api/auth/callback/custom` exactement. Cherchez une
+    barre oblique finale, `http` au lieu de `https`, un port différent ou un nom d'hôte différent.
+  </Accordion>
+  <Accordion title="La connexion réussit chez le fournisseur mais vous arrivez sur une page d'erreur ou n'êtes pas connecté">
+    Les rappels échoués ouvrent la page `/auth/error` de l'application. La cause la plus courante est un `APP_URL` qui ne correspond pas à l'adresse
+    publique réelle, par exemple `http://` derrière un proxy TLS. Définissez `APP_URL` sur l'adresse `https` canonique et
+    redémarrez.
+  </Accordion>
+  <Accordion title="Le bouton SSO n'apparaît pas">
+    À la fois `OAUTH_CLIENT_ID` et `OAUTH_CLIENT_SECRET` doivent être définis et non vides. Redémarrez après les avoir changés.
+  </Accordion>
+  <Accordion title='La connexion échoue avec "account not linked"'>
+    Un compte avec le même e-mail existe déjà, et son adresse e-mail n'est pas vérifiée dans Agent4Jobs Resume. La personne
+    peut vérifier son e-mail (cela nécessite SMTP) et réessayer. Les comptes créés via SSO sont toujours traités comme vérifiés.
+  </Accordion>
+  <Accordion title="Les utilisateurs existants obtiennent un nouveau compte vide ou ne peuvent pas se connecter après une mise à niveau">
+    Si vous utilisez `OAUTH_DISCOVERY_URL` et avez mis à niveau depuis avant v5.2.8, exécutez la mise à jour d'émetteur dans [Mettre à niveau une installation
+    qui utilise la découverte OIDC](#upgrading-an-install-that-uses-oidc-discovery).
+  </Accordion>
+  <Accordion title="L'URI de redirection d'un client MCP ou API est rejetée">
+    C'est une fonctionnalité différente : Agent4Jobs Resume est alors le serveur OAuth, pour les outils qui s'y connectent. L'enregistrement dynamique de client
+    accepte la propre origine de votre application, les rappels de bouclage locaux, les rappels publics `https://` et les schémas d'application de bureau
+    comme `cursor://anysphere.cursor-mcp/oauth/callback`. Les installations privées de confiance qui ont besoin d'autres
+    URI de redirection, comme des hôtes de réseau privé, peuvent définir `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`. Les schémas de script et de fichier
+    restent refusés même alors. Ne l'activez pas sur des installations publiques ou partagées.
+  </Accordion>
+</AccordionGroup>
+
+## Liste de contrôle de sécurité
+
+- Utilisez `https` à la fois pour Agent4Jobs Resume et votre fournisseur.
+- Gardez `OAUTH_CLIENT_SECRET`, `AUTH_SECRET` et `BETTER_AUTH_API_KEY` hors du contrôle de version. Faire tourner `AUTH_SECRET` déconnecte tout le monde.
+- Enregistrez l'URI de redirection exacte ; évitez les caractères génériques.
+- Ne demandez que les portées par défaut ; Agent4Jobs Resume n'a besoin de rien de plus.
+
+## Pages associées
+
+- [Variables d'environnement](/fr/self-hosting/environment-variables) : chaque variable que le serveur lit.
+- [Auto-hébergement avec Docker](/fr/self-hosting/docker) : où mettre ces variables dans une configuration de conteneur.
+- [Auto-hébergement sur Vercel](/fr/self-hosting/vercel) : ajouter des variables à un projet Vercel.

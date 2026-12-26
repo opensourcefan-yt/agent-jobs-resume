@@ -1,0 +1,364 @@
+---
+title: "Utiliser l'assistant"
+description: "Demandez à l'assistant IA d'améliorer votre CV ou votre lettre de motivation, puis relisez et acceptez ou rejetez ses modifications proposées. Rien ne change jusqu'à ce que vous acceptiez."
+---
+
+L'assistant est un panneau de chat IA à côté de votre document dans l'éditeur. Il lit le CV ou la lettre que vous avez ouvert, et l'offre d'emploi lorsque le document est lié à une candidature, puis propose des modifications à relire. Les suggestions uniquement textuelles peuvent être acceptées individuellement ; les modifications de champs, d'entrées ou de sections sont relues et acceptées comme un ensemble. Il ne modifie jamais votre document de lui-même. Sur le web, lorsque vous partez d'un CV de base, la première modification acceptée fait une copie et l'ouvre avec cette modification appliquée. L'original reste inchangé. Une copie d'emploi existante est déjà distincte et est modifiée sur place, tout comme les lettres de motivation.
+
+**Préparer des brouillons** dans Postuler génère une revue combinée des propositions d'adaptation en attente, d'un brouillon de lettre et de réponses pour des questions de formulaire collées après une divulgation de contexte. Chaque section nécessite une approbation ; les gardes de version existantes et la récupération de brouillon limitée au compte s'appliquent. Voir [Préparer la candidature ensemble](/fr/guides/writing-application-answers#prepare-the-application-together). Rien n'est envoyé à un employeur.
+
+## Avant de commencer
+
+Connectez un fournisseur d'IA avec votre propre clé API. Voir [Connecter un fournisseur d'IA](/fr/guides/using-ai). Si vous ouvrez l'assistant avant d'en connecter un, il propose d'en connecter un sur place.
+
+## Ouvrir l'assistant
+
+Dans l'éditeur, sélectionnez **Assistant** (le bouton étincelle) dans la barre de l'éditeur, à côté du bouton horloge, ou appuyez sur <kbd>⌘</kbd> <kbd>J</kbd> sur un Mac. Appuyez à nouveau, ou sélectionnez **Fermer l'assistant** (×) dans le panneau, pour le fermer. Sous Windows et Linux, <kbd>Ctrl</kbd> <kbd>J</kbd> reste le raccourci Téléchargements du navigateur pendant que l'assistant est fermé, ouvrez-le donc avec le bouton ; <kbd>Ctrl</kbd> <kbd>J</kbd> le ferme ensuite.
+
+<Frame caption="Relisez une modification en attente sur un exemple invité fictif">
+  <img
+    src="/images/guides/career/chat-assistant.png"
+    alt="Assistant remplaçant le panneau de l'éditeur, avec une modification de résumé en attente sur l'exemple invité fictif David Kowalski"
+  />
+</Frame>
+
+L'assistant prend la place du panneau actuel, en gardant la page visible. Le fermer revient au panneau que vous utilisiez. Sur les téléphones, il remplit l'écran.
+
+Vous pouvez aussi l'atteindre depuis ailleurs :
+
+- Dans la barre de commandes (<kbd>⌘</kbd> <kbd>K</kbd>), tapez une question et choisissez **Demander à l'assistant**. En dehors de l'éditeur, choisissez d'abord le document. La question apparaît dans son compositeur ; relisez-la et appuyez sur envoyer lorsque vous êtes prêt. Voir [Utiliser la barre de commandes](/fr/guides/using-the-command-bar).
+
+Si aucun fournisseur testé n'est activé, la barre de commandes nomme cette exigence et ouvre la configuration du fournisseur sur place. Fermer ou
+terminer la configuration conserve votre question ; choisissez Demander à nouveau pour continuer. La recherche native utilise le même flux de configuration avant ouverture
+et laisse la question non envoyée dans le document nommé.
+
+Pour le coaching de recherche d'emploi et d'entretien, ouvrez **Carrière → Coach**, ou ouvrez une candidature et sélectionnez **Demander au coach**. Ce coach travaille avec vos Connaissances et le contexte de candidature. Ce guide couvre la modification des CV et des lettres ; [Espaces de travail Carrière et Candidature](/fr/guides/career-overview) couvre le coach de carrière.
+
+Les deux chats commencent par **Sur quoi devrions-nous travailler ?** et une liste de suggestions. Le menu de connexion nomme la connexion
+et le modèle utilisés. Avant d'envoyer, vérifiez les puces de contexte dans la zone de message pour voir quels documents, détails de candidature
+ou Connaissances vous avez choisi de partager.
+Le bouton clavier dans la zone de message ouvre l'[aide des raccourcis](/fr/guides/keyboard-shortcuts).
+
+Faites défiler vers le haut pour lire les messages antérieurs. **Dernier** revient au message le plus récent et reprend le suivi du nouveau texte. Il se masque lorsque vous atteignez le bas, y compris un petit écart pendant que le défilement se stabilise, et reste hors de l'ordre de tabulation du clavier pendant qu'il est masqué.
+
+## Demander une modification
+
+<Steps>
+  <Step title="Choisir une suggestion ou écrire la vôtre">
+    Une nouvelle conversation commence avec quelques suggestions, telles que **Trouver les puces faibles**, **Resserrer à une page** et **Rédiger un résumé** pour un CV, ou **Rendre l'ouverture plus forte** et **La raccourcir** pour une lettre. Lorsque le document est lié à une candidature, **Adapter à l'offre …** apparaît en premier.
+
+    Ou tapez dans la zone (**Demandez, ou décrivez une modification…**) et appuyez sur <kbd>Entrée</kbd>. Utilisez <kbd>Shift</kbd> <kbd>Entrée</kbd> pour une nouvelle ligne.
+
+  </Step>
+  <Step title="Le laisser lire et répondre">
+    L'assistant lit votre document, puis répond en une phrase ou deux et montre ses suggestions comme un ensemble de modifications proposées. Vous pouvez continuer à modifier votre document pendant qu'il travaille.
+  </Step>
+</Steps>
+
+Les demandes précises fonctionnent le mieux : « Réécris mon résumé pour un rôle frontend senior », « Fais commencer les puces de mon dernier emploi par les résultats », ou « Raccourcis cette lettre à moins de 250 mots ». Lorsque vous posez seulement une question, comme « Quelle puce est la plus faible ? », l'assistant répond sans proposer de modifications.
+
+Pour les CV, vous pouvez aussi demander d'ajouter des entrées ou des sections personnalisées, ou de modifier votre nom, votre titre, les titres de section et les champs de texte d'entrée. Par exemple, « Ajoute une section Brevets avec ce brevet » crée une section personnalisée avec des entrées structurées ; elle ne met pas un titre dans une description de projet. Les langues, certifications et compétences utilisent leurs propres entrées typées. Créez ou ouvrez des lettres de motivation via **Documents** ; elles ne peuvent pas être ajoutées comme sections de CV. Le résumé, les sections et les entrées masqués sont exclus de la vue de document de l'assistant. Affichez-les d'abord dans Écrire si vous voulez travailler dessus.
+
+Les demandes impliquant des champs, des entrées ou des sections apparaissent comme un ensemble montrant les champs affectés. Relisez l'ensemble, puis acceptez-le ou rejetez-le ensemble. Si le texte ou la structure du CV change avant l'acceptation, demandez à nouveau un ensemble frais ; cela évite d'écraser vos modifications plus récentes. Les suggestions de CV uniquement textuelles et les suggestions de lettre de motivation fonctionnent toujours paragraphe par paragraphe.
+
+Les suggestions de champ identifient l'entrée et le rôle qu'elles modifient. Les suggestions d'entrée montrent les champs stockés, y compris les niveaux de maîtrise, les icônes et les couleurs, et chaque ensemble conserve les raisons de ses modifications. Une modification de texte ajoute ou réécrit un paragraphe ou une puce, fourni sur une ligne. Les enregistrements multilignes ambigus et les titres de section dans ce texte sont refusés ; demandez plutôt une nouvelle section. Le texte cité tel que `"## Langues"` reste du texte ordinaire.
+
+En dehors de la traduction, certains champs, y compris les dates existantes, les champs de site web, les listes de mots-clés et la langue de page, nécessitent toujours **Écrire** ou **Design**. Sélectionnez **Ouvrir Écrire** dans l'assistant : **Informations de base** contient le nom, le titre et les coordonnées ; chaque section contient ses entrées ; **Ajouter une section** ajoute une section manquante. Vous pouvez aussi importer un ancien CV depuis Documents pour remplir un CV vierge.
+
+Pour une autre langue, choisissez **Traduire en…** dans le menu du document ou l'assistant, choisissez une langue différente de la langue de page de la source, puis choisissez **Créer une copie de langue**. La langue source est exclue du sélecteur. Votre original reste inchangé. La copie privée utilise cette langue de page pour les titres générés, les mots de date et la direction du texte. Elle ouvre l'assistant avec une demande non envoyée : choisissez votre connexion, vérifiez ce qui sera envoyé, puis appuyez sur **Envoyer**. Créer la copie ne fait aucun appel IA.
+
+Les traductions du texte visible — y compris les titres explicites, les mots-clés, les rôles imbriqués, les champs personnalisés et les étiquettes de lien — reviennent comme un ensemble à relire avant d'accepter. La mise en forme, les destinations de lien, les adresses e-mail, les numéros de téléphone et les dates structurées restent intacts ; les noms propres et les faits devraient conserver leur signification. Le contenu masqué et les notes privées restent dans la copie, non traduits, et ne sont pas envoyés pour traduction. Les modifications des champs de nom et des chiffres sont signalées pour que vous les vérifiiez. Vérifiez les noms, les chiffres, la signification et la mise en page avant d'accepter ; une proposition n'est pas une garantie de qualité de traduction. Si le CV change, demandez un ensemble frais. Les traductions surdimensionnées ou incomplètes sont refusées plutôt que présentées silencieusement comme complètes.
+
+<Frame caption="Créez une copie de langue distincte avant de demander des traductions. CV fictif ; les traductions nécessitent une connexion IA choisie et Envoyer.">
+  <img
+    src="/images/guides/career/language-copy.png"
+    alt="Boîte de dialogue Traduire en avec l'allemand sélectionné et le bouton Créer une copie de langue."
+  />
+</Frame>
+
+## Relire les modifications proposées {#review-proposed-edits}
+
+Une suggestion uniquement textuelle montre où elle atterrit (par exemple, **Résumé · paragraphe 1**), le texte actuel barré, le nouveau texte surligné, et une courte raison. Ces modifications de texte sont aussi marquées sur la page, avec un badge **proposé** dans leur section.
+
+Une demande impliquant des champs, des entrées ou des sections apparaît comme une carte pour l'ensemble pris en charge entier. La carte liste les entrées et rôles affectés, les valeurs de champ actuelles, les valeurs proposées et les raisons. Les nouvelles entrées montrent leurs champs stockés, y compris les faits de date et les destinations de lien. Relisez cette carte avant d'accepter : la page prévisualise le CV proposé, mais les modifications structurelles n'ont pas les marquages ancien/nouveau individuels ni les badges de section utilisés pour les suggestions uniquement textuelles.
+
+<Frame caption="Un titre et une nouvelle certification, relus ensemble comme un ensemble structurel">
+  <img
+    src="/images/guides/using-the-assistant/structural-change-set.webp"
+    alt="Assistant de CV fictif montrant un ensemble en attente avec un changement de titre et une certification Premiers secours de la Croix-Rouge, ses faits de date et sa raison, suivi des contrôles Accepter et Rejeter pour l'ensemble entier"
+  />
+</Frame>
+
+<Frame caption="Relisez une modification en attente sur un exemple invité fictif">
+  <img
+    src="/images/guides/using-the-assistant/proposed-edit-on-page.webp"
+    alt="Assistant remplaçant le panneau de l'éditeur, avec une modification de résumé en attente sur l'exemple invité fictif David Kowalski"
+  />
+</Frame>
+
+<Frame caption="La carte de modification proposée lors de l'adaptation : la lecture par l'assistant des exigences de l'offre, avec deux lacunes laissées ouvertes, puis la modification, sa citation à vérifier, et les détails que rien de vérifié ne soutient">
+  <img
+    src="/images/guides/using-the-assistant/proposed-edit-card.webp"
+    alt="Carte intitulée 1 modification proposée. La lecture par l'assistant de 3 exigences de l'offre · 2 lacunes liste Programmation de gameplay dans Unity ou Unreal comme Une modification y répond, et Livré au moins un titre console et Réseau multijoueur en ligne comme Aucune preuve trouvée · laissé comme lacune. En dessous, Résumé · paragraphe 1 avec l'ancien résumé barré, le nouveau résumé surligné en vert, la raison, L'offre demande : Programmation de gameplay dans Unity ou Unreal, L'assistant cite 1 source · vérifiez qu'elle dit ceci avec une puce d'expérience, un avertissement listant Chiffre : 5+, Chiffre : 2 console et des mots absents du CV, et les boutons Accepter, Modifier et Rejeter"
+  />
+</Frame>
+
+- Sélectionnez **Accepter** pour appliquer une modification de texte ou un ensemble structurel entier, ou **Rejeter** pour l'écarter. Une modification rejetée montre **Rejetée · Annuler** ; **Annuler** la rend à nouveau indécise.
+- Avec plus d'une modification en attente, **Tout rejeter** les écarte ensemble.
+- Une modification décidée se replie en une ligne avec son numéro, où elle a atterri et ce qui s'est passé. Sélectionnez **Afficher** pour la rouvrir.
+- Pour les suggestions uniquement textuelles avec plus d'une modification en attente, **Tout accepter** applique les modifications qu'il peut encore placer. La notification compte ces modifications et vous dit combien n'ont pas pu être placées. Un ensemble structurel a un contrôle Accepter pour toutes ses modifications.
+- Avec une modification ciblée, appuyez sur <kbd>A</kbd> pour accepter, <kbd>R</kbd> pour rejeter, et <kbd>↑</kbd> <kbd>↓</kbd> pour vous déplacer entre les modifications.
+
+Un petit changement de formulation ne marque que les mots qu'il modifie : mots retirés barrés, mots ajoutés surlignés. Une réécriture montre l'ancien et le nouveau texte entiers.
+
+Après avoir annulé un rejet, vous pouvez sélectionner **Modifier**, changer le texte et sélectionner **Enregistrer la formulation**. La carte montre **Modifié par vous** une fois la formulation enregistrée relue. Votre document ne change que lorsque vous sélectionnez **Accepter** ; Annuler et Rétablir suivent ensuite cette formulation relue.
+
+<Frame caption="Formulation relue sur un CV fictif, rouverte après acceptation et rechargement.">
+  <img
+    src="/images/guides/using-the-assistant/restored-reviewed-wording.png"
+    alt="Une modification de Résumé ouverte avec le paragraphe d'origine barré, Audité le flux de paiement fictif avec des utilisateurs au clavier surligné, et Modifié par vous en dessous"
+  />
+</Frame>
+
+Chaque ensemble est intitulé par ce que les modifications font ensemble, comme l'assistant l'a intitulé, et combien il y en a : par exemple **Adapter à l'offre Lumen · 3 modifications proposées**. Une modification qui ajoute un passage après un existant montre **Ajoute après :** et ce passage, puis le nouveau texte, une ligne par nouvelle puce. Une modification dont le nouveau texte dit quelque chose que votre document ne dit pas, aussi petit soit-il, montre **Nouveau détail : vérifiez qu'il est vrai**. **Tout accepter** les laisse de côté (le bouton indique **Accepter les autres**), afin que vous acceptiez chacune vous-même après vérification.
+
+Avant d'accepter des modifications de CV, **Ajustement de page** compare le nombre de pages imprimées avant et après les modifications éligibles à **Tout accepter** (ou **Accepter les autres**). **Changement de débordement estimé** montre le changement signé en lignes de débordement : un nombre positif ajoute du débordement, un nombre négatif le réduit. La mesure utilise des copies privées avec le design actuel et n'enregistre pas les modifications. Les modifications ouvertes pour réécriture et les nouveaux détails nécessitant une confirmation individuelle sont laissés de côté. Si la mesure échoue, vérifiez l'aperçu de page avant d'accepter.
+
+<Frame caption="Mesure d'ajustement de page avant acceptation : cet ensemble fictif d'une modification reste à cinq pages imprimées, sans changement du débordement estimé.">
+  <img
+    src="/images/guides/using-the-assistant/proposal-page-fit.png"
+    alt="En-tête de proposition indiquant Resserrer le premier passage, 1 modification proposée, Ajustement de page : 5 à 5 pages imprimées, Changement de débordement estimé : 0 lignes"
+  />
+</Frame>
+
+Lorsque vous affinez une demande (« Ne dis pas l'année dernière, c'était 2025 »), la nouvelle suggestion remplace l'antérieure pour le même passage si vous n'en aviez pas décidé. L'ancienne carte montre **Remplacée par une suggestion plus récente**, afin que vous n'ayez pas à la rejeter vous-même.
+
+Après que vous demandez de **Resserrer à une page**, la demande indique à l'assistant de combien le CV dépasse, et sa réponse dit combien ses modifications économisent. La formulation seule ne peut souvent pas combler un écart qui vient de la mise en page. Une fois un ensemble appliqué et le CV dépassant toujours, la carte dit de combien et propose **Adapter à une page**, qui ajuste le design. Sur mobile, utilisez **Adapter à une page** sur l'onglet Page.
+
+Les modifications acceptées montrent **Appliquée** et le titre de l'ensemble change en, par exemple, **1 sur 1 appliquée**. Elles restent appliquées lorsque vous affinez vous-même la formulation. Si vous modifiez vous-même un passage avant de décider, sa modification montre **Périmée : le texte a changé depuis.** Un ensemble structurel en attente devient aussi périmé lorsque le contenu ou la mise en page du CV change. Demandez à nouveau pour obtenir une suggestion fraîche.
+
+<Frame caption="Tout accepter a placé deux modifications ; la réécriture concurrente n'a pas pu être placée">
+  <img
+    src="/images/guides/using-the-assistant/accept-all-results.png"
+    alt="Cartes de modification proposée réelles avec une formulation fictive de contrôle de publication : 2 sur 3 appliquées, deux badges Appliquée, un avis Périmée, et une notification rapportant 2 modifications appliquées et 1 modification qui n'a pas pu être placée, avec Annuler"
+  />
+</Frame>
+
+L'assistant ne réécrit que ce que votre document dit déjà. Lorsqu'une offre demande quelque chose que votre document ne mentionne pas, il vous demande d'abord au lieu de l'inventer.
+
+Sélectionnez **Modifier** pour changer le nouveau texte d'une modification de texte dans vos propres mots avant de décider, puis **Enregistrer la formulation**. Un ensemble structurel n'a pas de **Modifier** : acceptez-le et ajustez le résultat dans Écrire, ou rejetez-le et demandez à nouveau. Une fois enregistré et relu par l'application, la carte montre **Modifié par vous**, et **Accepter** applique votre formulation. Si l'enregistrement ou la relecture échoue, votre texte reste dans la zone avec **Réessayer**, qui reprend la formulation déjà enregistrée. Pendant que sa formulation est ouverte, en cours d'enregistrement ou non enregistrée, la modification ne peut être acceptée par aucune voie, y compris **Tout accepter** et la touche <kbd>A</kbd>, jusqu'à ce qu'elle soit enregistrée ou que vous annuliez. Une modification acceptée est enregistrée avec l'enregistrement du document lui-même, et uniquement lorsqu'elle a été appliquée dans la formulation actuelle de cette modification. Elle reste enregistrée lorsque d'autres modifications atterrissent au même endroit, lorsque vous l'affinez, et à travers Annuler et Rétablir. Il en va de même pour un ensemble structurel que vous affinez après l'avoir accepté. Si un autre onglet ou appareil a modifié la formulation d'abord, l'enregistrement est refusé et rien n'est écrit : l'éditeur montre un conflit de version, où vous pouvez garder votre brouillon comme copie et recharger. Annuler fonctionne de la même manière que pour toute modification acceptée.
+
+### Adapter à une offre {#tailoring-to-a-posting}
+
+L'adaptation modifie une copie de votre CV faite pour cet emploi, jamais le CV que vos autres candidatures utilisent. Si le CV ouvert n'est pas cette copie, l'assistant montre **Copier pour cet emploi** au-dessus de la zone de message et ne proposera pas de modifications qui utilisent l'offre jusqu'à ce que vous le copiiez, ou laissiez l'offre de côté. Les modifications qu'il a proposées avec une offre ne peuvent pas être acceptées sur un CV qui n'est pas la copie de cet emploi : copiez le CV pour l'emploi et demandez à nouveau là. Les modifications d'anciennes conversations qui peuvent avoir utilisé une offre s'affichent comme périmées et ne peuvent être appliquées nulle part ; demandez à nouveau sur le CV que vous voulez modifier.
+
+L'adaptation démarrée via MCP ou l'API publique utilise ce même flux de revue. Sa nouvelle copie commence inchangée, et sa conversation contient des propositions en attente ou des questions. Relisez-les ici sur le web ou le mobile avant d'accepter ; **Annuler** utilise l'historique normal de l'éditeur. Cette voie envoie le CV et l'offre sans notes privées, Connaissances ni accès web. Si la génération échoue ou est arrêtée, la copie inchangée reste dans Documents afin que vous puissiez continuer sa conversation. Les liens de documents de candidature envoyés restent intacts. Les champs de réponse d'origine `resumeId` et `name` identifient toujours la copie ; ils ne signifient pas que les modifications générées ont été acceptées.
+
+<Note>
+  Une ancienne version de l'application ne peut pas vérifier ces modifications. Un CV ou une lettre avec des modifications adaptées qu'elle ne peut pas accepter, ou avec une
+  formulation que vous avez modifiée, refuse les modifications d'une ancienne version de l'application, même celles tapées à la main : cette application montre un
+  conflit de version et garde son brouillon comme copie. Actualisez la page, ou mettez à jour l'application mobile, pour continuer à modifier ce
+  document. Les modifications qu'une ancienne version a gardées sur votre appareil hors ligne sont toujours traitées comme celles de cette version après votre mise à
+  jour : un tel document les refuse de la même manière. Sur mobile, **Cet ancien brouillon nécessite une revue** propose **Garder les deux**
+  pour les enregistrer comme document distinct, ou **Utiliser la version enregistrée** pour les rejeter et partir de la copie du serveur. **Garder
+  le mien** n'est pas disponible pour ce refus. Sur le web, **Relire la version enregistrée** mène aux choix de récupération existants.
+  Les documents sans de telles modifications fonctionnent comme avant.
+</Note>
+
+Lorsque vous adaptez, la carte peut aussi montrer :
+
+- **La lecture par l'assistant de n exigences de l'offre :** les exigences qu'il a trouvées dans l'offre (et celles que la candidature liste), marquées **Une modification y répond**, **Citée comme déjà montrée · vérifiez-la**, **Aucune preuve trouvée · laissé comme lacune** ou **Non évaluée**. Cochez une lacune pour marquer ce que vous voulez discuter ; décochez-la pour effacer votre choix. Cocher ne fournit pas de preuve, ne modifie pas son évaluation, et ne modifie pas votre CV. Les lacunes restent ouvertes, même lorsqu'aucune modification n'a pu être placée ; l'assistant ne les remplit pas avec une expérience que vous n'avez pas. Il peut manquer des exigences dans le texte d'une offre, lisez donc aussi l'offre.
+- **L'offre demande :** l'exigence à laquelle une modification répond.
+- **L'assistant cite n sources · vérifiez qu'elles disent ceci :** les passages, ou les faits de Connaissances, vers lesquels l'assistant a pointé. Une citation est le pointeur de l'assistant, pas une preuve ; lisez-la avant d'accepter. **Rien de cité pour cette modification** signifie qu'il n'a pointé vers rien.
+- **Rien de vérifié ne soutient ceci. Confirmez chacun avant d'accepter :** ce que le modèle a signalé, plus les chiffres et les années sauf si une déclaration dans l'entrée (ou le rôle) en cours de modification les dit tous avec les mêmes mots de sujet (mots plus longs, et noms courts tels qu'AWS), et les mots qui ne sont nulle part dans votre CV (les mots de grammaire courants tels que « qui », « que » et « avec » ne comptent pas). Une affirmation reformulée peut aussi être signalée. Ces vérifications trouvent des problèmes probables ; elles ne peuvent pas confirmer qu'une modification est vraie.
+
+Accepter modifie uniquement le document. Cela n'enregistre jamais rien dans Connaissances comme fait confirmé. Cette lecture vous aide à modifier ; elle est distincte de la liste de termes dans Contrôle, et ce n'est pas une prédiction de la façon dont un employeur ou un système de filtrage répondra.
+
+<Frame caption="Cochez une lacune d'offre pour la marquer pour discussion ; son évaluation reste Non évaluée. CV et emploi fictifs.">
+  <img
+    src="/images/guides/using-the-assistant/posting-gap-checklist.png"
+    alt="Assistant montrant une lacune Audits d'accessibilité non cochée, Non évaluée, et des modifications proposées avec des contrôles Accepter et Rejeter distincts"
+  />
+</Frame>
+
+### Utiliser Connaissances {#use-knowledge}
+
+Activez **Connaissances** dans la zone de message pour permettre à l'assistant de rechercher vos faits [Connaissances](/fr/guides/building-career-knowledge) activés et vos histoires enregistrées, et de citer les faits. C'est désactivé pour chaque nouvelle conversation. Lorsqu'il est activé, les faits et histoires que l'assistant recherche sont envoyés à votre fournisseur d'IA avec ce message. Une fois qu'une réponse recherche Connaissances, cette réponse et chaque réponse ultérieure de la conversation sont traitées comme l'utilisant, car elles peuvent le répéter. Elles ne sont pas renvoyées avec un message qui laisse Connaissances désactivé. Si vous corrigez, désactivez ou oubliez plus tard un fait, ces réponses sont masquées de la conversation et jamais renvoyées, et une réponse en attente de votre réponse doit recommencer.
+
+## Annuler une modification acceptée
+
+Accepter montre une notification avec le nombre de modifications appliquées et **Annuler**. Vous pouvez aussi appuyer sur <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) comme tout autre changement, ou utiliser l'Historique pour restaurer un document antérieur. Une modification que vous annulez explicitement redevient en attente lorsque son passage d'origine est disponible, afin que vous puissiez l'accepter plus tard. Cette décision est enregistrée avec le document, même si vous fermez l'assistant. Si une décision non enregistrée est récupérée après qu'un autre onglet ou appareil a enregistré une version plus récente, l'enregistrement se met en pause pour les contrôles de conflit habituels ; le texte correspondant seul ne choisit pas quelle décision garder. Voir [Annuler des modifications et historique des versions](/fr/guides/undoing-changes-and-version-history).
+
+Les modifications acceptées conservent les sources de demande IA enregistrées de la réponse avec votre CV ou lettre, y compris à travers l'enregistrement, la récupération et Annuler. Les autres modifications acceptées de la même réponse conservent leur source lorsque vous n'en annulez qu'une. Les modifications en attente ou rejetées n'en ajoutent aucune. Les changements ou la suppression de connexion ne réécrivent pas le fournisseur et le modèle d'origine ; accepter une modification enregistrée ne fait aucune nouvelle demande IA. Voir [Utilisation de l'IA](/fr/guides/using-ai#see-your-ai-usage).
+
+## Répondre à une question {#answer-a-question}
+
+Lorsque l'assistant a besoin d'un fait ou d'un choix de votre part, il montre une carte de question bleue avec quelques réponses. Sélectionnez-en une, ou tapez la vôtre sous **Ou dans vos propres mots…** et sélectionnez **Envoyer**. L'assistant continue ensuite avec votre réponse.
+
+Après avoir répondu, **Mémoriser** ouvre une revue de votre réponse pour Connaissances. Modifiez le fait et son type, choisissez s'il reste privé à la candidature sélectionnée, puis sélectionnez à nouveau **Mémoriser** pour enregistrer. **Annuler** n'enregistre rien. C'est une déclaration explicite que vous relisez, pas une preuve vérifiée ni une mémoire automatique ; cela n'envoie rien à l'IA et laisse votre CV inchangé.
+
+<Frame caption="Relisez votre propre réponse avant d'enregistrer un fait. Réponse fictive ; aucune écriture Connaissances jusqu'à Mémoriser.">
+  <img
+    src="/images/guides/using-the-assistant/answer-knowledge-review.png"
+    alt="Question d'accessibilité terminée avec la réponse d'origine et un formulaire de revue Connaissances modifiable, type de fait, Mémoriser et Annuler"
+  />
+</Frame>
+
+Les mêmes cartes de question apparaissent dans **Carrière → Coach** et **Demander au coach** dans un espace de travail de candidature, sur le web et le mobile. Seule la dernière réponse peut prendre une réponse. Les choix restent désactivés pendant qu'une réponse démarre ou se reconnecte ; **Arrêter** annule cette attente.
+
+Si une question ne s'est pas terminée ou n'a pas pu être posée, envoyez un nouveau message pour continuer. Si le fournisseur échoue après votre réponse, **Réessayer** conserve cette réponse et réessaie la réponse. Après avoir rouvert une conversation dont la réponse était déjà enregistrée, envoyez plutôt un nouveau message.
+
+<Frame caption="Répondez à une question de clarification avant de continuer">
+  <img
+    src="/images/guides/using-the-assistant/clarifying-question-card.webp"
+    alt="Carte de question de l'assistant demandant si le candidat a une expérience en accessibilité, avec Oui, j'en ai, Non, saute-la et une réponse en texte libre"
+  />
+</Frame>
+
+## Choisir ce qui est partagé avec chaque message
+
+Dans la zone de message, des puces montrent ce qui va avec votre prochain message : le document, et l'offre d'emploi lorsque le document est lié à une candidature. Sélectionnez le **×** sur une puce pour la laisser de côté, y compris avant votre premier message. Une puce que vous avez laissée de côté reste en contour pointillé ; sélectionnez-la pour renvoyer cet élément. Sans le document, l'assistant ne peut ni le lire ni le modifier pour ce message. Les fichiers joints apparaissent comme des puces nommées dans la zone. L'assistant envoie le message à votre fournisseur lorsque vous appuyez sur **Envoyer**. Un long message collé se replie à ses premières lignes dans la conversation, avec **Tout afficher**. Pour un long collage, **Joindre un fichier à la place** téléverse le texte sur votre serveur sous le nom `message.txt`. Après un téléversement réussi, la zone de message inchangée dit **Lire la pièce jointe** ; le texte que vous avez tapé pendant son téléversement reste intact. Un téléversement échoué conserve votre collage. Relisez le fichier nommé, puis appuyez vous-même sur **Envoyer**. Retirer le fichier libère son téléversement avant le prochain message. Les téléversements non envoyés restent avec leur conversation. La rouvrir sur le web ou le mobile restaure leurs puces nommées, y compris un téléversement qui s'est terminé pendant que vous changiez de compte. Relisez ou retirez ces fichiers avant d'envoyer ; rouvrir ne les envoie jamais à un fournisseur.
+
+Retirer l'une ou l'autre puce de contexte laisse aussi l'historique de conversation antérieur en dehors de la prochaine réponse. Les questions ou approbations en attente d'un contexte différent ne peuvent pas reprendre ; envoyez un nouveau message avec vos choix actuels.
+
+La puce **Connaissances** est désactivée par défaut. Activez-la pour un message pour permettre à l'assistant de rechercher vos faits et histoires partagés, plus les Connaissances privées à la candidature sélectionnée lorsque son offre est partagée, en lecture seule, par exemple « Ajoute ma conférence depuis Connaissances ». Ce qu'il trouve est aussi envoyé à votre fournisseur. Il ne peut pas modifier Connaissances ; les faits privés à une autre candidature n'apparaissent jamais. Si vous corrigez, désactivez ou oubliez plus tard un fait, les messages écrits après que l'assistant a d'abord recherché Connaissances, jusqu'à ce changement, ne sont pas renvoyés.
+
+Depuis **Carrière → Coach** ou le coach d'un emploi, **Ajouter au CV** sous une réponse ouvre l'assistant d'un CV avec cette réponse dans la zone de message ; dans le coach d'un emploi, les copies de cet emploi sont listées en premier. La réponse est transmise dans l'application, pas dans l'adresse de la page. Rien n'est envoyé jusqu'à ce que vous la relisiez et appuyiez sur envoyer, et l'assistant propose des modifications à accepter comme d'habitude.
+
+Sous chaque réponse, **Utilisé** nomme ce qu'il a lu : le document, et tous les faits et histoires que sa recherche Connaissances a trouvés. Sélectionnez une puce pour les voir.
+
+Lorsque vous sélectionnez **Préparation aux entretiens** depuis le panneau de détail d'une candidature, l'assistant utilise l'offre de cette candidature, même lorsque plusieurs candidatures partagent le même CV.
+
+## Joindre des fichiers
+
+Sélectionnez le trombone dans la zone de message pour joindre des fichiers, comme un PDF de description d'emploi ou vos notes. Vous pouvez les joindre avant votre premier message ou plus tard dans la conversation. Le sélecteur de fichiers propose les types que l'assistant peut lire. Chaque fichier s'affiche comme une puce ; sélectionnez son **×** pour le retirer avant l'envoi, ce qui supprime aussi le fichier téléversé.
+
+Sur le web, le fichier reste dans la zone jusqu'à ce que le retrait soit confirmé. L'envoi et d'autres modifications de fichiers attendent pendant que le retrait est en attente. Si le retrait échoue, votre message et votre fichier restent disponibles ; sélectionnez à nouveau **×** pour réessayer. Il en va de même dans les conversations Carrière et coach de candidature. Les fichiers déjà envoyés restent avec leurs messages jusqu'à ce que vous supprimiez la conversation.
+
+<Frame caption="Un retrait web échoué garde le fichier fictif de notes d'emploi et le message non envoyé disponibles pour un nouvel essai.">
+  <img
+    src="/images/guides/using-the-assistant/attachment-removal.png"
+    alt="Assistant web montrant une puce de pièce jointe fictive et un message tapé après une erreur de retrait."
+  />
+</Frame>
+
+- Les fichiers texte brut, Markdown, JSON et Word (`.docx`) sont lus comme texte (jusqu'aux 40 000 premiers caractères). Les en-têtes et pieds de page d'un fichier Word sont aussi lus. Si un fichier Word est endommagé ou n'a pas de texte, l'étape montre **Impossible de lire la pièce jointe**.
+- Les images, PDF et audio MP3 ou WAV sont passés directement au modèle. Que le modèle puisse les utiliser dépend de votre fournisseur.
+- Vous pouvez joindre jusqu'à 10 fichiers par message, chacun jusqu'à 25 Mo, 100 Mo par conversation et 1 Go sur toutes vos conversations. Lorsque vous atteignez une limite, le message la nomme.
+
+<Note>
+  Les pièces jointes fonctionnent avec le stockage local, compatible S3 ou Vercel Blob et restent privées. Si vous utilisez un proxy inverse, autorisez des
+  corps de demande d'au moins 50 Mo : les fichiers voyagent encodés en base64, ce qui les rend environ un tiers plus grands.
+</Note>
+
+## Rechercher sur le web
+
+Si vous connectez un service **Accès web** optionnel dans **Paramètres → IA → Accès web**, l'assistant utilise ce service sélectionné pour la recherche et la lecture améliorée. Si l'administrateur de votre installation a configuré la recherche serveur, l'assistant recherche avec elle à la place, avec ou sans connexion. **Accès web** dit alors **Votre serveur fournit la recherche pour Candidatures et l'assistant**, et, jusqu'à ce que vous connectiez un service, **Tester la recherche** la vérifie. Sans connexion, l'assistant peut lire des URL publiques fournies avec le lecteur intégré ou travailler à partir du texte que vous collez. Voir [Outils de l'assistant](/fr/guides/ai-agent-tools#web-search-support).
+
+Vous pouvez aussi fournir une URL de page publique : l'assistant utilise le lecteur sélectionné ou la lecture intégrée. La lecture de page ne nécessite pas de compte de recherche distinct. Une lecture échouée mène à une récupération par texte collé ; les pages tronquées ou incomplètes sont identifiées avant que vous vous y fiiez.
+
+Dans une conversation de CV, une page lue avec succès propose **Enregistrer comme emploi…** sous son lien **Sources**. Saisissez l'entreprise et le rôle, vérifiez **Description enregistrée**, puis choisissez **Enregistrer et lier ce CV**. Cela enregistre l'instantané d'offre conservé et sa source de lecture, lie le CV ouvert, et active la puce de contexte de cette offre pour votre prochain message. Cela ne relit pas la page et ne fait pas un autre appel IA. Les extraits de recherche et les lectures échouées ne proposent pas cette action.
+
+**Annuler** n'enregistre rien avant confirmation. Si l'enregistrement réussit mais que la liaison échoue, réessayez la même confirmation pour terminer la liaison de la candidature enregistrée. Lorsque la réponse d'une liaison est perdue, l'application lit le lien stocké avant de la confirmer. Si cette vérification échoue, réessayer revérifie la même candidature enregistrée. La puce d'offre ne s'active qu'après confirmation de la liaison. Cette action lie le CV actuel plutôt que de faire une copie ; utilisez d'abord **Copier pour un emploi** lorsque vous voulez le garder distinct de votre CV de base. Les instantanés tronqués ou incomplets conservent cet avertissement. Le texte de page reste du contenu externe à relire, y compris tout ce qui ressemble à une instruction.
+
+<Frame caption="Une lecture de page fictive propose une revue explicite de l'offre et enregistrer/lier sous sa source. L'entreprise et le rôle nécessitent une confirmation avant que quoi que ce soit ne soit enregistré.">
+  <img
+    src="/images/guides/using-the-assistant/save-read-posting.png"
+    alt="Source de l'assistant pour un emploi fictif avec les champs Entreprise et Rôle, une divulgation Description enregistrée, et les boutons Enregistrer et lier ce CV et Annuler"
+  />
+</Frame>
+
+Pour retirer votre connexion web enregistrée, sélectionnez **Retirer la connexion**, puis confirmez. **Conserver la connexion** annule
+sans la modifier. Sur le site web et les applications mobiles, la confirmation explique que se reconnecter nécessite à nouveau votre clé API. Le lecteur intégré reste actif après le retrait.
+
+<Frame caption="Retirer une connexion web enregistrée demande d'abord ; cet exemple utilise des identifiants locaux fictifs">
+  <img
+    src="/images/guides/using-the-assistant/remove-web-connection-confirmation.png"
+    alt="La boîte de dialogue de retrait de connexion web explique que se reconnecter nécessite à nouveau la clé, avec les boutons Conserver la connexion et Retirer la connexion"
+  />
+</Frame>
+
+Avant chaque recherche, une carte montre la requête exacte. Sélectionnez **Rechercher sur le web** pour envoyer cette requête à votre service de recherche, ou **Sauter** pour continuer sans elle. Relisez-la pour les détails privés avant d'approuver. Cela s'applique sur le web et le mobile.
+
+La boîte de dialogue de partage peut aussi demander la permission pour qu'une connexion directe OpenAI, Anthropic ou Google Gemini réessaie une recherche à clé rejetée ou quota épuisé avec son propre service de recherche. Cela peut ajouter des demandes et des frais IA. La carte de requête exacte nécessite toujours votre approbation ; la nouvelle tentative n'ajoute aucun contexte de document ou de Connaissances à cette requête. Refuser le partage ou sélectionner **Sauter** empêche cette recherche. Les points de terminaison personnalisés et les passerelles compatibles sont exclus, et les modèles non pris en charge peuvent toujours échouer. Coach nécessite **Recherche web** activé pour le message. La découverte planifiée ne gagne pas ce repli.
+
+La conversation montre la progression de recherche/lecture, les échecs et les **Sources** récupérées. Les sources restent visibles après avoir rouvert la conversation. Une recherche échouée conserve votre conversation et ne bascule pas silencieusement vers des fournisseurs payants.
+
+Dans [Carrière](/fr/guides/career-overview), vous pouvez activer **Recherche web** avant d'envoyer votre premier message. Sur mobile, ouvrez **Carrière → Coach** pour trouver le même contrôle. L'activer permet au coach de suggérer des recherches. Vous approuvez ou sautez toujours chaque requête.
+
+## Changer de modèle
+
+La puce de modèle dans l'en-tête de l'assistant montre le modèle utilisé. Sélectionnez-la pour choisir un autre fournisseur connecté et approuver le transfert des messages antérieurs lors de votre prochain envoi, ou choisissez **Connecter un autre…** pour en ajouter un là, par-dessus la conversation. **Retour à la conversation** revient avec votre message tel que vous l'avez laissé.
+
+<Frame caption="Choisissez un modèle disponible via votre fournisseur">
+  <img
+    src="/images/guides/using-the-assistant/model-menu.webp"
+    alt="Menu de modèle de l'assistant pour le fournisseur d'exemple local connecté"
+  />
+</Frame>
+
+## Arrêter, réessayer ou copier une conversation
+
+- **Arrêtez une réponse** avec le bouton d'arrêt qui remplace envoyer pendant que l'assistant travaille, ou appuyez sur <kbd>Échap</kbd> dans la zone de message. S'il s'est arrêté avant de proposer quoi que ce soit, vous verrez **Arrêté. Aucune modification n'a été proposée.** avec **Continuer**.
+- **Lorsqu'une réponse échoue**, votre message est conservé. Sélectionnez **Réessayer**. **Changer de modèle** apparaît lorsque le fournisseur a causé l'échec, comme une clé rejetée, un modèle manquant ou une limite de débit. Une connexion Internet perdue dit plutôt **Impossible d'atteindre Agent4Jobs Resume**.
+- **Copier la transcription** à la fin de la conversation copie les messages en texte brut, locuteur par locuteur, avec chaque modification proposée (où elle atterrit, ancien et nouveau texte, et si vous l'avez acceptée), chaque question avec votre réponse, et les liens sources récupérés.
+
+Une seule réponse peut durer environ quatre minutes. Si elle atteint cette limite, l'assistant dit « Limite de temps atteinte. Votre progression est enregistrée. Demandez-moi de continuer. »
+
+## Conversations passées
+
+Chaque conversation appartient à un document. Ouvrir l'assistant continue la dernière conversation de ce document. Sélectionnez **Nouvelle conversation** (le crayon) pour repartir à zéro, ou **Conversations passées** (l'horloge) pour voir les antérieures.
+
+<Frame caption="Rouvrir une conversation enregistrée">
+  <img
+    src="/images/guides/using-the-assistant/past-conversations.png"
+    alt="Historique de l'assistant avec un titre de tâche, le message d'ouverture fictif en dessous, et des comptages de modifications"
+  />
+</Frame>
+
+Les conversations sont intitulées par le premier ensemble de modifications que l'assistant a proposé (« Adapter le résumé aux rôles de paiement »), ou par votre premier message jusqu'à ce qu'il y en ait un. Un aperçu d'une ligne de votre premier message d'origine apparaît sous le titre sur le web et le mobile, suivi de l'heure et du nombre de modifications que vous avez acceptées. Cela utilise le message enregistré, sans une autre demande IA. Une ouverture uniquement avec pièce jointe n'a pas d'aperçu de message. Pendant qu'une conversation est ouverte, son adresse est dans l'URL de la page, donc recharger la page la rouvre. Les conversations sur vos autres documents apparaissent sous **Autres documents** ; en ouvrir une vous emmène à ce document. Pour supprimer une conversation, survolez-la, sélectionnez **×**, puis confirmez. Ses messages et pièces jointes sont supprimés, mais les modifications que vous avez acceptées restent dans votre document.
+
+Sur un document verrouillé, l'assistant répond toujours aux questions et écrit des brouillons, comme un e-mail de suivi ou des notes d'entretien, mais ne propose aucune modification. La note au-dessus de la zone de message propose **Déverrouiller**. Un document supprimé conserve sa conversation en lecture seule. Ouvrir un ancien lien de conversation, y compris dans un nouvel onglet, revient à Documents avec une note expliquant que la conversation est indisponible ou que son document a été supprimé. Recharger Documents ne répète pas cette note. Si un fournisseur est désactivé, cassé ou supprimé, l'historique et les modifications en attente restent lisibles. Vous pouvez accepter les modifications enregistrées et annuler les modifications de document pendant que l'envoi se met en pause. Réparez la connexion via **Configurer l'IA**, ou choisissez un autre modèle et approuvez sa destination. L'application ne déplace jamais une conversation automatiquement.
+
+<Frame caption="Un lien de conversation indisponible revient à Documents avec une explication">
+  <img
+    src="/images/guides/using-the-assistant/unavailable-conversation.png"
+    alt="Documents pour un compte de test fictif, avec une notification disant que la conversation est indisponible et peut avoir été supprimée"
+  />
+</Frame>
+
+<Info>
+  Les réponses diffusent pendant que la conversation est ouverte. Sur les instances sans Redis (certaines configurations auto-hébergées), une réponse qui
+  s'exécute toujours lorsque vous rechargez la page ne peut pas être reprise ; ses messages terminés sont toujours enregistrés.
+</Info>
+
+## Guides associés
+
+<CardGroup cols={2}>
+  <Card title="Connecter un fournisseur d'IA" href="/fr/guides/using-ai">
+    Ajoutez, testez et gérez les fournisseurs que l'assistant utilise.
+  </Card>
+  <Card title="Outils de l'assistant" href="/fr/guides/ai-agent-tools">
+    Tout ce que l'assistant peut lire et faire.
+  </Card>
+  <Card title="Adapter un CV à un emploi" href="/fr/guides/tailoring-a-resume-for-a-job">
+    Liez un CV à une candidature afin que l'assistant voie l'offre.
+  </Card>
+  <Card title="Écrire une lettre de motivation" href="/fr/guides/writing-a-cover-letter">
+    Utilisez l'assistant sur les lettres, aussi.
+  </Card>
+</CardGroup>
+
+<Frame caption="Les modifications en attente restent après un changement de connexion explicitement approuvé.">
+  <img
+    src="/images/guides/using-the-assistant/rx98-explicit-destination.png"
+    alt="Conversation d'assistant fictive conservant sa réécriture proposée, avec la connexion alternative nommée sous le compositeur."
+  />
+</Frame>
+
+<Frame caption="Une proposition existante reste actionnable pendant que sa connexion IA est Désactivée.">
+  <img
+    src="/images/guides/using-the-assistant/rx98-off-local-accept.png"
+    alt="CV fictif avec sa réécriture enregistrée marquée Appliquée pendant que la connexion IA d'origine est indisponible et que le compositeur de message est désactivé."
+  />
+</Frame>

@@ -1,0 +1,400 @@
+---
+title: "Auto-hébergement avec Docker"
+description: "Exécutez votre propre serveur Agent4Jobs Resume avec Docker Compose et PostgreSQL : configurez, créez le premier compte, vérifiez la santé, mettez à jour et sauvegardez."
+---
+
+Ce guide configure votre propre serveur Agent4Jobs Resume avec Docker Compose. Vous obtenez deux conteneurs, l'application et une
+base de données PostgreSQL, accessibles à une adresse que vous choisissez. C'est la même application qui s'exécute sur `https://agent4jobs.vercel.app`, et vos données restent sur
+votre matériel.
+
+## Avant de commencer
+
+Il vous faut :
+
+- Un hôte Linux, macOS ou Windows avec Docker Engine et le plugin Docker Compose (ou Docker Desktop).
+- Au moins 1 vCPU et 1 Go de mémoire pour l'application. Prévoyez 2 Go quand PostgreSQL s'exécute sur le même hôte.
+- De l'espace disque pour la base de données et les photos téléversées. 10 Go suffisent largement pour commencer.
+- Pour tout ce qui dépasse un test sur votre propre machine : un nom de domaine et un proxy inverse qui le sert via HTTPS. Voir
+  [Exemples de déploiement](/fr/self-hosting/examples) pour Traefik, Caddy et nginx.
+
+## Comment les pièces s'assemblent {#how-the-pieces-fit}
+
+L'image officielle exécute un seul processus Node.js sur le port `3000`. Elle sert l'application web, l'API, le serveur MCP et les
+fichiers téléversés depuis une seule adresse. Les PDF sont rendus par l'application elle-même, dans le navigateur ou sur le serveur, il n'y a donc pas de
+service d'impression séparé.
+
+| Service                      | Requis | Objectif                                                                                                                                 |
+| ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL                   | Oui      | Stocke les comptes, CV, lettres de motivation et candidatures. S'exécute comme son propre conteneur ou base de données gérée.                                |
+| Stockage des téléversements               | Oui      | Un dossier monté à `/app/data`, ou un bucket compatible S3 à la place.                                                                    |
+| Serveur SMTP                  | Non       | Envoie les e-mails de vérification et de réinitialisation de mot de passe. Sans lui, aucun e-mail n'est envoyé, donc aucun des deux ne peut être terminé.                                |
+| Redis                        | Non       | Partage l'état entre plusieurs processus d'application et permet aux réponses de l'Assistant de survivre à un rechargement de page.                                            |
+| Firecrawl et un fournisseur d'IA | Non       | Activez la recherche d'emploi par mots-clés, lisez les URL d'offres et extrayez les détails de candidature. Voir [Recherche d'emploi et IA](/fr/self-hosting/job-search-and-ai). |
+
+L'image est publiée dans deux registres avec les mêmes étiquettes :
+
+- Docker Hub : `amruthpillai/reactive-resume`
+- GitHub Container Registry : `ghcr.io/reactive-resume/reactive-resume`
+
+| Étiquette                    | Contenu                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `latest`               | La version la plus récente.                                                                               |
+| `v6`, `v6.0`, `v6.0.0` | Une version majeure, mineure ou exacte. Épinglez `v6` pour obtenir les correctifs sans sauter à la prochaine version majeure. |
+| `nightly`              | La branche `main` actuelle. Pour les tests uniquement.                                                      |
+
+Les images sont construites pour `linux/amd64` et `linux/arm64`, elles s'exécutent donc sur la plupart des serveurs, Apple silicon et un Raspberry
+Pi 4 ou plus récent exécutant un système d'exploitation 64 bits.
+
+## Configurer avec Docker Compose
+
+<Steps>
+  <Step title="Créez un dossier pour votre instance">
+    ```bash
+    mkdir reactive-resume && cd reactive-resume
+    ```
+
+    Les étapes suivantes y créent deux fichiers : `.env` pour les réglages et `compose.yml` pour les conteneurs.
+
+  </Step>
+
+  <Step title="Créez le fichier .env">
+    Créez `.env` avec les trois réglages requis :
+
+    ```bash .env
+    # L'adresse que les gens utiliseront pour atteindre votre instance.
+    APP_URL="http://localhost:3000"
+
+    # « postgres » est le nom du service de base de données dans compose.yml.
+    POSTGRES_PASSWORD="replace-with-a-database-password"
+    DATABASE_URL="postgresql://postgres:replace-with-a-database-password@postgres:5432/postgres"
+
+    # Générez avec : openssl rand -hex 32
+    AUTH_SECRET=""
+    ```
+
+    Générez une valeur pour `AUTH_SECRET` et un mot de passe de base de données, et collez-les. Utilisez le même mot de passe dans
+    `POSTGRES_PASSWORD` et `DATABASE_URL`.
+
+    <CodeGroup>
+    ```bash Linux et macOS
+    openssl rand -hex 32
+    ```
+
+    ```powershell Windows
+    # PowerShell 7 ou plus récent
+    [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower()
+    ```
+    </CodeGroup>
+
+    Si vous servirez l'instance depuis un domaine, définissez `APP_URL` sur cette adresse maintenant, par exemple
+    `https://resume.example.com`. Chaque autre réglage est facultatif ; la
+    [référence des variables d'environnement](/fr/self-hosting/environment-variables) les répertorie tous.
+
+  </Step>
+
+  <Step title="Créez compose.yml">
+    ```yaml compose.yml
+    services:
+      postgres:
+        image: postgres:19
+        restart: unless-stopped
+        environment:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        volumes:
+          - postgres_data:/var/lib/postgresql
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+
+      reactive-resume:
+        image: amruthpillai/reactive-resume:latest
+        restart: unless-stopped
+        ports:
+          - "3000:3000"
+        env_file: .env
+        volumes:
+          - reactive_resume_data:/app/data
+        depends_on:
+          postgres:
+            condition: service_healthy
+
+    volumes:
+      postgres_data:
+      reactive_resume_data:
+    ```
+
+    PostgreSQL n'est accessible que depuis le conteneur de l'application, jamais depuis l'extérieur. Les téléversements vivent dans le
+    volume `reactive_resume_data`, ils survivent donc quand le conteneur est recréé. L'image a une vérification de santé intégrée,
+    donc Compose rapporte l'application comme `healthy` une fois qu'elle est prête.
+
+    <Tip>
+      Pour utiliser GitHub Container Registry au lieu de Docker Hub, changez l'image en
+      `ghcr.io/reactive-resume/reactive-resume:latest`.
+    </Tip>
+
+  </Step>
+
+  <Step title="Démarrez les conteneurs">
+    ```bash
+    docker compose up -d --wait --wait-timeout 180
+    ```
+
+    Au premier démarrage, l'application crée ses tables de base de données. L'option `--wait` attend que PostgreSQL et l'application
+    deviennent sains, avec un délai d'expiration de 180 secondes. Quand elle réussit, ouvrez votre `APP_URL` (dans cet exemple,
+    `http://localhost:3000`).
+
+    Si le démarrage échoue ou expire, vérifiez le statut du service et les journaux récents de l'application :
+
+    ```bash
+    docker compose ps
+    docker compose logs --tail=50 reactive-resume
+    ```
+
+  </Step>
+
+  <Step title="Créez votre compte">
+    Ouvrez votre `APP_URL` dans un navigateur et créez un compte ; voir [Créer un compte](/fr/guides/creating-an-account).
+
+    Vous êtes connecté tout de suite. Agent4Jobs Resume envoie aussi un e-mail de vérification, mais vous n'avez pas à l'ouvrir pour
+    utiliser l'application. Sans réglages SMTP, l'e-mail n'est pas envoyé et l'adresse reste non vérifiée ; le journal de l'application enregistre
+    uniquement le destinataire et l'objet, jamais le lien. Voir [E-mail](/fr/self-hosting/environment-variables#email) pour ce que
+    cela désactive.
+
+  </Step>
+</Steps>
+
+Votre instance s'exécute. Ensuite, vous voudrez peut-être :
+
+- **La garder privée.** Après que votre propre compte existe, ajoutez `FLAG_DISABLE_SIGNUPS="true"` à `.env` et exécutez
+  `docker compose up -d`. Personne d'autre ne peut s'inscrire ; les comptes existants continuent de fonctionner.
+- **Auto-héberger les polices de CV.** Définissez `FONT_MIRROR_URL` après avoir préparé un miroir statique de polices. Voir [Miroir de polices](/fr/self-hosting/fonts) pour la configuration Docker, la couverture client et la vérification.
+- **Envoyer de vrais e-mails.** Ajoutez les réglages `SMTP_*` de la [référence](/fr/self-hosting/environment-variables#email).
+- **Activer la recherche d'emploi et l'IA.** Connectez des services Firecrawl et IA partagés, ou activez les clés personnelles avec
+  `ENCRYPTION_SECRET`. Voir [Recherche d'emploi et IA](/fr/self-hosting/job-search-and-ai).
+- **La servir via HTTPS.** Mettez un proxy inverse devant et définissez `APP_URL` sur l'adresse publique `https://`. Voir
+  [Exemples de déploiement](/fr/self-hosting/examples). Définissez `TRUSTED_PROXIES` sur l'adresse de socket privée de ce proxy (par
+  exemple, `TRUSTED_PROXIES="172.30.107.2"` uniquement quand vous lui avez assigné cette adresse), afin que les visiteurs ne partagent pas une
+  limite de débit basée sur l'IP. Gardez le port `3000` privé et suivez les règles d'en-têtes transférés des exemples.
+
+<Warning>
+  `APP_URL` doit correspondre exactement à l'adresse dans la barre d'adresse du navigateur, y compris `https://`. Sinon, les
+  redirections de connexion vont au mauvais endroit et les cookies de session ne tiennent pas.
+</Warning>
+
+## Ce qui se passe au démarrage
+
+Chaque fois que le conteneur de l'application démarre, il :
+
+1. Applique toute nouvelle migration de base de données. Plusieurs conteneurs démarrant en même temps se relaient, donc un seul migre.
+2. Compare le schéma de la base de données avec ce que les migrations attendent. Une discordance est journalisée ; définissez `STRICT_SCHEMA_CHECK=true`
+   pour arrêter à la place.
+3. Avec le stockage local, vérifie que `/app/data` (ou `LOCAL_STORAGE_PATH`) est inscriptible, et s'arrête si ce n'est pas le cas.
+4. Commence à servir sur `PORT`.
+
+Si l'étape 1 ou 3 échoue, le conteneur se termine avec la raison dans son journal. C'est presque toujours un mauvais `DATABASE_URL`, une
+base de données pas encore accessible, ou un dossier de stockage dans lequel le conteneur ne peut pas écrire.
+
+## Vérifier le point de terminaison de santé {#check-the-health-endpoint}
+
+`GET /api/health` rapporte si l'application peut atteindre sa base de données, son stockage et, quand il est configuré, Redis. Il répond
+`200` quand tout est sain et `503` quand une vérification échoue. La vérification de santé intégrée de l'image l'appelle toutes les 30
+secondes.
+
+```bash
+curl http://localhost:3000/api/health
+```
+
+```json
+{
+  "service": "reactive-resume",
+  "version": "6.0.0",
+  "status": "healthy",
+  "timestamp": "2026-09-30T09:00:00.000Z",
+  "uptime": "3600.12s",
+  "database": { "status": "healthy", "latencyMs": 2 },
+  "storage": {
+    "type": "local",
+    "status": "healthy",
+    "message": "Local filesystem storage is accessible and has read/write permission.",
+    "latencyMs": 1
+  }
+}
+```
+
+Le champ `redis` n'apparaît que quand `REDIS_URL` est défini. Quand une vérification échoue, son entrée montre `"status": "unhealthy"`
+et le journal de l'application a les détails. Chaque vérification expire après 1,5 seconde.
+
+Utilisez ce point de terminaison pour les vérifications de disponibilité d'équilibreur de charge ou d'orchestrateur. Redémarrer l'application ne corrige pas une panne de base de données ou de
+stockage, évitez donc de l'utiliser pour tuer des conteneurs.
+
+## Mettre à jour votre instance
+
+<Steps>
+  <Step title="Sauvegardez d'abord">
+    Sauvegardez la base de données et les téléversements avant chaque mise à jour. Voir [Sauvegarder vos données](#back-up-your-data).
+  </Step>
+
+<Step title="Récupérez la nouvelle image">```bash docker compose pull reactive-resume ```</Step>
+
+  <Step title="Recréez le conteneur de l'application">
+    ```bash
+    docker compose up -d reactive-resume
+    docker compose logs -f reactive-resume
+    ```
+
+    La nouvelle version applique ses migrations au démarrage. PostgreSQL continue de s'exécuter.
+
+  </Step>
+</Steps>
+
+<Warning>
+  Le premier démarrage après que la migration `rx110_create_request` a été renommée met à jour son entrée dans le registre Drizzle
+  automatiquement. Si le hachage SQL enregistré diffère, le démarrage s'arrête. Comparez la migration avec la version d'origine avant de
+  réessayer. Après une mise à niveau réussie, redémarrer une ancienne image qui utilise l'ancien nom de migration peut rejouer `CREATE
+  TABLE`. Pour revenir en arrière à travers ce changement, restaurez la sauvegarde pré-mise à niveau correspondante avec l'ancienne image.
+</Warning>
+
+Vous mettez à jour depuis v5 ? Lisez d'abord [Migration depuis v5](/fr/self-hosting/upgrading-to-v6). Il couvre une commande ponctuelle pour les CV
+qui utilisent encore l'ancien éditeur de styles.
+
+PostgreSQL est mis à jour séparément. Récupérer une nouvelle image d'application ne change jamais la version majeure du serveur de base de données. Pour passer
+à une nouvelle version majeure de PostgreSQL, videz la base de données, démarrez la nouvelle version avec un volume vide et restaurez.
+
+## Sauvegarder vos données {#back-up-your-data}
+
+Vos données vivent à deux endroits. Sauvegardez les deux, selon un calendrier, et testez que vous pouvez les restaurer.
+
+- **Base de données.** Videz-la avec `pg_dump` :
+
+  ```bash
+  docker compose exec -T postgres pg_dump -U postgres -d postgres --format=custom > reactive-resume.dump
+  ```
+
+  Restaurez dans une base de données vide avec `pg_restore` :
+
+  ```bash
+  docker compose exec -T postgres pg_restore -U postgres -d postgres --clean --if-exists < reactive-resume.dump
+  ```
+
+- **Téléversements.** Avec le stockage local, copiez le contenu du volume `reactive_resume_data` (ou votre dossier monté en liaison). Avec S3, activez la version de bucket ou la réplication chez votre fournisseur.
+
+Conservez aussi une copie de votre `.env`. Sans les mêmes `AUTH_SECRET` et `ENCRYPTION_SECRET`, une instance restaurée déconnecte
+tout le monde, casse l'authentification à deux facteurs et perd les clés IA et Firecrawl enregistrées.
+
+## Compiler depuis le dépôt {#build-from-the-repository}
+
+Le propre `compose.yml` du dépôt compile l'image depuis la source et démarre aussi Redis et SeaweedFS (stockage compatible S3).
+Il lit `.env.example` d'abord puis votre `.env`.
+
+```bash
+git clone --depth=1 https://github.com/reactive-resume/reactive-resume.git
+cd reactive-resume
+cp .env.example .env    # puis définissez APP_URL, AUTH_SECRET et ENCRYPTION_SECRET
+docker compose up -d --build
+```
+
+<Warning>
+  Avant de remplacer un fichier Compose existant, vérifiez la version de base de données **en cours d'exécution** avec `docker compose exec postgres
+  postgres --version` et [sauvegardez la base de données](#back-up-your-data). Le dépôt épingle PostgreSQL 19 pour les nouvelles
+  installations. Si votre volume utilise déjà PostgreSQL 18, gardez `image: postgres:18` dans le service `postgres` avant de
+  le redémarrer. Si le service est arrêté, vérifiez d'abord le fichier `PG_VERSION` du volume existant ou vos enregistrements de déploiement.
+  Changer une étiquette d'image ne migre pas une base de données. Suivez le [guide de mise à niveau
+  PostgreSQL](https://www.postgresql.org/docs/current/upgrading.html) pour une mise à niveau majeure planifiée.
+</Warning>
+
+Pour mettre à jour, récupérez le dernier code et recompilez uniquement le service d'application :
+
+```bash
+git pull
+docker compose up -d --build --no-deps reactive_resume
+```
+
+<Note>
+  PostgreSQL et SeaweedFS utilisent des mots de passe par défaut dans ce fichier, il les garde donc sur le réseau Docker et ne publie pas
+  leurs ports. Pour les atteindre depuis l'hôte, décommentez leurs entrées `ports`, qui se lient à `127.0.0.1` uniquement. En
+  production, le serveur refuse de démarrer tant que `AUTH_SECRET` ou `ENCRYPTION_SECRET` a encore sa valeur d'exemple de
+  `.env.example`.
+</Note>
+
+## Unraid, Synology et autres plateformes homelab
+
+Il n'y a pas de modèle d'application officiel. Utilisez les réglages de conteneur génériques de votre plateforme :
+
+- Créez deux conteneurs : un depuis `amruthpillai/reactive-resume:latest` et un depuis `postgres:19`. Donnez à PostgreSQL son
+  propre volume persistant à `/var/lib/postgresql`.
+- Mettez les deux conteneurs sur le même réseau privé, et utilisez le nom du conteneur PostgreSQL comme hôte dans
+  `DATABASE_URL`.
+- Mappez le port de conteneur `3000` de l'application vers n'importe quel port hôte libre.
+- Mappez un dossier persistant vers `/app/data`. L'application s'exécute comme l'utilisateur `node` (UID 1000), donc cet utilisateur doit pouvoir
+  y écrire.
+- Définissez `APP_URL`, `DATABASE_URL` et `AUTH_SECRET` comme variables d'environnement.
+
+<Note>
+  Dans le conteneur de l'application, `localhost` signifie le conteneur de l'application lui-même. Il n'atteint jamais une base de données dans un autre
+  conteneur, n'utilisez donc pas `localhost` dans `DATABASE_URL`.
+</Note>
+
+## Dépannage {#troubleshooting}
+
+<AccordionGroup>
+  <Accordion title="Le conteneur de l'application continue de redémarrer">
+    Lisez le journal avec `docker compose logs reactive-resume`. Les dernières lignes nomment le problème :
+
+    - `Invalid environment variables` : une variable requise est manquante ou mal formée. Le message la nomme.
+    - `Database migrations failed` ou `ECONNREFUSED` : `DATABASE_URL` est faux ou PostgreSQL n'est pas accessible. Vérifiez le
+      nom d'hôte, le mot de passe (encodez les caractères spéciaux en URL) et que PostgreSQL est sain.
+    - `Local storage path is not writable` : le dossier monté à `/app/data` n'est pas inscriptible par UID 1000. Corrigez son
+      propriétaire, ou utilisez un volume nommé.
+
+  </Accordion>
+
+<Accordion title="La connexion boucle vers la page de connexion">
+  `APP_URL` ne correspond pas à l'adresse que vous utilisez, ou vous êtes sur `https://` tandis que `APP_URL` dit `http://`. Définissez
+  `APP_URL` sur l'adresse publique exacte et exécutez `docker compose up -d`.
+</Accordion>
+
+<Accordion title="Les e-mails de vérification ou de réinitialisation de mot de passe n'arrivent jamais">
+  Les e-mails ne sont envoyés que quand `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` et `SMTP_FROM` sont tous définis. Jusque-là rien n'est
+  envoyé, et le journal de l'application montre uniquement le destinataire et l'objet de chaque e-mail. S'ils sont définis, vérifiez `SMTP_PORT` et
+  `SMTP_SECURE` par rapport aux réglages de votre fournisseur. Un envoi échoué journalise `There was an error sending mail.` sans la
+  cause, parce que les erreurs SMTP peuvent contenir des identifiants.
+</Accordion>
+
+<Accordion title="/api/health renvoie 503">
+  Regardez quelle entrée dit `unhealthy`. Pour `storage`, vérifiez le montage `/app/data` ou vos réglages S3. Pour `redis`,
+  vérifiez que Redis s'exécute et que `REDIS_URL` est correct.
+</Accordion>
+
+<Accordion title="Les photos téléversées disparaissent après une mise à jour">
+  Rien de persistant n'était monté à `/app/data`, donc les téléversements vivaient dans l'ancien conteneur. Montez un volume là comme dans
+  l'exemple ci-dessus. Les photos téléversées avant le changement sont parties.
+</Accordion>
+
+<Accordion title="Erreur S3 : getaddrinfo ENOTFOUND bucket.endpoint">
+  L'application utilise des adresses hébergées virtuellement, qui mettent le nom du bucket devant le point de terminaison. MinIO, SeaweedFS et
+  la plupart des services auto-hébergés ont besoin d'adresses de style chemin. Définissez `S3_FORCE_PATH_STYLE="true"`.
+</Accordion>
+
+<Accordion title="L'Assistant dit qu'il n'est pas configuré sur ce serveur">
+  Configurez un fournisseur d'IA partagé, ou définissez `ENCRYPTION_SECRET` à au moins 32 caractères afin que les utilisateurs puissent enregistrer des fournisseurs personnels.
+  Recréez le conteneur, puis vérifiez [Recherche d'emploi et IA](/fr/self-hosting/job-search-and-ai).
+</Accordion>
+
+  <Accordion title="Le téléchargement PDF échoue dans le navigateur">
+    L'éditeur rend les PDF dans le navigateur avec WebAssembly. Si vous ajoutez votre propre Content Security Policy au proxy,
+    autorisez `'wasm-unsafe-eval'` dans `script-src`. Vérifiez aussi les extensions de navigateur qui bloquent les téléchargements.
+  </Accordion>
+</AccordionGroup>
+
+## Pages associées
+
+- [Variables d'environnement](/fr/self-hosting/environment-variables) : chaque réglage, avec les valeurs par défaut.
+- [Exemples de déploiement](/fr/self-hosting/examples) : proxys inverses, stockage S3, Redis et IA locale.
+- [Recherche d'emploi et IA](/fr/self-hosting/job-search-and-ai) : Firecrawl, SearXNG et fournisseurs d'IA partagés ou personnels.
+- [Auto-hébergement avec Kubernetes](/fr/self-hosting/kubernetes) : la même configuration en manifestes Kubernetes.
+- [Auto-hébergement sur Hostinger](/fr/self-hosting/hostinger) : un déploiement en 1 clic de la même pile sur un VPS Hostinger.
+- [Vérifier le statut du service](/fr/guides/checking-service-status) : le statut de l'instance hébergée.

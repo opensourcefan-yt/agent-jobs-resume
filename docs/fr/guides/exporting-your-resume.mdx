@@ -1,0 +1,125 @@
+---
+title: "Télécharger votre CV"
+description: "Téléchargez votre CV en PDF en un clic, ou en Word, OpenDocument, Markdown ou JSON depuis le menu de téléchargement. Découvrez quel format utiliser et comment imprimer."
+---
+
+Quand une candidature demande un fichier, téléchargez votre CV depuis l'éditeur. Un PDF prend un clic. Les fichiers Word, OpenDocument, Markdown et JSON sont un pas plus loin, dans le menu de téléchargement.
+
+## Choisir un format
+
+| Format                    | Utilisez-le pour                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **PDF** (`.pdf`)          | Postuler à des emplois et envoyer un e-mail aux recruteurs. Il ressemble exactement à la page dans l'éditeur.                                                                     |
+| **Word** (`.docx`)        | Les portails d'emploi ou les recruteurs qui demandent un document Word. La mise en page est simplifiée : elle ne correspondra donc pas exactement au PDF.                                          |
+| **OpenDocument** (`.odt`) | LibreOffice, OpenOffice et d'autres éditeurs open source. La mise en page est simplifiée, comme Word.                                                                  |
+| **Markdown** (`.md`)      | Du texte brut avec des titres, à coller dans des formulaires de candidature, des notes ou des outils IA. Voir [Exporter un CV en Markdown](/fr/guides/exporting-resume-to-markdown). |
+| **JSON** (`.json`)        | Une sauvegarde complète du CV que vous pourrez réimporter plus tard dans Agent4Jobs Resume.                                                                         |
+
+Si vous n'êtes pas sûr, choisissez PDF. C'est le format que la plupart des employeurs attendent.
+
+## Télécharger un PDF
+
+Dans la barre de l'éditeur, sélectionnez **Télécharger le PDF**, ou appuyez sur <kbd>⌘</kbd> <kbd>P</kbd> (<kbd>Ctrl</kbd> <kbd>P</kbd> sous Windows et Linux). Le bouton affiche **Préparation…** pendant que le fichier est créé, puis votre navigateur l'enregistre.
+
+<Frame caption="Télécharger le PDF et la flèche pour d'autres formats">
+  <img
+    src="/images/guides/exporting-your-resume/download-pdf-button.webp"
+    alt="Barre de l'éditeur avec modes, Annuler, Rétablir, Historique, Assistant et bouton divisé Télécharger le PDF"
+  />
+</Frame>
+
+Le fichier est nommé d'après le nom complet sur votre CV, suivi du mot pour CV dans la langue du CV (Apparence → Page → Langue), comme `David-Kowalski-Resume.pdf` ou `David-Kowalski-Lebenslauf.pdf`. Si le CV n'a pas encore de nom, le nom du document est utilisé.
+
+<Note>
+  Dans l'éditeur, <kbd>⌘</kbd> <kbd>P</kbd> télécharge le PDF au lieu d'ouvrir la boîte de dialogue d'impression de votre navigateur. Pour imprimer,
+  utilisez **Imprimer** dans le menu de téléchargement (voir [Imprimer votre CV](#print-your-resume)).
+</Note>
+
+## Télécharger un autre format
+
+<Steps>
+  <Step title="Ouvrez le menu de téléchargement">
+    Sélectionnez la flèche à côté de **Télécharger le PDF** (**Plus de formats de téléchargement**), ou appuyez sur <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> (<kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>E</kbd>). Le menu de téléchargement s'ouvre.
+
+    La flèche garde son libellé **Plus de formats de téléchargement** sur les écrans plus étroits aussi.
+
+  </Step>
+  <Step title="Choisissez un format">
+    Chaque option dit à quoi elle sert le mieux. Vérifiez le nom du fichier avant de sélectionner un format.
+  </Step>
+  <Step title="Vérifiez le nom du fichier">
+    Le champ **Nom du fichier** affiche le nom que les recruteurs verront. Changez-le si vous voulez ; l'extension est ajoutée pour vous. Les caractères que les ordinateurs n'autorisent pas dans les noms de fichiers, comme `/` ou `:`, sont retirés pendant que vous tapez.
+  </Step>
+  <Step title="Téléchargez">
+    Sélectionnez **PDF**, **Word**, **OpenDocument**, **Markdown** ou **JSON** pour télécharger ce format. Un message confirme le nom du fichier une fois enregistré.
+  </Step>
+</Steps>
+
+Quelques choses que vous pouvez voir dans ce menu :
+
+- **Vérification a _n_ choses à relire. Vous pouvez quand même télécharger.** Le mode Vérification a trouvé des problèmes sur votre CV. Ils ne bloquent jamais un téléchargement ; sélectionnez **Relire** pour les voir d'abord.
+- **Télécharger aussi la lettre de motivation pour _entreprise_** apparaît quand ce CV appartient à une candidature qui a une lettre de motivation. Cochez-le pour obtenir les deux fichiers en une fois, dans le même format.
+- Si un fichier Word, OpenDocument, Markdown ou JSON ne peut pas être créé, un message le dit. Sélectionnez **Réessayer**, ou **Télécharger le PDF à la place**.
+
+## Ce que contient chaque fichier
+
+Les surlignages de texte et les fonds de code en ligne apparaissent dans l'aperçu de la page et dans les fichiers PDF, Word et OpenDocument.
+JSON conserve leur mise en forme d'origine pour la réimportation. Markdown garde le texte sans couleurs de fond.
+
+- **PDF** garde votre modèle, vos polices, vos couleurs, votre mise en page et vos sauts de page. Les sections et entrées masquées sont laissées de côté.
+- **Word** garde votre contenu, vos titres et vos listes dans un document modifiable. Les détails visuels comme les colonnes, les couleurs et les icônes sont simplifiés, votre photo n'est pas incluse, et le contenu masqué est laissé de côté. Les entrées suivent votre réglage **Ordre des lignes**, mais pas les dispositions ni les accents des en-têtes ; voir [Changer l'apparence des entrées](/fr/guides/changing-how-entries-look).
+- **OpenDocument** garde votre contenu dans un document modifiable et simplifié, enregistré au standard ouvert `.odt` pour LibreOffice, OpenOffice et d'autres éditeurs open source. Il suit **Ordre des lignes** sans les dispositions ni les accents des en-têtes d'entrée. Votre photo n'est pas incluse.
+- **Markdown** garde les titres, les listes, les liens, le texte en gras et en italique. Il laisse de côté le contenu masqué et tout le design visuel.
+- **JSON** garde tout : chaque section et entrée, y compris les masquées, vos réglages de design et vos notes privées. Pour le restaurer, sélectionnez **Importer** dans Documents et choisissez le fichier. L'importation crée un nouveau CV ; elle n'en écrase pas un.
+
+<Warning>
+  Un fichier JSON inclut vos notes privées et vos entrées masquées. Traitez-le comme une sauvegarde pour vous-même, pas comme un fichier à envoyer aux
+  employeurs.
+</Warning>
+
+## Imprimer votre CV {#print-your-resume}
+
+<Steps>
+  <Step title="Ouvrez le menu de téléchargement">Dans la barre de l'éditeur, sélectionnez la flèche à côté de **Télécharger le PDF**.</Step>
+  <Step title="Sélectionnez Imprimer">
+    Sélectionnez **Imprimer**. Agent4Jobs Resume prépare le même PDF que celui que vous téléchargeriez et ouvre la boîte de dialogue d'impression de votre navigateur. Si
+    votre navigateur la bloque, le PDF s'ouvre dans un nouvel onglet afin que vous puissiez l'imprimer depuis là.
+  </Step>
+</Steps>
+
+<Frame caption="Choisissez un format ou imprimez depuis le menu de téléchargement">
+  <img
+    src="/images/guides/exporting-your-resume/document-menu-print.webp"
+    alt="Menu de téléchargement avec Nom du fichier, PDF, Word, OpenDocument, Markdown, JSON et Imprimer"
+  />
+</Frame>
+
+L'impression utilise le PDF : l'imprimé correspond donc au fichier que les recruteurs reçoivent.
+
+## Téléchargements par les visiteurs
+
+Si votre CV a un lien public, les visiteurs peuvent télécharger le PDF depuis la page publique, sauf si vous désactivez **Les visiteurs peuvent télécharger le PDF**. Ils peuvent aussi télécharger un fichier Word modifiable si vous activez **Les visiteurs peuvent télécharger Word**, qui est désactivé par défaut. Ces téléchargements apparaissent dans vos statistiques. Voir [Partager votre CV comme page web](/fr/guides/sharing-your-resume-publicly).
+
+Les fichiers PDF et Word publics suivent les réglages de confidentialité des coordonnées de la page web. Vos propres exports depuis l'éditeur gardent vos
+coordonnées : vérifiez donc le fichier avant de l'envoyer. En tant que propriétaire connecté, vous pouvez télécharger votre propre PDF sans saisir
+le mot de passe du lien public, même quand les téléchargements des visiteurs sont désactivés.
+
+## Exporter depuis l'application native
+
+Sélectionnez **Télécharger** dans l'éditeur pour ouvrir **Téléchargement et historique**, puis choisissez **Format de fichier** et vérifiez **Nom du fichier**.
+Pour le PDF, sélectionnez **Partager le PDF** ; la feuille de partage du système vous permet d'envoyer le fichier ou de l'enregistrer chez un fournisseur de stockage. Les autres
+formats et les lettres de motivation liées exigent une connexion. Un PDF local peut être créé hors ligne si ses polices et images sont
+déjà en cache. **Partager** est un mode d'éditeur séparé pour publier une page web.
+
+<Note>
+  Sur le site web, **Télécharger le PDF**, **Partager** et leurs raccourcis sont indisponibles pendant que vous êtes hors ligne. Ils reviennent
+  quand votre connexion revient. L'export PDF local de l'application native a la prise en charge hors ligne décrite ci-dessus.
+</Note>
+
+## Guides associés
+
+- [Exporter un CV en Markdown](/fr/guides/exporting-resume-to-markdown) : à quoi ressemble le fichier Markdown et où il est utile.
+- [Écrire une lettre de motivation](/fr/guides/writing-a-cover-letter) : les lettres ont leur propre menu de téléchargement sur le site web.
+- [Faire tenir le contenu sur une page](/fr/guides/fitting-content-on-a-page) : rangez les sauts de page avant de télécharger.
+- [Exporter vos données](/fr/guides/exporting-your-data) : téléchargez tout votre compte en une fois.
+- [Importer des CV](/fr/guides/importing-resumes) : rapportez une sauvegarde JSON dans Agent4Jobs Resume.

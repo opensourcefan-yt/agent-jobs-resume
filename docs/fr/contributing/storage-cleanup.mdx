@@ -1,0 +1,98 @@
+---
+title: "Tâches de nettoyage du stockage"
+description: "Inspectez et récupérez le travail d'effacement durable du stockage sur une installation auto-hébergée."
+---
+
+Ce guide s'adresse aux exploitants auto-hébergés et aux contributeurs enquêtant sur l'effacement du stockage.
+
+La suppression permanente de documents et de comptes écrit des lignes `storage_cleanup_job` dans la même transaction de base de données que la suppression de la ligne.
+Une ligne reste jusqu'à ce que son préfixe de stockage soit vérifié vide. Les tâches sont un travail d'effacement interne : elles ne sont pas exposées dans
+l'interface du produit.
+
+## Ce qui s'exécute
+
+- Serveur Node : `startup/storage-cleanup.ts` chaque minute.
+- Vercel : le cron existant `/api/career/run` vide aussi le nettoyage.
+- Cloudflare : le gestionnaire planifié exécute le nettoyage aux côtés du lanceur de carrière et attend les deux avant de fermer le pool.
+- Les passes immédiates post-suppression sont bornées ; elles réduisent le délai mais ne sont pas la garantie de durabilité.
+
+Les échecs de nettoyage du stockage ne bloquent jamais la suppression du document/compte. La tâche durable est la cible de nouvelle tentative.
+
+## Signaux
+
+Les planificateurs journalisent un agrégat assaini lorsque le nettoyage subsiste :
+
+```text
+[storage-cleanup] Cleanup work remains. See docs/contributing/storage-cleanup.mdx for inspection and requeue.
+{ completed, missing, failed, partial, abandoned }
+```
+
+L'agrégat ci-dessus ne contient aucune clé de stockage, aucun ID de propriétaire ni erreur de fournisseur. Inspectez la table directement lorsque le signal se répète.
+
+## Inspecter
+
+Agrégat borné, sûr à exécuter en production :
+
+```sql
+SELECT status, count(*)
+FROM storage_cleanup_job
+GROUP BY status
+ORDER BY status;
+```
+
+Les détails des tâches sont privés : `id` peut contenir un ID de propriétaire, et `last_error` peut contenir des chemins ou identifiants de fournisseur. Inspectez-les
+localement ; ne les collez pas dans un canal d'incident. Échecs récents :
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'pending'
+ORDER BY next_attempt_at
+LIMIT 50;
+```
+
+Tâches abandonnées, que les nouvelles tentatives automatiques ne reprennent plus :
+
+```sql
+SELECT id, attempts, last_error, created_at, updated_at
+FROM storage_cleanup_job
+WHERE status = 'abandoned'
+ORDER BY updated_at
+LIMIT 50;
+```
+
+La même restriction s'applique à `owner_id` et `storage_key`, qui contiennent des identifiants de compte et des chemins de stockage.
+
+## Récupérer
+
+Une fois le stockage de nouveau sain, remettez les tâches abandonnées en file. Réinitialisez les tentatives et le jeton de bail afin que le planificateur effectue une nouvelle
+exécution bornée. Gardez le propriétaire et la clé inchangés :
+
+```sql
+UPDATE storage_cleanup_job
+SET status = 'pending',
+    attempts = 0,
+    claim_token = NULL,
+    next_attempt_at = now(),
+    last_error = NULL
+WHERE status = 'abandoned';
+```
+
+Les tâches en attente réessaient automatiquement. Pour réessayer une tâche immédiatement dans un environnement contrôlé, définissez son `next_attempt_at`
+à `now()` au lieu de réinitialiser ses tentatives.
+
+Ne supprimez jamais une ligne de nettoyage à la main sauf si son préfixe de stockage a été vérifié disparu. Une ligne est la seule cible d'effacement
+restante après une suppression réussie dans la base de données.
+
+## Suppression de compte
+
+Supprimer un utilisateur exécute un déclencheur de base de données qui remplace les tâches plus étroites de ce propriétaire par une seule tâche `uploads/<owner-id>`
+dans la même transaction. La table n'a intentionnellement aucune clé étrangère d'utilisateur, donc la suppression de compte ne peut pas faire disparaître en cascade
+la cible d'effacement. Les suppressions Better Auth/admin/invité et le chemin de suppression de compte du produit utilisent tous ce déclencheur.
+
+La publication de téléversement détient le même verrou de propriétaire que la suppression. Un téléversement commencé se termine avant que la suppression puisse être validée ; un téléversement
+dont le compte a déjà disparu est refusé. La liaison d'invité exclut à la fois les préfixes d'effacement en attente et abandonnés de son
+instantané de copie, afin que les fichiers supprimés ne puissent pas s'échapper dans le compte de destination.
+
+Les anciennes instances de serveur ne prennent pas ces verrous. Pendant une mise à niveau, videz leurs téléversements actifs et demandes de liaison de compte
+avant de démarrer les nouveaux travailleurs de suppression ; un déploiement à versions mixtes ne fournit pas cette garantie de publication.

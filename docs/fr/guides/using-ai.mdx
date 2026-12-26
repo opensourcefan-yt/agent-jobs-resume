@@ -1,0 +1,343 @@
+---
+title: "Connecter un fournisseur d'IA"
+description: "Ajoutez votre propre clé de fournisseur d'IA dans Agent4Jobs Resume, testez la connexion et choisissez quel fournisseur l'assistant et les autres fonctions d'IA utilisent."
+---
+
+Agent4Jobs Resume n'inclut pas son propre modèle d'IA. Pour utiliser l'assistant, les importations IA, la rédaction et les autres fonctions d'IA, connectez un fournisseur tel qu'OpenAI, Anthropic ou Google Gemini. Tout le reste dans l'application fonctionne sans IA.
+
+Sur une instance auto-hébergée, l'administrateur peut [configurer un fournisseur partagé](/fr/self-hosting/job-search-and-ai).
+Les paramètres indiquent alors que l'IA est activée globalement, et les contrôles de fournisseur personnel sont masqués. Vous pouvez utiliser les fonctions d'IA
+sans saisir votre propre clé. Les étapes ci-dessous s'appliquent lorsque les fournisseurs personnels sont disponibles.
+
+## Avant de commencer
+
+- Obtenez une clé API depuis le tableau de bord de votre fournisseur. Vous payez le fournisseur directement pour ce que vous utilisez. Ollama local et les serveurs compatibles OpenAI tels que LM Studio peuvent se connecter sans clé.
+- Sachez quel modèle vous voulez utiliser, comme `gpt-6-luna` ou `claude-haiku-5-5`. Agent4Jobs Resume suggère un modèle par défaut pour chaque fournisseur, mais votre compte peut ne pas avoir accès à chaque modèle.
+
+Les paramètres **IA** personnels affichent un rappel de facturation avant et après la connexion d'un fournisseur. Votre fournisseur peut facturer votre compte pour les demandes faites avec votre clé API, selon son forfait. Les connexions gérées par le serveur affichent plutôt **Géré par votre serveur**.
+
+## Ajouter un fournisseur
+
+<Steps>
+  <Step title="Ouvrir les paramètres IA">
+    Sélectionnez votre nom en bas de la barre latérale pour ouvrir les **Paramètres**, puis choisissez **IA**. Vous pouvez aussi aller directement à `https://agent4jobs.vercel.app/dashboard/settings/ai`. Les instances auto-hébergées utilisent leur propre adresse.
+  </Step>
+  <Step title="Commencer à ajouter un fournisseur">
+    Sous **Connexions**, sélectionnez **Ajouter une connexion**.
+  </Step>
+  <Step title="Choisir le fournisseur et remplir les champs">
+    Choisissez votre fournisseur dans la liste **Fournisseur**. Agent4Jobs Resume suggère son **Modèle** habituel. Utilisez **Obtenir une clé API** pour ouvrir les paramètres de clé de ce fournisseur, puis collez votre clé dans **Clé API**. Changer de fournisseur efface la clé saisie. Modifiez le modèle si vous en voulez un différent.
+
+    Pour un fournisseur nommé, dépliez **Nom et URL de base** uniquement lorsque vous voulez un **Nom** ou une **URL de base** personnalisés. Une adresse personnalisée existante s'affiche lorsque vous modifiez la connexion. Pour les deux fournisseurs compatibles OpenAI, **URL de base (requise)** reste visible. Saisissez une adresse `http://` ou `https://` ; une adresse invalide ou manquante reçoit une explication en ligne et ne peut pas être enregistrée. Le serveur vérifie séparément quelles adresses il autorise.
+
+    <Frame caption="Ajouter une connexion IA en une boîte de dialogue">
+      <img src="/images/guides/using-ai/add-provider-dialog.webp" alt="Boîte de dialogue Ajouter une connexion avec fournisseur, clé, modèle, modèles de tâche, nom et URL de base, et Enregistrer et tester" />
+    </Frame>
+
+  </Step>
+  <Step title="Enregistrer et tester">
+    Sélectionnez **Enregistrer et tester**. Agent4Jobs Resume enregistre le fournisseur, puis lui envoie une petite demande pour vérifier que la clé, l'adresse et chaque modèle que vous avez configuré fonctionnent. Si le test réussit, la boîte de dialogue se ferme et le fournisseur est prêt à l'emploi.
+  </Step>
+</Steps>
+
+Si le test échoue, la boîte de dialogue explique la cause et la récupération dans votre langue. Réessayer **Enregistrer et tester** met à jour la même connexion enregistrée. Vous pouvez aussi la fermer et utiliser **Modifier** plus tard.
+
+Après votre première connexion réussie dans les paramètres, **L'IA est prête** propose cinq prochaines étapes sur le web et le mobile :
+
+- **Améliorer la ligne sélectionnée** : choisissez un CV, puis sélectionnez le texte que vous voulez améliorer dans Écrire.
+- **Relire la rédaction** : choisissez un CV et ouvrez son contrôle de rédaction.
+- **Vérifier l'adéquation** : choisissez une candidature et ouvrez Adéquation.
+- **Nouvelle lettre de motivation** : ouvrez la création de lettre, avec un CV optionnel.
+- **Demander au coach** : ouvrez le coach Carrière.
+
+Si vous n'avez pas encore de CV ni de candidatures, les sélecteurs proposent de créer un CV ou d'enregistrer un emploi. Ouvrir une prochaine étape ne génère pas de texte et n'envoie pas vos documents à l'IA. Chaque action IA demande toujours une approbation avant l'envoi. Vous pouvez ignorer ces suggestions ; ajouter une autre connexion fonctionnelle ne les affiche pas à nouveau. La configuration ouverte depuis une tâche de modification ou de coaching vous garde dans cette tâche.
+
+<Frame caption="Choisissez quoi faire après avoir connecté votre premier fournisseur d'IA">
+  <img
+    src="/images/guides/using-ai/first-connection-next-steps.png"
+    alt="L'IA est prête propose Améliorer la ligne sélectionnée, Relire la rédaction, Vérifier l'adéquation, Nouvelle lettre de motivation et Demander au coach, avec un bouton d'ignorance"
+  />
+</Frame>
+
+### Les champs
+
+| Champ             | Quoi saisir                                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fournisseur**      | L'entreprise ou le service qui exécute le modèle.                                                                                                                                             |
+| **Clé API**       | La clé du tableau de bord de votre fournisseur. Requise sauf pour Ollama et les services compatibles OpenAI, où vous pouvez la laisser vide pour un serveur local qui ne nécessite pas d'authentification. |
+| **Modèle**         | Le nom du modèle exactement comme votre fournisseur l'écrit. Requis.                                                                                                                            |
+| **Modèle rapide**    | Optionnel. Le modèle pour l'importation de CV, Améliorer et la lecture des offres d'emploi. Laissez-le vide pour utiliser **Modèle**.                                                                               |
+| **Modèle capable** | Optionnel. Le modèle pour l'assistant et les brouillons de lettre. Laissez-le vide pour utiliser **Modèle**.                                                                                               |
+| **Nom**          | Une étiquette que vous reconnaîtrez, comme « Work OpenAI ». Sous **Nom et URL de base** pour les fournisseurs nommés. Si vous le laissez vide, le nom du fournisseur est utilisé.                                   |
+| **URL de base**      | L'adresse où vont les demandes. Sous **Nom et URL de base** pour les fournisseurs nommés ; requise et visible pour les services compatibles OpenAI. La modifier nécessite à nouveau la clé API.                  |
+
+### Choisir un modèle
+
+Utilisez **Choisir un modèle**, la flèche à côté de **Modèle**, pour voir les choix intégrés même lorsqu'un modèle est déjà sélectionné. **Recommandé** propose des suggestions pour le travail quotidien et une alternative **Plus capable**. **Tous les modèles** contient les choix intégrés supplémentaires. Sur le web, taper filtre la liste ; sur mobile, le sélecteur a un champ de recherche.
+
+OpenAI commence avec `gpt-6-luna`, un modèle rapide et moins coûteux pour le travail quotidien. Les valeurs par défaut sont des suggestions de départ pour les nouvelles connexions. Les modèles enregistrés restent tels que vous les avez définis jusqu'à ce que vous les modifiiez.
+
+<Frame caption="Choisissez un modèle intégré ou saisissez votre propre ID de modèle">
+  <img
+    src="/images/guides/using-ai/model-choices.webp"
+    alt="Sélecteur de modèle OpenAI avec les groupes Recommandé et Tous les modèles"
+  />
+</Frame>
+
+La liste intégrée est sélectionnée pour le texte et l'utilisation d'outils. Votre point de terminaison et votre forfait décident quels modèles sont disponibles. Vous pouvez saisir tout ID de modèle que votre point de terminaison prend en charge, y compris un modèle privé ou personnalisé. Certains fournisseurs n'ont pas de suggestions intégrées ; leur champ de modèle reste modifiable. Vérifiez la prise en charge des appels d'outils auprès de votre fournisseur lorsque vous choisissez un modèle personnalisé pour l'assistant.
+
+### Modèles de tâche (optionnel)
+
+Pour un coût inférieur sans changer votre modèle quotidien, dépliez **Modèles de tâche** sous **Modèle** sur le web ou le mobile et choisissez :
+
+- Un **Modèle rapide** pour l'importation de CV, Améliorer et la lecture des offres d'emploi.
+- Un **Modèle capable** pour l'assistant et les brouillons de lettre.
+
+Laissez l'un ou l'autre champ vide pour utiliser le modèle ci-dessus. Une connexion avec un modèle continue donc de fonctionner exactement comme avant, avec la même clé, le même fournisseur et la même approbation. Les modèles de tâche utilisent cette même connexion ; Agent4Jobs Resume ne bascule jamais vers un autre fournisseur.
+
+**Enregistrer et tester** vérifie chaque modèle que vous avez configuré. Si l'un n'est pas disponible, la connexion reste désactivée jusqu'à ce que vous le corrigiez ou l'effaciez, afin qu'un modèle non pris en charge ne soit jamais utilisé silencieusement. Modifier un modèle de tâche nécessite aussi un nouveau test, et met en pause le travail IA planifié jusqu'à ce que vous réactiviez chaque planification. Chaque boîte de dialogue d'approbation nomme le modèle qui recevra cette action.
+
+<Frame caption="Modèles rapide et capable optionnels sur une connexion testée">
+  <img
+    src="/images/guides/using-ai/task-models.webp"
+    alt="Boîte de dialogue Ajouter un fournisseur avec Modèles de tâche (optionnel) déplié, montrant les champs Modèle rapide et Modèle capable vides au-dessus des Paramètres avancés repliés"
+  />
+</Frame>
+
+### Fournisseurs pris en charge {#supported-providers}
+
+Les suggestions favorisent des modèles rapides et rentables pour les tâches IA quotidiennes. Elles s'appliquent lors de l'ajout d'un fournisseur ; les modèles enregistrés restent tels que sélectionnés. Vous pouvez saisir un autre modèle disponible pour votre compte.
+
+| Fournisseur                    | Modèle par défaut                                        | URL de base par défaut                                   |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| OpenAI                      | `gpt-6-luna`                                         | `https://api.openai.com/v1`                        |
+| Anthropic Claude            | `claude-haiku-5-5`                                   | `https://api.anthropic.com/v1`                     |
+| Google Gemini               | `gemini-3.5-flash-lite`                              | `https://generativelanguage.googleapis.com/v1beta` |
+| Vercel AI Gateway           | `openai/gpt-6-luna`                                  | `https://ai-gateway.vercel.sh/v3/ai`               |
+| OpenRouter                  | `anthropic/claude-haiku-5.5`                         | `https://openrouter.ai/api/v1`                     |
+| Mistral AI                  | `mistral-small-latest`                               | `https://api.mistral.ai/v1`                        |
+| Cohere                      | `command-r7b-12-2024`                                | `https://api.cohere.com/v2`                        |
+| xAI Grok                    | `grok-4.3`                                           | `https://api.x.ai/v1`                              |
+| Groq                        | `openai/gpt-oss-20b`                                 | `https://api.groq.com/openai/v1`                   |
+| DeepSeek                    | `deepseek-flash`                                     | `https://api.deepseek.com/v1`                      |
+| Together.ai                 | `Qwen/Qwen3.8-Flash`                                 | `https://api.together.xyz/v1`                      |
+| Fireworks                   | `accounts/fireworks/models/deepseek-v4p1-flash-1017` | `https://api.fireworks.ai/inference/v1`            |
+| Cerebras                    | `qwen-3.8-27b`                                       | `https://api.cerebras.ai/v1`                       |
+| Perplexity                  | `sonar`                                              | `https://api.perplexity.ai`                        |
+| Ollama                      | `gpt-oss:20b-cloud`                                  | `https://ollama.com/api`                           |
+| Compatible OpenAI           | aucun, saisissez le vôtre                                 | aucun, saisissez le vôtre                               |
+| Compatible OpenAI Responses | aucun, saisissez le vôtre                                 | aucun, saisissez le vôtre                               |
+
+Ollama utilise par défaut un modèle cloud pour son URL de base hébergée. Pour un serveur Ollama local, saisissez le nom d'un modèle installé sur ce serveur et modifiez l'URL de base.
+
+Choisissez **Compatible OpenAI** pour un service qui prend en charge Chat Completions (`/chat/completions`). Choisissez **Compatible OpenAI Responses** lorsque le service nécessite l'API Responses (`/responses`). Saisissez le modèle et l'URL de base, comme `https://gateway.example.com/v1`. Agent4Jobs Resume ajoute le chemin du point de terminaison. Laissez la clé API vide uniquement si votre service accepte les demandes non authentifiées.
+
+Pour les connexions Responses, gardez les identifiants, les paramètres de requête et les fragments hors de l'URL de base. Agent4Jobs Resume envoie `store: false` avec chaque demande. Vérifiez la politique de conservation propre de la passerelle avant de partager vos données.
+
+L'URL de base doit commencer par `https://` et pointer vers une adresse publique. Sur l'instance hébergée, cela signifie qu'un modèle s'exécutant sur votre propre ordinateur (par exemple, un Ollama local) ne peut pas être connecté. Les auto-hébergeurs peuvent autoriser les adresses locales et `http://` ; voir [Variables d'environnement](/fr/self-hosting/environment-variables).
+
+## Tester à nouveau un fournisseur
+
+Chaque fournisseur enregistré apparaît comme une ligne sous **Connexions**, montrant son nom, son modèle et les quatre derniers caractères de la clé. Lorsque vous définissez des modèles de tâche, la ligne montre aussi quel modèle les tâches rapides et capables utilisent. La ligne affiche **Désactivé** à côté du nom lorsque le fournisseur n'est pas utilisé.
+
+<Frame caption="Vos connexions IA">
+  <img
+    src="/images/guides/using-ai/provider-row-connected.png"
+    alt="Paramètres IA avec la connexion fictive Work OpenAI"
+  />
+</Frame>
+
+Sélectionnez **Tester** sur une ligne pour la vérifier à nouveau. Le résultat apparaît séparément : **Connecté** avec le temps aller-retour (par exemple, **Connecté · 420 ms**), ou une erreur expliquant quoi vérifier. Le bouton revient à **Tester**, vous pouvez donc le relancer. Un test échoué rend la connexion indisponible. Un test réussi la rend prête sauf si vous l'avez délibérément désactivée ; **Tester** préserve ce choix. Activez-la dans **Modifier** lorsque vous voulez l'utiliser à nouveau.
+
+Un test échoué affiche l'un de ces messages :
+
+| Message                                                                                        | Quoi vérifier                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La clé a été rejetée. Vérifiez la clé et testez à nouveau.                                            | Le fournisseur a répondu avec 401 ou 403, ou aucune clé n'a été saisie. Collez à nouveau la clé et confirmez qu'elle appartient à ce fournisseur.                                                                                                                                                                      |
+| Le modèle n'était pas disponible ou n'a pas pu terminer le test. Vérifiez son nom ou essayez un autre modèle. | Le fournisseur a répondu avec 404 ou ne connaît pas le modèle. Vérifiez l'ID du modèle, ou l'URL de base si vous l'avez modifiée.                                                                                                                                                                                |
+| Le service n'a pas pu être atteint. Vérifiez l'adresse et la connexion, puis réessayez.             | Le serveur Agent4Jobs Resume n'a pas pu se connecter à l'URL de base, ou le fournisseur n'a pas répondu dans les 30 secondes. Sur une instance auto-hébergée, le serveur a besoin d'un accès réseau au fournisseur ; augmentez [`AI_TEST_TIMEOUT_MS`](/fr/self-hosting/environment-variables#ai-and-redis) pour les modèles locaux lents. |
+| Saisissez l'URL de base de l'API de votre service et testez à nouveau.                                         | L'URL de base ne pointe pas vers l'API du fournisseur. Utilisez l'URL de base de l'API de la documentation de votre fournisseur.                                                                                                                                                                                      |
+| Le fournisseur a limité cette demande. Attendez et réessayez ; vérifiez le quota de votre compte.               | Le fournisseur a répondu avec 429. Attendez, puis vérifiez votre quota et votre facturation auprès du fournisseur.                                                                                                                                                                                                      |
+| Le fournisseur a signalé une erreur de serveur. Réessayez plus tard.                                         | Le fournisseur a répondu avec une erreur 5xx. Réessayez plus tard.                                                                                                                                                                                                                                        |
+| Il n'a pas répondu. Vérifiez la clé, le modèle et l'URL de base.                                   | Le test a échoué pour une autre raison. Vérifiez les trois champs et testez à nouveau.                                                                                                                                                                                                                      |
+
+Le menu **⋯** de chaque ligne a **Supprimer le fournisseur**, vous pouvez donc retirer une connexion sans l'ouvrir.
+
+## Modifier, désactiver ou supprimer un fournisseur
+
+Sélectionnez **Modifier** sur la ligne d'un fournisseur.
+
+<Frame caption="Modifier un fournisseur enregistré sans exposer sa clé">
+  <img
+    src="/images/guides/using-ai/edit-provider-dialog.webp"
+    alt="Boîte de dialogue Modifier le fournisseur pour Fictional custom OpenAI avec les champs Avancés dépliés, une URL de base locale personnalisée et la clé enregistrée laissée vide"
+  />
+</Frame>
+
+- **Modifiez la clé, le modèle, les modèles de tâche, le nom ou l'URL de base**, puis sélectionnez **Enregistrer et tester**. Laissez **Clé API** vide pour conserver la clé enregistrée. Modifier la clé, le modèle, les modèles de tâche ou l'URL de base désactive le fournisseur jusqu'à ce que le nouveau test réussisse.
+- **Activez-le ou désactivez-le** avec **Utiliser ce fournisseur**. Seul un fournisseur ayant réussi son test peut être activé. Un fournisseur désactivé reste enregistré mais n'est proposé nulle part dans l'application.
+- **Supprimez-le** depuis le menu **⋯** de la ligne ou le bouton **Supprimer le fournisseur** sous **Modifier**, puis confirmez avec le bouton rouge **Supprimer le fournisseur**. Choisissez **Conserver le fournisseur** pour le garder. Le fournisseur et sa clé stockée ne sont retirés qu'après confirmation.
+
+<Frame caption="Confirmer avant de supprimer un fournisseur enregistré">
+  <img
+    src="/images/guides/using-ai/provider-delete-confirmation.png"
+    alt="Confirmation de suppression du fournisseur pour Fictional working connection, avec Conserver le fournisseur et un bouton rouge Supprimer le fournisseur"
+  />
+</Frame>
+
+<Warning>
+  La suppression d'un fournisseur ne peut pas être annulée. Les conversations conservent leur historique et les modifications en attente, mais l'envoi se met en pause jusqu'à ce que vous
+  choisissiez explicitement une autre destination. Les documents et les modifications que vous avez déjà acceptés ne sont pas affectés.
+</Warning>
+
+## Voir votre utilisation de l'IA {#see-your-ai-usage}
+
+Ouvrez **Paramètres → IA → Cette semaine**. Sur mobile natif, ouvrez **Paramètres → Fournisseurs d'IA**. Le rapport montre les tentatives de demande enregistrées pour votre compte, groupées par connexion, action et modèle demandé. Sélectionnez **Actualiser l'utilisation** pour lire les derniers totaux. Les semaines vont du lundi au dimanche dans le fuseau horaire enregistré de votre compte ; le rapport montre ses dates et son fuseau horaire.
+
+Une tentative de demande signifie un appel au transport du fournisseur après les vérifications d'autorisation et de contexte du serveur. Une nouvelle tentative compte à nouveau. Si un assistant appelle un modèle, exécute un outil, puis appelle à nouveau le modèle, cela fait deux tentatives. Les morceaux de flux et les outils qui ne font aucune demande IA n'en ajoutent aucune. Un repli de recherche natif du fournisseur fait une demande IA et compte comme une tentative supplémentaire. Copier, enregistrer ou rouvrir un résultat, les vérifications déterministes, la parole du navigateur et les actions refusées avant l'envoi n'en ajoutent aucune. Les tests de connexion au fournisseur et le travail IA planifié comptent aussi. La recherche et la lecture de pages du service web ordinaire sont en dehors de ce rapport IA. Les nouvelles tentatives explicites de recherche IA Enregistrer un emploi apparaissent comme **Recherche web** ; les replis de chat restent sous l'action de cette conversation. Les anciennes versions de l'application groupent les nouvelles tentatives de recherche IA autonomes sous **Assistant**.
+
+<Frame caption="Gérer les connexions IA et les tentatives de demande">
+  <img
+    src="/images/guides/using-ai/weekly-ai-usage.png"
+    alt="Paramètres IA avec la connexion fictive Work OpenAI, les tentatives de demande de Cette semaine, l'accès Web et la préférence de mémoire"
+  />
+</Frame>
+
+Les tentatives de transport échouées et annulées restent dans l'historique. Ces totaux ne sont ni la facturation du fournisseur, ni des comptages de jetons, ni des coûts, ni la preuve que le fournisseur a reçu une demande. Le serveur enregistre une tentative avant l'E/S réseau, donc une interruption du serveur peut laisser une tentative enregistrée non envoyée. Les demandes antérieures ne sont pas reconstruites lorsque l'enregistrement devient disponible pour la première fois.
+
+Les résultats **Bibliothèque** de l'espace de travail enregistré et les revues **Contrôle → Rédaction** montrent leur nombre de tentatives enregistrées, l'étiquette de connexion, le type de fournisseur et le modèle demandé. Les brouillons de corps de lettre acceptés montrent aussi leurs sources dans l'éditeur de lettre et l'Historique. La sélection de brouillon antérieure, les révisions et la récupération préservent les références correspondantes. Les sources de réponses IA réutilisées conservent leur lignée enregistrée ; les enregistrer ou les réutiliser ne fait pas une autre demande au fournisseur. Les anciens résultats disent **Historique des demandes IA indisponible pour ce résultat.** au lieu de deviner un nombre.
+
+Les importations IA PDF et Word relues conservent leurs sources dans l'**Historique** du CV sur le web et le mobile, y compris les copies possédées et les versions enregistrées. Les sources restent en dehors du JSON de CV portable et des téléchargements des employeurs. Les résultats d'importation d'un ancien serveur peuvent n'avoir aucune source enregistrée ; les relire n'est pas automatique. Voir [Importer un CV](/fr/guides/importing-resumes#review-what-came-in).
+
+**Améliorer** montre les tentatives enregistrées de la suggestion relue, la connexion et le modèle d'origine. **Remplacer** conserve ces sources avec le CV ou la lettre modifié ; **Garder le mien** laisse le document inchangé. Annuler et Rétablir transportent les sources avec la formulation acceptée, y compris une suggestion avec une formulation identique. Les sources d'importation ou de brouillon antérieures restent. Enregistrer, récupérer, Annuler et Rétablir ne génèrent jamais à nouveau ; le rapport hebdomadaire compte toujours la tentative d'origine si vous rejetez ou annulez son résultat. Les suggestions d'un ancien serveur restent utilisables avec un historique de demandes inconnu.
+
+Accepter une modification de l'assistant ou une réécriture **Rédaction** conserve aussi les sources enregistrées du résultat sauvegardé avec le document. Les modifications en attente, rejetées et périmées n'ajoutent aucune source. Annuler restaure le contenu et les sources antérieurs ; accepter à nouveau réutilise le résultat enregistré. Si plusieurs modifications acceptées partagent une réponse, n'en annuler qu'une conserve la source de cette réponse pour les autres. Ces actions ne font aucune nouvelle demande au fournisseur, et les anciens enregistrements sans sources restent inconnus.
+
+<Frame caption="L'Historique conserve la source d'origine de la revue Rédaction acceptée après la suppression de sa connexion fictive.">
+  <img
+    src="/images/guides/using-ai/accepted-writing-sources.png"
+    alt="Historique du CV montrant une tentative de demande IA de Fictional Review AI, fournisseur compatible OpenAI, modèle review-main, et les versions enregistrées actuelle et antérieure."
+  />
+</Frame>
+
+Renommer, modifier ou supprimer une connexion ne réécrit pas ses étiquettes ni modèles historiques. L'utilisation reste lisible sans fournisseur d'IA actif. L'exportation du compte inclut l'historique d'utilisation, et la suppression du compte le retire. Un ancien serveur sans rapport affiche un avis de mise à jour/nouvelle tentative.
+
+## Quel fournisseur est utilisé {#which-provider-is-used}
+
+Vous pouvez enregistrer plusieurs fournisseurs, par exemple un par compte ou un par modèle.
+
+- Un fournisseur est votre **par défaut**, marqué **Par défaut** dans **Paramètres → IA**. Pour le modifier, choisissez **Définir par défaut** sur un autre fournisseur activé et testé. Chaque fonction IA où vous ne choisissez pas de fournisseur utilise celui par défaut.
+- La première connexion fonctionnelle devient le par défaut explicite. Utiliser une autre connexion dans une conversation ne le modifie pas. Si celui par défaut est indisponible, d'autres actions proposent la connexion fonctionnelle la plus ancienne et vous demandent d'approuver cette destination avant l'envoi.
+- Les conversations conservent le fournisseur avec lequel elles ont commencé. Lorsqu'il cesse de fonctionner, l'historique et les propositions en attente restent lisibles. Choisissez un autre modèle et approuvez l'envoi des messages antérieurs là-bas avant de continuer. La préparation planifiée utilise uniquement sa connexion sélectionnée. Supprimer ou désactiver cette connexion, ou modifier sa clé, son modèle ou son adresse, met en pause les planifications associées et annule le travail en file d'attente. Choisissez une connexion testée et approuvez-la lorsque vous réactivez la planification ; elle ne bascule jamais automatiquement vers celui par défaut. Une demande déjà envoyée ne peut pas être rappelée.
+- La mise à niveau vers la planification liée au destinataire met en pause une fois les planifications de préparation aux entretiens existantes. Relisez-les et activez-les à nouveau pour approuver leur connexion. Si un administrateur modifie les détails d'une connexion gérée par le serveur, le travail planifié refuse cette destination modifiée jusqu'à ce que vous l'approuviez à nouveau.
+- Dans **Utiliser ce fournisseur**, l'interrupteur montre le résultat enregistré de chaque modification. Si l'activer ou le désactiver échoue, l'interrupteur reste tel qu'enregistré et la boîte de dialogue dit pourquoi.
+- L'entraînement vocal utilise celui par défaut lorsque son fournisseur propose des modèles vocaux, sinon un autre fournisseur qui le fait, sinon votre navigateur.
+- L'**assistant** vous permet de changer de modèle depuis le menu de modèle dans son en-tête à tout moment. Voir [Utiliser l'assistant](/fr/guides/using-the-assistant).
+- **Contrôle → Rédaction** vous permet de choisir le fournisseur pour chaque revue.
+
+## Se connecter depuis l'assistant à la place
+
+Si aucun fournisseur n'est encore connecté, ouvrir l'assistant dans l'éditeur affiche **Connecter un fournisseur d'IA** avec OpenAI, Anthropic et **Autre · Compatible OpenAI**. Saisissez votre clé et votre modèle là et sélectionnez **Connecter**. Il enregistre et teste le fournisseur de la même manière que les paramètres. Chaque tâche bloquée a aussi **Configurer l'IA**, qui ouvre la même configuration sans quitter votre travail. Les connexions enregistrées existantes affichent des contrôles de réparation au lieu du texte de première utilisation. Pour les autres fournisseurs, utilisez **IA**.
+
+Si la recherche de connexion échoue, réessayez-la avant de configurer un autre fournisseur. Vos connexions enregistrées n'ont pas changé. Les planifications de préparation aux entretiens affichent une action de nouvelle tentative pendant que les connexions sont indisponibles ; la configuration revient après une recherche réussie.
+
+![La préparation aux entretiens conserve son formulaire et propose Réessayer lorsque les connexions IA ne peuvent pas être chargées](/images/guides/career/rx98-schedule-lookup-error.png)
+
+<Frame caption="L'assistant a besoin d'un fournisseur ; la modification manuelle reste disponible">
+  <img
+    src="/images/guides/using-ai/assistant-connect-provider.webp"
+    alt="Choix de connexion de l'assistant à côté de l'éditeur, sans fournisseur d'IA connecté"
+  />
+</Frame>
+
+Les suggestions de fournisseur et de modèle sont livrées avec l'application. Ouvrir les paramètres ne demande ni logos ni catalogue à models.dev. Vous pouvez toujours saisir un ID de modèle personnalisé.
+
+## Comment votre clé est stockée
+
+Votre clé API personnelle est chiffrée sur le serveur Agent4Jobs Resume avec AES-256-GCM avant d'être enregistrée, et elle n'est jamais réaffichée. Les paramètres n'affichent jamais que les quatre derniers caractères. Lorsqu'une fonction a besoin de la clé, le serveur la déchiffre juste assez longtemps pour appeler votre fournisseur.
+
+Les instances auto-hébergées chiffrent les clés avec la variable d'environnement `ENCRYPTION_SECRET`. Jusqu'à ce qu'elle soit définie, **IA** affiche « Les connexions IA ne sont pas disponibles sur ce serveur jusqu'à ce que ENCRYPTION_SECRET soit défini. » Si le secret change plus tard, les clés enregistrées ne peuvent plus être déchiffrées. L'erreur vous demande de saisir à nouveau la clé : ouvrez **Paramètres → IA**, sélectionnez **Modifier** sur le fournisseur, collez la clé, et sélectionnez **Enregistrer et tester**.
+
+## Ce qui est envoyé à votre fournisseur
+
+Les demandes vont du serveur Agent4Jobs Resume au fournisseur que vous avez choisi, en utilisant votre clé. Chaque action interactive vous demande d'approuver son fournisseur, son modèle et ses données avant l'envoi. Annuler garde la tâche disponible. Les modifications de la destination pendant que l'approbation est ouverte nécessitent une autre approbation. Les demandes planifiées ne s'exécutent qu'après que vous activez la planification. Chaque action explique ses entrées et sa connexion :
+
+| Fonction                      | Ce qui est envoyé                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assistant                    | Votre message, le CV ou la lettre ouvert (sauf si vous le retirez du message), l'offre d'emploi et vos notes sur la candidature liée (sauf si vous retirez l'offre), les pièces jointes que vous ajoutez, et les messages antérieurs de la conversation. |
+| **Améliorer la ligne sélectionnée**    | La ligne que vous améliorez et le reste de ce champ.                                                                                                                                                                                         |
+| **Contrôle → Rédaction**          | Le texte de votre CV.                                                                                                                                                                                                                      |
+| Importer un fichier PDF ou Word | PDF : le fichier complet uniquement après avoir choisi la lecture IA ; la lecture locale n'envoie rien. Word : le texte du document extrait après approbation.                                                                                                             |
+| Rédiger une lettre            | Le CV lié et l'offre d'emploi de la candidature.                                                                                                                                                                                          |
+| Ajouter une candidature        | Le texte de l'offre d'emploi que vous collez ou importez depuis une URL.                                                                                                                                                                                              |
+
+Carrière ajoute ces utilisations :
+
+| Action                            | Ce qui est envoyé                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rédaction et revue de l'espace de travail     | L'offre et les détails de la candidature, l'entretien pertinent, les notes, les documents envoyés ou actuels sélectionnés, les faits et histoires utilisables, les préférences, et la réponse ou le message en cours de revue. |
+| Coach Carrière                      | Votre message, les messages antérieurs et les pièces jointes de la conversation, plus le contexte de candidature et de Connaissances que vous laissez activé. La recherche web est une option distincte.               |
+| Briefing d'entretien planifié      | Le contexte d'entretien et de candidature utilisé par la préparation aux entretiens, via la connexion IA choisie par la planification.                                                                             |
+| Transcription vocale               | Votre enregistrement ou fichier audio choisi, à la connexion vocale nommée à côté de l'action.                                                                                                 |
+| Lire une question d'entraînement à voix haute | Le texte de la question, à la connexion vocale sélectionnée ; la parole du navigateur peut être utilisée à la place.                                                                                              |
+
+Les actions de texte de l'espace de travail utilisent votre connexion par défaut. Les **Paramètres vocaux** peuvent utiliser une autre connexion capable de parole ou la parole du navigateur. L'utilisation vocale peut être facturée séparément du coaching textuel. La découverte automatique de rôles utilise votre connexion de recherche web ; elle n'a pas besoin d'un modèle d'IA. Voir [Contrôles et données Carrière](/fr/guides/career-workspace-reference#coach-context-and-ai-actions).
+
+Une connexion directe OpenAI, Anthropic ou Google Gemini peut réessayer la recherche après que le service web rejette sa clé ou épuise son quota, si vous approuvez cette possibilité dans la boîte de dialogue de partage de l'opération. Le repli reçoit la requête approuvée et le pays de recherche, sans ajouter de contexte de document ou de Connaissances. Il peut ajouter des demandes et des frais IA. Les points de terminaison personnalisés et les passerelles compatibles ne sont pas supposés le prendre en charge ; les modèles individuels peuvent encore refuser. La découverte planifiée continue d'utiliser son service web.
+
+Si la recherche web échoue dans Coach ou l'assistant de document, le message nomme une clé rejetée, un quota épuisé ou une limite de demande temporaire. **Configurer l'accès web** ouvre la réparation de connexion personnelle sans perdre votre message non envoyé. Un service géré par le serveur vous dirige plutôt vers l'administrateur du serveur. Si la lecture de page améliorée échoue et que le lecteur intégré réussit, le message dit quel lecteur a été utilisé ; une recherche serveur fonctionnelle reste distincte de votre lecteur de pages personnel.
+
+<Frame caption="Réparer une clé de recherche web rejetée dans Coach ; conversation fictive">
+  <img
+    src="/images/guides/career/coach-web-recovery.png"
+    alt="Coach nomme une clé de recherche web rejetée, propose Configurer l'accès web, et garde le prochain message non envoyé dans le compositeur."
+  />
+</Frame>
+
+Votre fournisseur traite ces données selon ses propres conditions et sa politique de confidentialité. Agent4Jobs Resume conserve les conversations de l'assistant et leurs pièces jointes dans votre compte jusqu'à ce que vous supprimiez la conversation.
+
+## Guides associés
+
+<CardGroup cols={2}>
+  <Card title="Utiliser l'assistant" href="/fr/guides/using-the-assistant">
+    Demandez des modifications et relisez les modifications qu'il propose.
+  </Card>
+  <Card title="Outils de l'assistant" href="/fr/guides/ai-agent-tools">
+    Ce que l'assistant peut lire et faire dans une conversation.
+  </Card>
+  <Card title="Vérifier votre CV" href="/fr/guides/checking-your-resume">
+    Obtenez une revue IA de votre formulation en mode Contrôle.
+  </Card>
+  <Card title="Importer des CV" href="/fr/guides/importing-resumes">
+    Transformez un CV PDF ou Word existant en un CV modifiable.
+  </Card>
+</CardGroup>
+
+<Frame caption="Un test réussi préserve un choix Désactivé délibéré.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off.png"
+    alt="Fournisseur compatible fictif connecté avec succès pendant que Désactivé et Par défaut restent visibles, avec des instructions pour l'activer dans Modifier."
+  />
+</Frame>
+
+<Frame caption="Contrôles de connexion à largeur de téléphone, en apparence claire et sombre.">
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-light.png"
+    alt="Contrôles de connexion IA à largeur de téléphone avec un fournisseur Désactivé après un test réussi."
+  />
+  <img
+    src="/images/guides/using-ai/rx98-provider-off-390-dark.png"
+    alt="Les mêmes contrôles de connexion en apparence sombre."
+  />
+</Frame>
+
+<Frame caption="Une clé rejetée garde Tester disponible et explique quoi vérifier.">
+  <img
+    src="/images/guides/using-ai/provider-error-phone.png"
+    alt="Liste de fournisseurs à largeur de téléphone avec la connexion par défaut en premier et une clé fictive rejetée en dessous, avec Tester toujours disponible."
+  />
+</Frame>
+
+Avant chaque génération, le serveur vérifie à nouveau les documents sélectionnés et les Connaissances partagées, puis vérifie que la connexion IA capturée est toujours disponible. Un fournisseur désactivé ou supprimé, ou des Connaissances exclues, avant cette autorisation empêche la demande. L'autorisation libère les verrous de base de données avant de contacter le fournisseur. Une modification validée après l'autorisation peut courir contre une demande déjà autorisée ; elle ne peut pas rappeler les données déjà envoyées. Modifier celui par défaut ne redirige pas une demande approuvée vers une autre connexion.
+
+Lors de la mise à niveau, les comptes sans par défaut explicite utilisent leur fournisseur fonctionnel le plus ancien. Cela peut modifier la destination utilisée par les anciens clients API et MCP qui suivaient auparavant le fournisseur le plus récemment utilisé. Choisissez un par défaut explicite dans les paramètres IA pour garder une destination précise.

@@ -1,0 +1,120 @@
+---
+title: "Configurer la vérification en deux étapes"
+description: "Activez la vérification en deux étapes dans Agent4Jobs Resume avec une application d'authentification, enregistrez vos codes de secours, et désactivez-la à nouveau lorsque vous en avez besoin."
+---
+
+La vérification en deux étapes (aussi appelée authentification à deux facteurs, ou 2FA) ajoute une deuxième vérification lorsque vous vous connectez : après votre mot de passe, vous saisissez un code à 6 chiffres d'une application d'authentification sur votre téléphone ou ordinateur. Quelqu'un qui apprend votre mot de passe ne peut toujours pas entrer sans lui.
+
+Dans l'application native, sélectionnez **Paramètres → Compte → Vérification en deux étapes** pour ouvrir sa section dans le navigateur intégré authentifié. [Utilisez le même compte que l'application](/fr/guides/updating-your-profile#manage-sign-in-security-in-the-native-app).
+
+## Avant de commencer
+
+- Installez une application d'authentification, comme Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden ou Authy.
+- Votre compte a besoin d'un mot de passe. Si vous vous êtes inscrit avec un compte social, la ligne **Vérification en deux étapes** vous demande de [définir un mot de passe](/fr/guides/updating-your-profile#change-your-password).
+
+## Activer la vérification en deux étapes
+
+<Steps>
+  <Step title="Ouvrir Connexion et sécurité">
+    Sélectionnez votre nom en bas de la barre latérale pour ouvrir **Paramètres**. Sur la page **Compte**, trouvez **Vérification en deux étapes** sous **Connexion et sécurité**.
+  </Step>
+
+  <Step title="Activer l'interrupteur et saisir votre mot de passe">
+    La boîte de dialogue **Activer la vérification en deux étapes** demande votre **Mot de passe**. Saisissez-le et sélectionnez **Continuer**.
+
+    <Frame caption="Commencer la vérification en deux étapes">
+      <img src="/images/guides/setting-up-two-factor-authentication/enter-password.webp" alt="Confirmation du mot de passe avant de configurer la vérification en deux étapes" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Enregistrer vos codes de secours">
+    **Enregistrez vos codes de secours** affiche 10 codes à usage unique, en majuscules et chiffres qui ne se ressemblent pas. Sélectionnez **Télécharger les codes** pour les enregistrer comme fichier texte, ou **Copier les codes** pour les coller quelque part en sécurité, comme votre gestionnaire de mots de passe. Puis sélectionnez **Continuer**.
+
+    <Frame caption="Enregistrez vos codes de secours ; secrets d'exemple masqués">
+      <img src="/images/guides/setting-up-two-factor-authentication/backup-codes.webp" alt="Boîte de dialogue Enregistrez vos codes de secours avec dix valeurs de code d'exemple masquées, Télécharger les codes, Copier les codes et Continuer" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Ajouter Agent4Jobs Resume à votre application d'authentification">
+    Dans **Configurez votre application d'authentification**, scannez le code QR avec votre application. Si vous ne pouvez pas le scanner, utilisez la clé sous **Vous ne pouvez pas scanner ? Saisissez cette clé dans l'application** : elle est affichée par groupes de quatre, et le bouton de copie à côté copie toute la clé.
+
+    <Frame caption="Scannez ou copiez votre secret d'authentification ; secrets d'exemple masqués">
+      <img src="/images/guides/setting-up-two-factor-authentication/scan-qr-code.webp" alt="Boîte de dialogue de configuration de l'authentificateur avec un code QR masqué au-dessus d'une clé secrète masquée, Copier le secret, six cases de code, Annuler et Continuer" />
+    </Frame>
+
+  </Step>
+
+  <Step title="Saisir le code à 6 chiffres">
+    Tapez le code que votre application affiche pour Agent4Jobs Resume ; la première case a déjà le focus. La boîte de dialogue le vérifie dès que le code est complet, ou vous pouvez sélectionner **Continuer**. Un code incorrect est effacé afin que vous puissiez taper le suivant. Un code accepté active la vérification en deux étapes et ferme la boîte de dialogue.
+  </Step>
+</Steps>
+
+L'interrupteur affiche maintenant que la vérification en deux étapes est activée. À partir de votre prochaine connexion, Agent4Jobs Resume demande un code après votre mot de passe.
+
+<Frame caption="Vérification en deux étapes activée">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/two-step-verification-on.webp"
+    alt="Paramètres du compte avec la vérification en deux étapes activée et la navigation Profil autonome"
+  />
+</Frame>
+
+<Warning>
+  Enregistrez les codes de secours avant de continuer vers l'étape de l'authentificateur. Ils ne sont affichés qu'une fois. La vérification en deux étapes
+  reste désactivée jusqu'à ce que votre code d'authentificateur soit accepté. Si vous perdez plus tard votre application d'authentification et n'avez pas de codes de secours,
+  vous ne pouvez pas vous connecter avec votre mot de passe.
+</Warning>
+
+## Se connecter avec un code
+
+Après votre mot de passe, saisissez le code de votre application sur la page **Vérification en deux étapes**. Si vous n'avez pas votre application, sélectionnez **Vous avez perdu l'accès à votre authentificateur ?** et saisissez un code de secours. Chaque code de secours fonctionne une fois. Voir [Se connecter](/fr/guides/signing-in#enter-a-two-step-code) pour les détails.
+
+Se connecter avec une [passkey](/fr/guides/setting-up-passkeys) ou un compte social lié ne demande pas de code.
+
+## Créer de nouveaux codes de secours
+
+Si vous avez épuisé vos codes de secours ou les avez perdus, créez un nouvel ensemble pendant que vous pouvez encore vous connecter. Pendant que la vérification en deux étapes est activée, **Connexion et sécurité** affiche une ligne **Codes de secours**.
+
+<Steps>
+  <Step title="Sélectionner Nouveaux codes">
+    À côté de **Codes de secours**, sélectionnez **Nouveaux codes**.
+  </Step>
+
+  <Step title="Confirmer avec votre mot de passe">
+  Dans **Nouveaux codes de secours**, saisissez votre **Mot de passe** et sélectionnez **Générer de nouveaux codes**. Sélectionnez **Conserver mes codes** pour laisser
+  vos codes actuels inchangés.
+</Step>
+
+  <Step title="Enregistrer les nouveaux codes">
+    Sélectionnez **Télécharger les codes** ou **Copier les codes**, puis **Fait**. Les nouveaux codes ne sont affichés qu'une fois.
+  </Step>
+</Steps>
+
+Le nouvel ensemble remplace l'ancien. Les codes de secours que vous avez enregistrés avant cessent de fonctionner.
+
+## Désactiver la vérification en deux étapes
+
+<Steps>
+  <Step title="Désactiver l'interrupteur">
+    Dans **Connexion et sécurité**, désactivez **Vérification en deux étapes**.
+  </Step>
+
+  <Step title="Confirmer avec votre mot de passe">
+    Dans **Désactiver la vérification en deux étapes ?**, saisissez votre **Mot de passe** et sélectionnez **Désactiver la vérification en deux étapes**.
+  </Step>
+</Steps>
+
+<Frame caption="Désactiver la vérification en deux étapes nécessite votre mot de passe">
+  <img
+    src="/images/guides/setting-up-two-factor-authentication/disable-dialog.webp"
+    alt="Boîte de dialogue Désactiver la vérification en deux étapes avec un champ Mot de passe vide et un bouton de confirmation"
+  />
+</Frame>
+
+Pour passer à un nouveau téléphone, désactivez et réactivez la vérification en deux étapes, puis scannez le nouveau code QR sur le nouvel appareil. Vos anciens codes et codes de secours cessent de fonctionner.
+
+## Guides associés
+
+- [Configurer les passkeys](/fr/guides/setting-up-passkeys) : une connexion plus rapide qui résiste aussi à l'hameçonnage.
+- [Mettre à jour les détails de votre compte](/fr/guides/updating-your-profile#change-your-password) : changez ou définissez votre mot de passe.

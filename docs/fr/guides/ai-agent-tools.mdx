@@ -1,0 +1,76 @@
+---
+title: "Outils de l'assistant"
+description: "Référence des outils que l'assistant Agent4Jobs Resume peut appeler : lire votre document et vos pièces jointes, proposer des modifications, poser des questions et rechercher sur le web."
+---
+
+L'assistant fonctionne via un petit ensemble fixe d'outils. Vous ne les appelez jamais vous-même : l'assistant en choisit un lorsque votre demande en a besoin, et la conversation affiche une courte ligne de statut pour chaque étape. Cette page répertorie chaque outil, ce qu'il fait et quand il est disponible.
+
+<Frame caption="Les étapes d'outil apparaissent au-dessus des modifications en attente de votre vérification">
+  <img
+    src="/images/guides/ai-agent-tools/tool-status-in-conversation.webp"
+    alt="Conversation de l'assistant avec Lire le CV coché et une modification proposée non acceptée du fournisseur d'exemple local"
+  />
+</Frame>
+
+## Outils
+
+| Outil                | Ce qu'il fait                                                                                                                                                                                                                                                 | Affiché dans la conversation comme                                                    | Disponible quand                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `read_resume`       | Lit le CV ouvert : son texte visible et ses champs/entrées structurés, plus chaque passage qu'une modification peut cibler (chaque paragraphe du résumé, chaque puce ou paragraphe de la description d'une entrée), chacun avec un ID. Les sections et entrées masquées sont laissées de côté. | **Lire le CV**                                                             | Vous êtes dans un CV et la puce du document est incluse dans votre message.                     |
+| `read_letter`       | Lit le corps, l'expéditeur et le destinataire de la lettre de motivation ouverte, plus le texte du CV auquel elle est liée, le cas échéant. La salutation et la formule de politesse ne sont pas modifiables via l'assistant.                                                                               | **Lire la lettre**                                                             | Vous êtes dans une lettre et la puce du document est incluse dans votre message.                     |
+| `propose_edits`     | Propose jusqu'à 24 changements typés de CV : texte, champs pris en charge, entrées ou sections. Les ensembles de lettres contiennent jusqu'à 12 modifications du corps. Chaque changement a une raison. Rien ne change tant que vous n'acceptez pas.                                                                    | **Préparation des modifications…**, puis la carte des modifications proposées                              | Comme l'outil de lecture.                                                                    |
+| `ask_user_question` | Vous pose une courte question, avec jusqu'à quatre réponses suggérées, avant que l'assistant ne continue.                                                                                                                                                                | Une carte de question bleue                                                            | Toujours.                                                                                   |
+| `read_attachment`   | Lit un fichier joint à un message. Les fichiers texte, Markdown, JSON et Word (`.docx`) renvoient leur contenu (jusqu'à 40 000 caractères).                                                                                                                            | **Lire la pièce jointe**                                                         | Toujours ; utile uniquement lorsque le message comporte des pièces jointes.                                     |
+| `search_web`        | Recherche avec le SearXNG de votre serveur lorsque l'opérateur en a configuré un, sinon avec votre connexion web Firecrawl, Tavily ou Exa sélectionnée.                                                                                                                           | **Recherche sur le web…**, puis **Web recherché** et **Sources**               | Le serveur dispose de SearXNG, ou une connexion web facultative est configurée.                      |
+| `read_page`         | Lit une URL publique fournie avec votre lecteur sélectionné, en se rabattant sur le lecteur intégré lorsque la lecture améliorée échoue.                                                                                                                                      | **Lecture de la page…**, puis **Page lue**, avec des avertissements de troncature lorsqu'ils sont détectés | Disponible avec les outils de document personnalisés de l'assistant, y compris sans connexion web. |
+
+## Comment les modifications sont placées
+
+Les suggestions uniquement textuelles ciblent les paragraphes ou les puces par les ID renvoyés par l'outil de lecture. Les champs, entrées et sections du CV utilisent leurs propres cibles visibles. Un ensemble impliquant des changements structurels est vérifié et accepté ensemble comme une seule étape que vous pouvez annuler ; les modifications uniquement textuelles peuvent être acceptées individuellement. Consultez [Utiliser l'assistant](/fr/guides/using-the-assistant#review-proposed-edits).
+
+Le résumé, les sections et les entrées masqués sont exclus de la vue du document de l'assistant et ne peuvent pas être ciblés par ses propositions. Les instantanés complets de candidature restent dans votre stockage de documents/conversations pour la vérification, les contrôles d'obsolescence et l'annulation ; ils ne sont pas envoyés à votre fournisseur d'IA. Le modèle reçoit la vue de lecture visible et un accusé de préparation/statut. Le texte utilisateur/assistant antérieur et les faits que vous avez déjà partagés restent le contexte de la conversation.
+
+Créez ou ouvrez une lettre de motivation via **Documents**, puis utilisez son assistant de lettre. Une lettre de motivation est un document distinct ; l'assistant de CV ne peut pas la créer comme une section de CV.
+
+Si vous ou un autre changement modifiez un passage après que l'assistant l'a lu, la modification ne peut plus être placée. La carte indique alors, par exemple, « 1 changement n'a pas pu être préparé. Enregistrez vos dernières modifications et demandez à nouveau, ou ouvrez Rédiger pour le modifier directement. » Les modifications acceptées restent **Appliquées** lorsque vous affinez leur formulation. **Obsolète : le texte a changé depuis.** s'applique à une proposition dont le passage d'origine ne peut plus être placé.
+
+L'assistant a pour instruction de ne réécrire que ce que votre document dit déjà : il n'ajoute pas d'employeurs, de titres, de dates, de nombres, de compétences ou de réalisations qui ne figurent pas dans le document ou la conversation. Lorsqu'une offre d'emploi demande quelque chose que votre document ne mentionne pas, il utilise d'abord `ask_user_question`, et ne le rédige qu'à partir de votre réponse.
+
+## Ce que l'assistant voit aussi
+
+Outre ce que les outils renvoient, chaque message peut inclure :
+
+- **L'offre d'emploi** : le poste, l'entreprise, la description de l'emploi (ou sa liste d'exigences) et vos notes provenant de la candidature liée. Un CV utilise la candidature pour laquelle il a été créé, ou sinon la candidature liée mise à jour le plus récemment. Une lettre n'utilise que la candidature pour laquelle elle a été créée. Retirer la puce de l'offre la laisse de côté.
+- **Pièces jointes** : les images, les PDF et l'audio MP3 ou WAV sont transmis directement au modèle, lorsque le fournisseur les prend en charge. Les autres types ne sont répertoriés que par nom.
+- **La conversation jusqu'à présent** : les messages antérieurs, les résultats d'outils et vos réponses.
+
+## Prise en charge de la recherche web {#web-search-support}
+
+La recherche via `search_web` provient du SearXNG du serveur lorsque l'opérateur en a configuré un, sinon d'une connexion **Accès web** sélectionnée, quel que soit le fournisseur d'IA que vous utilisez. Un seul mécanisme de recherche est proposé par réponse. La lecture d'un lien fourni utilise `read_page` ; la lecture intégrée ne nécessite aucun compte web commercial.
+
+Après une approbation explicite de partage, `search_web` peut réessayer un échec d'authentification ou de quota via la recherche native de la connexion directe OpenAI, Anthropic ou Google Gemini sélectionnée. La même requête et le même pays approuvés sont utilisés, sans contexte supplémentaire de document ou de Connaissances. Seules les sources URL récupérées deviennent des résultats ; les liens de prose générés ne le deviennent pas. Les modèles peuvent refuser la recherche native, et les points de terminaison personnalisés ou les passerelles compatibles sont exclus. Les requêtes de repli IA sont incluses dans [l'utilisation de l'IA](/fr/guides/using-ai#see-your-ai-usage). Les autres échecs et l'annulation ne la déclenchent pas.
+
+Sans connexion web, l'assistant peut choisir `read_page` pour récupérer une URL publique fournie avec le lecteur intégré. Si la page ne peut pas être lue, collez le texte pertinent. Le modèle d'IA ne récupère pas le contenu d'une page à partir d'une URL seule.
+
+La liste des sources combine les résultats de recherche/lecture réussis, déduplique les liens et survit à la réouverture de la conversation. Les liens inventés dans le texte de la réponse ne sont pas ajoutés comme sources récupérées. Les outils web échoués ou interrompus affichent ce résultat ; ils n'affichent pas une recherche réussie. Les conversations existantes conservent les preuves de source des recherches natives historiques.
+
+## Limites
+
+| Limite                                       | Valeur                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Changements par ensemble de propositions de CV             | 24                                                                                      |
+| Modifications du corps par ensemble de propositions de lettre          | 12                                                                                      |
+| Étapes d'outil par réponse                        | 30                                                                                      |
+| Appels de recherche/lecture personnalisés combinés par réponse | 6                                                                                       |
+| Texte de page renvoyé au modèle             | 20 000 caractères ; la troncature est signalée                                                 |
+| Durée d'une réponse                         | Environ 4 minutes, puis « Limite de temps atteinte. Votre progression est enregistrée. Demandez-moi de continuer. » |
+| Pièces jointes par message                     | 10                                                                                      |
+| Taille par pièce jointe                         | 25 Mo                                                                                   |
+| Pièces jointes par conversation                | 100 Mo au total (1 Go pour toutes les conversations)                                         |
+| Texte lu depuis une pièce jointe               | 40 000 caractères                                                                       |
+
+Arrêter une réponse annule la recherche et la lecture en cours ainsi que la requête au modèle.
+
+## Vérification de la version
+
+Utilisez la [vérification de connexion en direct](/fr/self-hosting/job-search-and-ai#opt-in-live-connection-check) sur une installation de test dédiée pour vérifier la recherche et la lecture avec chaque service web configuré. Les vérifications SDK simulées couvrent le point de terminaison de l'assistant et la sérialisation des outils fonction ; elles ne prouvent pas le compte en direct ou l'accès au modèle d'un mainteneur.

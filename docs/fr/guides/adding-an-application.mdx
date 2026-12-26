@@ -1,0 +1,216 @@
+---
+title: "Ajouter une candidature"
+description: "Enregistrez un emploi depuis un lien, une offre collée ou une recherche facultative par mots-clés, puis préparez un CV ou consignez ce que vous avez déjà envoyé."
+---
+
+Enregistrez un emploi dès que vous en trouvez un qui vous plaît, ou consignez une candidature que vous avez déjà envoyée. Collez le lien de l'emploi ou le texte de l'offre, vérifiez le poste et l'entreprise, puis enregistrez. Une offre enregistrée fournit un contexte pour cet emploi à [Vérification](/fr/guides/checking-your-resume), à [l'assistant](/fr/guides/using-the-assistant) et à [votre lettre de motivation](/fr/guides/writing-a-cover-letter).
+
+Enregistrer un emploi et préparer un CV manuellement fonctionnent sans connexion IA ni compte web externe.
+
+## Ajouter une candidature
+
+<Steps>
+  <Step title="Ouvrir la boîte de dialogue Enregistrer un emploi">
+    Dans **Candidatures**, sélectionnez **Enregistrer un emploi**. Vous pouvez aussi appuyer sur <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd>{" "}
+    sous Windows et Linux) et lancer **Enregistrer l'emploi**.
+  </Step>
+  <Step title="Coller le lien de l'emploi ou l'offre">
+    Dans **Lien ou texte de l'offre**, saisissez une URL sous **Lien de l'emploi** ou collez le texte de l'offre. Avec une connexion IA,
+    **Lire** envoie l'offre au fournisseur nommé. Pour un lien public, choisissez **Options de lecture → Lire la page
+    sans IA** pour ignorer l'étape IA. Sans connexion IA, cherchez **Lire la page sans IA** sous le lien.
+    Vous pouvez aussi remplir les détails et enregistrer sans lire le lien. Si vous fermez la boîte de dialogue avant d'enregistrer, votre
+    brouillon reste dans le même onglet.
+
+    Après la lecture, vérifiez les détails trouvés ou suivez l'avertissement si la page était vide ou n'a pas pu être lue.
+
+  </Step>
+  <Step title="Vérifier le poste et l'entreprise">
+    La lecture peut remplir **Poste**, **Entreprise**, **Lieu** et **Salaire**. Corrigez tout ce qui a été trouvé et remplissez
+    vous-même les champs manquants. Seuls **Poste** et **Entreprise** sont obligatoires. Lorsque l'IA a lu l'offre, **Afficher ce qu'elle demande**
+    répertorie les exigences qu'elle a trouvées.
+
+    Sans connexion IA, un texte d'offre collé dont la première ligne nomme le poste et l'entreprise, par exemple
+    `Director of Engineering — Northwind Labs (Berlin, hybrid)`, remplit **Poste** et **Entreprise** à partir de cette ligne. Un
+    lieu entre parenthèses et les lignes libellées `Location:` ou `Salary:` remplissent aussi ces champs. Le formulaire indique **Poste
+    et entreprise remplis à partir de la première ligne de l'offre. Vérifiez-les avant d'enregistrer.** Les champs que vous avez saisis vous-même ne sont jamais
+    remplacés.
+
+  </Step>
+  <Step title="Choisir une étape">
+    **Enregistrée** est la valeur par défaut. Choisissez **Envoyée** uniquement si vous avez déjà postulé ; on vous demandera quel CV et quelle lettre vous avez envoyés. Si vous avez déjà postulé auprès de cette entreprise, le formulaire répertorie ces candidatures précédentes et la façon dont chacune s'est terminée, à titre de rappel.
+  </Step>
+  <Step title="L'ajouter">
+    Sélectionnez **Enregistrer l'emploi** pour ouvrir la page de la candidature. Choisissez **Postuler** sous **Travailler dessus** pour préparer des documents. Copiez-y un CV de base pour cet emploi afin de garder l'original inchangé. Consultez [Adapter un CV à un emploi](/fr/guides/tailoring-a-resume-for-a-job).
+  </Step>
+</Steps>
+
+Sur Android et iPhone, **Candidatures → Enregistrer l'emploi** ouvre le même choix de préparation après que vous avez vérifié l'offre. Sous **Plus de détails**, **CV** vous permet de changer la source. **Enregistrer et préparer le CV** copie le CV sélectionné pour l'emploi enregistré et ouvre **Rédiger** ; avec une connexion IA utilisable, cela ouvre aussi les suggestions de préparation de l'assistant. Rien n'est généré tant que vous ne choisissez pas une suggestion. Sans CV, l'étape de copie existante vous permet d'en importer ou d'en créer un. Si la copie échoue après l'enregistrement de l'emploi, cette étape s'ouvre pour le même emploi enregistré afin que vous puissiez continuer. Quitter un formulaire natif non enregistré demande toujours confirmation avant de l'abandonner. Lorsque vous ajoutez un emploi dans un autre sélecteur de documents, **Enregistrer l'emploi** renvoie l'emploi à ce sélecteur.
+
+## Capturer depuis votre navigateur {#capture-from-your-browser}
+
+Sur Chrome, Edge, Brave ou Firefox pour ordinateur, utilisez l'extension **Agent4Jobs Resume** pour prévisualiser une offre pendant que vous naviguez. Vous choisissez ce qui va dans Candidatures et y confirmez l'enregistrement.
+
+### Installer l'extension {#install-the-extension}
+
+**Chrome, Edge et Brave**
+
+1. Dans **Candidatures → Enregistrer un emploi → Rechercher des offres**, sélectionnez **assistant navigateur**. Pour agent4jobs.vercel.app, vous pouvez aussi [télécharger le ZIP directement](https://agent4jobs.vercel.app/capture-helper.zip).
+2. Décompressez-le dans un dossier que vous conserverez. Ouvrez `chrome://extensions`, `edge://extensions` ou `brave://extensions`, activez le **Mode développeur**, choisissez **Charger l'extension non empaquetée** et sélectionnez le dossier contenant `manifest.json`.
+   **Firefox 142 ou version ultérieure**
+
+Firefox a besoin de son propre module complémentaire signé pour une installation permanente. Le ZIP Chromium ci-dessus est destiné aux autres navigateurs. Pour tester temporairement une version Firefox, ouvrez `about:debugging#/runtime/this-firefox`, choisissez **Charger un module complémentaire temporaire** et sélectionnez `reactive-resume-firefox.zip`. Firefox le supprime au redémarrage. Lors de l'installation, Firefox répertorie le contenu des sites web et l'activité de navigation parce que l'extension peut transférer une description d'emploi et son lien. L'autorisation de partager des informations personnelles est distincte et n'est nécessaire que pour **Remplir un formulaire**.
+
+### Choisir votre serveur
+
+Épinglez l'extension dans la barre d'outils du navigateur. Connectez-vous à Agent4Jobs Resume dans le même navigateur avant de commencer. Si vous exploitez votre propre serveur, ouvrez **Paramètres du serveur** dans l'extension, saisissez son adresse HTTPS et choisissez **Utiliser ce serveur**. Vérifiez la destination en bas de la fenêtre contextuelle.
+
+### Enregistrer une offre
+
+Ouvrez un emploi et cliquez sur l'extension. Elle recherche une seule offre structurée sur cette page. Si vous avez surligné du texte, cette sélection est prioritaire. Dépliez les détails d'emploi masqués avant de sélectionner. L'extension ignore le texte masqué et les notes modifiables. Elle ne se rabat jamais sur la copie de la page entière.
+
+<Frame caption="Aperçu d'un emploi fictif avant l'ouverture de Candidatures">
+  <img
+    src="/images/guides/career/browser-helper.png"
+    alt="Fenêtre contextuelle Agent4Jobs Resume affichant un poste de Senior Product Designer chez Lumen Workshop, une description d'emploi modifiable, un lien d'emploi facultatif et un bouton Vérifier l'emploi dans Candidatures"
+    width="388"
+  />
+</Frame>
+
+- **Vérifiez ce qui accompagne l'emploi.** Modifiez la description ou choisissez **Restaurer l'original**. Sélectionnez le domaine pour inspecter le lien. Décochez **Inclure le lien de l'emploi** pour n'envoyer que les détails de l'offre. L'extension supprime les paramètres de suivi et de session connus et laisse de côté les liens comportant des paramètres de requête non reconnus.
+- **Si l'aperçu est vide**, surlignez la description de l'emploi et rouvrez l'extension, collez le texte, ou choisissez **Vérifier le lien uniquement** lorsque c'est disponible. Une première ligne comme « Designer — Lumen Workshop (Berlin) » aide à remplir le poste, l'entreprise et le lieu. Vérifiez s'il y a un avertissement si le texte dépasse 20 000 caractères.
+- **Sélectionnez Vérifier l'emploi dans Candidatures**. Vérifiez le poste, l'entreprise, le lieu, la description et le lien, puis choisissez **Enregistrer l'emploi**. Si vous suivez déjà l'emploi, ouvrez la candidature existante ou mettez à jour les détails de son offre. Votre étape, vos notes et les documents envoyés restent intacts. Ouvrez **Postuler** pour préparer la candidature.
+
+L'extension ne mémorise que votre préférence de serveur. **Revenir à agent4jobs.vercel.app** la supprime. Ne saisissez jamais de mots de passe, de cookies ou de clés API dans l'extension. L'ouverture de l'aperçu ne fait aucune requête IA. Le transfert utilise un fragment d'URL que l'application supprime, bien que votre navigateur puisse en conserver une copie dans l'historique local ou synchronisé. La fermeture de la fenêtre contextuelle abandonne les modifications que vous n'avez pas transférées. Une redirection de connexion complète peut abandonner la vérification, connectez-vous donc d'abord.
+
+<Frame caption="Une offre fictive Lumen Workshop capturée, corrigée avant l'enregistrement">
+  <img
+    src="/images/guides/career/posting-capture.png"
+    alt="Vérification Enregistrer un emploi affichant le poste fictif Lumen Workshop, la description capturée modifiable et le lieu, avant l'enregistrement"
+  />
+</Frame>
+
+## Importer un partage mobile {#import-a-mobile-share}
+
+Dans l'application native iOS ou Android actuelle, connectez-vous à votre installation en utilisant le parcours de connexion existant **Un autre serveur**. Utilisez l'action **Partager** du navigateur et sélectionnez **Agent4Jobs Resume**. Partagez une URL ou le texte de l'offre que vous avez délibérément sélectionné. Sur iOS, choisissez **Conserver pour vérification, puis rouvrir l'application**, revenez à votre écran d'accueil et rouvrez vous-même Agent4Jobs Resume dans les 15 minutes. L'extension de partage se termine normalement ; elle ne lance pas l'application. Ouvrez l'application et connectez-vous avant de partager ; après une journée sans l'ouvrir, ouvrez-la à nouveau avant de partager. Sur Android, la sélection d'Agent4Jobs Resume ouvre directement la vérification. Vérifiez l'installation de destination et le texte importé. Pour une URL publique, sélectionnez **Lire l'offre** pour lire sans IA, **Lire avec l'IA** pour utiliser votre fournisseur, ou remplissez les détails manuellement. N'enregistrez qu'après avoir corrigé les détails. Les contrôles de doublons fonctionnent comme ci-dessus. Si la vérification des doublons n'est pas disponible sur un serveur auto-hébergé plus ancien, l'enregistrement reste possible. Vérifiez Candidatures manuellement avant d'enregistrer ou mettez le serveur à niveau pour activer la détection des doublons.
+
+Les navigateurs mobiles choisissent ce que leur feuille de partage expose. Beaucoup n'envoient qu'une URL, sans le titre de la page, la description ou le contenu de la page connectée. L'application ne reçoit que la charge utile partagée ; elle ne peut pas lire la session du navigateur. Pour une offre accessible uniquement en session, sélectionnez et partagez son texte, ou collez-le dans **Candidatures → Enregistrer l'emploi**. Les fichiers et les offres multiples ne sont pas pris en charge. Une nouvelle version du magasin est requise pour la cible de réception native ; les binaires plus anciens conservent l'importation par URL/collage.
+
+Changer de serveur ou se déconnecter déconnecte l'application native via ses contrôles de compte existants. Les brouillons capturés sont limités au compte et effacés lors des changements d'identité. Sur iOS, le texte brut en attente reste dans le groupe d'applications privé jusqu'à la vérification unique, l'annulation ou le changement de compte/serveur. Après 15 minutes, il n'est plus disponible pour vérification et est supprimé lors de la prochaine activation de l'application. La fermeture de la vérification l'abandonne. Une description tronquée affiche un avertissement et conserve les métadonnées de source incomplète lors de l'enregistrement. Aucune capture ne crée d'enregistrement serveur distinct : les champs d'offre enregistrés utilisent les parcours existants de candidature, d'exportation de compte et de suppression de compte.
+
+## Trouver une offre par recherche de mots-clés
+
+Si la recherche est disponible sur votre installation, la boîte de dialogue **Enregistrer un emploi** affiche aussi **Rechercher des offres**. La recherche nécessite une connexion **Accès web** configurée ou une recherche fournie par le serveur ; un fournisseur d'IA seul ne l'active pas. Vérifiez **Paramètres → IA → Accès web**, ou demandez à votre administrateur si le serveur fournit la recherche. Vous pouvez toujours coller un lien ou une offre à la place.
+
+<Steps>
+  <Step title="Rechercher un poste">
+    Saisissez un poste, une entreprise ou un lieu sous **Rechercher des offres**, puis sélectionnez **Rechercher**. La recherche ne s'exécute que lorsque vous
+    sélectionnez le bouton ou appuyez sur Entrée dans ce champ.
+  </Step>
+  <Step title="Choisir une offre">
+    Vérifiez le titre et la description du résultat. **Afficher l'offre** ouvre la page source dans un nouvel onglet. Sélectionnez **Utiliser l'offre**
+    pour placer son adresse dans **Lien de l'emploi**. Cela efface tout poste, entreprise, lieu et salaire déjà présents dans la boîte de dialogue ; cela
+    ne lit ni n'enregistre l'offre.
+  </Step>
+  <Step title="Lire et vérifier">
+    Choisissez **Lire** pour utiliser votre connexion IA, ou **Lire la page sans IA** pour la page publique seule. Vérifiez
+    **Description enregistrée**, le poste, l'entreprise, le lieu et le salaire. Corrigez toute erreur. Si la page ne peut pas être lue, collez le
+    texte dans **Description collée**.
+  </Step>
+  <Step title="Enregistrer l'emploi">
+    Choisissez l'étape appropriée, puis sélectionnez **Enregistrer l'emploi** ou **Consigner la candidature**, comme décrit ci-dessus. Les résultats de recherche
+    ne sont pas enregistrés comme candidatures tant que vous ne choisissez pas de les enregistrer.
+  </Step>
+</Steps>
+
+La recherche envoie vos termes au service de recherche web configuré. La lecture d'un lien public contacte le site de l'offre via le lecteur web configuré ou intégré. Sur le web, **Lire** envoie aussi l'offre à votre connexion IA. Enregistrer un emploi n'envoie pas de candidature.
+
+Si la recherche échoue ou ne trouve rien d'utile, changez vos mots-clés ou collez directement un lien d'offre. Pour les recherches qui s'exécutent selon un planning, consultez [Trouver des postes automatiquement](/fr/guides/finding-roles-automatically).
+
+Les échecs de recherche nomment une clé rejetée, un quota épuisé, une limite temporaire de requêtes ou un service indisponible. Une connexion personnelle propose **Configurer l'accès web** sur place : réparez-la sans quitter votre requête, votre offre ou vos champs modifiés. Les échecs de clé rejetée et de quota restent visibles après le rechargement. Pour une limite de requêtes, attendez avant de réessayer. Si votre serveur fournit la recherche, demandez à son administrateur de réparer le service ; les contrôles de clé personnelle ne peuvent pas la modifier.
+
+<Frame caption="La récupération de la recherche web conserve la requête fictive et propose la réparation de la connexion personnelle sur place.">
+  <img
+    src="/images/guides/career/search-key-recovery.png"
+    alt="Boîte de dialogue web Enregistrer un emploi avec un avertissement de clé Firecrawl rejetée, un bouton Configurer l'accès web et la requête de recherche fictive conservée"
+  />
+</Frame>
+
+Après une clé rejetée ou un quota épuisé, **Réessayer avec _nom de la connexion_** apparaît lorsque votre connexion IA testée par défaut prend en charge la recherche native et que votre serveur prend en charge le repli. Les connexions directes OpenAI, Anthropic et Google Gemini sont prises en charge ; les points de terminaison personnalisés et les passerelles compatibles sont exclus, et des modèles individuels peuvent toujours refuser. Vérifiez la connexion nommée, le modèle, la portée des données limitée à la requête et les frais éventuels, puis approuvez cette opération. Refuser conserve votre requête et vos contrôles de récupération. Une nouvelle tentative réussie renvoie les liens sources récupérés sans marquer la connexion web défaillante comme prête.
+
+<Frame caption="Une nouvelle tentative explicitement approuvée renvoie une offre fictive tout en préservant les champs d'emploi rédigés. Ceci est l'interface web.">
+  <img
+    src="/images/guides/career/search-native-retry.png"
+    alt="Enregistrer un emploi affiche Réessayer avec Connexion de recherche fictive, un résultat récupéré Ingénieur design fictif, et les champs conservés Ingénieur accessibilité et Studio fictif"
+  />
+</Frame>
+
+Les offres collées et la lecture de liens publics restent disponibles pendant que la recherche nécessite une attention. La lecture de liens publics peut se rabattre sur le lecteur intégré. La recherche par mots-clés utilise le service de recherche configuré ; elle ne bascule pas silencieusement vers la recherche d'un fournisseur d'IA.
+
+## Ce qui est lu à partir d'une offre
+
+Après une lecture de lien réussie, **Description enregistrée** affiche un temps de lecture relatif et l'hôte conservé par le lecteur,
+par exemple **Lu il y a 3 minutes depuis jobs.example.test**. Le temps se met à jour pendant que la vérification est ouverte. Il indique quand l'application
+a lu la page, pas quand l'employeur l'a mise à jour pour la dernière fois ; l'employeur a peut-être modifié ou fermé l'offre depuis.
+**Afficher l'offre** conserve ce reçu après l'enregistrement, même si vous modifiez plus tard le lien de la candidature. Les offres enregistrées plus anciennes
+sans hôte conservé affichent le libellé générique de la page d'offre ; les temps de lecture manquants ou invalides ne deviennent jamais une lecture revendiquée.
+Les descriptions collées restent libellées **Description collée**.
+
+<Frame caption="Une offre fictive lue, vérifiée avant l'enregistrement. Le reçu nomme l'hôte source conservé et le temps écoulé.">
+  <img
+    src="/images/guides/career/posting-read-review.png"
+    alt="Vérification Enregistrer un emploi pour Lumen Workshop affichant Lu il y a 3 minutes depuis jobs.example.test et un avertissement indiquant que l'employeur a peut-être modifié l'offre"
+  />
+</Frame>
+
+<Frame caption="Le reçu de lecture conservé reste avec la description enregistrée. Modifier le lien de l'emploi ne réétiquette pas sa source.">
+  <img
+    src="/images/guides/career/posting-read-saved.png"
+    alt="Offre fictive Lumen Workshop enregistrée affichant son lien modifié et le reçu de lecture original jobs.example.test"
+  />
+</Frame>
+
+Sur le web, **Lire** utilise votre [connexion IA](/fr/guides/using-ai). Pour lire un lien public sans envoyer l'offre à un fournisseur d'IA, utilisez **Options de lecture → Lire la page sans IA**. Si aucune connexion IA n'est disponible, choisissez **Lire la page sans IA** sous le lien. L'application vérifie que le serveur prend en charge cette option avant de lire. Si la vérification échoue, réessayez, mettez votre serveur à jour ou remplissez les détails manuellement.
+
+| Vous collez    | Sans IA                                                                               | Avec IA                                                    |
+| ------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Un lien d'emploi   | Lit le texte de la page et peut remplir le poste, l'entreprise et le lieu à partir des détails d'emploi structurés. | Peut aussi remplir le salaire et répertorier les exigences de l'emploi.        |
+| Texte de l'offre | Conserve le texte. Vérifiez les détails remplis à partir de la première ligne.                            | Peut remplir le poste, l'entreprise, le lieu, le salaire et les exigences. |
+
+Le texte collé est enregistré jusqu'à 20 000 caractères. Un lien conserve son adresse d'origine ; sa description reste vide jusqu'à ce que vous le lisiez ou colliez du texte. Une longue **Description enregistrée** défile dans sa propre boîte, de sorte que le poste, l'entreprise et les boutons d'enregistrement restent accessibles.
+
+<Frame caption="Le long texte collé et la description enregistrée défilent chacun dans leur propre boîte. Le poste, l'entreprise et Enregistrer l'emploi restent accessibles en dessous.">
+  <img
+    src="/images/guides/adding-an-application/long-description.png"
+    alt="Boîte de dialogue Enregistrer un emploi avec une longue offre dans une boîte de texte défilante, un avertissement de description tronquée et le début du champ distinct Description enregistrée"
+  />
+</Frame>
+Vérifiez **Description enregistrée** après la lecture. Si elle est tronquée ou incomplète, collez le texte manquant dans le champ avant
+de préparer votre CV. Le lien d'origine est conservé. Les détails de source tels que l'heure de récupération apparaissent lorsqu'ils sont disponibles, et
+ne garantissent pas que l'offre est actuelle.
+
+Lorsqu'une page publie des données d'emploi structurées, son propre titre et son entreprise sont conservés par rapport à tout ce qu'un modèle suggère, et les sauts de ligne échappés dans sa description sont décodés. Le titre exact de l'employeur est celui que leur système de candidature et leurs e-mails utilisent. Les formulaires de candidature, leurs boutons et sélecteurs, et le texte standard sur l'égalité des chances ou les vétérans sont laissés de côté dans la description enregistrée ; le texte propre au poste est conservé.
+
+L'enrichissement par IA est facultatif. S'il échoue, la description récupérée est conservée afin que vous puissiez compléter les champs manuellement. Lorsque vous avez collé vous-même le texte de l'offre et que l'IA n'a pas pu le lire, le texte reste dans **Lien de l'emploi ou texte de l'offre** et est enregistré à partir de là ; aucune deuxième boîte **Description enregistrée** n'apparaît. Un seul statut explique l'échec. Dans la boîte de dialogue web, les actions d'enregistrement restent en bas pendant que vous faites défiler les champs.
+
+<Note>
+  Seules les pages HTTP(S) publiques peuvent être lues. Si une page nécessite une connexion ou ne peut pas être récupérée, collez sa description dans
+  **Description collée**, remplissez le poste et l'entreprise, puis enregistrez. Le lien d'origine reste avec l'emploi.
+</Note>
+
+## Ajouter plus de détails
+
+La boîte de dialogue Ajouter reste courte à dessein. Une fois la candidature enregistrée, sa propre page s'ouvre. Ses lignes **Détails** ouvrent un panneau latéral pour le salaire, la source, les personnes, les étiquettes, les notes et les relances. Pour tout modifier dans un seul formulaire, y compris le lien de l'offre d'emploi, le lieu et le CV lié, ouvrez le menu **⋯** de la candidature et sélectionnez **Modifier les détails…**. Consultez [Gérer une candidature](/fr/guides/managing-an-application).
+
+## Autres façons d'ajouter des candidatures
+
+- **Depuis un tableur** : importez-en beaucoup à la fois depuis un fichier CSV dans l'application web ou mobile native. Vérifiez les correspondances de colonnes et le résumé avant d'importer. Consultez [Importer des candidatures depuis un CSV](/fr/guides/importing-applications-from-csv).
+- **Depuis un client IA** : créez des candidatures via MCP. Consultez [Gérer les candidatures avec MCP](/fr/guides/managing-applications-with-mcp).
+
+## Étapes suivantes
+
+- [Gérer une candidature](/fr/guides/managing-an-application) : faites-la passer par les étapes et conservez des notes.
+- [Adapter un CV à un emploi](/fr/guides/tailoring-a-resume-for-a-job) : créez une version de votre CV pour cette offre.
+
+## Relire une offre
+
+Sur le web, lire une autre offre remplace les valeurs de la lecture précédente. Les champs que vous avez saisis ou délibérément effacés restent les vôtres, y compris les modifications apportées pendant que la lecture s'exécute. Les mêmes choix de lecture s'appliquent à chaque fois. Utilisez **Lire la page sans IA** pour un lien public si vous voulez ignorer l'étape IA. Vous pouvez aussi coller l'offre ou saisir le poste et l'entreprise manuellement.

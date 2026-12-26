@@ -1,0 +1,91 @@
+---
+title: "Faire tenir le contenu sur une page"
+description: "Voyez quand votre CV déborde sur une page supplémentaire, faites-le tenir ou ajoutez une page en un clic, ou resserrez vous-même la taille du texte, la densité, les marges et le contenu."
+---
+
+Beaucoup d'employeurs attendent un CV d'une page, ou deux pages au maximum. Agent4Jobs Resume vous dit dès que votre contenu dépasse les pages prévues, et peut resserrer le design pour vous jusqu'à ce qu'il tienne. Ce guide couvre l'ajustement automatique et les changements que vous pouvez faire à la main.
+
+## Savoir quand le contenu déborde
+
+Votre mise en page a un nombre défini de pages (une, sauf si vous en ajoutez ; voir [Organiser la mise en page](/fr/guides/arranging-the-layout)). Quand le contenu en a besoin de plus, trois choses le montrent :
+
+- Un avertissement au-dessus de la première page identifie la première page prévue qui déborde, par exemple « La page 1 déborde d'environ 6 lignes », à côté d'un bouton **Faire tenir sur une page**. Quand des sections débordent de la dernière page, un bouton **Ajouter la page 2** se trouve à côté. Si cette page a besoin de plusieurs feuilles supplémentaires, l'avertissement affiche le total, par exemple « S'étend sur 6 pages ».
+- Une ligne pointillée ambre avec le numéro de page marque chaque page de débordement, y compris les débordements entre pages prévues. Par exemple, les pages prévues 1 et 2 peuvent déborder sur les pages imprimées 2 et 4 ; la page imprimée 5 peut encore être une page prévue.
+- La barre de zoom en bas de la page affiche le nombre total de pages.
+
+<Frame caption="Avertissement de débordement avec l'action automatique Faire tenir">
+  <img
+    src="/images/guides/fitting-content-on-a-page/overflow-authored-page.png"
+    alt="Au-dessus du CV fictif, La page 1 déborde d'environ 12 lignes apparaît à côté de Faire tenir sur 3 pages"
+  />
+</Frame>
+
+<Frame caption="Une page supplémentaire commence au marqueur pointillé ambre">
+  <img
+    src="/images/guides/fitting-content-on-a-page/page-boundary-marker.webp"
+    alt="CV fictif à la limite pointillée ambre marquant la Page 4 supplémentaire"
+  />
+</Frame>
+
+<Frame caption="Réglages de zoom et nombre réel de pages">
+  <img
+    src="/images/guides/fitting-content-on-a-page/zoom-bar-page-count.webp"
+    alt="Barre de zoom affichant moins, Ajuster, plus et 4 pages"
+  />
+</Frame>
+
+Le bouton **Ajuster** dans la barre de zoom (il affiche un pourcentage après un zoom avant ou arrière) ne fait que zoomer la page pour l'ajuster à votre écran. Il ne change pas votre CV.
+
+## Le faire tenir automatiquement
+
+Sélectionnez **Faire tenir sur une page** dans l'avertissement (il indique **Faire tenir sur 2 pages**, **Faire tenir sur 3 pages** et ainsi de suite quand votre mise en page a plus de pages). Agent4Jobs Resume resserre le design une étape à la fois et vérifie le résultat après chaque étape :
+
+1. **Densité** : Spacieux, puis Normale, puis Compact.
+2. **Marges** : Larges, puis Normales, puis Étroites.
+3. **Taille du texte** : un demi-point plus petit à chaque fois, jamais en dessous de 9 pt.
+
+Si votre densité ou vos marges sont des valeurs exactes plutôt qu'un des préréglages, Faire tenir va directement à Compact ou Étroites pour cette étape. Il s'arrête dès que tout tient et vous dit ce qu'il a changé, par exemple « Tient sur une page : Compact, marges étroites, 10 pt ». Sélectionnez **Annuler** dans ce message, ou appuyez sur <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> sous Windows et Linux), pour inverser tout l'ajustement en une étape.
+
+Si le contenu ne tient toujours pas à 9 pt, Faire tenir remet le design comme il était et le dit (« Impossible de faire tenir sur une page, même à 9 pt, le design est donc revenu comme il était. Ajoutez une page ou raccourcissez les entrées. »). Sélectionnez **Ajouter la page 2** dans ce message pour prévoir une deuxième page, ou réduisez le contenu lui-même. Dans l'application mobile, Faire tenir laisse le design inchangé dans ce cas et l'onglet Page affiche le même message.
+
+## Ajouter une page à la place {#add-a-page-instead}
+
+Quand deux pages conviennent, sélectionnez **Ajouter la page 2** dans l'avertissement (**Ajouter la page 3** et ainsi de suite quand votre mise en page a déjà plus de pages). Agent4Jobs Resume ajoute une page après la dernière et y déplace les sections qui débordent, chacune dans la colonne où elle était. Si aucune section ne commence sur la page supplémentaire, il déplace celle qui traverse la coupure. C'est une étape : sélectionnez **Annuler** dans le message pour la reprendre.
+
+Le bouton n'apparaît que quand il y a une section à déplacer. Si une longue section est tout ce que la page contient, raccourcissez-la, ou scindez-la vous-même entre les pages dans **Apparence → Mise en page**.
+
+## Resserrez le design vous-même
+
+Vous pouvez faire les mêmes changements à la main dans **Apparence**, à l'aide de ses catégories :
+
+| Changement                    | Où                                         | Notes                                                                                                    |
+| ------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Texte plus petit              | **Typographie → Corps → Taille**                  | 10–11 pt se lit le mieux. En dessous de 9 pt, le mode Vérification signale le texte comme trop petit.                                 |
+| Lignes et espacement plus serrés | **Page → Densité**                            | **Compact** économise le plus d'espace.                                                                        |
+| Marges plus petites           | **Page → Marges**                            | **Étroites** économise le plus. Le mode Vérification signale les marges en dessous de 8 pt.                                          |
+| Valeurs exactes              | **Apparence → Typographie** et **Apparence → Page** | Une hauteur de ligne en dessous de 1,15 est signalée par le mode Vérification.                                                         |
+| Barre latérale plus étroite          | **Mise en page → Largeur de la barre latérale**                    | Donne à la colonne principale plus de place sur les modèles à deux colonnes.                                                 |
+| Un modèle différent      | **Modèle**                                  | Certains modèles font tenir plus sur une page. Les vignettes affichent votre contenu : comparez donc à quel point chacune semble pleine. |
+
+Voir [Personnaliser la typographie](/fr/guides/customizing-typography) et [Choisir le format de papier, les marges et la langue](/fr/guides/selecting-page-format) pour les détails.
+
+## Réduisez ou réorganisez le contenu
+
+Les changements de design ne vont que jusqu'à un certain point. Un CV qui tient parce que son contenu est ciblé se lit mieux qu'un CV compressé en petits caractères.
+
+- **Raccourcissez les entrées.** Coupez les mots de remplissage, gardez les résultats mesurables, et visez trois à cinq puces par emploi.
+- **Masquez ce qui n'aide pas.** Masquez de la page les entrées et sections plus anciennes ou moins pertinentes sans les supprimer ; voir [Modifier les entrées](/fr/guides/editing-entries) et [Gérer les sections](/fr/guides/managing-sections).
+- **Mettez les sections courtes en colonnes.** Compétences, langues et centres d'intérêt prennent moins de hauteur en deux ou trois colonnes ; voir [Organiser la mise en page](/fr/guides/arranging-the-layout#section-columns).
+- **Prévoyez une deuxième page.** Si deux pages sont acceptables, ajoutez une page et déplacez-y les sections moins importantes, afin que la page une contienne votre matière la plus forte. **Ajouter la page 2** le fait pour les sections qui débordent ; **Apparence → Mise en page** vous permet de choisir lesquelles se déplacent. L'avertissement compte alors deux pages prévues.
+
+<Tip>
+  Si votre CV ne sera lu qu'à l'écran, le format de papier **Libre** rend chaque page aussi haute que son contenu, donc
+  rien ne déborde jamais. Voir [Choisir le format de papier, les marges et la
+  langue](/fr/guides/selecting-page-format#free-form-one-long-page).
+</Tip>
+
+## Guides associés
+
+- [Vérifier votre CV](/fr/guides/checking-your-resume) : le mode Vérification signale le petit texte, les marges serrées et d'autres problèmes.
+- [Annuler des modifications et historique des versions](/fr/guides/undoing-changes-and-version-history) : revenez à un design antérieur.
+- [Télécharger votre CV](/fr/guides/exporting-your-resume) : téléchargez le résultat en PDF.

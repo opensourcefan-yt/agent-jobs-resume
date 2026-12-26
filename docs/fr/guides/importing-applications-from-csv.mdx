@@ -1,0 +1,164 @@
+---
+title: "Importer des candidatures depuis un CSV"
+description: "Déplacez des candidatures d'un tableur vers Agent4Jobs Resume avec l'import CSV, vérifiez comment les colonnes sont appariées, et exportez vos candidatures en CSV."
+---
+
+Importez des fichiers CSV dans l'application web ou mobile native. Pour exporter votre liste de candidatures en CSV, utilisez l'application web.
+
+Si vous avez suivi votre recherche d'emploi dans un tableur, vous pouvez l'apporter dans **Candidatures** en une fois. Enregistrez la feuille en CSV, collez-la ou téléversez-la, vérifiez comment les colonnes ont été appariées, et importez. Vous pouvez aussi exporter vos candidatures en CSV à tout moment.
+
+## Importer des candidatures
+
+<Steps>
+  <Step title="Ouvrez Importer depuis un CSV">
+    Dans **Candidatures**, sélectionnez **Plus** à côté de **Enregistrer un emploi**, puis **Importer un CSV…**. Si vous n'avez pas encore de candidatures,
+    sélectionnez **Importer depuis un CSV** sur la page vide. Dans l'application native, sélectionnez **Importer depuis un CSV** (l'icône de téléversement de fichier)
+    dans l'en-tête Candidatures ; il est disponible dans Liste, Tableau, Calendrier et Analyses.
+  </Step>
+  <Step title="Ajoutez vos lignes">
+    Sélectionnez **Téléverser un .csv** pour choisir un fichier, ou collez des lignes dans **Données CSV**. La première ligne doit être les en-têtes de colonnes.
+    Sélectionnez **Utiliser l'exemple** pour voir un exemple.
+  </Step>
+  <Step title="Vérifiez les appariements de colonnes">
+    Sous **Colonnes**, chaque en-tête de votre fichier pointe vers le champ où il va. Agent4Jobs Resume apparie automatiquement les en-têtes courants.
+    Changez tout appariement avec son menu, ou choisissez **Laisser de côté** pour ignorer une colonne. Une fois les lignes
+    chargées, les appariements de colonnes et le résumé d'import apparaissent avant l'éditeur compact **Données CSV** dans les deux applications.
+  </Step>
+  <Step title="Relisez le résumé">
+    Le résumé dit combien de candidatures sont prêtes à importer, et combien de lignes ou de contacts seront ignorés. Les valeurs invalides
+    d'étape, de date de candidature, de date d'étape ou de source d'offre sont répertoriées par ligne ; corrigez-les ou choisissez Laisser de côté pour
+    cette colonne avant d'importer.
+  </Step>
+  <Step title="Importez">Sélectionnez **Importer *n* candidatures**. Elles sont ajoutées à vos Candidatures aussitôt.</Step>
+</Steps>
+
+<Frame caption="Relisez l'appariement des colonnes avant d'importer">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-review.png"
+    alt="Relecture CSV avec appariements Entreprise, Poste, Étape, Voie et Catégorie de voie au-dessus de l'éditeur de données CSV"
+  />
+</Frame>
+
+<Frame caption="Relisez le résumé prêt avant d'importer">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-ready.png"
+    alt="Relecture CSV avec deux candidatures fictives prêtes à importer et des choix pour les étapes Session de pair-programming et Relecture de portfolio"
+  />
+</Frame>
+
+<Frame caption="Corrigez les avertissements CSV avant d'importer">
+  <img
+    src="/images/guides/importing-applications-from-csv/csv-validation.png"
+    alt="Avertissement de relecture CSV pour une ligne fictive avec une étape non prise en charge et une date d'étape invalide"
+  />
+</Frame>
+
+## Préparez votre tableur
+
+Chaque ligne devient une candidature. Seuls **Entreprise** et **Poste** sont requis ; les lignes auxquelles il manque l'un ou l'autre sont ignorées. Sélectionnez **Les télécharger** dans le résumé pour obtenir les lignes ignorées comme fichier CSV, corrigez-les, et importez-les à nouveau.
+
+Voici les champs auxquels vous pouvez apparier des colonnes, avec les en-têtes qui s'apparient automatiquement (les majuscules et les espaces supplémentaires n'ont pas d'importance) :
+
+| Champ                                                                                       | En-têtes appariés automatiquement                                         | Notes                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Entreprise**                                                                                 | Company, Employer, Organization                                        | Requis.                                                                                                                                                                                                                                                                                                                                                     |
+| **Poste**                                                                                    | Role, Title, Position, Job Title                                       | Requis.                                                                                                                                                                                                                                                                                                                                                     |
+| **Étape**                                                                                   | Stage, Status                                                          | L'une de `saved`, `applied`, `screening`, `interview`, `offer` ou `closed`. Les noms d'autres outils de suivi sont aussi lus : Wishlist comme Enregistrée, Phone Screen comme Présélection, Interviewing comme Entretien ; Rejected, Ghosted et Withdrawn comme Fermée avec ce résultat. D'autres valeurs non vides bloquent l'import jusqu'à correction ou exclusion. Les lignes sans étape s'importent comme **Enregistrée**. |
+| **Résultat**                                                                                 | Closed Reason                                                          | Pour une candidature fermée : `accepted`, `not-selected`, `withdrew`, `accepted-other` ou `no-response`. Ignoré pour les autres étapes.                                                                                                                                                                                                                                |
+| **Date de candidature**                                                                        | Applied Date, Application Date, Date Applied, Applied On               | La date à laquelle vous avez envoyé la candidature : `YYYY-MM-DD`, `10/15/2026`, `15/10/2026` ou `15.10.2026` (les dates à barre oblique d'une colonne sont jour-d'abord quand l'une d'elles ne peut être que cela). Gardée séparément de sa date d'étape actuelle. Les dates invalides bloquent l'import.                                                                                                                     |
+| **Date d'étape**                                                                              | Stage Date, Stage Entered At                                           | La date à laquelle la candidature est entrée dans son étape actuelle, dans les mêmes formats. Elle ne peut pas être avant la date de candidature. Vide signifie inconnue ; pour Postulée, une date de candidature fournie date aussi cette étape. Les dates inconnues ne démarrent ni horloge d'attente ni rappel sans réponse.                                                                                        |
+| **Lieu**                                                                                | Location                                                               |                                                                                                                                                                                                                                                                                                                                                               |
+| **Salaire**                                                                                  | Salary, Salary Range, Compensation                                     |                                                                                                                                                                                                                                                                                                                                                               |
+| **Source**                                                                                  | Source                                                                 | S'affiche dans le graphique des sources des Analyses.                                                                                                                                                                                                                                                                                                                          |
+| **Lien**                                                                                    | URL, Link, Job URL, Job Posting                                        | L'adresse de l'offre d'emploi.                                                                                                                                                                                                                                                                                                                                    |
+| **Notes**                                                                                   | Notes, Note                                                            |                                                                                                                                                                                                                                                                                                                                                               |
+| **Étiquettes**                                                                                    | Tags                                                                   | Séparez les étiquettes par des virgules, des points-virgules ou des barres verticales, comme `remote;unity`.                                                                                                                                                                                                                                                                               |
+| **Nom du contact**, **Rôle du contact**, **Libellé du contact**, **E-mail du contact**, **Téléphone du contact** | Contact Name, Contact Role, Contact Type, Contact Email, Contact Phone | Un contact par ligne.                                                                                                                                                                                                                                                                                                                                          |
+| **Archivée (la ferme)**                                                                    | Archived                                                               | Pour les fichiers exportés depuis des versions plus anciennes : `true` importe la candidature comme fermée.                                                                                                                                                                                                                                                                             |
+
+Un contact a besoin d'un nom, et son e-mail doit être une adresse valide. Sinon, le résumé le compte comme ignoré et la candidature s'importe sans lui.
+
+Voici un petit exemple :
+
+```csv
+Company,Role,Stage,Application Date,Stage Date,Location,Source,Tags,Contact Name,Contact Email
+Orchard Lane Games,Gameplay Programmer,applied,2026-09-02,2026-09-02,Remote,LinkedIn,remote;unity,Nadia Brooks,nadia@orchardlane.example
+Silverpine Interactive,AI Programmer,screening,2026-08-24,2026-08-28,Stockholm,Referral,ai,,
+```
+
+Une étape importée sans date apparaît comme **Importée · _étape_** et **Non enregistré** dans Activité sur le web et mobile. Une date de candidature connue reste dans l'historique comme **Postulée**. Modifiez l'entrée importée quand vous connaissez sa date réelle ; les Analyses utilisent alors cette date pour le temps de réponse.
+
+<Frame caption="La date de soumission est conservée pendant que la date d'Offre reste inconnue">
+  <img
+    src="/images/guides/career/imported-unknown-stage-date.png"
+    alt="Activité pour une candidature fictive affichant Importée · Offre avec Non enregistré, et Déplacée vers Postulée le 30 sept."
+  />
+</Frame>
+
+## Importer de gros fichiers
+
+Jusqu'à 500 candidatures s'importent à la fois. Si votre fichier en a plus, le résumé dit combien ont été laissées de côté. Scindez le fichier et importez le reste séparément.
+
+<Tip>
+  Après l'import, utilisez les cases de la vue Liste pour étiqueter, déplacer ou fermer beaucoup de candidatures en une fois. Voir [Suivre les
+  candidatures](/fr/guides/tracking-job-applications#acting-on-several-applications-at-once).
+</Tip>
+
+## Exporter des candidatures en CSV
+
+Ouvrez l'application web pour ces réglages d'export.
+
+<Steps>
+  <Step title="Ouvrez Exporter en CSV">Sélectionnez **Plus**, puis **Exporter un CSV…**.</Step>
+  <Step title="Choisissez quoi exporter">
+    Sous **Candidatures à exporter**, choisissez **Filtres actuels** pour exporter les candidatures correspondant à votre recherche et à votre réglage **Afficher
+    les fermées**. Les candidatures fermées ne sont incluses que quand **Afficher les candidatures fermées** est activé. Choisissez **Toutes les
+    candidatures (y compris fermées)** pour inclure chaque candidature indépendamment de ces réglages.
+  </Step>
+  <Step title="Limitez par date, si vous voulez">
+    Réglez **Date de candidature du** et **Date de candidature au** pour n'exporter que les candidatures de cette période. Laissez-les
+    vides pour inclure chaque date. Les candidatures aux dates de soumission inconnues ne sont incluses que quand les deux limites de date sont
+    vides.
+  </Step>
+  <Step title="Téléchargez">Vérifiez le compte des candidatures à exporter, puis sélectionnez **Télécharger le CSV**.</Step>
+</Steps>
+
+<Frame caption="Choisissez quelles lignes de candidatures exporter">
+  <img
+    src="/images/guides/importing-applications-from-csv/export-applications-sheet.webp"
+    alt="Boîte de dialogue Exporter les candidatures avec options de filtre et d'intervalle de dates et une action d'export"
+  />
+</Frame>
+
+Le fichier est nommé `applications-YYYY-MM-DD.csv` et s'ouvre dans n'importe quelle application de tableur. Il a ces colonnes : Company, Role, Stage, Lane, Lane Category, Lane Closed Reason, Stage Date, Application Date, Location, Salary, Source, URL, Job Description, Posting Source, Tags, Contacts, Notes, Closed Reason, Stage History, Timeline, Created At et Updated At.
+
+Les valeurs inconnues de **Date d'étape** et **Date de candidature** restent vides dans les exports ; l'historique des étapes étiquette les dates inconnues comme **date non enregistrée**.
+
+**Job Description** contient le texte de l'offre enregistré. **Posting Source** contient ses métadonnées de source en JSON, comme comment et quand elle a été récupérée et si elle a été tronquée, quand disponibles. L'export inclut aussi vos contacts, notes et chronologie : traitez donc le fichier téléchargé comme des données de candidature privées et vérifiez-le avant de le partager.
+
+**Stage** est toujours l'une des étapes standard, afin que d'autres tableurs et des versions plus anciennes puissent le lire. **Lane** est le nom de votre propre étape, **Lane Category** ce qu'elle compte comme, et **Lane Closed Reason** son résultat prédéfini, s'il y en a un.
+
+Vous pouvez réimporter un fichier exporté ; la plupart des colonnes s'apparient automatiquement. Quand un fichier nomme des étapes (une colonne **Lane**), la liste **Étapes** demande où va chacune : l'une de vos étapes qui compte pareil, ou **Ajouter « _nom_ » comme nouvelle étape**. Les noms correspondants sont suggérés, mais rien ne s'importe tant que chaque étape n'a pas un choix, afin qu'aucune candidature n'atterrisse discrètement dans la mauvaise étape. Une étape qui contredit la valeur **Stage** de la ligne est répertoriée comme invalide. Sur un serveur sans étapes personnalisées, les noms ne sont pas gardés et les lignes s'importent avec leur étape standard. Pour télécharger tout votre compte, y compris les documents, voir [Exporter vos données](/fr/guides/exporting-your-data).
+
+## Dépannage
+
+<AccordionGroup>
+  <Accordion title="Certaines lignes ont été ignorées">
+    Chaque ligne a besoin d'une entreprise et d'un poste. Vérifiez que ces colonnes sont appariées sous **Colonnes**, puis remplissez les
+    valeurs manquantes. **Les télécharger** vous donne les lignes ignorées.
+  </Accordion>
+  <Accordion title="Une colonne n'a pas été reconnue">
+    Choisissez le bon champ dans le menu de la colonne sous **Colonnes**, ou renommez l'en-tête dans votre fichier en un du
+    tableau ci-dessus.
+  </Accordion>
+  <Accordion title="Une étape ou une date ne s'est pas importée">
+    Utilisez l'une des valeurs d'étape répertoriées ci-dessus, et une date dans l'un des formats ci-dessus, comme `2026-09-02`. L'erreur
+    nomme la ligne à corriger. Vous pouvez choisir **Laisser de côté** pour une colonne quand vous voulez intentionnellement sa valeur par défaut à la place.
+  </Accordion>
+  <Accordion title="Les étiquettes ne se sont pas séparées correctement">
+    Séparez les étiquettes par des virgules, des points-virgules ou des barres verticales. Si vous utilisez des virgules, mettez toute la cellule entre guillemets doubles, comme
+    `"remote,unity"`, afin que les virgules ne soient pas lues comme de nouvelles colonnes.
+  </Accordion>
+</AccordionGroup>
+
+Les clients MCP peuvent aussi importer des candidatures. Voir [Gérer les candidatures avec MCP](/fr/guides/managing-applications-with-mcp).

@@ -1,0 +1,129 @@
+---
+title: "Saisir les dates"
+description: "Tapez les dates de début et de fin, les dates à l'année seule et les rôles actuels dans Agent4Jobs Resume, enregistrez un texte de date personnalisé et choisissez comment les dates s'impriment."
+---
+
+Utilisez les champs de date mois-et-année pour une mise en forme, un tri et des contrôles de dates cohérents, ou activez **Texte de date personnalisé** pour écrire les dates avec vos propres mots. Les deux options sont disponibles sur le web et dans l'application mobile native.
+
+## Saisir les dates d'une entrée
+
+Les entrées Expérience, Formation, Projets et Bénévolat ont une date de début et une date de fin. Chaque rôle professionnel a aussi sa propre paire.
+
+<Steps>
+  <Step title="Ouvrez l'entrée">
+    En mode **Rédaction**, ouvrez l'entrée que vous voulez dater. Voir [Modifier les entrées](/fr/guides/editing-entries) si vous ne savez pas
+    comment faire.
+  </Step>
+  <Step title="Tapez la date de début">
+    Dans la première case sous **Dates**, tapez la date comme vous l'écrivez normalement, par exemple `Mar 2022`, `March 2022`,
+    `03/2022`, `2022-03`, ou seulement `2022`. Une date lisible s'enregistre pendant que vous tapez. Quand vous quittez la case, elle passe
+    au format de date de votre CV.
+  </Step>
+  <Step title="Tapez la date de fin, ou activez Aujourd'hui">
+    Tapez la date de fin dans la deuxième case. Si vous êtes toujours dans le rôle ou toujours en études, activez **Aujourd'hui** à la place. La
+    case de fin affiche alors le mot « Aujourd'hui » et ne peut pas être modifiée. Sur une entrée Formation dont la date de fin est encore à venir (un
+    diplôme que vous terminez), tapez cette date et activez **Attendu** : elle s'imprime comme « Attendu en mai 2027 ».
+  </Step>
+</Steps>
+
+<Frame caption="Ouvrez une entrée pour modifier ses champs">
+  <img
+    src="/images/guides/entering-dates/dates-present.webp"
+    alt="Entrée d'expérience Northwind Labs pour Alex Morgan fictif, avec Poste, Entreprise, Lieu et Dates"
+  />
+</Frame>
+
+Récompenses, Certifications et Publications ont une seule case **Date** et aucun interrupteur Aujourd'hui.
+
+## Texte de date personnalisé {#custom-date-text}
+
+Activez **Texte de date personnalisé** dans le champ **Dates** ou **Date** d'une entrée. La date actuelle devient une seule case de texte modifiable. Pour un intervalle, tapez l'intervalle entier, y compris tout séparateur ou mot pour « Aujourd'hui ». Vous pouvez utiliser une formulation localisée, une saison, ou tout autre texte.
+
+Le texte personnalisé s'enregistre pendant que vous tapez et s'imprime tel qu'écrit dans l'aperçu, le CV partagé, le PDF et le DOCX. Changer la langue ou le format de date du CV ne le reformate pas.
+
+Si le texte ne peut pas être lu, un avertissement **Enregistré tel qu'écrit** explique que les contrôles de dates automatisés et le tri ne sont pas disponibles pour lui. Vous pouvez garder le texte et ignorer le constat en mode **Vérification**. L'avertissement ne bloque ni l'enregistrement ni l'exportation.
+
+Pour revenir aux champs de date, saisissez un mois et une année lisibles, une date à l'année seule ou un intervalle, ou effacez le texte personnalisé, puis désactivez **Texte de date personnalisé**. Un texte prédéfini non touché peut toujours revenir aux champs de date. Pour un texte personnalisé modifié, l'interrupteur reste désactivé tant qu'il ne peut pas être converti exactement, afin que le retour aux champs de date ne puisse pas le jeter silencieusement.
+
+## Dates à l'année seule
+
+Si vous ne vous souvenez pas du mois, ou préférez ne pas l'afficher, tapez seulement l'année, comme `2014`. Les dates à l'année seule sont exactes, pas des estimations : elles s'impriment comme l'année seule quel que soit le format de date choisi, par exemple « 2014 – 2018 ».
+
+## Comment les dates s'impriment
+
+La page affiche le début et la fin joints par un tiret. S'il n'y a qu'une date de début, seule cette date s'imprime ; avec **Aujourd'hui** activé, la fin indique « Aujourd'hui », et avec **Attendu** activé (Formation uniquement), la date de fin indique « Attendu en mai 2027 ».
+
+<Frame caption="Ouvrez une entrée pour modifier ses champs">
+  <img
+    src="/images/guides/entering-dates/dates-on-page.webp"
+    alt="Entrée d'expérience Northwind Labs pour Alex Morgan fictif, avec Poste, Entreprise, Lieu et Dates"
+  />
+</Frame>
+
+Les noms de mois et le mot « Aujourd'hui » suivent la langue du CV, que vous réglez dans **Apparence** → **Page** → **Langue**. Par exemple, un CV en allemand imprime « März 2022 – Heute ». Vous pouvez aussi taper les noms de mois dans la langue du CV. Si le champ ne peut pas relire la date imprimée, comme avec « 2022年3月 » en japonais, il affiche `2022-03` pendant que vous la modifiez.
+
+## Choisir le format de date
+
+<Steps>
+  <Step title="Ouvrez Page en mode Apparence">Sélectionnez **Apparence** dans la barre de l'éditeur, puis ouvrez **Page**.</Step>
+  <Step title="Choisissez un format de date">
+    Choisissez l'un des quatre formats dans **Format de date**. Chaque date utilisant les champs de date change aussitôt. Le texte de date personnalisé
+    reste tel qu'écrit.
+  </Step>
+</Steps>
+
+<Frame caption="Réglez le papier, les marges, la densité, la langue et les dates">
+  <img
+    src="/images/guides/entering-dates/design-advanced-date-format.webp"
+    alt="Catégorie Page avec format de papier, marges, densité, langue, format de date et réglages d'icônes"
+  />
+</Frame>
+
+| Option         | S'imprime comme                               |
+| -------------- | --------------------------------------- |
+| **Mar 2022**   | Nom de mois court et année (par défaut) |
+| **March 2022** | Nom de mois complet et année                |
+| **03/2022**    | Numéro de mois et année                   |
+| **2022-03**    | Année et numéro de mois (ISO)             |
+
+Les CV repris d'une version antérieure d'Agent4Jobs Resume commencent avec celui de ces formats qui est le plus proche de la façon dont leurs dates ont été tapées. **Réinitialiser les valeurs par défaut du design** dans le même panneau ne change pas votre format de date.
+
+## Corriger les dates à vérifier
+
+Le champ Dates vous dit quand quelque chose ne va pas.
+
+- **« Cette date n'a pas été enregistrée. Utilisez un mois et une année, comme Mar 2022, ou juste une année. Le CV garde la dernière date valide. Activez Texte de date personnalisé pour enregistrer une autre formulation. »** Corrigez la date structurée, ou utilisez **Texte de date personnalisé** pour garder une autre formulation.
+- **« La date de fin est avant la date de début. Vérifiez les deux dates. »** Les deux dates sont à l'envers. Échangez-les, ou l'entrée se triera à la fin quand vous utiliserez **Trier par date**.
+
+<Frame caption="Utilisez Texte de date personnalisé pour une formulation qui n'est pas une date structurée">
+  <img
+    src="/images/guides/entering-dates/dates-unreadable-error.webp"
+    alt="Champ de date structurée avec Printemps saisi et un message de validation demandant un mois et une année ou une année"
+  />
+</Frame>
+
+### Dates des imports et des anciens CV
+
+Quand vous importez un CV, ou en ouvrez un créé avant que les dates soient structurées, Agent4Jobs Resume convertit chaque date depuis son texte. Les dates qu'il ne peut pas lire exactement, comme « Été 2016 », restent en texte personnalisé :
+
+- La ligne de la section n'affiche un badge **à vérifier** que pour un texte de date non vide sans début analysé. Le texte personnalisé lisible et les dates vides n'ajoutent rien au badge.
+- L'entrée s'ouvre avec **Texte de date personnalisé** activé, affichant la formulation d'origine pour modification.
+- L'entrée continue d'imprimer ce texte tel qu'écrit. Les dates illisibles affichent un avertissement non bloquant.
+
+Gardez le texte personnalisé, modifiez-le, ou saisissez une date lisible et désactivez **Texte de date personnalisé** pour utiliser les champs de date.
+
+<Note>
+  Le mode **Vérification** signale aussi les entrées sans dates, les dates illisibles, les dates qui vont à rebours et les dates dans le
+  futur. Voir [Vérifier votre CV](/fr/guides/checking-your-resume).
+</Note>
+
+## Guides associés
+
+- [Modifier les entrées](/fr/guides/editing-entries) : les autres champs de chaque entrée, y compris les rôles professionnels.
+- [Gérer les sections](/fr/guides/managing-sections) : triez Expérience et Formation par date depuis le menu de la section.
+- [Importer des CV](/fr/guides/importing-resumes) : apportez un CV existant et relisez ce qui a été lu.
+
+<Note>
+  Les applications mobiles et lots de mise à jour plus anciens peuvent afficher le texte personnalisé comme un avertissement d'import. Modifier les dates dans ces versions
+  remplace la formulation personnalisée par le format prédéfini. Mettez l'application à jour avant de modifier des dates personnalisées.
+</Note>

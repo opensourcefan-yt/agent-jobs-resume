@@ -1,0 +1,115 @@
+---
+title: "Personnaliser la typographie"
+description: "Choisissez les polices du corps du texte et des titres, leurs tailles, leurs graisses et la hauteur de ligne de votre CV, et réglez la densité de la page."
+---
+
+La catégorie **Typographie** dans Apparence contrôle les polices du corps du texte et des titres, leurs tailles, leurs graisses et la hauteur de ligne. **Page** contrôle la densité et l'espacement.
+
+## Choisissez vos polices
+
+<Steps>
+  <Step title="Ouvrez Typographie">
+    Dans l'éditeur, sélectionnez **Apparence** (ou appuyez sur <kbd>2</kbd>), puis ouvrez **Typographie**.
+  </Step>
+  <Step title="Choisissez une police pour le corps du texte">
+    Sous **Corps**, ouvrez **Police** et recherchez par nom. La liste est alphabétique et chaque police apparaît dans son propre
+    caractère. Sélectionnez-en une pour l'appliquer.
+  </Step>
+  <Step title="Choisissez une police pour les titres">Faites de même sous **Titres**.</Step>
+</Steps>
+
+<Frame caption="Réglez séparément les polices du corps du texte et des titres">
+  <img
+    src="/images/guides/customizing-typography/type-group.webp"
+    alt="Typographie avec les réglages de police, de graisse, de taille, de hauteur de ligne et de césure pour le corps du texte et les titres"
+  />
+</Frame>
+
+## Réglez la taille du texte
+
+Réglez **Taille** séparément sous **Corps** et sous **Titres**. Chacune accepte de 6 à 24 pt par pas de 0,1 pt. Un corps de texte d'environ 10–11 pt se lit confortablement à l'écran et sur papier.
+
+<Tip>
+  Faire glisser un curseur compte comme une seule modification : un seul <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> sous Windows
+  et Linux) annule tout le glissement.
+</Tip>
+
+## Choisissez une densité
+
+Dans **Apparence → Page**, **Densité** règle la hauteur de ligne de votre corps de texte et l'espacement vertical dans les entrées et entre elles :
+
+| Densité     | Hauteur de ligne | Espacement vertical |
+| ----------- | ----------- | ---------------- |
+| **Compact** | 1,35        | 4 pt             |
+| **Normale**  | 1,5         | 6 pt             |
+| **Spacieux**   | 1,65        | 8 pt             |
+
+Si vous réglez une hauteur de ligne ou un espacement du corps du texte qui ne correspond à aucun préréglage, aucune densité n'est sélectionnée.
+
+<Note>
+  Les opérateurs auto-hébergés peuvent [servir toutes les polices du catalogue depuis leur propre miroir](/fr/self-hosting/fonts) pour les aperçus, les exports
+  PDF et les pages publiques de CV.
+</Note>
+
+## Utilisez n'importe quelle police
+
+<Steps>
+  <Step title="Ouvrez l'éditeur de polices">Ouvrez **Apparence → Typographie**.</Step>
+  <Step title="Choisissez une police pour le corps du texte">
+    Ouvrez **Police** sous **Corps** et tapez une partie du nom d'une police pour la rechercher. Chaque police est affichée dans son propre caractère.
+    Choisissez-en une pour l'appliquer.
+  </Step>
+  <Step title="Choisissez une police pour les titres">Faites de même sous **Titres**.</Step>
+</Steps>
+
+<Frame caption="Recherchez les polices par nom">
+  <img
+    src="/images/guides/customizing-typography/font-family-search.webp"
+    alt="Typographie avancée avec la recherche de famille de polices filtrée sur les résultats Merriweather"
+  />
+</Frame>
+
+La liste contient les polices Google Fonts ainsi que les polices PDF standard Helvetica, Courier et Times-Roman. Les polices pour les textes en chinois, japonais, coréen, arabe, hébreu, thaï, écritures indiques (comme la dévanagari, le bengali, le tamoul et le télougou), amharique, khmer, géorgien et arménien sont incluses, et les caractères manquants sont remplacés par une police Noto correspondante afin de s'imprimer quand même.
+
+Les instances auto-hébergées peuvent servir ces polices depuis leur propre [miroir de polices](/fr/self-hosting/fonts). Si ce miroir ne contient qu'un sous-ensemble du catalogue, son opérateur doit ajouter une famille manquante avant qu'elle puisse être exportée.
+
+Si aucune des polices disponibles ne peut dessiner un caractère, le PDF affiche un point d'interrogation et lui laisse de la place afin que le texte suivant reste lisible. L'avertissement d'exportation nomme le caractère manquant. Votre texte enregistré reste inchangé : vous pouvez donc choisir une autre police ou modifier le caractère, puis exporter à nouveau.
+
+<Frame caption="Un symbole indisponible s'imprime sous forme de point d'interrogation sans chevaucher le texte suivant">
+  <img
+    src="/images/guides/customizing-typography/font-replacement.png"
+    alt="CV fictif d'Avery Morgan avec trois points d'interrogation à la place de symboles indisponibles et un texte lisible après eux"
+  />
+</Frame>
+
+### Réglages typographiques exacts
+
+**Apparence → Typographie** comporte les mêmes champs pour **Corps** et **Titres**, plus un interrupteur **Césure** pour les deux :
+
+<Frame caption="Réglez séparément les polices du corps du texte et des titres">
+  <img
+    src="/images/guides/customizing-typography/advanced-typography.webp"
+    alt="Typographie avec les réglages de police, de graisse, de taille, de hauteur de ligne et de césure pour le corps du texte et les titres"
+  />
+</Frame>
+
+| Champ                                      | Ce qu'il fait                                                                                                                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Police**                                   | La police, dans la liste complète. Choisir une nouvelle famille sélectionne des graisses normale et grasse pour le corps du texte, de préférence 400 et 700 quand elles sont disponibles, ou une graisse de titre, de préférence 600. |
+| **Graisses** (corps) / **Graisse** (titres) | Les graisses à utiliser, parmi celles que la police propose. Le corps du texte peut en utiliser plusieurs (par exemple 400 pour le normal et 700 pour le gras).                                            |
+| **Taille**                                   | N'importe quelle taille de 6 à 24 pt, par pas de 0,1 pt.                                                                                                                          |
+| **Hauteur de ligne**                            | Un multiple de la taille de police, de 0,5 à 4.                                                                                                                            |
+| **Césure** (un interrupteur pour tout le texte)  | Coupe les mots longs entre les syllabes, en utilisant la langue réglée dans **Page**. Utile pour les langues aux mots composés longs, comme l'allemand.                                |
+
+Les tailles sont stockées séparément pour le corps du texte et pour les titres ; changer l'une ne change pas l'autre.
+
+<Note>
+  Les lettres de motivation conservent leurs propres réglages de typographie en mode Apparence. Voir [Écrire une lettre de
+  motivation](/fr/guides/writing-a-cover-letter).
+</Note>
+
+## Guides associés
+
+- [Choisir les couleurs](/fr/guides/choosing-colors) : réglez la couleur d'accent utilisée par les titres.
+- [Faire tenir le contenu sur une page](/fr/guides/fitting-content-on-a-page) : utilisez la taille et la densité pour faire tenir vos pages.
+- [Appliquer des styles personnalisés](/fr/applying-custom-styles) : modifiez avec du CSS les styles qu'Apparence ne couvre pas.

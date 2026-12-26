@@ -1,0 +1,266 @@
+---
+title: "Politique de confidentialité"
+description: "Comment le service hébergé Agent4Jobs Resume traite vos données personnelles, informations de compte, fichiers téléversés, cookies, analyses et impression PDF."
+---
+
+## Aperçu
+
+Cette Politique de confidentialité explique comment **Agent4Jobs Resume** (le « Service ») collecte, utilise, stocke et partage des informations lorsque vous l'utilisez.
+
+Agent4Jobs Resume est open source et peut être exploité de différentes manières (par exemple, par le service hébergé officiel, ou par une organisation/un déploiement auto-hébergé). Le responsable du traitement spécifique pour votre utilisation dépend de qui exploite l'instance que vous utilisez.
+
+- **Exploitant du Service** : Davide Savo
+- **Contact** : opensourcefan.yt+agent4jobs@gmail.com
+- **URL du Service** : https://agent4jobs.vercel.app
+- **Date d'entrée en vigueur** : 2026-12-23
+- **Dernière mise à jour** : 2026-12-23
+
+Si vous auto-hébergez, **vous** êtes l'Exploitant du Service et responsable de la conformité (y compris la configuration appropriée de la livraison des e-mails, du stockage et de la journalisation).
+
+<Note>
+  **Note pour les déploiements auto-hébergés :** si vous utilisez le service hébergé officiel sur <code>agent4jobs.vercel.app</code>, le
+  contact d'assistance publié du projet est <code>opensourcefan.yt+agent4jobs@gmail.com</code>. Remplacez les espaces réservés ci-dessus par les coordonnées correctes de
+  l'exploitant pour votre déploiement si vous auto-hébergez.
+</Note>
+
+---
+
+## Ce que fait le Service
+
+Agent4Jobs Resume est un créateur de CV qui vous permet de :
+
+- Créer et modifier des CV et des lettres de motivation dans un éditeur basé sur le navigateur
+- Stocker des documents dans un compte, rendre éventuellement un CV public et le partager via un lien
+- Exporter des CV et des lettres de motivation (par exemple en PDF, DOCX, Markdown ou JSON)
+- Suivre des candidatures, y compris notes, contacts, entretiens et les documents que vous avez envoyés
+- Téléverser des fichiers tels que des photos de profil (et d'autres ressources utilisées dans un CV)
+- Connecter éventuellement votre propre fournisseur d'IA (par exemple OpenAI, Anthropic, Google Gemini ou un autre fournisseur pris en charge) pour utiliser des fonctions IA telles que l'assistant
+- Connecter éventuellement des agents et applications IA (par exemple Claude, ChatGPT, Codex ou Cursor) à votre compte via le serveur MCP ou l'API du Service
+
+---
+
+## Informations que nous collectons
+
+### Informations de compte
+
+Lorsque vous créez un compte ou vous connectez, le Service stocke :
+
+- **Identité et profil** : nom, adresse e-mail, nom d'utilisateur/nom d'utilisateur affiché, image de profil facultative
+- **État d'authentification** : si l'e-mail est vérifié ; si l'authentification à deux facteurs est activée
+
+Si vous utilisez la connexion sociale (par exemple Google, GitHub, LinkedIn ou un fournisseur OAuth personnalisé), le Service stocke les identifiants et jetons nécessaires pour lier et maintenir cette connexion.
+
+### Données d'authentification et de sécurité
+
+Pour garder votre compte sécurisé et vous maintenir connecté, le Service stocke :
+
+- **Données de session** : jeton de session, expiration de session et (si fournis) adresse IP et agent utilisateur
+- **Données de vérification** : valeurs utilisées pour la vérification de l'e-mail, la réinitialisation du mot de passe ou les flux de changement d'e-mail
+- **Authentification à deux facteurs** : un secret 2FA et des codes de secours (si vous activez la 2FA)
+- **Clés d'accès (passkeys)** (si vous les utilisez) : clé publique, ID d'identifiant, métadonnées de l'appareil, compteurs et champs associés
+
+L'Exploitant du Service peut aussi envoyer des **e-mails transactionnels** (par exemple, réinitialisation du mot de passe ou vérification de l'e-mail). Selon le déploiement, ces e-mails peuvent être livrés via un fournisseur d'e-mail ou (en développement/test) les liens peuvent être journalisés dans la sortie du serveur.
+
+### Contenu des CV et lettres de motivation
+
+Lorsque vous créez ou importez un CV ou une lettre de motivation, le Service stocke les données que vous fournissez, qui peuvent inclure des données personnelles telles que :
+
+- Coordonnées, localisation, résumé
+- Emploi, éducation, projets, liens et autres sections du CV
+- Texte de la lettre de motivation et coordonnées du destinataire
+- Tout autre contenu que vous ajoutez (y compris texte riche et notes privées)
+
+Les CV peuvent aussi avoir des métadonnées telles que des étiquettes, un slug, une visibilité (public/privé) et un mot de passe de CV facultatif (si vous protégez un CV par mot de passe). Le Service conserve aussi un historique des versions de vos documents afin que vous puissiez restaurer des versions antérieures.
+
+### Candidatures
+
+Si vous utilisez le suivi des candidatures, le Service stocke les détails de candidature que vous saisissez ou importez, tels que l'entreprise, le poste, les détails de l'offre d'emploi, les étapes, les entretiens, les notes, les contacts et quel CV ou lettre de motivation vous avez envoyé.
+
+### Accès public au CV et statistiques
+
+Si vous publiez un CV, d'autres utilisateurs peuvent y accéder via son lien public. Le Service peut aussi maintenir des statistiques simples telles que :
+
+- Nombre de consultations et nombre de téléchargements, y compris les totaux quotidiens
+- Horodatages de dernière consultation/téléchargement
+
+### Fichiers téléversés (par exemple, photos de profil)
+
+Si vous téléversez des fichiers, le Service les stocke soit :
+
+- Sur le **système de fichiers local** du serveur (par défaut : sous un répertoire `data/`), ou
+- Dans un **stockage d'objets compatible S3**, si configuré par l'Exploitant du Service, ou
+- Dans le stockage **Vercel Blob**, lorsque le Service fonctionne sur Vercel
+
+Selon la configuration, les fichiers téléversés peuvent être accessibles publiquement (par exemple, certaines configurations S3 peuvent par défaut accorder un accès en lecture publique aux objets téléversés). L'Exploitant du Service est responsable de la sélection de contrôles d'accès appropriés pour les téléversements.
+
+### Clés API créées dans le Service
+
+Si l'Exploitant du Service active la fonctionnalité de clés API, le Service peut stocker :
+
+- Les métadonnées des clés API et les compteurs de limite de débit
+- Une forme hachée de la clé API, utilisée pour la vérifier
+
+### Agents et applications IA connectés
+
+Si vous connectez un agent ou une application IA à votre compte (par exemple Claude, ChatGPT, Codex, Cursor ou le plugin Agent4Jobs Resume) via le serveur MCP ou l'API du Service, le Service stocke :
+
+- Les détails d'enregistrement de l'application, tels que son nom et ses adresses de redirection
+- Votre consentement à cette application, les permissions (portées) que vous avez accordées et les jetons nécessaires pour maintenir la connexion en fonctionnement
+- Les compteurs de limite de débit pour les requêtes effectuées via la connexion
+
+### Préférences et réglages uniquement locaux
+
+Certains réglages sont stockés sur votre appareil :
+
+- **Cookies** : préférences d'interface telles que `theme` et `locale`
+- **Stockage local** : certains états côté client, tels que les préférences d'affichage et les brouillons non enregistrés
+
+Ces valeurs uniquement locales sont stockées dans votre navigateur et ne sont pas nécessairement transmises à l'Exploitant du Service sauf si vous choisissez d'utiliser des fonctions associées.
+
+---
+
+## Extension de navigateur Agent4Jobs Resume
+
+Lorsque vous ouvrez l'extension **Agent4Jobs Resume**, elle lit l'adresse de l'onglet actif, les métadonnées de l'offre d'emploi et tout texte visible que vous sélectionnez. La fenêtre contextuelle prévisualise l'offre localement. Elle ne stocke que votre préférence de serveur dans le stockage de l'extension. Revenir à agent4jobs.vercel.app efface cette préférence.
+
+Choisir **Examiner l'emploi dans Candidatures** ou **Examiner le lien uniquement** ouvre votre site Agent4Jobs Resume sélectionné avec les détails que vous choisissez d'inclure. L'application retire l'offre de la barre d'adresse, mais l'historique du navigateur local ou synchronisé peut conserver l'URL. Les emplois enregistrés suivent les règles de conservation et de suppression de compte de votre service sélectionné. L'extension n'envoie pas votre historique de navigation à un service d'analyse et ne vend pas vos données.
+
+**Remplir un formulaire** est facultatif. Lorsque vous choisissez un paquet de candidature, l'extension lit le fichier localement. Ce n'est qu'après votre approbation du remplissage qu'elle place les réponses prises en charge, les coordonnées et les pièces jointes sur la page exacte de l'employeur que vous avez examinée. Cette page peut lire ces valeurs immédiatement, même avant que vous soumettiez. La politique de confidentialité de son exploitant s'applique. Fermer la fenêtre contextuelle efface son paquet en mémoire. Le téléchargement original reste sur votre appareil jusqu'à ce que vous le retiriez.
+
+---
+
+## Application native iOS et Android
+
+L'application mobile se connecte au serveur Agent4Jobs Resume que vous sélectionnez. Les données de compte, documents, candidatures, téléversements et requêtes IA vont à ce serveur ; un serveur auto-hébergé a son propre exploitant et ses propres pratiques en matière de données. Cette politique décrit le service hébergé officiel, pas chaque installation auto-hébergée.
+
+L'application stocke les jetons de connexion dans le stockage sécurisé du système d'exploitation. Le stockage privé de l'application contient les préférences, les brouillons non enregistrés et les documents, polices, images et exportations mis en cache. Les aperçus PDF et les exportations PDF s'affichent sur votre appareil. D'autres exportations et vérifications de documents peuvent envoyer du contenu à votre serveur sélectionné. Le chargement d'images et de polices distantes effectue aussi des requêtes réseau vers leurs hôtes.
+
+Avant une opération IA, l'application identifie le serveur et le fournisseur sélectionnés et demande la permission de partager les données nécessaires à cette opération. Refuser bloque cette opération. Activer un planning de carrière automatisé autorise son traitement récurrent tant que le planning reste activé ; désactivez-le pour arrêter les exécutions futures.
+
+La sélection de photos utilise le sélecteur système. L'accès à l'appareil photo est facultatif et utilisé lorsque vous choisissez de prendre une photo de profil. L'entraînement aux entretiens demande l'accès au microphone lorsque vous enregistrez une réponse. Si vous choisissez la transcription, l'enregistrement est téléversé via votre serveur vers votre fournisseur de transcription sélectionné ; la parole générée envoie son texte via votre serveur vers votre fournisseur de parole sélectionné. Ces fonctions ne sont pas une reconnaissance vocale sur l'appareil. Le réglage Conserver l'audio contrôle la conservation locale des enregistrements, pas la conservation de votre serveur ou de votre fournisseur.
+
+Les rappels facultatifs utilisent les notifications locales du système d'exploitation. L'application ne s'enregistre pas pour les notifications push à distance. Vous pouvez gérer les permissions d'appareil photo, de microphone et de notifications dans les réglages de votre appareil.
+
+Vous pouvez signaler du contenu généré par IA dangereux dans l'application, y compris via **Paramètres → IA → Signaler du contenu IA**. Un signalement ne stocke que le contenu que vous choisissez de soumettre, sa catégorie, votre explication, votre identifiant de compte et les horodatages d'examen sur votre serveur sélectionné pour un examen privé par l'exploitant. Les signalements ne sont pas envoyés à un fournisseur d'IA. Ils sont inclus dans l'exportation de votre compte et supprimés avec votre compte, ou peuvent être retirés plus tôt par l'exploitant après examen.
+
+Le visualiseur natif de CV partagés vous permet aussi de signaler un CV partagé à l'exploitant de votre serveur et de bloquer son auteur. Le formulaire de signalement commence avec l'URL du CV public ; seul ce que vous soumettez est stocké selon les conditions de signalement ci-dessus. Les préférences d'auteur bloqué restent sur votre appareil, limitées à votre compte et à votre serveur. Le blocage masque les CV partagés de cet auteur dans le visualiseur natif ; il ne retire pas leur contenu du site web ou d'autres appareils. Ouvrez un lien bloqué et choisissez **Débloquer l'auteur** pour restaurer l'accès.
+
+Pour supprimer votre compte, ouvrez **Paramètres → Compte → Supprimer le compte**. L'application ouvre la confirmation de suppression basée sur le navigateur de votre serveur sélectionné ; vous devrez peut-être vous reconnecter. Confirmer la suppression retire le compte et les données associées selon les conditions de conservation ci-dessous. Retirer l'application de votre appareil ne supprime pas votre compte.
+
+---
+
+## Comment nous utilisons les informations
+
+Nous utilisons les informations ci-dessus pour :
+
+- Fournir et exploiter le Service (accès au compte, modification de CV, stockage, partage)
+- Authentifier les utilisateurs et prévenir les abus/la fraude (sessions, journaux/métadonnées de sécurité)
+- Générer les PDF, aperçus et autres exportations que vous demandez
+- Maintenir les fonctionnalités de base telles que la localisation et les préférences de thème
+- Fournir une assistance et répondre aux demandes des utilisateurs (si vous contactez l'Exploitant du Service)
+
+---
+
+## Cookies et technologies similaires
+
+Le Service utilise des cookies principalement pour la fonctionnalité :
+
+- **Cookies d'authentification** : pour vous maintenir connecté
+- **Cookies de préférence** : thème (`theme`) et langue (`locale`)
+
+Le Service n'inclut pas par défaut de publicité comportementale intégrée ni d'analyses tierces. (Par exemple, la télémétrie intégrée de la couche d'authentification est désactivée dans ce code.)
+
+---
+
+## Partage et tiers
+
+Nous ne partageons les informations que dans la mesure nécessaire pour fournir le Service :
+
+### Génération de PDF
+
+Lorsque vous téléchargez un PDF depuis l'éditeur, le Service affiche le document directement dans votre navigateur à l'aide du moteur Forme PDF, qui fonctionne dans votre navigateur en WebAssembly. Le contenu du CV est traité localement sur votre appareil à cette fin. Lorsqu'un visiteur télécharge le PDF d'un CV public, ou lorsqu'un PDF est demandé via l'API, le propre serveur du Service l'affiche avec le même moteur. Aucun service tiers d'« impression » ou de navigateur headless n'est impliqué dans aucun des cas.
+
+### Fournisseurs de stockage (facultatifs)
+
+Si configurés, les fichiers téléversés peuvent être stockés chez un fournisseur compatible S3 ou dans Vercel Blob. Dans ce cas, le fournisseur de stockage traite et stocke les données de fichiers pour le compte de l'Exploitant du Service.
+
+### Fournisseurs OAuth (facultatifs)
+
+Si vous vous connectez via OAuth (Google/GitHub/LinkedIn/personnalisé), ces fournisseurs reçoivent des requêtes d'authentification et renvoient des informations de profil (telles que e-mail/nom) au Service, comme le permettent les réglages de votre fournisseur.
+
+### Agents et applications IA que vous connectez (facultatifs)
+
+Lorsque vous connectez un agent ou une application IA à votre compte et approuvez son accès, il peut lire et modifier les données que ses permissions couvrent : votre profil (nom, adresse e-mail et nom d'utilisateur), CV, lettres de motivation, candidatures (y compris contacts, notes et entretiens), historique des versions, statistiques de documents et informations de carrière enregistrées telles que faits, récits et offres. Le Service n'envoie ces données à l'application que lorsque l'application les demande en votre nom.
+
+Une fois que les données atteignent l'application, elles sont traitées par le fournisseur de cette application (par exemple, Anthropic pour Claude ou OpenAI pour ChatGPT et Codex) selon les propres conditions et la politique de confidentialité de ce fournisseur, et non celle-ci. L'Exploitant du Service ne contrôle pas comment ces fournisseurs les stockent ou les utilisent. Le Service ne vend pas ces données et ne les utilise pas pour la publicité.
+
+Vous pouvez voir et révoquer les applications connectées à tout moment sous **Paramètres → Développeur → Applications connectées**. Révoquer l'accès invalide les jetons d'accès et de rafraîchissement existants de l'application.
+
+### Pages d'offres d'emploi (facultatives)
+
+Lorsque vous demandez au Service de remplir une candidature à partir d'un lien d'offre d'emploi, le Service récupère cette page publique. Si vous ou l'Exploitant du Service configurez un fournisseur d'accès web (Firecrawl, Tavily ou Exa), le lien ou vos termes de recherche sont envoyés à ce fournisseur pour lire ou rechercher la page.
+
+### Fournisseurs d'IA (facultatifs, fournis par l'utilisateur)
+
+Si vous activez les fonctions IA et fournissez votre propre clé API, le Service stocke les réglages de votre fournisseur et stocke la clé API chiffrée. Lorsque vous utilisez les fonctions IA, le Service envoie les invites, le contenu pertinent du document et tout fichier que vous joignez à votre fournisseur d'IA sélectionné (par exemple, OpenAI, Anthropic ou Google Gemini), selon votre utilisation de ces fonctions et les politiques du fournisseur. Le Service stocke vos conversations avec l'assistant, pièces jointes et changements proposés dans votre compte jusqu'à ce que vous les supprimiez ou supprimiez votre compte.
+
+---
+
+## Conservation des données
+
+La conservation dépend de la configuration de l'Exploitant du Service et de vos actions.
+
+Comme base :
+
+- Les données de compte et les CV sont conservés jusqu'à ce que vous les supprimiez (ou que votre compte soit supprimé).
+- Les données de session et de sécurité peuvent être conservées dans la mesure nécessaire pour l'authentification et la sécurité.
+- Les fichiers téléversés sont conservés jusqu'à suppression (par exemple, lorsque vous retirez une image ou supprimez un CV/compte).
+- Les enregistrements d'applications connectées, consentements et jetons sont conservés jusqu'à ce que vous révoquiez l'accès, que les jetons expirent ou que votre compte soit supprimé.
+- Les documents que vous déplacez dans la Corbeille sont supprimés définitivement après 30 jours, sauf si vous les restaurez ou les supprimez plus tôt.
+
+L'Exploitant du Service peut aussi conserver des sauvegardes et des journaux pendant des périodes limitées.
+
+---
+
+## Sécurité
+
+Nous prenons des mesures raisonnables pour protéger les données (authentification, contrôles d'accès et séparation du stockage). Aucune méthode de transmission ou de stockage n'est sûre à 100 % ; vous devriez utiliser des mots de passe forts et activer la 2FA/les clés d'accès lorsqu'elles sont disponibles.
+
+Si vous auto-hébergez, vous êtes responsable de :
+
+- Sécuriser votre infrastructure, votre base de données et vos compartiments de stockage
+- Utiliser HTTPS et des réglages de cookies sécurisés
+- Configurer les contrôles d'accès pour le stockage d'objets (et éviter un accès public involontaire)
+
+---
+
+## Transferts internationaux
+
+Si l'Exploitant du Service (ou ses fournisseurs) stocke ou traite des données dans d'autres pays, vos informations peuvent être transférées à l'international. L'Exploitant du Service est responsable de fournir des garanties appropriées lorsque la loi l'exige.
+
+---
+
+## Vos choix et droits
+
+Selon votre localisation, vous pouvez avoir des droits d'accès, de correction, de suppression, d'exportation ou de restriction du traitement de vos données personnelles. Vous pouvez souvent exercer ces droits directement dans le Service (par exemple, en modifiant ou supprimant des CV), ou en contactant l'Exploitant du Service.
+
+---
+
+## Confidentialité des enfants
+
+Le Service n'est pas destiné aux enfants de moins de 13 ans (ou l'âge minimum requis dans votre juridiction). Si vous pensez qu'un enfant a fourni des données personnelles, contactez l'Exploitant du Service.
+
+---
+
+## Modifications de cette Politique
+
+Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre. Les modifications seront publiées sur cette page avec une date d'entrée en vigueur mise à jour.
+
+---
+
+## Contact
+
+Pour les demandes ou questions relatives à la confidentialité, contactez :
+
+- **Exploitant du Service** : Davide Savo
+- **E-mail** : opensourcefan.yt+agent4jobs@gmail.com

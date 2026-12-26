@@ -1,0 +1,148 @@
+---
+title: "Contribuer aux traductions"
+description: "Aidez à traduire les applications web et natives : suivez le glossaire, préservez les espaces réservés, relisez les catalogues et contribuez aux changements dans une pull request."
+---
+
+Agent4Jobs Resume est disponible dans plus de 50 langues. Si vous parlez une langue autre que l'anglais, vous pouvez aider les gens à construire leur CV dans cette langue en relisant les traductions de l'interface. Les applications web et natives ont des catalogues séparés, avec une formulation partagée réutilisée lorsque les messages correspondent.
+
+## Comment les traductions atteignent l'application
+
+1. Les développeurs écrivent les chaînes de l'interface en anglais. L'extraction met à jour les catalogues source à `apps/web/locales/en-US.po` et `apps/mobile/locales/en-US.po`.
+2. Les contributeurs remplissent et relisent les catalogues `.po` cibles. L'extraction native copie aussi les traductions web correspondantes dans les entrées natives vides ; les traductions natives existantes restent intactes.
+3. Une pull request transporte les catalogues relus et tout fichier de traduction PDF modifié. Le dépôt n'a plus de workflow de synchronisation automatique Crowdin : les changements sur Crowdin ont besoin qu'un mainteneur les importe avant qu'ils atteignent l'application.
+4. Les traductions fusionnées sont livrées avec une version ultérieure ou une mise à jour mobile compatible. Une suggestion Crowdin ou un changement de catalogue fusionné seul ne signifie pas que l'application déployée s'est mise à jour.
+
+Les mêmes traductions étiquettent aussi les titres de section par défaut dans les PDF téléchargés, tels que « Experience » et « Education », et le mot « Present » dans les plages de dates.
+
+## Lisez d'abord le glossaire
+
+La majeure partie de l'interface est faite d'étiquettes courtes et autonomes comme `Board`, `Resume` ou `Check`. Sans phrase autour d'elles, il est facile de choisir le mauvais sens. Par exemple, **Resume** est toujours le document, jamais le verbe « to resume ».
+
+Le [glossaire](https://github.com/reactive-resume/reactive-resume/blob/main/GLOSSARY.md) explique ce que chaque terme récurrent signifie dans Agent4Jobs Resume, liste les mauvais sens que les traductions antérieures utilisaient, et nomme les termes qui restent en anglais : le nom du produit, les noms de technologies tels que PDF, DOCX, JSON, API et MCP, les noms de fournisseurs d'IA, et les noms de modèles tels qu'Azurill et Pikachu. Lisez l'entrée d'un terme avant de le traduire.
+
+## Suggérer des traductions sur Crowdin
+
+Le [projet Agent4Jobs Resume sur Crowdin](https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales) reste lié depuis le dépôt. Avant d'y travailler, coordonnez-vous avec un mainteneur au sujet de l'importation de vos changements : l'ancien workflow automatique de téléversement/téléchargement n'est plus présent. Pour une contribution qui peut être relue directement dans le dépôt, utilisez [Mettre à jour les catalogues dans un checkout](#updating-catalogs-in-a-checkout).
+
+<Steps>
+  <Step title="Créer un compte Crowdin">
+    Inscrivez-vous sur [crowdin.com](https://crowdin.com/) avec votre e-mail ou un compte existant tel que GitHub ou Google. Le [guide pour les traducteurs](https://support.crowdin.com/for-translators/) de Crowdin explique les bases.
+  </Step>
+
+    <Step title="Rejoindre le projet">
+      Ouvrez le [projet Agent4Jobs Resume](https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales) et sélectionnez **Rejoindre**.
+    </Step>
+
+    <Step title="Choisir votre langue">
+      Sélectionnez votre langue sur le tableau de bord du projet pour voir combien est déjà traduit.
+    </Step>
+
+    <Step title="Traduire les chaînes">
+      Ouvrez le fichier pour démarrer l'éditeur Crowdin. La source anglaise est d'un côté et votre traduction de l'autre. Utilisez la mémoire de traduction et les suggestions automatiques comme point de départ, et votez pour les traductions existantes avec lesquelles vous êtes d'accord. Crowdin enregistre votre travail au fur et à mesure.
+    </Step>
+
+</Steps>
+
+Si une chaîne n'est pas claire, laissez un commentaire dessus dans Crowdin. Vous pouvez aussi rechercher le texte anglais dans le code source pour voir où il apparaît.
+
+## Directives de traduction
+
+### Gardez les espaces réservés inchangés
+
+Les mots entre accolades sont remplis par l'application. Gardez-les exactement tels qu'ils sont, mais déplacez-les où votre grammaire en a besoin. Par exemple :
+
+```
+Anglais :  “{name}” moved to Trash
+Allemand : „{name}“ in den Papierkorb verschoben
+```
+
+Les espaces réservés numérotés tels que `{0}` viennent souvent avec une note dans Crowdin, comme `placeholder {0}: application.role`, qui vous dit ce qu'est la valeur.
+
+### Gardez les balises numérotées autour des mêmes mots
+
+Les balises telles que `<0>` et `</0>` marquent le texte qui reçoit un lien ou une emphase. Gardez chaque paire, et entourez les mots qui portent le même sens dans votre langue. Par exemple :
+
+```
+Anglais :  Have a resume already? <0>Import it</0>
+Français : Vous avez déjà un CV ? <0>Importez-le</0>
+```
+
+### Traduisez chaque forme plurielle
+
+Certaines chaînes changent avec un nombre. Elles utilisent ce modèle :
+
+```
+{0, plural, one {# application ready to import} other {# applications ready to import}}
+```
+
+Traduisez le texte à l'intérieur de chaque ensemble d'accolades, gardez `#` là où va le nombre, et ne traduisez pas les mots-clés `plural`, `one` et `other`. Crowdin montre les catégories plurielles dont votre langue a besoin.
+
+### Soyez cohérent
+
+- Choisissez un ton formel ou informel selon ce qui est normal pour les logiciels dans votre langue, et utilisez-le partout. Les boutons et les étiquettes courtes évitent de s'adresser au lecteur là où votre langue le permet : l'allemand utilise l'infinitif (« Lebenslauf vorbereiten », pas « Bereiten Sie … » ou « Schreibe … »), le russe l'impératif perfectif ou l'infinitif (« Добавить »).
+- Là où votre langue appelle normalement ce document un CV, utilisez CV.
+- Réutilisez le même mot pour un terme partout. Le glossaire liste les termes qui comptent le plus.
+
+## Demander une nouvelle langue
+
+Vérifiez d'abord les locales configurées dans `apps/web/lingui.config.ts` et `packages/utils/src/locale.ts`. Si votre langue n'est pas listée :
+
+1. Ouvrez une nouvelle issue sur [GitHub](https://github.com/reactive-resume/reactive-resume/issues/new/choose).
+2. Intitulez-la « Add [language name] translation ».
+3. Incluez le nom de la langue et son code de locale, tel que `ja-JP` pour le japonais.
+
+Une fois qu'un mainteneur ajoute la configuration de la locale et extrait ses catalogues, vous pouvez contribuer aux traductions pour les deux applications. `zu-ZA` est réservé à la pseudo-locale générée utilisée dans les tests ; ce n'est pas un catalogue de traduction zoulou.
+
+## Mettre à jour les catalogues dans un checkout {#updating-catalogs-in-a-checkout}
+
+Cette section s'adresse aux développeurs travaillant dans le dépôt.
+
+Après avoir ajouté ou modifié des chaînes visibles par l'utilisateur avec les macros Lingui, extrayez les catalogues depuis la racine du dépôt :
+
+```bash
+pnpm lingui:extract
+```
+
+Cela met à jour `apps/web/locales/*.po`, puis `apps/mobile/locales/*.po`, amorce les messages natifs vides à partir des traductions web correspondantes, et régénère les traductions PDF. Extrayez avant de construire ou d'exécuter un build de production : les bundles de production abandonnent le texte source anglais, donc un message manquant des catalogues montre son ID de message brut. La CI exécute `pnpm lingui:check` et échoue lorsque les catalogues de l'une ou l'autre application diffèrent de ce que l'extraction écrirait.
+
+Remplissez les traductions actives vides dans les catalogues cibles affectés et relisez toute formulation modifiée. Si vous mettez à jour les traductions web après l'extraction native, exécutez à nouveau `pnpm exec vp exec --filter mobile -- node scripts/seed-locales.mjs` pour les copier dans les entrées natives vides correspondantes. Cela ne remplace pas les traductions natives existantes, donc relisez-les séparément lorsque la formulation doit changer.
+
+Vérifiez que les deux catalogues contiennent des traductions avant le repli :
+
+```bash
+pnpm exec vp exec --filter web -- lingui check missing --mode catalog
+pnpm exec vp exec --filter mobile -- lingui check missing --mode catalog
+```
+
+Une compilation réussie ou un repli anglais ne prouve pas qu'un catalogue cible est complet. Suivez les règles d'espaces réservés et de pluriels ci-dessus lors de la résolution des messages manquants.
+
+Avant d'ouvrir une pull request, comparez vos catalogues avec la branche principale :
+
+```bash
+pnpm locales:diff
+```
+
+Il échoue lorsqu'une traduction a été vidée ou lorsqu'une traduction nouvelle ou modifiée abandonne ou renomme un espace réservé, un argument pluriel ou une balise numérotée telle que `<0>…</0>`. Il liste aussi les traductions modifiées pour relecture et compte les messages nouveaux non traduits et retirés. Passez `--base <ref>` pour comparer avec une branche autre que `origin/main`. La CI exécute la même vérification sur les pull requests qui modifient les catalogues.
+
+Puis régénérez les traductions PDF :
+
+```bash
+pnpm pdf:translations
+```
+
+Cela produit deux fichiers à partir des catalogues web :
+
+- `packages/pdf/src/section-title-catalog.json` : titres de section par défaut pour les PDF.
+- `packages/schema/src/resume/present-labels.json` : le mot traduit pour « Present » dans les plages de dates.
+
+`pnpm check` et `pnpm build` les régénèrent aussi. Commitez les fichiers générés avec les changements de catalogues. Modifiez les fichiers `.po`, jamais le JSON ; un test dans `tooling/locales` échoue lorsque les deux divergent.
+
+Mettez à jour les catalogues source anglais en extrayant les messages du code, plutôt qu'en modifiant le texte extrait à la main. Les catalogues cibles peuvent être modifiés et relus dans le dépôt. Incluez à la fois les changements de catalogues web et natifs là où la même formulation visible par l'utilisateur apparaît ; ne remplacez pas les traductions sans rapport.
+
+Pour ajouter une nouvelle locale, un mainteneur ajoute son code à `locales` dans `apps/web/lingui.config.ts`, à `localeSchema` dans `packages/utils/src/locale.ts`, et à `localeMap` dans `apps/web/src/libs/locale.ts`, puis extrait les deux applications. La configuration native lit sa liste de locales depuis `localeSchema`.
+
+## Pages associées
+
+- [Changer l'apparence et la langue](/fr/guides/changing-appearance-and-language) : changez la langue de l'application.
+- [Configuration du développement](/fr/contributing/development) : exécutez Agent4Jobs Resume localement.
+- [Documentation traducteur Crowdin](https://support.crowdin.com/for-translators/) : comment fonctionne l'éditeur Crowdin.

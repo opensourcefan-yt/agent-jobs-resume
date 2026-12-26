@@ -1,0 +1,52 @@
+---
+title: "Créateur de CV axé sur la confidentialité"
+description: "Comment Agent4Jobs Resume protège les données de votre CV : privé par défaut, liens protégés par mot de passe, vérifications ATS dans le navigateur, votre propre fournisseur d'IA et auto-hébergement."
+---
+
+Agent4Jobs Resume est un créateur de CV axé sur la confidentialité. Vos documents sont privés jusqu'à ce que vous choisissiez de les partager, l'IA ne fonctionne que lorsque vous connectez votre propre fournisseur, et le code est open source, donc vous pouvez vérifier ces affirmations vous-même ou exécuter votre propre instance.
+
+## Privé par défaut
+
+- **Les documents restent dans votre compte.** Personne d'autre ne peut voir vos CV ou lettres de motivation. Un CV ne devient visible que lorsque vous le publiez dans **Partager**. Les lettres de motivation n'ont pas de lien public.
+- **Les moteurs de recherche sont votre choix.** Les pages web demandent aux moteurs de recherche de ne pas les référencer sauf si vous activez **Afficher dans les moteurs de recherche** pour ce CV.
+- **Les coordonnées peuvent rester masquées.** Masquez votre e-mail, votre téléphone et votre localisation de la page, de son PDF et des résultats de recherche.
+- **Les liens peuvent exiger un mot de passe.** Ajoutez-en un dans Partager, et désactivez le lien à tout moment pour arrêter immédiatement l'accès.
+- **Les notes privées restent privées.** Les notes que vous gardez sur un CV n'apparaissent jamais sur la page, dans le PDF ou sur le lien public. Les sections et entrées masquées sont aussi retirées du lien public.
+
+## Des vérifications qui ne quittent jamais votre navigateur
+
+Le [vérificateur ATS](/fr/guides/using-the-ats-checker) public lit votre PDF dans votre navigateur. Le fichier n'est pas téléversé et vous n'avez pas besoin de compte. Dans l'éditeur, le score, les problèmes et la correspondance avec l'emploi du mode Vérification fonctionnent aussi sans envoyer votre CV à un service d'IA.
+
+## L'IA uniquement selon vos conditions
+
+Agent4Jobs Resume n'inclut pas de modèle d'IA intégré. Les fonctions IA ne fonctionnent qu'après la connexion d'un fournisseur de votre choix dans **Paramètres → IA**, avec votre propre clé, et votre texte ne va qu'à ce fournisseur lorsque vous utilisez une fonction IA. Sans fournisseur, les importations PDF sont lues dans votre navigateur. Retirez la clé à tout moment pour désactiver l'IA.
+
+## Sécurité du compte et vos données
+
+Protégez votre compte avec [l'authentification à deux facteurs](/fr/guides/setting-up-two-factor-authentication) ou les [clés d'accès (passkeys)](/fr/guides/setting-up-passkeys). Vous pouvez [exporter toutes vos données](/fr/guides/exporting-your-data) en zip à tout moment, et la suppression de votre compte retire définitivement vos documents et candidatures.
+
+## Contrôle total avec l'auto-hébergement
+
+Si vous devez décider où les données sont stockées, qui peut se connecter et à quels services elles parlent, exécutez votre propre instance. Le code source est sur [GitHub](https://github.com/reactive-resume/reactive-resume), et les instances auto-hébergées peuvent utiliser votre propre base de données, votre stockage de fichiers, votre serveur e-mail et votre fournisseur d'authentification unique.
+
+<Info>
+  Le service hébergé sur agent4jobs.vercel.app est couvert par sa [Politique de confidentialité](/fr/legal/privacy-policy). Si vous auto-hébergez, vous êtes
+  responsable de la façon dont votre déploiement stocke et traite les données.
+</Info>
+
+## Étapes suivantes
+
+<CardGroup cols={2}>
+  <Card title="Partager votre CV comme page web" icon="share" href="/fr/guides/sharing-your-resume-publicly">
+    Contrôlez l'adresse, le mot de passe et les téléchargements.
+  </Card>
+  <Card title="Connecter un fournisseur d'IA" icon="plug" href="/fr/guides/using-ai">
+    Voyez ce qui est envoyé à votre fournisseur et quand.
+  </Card>
+  <Card title="Auto-hébergement avec Docker" icon="docker" href="/fr/self-hosting/docker">
+    Exécutez Agent4Jobs Resume sur votre propre infrastructure.
+  </Card>
+  <Card title="Authentification unique" icon="key" href="/fr/self-hosting/sso">
+    Utilisez le fournisseur d'identité de votre organisation.
+  </Card>
+</CardGroup>

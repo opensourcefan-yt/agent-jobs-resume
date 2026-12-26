@@ -1,0 +1,344 @@
+---
+title: "Utiliser le serveur MCP"
+description: "Connectez Claude, Cursor, Codex ou tout client MCP à Agent4Jobs Resume avec OAuth ou une clé API, et voyez chaque outil, invite et ressource qu'il propose."
+---
+
+Agent4Jobs Resume exécute un serveur [Model Context Protocol (MCP)](https://modelcontextprotocol.io), afin que des clients IA tels que Claude, Cursor et Codex puissent lire et modifier vos CV, lettres de motivation et candidatures lorsque vous le leur demandez en langage simple. Ce guide vous montre comment connecter un client et liste tout ce que le serveur propose.
+
+## Avant de commencer
+
+- Vous avez besoin d'un compte Agent4Jobs Resume permanent. Les comptes invités doivent créer un compte avant de connecter des applications.
+- Votre client MCP doit prendre en charge les serveurs distants via Streamable HTTP, ou pouvoir exécuter le pont [`mcp-remote`](https://www.npmjs.com/package/mcp-remote).
+- Décidez comment le client se connecte :
+  - **OAuth (recommandé).** Vous approuvez le client dans votre navigateur. Aucun secret n'est copié nulle part.
+  - **Clé API.** Pour les clients qui ne peuvent pas faire OAuth mais peuvent envoyer un en-tête personnalisé. Créez d'abord une clé, comme décrit dans [Utiliser l'API](/fr/guides/using-the-api).
+
+## Trouver l'adresse de votre serveur
+
+L'adresse du serveur est l'adresse de votre instance suivie de `/mcp`. Sur l'instance hébergée, c'est `https://agent4jobs.vercel.app/mcp`. Vous pouvez la copier depuis **Paramètres** → **Développeur**, dans la section **Serveur MCP**.
+
+<Frame caption="Les clés API, les applications connectées et MCP vivent dans Développeur">
+  <img
+    src="/images/guides/using-the-mcp-server/mcp-server-settings.webp"
+    alt="Paramètres Développeur avec deux clés API fictives, une application Claude connectée et l'adresse MCP locale"
+  />
+</Frame>
+
+## Se connecter avec OAuth
+
+<Steps>
+  <Step title="Ajouter le serveur à votre client">
+    Pour les agents de code, exécutez :
+
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+    ```
+
+    Sinon, ajoutez un serveur MCP distant avec l'adresse `https://agent4jobs.vercel.app/mcp` et aucun en-tête. Les étapes spécifiques aux clients sont dans [Configurer les clients populaires](#set-up-popular-clients).
+
+  </Step>
+  <Step title="Se connecter à Agent4Jobs Resume">
+    Votre client ouvre une fenêtre de navigateur. Si vous n'êtes pas connecté, Agent4Jobs Resume vous demande d'abord de vous connecter ; la page de connexion nomme l'application en attente, par exemple « Connectez-vous pour connecter Claude. »
+  </Step>
+  <Step title="Approuver la connexion">
+    Vérifiez le nom de l'application sous **Connecter une application**, lisez ce qu'elle pourra faire, et sélectionnez **Autoriser l'accès**. Sélectionnez **Refuser l'accès** si vous ne reconnaissez pas l'application. Vous pouvez la déconnecter à tout moment dans **Paramètres → Développeur**.
+
+    <Frame caption="Relisez l'accès demandé avant d'autoriser un client">
+      <img src="/images/guides/using-the-mcp-server/oauth-consent.webp" alt="Page de consentement Connecter une application pour Docs example client avec les permissions de compte et d'accès hors ligne demandées, Refuser et Autoriser" />
+    </Frame>
+
+  </Step>
+  <Step title="Retourner à votre client">
+    Le navigateur rend le contrôle à votre client, qui peut maintenant utiliser les outils Agent4Jobs Resume.
+  </Step>
+</Steps>
+
+## Se connecter avec une clé API
+
+Si votre client ne peut pas faire OAuth, envoyez votre clé API dans l'en-tête `x-api-key`. Pour les agents de code, `add-mcp` écrit l'en-tête pour vous :
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume --header "x-api-key: YOUR_API_KEY"
+```
+
+Pour modifier vous-même la configuration :
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "url": "https://agent4jobs.vercel.app/mcp",
+      "headers": { "x-api-key": "YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Si votre client n'exécute que des commandes locales, utilisez `mcp-remote` comme pont. Il nécessite une version actuelle de [Node.js](https://nodejs.org) :
+
+```json
+{
+  "mcpServers": {
+    "reactive-resume": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://agent4jobs.vercel.app/mcp", "--header", "x-api-key:YOUR_API_KEY"]
+    }
+  }
+}
+```
+
+<Warning>
+  Une clé API dans un fichier de configuration accorde ses permissions configurées. Choisissez l'accès en lecture seule lorsque les modifications sont inutiles.
+  Gardez le fichier privé, et révoquez la clé dans les Paramètres si elle fuit.
+</Warning>
+
+Une clé ou connexion en lecture seule ne liste que les outils qui lisent, afin que votre client ne dépense pas de contexte sur des outils qu'il ne peut pas utiliser. Appeler quand même un outil qui écrit répond avec l'accès dont il a besoin. Lorsque vous créez une clé, **Copier la configuration MCP** copie l'entrée de serveur ci-dessus avec l'adresse de cette instance et votre clé remplie.
+
+## Configurer les clients populaires {#set-up-popular-clients}
+
+Pour les agents de code, la CLI open source [`add-mcp`](https://github.com/neon-solutions/add-mcp) ajoute le serveur à la configuration de chaque agent en une étape. Elle nécessite [Node.js](https://nodejs.org), détecte les agents que vous utilisez et vous permet de choisir :
+
+```bash
+npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume
+```
+
+- `-a` choisit un agent, par exemple `-a claude-code -a cursor -a codex`. Elle prend en charge [plus de 20 agents](https://github.com/neon-solutions/add-mcp#supported-agents), y compris Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf et Zed.
+- Sans `-g`, elle ajoute le serveur à la configuration du projet actuel ; avec `-g`, à votre configuration utilisateur pour chaque projet.
+- `-y` saute les invites.
+
+Connectez-vous ensuite depuis votre agent, comme décrit ci-dessous.
+
+<AccordionGroup>
+  <Accordion title="Claude (web, bureau et mobile)">
+    Ajoutez un connecteur personnalisé avec l'URL `https://agent4jobs.vercel.app/mcp`, puis connectez-le et approuvez l'accès dans le navigateur. Voir le guide d'Anthropic sur les [connecteurs personnalisés](https://claude.com/docs/connectors/custom/remote-mcp).
+  </Accordion>
+  <Accordion title="Claude Code">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a claude-code -g
+    ```
+
+    Exécutez ensuite `/mcp` dans Claude Code et choisissez **reactive-resume** pour vous connecter. Laissez de côté `-g` pour l'ajouter plutôt au `.mcp.json` du projet.
+
+  </Accordion>
+  <Accordion title="Cursor">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a cursor
+    ```
+
+    Cela ajoute le serveur à `.cursor/mcp.json` dans votre projet ; ajoutez `-g` pour `~/.cursor/mcp.json` et tous les projets. Cursor propose de se connecter lorsqu'il se connecte pour la première fois ; Agent4Jobs Resume accepte les callbacks que Cursor enregistre, y compris `cursor://anysphere.cursor-mcp/oauth/callback`. Pour utiliser une clé API à la place, ajoutez `--header "x-api-key: YOUR_API_KEY"`, ou ajoutez `"headers": { "x-api-key": "YOUR_API_KEY" }` à l'entrée du serveur dans `.cursor/mcp.json`. Choisissez les permissions en lecture seule sauf si vous avez besoin de modifications. Voir la [documentation MCP de Cursor](https://cursor.com/docs/context/mcp).
+
+  </Accordion>
+  <Accordion title="Codex">
+    ```bash
+    npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume -a codex -g
+    codex mcp login reactive-resume
+    ```
+
+Cela ajoute le serveur à `~/.codex/config.toml`. Pour utiliser une clé API au lieu de vous connecter, ajoutez `--header "x-api-key: YOUR_API_KEY"` et sautez `codex mcp login`.
+
+  </Accordion>
+  <Accordion title="Autres clients">
+    Exécutez `npx add-mcp https://agent4jobs.vercel.app/mcp --name reactive-resume` et choisissez votre agent dans la liste. Si votre client n'est pas listé, utilisez l'adresse du serveur avec son option MCP distant (Streamable HTTP). S'il demande un transport, choisissez HTTP. S'il ne peut pas faire OAuth, envoyez l'en-tête `x-api-key`.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Auto-hébergement ? Remplacez `https://agent4jobs.vercel.app` par votre propre adresse partout sur cette page, par exemple
+  `https://resume.example.com/mcp`.
+</Note>
+
+## Essayer
+
+Demandez à votre client quelque chose comme :
+
+- « Liste mes CV. »
+- « Change le titre de mon Game Developer Resume en Senior Game Developer. »
+- « Ajoute Unreal Engine 5 à mes compétences avec le niveau Expert. »
+- « Fais une copie de mon Game Developer Resume pour un rôle de concepteur technique. »
+- « Relis mon CV et donne-moi un score. » (utilise l'invite `review_resume`)
+
+Avant de modifier, le client lit le CV avec `read_resume`, puis le modifie avec `apply_resume_patch`. Chaque modification qu'il fait apparaît dans l'historique du CV comme **Modification IA**, afin que vous puissiez restaurer une version antérieure. Voir [Annuler des modifications et historique des versions](/fr/guides/undoing-changes-and-version-history).
+
+Pour les candidatures, voir [Gérer les candidatures avec MCP](/fr/guides/managing-applications-with-mcp).
+
+<Tip>
+  Pour des flux guidés tels qu'adapter un CV ou préparer un entretien, installez les [compétences
+  d'agent](/fr/guides/using-agent-skills). Elles utilisent ces outils lorsque le serveur est connecté.
+</Tip>
+
+## Outils
+
+Le serveur conserve les 43 noms d'outils d'origine et ajoute des outils dérivés de l'API pour les flux restants. Chacun annonce des schémas d'entrée/sortie, des résultats structurés et des annotations MCP. Les clients devraient utiliser ces indices pour décider quand demander une confirmation ; le serveur applique indépendamment l'authentification, les permissions et la propriété. Utilisez `tools/list` ou la carte du serveur pour le catalogue actuel.
+
+### CV
+
+| Outil                    | Ce qu'il fait                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_resumes`          | Liste vos CV (ID, nom, slug, étiquettes, statut public et verrouillé, dates). Filtrez par `tags`, triez par `lastUpdatedAt`, `createdAt` ou `name`.                      |
+| `list_resume_tags`      | Liste chaque étiquette utilisée sur vos CV.                                                                                                                          |
+| `read_resume`           | Renvoie les données complètes, avec ID, nom et `updatedAt` dans `structuredContent`.                                                                                           |
+| `download_resume_pdf`   | Renvoie un lien de téléchargement PDF signé qui expire dans 10 minutes.                                                                                                     |
+| `create_resume`         | Crée un CV avec un `name` et un `slug`, vide ou avec du contenu d'exemple (`withSampleData`).                                                                        |
+| `import_resume`         | Crée un CV à partir d'un objet de données de CV complet, comme une exportation JSON.                                                                                            |
+| `duplicate_resume`      | Copie un CV sous un nouveau `name` et `slug`.                                                                                                                     |
+| `apply_resume_patch`    | Modifie le contenu avec JSON Patch ; fournissez `expectedUpdatedAt` depuis `read_resume` pour rejeter les modifications périmées. Voir [Utiliser l'API patch](/fr/guides/using-the-patch-api).      |
+| `update_resume`         | Modifie le nom, le slug, les étiquettes ou le paramètre public, et renvoie l'adresse publique. Pour définir un mot de passe de partage, `api_resume_set_password` ouvre le CV dans l'éditeur. |
+| `delete_resume`         | Déplace un CV vers la Corbeille, où il reste 30 jours.                                                                                                               |
+| `lock_resume`           | Verrouille un CV afin qu'il ne puisse être ni modifié ni supprimé.                                                                                                                   |
+| `unlock_resume`         | Déverrouille un CV.                                                                                                                                                  |
+| `get_resume_statistics` | Renvoie les nombres de vues et de téléchargements, et quand le CV a été vu et téléchargé pour la dernière fois.                                                                              |
+
+### Lettres de motivation
+
+| Outil                         | Ce qu'il fait                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `list_cover_letters`         | Liste vos lettres de motivation. Filtrez par nom (`search`), `resumeId` ou `applicationId`.                                  |
+| `read_cover_letter`          | Renvoie une lettre, y compris sa `revision`.                                                                        |
+| `create_cover_letter`        | Crée une lettre, éventuellement liée à un CV (pour ses informations d'expéditeur et son design) ou à une candidature.               |
+| `update_cover_letter`        | Modifie le texte, le destinataire, le modèle, la langue, les liens d'une lettre, ou les informations d'expéditeur non liées. Nécessite `expectedRevision`. |
+| `refresh_cover_letter_style` | Copie le design d'un CV et, si lié, ses informations d'expéditeur. Conserve le texte et le modèle. Nécessite `expectedRevision`.  |
+| `duplicate_cover_letter`     | Copie une lettre.                                                                                                     |
+| `delete_cover_letter`        | Déplace une lettre vers la Corbeille pendant 30 jours. Nécessite `expectedRevision`.                                                       |
+| `export_cover_letter`        | Renvoie une lettre comme JSON de lettre de motivation versionné.                                                                     |
+| `import_cover_letter`        | Crée une lettre à partir du JSON de lettre de motivation produit par `export_cover_letter`.                                           |
+
+### Candidatures
+
+| Outil                                | Ce qu'il fait                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list_applications`                 | Liste vos candidatures avec contacts, documents et chronologie. Filtrez par étape (`status`), ID d'étape (`laneId`) ou `tags`.                  |
+| `read_application`                  | Renvoie une candidature en entier.                                                                                                           |
+| `list_application_tags`             | Liste chaque étiquette utilisée sur les candidatures.                                                                                                  |
+| `get_application_stats`             | Compte les candidatures par étape et source.                                                                                                   |
+| `create_application`                | Crée une candidature. `company` et `role` sont requis.                                                                                 |
+| `update_application`                | Modifie les champs, déplace l'étape, modifie les contacts, le suivi et les étiquettes, ou lie un CV et une lettre. Les listes que vous envoyez remplacent les anciennes.    |
+| `add_application_note`              | Ajoute une note à la chronologie d'activité.                                                                                                      |
+| `add_application_interview`         | Planifie un entretien (`screening`, `technical`, `behavioral`, `onsite` ou `other`).                                                      |
+| `update_application_interview`      | Replanifie ou modifie un entretien.                                                                                                         |
+| `update_application_timeline_entry` | Modifie la date d'une entrée d'étape ou de note, ou le texte d'une note.                                                                               |
+| `delete_application_timeline_entry` | Supprime une note, un entretien ou une entrée d'étape plus ancienne.                                                                                      |
+| `delete_application`                | Déplace une candidature vers la Corbeille, en gardant sa chronologie et ses PDF téléversés.                                                                     |
+| `bulk_update_applications`          | Déplace plusieurs candidatures vers une étape ou leur ajoute des étiquettes.                                                                                |
+| `bulk_delete_applications`          | Déplace jusqu'à 200 candidatures vers la Corbeille.                                                                                                     |
+| `import_applications`               | Crée jusqu'à 500 candidatures à partir de lignes analysées.                                                                                           |
+| `attach_application_document`       | Joint un PDF en utilisant du base64 en ligne borné ou une référence de stockage possédée (jusqu'à 10 Mio).                                                   |
+| `remove_application_document`       | Retire un PDF joint.                                                                                                                   |
+| `autofill_application_from_job`     | Lit une offre d'emploi collée avec votre fournisseur d'IA et suggère entreprise, rôle, lieu et salaire.                                          |
+| `score_application_match`           | Note le CV lié par rapport à la description du poste avec votre fournisseur d'IA.                                                                |
+| `tailor_resume_for_application`     | Fait une copie privée inchangée du CV lié et demande à l'assistant des propositions d'adaptation que vous relisez avant que quoi que ce soit ne soit appliqué. |
+| `draft_application_message`         | Rédige une lettre de motivation pour votre revue (sa nouvelle lettre liée commence vide) ou un suivi recruteur avec votre fournisseur d'IA.                 |
+
+Les quatre derniers outils envoient des données au fournisseur d'IA que vous configurez dans Agent4Jobs Resume et nécessitent un fournisseur par défaut testé. Voir [Connecter un fournisseur d'IA](/fr/guides/using-ai).
+
+### Flux API supplémentaires
+
+Les outils supplémentaires utilisent `api_` suivi du chemin du routeur API en snake case. Les entrées viennent des mêmes contrats validés que l'API. Les noms d'outils existants restent disponibles.
+
+Listés un par un, ces outils constituent la plupart du `tools/list` du serveur. Les instances auto-hébergées peuvent définir `MCP_API_TOOLS="search"` pour les remplacer par deux outils : `api_search` trouve des opérations par mots-clés et renvoie leurs schémas d'entrée, et `api_execute` en exécute une par nom avec des arguments validés. Chaque opération reste disponible. `MCP_API_TOOLS="none"` les laisse entièrement de côté ; la valeur par défaut, `"all"`, liste chacune.
+
+| Zone                       | Exemples                                                                                       | Couverture                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Historique et partage de CV | `api_resume_list_versions`, `api_resume_restore_version`, `api_resume_set_password`            | Lister/lire/créer/renommer/supprimer/restaurer des versions ; retrait de mot de passe, disponibilité de slug, lectures publiques et statistiques quotidiennes   |
+| Historique et brouillons de lettre  | `api_cover_letters_get_version`, `api_cover_letters_draft`                                     | Toutes les actions de version ; variantes brouillon, plus courte et personnelle ; l'outil de mise à jour existant accepte les champs de style complets             |
+| Bibliothèque de documents           | `api_documents_list`, `api_documents_copy_for_job`, `api_documents_purge_expired`              | Nombres, noms, étiquettes, verrous, liens de candidature, Corbeille, restauration, suppression permanente et nettoyage de Corbeille expirée               |
+| Fichiers et exportations          | `api_rest_document_exports_resume`, `api_rest_document_exports_letter`, `api_rest_file_upload` | Exportations PDF, DOCX, ODT, Markdown et JSON ; téléversement/suppression de fichiers et importations de fichiers prises en charge                                  |
+| Contrôles et IA              | `api_rest_check_resume`, `api_rest_check_pdf`, `api_rest_match_resume`, `api_ai_improve`       | Contrôles déterministes et correspondance ; analyse PDF/DOCX, revue qualitative, réécritures de ligne, recherche d'emploi et extraction d'offre |
+| Assistant                  | `api_agent_threads_start`, `api_agent_messages_send`, `api_agent_attachments_create`           | Fils, messages, annulation, réponses reprenables, statut de modification proposée et pièces jointes                                  |
+| Compte et instance       | `api_auth_export_data`, `api_auth_delete_account`, `api_flags_get`                             | Exportation de compte, transfert navigateur pour suppression de compte, fournisseurs d'authentification activés et statistiques de plateforme                      |
+| Intégrations               | `api_ai_providers_list`, `api_web_access_status`                                               | Liste/test/suppression de fournisseur et statut/test/suppression de connexion web ; la saisie d'identifiants utilise des transferts navigateur                   |
+| Étapes de candidature         | `api_applications_lanes_get`, `api_applications_lanes_create`, `api_applications_lanes_retire` | Lire, ajouter, renommer, recolorer, réordonner et retirer des étapes ; lister les candidatures antérieures sans réponse dans une entreprise                  |
+
+Les exportations de CV et de lettre renvoient des URL REST authentifiées. Téléchargez avec vos identifiants existants ou ouvrez dans votre navigateur connecté. Les mots de localisation de lettre sont encodés dans l'URL. Aucun fichier généré n'est copié en permanence dans le stockage par l'outil d'exportation.
+
+Les listes sont par défaut de 20 résultats et acceptent `limit` (jusqu'à 100) et `offset` ; continuez la pagination jusqu'à ce qu'il n'y ait plus de résultats. Les résultats en tableau utilisent `{ items: [...] }` dans `structuredContent`. Les résultats scalaires utilisent `{ result: ... }`. Les dates utilisent ISO 8601. Les modifications de CV peuvent utiliser la concurrence optimiste avec `expectedUpdatedAt` ; les modifications de lettre nécessitent `expectedRevision`. Après un conflit, relisez avant de réessayer.
+
+La liste de documents ne supprime jamais la Corbeille expirée. Exécutez explicitement `api_documents_purge_expired` pour retirer en permanence les documents mis à la corbeille il y a plus de 30 jours. La suppression permanente individuelle nécessite de déplacer d'abord le document vers la Corbeille.
+
+Pour agir sur plusieurs documents mis à la corbeille en un appel, utilisez `api_documents_restore_many` ou `api_documents_purge_many` avec jusqu'à 5 000 documents. Les deux sautent les documents actifs, déjà supprimés ou possédés par un autre compte. `api_documents_empty_trash` supprime en permanence chaque document de votre Corbeille, pas seulement ceux que vous avez listés.
+
+### Limites et références de fichiers {#file-limits-and-references}
+
+La limite de demande JSON Streamable HTTP est de 4 Mio. Le base64 en ligne est limité à 3 Mio de texte encodé (environ 2,25 Mio d'octets de fichier), laissant de l'espace pour les métadonnées JSON. Les fichiers plus grands utilisent un `storagePath` possédé renvoyé par le téléversement de fichier REST ou le point de terminaison de pièce jointe de l'assistant :
+
+```json
+{
+  "file": {
+    "name": "resume.pdf",
+    "contentType": "application/pdf",
+    "storagePath": "uploads/YOUR_USER_ID/pictures/FILE_ID.pdf"
+  }
+}
+```
+
+Le serveur lit le stockage directement et vérifie le préfixe de compte et les segments de chemin. Les URL externes et les fichiers d'autres utilisateurs ne peuvent pas être utilisés comme références. L'API valide toujours le type et la taille de fichier de chaque opération : les téléversements/importations ordinaires et les PDF de candidature autorisent 10 Mio, la vérification PDF autorise 25 000 000 octets, et les pièces jointes de l'assistant autorisent 25 Mio. Téléversez les pièces jointes de l'assistant plus grandes via leur point de terminaison REST avant de les référencer. Les petites pièces jointes de candidature utilisent `fileName`, `contentType`, et soit `dataBase64` soit `storagePath`.
+
+### Flux navigateur et diffusion
+
+`open_account_settings` ouvre le compte, la sécurité, l'IA, les intégrations développeur, les clés API, les applications connectées ou les préférences. Utilisez l'argument `page`, comme `{"page":"api-keys"}` ; `section` et d'autres champs inconnus sont rejetés. Les anciens noms de page `profile` et `authentication` fonctionnent toujours. La création/mise à jour de fournisseur et la saisie d'identifiants web renvoient leur page de paramètres authentifiée. `api_resume_set_password` renvoie le lien de l'éditeur du CV, où vous définissez, modifiez ou retirez son mot de passe de partage, et `api_resume_verify_password` renvoie le lien d'un CV public protégé par mot de passe, où un visiteur saisit le mot de passe. La suppression de compte, les changements de mot de passe, les clés d'accès, l'authentification à deux facteurs et les identifiants de fournisseur nécessitent une interaction utilisateur dans ce navigateur. Les préférences du navigateur, l'annulation locale et la sélection de document restent des flux navigateur ; les modifications durables et l'historique sont disponibles via MCP.
+
+MCP est sans état et accepte les demandes POST avec des réponses JSON. GET/DELETE renvoient 405 ; il n'y a pas d'abonnement SSE autonome. Les flux de brouillon/message sont collectés jusqu'à 500 000 caractères ; `truncated` identifie les réponses plus longues. Lisez le fil de l'assistant pour les réponses persistées. Pour surveiller un CV pour des modifications, interrogez `read_resume` et comparez `updatedAt`.
+
+Le SDK installé utilise sa négociation de protocole MCP 1.x prise en charge, y compris `2025-11-25`. Les révisions de protocole au-delà nécessitent une mise à niveau SDK/compatibilité distincte ; ce serveur ne revendique pas la prise en charge de versions futures non testées.
+
+Les demandes du navigateur doivent utiliser l'Origin d'application configurée ; les clients natifs omettent normalement Origin. Les réponses sont privées et non mises en cache. Les limites de débit demande/utilisateur complètent les propres limites de chaque opération API ; les téléchargements PDF signés partagent la limite du moteur de rendu avec les exportations REST.
+
+## Invites
+
+Les invites sont des instructions prêtes à l'emploi à partir desquelles votre client peut partir. Chacune prend un `id` de CV et inclut ce CV et le schéma.
+
+| Invite           | Ce qu'elle fait                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `build_resume`   | Vous accompagne dans la création d'un CV section par section.                                                  |
+| `improve_resume` | Suggère des améliorations concrètes de formulation, d'impact et de structure.                                         |
+| `review_resume`  | Donne une critique structurée avec une grille de notation et des recommandations priorisées, sans rien modifier. |
+
+## Ressources
+
+| URI                     | Contenu                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resume://_meta/schema` | Le JSON Schema des données de CV, listé dans `resources/list` et aussi servi à `/schema.json`. Les clients l'utilisent pour créer des patchs valides ; les schémas d'outils y pointent au lieu de le répéter, pour les données de CV et pour le style d'une lettre de motivation. Les résultats d'outils résument aussi les entrées de chronologie de candidature, les sources d'offre et l'exportation de compte ; leurs formes complètes sont dans `/api/openapi/spec.json`. |
+| `resume://{id}`         | Les données complètes d'un CV en JSON. C'est un modèle de ressource (`resources/templates/list`) ; trouvez les ID avec `list_resumes`.                                                                                                                                                                                                                                                                  |
+
+Votre instance publie aussi une carte de serveur à `/.well-known/mcp/server-card.json` qui résume les outils, invites et ressources, pour les clients qui découvrent des serveurs sans se connecter. Un catalogue [Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/) à `/.well-known/ard.json` (aussi servi à l'ancien `/.well-known/ai-catalog.json`) pointe les registres d'agents vers cette carte.
+
+## Comment fonctionne l'authentification
+
+Cette section est pour les développeurs de clients et les auto-hébergeurs.
+
+- Le serveur vérifie d'abord `x-api-key: <key>`, puis `Authorization: Bearer <token>`. MCP n'accepte jamais les cookies de session de compte. Les identifiants explicites invalides ne peuvent pas emprunter une session de navigateur.
+- Une demande sans aucun obtient `401` et un en-tête `WWW-Authenticate: Bearer resource_metadata="<instance>/.well-known/oauth-protected-resource"`. Les clients OAuth l'utilisent pour découvrir le serveur d'autorisation.
+- Les métadonnées du serveur d'autorisation sont à `/.well-known/oauth-authorization-server`. Le serveur d'autorisation prend en charge l'enregistrement dynamique de clients et PKCE avec `S256`.
+- Envoyez `resource=<instance origin>` sur les demandes d'autorisation, d'échange de jeton et d'actualisation. Les métadonnées de ressource protégée racine fournissent la valeur ; `/mcp` est aussi accepté. L'autorisation sans `resource` est refusée avant la connexion : le `redirect_uri` enregistré du client reçoit `error=invalid_target` avec `state` et `iss`, ou le serveur répond `400 invalid_target` lorsque le client ou l'adresse de redirection ne correspond pas à un enregistrement.
+- L'enregistrement dynamique accepte les callbacks `https://` sur des hôtes publics, les callbacks `http://` sur `localhost`, `127.0.0.1` ou `[::1]`, et les callbacks d'application sur un schéma personnalisé avec un hôte et un chemin (`cursor://anysphere.cursor-mcp/oauth/callback`) ou la forme domaine inversé (`com.example.app:/callback`). Un enregistrement sans `application_type` qui liste un callback loopback ou de schéma personnalisé est enregistré comme `native`. Les schémas script, file et internes au navigateur, les identifiants, les fragments et les hôtes `https://` de réseau privé sont refusés. L'autorisation nécessite le callback enregistré exact ; seul un port loopback peut différer.
+- Les nouveaux clients OAuth peuvent demander `api:read`, `api:write` et `api:delete`. L'écran de consentement décrit ces permissions à côté des scopes d'identité. Les concessions existantes uniquement identité et les clés héritées sans déclarations de permission conservent l'accès à l'ensemble du compte pour compatibilité.
+- Le serveur vérifie l'utilisateur, le client et la concession de consentement à chaque demande authentifiée. Les jetons avec `offline_access` survivent à la session de navigateur qui les a approuvés ; les autres jetons restent liés à leur session de connexion. Les clients désactivés, les comptes bannis et les concessions révoquées ne peuvent pas continuer à utiliser des jetons signés. Les jetons DPoP liés à la preuve sont rejetés : ce point de terminaison prend en charge les jetons bearer ordinaires.
+- Révoquer un jeton d'actualisation ou se déconnecter dans l'application laisse les jetons d'accès JWT déjà émis valides jusqu'à 1 heure. Révoquer le consentement sous Applications connectées les bloque immédiatement.
+- Déconnectez une connexion sous Paramètres → Développeur → Applications connectées. Relisez ses permissions nommées et sa date de connexion, sélectionnez **Déconnecter**, puis confirmez l'application nommée. Un message confirme le résultat. Cela ne peut pas être annulé ; reconnectez-vous depuis l'application pour l'autoriser à nouveau. Sur mobile, **Paramètres → IA et développeur → Applications connectées** liste les mêmes connexions avec **Déconnecter** ; la propre connexion de l'application est marquée **(cette application)** et se déconnecte plutôt depuis les **Paramètres**. Déconnecter la concession d'application invalide les jetons d'accès et d'actualisation existants. Le fournisseur d'autorisation ne prend pas en charge la révocation d'un JWT autonome indépendamment de sa concession.
+
+<Frame caption="Confirmer une déconnexion nomme l'application et explique comment se reconnecter">
+  <img
+    src="/images/guides/using-the-mcp-server/disconnect-app.png"
+    alt="Confirmation Déconnecter Example desktop assistant, expliquant que l'accès s'arrête maintenant et que se reconnecter nécessite de se connecter depuis l'application, avec les actions Annuler et Déconnecter"
+  />
+</Frame>
+
+## Dépannage
+
+| Problème                                                       | Quoi faire                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| « Non autorisé » et aucune fenêtre de connexion                          | Votre client ne prend pas en charge MCP OAuth. Connectez-vous avec une clé API.                                       |
+| La fenêtre de connexion dit que la demande est invalide ou a expiré | Commencez à nouveau la connexion depuis votre client.                                                          |
+| `401` avec une clé API                                         | La clé est fausse, révoquée ou expirée. Créez-en une nouvelle dans **Paramètres** → **Développeur**.               |
+| Un outil dit que le CV est verrouillé                              | Déverrouillez-le dans l'application, ou demandez au client d'exécuter `unlock_resume`.                                       |
+| Un outil dit qu'un ID n'a pas été trouvé                                | Demandez au client de lister d'abord les CV, lettres ou candidatures pour obtenir des ID valides.                       |
+| Une modification de dates ne tient pas                                | Le client a modifié le texte `period` ou `date`. Demandez-lui d'écrire plutôt l'objet `dates`.           |
+| Un outil rejette un grand fichier                                   | Téléversez via le point de terminaison REST de fichier/pièce jointe et passez une référence de stockage possédée.                 |
+| Une connexion auto-hébergée faite avant une mise à niveau cesse de fonctionner | Retirez le serveur de votre client et ajoutez-le à nouveau, afin qu'il s'enregistre à nouveau et que vous l'approuviez à nouveau. |
+
+## Guides associés
+
+- [Gérer les candidatures avec MCP](/fr/guides/managing-applications-with-mcp) : invites pour suivre votre recherche d'emploi depuis un client IA.
+- [Utiliser l'API patch](/fr/guides/using-the-patch-api) : comment les modifications de CV sont exprimées.
+- [Utiliser l'API](/fr/guides/using-the-api) : clés API et API REST.
+- [Utiliser les compétences d'agent](/fr/guides/using-agent-skills) : flux guidés qui utilisent ces outils.
+- [Utiliser WebMCP](/fr/guides/using-webmcp) : outils pour l'agent IA dans votre navigateur, sur le document que vous avez ouvert.

@@ -1,0 +1,100 @@
+---
+title: "Exporter un CV en Markdown"
+description: "Téléchargez votre CV comme fichier Markdown : du texte brut avec des titres pour les formulaires de candidature, les outils IA, les notes, les sites web et le contrôle de version."
+---
+
+Markdown est du texte brut avec quelques symboles pour les titres, les listes et les liens. Un export Markdown vous donne les mots de votre CV sans son design, ce que vous voulez quand vous collez dans un formulaire, alimentez un outil IA ou gardez votre CV dans une application de notes.
+
+Pour postuler à des emplois, téléchargez plutôt un PDF. Voir [Télécharger votre CV](/fr/guides/exporting-your-resume).
+
+## Télécharger le fichier Markdown
+
+<Steps>
+  <Step title="Ouvrez le menu de téléchargement">
+    Dans l'éditeur, sélectionnez la flèche à côté de **Télécharger le PDF**, ou appuyez sur <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> (
+    <kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>E</kbd> sous Windows et Linux).
+  </Step>
+  <Step title="Choisissez Markdown">Vérifiez **Nom du fichier** avant de télécharger. L'extension `.md` est ajoutée pour vous.</Step>
+  <Step title="Téléchargez">Sélectionnez **Markdown**. Votre navigateur enregistre le fichier.</Step>
+</Steps>
+
+<Frame caption="Choisissez un format ou imprimez depuis le menu de téléchargement">
+  <img
+    src="/images/guides/exporting-resume-to-markdown/download-tab-markdown.webp"
+    alt="Menu de téléchargement avec Nom du fichier, PDF, Word, OpenDocument, Markdown, JSON et Imprimer"
+  />
+</Frame>
+
+## À quoi ressemble le fichier
+
+Voici le début d'un export Markdown du CV d'exemple, raccourci :
+
+```md
+# David Kowalski
+
+_Game Developer | Unity & Unreal Engine Specialist_
+
+david.kowalski@email.com · +1 (555) 291-4756 · Seattle, WA · [davidkowalski.games](https://davidkowalski.games) · [github.com/dkowalski-dev](https://github.com/dkowalski-dev) · [itch.io/dkowalski](https://itch.io/dkowalski)
+
+## Summary
+
+**Passionate game developer with 5+ years of professional experience** creating engaging gameplay systems and polished player experiences across multiple platforms.
+
+## Education
+
+### University of Washington — Bachelor of Science, Computer Science (2014 – 2018)
+
+_Seattle, WA · Grade: 3.6 GPA_
+
+## Experience
+
+### Cascade Studios — Senior Game Developer (March 2022 – Present)
+
+_Seattle, WA_
+
+- Lead gameplay programmer on an unannounced AAA action-adventure title built in Unreal Engine 5
+- Developed custom editor tools in C++ that reduced level designer iteration time by 40%
+
+## Profiles
+
+- **GitHub** — dkowalski-dev ([github.com/dkowalski-dev](https://github.com/dkowalski-dev))
+- **LinkedIn** — davidkowalski ([linkedin.com/in/davidkowalski](https://linkedin.com/in/davidkowalski))
+```
+
+Votre nom devient le titre principal et chaque section un titre de deuxième niveau. Les entrées comme les emplois, les écoles et les projets reçoivent un titre de troisième niveau avec leurs dates ; les entrées plus courtes comme les compétences, les langues et les profils deviennent une puce chacune. Les sections suivent vos pages dans l'ordre, la colonne principale d'abord, puis la barre latérale.
+
+## Ce qui est inclus
+
+Le fichier garde :
+
+- votre nom, votre titre professionnel et vos coordonnées ;
+- chaque section et entrée visible, avec les titres de section dans la langue de votre CV ;
+- les paragraphes, les listes numérotées et imbriquées, les liens, le texte en **gras**, en _italique_ et barré. Le soulignement est gardé comme balisage HTML `<u>` là où le lecteur Markdown le prend en charge.
+
+Il laisse de côté :
+
+- les sections et entrées masquées ;
+- votre photo ;
+- le modèle, les polices, les couleurs, les colonnes, les icônes et les sauts de page.
+
+## Façons de l'utiliser
+
+| Usage                     | Pourquoi Markdown aide                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Formulaires de candidature**   | Beaucoup de portails d'emploi ont des cases de texte brut. Markdown se colle proprement, sans les caractères parasites qu'une copie de PDF apporte souvent.                                 |
+| **Outils IA**            | Les titres et les listes donnent à un outil IA une structure claire, sans le bruit de mise en page d'un PDF. Collez la description du poste à côté et demandez des suggestions. |
+| **Applications de notes**          | Des applications comme Obsidian utilisent Markdown : votre CV peut donc se trouver à côté de vos notes d'entretien.                                                               |
+| **Sites web et GitHub** | Beaucoup de constructeurs de sites acceptent Markdown, et GitHub affiche les fichiers `.md`, par exemple dans un README de profil.                                                    |
+| **Contrôle de version**     | Le texte brut montre clairement ce qui a changé d'une version à l'autre.                                                                                    |
+
+<Tip>
+  Agent4Jobs Resume a son propre assistant, qui propose des modifications que vous acceptez ou rejetez. Voir [Utiliser
+  l'assistant](/fr/guides/using-the-assistant).
+</Tip>
+
+Si un outil IA réécrit votre Markdown, relisez les modifications, puis recopiez dans l'éditeur les parties que vous voulez. Agent4Jobs Resume n'importe pas les fichiers Markdown.
+
+## Guides associés
+
+- [Télécharger votre CV](/fr/guides/exporting-your-resume) : PDF, Word et JSON, et quand utiliser chacun.
+- [Partager votre CV comme page web](/fr/guides/sharing-your-resume-publicly) : envoyez un lien au lieu d'un fichier.

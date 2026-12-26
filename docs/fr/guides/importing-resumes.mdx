@@ -1,0 +1,177 @@
+---
+title: "Importer un CV"
+description: "Transformez un CV existant en document Agent4Jobs Resume modifiable depuis un PDF, un fichier Word, un export LinkedIn, un JSON Resume ou un fichier JSON Agent4Jobs Resume."
+---
+
+Si vous avez déjà un CV, vous n'avez pas besoin de le retaper. Importez le fichier et Agent4Jobs Resume construit un nouveau CV modifiable à partir de lui, section par section. Votre fichier d'origine n'est jamais changé.
+
+## Fichiers pris en charge
+
+Agent4Jobs Resume déduit le format du contenu du fichier : vous ne choisissez donc pas de type.
+
+| Fichier                                        | Nécessite un fournisseur IA ? | Notes                                                                                        |
+| ------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
+| **JSON Agent4Jobs Resume** (versions 5 et 6) | Non                    | Idéal pour les sauvegardes et les déplacements entre comptes ou serveurs. Garde tout, y compris le design. |
+| **JSON Agent4Jobs Resume v4**                 | Non                    | Exports de l'ancienne application version 4.                                                          |
+| **JSON Resume** (`.json`)                   | Non                    | Fichiers qui suivent le standard ouvert [JSON Resume](https://jsonresume.org).                   |
+| **Export de données LinkedIn** (`.zip`)           | Non                    | Lit votre profil, vos postes, votre formation, vos compétences, vos langues et vos certifications.              |
+| **PDF**                                     | Facultatif              | Choisissez la lecture locale ou approuvez explicitement la lecture IA.                                       |
+| **Word** (`.docx`)                          | Oui                   | Lu par votre fournisseur IA.                                                                    |
+
+Une lettre de motivation exportée depuis Agent4Jobs Resume en JSON s'importe comme lettre, pas comme CV.
+
+<Info>
+  Un fournisseur IA est un service IA que vous connectez dans **Paramètres → IA**. Seul un fournisseur activé et ayant réussi son
+  test de connexion compte. Voir [Connecter un fournisseur IA](/fr/guides/using-ai).
+</Info>
+
+## Importer un fichier
+
+Sur la page d'import, **Langue du CV** vous permet de choisir la langue du document importé avant l'enregistrement. Laissez-le à **Par défaut** pour garder la langue propre d'un fichier JSON Agent4Jobs Resume. Les formats sans langue stockée utilisent votre langue d'interface. Un choix explicite change les titres générés, les mots de date et le sens du texte ; il ne traduit pas le contenu importé. La relecture PDF et Word vous permet aussi de changer ce choix avant **Créer le CV**. Choisir **Par défaut** là utilise votre langue d'interface actuelle, même si vous avez choisi une autre langue plus tôt. Votre fichier source et vos CV existants restent inchangés.
+
+<Steps>
+  <Step title="Ouvrez l'import">
+    Dans Documents, sélectionnez **Importer** pour ouvrir `/dashboard/documents/import`, puis sélectionnez **Choisir un fichier**. La page répertorie les formats pris en charge et lesquels ont besoin de l'IA. Choisissez votre fichier, relisez **Langue du CV**, et continuez.
+  </Step>
+  <Step title="Ou déposez le fichier">
+    Faites glisser le fichier depuis votre ordinateur n'importe où sur la page Documents. La page affiche **Déposer pour importer** ; lâchez, choisissez **Langue du CV**, et appuyez sur **Importer** pour continuer. **Annuler** laisse vos documents inchangés.
+
+    <Frame caption="L'import a sa propre page">
+      <img src="/images/guides/importing-resumes/drop-to-import.webp" alt="Page Importer un CV avec une zone de dépôt, Choisir un fichier et les formats pris en charge" />
+    </Frame>
+
+  </Step>
+  <Frame caption="Choisissez la langue avant d'importer un fichier déposé">
+    <img src="/images/guides/importing-resumes/dropped-import-language.png" alt="Boîte de dialogue Importer un CV pour fictional.json avec l'espagnol sélectionné comme Langue du CV et les réglages Importer et Annuler" />
+  </Frame>
+  <Step title="Choisissez la lecture locale ou IA">
+    Sur le web, PDF propose **Lire sur cet appareil (gratuit)**. Sur mobile, l'interrupteur IA est désactivé par défaut et la couche de texte est lue sur votre serveur sans fournisseur IA. Ne choisissez la lecture IA que si vous voulez que le PDF complet soit envoyé au fournisseur nommé. Après avoir choisi un fichier Word, la page explique qu'il a besoin de l'IA et propose **Configurer l'IA** sans quitter votre tâche. La lecture IA vous demande d'approuver la destination avant l'envoi ; Word envoie le texte de document extrait. Les imports JSON et LinkedIn n'utilisent jamais de fournisseur IA.
+  </Step>
+  <Step title="Attendez les trois étapes">
+    La page d'import affiche **Lecture du fichier**, **Recherche des sections** et **Remplissage des entrées**, avec une note à côté de chacune quand elle se termine. Les fichiers JSON et LinkedIn prennent un moment ; les fichiers PDF et Word lus par un fournisseur IA peuvent prendre plus longtemps. Sélectionnez **Annuler**, ou fermez l'import, pour arrêter la lecture. Une lecture IA se déconnecte du fournisseur ; le fournisseur peut encore facturer le travail déjà effectué. Aucun CV n'est créé tant que vous ne sélectionnez pas **Créer le CV**.
+  </Step>
+  <Step title="Vérifiez ce qui a été trouvé">
+    Pour les fichiers PDF et Word, rien n'est créé tant que vous n'avez pas vu ce qui est entré. La page d'import répertorie chaque section trouvée avec son nombre d'entrées. Sur le web et mobile, elle répertorie aussi toute ligne lisible de votre fichier qui n'a pas atterri dans une section, comme une section Brevets ou une référence. Gardez **Les ajouter comme section appelée « Plus de votre fichier » à trier plus tard** activé pour les apporter comme une section que vous pouvez déplacer ou supprimer, ou désactivez-le pour les laisser de côté. Si aucun nom, e-mail ou téléphone n'est passé, elle le dit : ajoutez-les dans Coordonnées. Sélectionnez **Créer le CV**, ou **Choisir un autre fichier**.
+
+    Les fichiers Word sont lus avec leurs en-têtes et pieds de page, où beaucoup de modèles gardent le nom et les coordonnées. Pour les PDF, un profil comme LinkedIn obtient son adresse du lien derrière son nom, et un e-mail vide d'un lien mail. Mobile lit ce texte source sur votre serveur sans autre demande IA.
+
+    Si seule une partie du fichier a pu être comparée, la relecture nomme cette limite même quand elle répertorie des lignes restantes. Cela peut arriver avec un long fichier, une page dont le texte n'a pas pu être lu, ou des cibles de liens qui n'ont pas pu être lues. Un scan, une comparaison échouée ou un serveur plus ancien peut ne laisser aucun texte source à comparer après une lecture IA ; la relecture le dit et vous demande de vérifier le fichier vous-même. Lire un PDF sans IA exige un serveur qui prend en charge les aperçus et un texte source et des liens lisibles complets ; mettez à jour un serveur plus ancien ou scindez un PDF de plus de 30 pages avant de réessayer. Rien n'est enregistré tant que **Créer le CV** n'est pas sélectionné.
+
+    <Frame caption="Relecture web d'un PDF fictif, avant de créer le CV">
+      <img src="/images/guides/importing-resumes/pdf-review.png" alt="Boîte de dialogue Vérifiez ce qui a été trouvé pour Avery-Morgan.pdf, répertoriant deux entrées de profil et une entrée de formation, avec les réglages Choisir un autre fichier et Créer le CV" />
+    </Frame>
+
+  </Step>
+  <Step title="Ouvrez le nouveau CV">
+    Quand l'import se termine, la page vous dit combien de sections et d'entrées elle a trouvées. Sélectionnez **Ouvrir dans l'éditeur** pour commencer à relire, ou **Rester ici** pour continuer à travailler dans Documents. Le nouveau CV a un badge **Nouveau** sur sa carte.
+
+    <Frame caption="Relisez le résumé d'import avant d'ouvrir le CV">
+      <img src="/images/guides/importing-resumes/import-finished.webp" alt="Boîte de dialogue d'import terminé pour Fictional-Resume.json avec comptes de sections et d'entrées, Rester ici et Ouvrir dans l'éditeur" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Frame caption="La recherche de connexion IA utilise l'espace d'icône de la tuile d'import">
+  <img
+    src="/images/guides/importing-resumes/new-loading.png"
+    alt="Boîte de dialogue Nouveau avec un indicateur de chargement dans l'espace d'icône Importer un CV, à côté des choix Copier un CV pour un emploi et Commencer vide"
+  />
+</Frame>
+
+<Frame caption="Réessayez une recherche de connexion sans déplacer les choix Nouveau">
+  <img
+    src="/images/guides/importing-resumes/new-lookup-error.png"
+    alt="Boîte de dialogue Nouveau avec son échec de recherche de connexion IA et bouton Réessayer sous les choix de document"
+  />
+</Frame>
+
+## Relire ce qui est entré {#review-what-came-in}
+
+Après un import PDF ou Word par IA, **Historique** sur le web et mobile affiche la connexion, le fournisseur, le modèle et les tentatives de demande d'origine pour le CV enregistré et ses versions. Créer le CV relu, le copier ou restaurer une version ne fait aucune demande IA supplémentaire. Renommer ou retirer la connexion ne réécrit pas ces sources enregistrées. Un serveur plus ancien peut renvoyer le CV sans historique de source ; l'application ne répète pas la lecture IA pour le récupérer.
+
+Ces sources privées restent avec les copies possédées et **Tout exporter**, en dehors du JSON portable du CV, de la page publique et des téléchargements employeur. Importer un fichier JSON portable ne récupère pas l'historique de demandes d'un autre compte ou serveur.
+
+<Frame caption="Historique web pour un import Word fictif relu">
+  <img
+    src="/images/guides/importing-resumes/ai-import-history.png"
+    alt="Historique affichant une version CV importé avec une tentative de demande IA et le fournisseur fictif d'origine et le modèle import-fast après le retrait de la connexion"
+  />
+</Frame>
+
+Quand vous ouvrez un CV importé depuis la page d'import, le panneau **Rédaction** commence avec une note nommant le fichier que vous avez importé et comptant ses sections et entrées.
+
+<Frame caption="Relisez le CV importé dans l'éditeur">
+  <img
+    src="/images/guides/importing-resumes/imported-from-note.webp"
+    alt="Éditeur ouvert après l'import du CV JSON fictif, avec son message d'état d'import"
+  />
+</Frame>
+
+Les dates qui n'ont pas pu être lues exactement, comme « Été 2019 », sont gardées telles qu'écrites. Ces entrées s'ouvrent avec **Texte de date personnalisé** activé et impriment la formulation d'origine. Si une partie de ce texte ne peut pas du tout être lue comme date, la note dit combien de champs ont besoin d'un coup d'œil, et chacun de ces champs de date affiche un avertissement **Enregistré tel qu'écrit** parce que les contrôles de dates et le tri ne fonctionnent pas pour ce texte. Gardez le texte, ou saisissez un mois et une année lisibles et désactivez **Texte de date personnalisé**. Voir [Saisir les dates](/fr/guides/entering-dates#custom-date-text). Fermez la note avec **×** quand vous avez terminé.
+
+Le CV importé est nommé d'après la personne qui s'y trouve. Si vous avez déjà un CV de ce nom, le titre professionnel est ajouté (« Morgan Chen — Responsable ingénierie »), puis un nombre, afin que deux imports restent séparés dans Documents et dans les sélecteurs.
+
+Parcourez chaque section avant d'envoyer le CV. Les fichiers PDF et Word ne stockent pas quel texte appartient où : des parties peuvent donc atterrir dans la mauvaise section, perdre leur mise en forme ou sortir légèrement reformulées. Les fichiers structurés (JSON Agent4Jobs Resume, JSON Resume, LinkedIn) entrent bien plus fiablement.
+
+## Notes sur chaque format
+
+<AccordionGroup>
+  <Accordion title="JSON Agent4Jobs Resume">
+    Téléchargez-le depuis un autre CV avec **Télécharger** et le format JSON, ou extrayez un fichier JSON de CV individuel
+    depuis **Tout exporter** (voir [Télécharger votre CV](/fr/guides/exporting-your-resume)). Les styles personnalisés écrits pour
+    l'ancien système de style entrent convertis au système actuel. Si un CV version 5 contenait des lettres de motivation, chacune
+    devient sa propre lettre dans Documents, liée au CV importé.
+  </Accordion>
+  <Accordion title="Export de données LinkedIn">
+    Dans les paramètres de LinkedIn, demandez une copie de vos données et téléchargez l'archive quand LinkedIn vous envoie un e-mail. Importez le
+    fichier `.zip` tel quel ; ne le décompressez pas. Agent4Jobs Resume lit `Profile.csv`, `Positions.csv`, `Education.csv`,
+    `Skills.csv`, `Languages.csv` et `Certifications.csv` et ignore tout le reste, comme les messages. Le fichier ne quitte jamais
+    votre navigateur.
+  </Accordion>
+  <Accordion title="PDF">
+    Choisissez la lecture IA pour envoyer le PDF (jusqu'à 10 Mo) au fournisseur nommé. La lecture locale lit le texte du PDF dans votre
+    navigateur et le trie elle-même en sections, même quand un fournisseur est connecté. Cela fonctionne le mieux pour les CV simples à une colonne.
+    Un PDF scanné (une image de page) n'a aucun texte à lire et ne peut pas être importé de cette façon. Avec la lecture IA, un
+    titre qui ne nomme que sa section (« EXPÉRIENCE ») prend le titre propre du modèle dans la langue de votre CV, et
+    d'autres titres en majuscules entrent en casse de phrase (« Projets sélectionnés »).
+  </Accordion>
+  <Accordion title="Word">
+    Les fichiers Word sont toujours lus par votre fournisseur IA : configurez-en donc un d'abord. Utilisez le format moderne `.docx` ; les anciens fichiers `.doc`
+    sont rejetés avant l'analyse. Ouvrez-les dans Word et enregistrez-les en `.docx`. Les fichiers peuvent faire jusqu'à 10 Mo.
+  </Accordion>
+</AccordionGroup>
+
+## Dépannage
+
+**« Ce type de fichier ne peut pas être importé. »** Le fichier n'est pas l'un des types pris en charge. Exportez votre CV en PDF, Word ou JSON, ou utilisez votre export de données LinkedIn.
+
+**Word a besoin de l'IA.** Après avoir choisi un fichier Word, utilisez **Configurer l'IA** et testez la connexion, ou sélectionnez **Retour** et importez plutôt une version PDF ou JSON. Si un fichier déposé atteint l'erreur **Lire les fichiers Word nécessite un fournisseur IA**, **Choisir un autre fichier** vous permet de choisir un fichier différent sans quitter la page d'import, et **Commencer vide** vous donne un CV vide.
+
+<Frame caption="La lecture Word propose la configuration IA ; PDF et JSON fournissent une alternative locale">
+  <img
+    src="/images/guides/importing-resumes/import-word-needs-ai.webp"
+    alt="Fichier Word fictif dans Choisissez comment lire ce fichier, avec l'exigence IA, Configurer l'IA et Retour"
+  />
+</Frame>
+
+**« Impossible de lire tout le PDF. »** Vérifiez que chaque page a du texte lisible. Si le texte ou les cibles de liens ne peuvent pas être lus, essayez d'exporter une copie fraîche ; scinder un fichier ne réparera pas un contenu illisible. L'import de couche de texte prend en charge jusqu'à 30 pages : scindez donc un PDF plus long en fichiers plus petits et importez chacun séparément. Un fichier partiel n'est jamais importé comme CV complet.
+
+**« Ce PDF est une image scannée. »** Essayez la version Word du CV, configurez un fournisseur IA, ou commencez vide et collez vos sections.
+
+**« Ce ZIP n'est pas un export de données LinkedIn. »** Assurez-vous d'importer l'archive depuis la page **Obtenir une copie de vos données** de LinkedIn. Elle doit inclure `Profile.csv`, `Positions.csv` ou `Education.csv`.
+
+**« Ce PDF est protégé par mot de passe. »** Enregistrez une copie sans mot de passe et importez-la à la place.
+
+**« Le fichier n'a pas pu être lu comme CV »** (ou **« Le fichier n'a pas pu être lu comme CV valide »**, suivi des champs qu'il n'a pas pu lire). Le fichier JSON est endommagé ou n'est pas un CV. Vérifiez qu'il provient d'Agent4Jobs Resume ou suit le standard JSON Resume.
+
+**« La date de fin de votre rôle chez … n'est pas une date. »** Une date JSON Resume doit être une année, une année et un mois, ou une date complète (`2024`, `2024-03` ou `2024-03-15`). Corrigez cette entrée dans le fichier, ou importez plutôt un PDF. Une date vide (`""`), que beaucoup d'exportateurs écrivent pour un rôle actuel, convient : le rôle s'importe comme actuel.
+
+**« Impossible de joindre le fournisseur IA. »** Votre fournisseur n'a pas répondu. Réessayez dans un moment, ou testez la connexion dans **Paramètres → IA**.
+
+## Guides associés
+
+- [Créer votre premier CV](/fr/guides/creating-your-first-resume) : commencez plutôt de zéro.
+- [Saisir les dates](/fr/guides/entering-dates) : corrigez les dates à vérifier.
+- [Gérer les sections](/fr/guides/managing-sections) : renommez, masquez ou réordonnez les sections importées.
+- [Schéma JSON Resume](/fr/guides/json-resume-schema) : la structure du format JSON d'Agent4Jobs Resume.

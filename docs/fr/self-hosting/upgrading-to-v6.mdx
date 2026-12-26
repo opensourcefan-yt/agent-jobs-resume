@@ -1,0 +1,286 @@
+---
+title: "Migration depuis v5"
+description: "Mettez à niveau une installation Agent4Jobs Resume v5 auto-hébergée vers v6 : sauvegardez, exécutez les migrations au démarrage, convertissez les anciens styles et vérifiez les changements API et MCP."
+---
+
+Agent4Jobs Resume v6 est une refonte complète. Pour les gens qui l'utilisent, presque tout a l'air différent ; pour vous en tant qu'opérateur, la mise à niveau est une mise à jour normale d'image ou de déploiement avec quelques choses à planifier. Cette page parcourt la mise à niveau et répertorie ce qui change dans la base de données, les routes, l'API et le serveur MCP. Pour les changements côté utilisateur, voir [Nouveautés de la v6](/fr/guides/whats-new-in-v6).
+
+Cette page est pour les installations déjà sur v5. Vous venez de v4 ? Suivez d'abord [Migration depuis v4](/fr/self-hosting/migration).
+
+## À quoi s'attendre
+
+- **Les migrations s'exécutent au démarrage**, comme en v5. Une migration v6 ajoute des colonnes et tables, déplace des données et abandonne deux colonnes héritées. Vous n'exécutez rien à la main.
+- **v5 ne peut pas s'exécuter contre la base de données mise à niveau.** La migration v6 retire des colonnes que v5 lit, arrêtez donc chaque instance v5 avant que la première instance v6 démarre. Il n'y a pas de mise à jour progressive mixte v5 et v6.
+- **Les lettres de motivation quittent les CV.** Chaque lettre stockée dans un CV devient une lettre enregistrée à elle seule.
+- **Les anciens styles de l'éditeur de styles ont besoin d'une conversion manuelle ponctuelle**, avec un script que vous exécutez vous-même. Rien ne les convertit automatiquement.
+- **De nouvelles variables d'environnement facultatives** configurent l'IA serveur et l'accès web. Les réglages v5.3 existants continuent de fonctionner. Les proxys inverses ont besoin de `TRUSTED_PROXIES` pour préserver les limites d'authentification par visiteur ; `REDIS_URL` est maintenant facultatif pour l'assistant en dehors de Vercel.
+- **Les projets Vercel doivent basculer vers le préréglage de framework Services** avant de déployer v6.
+
+## Avant de mettre à niveau
+
+<Steps>
+  <Step title="Sauvegardez la base de données et les fichiers">
+    Prenez une sauvegarde PostgreSQL complète (par exemple avec `pg_dump`) et sauvegardez vos téléversements : le répertoire de stockage local,
+    le bucket S3 ou le magasin Blob. Vérifiez que vous pouvez restaurer la sauvegarde. Une sauvegarde est le moyen le plus simple de revenir si
+    quelque chose va mal ; voir [Revenir à v5](#roll-back-to-v5).
+  </Step>
+  <Step title="Vérifiez vos intégrations">
+    Si des scripts, automatisations ou clients IA utilisent l'API ou le serveur MCP, lisez [Changements API](#api-changes) et [Changements
+    MCP](#mcp-changes). Certains champs et outils ont été retirés.
+  </Step>
+  <Step title="Planifiez une courte interruption">
+    Les migrations se terminent habituellement en secondes, mais la migration des lettres analyse chaque CV. Sur les grandes installations, prévoyez
+    quelques minutes et mettez à niveau quand le trafic est faible.
+  </Step>
+</Steps>
+
+## Mettre à niveau
+
+<Tabs>
+  <Tab title="Docker">
+    Changez l'étiquette d'image vers la version v6 (`v6`, une version précise comme `v6.0.0`, ou `latest`), puis recréez le conteneur :
+
+    ```bash
+    docker compose pull
+    docker compose up -d
+    docker compose logs -f reactive-resume
+    ```
+
+    Utilisez votre propre nom de service si ce n'est pas `reactive-resume`. Surveillez le journal pour `Running database migrations...` suivi de `Database migrations completed`. Le serveur ne commence à servir qu'après cela.
+
+    Vous compilez depuis le `compose.yml` du dépôt à la place ? Voir [Auto-hébergement avec Docker](/fr/self-hosting/docker) pour la commande de compilation.
+
+  </Tab>
+  <Tab title="Kubernetes">
+    Réduisez le Deployment v5 à zéro, ou définissez la stratégie de mise à jour du Deployment sur `Recreate`, afin qu'aucun pod v5 ne s'exécute à côté d'un pod v6. Puis changez l'étiquette d'image et appliquez. Le premier pod v6 prend un verrou consultatif de base de données et applique les migrations ; les autres pods l'attendent.
+
+    Voir [Auto-hébergement avec Kubernetes](/fr/self-hosting/kubernetes) pour les manifestes.
+
+  </Tab>
+  <Tab title="Vercel">
+    1. Dans le projet Vercel, ouvrez **Settings → Build and Deployment**, définissez **Framework Preset** sur **Services** et enregistrez.
+    2. Synchronisez votre fork avec la version v6 et redéployez.
+
+    Les migrations s'exécutent dans l'étape de compilation, avant que le nouveau déploiement reçoive du trafic. Ne promouvez pas un ancien déploiement v5 ensuite ; il ne peut pas s'exécuter contre la base de données migrée. Voir [Auto-hébergement sur Vercel](/fr/self-hosting/vercel).
+
+  </Tab>
+</Tabs>
+
+## Vérifier la mise à niveau
+
+1. Ouvrez `/api/health`. `status` devrait être `healthy` et `version` devrait commencer par `6`.
+2. Connectez-vous. Vous arrivez sur **Aujourd'hui**. Ouvrez **Documents** pour les CV et lettres de motivation.
+3. Si un CV contenait une lettre de motivation, cette lettre apparaît maintenant dans **Documents** comme un document à elle seule, nommé d'après le CV.
+4. Si le journal du serveur montre `Database schema verification failed`, lisez [Vérification du schéma](#schema-check).
+
+## Convertir les styles de l'ancien éditeur de styles {#convert-styles-from-the-old-style-editor}
+
+Avant que les Styles personnalisés deviennent CSS, v5 avait un éditeur de styles visuel qui stockait ses propres règles de style. v6 ne rend plus ces règles. Jusqu'à ce que vous les convertissiez, les CV et lettres qui les utilisent encore s'impriment avec l'apparence par défaut de leur modèle.
+
+La conversion réécrit la feuille de style de chaque document concerné comme Styles personnalisés (CSS) qui reproduit l'ancienne apparence. Elle ne s'exécute que quand vous la démarrez, elle travaille dans quatre tables (`resume`, `resume_version`, `cover_letter`, `cover_letter_version`), et elle ne change que la feuille de style : les anciennes règles restent dans les données. Les fichiers importés plus tard depuis d'anciens exports JSON sont convertis dans le navigateur pendant leur import, ils n'ont donc pas besoin du script.
+
+Le script est `apps/server/dist/migrate-legacy-styles.mjs`, inclus dans l'image Docker. Il se connecte avec le `DATABASE_URL` du serveur.
+
+<Steps>
+  <Step title="Essai à blanc">
+    Convertit chaque ligne concernée en mémoire et imprime les comptes. Rien n'est écrit.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs
+    ```
+
+  </Step>
+  <Step title="Convertissez, avec un fichier de sauvegarde">
+    Chaque feuille de style qu'il remplace est ajoutée au fichier de sauvegarde (un objet JSON par ligne) avant que sa ligne soit écrite. Mettez le fichier sur un stockage persistant, comme le volume `/app/data`.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --apply --backup /app/data/legacy-styles-backup.ndjson
+    ```
+
+    Il est sûr de l'exécuter à nouveau, par exemple après une interruption : les lignes converties sont ignorées. Vous pouvez réutiliser le même fichier de sauvegarde ou en commencer un nouveau.
+
+  </Step>
+  <Step title="Annulez, si nécessaire">
+    Remet les feuilles de style enregistrées dans le fichier de sauvegarde, sauf sur les documents dont la feuille de style a été modifiée depuis.
+
+    ```bash
+    docker compose exec reactive-resume node apps/server/dist/migrate-legacy-styles.mjs --restore /app/data/legacy-styles-backup.ndjson
+    ```
+
+  </Step>
+</Steps>
+
+Chaque exécution se termine par un résumé par table :
+
+| Compte        | Signification                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| `candidates` | Lignes qui utilisent encore les anciennes règles de style.                                                      |
+| `migrated`   | Lignes converties (ou, dans un essai à blanc, lignes qui le seraient).                                        |
+| `changed`    | Lignes modifiées pendant que le script s'exécutait. Elles ont été laissées seules ; exécutez le script à nouveau pour les prendre. |
+| `failed`     | Lignes dont les données n'ont pas pu être lues. Elles ont été laissées telles quelles, et le journal nomme chacune.     |
+
+Sur Kubernetes, exécutez les mêmes commandes avec `kubectl exec deploy/<your-deployment> -- node apps/server/dist/migrate-legacy-styles.mjs ...`. Sur Vercel il n'y a pas de conteneur : depuis un checkout de la même version, mettez les variables de production dans le `.env` racine (par exemple avec `vercel env pull .env --environment production`), définissez `DATABASE_URL` sur la connexion directe non mise en commun, exécutez `pnpm install` et `pnpm build --filter=server`, puis exécutez le script avec `node`.
+
+## Vérifier les volumes PostgreSQL hérités
+
+Certains exemples Compose v5 montaient PostgreSQL 17 à `/var/lib/postgresql`. Sauf si vous avez explicitement changé `PGDATA`, PostgreSQL 17 stocke sa base de données à `/var/lib/postgresql/data`, donc Docker a créé un volume anonyme là au lieu d'utiliser le montage parent. Voir les [conseils de volume de l'image PostgreSQL officielle](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+
+Avant de recréer ce conteneur, inspectez ses montages et faites une sauvegarde logique de base de données depuis l'instance en cours d'exécution. Gardez l'ancien conteneur et ses volumes jusqu'à ce que vous ayez restauré et vérifié la sauvegarde. N'exécutez pas `docker compose down -v` ni ne supprimez les volumes anonymes pendant la mise à niveau.
+
+PostgreSQL 18 change la disposition de données par défaut. Changer l'étiquette d'image seule ne migre pas une base de données PostgreSQL 17 ; restaurez la sauvegarde logique dans un nouveau volume PostgreSQL 18, ou suivez la procédure de mise à niveau de version majeure prise en charge de PostgreSQL.
+
+## Ce que les migrations changent
+
+Les migrations v5 existantes restent inchangées. Les changements v6 sont consolidés dans `20261001042749_v6_release`, généré depuis le schéma actuel avec les conversions de données v5 incluses une fois. Il s'exécute sous un verrou consultatif et livre un `rollback.sql` à côté de `migration.sql`.
+
+| Zone            | Ce qui change                                                                                                                                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versions de CV | Ajoute `kind`, `name` et des champs de session, remplit les types depuis les anciennes étiquettes, puis retire `label`.                                                                                                                                                   |
+| Liens publics    | Ajoute `resume_slug_redirect`, afin que les liens publics renommés continuent de fonctionner pendant 30 jours.                                                                                                                                                                |
+| Documents       | Ajoute la Corbeille aux CV et lettres, les étiquettes et le verrouillage aux lettres, et les liens des CV aux candidatures.                                                                                                                                       |
+| Candidatures    | Ajoute l'étape Fermée et la raison, les versions de documents envoyés et le score Vérifier, les exigences et la provenance de l'offre. Convertit les candidatures rejetées et archivées une fois, met à jour leur chronologie, lie les lettres sans ambiguïté, puis retire `archived`. |
+| Lettres         | Ajoute des champs de destinataire structurés, des liens en direct vers les détails et le design du CV, et l'historique des versions. Enregistre les lettres de CV intégrées comme documents séparés et retire leurs sections des CV et mises en page.                                 |
+| Assistant       | Ajoute les conversations sur les lettres et les comptes de modifications proposées et acceptées.                                                                                                                                                                   |
+| Accès web      | Crée `web_access_credentials` directement pour les connexions chiffrées par utilisateur.                                                                                                                                                                 |
+
+### Mises à jour de partage en v6.0.7
+
+Mettre à niveau depuis une version v6 antérieure ajoute la table `custom_domain` et les colonnes de CV
+`show_in_search_engines`, `hide_contact_details` et `is_primary`. Le démarrage applique cette migration supplémentaire ;
+prenez une nouvelle sauvegarde de base de données avant de mettre à niveau. Les liens publics et réglages de téléchargement existants restent, tandis que l'indexation par les moteurs de recherche,
+le masquage des coordonnées et le statut principal sont désactivés par défaut.
+
+Les liens publics ouvrent maintenant des pages web réactives, avec PDF comme téléchargement séparé. Les nouvelles adresses ont une limite de 64 caractères ;
+les adresses héritées inchangées continuent de fonctionner. `APP_ALIAS_URL` est facultatif, et les domaines personnalisés des utilisateurs nécessitent
+les deux variables de domaine plus un proxy inverse et des certificats configurés. Voir
+[Domaines de partage](/fr/self-hosting/sharing-domains) pour les vérifications de mise à niveau et la configuration. Déployez le backend avant de
+mettre à jour les clients mobiles qui dépendent de ces contrôles.
+
+### Les lettres de motivation quittent les CV
+
+En v5, un CV pouvait contenir des lettres de motivation comme section. La migration v6 déplace chacune d'elles, y compris les masquées, dans une lettre enregistrée :
+
+- La lettre est nommée d'après le CV et la section, par exemple « Product Designer — Cover letter ».
+- Elle est liée au CV, et prend ses détails d'expéditeur et son design de lui, elle a donc l'air comme dans le CV.
+- Si un CV contenait exactement une lettre et exactement une candidature utilisait ce CV sans lettre, la lettre devient la lettre de cette candidature.
+- L'historique des versions de CV garde ses anciennes versions telles quelles. En restaurer une enregistre ses lettres à nouveau comme lettres (une fois) au lieu de les remettre dans le CV.
+
+À partir de là, tout CV qui atteint le serveur avec une section de lettre de motivation, via un ancien onglet de navigateur, un fichier importé, une version restaurée ou un client API, voit la section transformée en lettre enregistrée dans le même enregistrement. Une lettre avec le même texte de la même section n'est pas enregistrée deux fois.
+
+### Dates structurées
+
+Les dates sur les entrées (expérience et ses postes, formation, projets, bénévolat, récompenses, certifications et publications) sont maintenant stockées comme `dates` structurées : une année ou année-mois de début et de fin, et si c'est en cours. Aucune migration ne change les données stockées pour cela. À la place, chaque lecture remplit `dates` depuis l'ancien texte, et chaque enregistrement écrit le texte (`period` ou `date`) depuis `dates`. Le texte qui n'a pas pu être lu exactement, comme « Summer 2016 », est gardé comme texte de date personnalisé et continue de s'imprimer tel que tapé. Le format de date est déduit de la façon dont les dates ont été tapées. Voir [Saisir des dates](/fr/guides/entering-dates).
+
+### Corbeille
+
+Supprimer un CV ou une lettre le déplace maintenant vers la Corbeille. Les documents en corbeille arrêtent d'être partagés publiquement, et leur adresse publique reste réservée. Ils sont supprimés pour de bon, avec leurs fichiers, 30 jours plus tard. Il n'y a pas de tâche planifiée pour cela : cela se produit la prochaine fois que le propriétaire ouvre ses documents, donc le stockage est libéré alors. Voir [Utiliser la Corbeille](/fr/guides/using-the-trash).
+
+## Routes retirées et redirigées
+
+Ces adresses v5 redirigent vers leur place v6, donc les signets et anciens liens continuent de fonctionner pendant les versions 6.0. Mettez à jour tout lien que vous contrôlez.
+
+| Adresse v5                                                                                           | Va maintenant à                                                                                               |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/dashboard/resumes`                                                                                 | `/dashboard/documents?type=resume` (étiquettes, tri et vue liste sont transférés)                                 |
+| `/dashboard/cover-letters`                                                                           | `/dashboard/documents?type=letter`                                                                        |
+| `/dashboard/settings/authentication`                                                                 | `/dashboard/settings/account`                                                                             |
+| `/dashboard/settings/integrations`, `/dashboard/settings/api-keys`, `/dashboard/settings/job-search` | `/dashboard/settings/ai`                                                                                  |
+| `/agent`                                                                                             | `/dashboard/documents`                                                                                    |
+| `/agent/new?resumeId=<id>`                                                                           | `/builder/<id>?assistant=new` (ou `/dashboard` sans CV)                                          |
+| `/agent/<threadId>`                                                                                  | Le document de la conversation dans l'éditeur, avec l'assistant ouvert. `/dashboard` si le document a disparu. |
+
+Les lettres de motivation s'ouvrent maintenant dans leur propre éditeur à `/builder/letter/<id>`. Les adresses API, MCP, auth et de CV public (`/<username>/<slug>`) sont inchangées.
+
+## Changements API {#api-changes}
+
+Les chemins de base, l'authentification et les clés API sont inchangés. Ces changements peuvent affecter les clients existants. La [référence API](/fr/guides/using-the-api) a la liste complète.
+
+**Données de CV**
+
+- Les éléments datés portent `dates` (`start`, `end`, `present`, et `raw` pour le texte de date personnalisé ou le texte qui n'a pas pu être lu). Écrivez `dates`. Le texte dans `period` ou `date` est réécrit depuis `dates` à chaque enregistrement, donc un changement au texte seul est écrasé. Les éléments envoyés sans `dates` les obtiennent de leur texte.
+- `metadata.page.dateFormat` (`short`, `long`, `numeric` ou `iso`) définit comment les dates s'impriment.
+- Les CV ne contiennent plus de sections personnalisées `cover-letter`. Celles que vous envoyez sont enregistrées comme lettres et retirées du CV.
+
+**CV et documents**
+
+- `DELETE /resumes/{id}` et `DELETE /cover-letters/{id}` déplacent maintenant le document vers la Corbeille. De nouveaux points de terminaison `documents` répertorient, renomment, étiquettent, verrouillent, mettent en corbeille, restaurent et suppriment définitivement (`/documents/purge`) les CV et lettres ensemble.
+- Créer ou dupliquer un CV n'a plus besoin d'un `slug` ; un est généré depuis le nom. `GET /resumes/{resumeId}/slug-check` valide un slug (lettres minuscules et chiffres joints par des tirets simples) et en suggère un.
+- Les entrées de version ont `kind` et `name` au lieu de `label`. De nouveaux points de terminaison obtiennent, créent (nommées), renomment et suppriment les versions de CV, et les lettres ont le même ensemble sous `/cover-letters/{id}/versions`.
+- Les téléchargements PDF de CV n'acceptent que le CV. La cible `cover-letter` a disparu, et les anciens liens signés qui la demandent renvoient `404`. Téléchargez les lettres via `/cover-letters`.
+
+**Lettres de motivation**
+
+- `POST /cover-letters/from-resume` (`copyEmbedded`) est retiré, puisque les CV ne contiennent plus de lettres.
+- Les lettres gagnent `layout`, `recipientName`, `recipientCompany`, `letterDate`, `senderLinked` et `designLinked`, et un point de terminaison `draft` qui rédige le corps de la lettre avec le fournisseur d'IA de l'utilisateur.
+
+**Candidatures**
+
+- L'étape `rejected` et le drapeau `archived` ont disparu. Utilisez `status: "closed"` avec `closedReason` (`not-selected`, `withdrew`, `accepted-other` ou `no-response`). L'import CSV lit toujours `rejected` et `archived` des anciens exports comme fermé.
+- Répertorier les candidatures renvoie aussi les fermées ; `includeArchived` est retiré. Filtrez par `status` à la place.
+- Nouveaux points de terminaison d'entretien (`/applications/{id}/interviews`), et nouveaux champs pour la lettre liée, ce qui a été envoyé (`sentResumeVersionId`, `sentCoverLetterVersionId`, `sentCheckScore`) et `requirements`.
+- L'export de données de compte inclut maintenant les candidatures.
+
+**Assistant**
+
+- `POST /agent/threads/for-resume`, `POST /agent/threads/{id}/archive` et `POST /agent/actions/{id}/revert` sont retirés. Commencez une conversation avec `POST /agent/threads`, en passant soit `resumeId` soit `coverLetterId`.
+
+## Changements MCP {#mcp-changes}
+
+- Retiré : `copy_embedded_cover_letter`.
+- `download_resume_pdf` ne prend plus de `target` ; il renvoie toujours le CV.
+- `delete_resume` et `delete_cover_letter` déplacent maintenant le document vers la Corbeille.
+- Ajouté : `add_application_interview` et `update_application_interview`.
+- `list_applications` ne prend plus `includeArchived`. `update_application` ne prend plus `archived`, et accepte `closedReason` avec l'étape `closed`.
+- Les chemins de patch de CV documentent le nouveau champ `dates`. La ressource de schéma de CV, comme `/schema.json`, est maintenant générée depuis le schéma en direct.
+
+Voir [Utiliser le serveur MCP](/fr/guides/using-the-mcp-server) et [Gérer les candidatures avec MCP](/fr/guides/managing-applications-with-mcp).
+
+## Variables d'environnement {#environment-variables}
+
+Les variables existantes restent prises en charge. Les nouveaux réglages sont facultatifs sauf si votre déploiement utilise la fonctionnalité correspondante :
+
+- `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY` et `AI_BASE_URL` configurent un fournisseur d'IA serveur. Définissez fournisseur, modèle et clé ensemble ; Ollama et les serveurs compatibles OpenAI peuvent omettre la clé. `openai-compatible` nécessite aussi une URL de base. Configurer ce fournisseur partagé désactive les fournisseurs d'IA personnels. Laissez-les non définis pour continuer à utiliser les fournisseurs configurés par l'utilisateur.
+- `WEB_ACCESS_PROVIDER`, `WEB_ACCESS_API_KEY` et `WEB_ACCESS_API_URL` configurent l'accès web serveur. Les fournisseurs sont Firecrawl, Tavily et Exa. Définissez fournisseur et clé ensemble ; seul Firecrawl accepte une URL API personnalisée, qui peut être sans clé.
+- `TRUSTED_PROXIES` répertorie les adresses IP de proxy ou CIDR séparés par des virgules. Derrière nginx, Caddy ou Traefik, incluez le proxy immédiat et tout saut intermédiaire de confiance. Le proxy doit ajouter ou remplacer `X-Forwarded-For` par l'adresse client réelle. Laissez-le non défini pour les connexions directes. N'incluez jamais les réseaux clients publics : les en-têtes transférés ne sont de confiance qu'à travers les adresses de proxy configurées.
+- `FLAG_DISABLE_API_RATE_LIMIT` désactive maintenant toutes les limites API et d'authentification, y compris les exports PDF et requêtes IA. Gardez-le `false` sur les installations publiques.
+- `REDIS_URL` est facultatif pour l'assistant. Sans Redis, les réponses ne peuvent pas reprendre après un rechargement de page, et **Arrêter** n'atteint qu'une réponse s'exécutant sur le même serveur. `ENCRYPTION_SECRET` est toujours requis pour les fournisseurs d'IA et l'assistant. Vercel nécessite toujours Redis.
+- La compilation web produit maintenant aussi `apps/web/dist-prerender` (pages marketing localisées). L'image Docker l'inclut. Si vous compilez et déployez le serveur vous-même, copiez-le à côté de `apps/web/dist` ; sans lui, ces pages se rendent dans le navigateur à la place.
+
+Voir [Variables d'environnement](/fr/self-hosting/environment-variables) pour la liste complète.
+
+## Vérification du schéma {#schema-check}
+
+Après les migrations, le serveur compare la base de données en direct avec les tables et colonnes qu'il attend. Si quelque chose manque, par exemple après une restauration partielle, il journalise `Database schema verification failed` et continue de s'exécuter, ce qui peut mener à des erreurs plus tard.
+
+Définissez `STRICT_SCHEMA_CHECK=true` pour faire échouer le démarrage à la place. C'est un bon choix pour la production : un démarrage échoué est plus facile à remarquer que des erreurs au milieu de la journée. Pour corriger la dérive, restaurez une sauvegarde cohérente ou recréez les objets manquants, puis redémarrez.
+
+## Revenir à v5 {#roll-back-to-v5}
+
+Restaurer la sauvegarde que vous avez prise avant la mise à niveau est le moyen le plus sûr de revenir, et le seul qui annule tout. Arrêtez d'abord v6, restaurez la base de données (et les fichiers, s'ils ont changé), puis démarrez v5.
+
+Si vous devez garder les données écrites depuis la mise à niveau, vous pouvez annuler les migrations avec lesquelles v5 ne peut pas vivre, à la main, avant de démarrer v5 :
+
+1. Arrêtez chaque instance v6.
+2. Exécutez le script de retour en arrière consolidé avec `psql` :
+
+   ```bash
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/20261001042749_v6_release/rollback.sql
+   ```
+
+   Le script remet les lettres dans les CV d'où elles venaient (une section par CV par exécution ; exécutez-le à nouveau pour un CV qui en avait plusieurs), restaure `application.archived` et `resume_version.label`, et retransforme les candidatures fermées en `rejected` ou archivées. Il retire le déclencheur d'écriture d'étape personnalisée afin que v5 puisse utiliser ses anciennes valeurs de statut ; les définitions et références d'étape restent. Ces étapes s'exécutent dans une transaction.
+
+3. Démarrez v5.
+
+Les colonnes et tables ajoutées par v6 restent ; v5 les ignore. Les lettres enregistrées depuis les CV restent aussi, donc en v5 chacune montre à la fois dans son CV et dans la bibliothèque de lettres de motivation. Les documents en Corbeille réapparaissent en v5, parce que v5 ne connaît pas la Corbeille. Si vous avez converti les anciens styles, les feuilles de style converties restent, et `--restore` avec votre fichier de sauvegarde remet les originales.
+
+<Warning>
+  Le script de retour en arrière ne change pas le registre de migration, donc la migration v6 reste enregistrée comme appliquée. Mettre à niveau la
+  même base de données vers v6 à nouveau ne la réexécutera pas. Prenez une nouvelle sauvegarde et demandez dans [GitHub
+  Discussions](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions) avant d'essayer.
+</Warning>
+
+## Pages associées
+
+- [Nouveautés de la v6](/fr/guides/whats-new-in-v6) : les changements côté utilisateur.
+- [Auto-hébergement avec Docker](/fr/self-hosting/docker) : mettre à jour et sauvegarder une installation de conteneur.
+- [Styles personnalisés](/fr/applying-custom-styles) : à quoi ressemblent les styles convertis et comment les modifier.

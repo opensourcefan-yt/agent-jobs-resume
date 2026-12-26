@@ -1,0 +1,140 @@
+---
+title: "Utiliser la Corbeille"
+description: "Restaurez des documents et des candidatures dans les 30 jours, ou supprimez-les explicitement pour de bon."
+---
+
+Lorsque vous retirez un CV, une lettre de motivation ou une candidature, il va à la **Corbeille** au lieu de disparaître. Il y reste 30 jours, afin que vous puissiez le récupérer si vous changez d'avis.
+
+## Déplacer un document vers la Corbeille
+
+Sur Documents, ouvrez le menu **⋯** du document et choisissez **Déplacer vers la Corbeille**. Dans l'éditeur, ouvrez le menu du nom du document en haut à gauche et choisissez **Déplacer vers la Corbeille** ; vous revenez à Documents.
+
+Pour retirer plusieurs documents en une fois, sélectionnez leurs cases à cocher dans Documents, puis choisissez **Déplacer vers la Corbeille** dans la barre de sélection. Appuyez sur <kbd>Échap</kbd> ou sélectionnez **×** pour effacer une sélection sans rien retirer.
+
+Agent4Jobs Resume ne vous demande pas de confirmer, car le déplacement peut être annulé. Un message apparaît en bas de l'écran. Sélectionnez **Annuler** pour remettre le document immédiatement.
+
+<Frame caption="Déplacer vers la Corbeille propose Annuler">
+  <img
+    src="/images/guides/using-the-trash/moved-to-trash-toast.webp"
+    alt="Documents après que Frontend Engineer a été déplacé vers la Corbeille, avec un message Annuler"
+  />
+</Frame>
+
+Pendant qu'un CV est dans la Corbeille, son lien public cesse de fonctionner. Le restaurer ramène le CV tel qu'il était.
+
+<Note>Les documents verrouillés ne peuvent pas être déplacés vers la Corbeille. Choisissez d'abord **Déverrouiller la modification** dans le menu du document.</Note>
+
+## Ouvrir la Corbeille
+
+**Corbeille** apparaît toujours en bas de la barre latérale. Sélectionnez-la pour ouvrir la page Corbeille. Son nombre couvre les documents et les candidatures ; il n'y a pas de nombre lorsqu'elle est vide. Sur un téléphone, la barre latérale devient une barre d'onglets, donc une ligne **Corbeille** avec le nombre apparaît plutôt à la fin de Documents, comme dans les applications Android et iPhone.
+
+<Frame caption="La Corbeille reste dans la barre latérale">
+  <img
+    src="/images/guides/using-the-trash/trash-in-sidebar.webp"
+    alt="Barre latérale calme avec Recherche, Aujourd'hui, Documents, Candidatures, Carrière, Corbeille, Raccourcis et paramètres du compte"
+  />
+</Frame>
+
+Vous pouvez aussi ouvrir la [barre de commandes](/fr/guides/using-the-command-bar) avec <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> sous Windows et Linux) et choisir **Corbeille**, ou aller à `https://agent4jobs.vercel.app/dashboard/trash`. Les auto-hébergeurs utilisent leur propre adresse.
+
+La page Corbeille a les filtres **Tout**, **Documents** et **Candidatures**. Chaque ligne montre son type, quand elle a été déplacée vers la Corbeille et combien de jours il reste. Elle charge jusqu'à 100 documents à la fois ; utilisez **Précédent** et **Suivant** sous les lignes pour en parcourir plus. Le nombre de la barre latérale couvre les deux types d'éléments dans la Corbeille. Lorsqu'elle est vide, elle dit **La Corbeille est vide**.
+
+Les lignes précédentes restent visibles pendant qu'une autre page se charge, mais la sélection et les actions attendent jusqu'à ce que la page demandée arrive. Si le chargement échoue, choisissez **Réessayer** ; les lignes précédentes restent visibles et indisponibles pour les modifications.
+
+<Frame caption="La dernière page de la Corbeille après la restauration d'un document">
+  <img
+    src="/images/guides/using-the-trash/trash-pagination.png"
+    alt="La Corbeille liste quatre lettres archivées sur sa dernière page, avec cases de sélection, options de ligne, Vider la corbeille et pagination montrant 201–204 sur 204"
+  />
+</Frame>
+
+Sélectionnez la case d'une ligne pour agir sur un document, ou sélectionnez-en plusieurs. **Tout sélectionner** choisit les lignes actuellement chargées sur la page. La barre en bas propose **Restaurer** et **Supprimer définitivement…** pour cette sélection. **Vider la Corbeille…** dans l'en-tête de la page est distinct : il supprime tout dans la Corbeille, pas seulement les lignes que vous avez sélectionnées.
+
+<Frame caption="Agissez sur les éléments sélectionnés dans la Corbeille">
+  <img
+    src="/images/guides/using-the-trash/trash-page-selection.webp"
+    alt="Corbeille partagée avec Ancien brouillon sélectionné et les actions Tout sélectionner, Restaurer et Supprimer définitivement"
+  />
+</Frame>
+
+## Restaurer un document
+
+<Steps>
+  <Step title="Sélectionner les documents">
+    Cochez la case à côté de chaque document que vous voulez récupérer, ou sélectionnez **Tout sélectionner** pour les lignes chargées.
+  </Step>
+  <Step title="Choisir Restaurer">
+    Sélectionnez **Restaurer**. Restaurer ne demande aucune confirmation. Les documents reviennent à Documents avec leur contenu, leurs étiquettes
+    et leurs liens intacts.
+  </Step>
+</Steps>
+
+Vous pouvez toujours restaurer un document depuis son menu de ligne. Sur la page Corbeille, sélectionnez **⋯** à la fin de la ligne du document, puis choisissez **Restaurer**.
+
+<Frame caption="Restaurez ou supprimez un élément depuis son menu de ligne">
+  <img
+    src="/images/guides/using-the-trash/trash-page-row-menu.webp"
+    alt="Corbeille partagée avec des documents et une candidature, et le menu de ligne Ancien brouillon ouvert"
+  />
+</Frame>
+
+## Restaurer une candidature {#restore-an-application}
+
+Choisissez **Déplacer vers la Corbeille** depuis le menu d'une candidature, ou depuis ses contrôles de sélection en masse. Le déplacement se produit immédiatement, sans confirmation, et un message propose **Annuler**. Cela enregistre le déplacement sur le serveur ; recharger ne perd pas l'option de récupération.
+
+Ouvrez **Corbeille** dans la barre latérale web et choisissez **Candidatures**, ou ouvrez **Corbeille** sur l'écran Candidatures natif. La vue Candidatures charge 100 lignes à la fois, avec **Précédent** et **Suivant** pour plus.
+
+Sélectionnez **Restaurer** à côté de la candidature. Son identité, sa chronologie, ses liens de documents, ses instantanés envoyés, son espace de travail, ses Connaissances spécifiques à la candidature, son historique de coach et ses octets joints restent intacts. Le déplacement lui-même ne modifie aucun document lié. Des modifications explicites ultérieures ou la suppression définitive d'un document lié peuvent toujours modifier cette relation.
+
+Les candidatures restent dans la Corbeille 30 jours, puis sont supprimées définitivement. Les candidatures déjà dans la Corbeille avant que cette règle de conservation prenne effet obtiennent 30 jours à partir de cette date ; leur temps restant affiché peut être plus long pendant la transition. **Supprimer définitivement…** demande une confirmation et retire la candidature et ses enregistrements dépendants. Il conserve les CV liés, les lettres de motivation et leurs versions. **Vider la Corbeille…** supprime à la fois les documents et les candidatures, même avec un type filtré.
+
+La restauration et la suppression définitive vérifient la génération exacte de Corbeille listée. Si une autre session restaure ou remet à la corbeille la candidature, une action plus ancienne échoue au lieu de supprimer ou restaurer l'état plus récent. Actualisez la liste et relisez la ligne actuelle avant de réessayer. Si l'offre a été suivie à nouveau pendant que cette candidature était dans la Corbeille, résolvez ce doublon avant de la restaurer.
+
+Les planifications et notifications de candidature sont masquées pendant qu'elle est dans la Corbeille ; le travail en file d'attente est annulé et les exécutions de coach existantes reçoivent une annulation. Restaurer ne rejoue pas le travail annulé. Relisez les planifications à venir et réactivez les rappels d'appareil là où nécessaire.
+
+<Frame caption="Restaurez une candidature depuis la Corbeille partagée">
+  <img
+    src="/images/guides/using-the-trash/application-trash.png"
+    alt="Corbeille filtrée aux Candidatures, avec l'emploi fictif Brightwell et Restaurer"
+  />
+</Frame>
+
+## Supprimer un document pour de bon
+
+Les documents sont supprimés définitivement 30 jours après que vous les avez déplacés vers la Corbeille. Pour les supprimer plus tôt :
+
+<Steps>
+  <Step title="Sélectionner quoi supprimer">
+    Cochez la case à côté de chaque document, ou utilisez **Tout sélectionner** pour les lignes chargées. Pour supprimer plutôt tout dans la Corbeille, choisissez **Vider la Corbeille…** dans l'en-tête de la page.
+  </Step>
+  <Step title="Confirmer">
+    Sélectionnez **Supprimer définitivement…** ou **Vider la Corbeille…**, puis sélectionnez le bouton simple **Supprimer définitivement** ou **Vider la Corbeille** pour confirmer. Choisissez **Garder dans la Corbeille** pour changer d'avis.
+
+    <Frame caption="La suppression définitive demande avec un bouton simple">
+      <img src="/images/guides/using-the-trash/delete-now-confirmation.webp" alt="Boîte de dialogue Supprimer Ancien brouillon définitivement avec les boutons Garder dans la Corbeille et Supprimer définitivement" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+<Note>
+  La confirmation nomme les lignes sélectionnées pour une sélection, et dit **Vider la Corbeille ?** avec le nombre total pour **Vider la
+  corbeille…**. La distinction compte lorsque seules certaines lignes sont chargées : Vider la corbeille couvre toujours l'ensemble de la Corbeille.
+</Note>
+
+<Frame caption="Vider la Corbeille couvre les documents et les candidatures">
+  <img
+    src="/images/guides/using-the-trash/empty-trash-confirmation.webp"
+    alt="Confirmation Vider la Corbeille nommant trois documents et une candidature, avec les boutons Garder dans la Corbeille et Vider la Corbeille"
+  />
+</Frame>
+
+<Warning>
+  Un document supprimé ne peut pas être restauré, pas plus que son historique de versions. Si vous pourriez en avoir à nouveau besoin, téléchargez d'abord une copie JSON
+  (voir [Télécharger votre CV](/fr/guides/exporting-your-resume)).
+</Warning>
+
+## Guides associés
+
+- [Gérer vos documents](/fr/guides/managing-documents) : renommez, dupliquez et verrouillez des documents.
+- [Exporter vos données](/fr/guides/exporting-your-data) : gardez une copie de tout dans votre compte.

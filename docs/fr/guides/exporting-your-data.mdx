@@ -1,0 +1,80 @@
+---
+title: "Exporter vos données"
+description: "Téléchargez les enregistrements de votre compte, l'historique de vos documents et les fichiers téléversés référencés dans une seule archive zip, avec un manifeste répertoriant les fichiers omis."
+---
+
+**Tout exporter** télécharge vos documents, vos candidatures et vos données Carrière dans un seul zip, y compris l'historique des versions et les fichiers téléversés référencés. Vérifiez le manifeste des fichiers pour les omissions. Utilisez l'archive comme sauvegarde, pour garder une trace avant de [supprimer votre compte](/fr/guides/deleting-your-account), ou pour emporter vos données ailleurs.
+
+## Télécharger l'archive
+
+<Steps>
+  <Step title="Ouvrez Vos données">
+    Sélectionnez votre nom en bas de la barre latérale, puis **Paramètres**. Sur la page **Compte**, faites défiler jusqu'à **Vos données**.
+  </Step>
+
+  <Step title="Sélectionnez Exporter">
+    À côté de **Tout exporter**, sélectionnez **Exporter**. Votre navigateur télécharge un fichier nommé `reactive-resume-` suivi de la date du jour, par exemple `reactive-resume-2026-09-30.zip`.
+    Pendant que l'archive se prépare, **Annuler** arrête l'export.
+  </Step>
+</Steps>
+
+<Frame caption="Réglages du compte et vos données">
+  <img
+    src="/images/guides/exporting-your-data/your-data-section.webp"
+    alt="Paramètres du compte pour Alex Morgan fictif"
+  />
+</Frame>
+
+## Ce que contient le zip
+
+| Fichier                       | Contenu                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account.json`             | Votre nom, e-mail, nom d'utilisateur, adresse de photo, fuseau horaire, langue d'interface, si votre e-mail est vérifié, et quand le compte a été créé et mis à jour.    |
+| `application-profile.json` | Votre profil de candidature privé enregistré, vos réponses inconnues explicites, vos références, sa date de dernière mise à jour et sa révision, quand un profil existe.                      |
+| `applications.json`        | Chaque candidature avec son statut, les détails de l'emploi, les notes, les contacts, les relances et l'activité.                                                             |
+| `application-stages.json`  | Vos étapes de candidature : noms, couleurs, ordre, ce que chacune compte comme, et les étapes retirées que l'historique antérieur nomme encore.                                  |
+| `resumes/`                 | Un fichier JSON par CV, y compris ceux dans la corbeille. Chacun contient le nom du CV, son adresse publique, ses étiquettes, ses réglages de partage et le contenu complet du CV. |
+| `document-versions.json`   | Les historiques enregistrés des CV et des lettres, y compris les versions nommées des dossiers pour formulaires d'employeur. Ce sont des enregistrements, pas des imports automatiques d'historique.                       |
+| `versions/resumes/`        | Un enregistrement d'historique JSON par version de CV enregistrée, groupé par identifiant de document. L'instantané reste dans sa forme d'origine.                                        |
+| `versions/letters/`        | Un enregistrement d'historique JSON par version de lettre enregistrée, groupé par identifiant de document.                                                                                 |
+| `letters/`                 | Un fichier JSON par lettre de motivation.                                                                                                                           |
+| `career.json`              | Vos données Carrière : préférences, faits, récits, réponses, résultats enregistrés, plannings, notifications, rôles et conversations avec le coach (détails ci-dessous).           |
+| `ai-content-reports.json`  | Les réponses IA que vous avez signalées.                                                                                                                                  |
+| `feedback.json`            | Vos liens de retour, instantanés de documents, commentaires et événements.                                                                                             |
+| `uploads/`                 | Les octets stockés des photos et pièces jointes référencés par les enregistrements exportés, y compris l'historique des documents et les pièces jointes de conversations actives, dans les limites ci-dessous.  |
+| `upload-manifest.json`     | Les chemins de stockage inclus et leurs nombres d'octets, les limites d'export, et le chemin et la raison de chaque fichier ignoré.                                                     |
+
+Dans `applications.json`, `appliedAt` est rempli même pour un emploi que vous avez seulement enregistré : il commence comme la date à laquelle vous l'avez enregistré. `status` est l'étape actuelle. `submittedAt` est le premier moment de soumission enregistré, ou `null` quand aucune soumission n'est enregistrée. Il reste défini si vous remettez plus tard l'emploi à Enregistrée ou le fermez. Cela enregistre ce que vous avez suivi dans Agent4Jobs Resume ; cela ne confirme pas la livraison à un employeur. Les exports de serveurs plus anciens peuvent omettre `submittedAt` ; un champ manquant ne prouve pas que vous n'avez jamais postulé.
+
+`career.json` contient vos préférences, vos faits et leur historique de source/correction, vos récits, vos réponses réutilisables relues avec portée, source et références de révision de preuve, les réponses d'espace de travail et l'état des listes de contrôle, les résultats enregistrés, les plannings, les notifications, les rôles découverts, les transcriptions vocales, et les conversations de carrière avec les métadonnées des pièces jointes. Les fichiers de pièces jointes actives référencés sont enregistrés séparément sous `uploads/`. Les enregistrements vocaux bruts ne sont ni conservés ni exportés.
+
+Il inclut aussi `aiRequests` (tentatives de requêtes enregistrées, action, libellé de connexion, type de fournisseur, modèle demandé et horodatage) et `writingReviews` (relectures de formulation enregistrées et leurs références de source). Les CV et lettres enregistrés et leur historique incluent des références d'opération privées qui se lient à ces enregistrements, comme les requêtes IA derrière un import PDF ou Word relu ; le JSON portable des CV et des lettres les omet. Les enregistrements d'utilisation ne contiennent aucun prompt, identifiant, URL de point de terminaison de fournisseur, nombre de jetons ni estimation de coût. Supprimer une connexion enregistrée conserve ces enregistrements historiques ; supprimer le compte les retire.
+
+Chaque fichier de CV et de lettre est nommé d'après le document plus un identifiant unique, afin que deux documents du même nom ne s'écrasent pas l'un l'autre.
+
+L'archive n'inclut pas votre mot de passe, vos passkeys, vos codes de vérification en deux étapes, vos clés API ni vos clés de fournisseur IA. Le JSON des documents garde ses adresses d'image d'origine ; `upload-manifest.json` associe les fichiers stockés inclus à leurs chemins dans l'archive. Les adresses d'image externes restent des références : l'export ne télécharge jamais de fichiers depuis un autre site web. Les fichiers non référencés et les pièces jointes de conversations supprimées sont exclus, y compris les octets laissés par un nettoyage échoué.
+
+## Vérifiez la couverture des fichiers avant de supprimer un compte
+
+L'export lit au plus **500 fichiers stockés référencés**, y compris les tentatives échouées. Chaque fichier peut faire jusqu'à **8 Mio**, avec **16 Mio d'octets téléversés** au total. L'archive complète peut contenir jusqu'à **64 Mio avant compression** et **50 000 entrées**, y compris les enregistrements de documents et d'historique. Ces limites gardent la préparation bornée sur les serveurs web, natifs et auto-hébergés.
+
+Les fichiers manquants, illisibles, trop grands, hors de votre compte, provenant d'une adresse de stockage externe, ou au-delà du budget de lecture ou d'octets apparaissent dans `upload-manifest.json` avec une raison. Les références de fichiers de conversations obsolètes sont marquées `not-live-attachment` et jamais lues. Si des fichiers ont été ignorés, l'application affiche aussi un avertissement après le téléchargement ou le partage. Une archive qui dépasse sa limite globale de taille ou d'entrées échoue visiblement plutôt que de télécharger un ensemble partiel d'enregistrements. Les exports de documents individuels ne contiennent que ce CV ou cette lettre ; ils omettent les candidatures, les données Carrière, les retours et les signalements de contenu IA. Gardez des copies de tous les enregistrements dont vous avez besoin avant de supprimer votre compte. Si l'archive complète échoue, ne traitez pas les exports individuels comme une sauvegarde complète du compte.
+
+Ouvrez le manifeste avant de supprimer votre compte. Gardez séparément tout fichier ignoré. Les octets des fichiers inclus et les enregistrements de versions restent lisibles après la suppression du compte ; les adresses distantes peuvent cesser de fonctionner. Restaurer un document individuel ne retéléverse pas automatiquement les photos ou pièces jointes archivées : sélectionnez ces fichiers manuellement là où il le faut.
+
+Un serveur plus ancien peut toujours exporter l'archive JSON d'origine. Si l'application avertit que le serveur n'exporte que les références des fichiers, mettez le serveur à jour avant de compter sur l'archive pour garder les fichiers téléversés.
+
+<Tip>
+  Pour restaurer un CV ou une lettre, extrayez l'archive et importez son fichier JSON individuel depuis `resumes/` ou `letters/`.
+  Le contenu et le design du CV sont restaurés comme nouveau document ; les paramètres du compte, les réglages de partage du document et les liens de candidature
+  ne sont pas restaurés. Le zip entier est une sauvegarde du compte, pas un fichier d'import en masse. Vous pouvez aussi télécharger un CV
+  en **JSON** depuis la flèche à côté de **Télécharger le PDF**. Voir [Importer des CV](/fr/guides/importing-resumes).
+</Tip>
+
+Sur mobile natif, **Tout exporter** partage le même zip, avec les mêmes fichiers : vous pouvez donc l'extraire et importer des CV et lettres individuels de la même façon. **Exporter le profil enregistré** sous **Profil → Gérer le profil** ne partage que cet enregistrement. Les exports de profil privé ne s'importent pas dans un CV. Ces fichiers contiennent des informations personnelles ; choisissez leur destination délibérément. Les fichiers d'export mobile temporaires sont retirés au prochain export, à la suppression du profil, au démarrage de l'application, à la déconnexion ou à l'expiration de la session. Se connecter à un autre compte les efface aussi. Les copies enregistrées par un destinataire de partage restent en dehors de l'application. L'export de compte MCP ne garde que les références des fichiers et exclut le profil de candidature privé et les octets téléversés. Utilisez Paramètres → Compte → Tout exporter pour l'archive complète, ou Paramètres → Profil de candidature sur le web pour le profil privé.
+
+## Guides associés
+
+- [Télécharger votre CV](/fr/guides/exporting-your-resume) : PDF, Word, OpenDocument, Markdown et JSON pour un seul CV.
+- [Importer des CV](/fr/guides/importing-resumes) : apportez un fichier de CV dans Agent4Jobs Resume.
+- [Supprimer votre compte](/fr/guides/deleting-your-account) : retirez votre compte et tout ce qu'il contient.

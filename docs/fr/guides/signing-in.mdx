@@ -1,0 +1,148 @@
+---
+title: "Se connecter"
+description: "Connectez-vous à Agent4Jobs Resume avec votre e-mail ou nom d'utilisateur, une passkey ou un compte social, réinitialisez un mot de passe oublié et saisissez les codes en deux étapes."
+---
+
+Ce guide couvre chaque façon d'accéder à votre compte, y compris quoi faire lorsque vous avez oublié votre mot de passe ou perdu votre application d'authentification.
+
+## Se connecter avec votre mot de passe
+
+<Steps>
+  <Step title="Ouvrir la page de connexion">
+    Allez à [agent4jobs.vercel.app](https://agent4jobs.vercel.app) et sélectionnez **Se connecter** à côté de **Construisez votre CV** dans l'en-tête. La section de clôture près du bas de la page d'accueil a aussi un lien **Se connecter**. L'un ou l'autre ouvre directement **Connectez-vous à votre compte**.
+  </Step>
+
+<Step title="Saisir votre e-mail ou nom d'utilisateur">Tapez l'un ou l'autre dans le champ **E-mail ou nom d'utilisateur**.</Step>
+
+  <Step title="Saisir votre mot de passe et sélectionner Se connecter">
+    Sélectionnez l'icône œil à côté du champ pour vérifier ce que vous avez tapé.
+  </Step>
+</Steps>
+
+Si vous êtes déjà connecté, les boutons principaux de la page d'accueil indiquent **Aller au tableau de bord** et reviennent à votre espace de travail.
+
+<Frame caption="Connexion directe depuis la page d'accueil">
+  <img
+    src="/images/guides/signing-in/homepage-sign-in.png"
+    alt="En-tête de page d'accueil de téléphone avec Se connecter à côté de Construisez votre CV"
+  />
+</Frame>
+
+Si vous avez activé la vérification en deux étapes, Agent4Jobs Resume demande ensuite un code. Voir [Saisir un code en deux étapes](#enter-a-two-step-code) ci-dessous.
+
+Si l'e-mail, le nom d'utilisateur ou le mot de passe ne correspond pas, vérifiez ce que vous avez tapé ou sélectionnez **Mot de passe oublié ?**. Le lien de récupération
+est accessible au clavier et conserve la page que vous essayiez d'ouvrir.
+
+<Frame caption="Connectez-vous à votre compte">
+  <img
+    src="/images/guides/signing-in/sign-in-page.webp"
+    alt="Page de connexion calme avec e-mail, mot de passe et accès invité"
+  />
+</Frame>
+
+## Se connecter avec une passkey
+
+Si vous avez [ajouté une passkey](/fr/guides/setting-up-passkeys), sélectionnez **Clé d'accès** sous **ou continuer avec** et confirmez avec votre empreinte digitale, votre visage, le code PIN de votre appareil ou une clé de sécurité. De nombreux navigateurs proposent aussi votre passkey comme suggestion lorsque vous cliquez sur le champ **E-mail ou nom d'utilisateur**.
+
+Se connecter avec une passkey saute le mot de passe et le code en deux étapes.
+
+## Se connecter avec Google, GitHub ou LinkedIn
+
+Sélectionnez le bouton du fournisseur et approuvez la demande sur son site. Les boutons n'apparaissent que lorsque le site les a configurés. Les copies auto-hébergées peuvent plutôt afficher un seul bouton nommé d'après le service de connexion de votre organisation.
+
+Un bouton social vous connecte au compte qui est [lié à ce fournisseur](/fr/guides/linking-social-accounts). Si aucun compte n'utilise encore cet e-mail, un nouveau est créé, sauf si le site a désactivé les nouvelles inscriptions. Un compte existant avec le même e-mail n'est lié automatiquement que lorsque le fournisseur confirme que l'adresse e-mail est vérifiée ; sinon, connectez-vous et liez le fournisseur depuis Paramètres.
+
+## Réinitialiser un mot de passe oublié
+
+<Steps>
+  <Step title="Sélectionner Mot de passe oublié ?">
+    Le lien se trouve à côté du libellé **Mot de passe** sur la page de connexion.
+  </Step>
+
+<Step title="Saisir votre e-mail et envoyer le lien">
+  Tapez l'adresse e-mail de votre compte et sélectionnez **Envoyer le lien de réinitialisation**. Un écran **Consultez vos e-mails** confirme qu'un
+  lien de réinitialisation est en route si un compte utilise cette adresse. Sélectionnez **Envoyer à nouveau** s'il n'arrive pas, ou **Retour à la connexion** pour revenir.
+</Step>
+
+  <Step title="Ouvrir le lien dans l'e-mail">
+    La page **Réinitialisez votre mot de passe** dit ce qu'une réinitialisation retire. Saisissez un **Nouveau mot de passe** d'au moins 8 caractères et sélectionnez **Réinitialiser le mot de passe**. Vous êtes aussi déconnecté sur ce navigateur et revenez à la page de connexion, où vous pouvez utiliser le nouveau mot de passe.
+  </Step>
+</Steps>
+
+<Frame caption="Demander une réinitialisation de mot de passe">
+  <img src="/images/guides/signing-in/forgot-password.webp" alt="Page de demande de réinitialisation de mot de passe avec un champ e-mail" />
+</Frame>
+
+Réinitialiser votre mot de passe vous déconnecte partout et retire vos passkeys, clés API et les applications que vous avez connectées, donc toute personne qui
+est entrée dans votre compte perd l'accès. Créez de nouvelles clés et reconnectez les applications ensuite. Si vous n'aviez jamais confirmé votre adresse e-mail,
+la réinitialisation retire aussi la connexion en deux étapes et les comptes sociaux liés qui ont été ajoutés avant elle.
+
+Un lien expiré ou déjà utilisé reste sur la page de réinitialisation avec une explication. Sélectionnez **Envoyer un nouveau lien** pour demander
+un autre e-mail. Si une connexion en deux étapes expire, vous êtes renvoyé à la connexion avec une explication ; saisissez à nouveau votre mot de passe.
+
+<Frame caption="Demandez un autre lien lorsqu'un lien de réinitialisation a expiré">
+  <img
+    src="/images/guides/signing-in/expired-reset.png"
+    alt="Page de réinitialisation expliquant que le lien a expiré ou a déjà été utilisé, avec Envoyer un nouveau lien"
+  />
+</Frame>
+
+<Note>
+  La réinitialisation de mot de passe nécessite la livraison d'e-mail. Sur une copie auto-hébergée sans e-mail configuré, **Mot de passe oublié ?** indique que la réinitialisation n'est pas
+  disponible là ; demandez de l'aide à la personne qui la gère.
+</Note>
+
+## Saisir un code en deux étapes {#enter-a-two-step-code}
+
+Après votre mot de passe, la page **Vérification en deux étapes** demande le code à 6 chiffres de votre application d'authentification. Tapez-le. La page se soumet dès que le sixième chiffre est saisi, ou vous pouvez sélectionner **Vérifier**.
+
+La première case a le focus, donc vous pouvez commencer à taper immédiatement. Un code incorrect est effacé, prêt pour la prochaine tentative.
+
+**Faire confiance à cet appareil pendant 30 jours** saute le code sur ce navigateur pendant 30 jours. Changer votre mot de passe ou vous déconnecter d'autres appareils ne le termine pas tôt ; désactiver la vérification en deux étapes le termine sur le navigateur que vous utilisez.
+
+<Frame caption="Saisissez le code d'authentificateur actuel">
+  <img
+    src="/images/guides/signing-in/two-factor-code.webp"
+    alt="Vérification en deux étapes à la largeur d'un téléphone avec la première des six cases de code vides en focus, Faire confiance à cet appareil pendant 30 jours et Vous avez perdu l'accès à votre authentificateur"
+  />
+</Frame>
+
+### Utiliser plutôt un code de secours
+
+Si vous n'avez pas votre application d'authentification, sélectionnez **Vous avez perdu l'accès à votre authentificateur ?**, saisissez l'un des codes de secours que vous avez enregistrés lorsque vous avez activé la vérification en deux étapes, et sélectionnez **Vérifier**.
+
+Le champ de code de secours a le focus lorsque la page s'ouvre, donc vous pouvez taper immédiatement.
+
+Chaque code de secours fonctionne une fois. Vous pouvez le coller tel qu'affiché, y compris le trait d'union, ou taper les deux groupes ensemble (`K7QXM-4PZR2` ou `K7QXM4PZR2`). Les codes créés depuis novembre 2026 utilisent des majuscules sans caractères semblables, et vous pouvez les taper en minuscules. Les anciens codes mélangent majuscules et minuscules : tapez ceux-là exactement comme enregistrés.
+
+Si vous avez aussi perdu vos codes de secours, sélectionnez **Pas de codes de secours non plus ?** Si vous n'avez jamais vérifié votre adresse e-mail, une réinitialisation de mot de passe désactive la vérification en deux étapes. Sinon, une réinitialisation la conserve activée, donc demandez à la personne qui gère le serveur de la désactiver pour votre compte, puis connectez-vous et configurez-la à nouveau.
+
+<Frame caption="Utilisez un code de secours si votre authentificateur est indisponible">
+  <img
+    src="/images/guides/signing-in/backup-code.webp"
+    alt="Connexion par code de secours à la largeur d'un téléphone avec le champ de code vide en focus et Faire confiance à cet appareil pendant 30 jours"
+  />
+</Frame>
+
+## Lorsque votre session se termine
+
+Si votre session se termine pendant que vous travaillez, un avis propose **Se reconnecter** dans un autre onglet. Gardez l'onglet d'origine ouvert :
+vos formulaires et modifications de CV non enregistrées y restent. Connectez-vous au même compte, revenez à l'onglet d'origine et réessayez l'
+enregistrement. La ligne d'enregistrement du CV indique **Non enregistré · Connectez-vous pour enregistrer** jusqu'à ce que la connexion soit restaurée. Se connecter à un compte différent efface le travail ouvert du compte précédent afin qu'il ne puisse pas être enregistré sous le mauvais compte.
+
+<Frame caption="Reconnectez-vous tout en gardant votre onglet de travail d'origine ouvert">
+  <img
+    src="/images/guides/signing-in/session-ended.png"
+    alt="Page Documents fictive avec un avis Votre session s'est terminée et une action Se reconnecter"
+  />
+</Frame>
+
+## Se déconnecter
+
+Sélectionnez votre nom en bas de la barre latérale, puis **Se déconnecter**. Vous pouvez aussi trouver **Se déconnecter** en bas de **Paramètres → Compte**. Dans les deux cas, Agent4Jobs Resume vous déconnecte et ouvre la page d'accueil.
+
+## Guides associés
+
+- [Créer un compte](/fr/guides/creating-an-account) : inscrivez-vous si vous n'avez pas encore de compte.
+- [Configurer la vérification en deux étapes](/fr/guides/setting-up-two-factor-authentication) : activez ou désactivez les codes et obtenez des codes de secours.
+- [Configurer les passkeys](/fr/guides/setting-up-passkeys) : connectez-vous sans mot de passe.

@@ -1,0 +1,99 @@
+---
+title: "Grandes requêtes RPC"
+description: "Référence du protocole de corps mis en attente qui permet aux requêtes RPC dépassant la limite de requête de 4,5 Mo de Vercel d'atteindre une installation Agent4Jobs Resume."
+---
+
+Vercel limite le corps de requête d'une Function à 4,5 Mo. Sur une installation Agent4Jobs Resume hébergée sur Vercel, les requêtes RPC plus grandes, comme les gros envois de fichiers ou les pièces jointes de l'assistant, sont d'abord envoyées vers un stockage Blob privé. Le serveur restaure ensuite la requête d'origine et l'exécute avec l'authentification, la validation et les limites habituelles.
+
+L'application web le fait pour vous : elle met en attente tout corps de requête RPC de 3 Mio ou plus, et envoie directement les corps plus petits. Vous n'avez besoin de cette page que si vous écrivez votre propre client pour `/api/rpc` contre une installation Vercel.
+
+## Portée
+
+| Élément                | Valeur                                                                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S'applique à           | `POST /api/rpc/...` uniquement                                                                                                                                                                                                                         |
+| Ne s'applique pas à    | L'API REST (`/api/openapi`) et MCP (`/mcp`). Leurs corps restent soumis à la limite de 4,5 Mo sur Vercel.                                                                                                                                             |
+| Disponible sur         | Les installations fonctionnant sur Vercel avec un stockage Blob (`STORAGE_BACKEND=blob`, la valeur par défaut là-bas). Partout ailleurs, l'étape de préparation renvoie `404` et vous envoyez la requête directement. La mise en attente nécessite aussi Redis ; sans lui, l'étape de préparation renvoie `503`. |
+| Taille maximale en attente | 160 Mio d'octets de requête sérialisés, y compris le base64 et le cadrage RPC                                                                                                                                                                      |
+| Durées de vie          | URL d'envoi : 5 minutes. Référence de mise en attente : 10 minutes.                                                                                                                                                                                    |
+| Nombre d'utilisations  | Une. La référence est consommée dès qu'une requête de finalisation passe les contrôles d'utilisateur et de chemin, que l'appel RPC réussisse ensuite ou échoue.                                                                                        |
+| Limite de débit        | 30 requêtes de préparation par utilisateur et par minute                                                                                                                                                                                               |
+
+## Protocole
+
+### 1. Préparer
+
+Indiquez au serveur ce que vous êtes sur le point d'envoyer.
+
+```http
+POST /api/storage/stage
+Content-Type: application/json
+x-api-key: <redacted>
+
+{ "path": "/api/rpc/storage/uploadFile", "contentType": "multipart/form-data; boundary=...", "size": 10485861 }
+```
+
+| Champ         | Type    | Description                                                                        |
+| ------------- | ------- | ---------------------------------------------------------------------------------- |
+| `path`        | string  | Chemin et chaîne de requête de la requête RPC d'origine. Doit commencer par `/api/rpc`. |
+| `contentType` | string  | L'en-tête `Content-Type` de la requête d'origine, y compris toute limite multipart. |
+| `size`        | integer | Longueur exacte en octets du corps d'origine sérialisé. Au plus 167 772 160 (160 Mio). |
+
+Authentifiez-vous avec un en-tête `x-api-key`, un jeton bearer OAuth ou un cookie de session. Si la requête porte un en-tête `Origin`, il doit correspondre à l'origine propre de l'installation.
+
+Réponse `200` :
+
+```json
+{ "id": "3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44", "url": "https://..." }
+```
+
+Si vous recevez `404`, l'installation ne met pas les corps en attente (par exemple, elle fonctionne sous Docker). Envoyez la requête d'origine inchangée, et sautez aussi la mise en attente pour les requêtes suivantes.
+
+### 2. Envoyer
+
+Envoyez les octets exacts du corps vers l'URL de l'étape 1.
+
+```http
+PUT <url from step 1>
+Content-Type: application/octet-stream
+
+<exact serialized body bytes>
+```
+
+N'envoyez pas vos identifiants Agent4Jobs Resume à cette URL. Le corps doit faire exactement `size` octets, envoyé en `application/octet-stream`.
+
+### 3. Finaliser
+
+Envoyez la requête d'origine avec un corps vide et la référence de mise en attente dans l'en-tête `x-resume-staged-body` :
+
+```http
+POST /api/rpc/storage/uploadFile
+x-api-key: <redacted>
+x-resume-staged-body: 3f2b9c1e-6a0d-4a57-9d0a-3c1f7b8e2d44
+```
+
+Utilisez le même `path` (y compris la chaîne de requête) et le même utilisateur qu'à l'étape 1. Le serveur remplace le corps par les octets mis en attente, définit `Content-Type` sur le `contentType` stocké, supprime l'objet mis en attente et renvoie la réponse RPC normale.
+
+## Erreurs
+
+| Statut | Étape             | Cause                                                                                                                         |
+| ------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | Préparer          | JSON invalide, un `path` hors de `/api/rpc` ou sur une autre origine, ou `size` au-dessus du maximum.                         |
+| `400`  | Finaliser         | Référence mal formée, une méthode autre que `POST`, mise en attente non disponible sur cette installation, ou l'objet mis en attente est manquant. |
+| `401`  | Préparer, finaliser | Non authentifié, ou l'en-tête `Origin` ne correspond pas.                                                                   |
+| `403`  | Finaliser         | La référence appartient à un autre utilisateur ou à un autre chemin.                                                          |
+| `404`  | Préparer          | La mise en attente n'est pas disponible sur cette installation.                                                               |
+| `409`  | Finaliser         | Une requête parallèle a déjà utilisé la référence.                                                                            |
+| `410`  | Finaliser         | La référence a expiré ou a déjà été utilisée.                                                                                 |
+| `413`  | Finaliser         | Le nombre d'octets envoyés diffère de `size`.                                                                                 |
+| `429`  | Préparer          | Limite de débit dépassée.                                                                                                     |
+| `503`  | Préparer          | Redis n'est pas disponible.                                                                                                   |
+
+Un `404` de préparation fait envoyer le RPC directement par l'application web. Les autres réponses de préparation infructueuses, et les réponses d'envoi d'octets infructueuses, s'arrêtent avant la finalisation et affichent une erreur traduite avec le statut HTTP. Si une requête échoue avant l'arrivée d'une réponse, aucun statut HTTP n'est disponible.
+
+Une référence ne peut pas être réessayée. Si une réponse de finalisation est perdue, vérifiez si la modification a été enregistrée avant de mettre la requête en attente et de l'envoyer à nouveau.
+
+## Pages associées
+
+- [Utiliser l'API](/fr/guides/using-the-api) : l'API REST, que la plupart des intégrations devraient utiliser.
+- [Déployer sur Vercel](/fr/self-hosting/vercel) : exigences d'hébergement, y compris le stockage Blob et Redis.

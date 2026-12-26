@@ -1,0 +1,54 @@
+---
+title: "Accéder à la version précédente"
+description: "Vos CV v5 ont été transférés vers Agent4Jobs Resume v6. Découvrez comment déplacer des CV depuis une copie v5 ou v4 vers v6 en exportant et en important du JSON."
+---
+
+Agent4Jobs Resume v6 a remplacé v5 sur agent4jobs.vercel.app. Cette page explique ce qu'il est advenu de votre travail v5 et comment récupérer des CV depuis une copie plus ancienne d'Agent4Jobs Resume (v5 ou v4) à laquelle vous avez encore accès.
+
+## Votre travail v5 est déjà dans v6
+
+Si vous utilisiez v5 sur agent4jobs.vercel.app, vous n'avez rien à faire. Votre compte, vos CV, vos lettres de motivation et vos candidatures ont été transférés automatiquement vers v6. Connectez-vous sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app) comme avant pour les retrouver dans **Documents** et **Candidatures**.
+
+Quelques éléments ont un aspect différent après le transfert :
+
+- Les lettres de motivation qui étaient des sections à l'intérieur d'un CV sont désormais des lettres distinctes dans **Documents**, liées à ce CV.
+- Les dates ont été converties en mois et années. Toute date qui n'a pas pu être lue exactement s'imprime toujours telle que vous l'aviez écrite.
+
+[Nouveautés de v6](/fr/guides/whats-new-in-v6) explique ces changements et les autres.
+
+## v5 est-elle encore disponible ?
+
+Il n'existe pas de copie hébergée de v5 sur laquelle vous puissiez compter. Si vous avez besoin d'un CV exactement tel qu'il était dans v5, votre meilleure option est un fichier JSON que vous avez téléchargé depuis v5 auparavant, ou une copie v5 que vous ou votre organisation exploitez.
+
+Les personnes qui hébergent elles-mêmes Agent4Jobs Resume peuvent continuer à exécuter v5 en épinglant le tag d'image `v5` (par exemple, `amruthpillai/reactive-resume:v5`) sur une base de données qui n'a pas été mise à niveau. v5 n'est pas conçue pour fonctionner sur une base de données que v6 a déjà mise à niveau, sauvegardez donc d'abord la base de données. Les propriétaires de serveur devraient lire [Migrer depuis v5](/fr/self-hosting/upgrading-to-v6) avant de mettre à jour.
+
+## Déplacer un CV de v5 vers v6
+
+Si vous avez accès à une copie v5, exportez chaque CV depuis celle-ci et importez-le dans v6.
+
+<Steps>
+  <Step title="Exporter le CV depuis v5">
+    Dans v5, ouvrez le CV et téléchargez-le au format **JSON**. Répétez l'opération pour chaque CV que vous souhaitez conserver.
+  </Step>
+  <Step title="Ouvrir Importer dans v6">
+    Connectez-vous sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app) (ou à votre propre adresse) et sélectionnez **Importer** dans Documents.
+  </Step>
+  <Step title="Importer le fichier">
+    Sélectionnez **Choisir un fichier** et choisissez le fichier JSON. Agent4Jobs Resume reconnaît le format et affiche le nombre de sections et d'entrées trouvées. Sélectionnez **Ouvrir dans l'éditeur**.
+  </Step>
+  <Step title="Vérifier ce qui a été importé">
+    L'éditeur vous indique ce qu'il a importé, y compris les dates éventuelles à vérifier. Si le CV contenait une lettre de motivation, elle est enregistrée comme une lettre distincte dans **Documents**.
+  </Step>
+</Steps>
+
+L'importation crée toujours un nouveau CV. Elle ne remplace jamais un CV que vous avez déjà, comparez donc les deux avant de supprimer l'un ou l'autre. Pour en savoir plus sur l'importation, y compris d'autres types de fichiers, consultez [Importer des CV](/fr/guides/importing-resumes).
+
+## CV provenant de v4
+
+La version 4 date de deux versions. Au moment de la rédaction, une copie peut encore être accessible sur [v4.agent4jobs.vercel.app](https://v4.agent4jobs.vercel.app), mais sa disponibilité n'est pas garantie. Si vous pouvez vous y connecter, ouvrez chaque CV, exportez-le au format JSON et importez-le dans v6 comme décrit ci-dessus. v6 reconnaît automatiquement les fichiers v4.
+
+Les propriétaires de serveur qui déplacent une installation v4 auto-hébergée devraient suivre d'abord [Migrer depuis v4](/fr/self-hosting/migration), puis [Migrer depuis v5](/fr/self-hosting/upgrading-to-v6).
+
+## Si quelque chose manque
+
+Si un CV que vous attendez est absent de v6, demandez de l'aide dans les [Discussions GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a). Décrivez ce qui manque et à peu près quand vous l'avez modifié pour la dernière fois. Ne publiez pas de contenu de CV, de mots de passe, de liens de réinitialisation ou d'autres informations privées.

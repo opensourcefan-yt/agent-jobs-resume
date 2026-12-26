@@ -1,0 +1,64 @@
+---
+title: "Voir les informations sur les candidatures"
+description: "Voyez jusqu'où vont vos candidatures, à quelle fréquence et à quelle vitesse les gens répondent, si les CV adaptés font mieux, et exportez une image de votre pipeline de recherche d'emploi."
+---
+
+La vue **Informations** transforme vos candidatures en quelques chiffres et graphiques simples. Utilisez-la pour repérer où les choses bloquent, par exemple beaucoup de candidatures mais peu de réponses, et pour voir si adapter votre CV paie.
+
+Pour l'ouvrir, allez dans **Candidatures** et sélectionnez l'onglet **Informations**. Sans filtres, Informations compte toutes vos candidatures, y compris les fermées. La recherche et **A besoin de vous** réduisent chaque graphique et total de source aux candidatures correspondantes. Désactivez **A besoin de vous** et effacez la recherche pour revenir aux chiffres complets du compte.
+
+<Info>
+  Informations apparaît une fois qu'au moins une candidature a atteint **Postulé**. Jusque-là, vous voyez un court message à la place.
+</Info>
+
+## Lire les graphiques
+
+<Frame caption="Relisez l'historique de vos candidatures dans Informations">
+  <img
+    src="/images/guides/viewing-application-insights/insights-funnel-and-reply-figures.webp"
+    alt="Informations sur les candidatures pour le personnage fictif, avec chiffres de pipeline et de réponses"
+  />
+</Frame>
+
+Vos propres étapes comptent comme l'étape standard à laquelle elles appartiennent (voir [Personnaliser les étapes de candidature](/fr/guides/customizing-application-stages)), donc les renommer ou les réordonner ne modifie pas ces chiffres. L'entonnoir et l'image du pipeline étiquettent chaque étape avec le nom que vous avez donné à son étape par défaut, comme **Appel recruteur** pour une **Présélection** renommée.
+
+- **Jusqu'où vont les candidatures** : Pour chaque étape de **Postulé** à **Offre**, le nombre de candidatures qui l'ont jamais atteinte. Cela utilise l'historique d'étapes de chaque candidature, donc une candidature qui a atteint **Entretien** et a ensuite été fermée compte toujours pour **Postulé**, **Présélection** et **Entretien**.
+- **réponse reçue** : La part des candidatures envoyées qui ont reçu une réponse. Une réponse signifie que la candidature est passée à **Présélection** ou plus tard, ou a été fermée comme **Non sélectionné**.
+- **médiane jusqu'à la première réponse** : Le nombre typique de jours entre l'envoi d'une candidature et cette première réponse. Il nécessite une date d'envoi connue et une réponse distincte et datée dans **Activité**. Une étape ultérieure importée avec une date inconnue compte toujours comme une réponse, mais ne contribue à aucun temps de réponse. Une vraie réponse enregistrée le jour de l'envoi compte comme zéro jour. Modifiez les dates d'Activité lorsque vous savez ce qui s'est passé.
+- **CV adapté contre CV de base** : Compare les candidatures envoyées avec un CV fait pour cet emploi (avec **Adapter un CV** ou **Copier pour un emploi…**) à celles envoyées avec un autre CV. Il ne compte que les candidatures avec un CV lié. Avec moins de 10 d'entre elles, il vous rappelle que les chiffres sont petits.
+
+## L'image du pipeline
+
+**Où sont allées vos candidatures** dessine votre pipeline comme un flux de **Enregistré** à **Offre**. Le nombre au-dessus de chaque barre est le nombre de vos candidatures actuelles, non fermées, qui sont à cette étape ou au-delà, et le pourcentage en dessous est le nombre qui a progressé depuis l'étape précédente. La ligne supérieure montre combien de candidatures sont actives, les candidatures fermées étant comptées séparément. Les barres utilisent les mêmes couleurs d'étape que le tableau et la liste, sur la surface propre de la page, afin que l'image appartienne à l'application dans les thèmes clair et sombre. Les étiquettes d'étape sont les noms que vous avez donnés à vos étapes.
+
+<Frame caption="Relisez l'historique de vos candidatures dans Informations">
+  <img
+    src="/images/guides/viewing-application-insights/insights-pipeline-chart.webp"
+    alt="Informations sur les candidatures pour le personnage fictif, avec chiffres de pipeline et de réponses"
+  />
+</Frame>
+
+Sélectionnez **Exporter PNG** pour télécharger l'image sous le nom `pipeline-flow.png`, une image haute résolution avec une petite marque Agent4Jobs Resume dans le coin. L'exportation résout les couleurs d'étape et la surface à partir du thème que vous utilisez, afin que l'image reste lisible que vous exportiez en clair ou en sombre. Elle est faite pour être partagée, par exemple avec un mentor ou un coach de carrière.
+
+<Note>
+  L'image du pipeline ne compte que les candidatures qui ne sont pas fermées, tandis que **Jusqu'où vont les candidatures** inclut les
+  fermées. C'est pourquoi leurs chiffres peuvent différer.
+</Note>
+
+## Activité hebdomadaire et sources
+
+<Frame caption="Relisez l'historique de vos candidatures dans Informations">
+  <img
+    src="/images/guides/viewing-application-insights/insights-weekly-and-source-charts.webp"
+    alt="Informations sur les candidatures pour le personnage fictif, avec chiffres de pipeline et de réponses"
+  />
+</Frame>
+
+- **Candidatures au fil du temps** : Combien de candidatures vous avez envoyées chaque semaine au cours des 8 dernières semaines, datées par leur première date **Postulé** enregistrée. Les importations sans date d'envoi connue sont laissées en dehors des totaux hebdomadaires. Les candidatures qui ont ensuite fermé comptent toujours ; les emplois qui n'ont jamais atteint **Postulé** ne comptent pas.
+- **D'où viennent les candidatures** : Combien de candidatures ont chaque **Source**, comme LinkedIn ou Recommandation. Remplissez la source sur chaque candidature pour rendre cela utile. Les candidatures sans source ne sont pas affichées.
+
+## Guides associés
+
+- [Gérer une candidature](/fr/guides/managing-an-application) : corrigez les dates d'étape et les sources afin que les chiffres soient justes.
+- [Adapter un CV à un emploi](/fr/guides/tailoring-a-resume-for-a-job) : faites des copies adaptées à comparer à votre CV de base.
+- [Suivre les candidatures](/fr/guides/tracking-job-applications) : les autres vues.

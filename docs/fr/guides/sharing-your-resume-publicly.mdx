@@ -1,0 +1,212 @@
+---
+title: "Partager votre CV comme page web"
+description: "Publiez votre CV comme page web, choisissez son adresse, décidez qui peut le trouver et ce qu'ils voient, et voyez combien de personnes l'ont visité."
+---
+
+Le mode **Partager** publie votre CV comme une page web que toute personne à qui vous envoyez le lien peut ouvrir dans un navigateur, sans compte. La page utilise le modèle et l'Apparence de votre CV, s'adapte à tout écran, et affiche toujours vos derniers changements. Les CV sont privés jusqu'à ce que vous les publiiez.
+
+## Avant de commencer
+
+- Ouvrez le CV dans l'éditeur. Les pages web appartiennent aux CV ; les lettres de motivation n'en ont pas.
+- Vérifiez votre nom d'utilisateur dans **Paramètres** → **Compte**. Il fait partie de chaque adresse publique, par exemple `https://rx.cv/dkowalski/game-developer`. La même adresse fonctionne sur `agent4jobs.vercel.app`. Si vous hébergez Agent4Jobs Resume vous-même, votre propre adresse remplace les deux.
+
+## Publier votre page web
+
+<Steps>
+  <Step title="Ouvrir Partager">
+    Dans la barre de l'éditeur, sélectionnez **Partager**, à côté de Rédaction, Apparence et Vérification (ou appuyez sur <kbd>4</kbd>). Sur un téléphone, sélectionnez **Partager** dans la barre d'onglets en bas.
+
+    La zone de page affiche votre page web telle que les visiteurs la verront. Basculez entre **Ordinateur** et **Téléphone** pour vérifier les deux.
+
+  </Step>
+  <Step title="Sélectionner Publier">
+    Sélectionnez **Publier**. La page est en ligne immédiatement, et **Partager** dans la barre de l'éditeur gagne un point afin que vous puissiez le voir d'un coup d'œil.
+  </Step>
+  <Step title="Copier l'adresse">
+    Sélectionnez **Copier** à côté du champ **Adresse** et collez le lien dans un e-mail, une candidature ou votre profil LinkedIn. Sur un téléphone ou une tablette, vous pouvez aussi sélectionner **Partager via…**.
+  </Step>
+</Steps>
+
+<Frame caption="Gérez le lien public depuis Partager">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/share-published.png"
+    alt="Mode Partager pour Alex Morgan avec adresse publique, chiffres de visiteurs, liens de retour, contrôles de confidentialité et de domaine"
+  />
+</Frame>
+
+Sur le web, **Ouvrir la page web** ouvre le lien dans un nouvel onglet. Sélectionnez **Code QR**, puis **Enregistrer en PNG** ou **Enregistrer en SVG** pour télécharger un code pour une carte imprimée ou une diapositive. SVG reste net à toute taille d'impression.
+
+<Note>
+  Dans les applications Android et iPhone, ouvrez **Partager** et activez **Lien public**. La première fois, vérifiez l'**Adresse** dans
+  **L’adresse de votre page web**, puis sélectionnez **Publier**. Sélectionnez **Copier le lien** pour partager l'adresse.
+</Note>
+
+## Ce que les visiteurs voient
+
+- **Sur un ordinateur**, le CV se trouve sur la page comme une feuille de papier, dans votre modèle.
+- **Sur un téléphone**, la même apparence se rétrécit à l'écran : votre en-tête d'abord, puis la colonne principale, puis l'encart.
+- **Télécharger le PDF** et **Partager** restent en bas de l'écran. Lorsque vous autorisez aussi Word, **Télécharger** ouvre les choix disponibles : **Télécharger le PDF** et **Télécharger en Word**. Chaque choix n'apparaît que lorsque vous autorisez ce format. Les fichiers utilisent votre nom complet, comme `Morgan-Vale-Resume.docx` ; Word a une mise en page simplifiée et modifiable.
+- **Avec un mot de passe**, les visiteurs voient d'abord **Ce CV est protégé par mot de passe**, saisissent le mot de passe que vous avez partagé et sélectionnent **Déverrouiller**. La page reste déverrouillée pendant environ 10 minutes.
+- **Lorsque la page n'est pas publiée**, ou que le CV est dans la Corbeille, les visiteurs voient **Ce CV n'est pas partagé pour le moment.** avec un lien vers l'accueil d'Agent4Jobs Resume. La page ne révèle rien sur vous.
+
+L'espace autour de votre CV, l'écran de mot de passe et l'écran de page indisponible suivent la préférence d'affichage clair ou sombre du visiteur. Le CV lui-même conserve votre apparence choisie sur papier blanc.
+
+<Frame caption="L'écran de mot de passe suit la préférence d'affichage sombre d'un visiteur. Cette capture de téléphone utilise un CV fictif sur une installation de test locale.">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/password-dark.png"
+    alt="Écran de mot de passe sombre avec un champ de mot de passe lisible, un message de mot de passe incorrect et un bouton Déverrouiller en focus clavier"
+  />
+</Frame>
+
+Lorsque quelqu'un colle votre lien dans LinkedIn, Slack ou un chat, l'aperçu affiche votre nom, votre titre et votre photo dans les couleurs de votre CV.
+
+Les visiteurs ne voient jamais vos notes privées, ni aucune section ou entrée que vous avez masquée. Une petite marque Agent4Jobs Resume se trouve sous la page ; vous pouvez la désactiver sous **Page web**.
+
+<Frame caption="La page de CV publique à la largeur d'un téléphone">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/public-phone.png"
+    alt="Page de CV publique fictive Alex Morgan dans un navigateur de téléphone"
+  />
+</Frame>
+
+Pour changer le modèle, les couleurs ou la typographie de la page, utilisez **Apparence** ; la page web réutilise ces réglages. Sous
+**Page web**, **Afficher « Créé avec Agent4Jobs Resume »** ne contrôle que le crédit de pied de page. Les liens d'aperçu vous permettent de relire une
+page non publiée pendant 15 minutes ; gardez-les privés, car toute personne avec ce lien d'aperçu peut l'ouvrir pendant qu'il est valide.
+
+Pour affiner la page web elle-même, ouvrez **Page web** → **Confidentialité et téléchargements** et ajoutez vos propres règles sous **CSS personnalisé**, par exemple `.rr-page { box-shadow: none }`. Agent4Jobs Resume les applique après les styles propres de la page, à chaque taille d'écran, et l'aperçu dans **Partager** les affiche aussi. Le champ accepte jusqu'à 20 000 caractères ; effacez-le pour retirer vos règles. Le CSS personnalisé ne change que la page web : le PDF conserve son aspect. Pour changer aussi le PDF, utilisez les [styles personnalisés](/fr/applying-custom-styles) sous **Apparence**.
+
+La **Langue** sous **Apparence** → **Page** définit aussi la direction de lecture de la page web. L'arabe et l'hébreu reflètent la mise en page du modèle, avec des marqueurs de puce à côté de leur texte. Si vous choisissez un **Côté barre latérale**, la page web conserve ce choix ;
+sur un téléphone, l'encart suit toujours le contenu principal.
+
+## Changer l'adresse {#change-the-address}
+
+La dernière partie de l'adresse est à vous de choisir. Pour un nouveau CV avec une adresse générée automatiquement, elle suit le
+nom du CV jusqu'à votre première publication : un nouveau CV vierge commence à `resume` et prend son titre une fois que vous en tapez un.
+Le renommer dans Documents ou l'éditeur met à jour cette adresse privée sans conserver de redirection ; un numéro est ajouté si l'
+adresse est prise. Une fois que vous publiez, ou choisissez une adresse vous-même, elle reste telle quelle. Les anciennes adresses enregistrées restent aussi inchangées.
+
+<Steps>
+  <Step title="Modifier le champ Adresse">
+    Sur le web, le champ **Adresse** apparaît après la publication. Dans l'application mobile, vous pouvez ouvrir **Partager → Réglages de la page web** et modifier **Adresse** avant de publier. Utilisez jusqu'à 64 lettres latines a–z, chiffres et tirets simples. Ne
+    commencez ni ne terminez par un tiret.
+  </Step>
+  <Step title="Attendre la vérification">
+    Sur le web, les espaces se transforment en tirets pendant que vous tapez. Agent4Jobs Resume vérifie l'adresse et l'enregistre une fois qu'elle est libre. Dans
+    l'application mobile, quittez le champ pour enregistrer la nouvelle adresse.
+  </Step>
+</Steps>
+
+Si un autre de vos CV utilise déjà cette adresse, le message le nomme et en suggère une libre. Après un changement, l'ancienne adresse mène toujours à votre CV pendant 30 jours. Changer votre nom d'utilisateur change chaque adresse publique et votre lien court à la fois. Les anciens liens envoient les visiteurs à la nouvelle adresse pendant 30 jours, puis cessent de fonctionner.
+
+## Décider qui peut le trouver et ce qu'ils voient
+
+Tout sous **Confidentialité** s'applique à la page web, à ses téléchargements publics, aux aperçus de lien et aux résultats de recherche.
+
+| Réglage                           | Ce qu'il fait                                                                                                                                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Exiger un mot de passe**        | Les visiteurs saisissent un mot de passe que vous partagez séparément avant de voir quoi que ce soit.                                                                                                       |
+| **Masquer les coordonnées**       | Laisse de côté votre e-mail, téléphone, lieu et autres détails d'en-tête, et les numéros de téléphone des références.                                                                                       |
+| **Afficher dans les moteurs de recherche** | Désactivé par défaut. Activez-le pour laisser les moteurs de recherche comme Google répertorier votre page. Il peut falloir des semaines pour apparaître, et des semaines pour disparaître après l'avoir désactivé. Non disponible pendant que le CV nécessite un mot de passe. |
+| **Les visiteurs peuvent télécharger le PDF** | Activé par défaut. Désactivez-le et la page n'a pas de bouton Télécharger le PDF.                                                                                                              |
+| **Les visiteurs peuvent télécharger un Word** | Désactivé par défaut. Activez-le pour proposer un fichier Word modifiable contenant le même contenu visible que la page. C'est indépendant des téléchargements PDF.                             |
+
+<Frame caption="Relisez la confidentialité des coordonnées et les téléchargements des visiteurs">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/share-privacy.png"
+    alt="Contrôles de confidentialité Partager pour les coordonnées et les téléchargements PDF et Word des visiteurs"
+  />
+</Frame>
+
+<Frame caption="Relisez la confidentialité des coordonnées et les téléchargements des visiteurs">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/word-privacy.png"
+    alt="Contrôles de confidentialité Partager pour les coordonnées et les téléchargements PDF et Word des visiteurs"
+  />
+</Frame>
+
+<Frame caption="Les visiteurs voient la page de CV restylée">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/public-word.png"
+    alt="Page de CV publique pour l'Alex Morgan fictif avec ses contrôles visiteur"
+  />
+</Frame>
+
+<Tip>
+  Activer **Afficher dans les moteurs de recherche** avec **Masquer les coordonnées** permet aux recruteurs de vous trouver sans que votre numéro de téléphone
+  ou adresse finisse dans les résultats de recherche.
+</Tip>
+
+Ces contrôles s'appliquent à ce que les visiteurs reçoivent. **Masquer les coordonnées** retire les champs dédiés e-mail, téléphone,
+lieu et en-tête personnalisé, plus les numéros de téléphone des références. Votre site web reste sur la page. Il ne trouve pas les détails personnels que vous avez tapés
+dans les résumés, descriptions ou autre texte libre. Relisez la page web avant de la publier.
+
+Désactiver l'un ou l'autre format de téléchargement empêche aussi les visiteurs de récupérer directement ce fichier public. Les téléchargements Word exigent la même visibilité publique et le même accès par mot de passe que la page ; un déverrouillage expiré ou un mot de passe changé exige que les visiteurs déverrouillent à nouveau. Il n'empêche pas la copie,
+les captures d'écran ou l'impression de la page web visible, et il ne peut pas rappeler les fichiers que quelqu'un a déjà téléchargés. Les fichiers que vous exportez
+depuis votre éditeur sont séparés de la page publique et peuvent toujours inclure vos coordonnées.
+
+## Lien court et votre propre domaine {#short-link-and-your-own-domain}
+
+Un CV peut être votre **CV principal**. Il s'ouvre à votre lien court, comme `rx.cv/dkowalski`, et à votre propre domaine si vous en connectez un.
+
+- Publier votre première page web en fait votre CV principal, donc votre lien court fonctionne immédiatement. Si un autre CV est déjà principal, publier le laisse en place.
+- Pour en choisir un autre, activez **CV principal** dans Partager. Le CV doit d'abord être publié. Si un autre CV était principal, Agent4Jobs Resume demande avant de déplacer le rôle.
+- **Copier** à côté de votre lien court pour le coller n'importe où. Il mène toujours à votre CV principal actuel. Pendant que ce CV n'est pas publié, le lien court n'ouvre rien, donc **Copier** est indisponible et Partager dit pourquoi.
+- Sur agent4jobs.vercel.app, chaque adresse publique fonctionne à la fois sur `rx.cv` et `agent4jobs.vercel.app`, donc `agent4jobs.vercel.app/dkowalski` ouvre la même page. Partager copie le plus court `rx.cv`.
+- Pour utiliser votre propre domaine, tapez-le sous **Votre domaine** et sélectionnez **Se connecter**. Une boîte de dialogue répertorie les enregistrements DNS à ajouter là où vous gérez le domaine ; sélectionnez un nom ou une valeur pour le copier. Puis sélectionnez **Vérifier le DNS**. Un sous-domaine comme `resume.example.com` utilise un enregistrement CNAME ; un domaine racine comme `example.com` utilise plutôt des enregistrements A et AAAA. Les changements peuvent prendre quelques heures pour atteindre tout le monde. Pour voir à nouveau les enregistrements, sélectionnez **Afficher les enregistrements DNS**.
+- Sur agent4jobs.vercel.app, Partager peut suggérer un domaine `.cv` créé à partir de votre nom d'utilisateur ou nom, comme `dkowalski.cv`, lorsqu'il est libre à enregistrer. C'est une suggestion facultative : OlaCV, le registre `.cv`, le vend, et le code `RX` retire 50 % de la première année. Lorsqu'un prix est disponible, Partager barre le prix d'enregistrement d'origine et affiche la moitié de ce montant pour la première année avec le code `RX`. Vous devez saisir `RX` lors de l'enregistrement chez OlaCV pour activer la remise. Après l'avoir enregistré, sélectionnez **Se connecter** sur la suggestion pour l'ajouter ici.
+
+Une fois connecté, votre domaine affiche votre CV principal, et les moteurs de recherche sont dirigés vers votre domaine plutôt que l'adresse agent4jobs.vercel.app. Si les enregistrements de votre domaine cessent de pointer vers Agent4Jobs Resume pendant une semaine, il est déconnecté.
+
+Chaque compte connecte un domaine. Conservez l'enregistrement TXT de propriété ainsi que les enregistrements de routage après la vérification.
+Votre domaine ouvre le CV principal à `/` ; il ne déplace pas votre compte ou éditeur là-bas. Pour changer de domaine,
+sélectionnez **Retirer**, puis **Supprimer le domaine** dans la boîte de dialogue de confirmation, avant de connecter le remplacement. Choisissez
+**Conserver le domaine** pour annuler. Le site web et les applications mobiles conservent le domaine connecté jusqu'à votre confirmation. Retirer un
+domaine ne dépublie pas le CV à son adresse normale.
+
+<Frame caption="Conservez le domaine connecté ou confirmez son retrait ; cet exemple utilise un compte et un domaine fictifs">
+  <img
+    src="/images/guides/sharing-your-resume-publicly/remove-domain-confirmation.png"
+    alt="Une confirmation explique que retirer un domaine personnalisé arrête son ouverture du CV principal, avec les boutons Conserver le domaine et Supprimer le domaine"
+  />
+</Frame>
+
+Sur une instance auto-hébergée, **Votre domaine** n'apparaît que lorsque l'opérateur active les domaines personnalisés. Voir
+[Domaines de partage pour les auto-hébergeurs](/fr/self-hosting/sharing-domains) pour la configuration et le dépannage.
+
+## Voir qui a visité
+
+Le bas de Partager affiche **Visiteurs**. Vous seul voyez ces nombres.
+
+| Nombre              | Ce qu'il compte                                                       |
+| ------------------- | --------------------------------------------------------------------- |
+| **vues · 30 jours** | Visites de votre page web au cours des 30 derniers jours              |
+| **téléchargements** | Téléchargements PDF ou Word depuis la page au cours des 30 derniers jours |
+| **depuis la dernière vue** | Depuis combien de temps quelqu'un a ouvert la page pour la dernière fois, comme `5m`, `2h` ou `3d` |
+
+- Vos propres visites et téléchargements ne comptent pas pendant que vous êtes connecté, et les moteurs de recherche et autres robots ne comptent jamais.
+- Les visites répétées du même visiteur dans une heure comptent une fois.
+- Les nombres sont anonymes. Agent4Jobs Resume n'enregistre pas qui a vu votre CV.
+
+Les visites et téléchargements effectués sur un domaine différent peuvent compter comme activité de visiteur si ce domaine n'a pas votre
+session connectée. Les nombres ne sont pas une liste de lecteurs ni une preuve qu'un recruteur a lu le CV.
+
+## Arrêter de partager
+
+Désactivez **Lien public** dans Partager, sur le site web ou dans les applications. La page cesse de fonctionner immédiatement, et les visiteurs voient **Ce CV n'est pas partagé pour le moment.** Votre adresse est conservée, donc publier à nouveau ramène la même adresse. Déplacer le CV vers la Corbeille arrête aussi sa page.
+
+<Note>
+  Pendant qu'un CV est verrouillé, vous ne pouvez pas changer ses réglages Partager. Sélectionnez le nom du CV dans la barre de l'éditeur, puis
+  **Déverrouiller l'édition** d'abord. Partager nécessite une connexion.
+</Note>
+
+<Accordion title="Anciennes adresses de CV">
+  Une ancienne adresse qui dépasse la limite d'aujourd'hui continue de fonctionner. Vous pouvez la conserver pendant la modification du CV ; choisir une nouvelle
+  adresse exige le format actuel et la limite de longueur.
+</Accordion>
+
+## Guides associés
+
+- [Télécharger votre CV](/fr/guides/exporting-your-resume) : téléchargez un fichier PDF, Word, OpenDocument, Markdown ou JSON au lieu d'envoyer un lien. La flèche à côté de **Télécharger le PDF** ouvre les téléchargements ; le bouton horloge ouvre Historique dans le panneau.
+- [Mettre à jour les détails de votre compte](/fr/guides/updating-your-profile) : changez le nom d'utilisateur qui apparaît dans vos adresses publiques.
+- [Vérifier votre CV](/fr/guides/checking-your-resume) : relisez votre CV avant de le partager.
+- [Utiliser la Corbeille](/fr/guides/using-the-trash) : ce qui arrive à un CV partagé que vous supprimez.

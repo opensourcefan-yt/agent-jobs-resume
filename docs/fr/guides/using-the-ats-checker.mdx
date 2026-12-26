@@ -1,0 +1,112 @@
+---
+title: "Vérifier n'importe quel PDF de CV avec le vérificateur ATS"
+description: "Découvrez si un logiciel de suivi des candidatures peut lire votre PDF de CV. Gratuit, aucun compte nécessaire, et le fichier ne quitte jamais votre navigateur."
+---
+
+[Parcourez la galerie gratuite de modèles de CV](https://agent4jobs.vercel.app/resume-templates) pour comparer les 18 mises en page et télécharger des PDF d'exemple avant de créer un compte.
+
+Le vérificateur ATS répond à une question : un logiciel peut-il lire votre CV ? Il ouvre un PDF comme le fait un système de suivi des candidatures (ATS), en extrait le texte, et vous montre ce qui a survécu et ce qui n'a pas survécu. Il fonctionne avec un PDF fait dans n'importe quel outil, pas seulement Agent4Jobs Resume.
+
+La vérification s'exécute entièrement dans votre navigateur. Le fichier n'est ni téléversé ni stocké, et vous n'avez pas besoin d'un compte.
+
+L'en-tête garde **Se connecter** et **Créer votre CV** disponibles sur les téléphones aussi ; les visiteurs connectés obtiennent **Aller au tableau de bord**. Utilisez l'ampoule suspendue pour changer le thème, ou le contrôle de langue pour choisir la langue du vérificateur. Le pied de page lie vers les fonctions, la documentation et la communauté de la page d'accueil du produit.
+
+## Avant de commencer
+
+- Ayez votre CV en PDF, jusqu'à 25 Mo. Les PDF protégés par mot de passe ne peuvent pas être vérifiés ; enregistrez d'abord une copie non protégée.
+- Éventuellement, copiez le texte d'une offre d'emploi pour laquelle vous postulez.
+
+## Vérifier votre PDF
+
+<Steps>
+  <Step title="Ouvrir le vérificateur">
+    Allez à [agent4jobs.vercel.app/ats-checker](https://agent4jobs.vercel.app/ats-checker). Si vous hébergez Agent4Jobs Resume vous-même, ajoutez `/ats-checker` à votre propre adresse.
+  </Step>
+  <Step title="Coller une offre d'emploi (optionnel)">
+    Collez l'offre dans **Offre d'emploi**. Le rapport montre ensuite lesquels de ses termes votre CV a déjà. Faites cela avant d'ajouter le fichier.
+  </Step>
+  <Step title="Ajouter votre PDF">
+    Faites glisser le fichier sur la zone, ou sélectionnez **Choisir un PDF** pour le choisir. Pour voir d'abord comment fonctionne le vérificateur, sélectionnez **Essayer un fichier d'exemple**.
+
+    <Frame caption="Vérifiez un PDF localement dans votre navigateur">
+      <img src="/images/guides/using-the-ats-checker/drop-zone-and-posting.jpg" alt="Vérificateur ATS public avec Se connecter, Créer votre CV, le cordon de thème, Choisir un PDF, Essayer un fichier d'exemple et Offre d'emploi optionnelle" />
+    </Frame>
+
+  </Step>
+  <Step title="Attendre les trois étapes">
+    Le vérificateur montre sa progression : **Ouverture du fichier**, **Lecture du texte**, puis **Vérification de la mise en page et du contenu**. Cela prend généralement quelques secondes.
+  </Step>
+</Steps>
+
+## Lire le rapport
+
+Le rapport a le score et les problèmes à gauche et votre fichier à droite.
+
+<Frame caption="Un score de 99 peut encore avoir un problème noté et des conseils de rédaction">
+  <img
+    src="/images/guides/using-the-ats-checker/checker-result.webp"
+    alt="Vérificateur ATS montrant un exemple fictif avec score 99, Principalement lisible, un problème, deux conseils et Ce qu'une personne voit sélectionné"
+  />
+</Frame>
+
+**Le score.** Un nombre de 0 à 100. **Se lit proprement** signifie un score d'au moins 80 sans problèmes notés. **Principalement lisible** couvre les rapports restants notés 50 ou plus ; en dessous de 50, c'est **Difficile à lire pour un logiciel**. Il combine cinq catégories, et un problème grave (un bloqueur) le plafonne : un PDF sans vrai texte ne peut pas bien noter parce que ses marges sont soignées. Le score reflète la fiabilité avec laquelle le texte sort du fichier, pas vos chances d'obtenir l'emploi.
+
+**Les lignes de problèmes.** Chaque catégorie avec quelque chose à corriger obtient une ligne, la pire en premier. Ouvrez une ligne pour voir chaque problème en gras, suivi de quoi faire à ce sujet. Si vous avez collé une offre, la dernière ligne, **Termes de l'offre**, compte les termes trouvés (par exemple 4/14) et liste les manquants.
+
+Les cinq catégories notées sont :
+
+| Catégorie            | Ce qu'elle vérifie                                                                                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lisibilité**     | Si un logiciel peut récupérer les mots du tout : une vraie couche de texte plutôt qu'une image, des polices qui correspondent à des lettres, aucun texte masqué, chiffrement ou champs de formulaire en travers, et une taille de fichier et de page sensée. |
+| **Mise en page**          | Si la géométrie de la page conserve l'ordre de lecture : colonnes, tableaux, lignes stockées hors d'ordre, espacement serré, texte très petit et marges étroites.                                                           |
+| **Sections**        | Si le CV est divisé en sections que le logiciel attend.                                                                                                                                                 |
+| **Coordonnées** | Si un recruteur peut vous joindre : nom, e-mail, téléphone et liens survivent intacts.                                                                                                                             |
+| **Dates**           | Si votre chronologie peut être reconstruite à partir des dates.                                                                                                                                                  |
+
+**Rédaction** donne des conseils pour la personne qui lit votre CV, tels que des chiffres qui montrent l'impact, des pronoms à la première personne et de longues puces. Ces conseils apparaissent dans les résultats à côté des constatations notées et n'affectent jamais le score.
+
+Seules les 30 premières pages d'un long fichier sont vérifiées ; le rapport le dit lorsque cela se produit.
+
+## Voir votre fichier comme un logiciel le lit
+
+Au-dessus de votre fichier, basculez entre deux vues :
+
+- **Ce qu'une personne voit** montre le PDF tel qu'il apparaît.
+- **Ce qu'un analyseur lit** montre le texte brut qu'un analyseur extrait, dans l'ordre où il sort. Le Contrôle de l'éditeur utilise les mêmes deux noms.
+
+Comparez les deux. Recherchez une barre latérale atterrissant au milieu de votre expérience, des coordonnées divisées sur des lignes, ou des icônes se transformant en boîtes vides.
+
+<Frame caption="Ce qu'un analyseur lit montre le texte extrait dans l'ordre de lecture">
+  <img
+    src="/images/guides/using-the-ats-checker/as-software-reads-it.webp"
+    alt="Vérificateur ATS avec Ce qu'un analyseur lit sélectionné, montrant le CV fictif comme texte brut extrait"
+  />
+</Frame>
+
+## Corriger les problèmes dans Agent4Jobs Resume
+
+Sélectionnez **Corriger ceci dans l'éditeur** pour importer le même fichier dans un compte Agent4Jobs Resume gratuit. Le fichier est lu dans votre navigateur, de la même manière que la vérification l'a lu, et le nouveau CV s'ouvre dans **Contrôle**. Contrôle lit le CV que vous modifiez maintenant plutôt que le fichier d'origine, donc ses constatations peuvent différer : les problèmes dans la façon dont le fichier a été fait (polices, colonnes, balises manquantes) ne se transmettent pas, tandis que les contrôles de contenu le font. Si l'importation échoue pendant que vous êtes connecté, le rapport reste à l'écran avec la raison. Si vous avez d'abord créé un compte, le vérificateur s'ouvre à nouveau avec la raison à la place, et vous pouvez vérifier à nouveau le fichier à partir de là.
+
+Un PDF sans texte derrière ses pages (un scan ou une image) n'a rien à importer. Au lieu de **Corriger ceci dans l'éditeur**, le vérificateur propose **Commencer un CV vierge**, pour y coller vos sections, et **Importer un fichier Word à la place**, qui ouvre Documents. Si vous êtes déconnecté, les deux passent d'abord par l'inscription.
+
+- **Si vous êtes connecté,** l'importation commence immédiatement.
+- **Si vous ne l'êtes pas,** vous êtes amené à créer un compte d'abord. Le fichier attend dans votre navigateur entre-temps et est importé dès que vous êtes de retour, puis retiré du navigateur.
+
+Pour recommencer avec un fichier différent, sélectionnez **Vérifier un autre fichier**.
+
+<Note>
+  Aucun outil ne peut vous dire si une candidature sera rejetée. Cela dépend du système de l'employeur, des questions de
+  filtrage et de la personne qui lit. Le vérificateur mesure une chose : avec quelle fidélité un logiciel peut extraire le
+  texte de votre fichier.
+</Note>
+
+## Guides associés
+
+<CardGroup cols={2}>
+  <Card title="Vérifier votre CV avant de postuler" href="/fr/guides/checking-your-resume">
+    Mode Contrôle dans l'éditeur : vérifications en direct, correspondance d'emploi et revue de rédaction.
+  </Card>
+  <Card title="Importer des CV" href="/fr/guides/importing-resumes">
+    Apportez un CV existant dans Agent4Jobs Resume depuis un fichier PDF, Word ou JSON.
+  </Card>
+</CardGroup>

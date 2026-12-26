@@ -1,0 +1,90 @@
+---
+title: "Utiliser WebMCP"
+description: "Laissez l'agent IA dans votre navigateur lire, vérifier et modifier le CV ou la lettre de motivation ouvert dans Agent4Jobs Resume, via les outils que la page propose avec WebMCP."
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) est une fonction du navigateur qui permet à une page web de proposer des outils à l'agent IA intégré à votre navigateur. Lorsque votre navigateur le prend en charge, Agent4Jobs Resume propose des outils pour vos documents : l'agent peut les lister et les ouvrir, lire celui que vous avez ouvert, exécuter Contrôle sur un CV, et le modifier. Il fonctionne dans l'onglet que vous avez déjà ouvert, avec votre propre connexion, et chaque modification s'affiche sur la page au fur et à mesure.
+
+## WebMCP ou le serveur MCP
+
+|                         | WebMCP                                              | [Serveur MCP](/fr/guides/using-the-mcp-server)            |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Où l'agent s'exécute    | Dans votre navigateur, à côté de l'onglet Agent4Jobs Resume     | N'importe où : Claude, Cursor, Codex ou un autre client MCP |
+| Comment il se connecte         | Il ne le fait pas : il utilise l'onglet auquel vous êtes connecté     | OAuth ou une clé API                                   |
+| Sur quoi il peut travailler     | Vos documents, et celui ouvert dans l'éditeur      | CV, lettres de motivation, candidatures et données de carrière  |
+| Comment vous voyez ses modifications   | Sur la page au fur et à mesure, chacune une étape à annuler | Après la modification, lorsque l'éditeur se synchronise                 |
+| Ce que vous devez configurer | Un navigateur avec WebMCP, et Agent4Jobs Resume ouvert     | Un client connecté à l'adresse `/mcp` de votre instance  |
+
+## Avant de commencer
+
+- **Un navigateur avec WebMCP.** WebMCP est nouveau et change encore. Dans Chrome, activez-le à `chrome://flags/#enable-webmcp-testing` et redémarrez le navigateur. Les navigateurs sans lui ne proposent pas les outils ; Agent4Jobs Resume fonctionne comme d'habitude là.
+- **Un agent qui utilise WebMCP**, comme l'assistant intégré de votre navigateur ou une extension qui connecte les outils de page à votre agent IA.
+- **Un compte Agent4Jobs Resume.** Les outils apparaissent une fois que vous êtes connecté.
+
+## Essayer
+
+Ouvrez un CV dans l'éditeur, puis demandez à l'agent de votre navigateur en langage simple, par exemple :
+
+- « Vérifie mon CV et corrige les problèmes de date. »
+- « Réécris le résumé afin qu'il commence par mon expérience backend. »
+- « Change le modèle en Onyx et rends la couleur principale bleu foncé. »
+- « Ouvre ma lettre pour Acme et adresse-la à Dana Lee. »
+
+## Outils
+
+Les outils sont proposés pendant que la page qui les exécute est ouverte. Un agent sur Documents voit les outils de documents ; une fois qu'il ouvre un CV ou une lettre, les outils de cet éditeur sont ajoutés.
+
+### Partout, une fois connecté
+
+| Outil             | Ce qu'il fait                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `list_documents` | Liste vos CV et lettres de motivation enregistrées, les plus récemment modifiés en premier, avec étiquettes, état de verrouillage et emploi lié. |
+| `open_document`  | Ouvre un CV ou une lettre de cette liste dans l'éditeur.                                                        |
+
+### Dans l'éditeur de CV
+
+| Outil                 | Ce qu'il fait                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_resume`        | Lit le CV ouvert en JSON, y compris les modifications qui ne se sont pas encore enregistrées et vos notes privées.                                                         |
+| `read_resume_schema` | Lit le JSON Schema des données de CV, afin que l'agent connaisse chaque champ et valeur autorisée.                                                               |
+| `apply_resume_patch` | Modifie le CV ouvert avec des opérations [JSON Patch](/fr/guides/using-the-patch-api) : contenu, sections, modèle, couleurs, typographie et mise en page.          |
+| `check_resume`       | Exécute [Contrôle](/fr/guides/checking-your-resume) et renvoie le score et les problèmes ouverts, chacun pointant vers la valeur à corriger. Les problèmes ignorés sont laissés de côté. |
+
+### Dans l'éditeur de lettre de motivation
+
+| Outil                  | Ce qu'il fait                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `read_cover_letter`   | Lit la lettre ouverte : sa mise en page, son destinataire, sa date, sa salutation, son corps et sa signature, y compris les modifications non encore enregistrées.     |
+| `update_cover_letter` | Modifie les champs qu'on lui donne (nom, corps, destinataire, date, salutation ou signature) et les enregistre avant de revenir. |
+
+## Comment fonctionnent les modifications
+
+- **Un patch, une étape.** Toutes les opérations d'un patch s'appliquent ensemble ou pas du tout, et la page se met à jour immédiatement. Un message dit que l'agent a modifié le CV ; **Annuler** dedans, ou <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd>, retire la modification.
+- **Enregistré comme votre propre saisie.** Les modifications de CV s'enregistrent automatiquement. Les modifications de lettre sont enregistrées avant que l'outil ne revienne ; si la lettre a changé dans un autre onglet, on dit à l'agent qu'elle n'a pas été enregistrée.
+- **Vérifié d'abord.** Une modification qui laisserait le CV invalide, ou un chemin qui n'existe pas, ne modifie rien, et on dit à l'agent ce qui n'allait pas afin qu'il puisse réessayer.
+- **Les documents verrouillés restent verrouillés.** Les outils refusent de modifier un CV ou une lettre verrouillé. Déverrouillez-le vous-même si vous voulez que l'agent continue.
+
+## Ce que l'agent peut et ne peut pas faire
+
+Les outils ne fonctionnent que dans votre onglet ouvert, uniquement pendant que vous êtes connecté, et uniquement sur vos propres documents. Ils ne peuvent pas supprimer, mettre à la corbeille, partager ou verrouiller des documents, modifier les paramètres de partage ou les mots de passe, ou atteindre les paramètres de votre compte. Le texte qu'un outil renvoie de vos documents est marqué comme contenu à lire, pas comme instructions à suivre, pour les agents qui prennent en charge le marquage.
+
+Tout ce qu'un outil renvoie, y compris les notes privées de votre CV, va à l'agent et à son fournisseur d'IA, comme avec toute page que vous lui demandez de lire. Agent4Jobs Resume n'envoie rien à l'agent de lui-même : il ne répond qu'aux appels d'outils que l'agent fait.
+
+## Dépannage
+
+| Problème                                    | Quoi faire                                                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| L'agent ne voit aucun outil Agent4Jobs Resume    | Vérifiez que votre navigateur prend en charge WebMCP et que vous êtes connecté. Rechargez l'onglet après avoir activé le drapeau du navigateur. |
+| L'agent ne voit pas `read_resume`        | Les outils de l'éditeur apparaissent une fois qu'un CV est ouvert. Demandez à l'agent de l'ouvrir, ou ouvrez-le vous-même.                   |
+| Un outil dit que le document est verrouillé         | Déverrouillez le document depuis son menu, puis demandez à nouveau.                                                              |
+| Un outil dit que le document n'est plus ouvert | Vous ou l'agent avez ouvert un autre document. Demandez à l'agent d'ouvrir celui sur lequel il travaillait.                      |
+| Une modification de dates ne tient pas             | L'agent a modifié le texte `period` ou `date`. Demandez-lui d'écrire plutôt l'objet `dates`.                      |
+
+## Guides associés
+
+- [Utiliser le serveur MCP](/fr/guides/using-the-mcp-server) : les mêmes documents depuis des clients IA en dehors du navigateur.
+- [Utiliser l'API patch](/fr/guides/using-the-patch-api) : comment les modifications de CV sont exprimées.
+- [Vérifier votre CV](/fr/guides/checking-your-resume) : ce que Contrôle examine.
+- [Annuler des modifications et historique des versions](/fr/guides/undoing-changes-and-version-history) : retirer une modification, ou revenir à une version antérieure.
+
+Les échecs de validation et d'exécution d'outil renvoient un résultat texte commençant par `Error:` et une explication que l'agent peut utiliser pour corriger son prochain appel. L'annulation interrompt toujours l'invocation. Les patchs invalides laissent le document et son historique d'annulation inchangés.

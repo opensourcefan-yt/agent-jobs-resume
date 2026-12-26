@@ -1,0 +1,491 @@
+---
+title: "Appliquer des styles personnalisés"
+description: "Écrivez des règles CSS qui modifient l'apparence du PDF de votre CV : choisissez un élément sur la page, stylisez-le et découvrez ce que le moteur PDF prend en charge."
+---
+
+Les styles personnalisés vous permettent de modifier des détails que les contrôles Design ne couvrent pas, comme la couleur d'une entrée, l'espacement
+entre les compétences, ou une bordure sous chaque titre de section. Vous les écrivez dans un langage proche du CSS appelé Semantic CSS,
+et ils s'appliquent au PDF : l'aperçu de la page, les téléchargements PDF et votre CV public. Les exports DOCX et Markdown
+ne les utilisent pas.
+
+Essayez d'abord les contrôles **Design** habituels (modèle, entrées, typographie, couleur, page et mise en page). Ils couvrent la plupart des changements et
+continuent de fonctionner lorsque vous changez de modèle. Recourez aux styles personnalisés quand vous voulez quelque chose de précis.
+
+## Avant de commencer
+
+- Les styles personnalisés sont propres à chaque CV. Chaque CV a sa propre feuille de style.
+- L'éditeur signale les limites fatales de la feuille de style. Les déclarations ou sélecteurs non pris en charge peuvent quand même être ignorés ; les
+  limites du moteur sont répertoriées à côté de l'éditeur. Si vous ne voyez aucun changement sur la page, vérifiez ces limites. Voir [Quand une règle n'a aucun effet](#when-a-rule-has-no-effect).
+- Les styles personnalisés ne peuvent pas ajouter de contenu, charger des polices ou des images, ni modifier ce qu'une section contient. Ils ne font que restyliser ce qui est
+  déjà sur la page.
+
+## Ouvrir l'éditeur de feuille de style
+
+<Steps>
+  <Step title="Passez à Design">
+    Ouvrez votre CV et sélectionnez **Design** en haut de l'éditeur, ou appuyez sur <kbd>2</kbd> lorsque vous ne tapez pas dans un
+    champ.
+  </Step>
+  <Step title="Ouvrez CSS personnalisé">
+    Sélectionnez **CSS personnalisé** dans la liste des catégories Design. L'éditeur de feuille de style remplace la liste dans le panneau.
+  </Step>
+</Steps>
+
+<Frame caption="Le CSS personnalisé a sa propre catégorie Design">
+  <img
+    src="/images/guides/applying-custom-styles/custom-styles-editor.webp"
+    alt="Éditeur de CSS personnalisé avec Formater, Mode focus, cibles prises en charge et Effacer le CSS personnalisé"
+  />
+</Frame>
+
+Sur le site mobile, ouvrez **Design → CSS personnalisé**. Les applications natives conservent les styles personnalisés sous **Page → Avancé**.
+
+<Note>
+  **Réinitialiser le design par défaut** ne touche pas à vos styles personnalisés. Cela réinitialise l'apparence (polices, couleurs, espacements) et conserve
+  votre feuille de style, le format de papier, la langue, le format de date et la mise en page des sections.
+</Note>
+
+## Styliser une section ou une entrée
+
+La façon la plus rapide de commencer est de choisir sur la page l'élément que vous voulez modifier.
+
+<Steps>
+  <Step title="Cliquez dessus sur la page">
+    Avec l'éditeur de styles personnalisés ouvert, cliquez sur l'en-tête du CV, une entrée (par exemple un emploi sous Expérience), ou une
+    section sans entrées (comme Résumé) sur la page.
+  </Step>
+  <Step title="Tapez vos déclarations">
+    L'éditeur ajoute une règle pour cet élément à la fin de votre feuille de style, avec un commentaire nommant ce que vous avez choisi, et place le
+    curseur à l'intérieur de la règle. Tapez les déclarations souhaitées, par exemple `color: #0f766e;`.
+  </Step>
+  <Step title="Vérifiez la page">
+    La page se met à jour pendant que vous tapez. Tant que votre curseur est à l'intérieur d'une règle, tout ce que la règle stylise est entouré d'une
+    ligne en pointillés sur la page.
+  </Step>
+</Steps>
+
+<Frame caption="Le CSS personnalisé a sa propre catégorie Design">
+  <img
+    src="/images/guides/applying-custom-styles/pick-an-entry-on-the-page.webp"
+    alt="Éditeur de CSS personnalisé avec Formater, Mode focus, cibles prises en charge et Effacer le CSS personnalisé"
+  />
+</Frame>
+
+Une règle ainsi créée ressemble à ceci :
+
+```css
+/* Education › University of Washington */
+section[id="education"] item[id="019bef5a-93e4-7746-ad39-48455f6cef9e"] {
+  color: #0f766e;
+}
+```
+
+Si la feuille de style contient déjà une règle avec exactement ce sélecteur, cliquer sur l'élément déplace votre curseur dans la règle existante
+au lieu d'en ajouter une autre.
+
+Les règles créées de cette façon utilisent l'ID de l'entrée, elles n'affectent donc que cette entrée dans ce CV. Pour styliser chaque entrée d'un
+type, utilisez plutôt le type de section (voir [Cibler la bonne partie de votre CV](#target-the-right-part-of-your-resume)).
+
+## Trouver une entrée par son nom
+
+Vous pouvez aussi ajouter le sélecteur d'une entrée sans cliquer sur la page. Là où un sélecteur a sa place (en dehors de tout `{ }`), commencez à
+taper une partie du titre de l'entrée, comme `Senior`. Les suggestions incluent les sections et entrées correspondantes, affichées sous la forme
+« Section › Entrée ». Choisissez-en une pour insérer son sélecteur.
+
+<Frame caption="Trouvez une entrée par son nom et choisissez son sélecteur">
+  <img
+    src="/images/guides/applying-custom-styles/find-an-entry-by-name.webp"
+    alt="Éditeur Semantic CSS avec Senior tapé et l'autocomplétion proposant Experience > Senior Game Developer et d'autres entrées correspondantes"
+  />
+</Frame>
+
+L'autocomplétion suggère aussi les noms d'éléments et d'attributs dans les sélecteurs, les noms de propriétés à l'intérieur d'une règle, et les valeurs après
+deux-points, y compris vos propres variables et les variables en lecture seule `--resume-*`. Appuyez sur <kbd>Ctrl</kbd>
+
+<kbd>Espace</kbd> pour ouvrir les suggestions sans taper.
+
+Quelques aides supplémentaires de l'éditeur :
+
+- **Survolez** un nom d'élément, une propriété ou une variable `--resume-*` pour voir une courte description.
+- **Des échantillons de couleur** apparaissent après les valeurs de couleur. Cliquez sur l'un d'eux pour choisir une couleur parmi des préréglages ou un sélecteur personnalisé ; la valeur
+  dans votre CSS change avec elle.
+- **Recherchez** avec <kbd>⌘</kbd> <kbd>F</kbd> (<kbd>Ctrl</kbd> <kbd>F</kbd> sous Windows et Linux).
+
+## Utiliser la barre d'outils de l'éditeur
+
+| Bouton                                          | Ce qu'il fait                                                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Annuler la modification du CV** / **Rétablir la modification du CV** | Recule ou avance dans les modifications de votre CV.                                                                                  |
+| **Copier la feuille de style**                             | Copie toute la feuille de style dans votre presse-papiers.                                                                                        |
+| **Formater la feuille de style**                           | Range l'indentation et les espacements.                                                                                                       |
+| **Ouvrir le mode focus**                             | Ouvre l'éditeur dans un panneau latéral plus grand intitulé **Feuille de style Semantic CSS**. Sélectionnez **Quitter le mode focus** ou fermez le panneau pour revenir. |
+
+Pendant que vous tapez dans l'éditeur de feuille de style, <kbd>⌘</kbd> <kbd>Z</kbd> et <kbd>⌘</kbd> <kbd>Maj</kbd>
+
+<kbd>Z</kbd> utilisent l'historique de texte local de l'éditeur. Les boutons de la barre d'outils utilisent l'historique partagé de votre CV, ils peuvent donc aussi
+annuler un changement de modèle ou une autre modification du CV. Voir [Annuler des modifications et historique des
+versions](/fr/guides/undoing-changes-and-version-history).
+
+Votre feuille de style s'enregistre automatiquement avec le reste du CV, et elle fait partie de chaque version enregistrée dans **Historique**.
+
+## Quand une règle n'a aucun effet {#when-a-rule-has-no-effect}
+
+Les erreurs fatales de feuille de style apparaissent au-dessus de l'éditeur. Pour les règles individuelles, le moteur PDF applique ce qu'il comprend et ignore le reste : une
+déclaration non prise en charge est ignorée seule, et une règle avec un sélecteur invalide est ignorée en entier. Si un changement
+ne s'affiche pas :
+
+1. **Vérifiez que le sélecteur correspond à quelque chose.** Placez votre curseur à l'intérieur de la règle. Si rien n'est entouré sur la page, le
+   sélecteur ne correspond à rien. Vérifiez l'orthographe (les noms sont en minuscules et sensibles à la casse), les valeurs d'attributs, et si
+   le modèle actuel possède cette partie.
+2. **Vérifiez que la propriété est prise en charge** pour cet élément. Voir les [propriétés](#properties) et les
+   [limites du moteur](#engine-limits) ci-dessous. Par exemple, `background-color` fonctionne sur des conteneurs comme `section` et
+   `header`, mais pas sur des éléments de texte comme `field`.
+3. **Simplifiez.** Réduisez la règle à un sélecteur et une déclaration, confirmez qu'elle fonctionne, puis ajoutez-en d'autres.
+4. **Vérifiez le message de limite.** Plus de 128 Ko, 1 024 règles, 8 192 déclarations, 64 sélecteurs dans une règle ou quatre blocs média imbriqués rendent toute la feuille de style inutilisable ; l'éditeur le signale.
+
+<Warning>
+  Vérifiez le PDF téléchargé avant d'envoyer ou de partager un CV avec des styles personnalisés. Les sauts de page et les détails propres au modèle
+  peuvent faire apparaître une règle différemment de ce que vous aviez prévu.
+</Warning>
+
+### Limites du moteur {#engine-limits}
+
+Le moteur PDF accepte ceci sans erreur mais ne le dessine pas :
+
+- La rotation (`transform: rotate(...)`). Les réglages de photo n'ont pas de contrôle Rotation tant que le moteur PDF ne la prend pas en charge.
+- Les bordures en pointillés et en tirets. Elles se dessinent comme des lignes pleines.
+- Les pourcentages pour le padding, les marges, les espacements et les tailles de police. Les pourcentages ne fonctionnent que pour `width`, `height`, leurs formes `min-` et
+  `max-`, `flex-basis`, `left` et `right`.
+- `z-index`, `max-lines`, `text-indent`, `vertical-align`, `object-position` et `-resume-min-presence-ahead`.
+
+Deux limites de texte s'appliquent que vous utilisiez ou non des styles personnalisés : les lignes de droite à gauche sont mises en page de gauche à droite puis
+alignées à droite, et les caractères hors de la plage de base, comme la plupart des emoji, ne se dessinent pas.
+
+## Copier des styles vers un autre CV
+
+Les types de section, les noms d'éléments et les noms de champs fonctionnent dans n'importe quel CV. Les règles qui utilisent l'`id` d'une entrée ne correspondent qu'à cette
+entrée, et les parties de modèle n'existent que dans leur modèle.
+
+1. Dans le CV source, sélectionnez **Copier la feuille de style**.
+2. Dans l'autre CV, ouvrez **Design → CSS personnalisé** et collez.
+3. Supprimez ou réécrivez les règles avec des sélecteurs `item[id=...]`, et les règles de parties de modèle pour un modèle différent.
+4. Vérifiez la page et le PDF téléchargé.
+
+## Référence
+
+### Cibler la bonne partie de votre CV {#target-the-right-part-of-your-resume}
+
+Les sélecteurs Semantic CSS décrivent le contenu du CV, pas la mise en page interne d'un modèle. Les noms d'éléments et les noms d'attributs
+sont en minuscules et sensibles à la casse.
+
+**Structure du CV**
+
+| Élément           | Cible                                              | Usage typique                                             |
+| ----------------- | ---------------------------------------------------- | ------------------------------------------------------- |
+| `resume`          | Tout le CV                                     | Limiter une règle à un modèle.                           |
+| `page`            | Une page de mise en page créée et ses pages de débordement      | Définir un format de page ou une couleur de fond.                    |
+| `region`          | La zone d'en-tête, principale, de barre latérale ou mise en avant d'une page | Styliser une zone de mise en page.                                    |
+| `header`          | L'en-tête du CV                                    | Styliser la zone du nom et des coordonnées.                        |
+| `section`         | Une section                                            | Cibler un type ou un emplacement de section.                     |
+| `section-heading` | Le titre d'une section                                    | Changer la typographie du titre ou ajouter une ligne en dessous.             |
+| `section-items`   | Les entrées d'une section                             | Ajuster la mise en page et les espacements des entrées.                           |
+| `item`            | Une entrée                                            | Espacer ou garder ensemble un emploi, un projet ou une entrée similaire. |
+| `item-header`     | La ligne supérieure d'une entrée                                   | Aligner le titre, l'entreprise, les dates ou des détails similaires.     |
+
+**Contenu de l'en-tête et des entrées**
+
+| Élément                        | Cible                                             |
+| ------------------------------ | --------------------------------------------------- |
+| `picture`                      | La photo de profil.                                |
+| `name`, `headline`             | Le nom et le titre dans l'en-tête.                |
+| `contact-list`, `contact-item` | Les coordonnées dans l'en-tête.                  |
+| `combined-text`                | Une valeur que le modèle construit à partir de plusieurs champs.    |
+| `field`                        | Un champ nommé, comme un poste, une entreprise ou une date. |
+| `link`                         | Un lien.                                             |
+| `icon`, `level`                | Une icône, ou un indicateur de niveau de compétence ou de langue.    |
+
+**Texte riche et listes**
+
+| Élément                                                                  | Cible                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `rich-text`, `rich-heading`, `blockquote`, `paragraph`                   | Blocs de texte formaté dans les descriptions et le résumé.                   |
+| `list`, `list-item`, `list-marker`, `list-item-content`                  | Une liste, une ligne de liste, sa puce ou son numéro, et son texte.                |
+| `strong`, `emphasis`, `underline`, `strike`, `code`, `text-span`, `mark` | Formatage en ligne.                                                       |
+| `hard-break`, `horizontal-rule`                                          | Un saut de ligne ou une ligne horizontale.                                         |
+| `template-part`                                                          | Un détail propre à un modèle. Protégez-le toujours avec un modèle (voir ci-dessous). |
+
+### Restreindre un sélecteur avec des attributs
+
+| Attribut     | À utiliser avec                                               | Exemple                              |
+| ------------- | --------------------------------------------------------- | ------------------------------------ |
+| `type`        | `section`, `icon`                                         | `section[type="experience"]`         |
+| `placement`   | `region`, `section`                                       | `region[placement="sidebar"]`        |
+| `region`      | `region`, `header`                                        | `region[region="featured"]`          |
+| `origin`      | `section`                                                 | `section[origin="main"]`             |
+| `part`        | `region`, `section`, `contact-item`, `item-header`        | `region[part~="sidebar-background"]` |
+| `template`    | `resume`                                                  | `resume[template="azurill"]`         |
+| `name`        | `field`, `contact-item`, `combined-text`, `template-part` | `field[name="position"]`             |
+| `level`       | `rich-heading`                                            | `rich-heading[level="2"]`            |
+| `direction`   | `list-item-content`                                       | `list-item-content[direction="rtl"]` |
+| `page-number` | `page`                                                    | `page[page-number="1"]`              |
+| `id`          | Tout élément qui en a un                                  | `section[id="projects"]`             |
+| `role`        | Tout élément avec des rôles                                    | `field[role~="secondary-text"]`      |
+
+Les opérateurs d'attribut `=`, `~=`, `^=` et `*=` sont pris en charge. `#projects` est un raccourci pour `[id="projects"]` quand l'ID
+est un mot simple (les ID de section comme `experience` le sont ; les ID d'entrée ne le sont pas, utilisez donc `item[id="..."]`).
+
+Les sélecteurs peuvent être combinés avec des virgules, et avec les combinateurs descendant (espace), enfant (`>`), frère adjacent (`+`) et
+frère général (`~`). Pseudo-classes prises en charge : `:root`, `:first-child`, `:last-child`, `:only-child`,
+`:nth-child()`, `:nth-of-type()`, `:is()`, `:where()` et `:not()`. `:nth-of-type` compte les éléments du même type,
+donc `item:nth-of-type(1)` est la première entrée.
+
+```css
+section[type="experience"] > section-heading {
+  border-bottom: 1pt solid #0f766e;
+}
+
+region[placement="sidebar"] {
+  background-color: #f8fafc;
+  padding: 18pt;
+}
+
+section[type="experience"] item:nth-of-type(1) {
+  margin-bottom: 12pt;
+}
+```
+
+Pour changer le fond de la deuxième page dans **Mise en page**, utilisez :
+
+```css
+page[page-number="2"] {
+  background-color: var(--resume-primary-color);
+}
+```
+
+Le fond couvre toute la page, y compris ses marges. `page-number` compte les pages dans **Mise en page**, pas les
+pages PDF physiques : si une page créée déborde, ses pages de continuation générées utilisent le même fond.
+
+### Réutiliser vos réglages Design
+
+Vos réglages Design sont disponibles sous forme de variables `--resume-*` en lecture seule. Définissez vos propres variables dans `:root` et
+réutilisez les valeurs du CV, afin que vos styles suivent lorsque vous changez une couleur ou une taille dans Design.
+
+```css
+:root {
+  --accent: var(--resume-primary-color);
+  --rule: #cbd5e1;
+}
+
+section-heading {
+  color: var(--accent);
+  border-bottom: 1pt solid var(--rule);
+  letter-spacing: 0.4pt;
+}
+```
+
+N'assignez pas de valeur à une variable `--resume-*` ; créez plutôt la vôtre, comme `--accent`.
+
+| Réglage Design  | Variables en lecture seule                                                                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Couleurs          | `--resume-primary-color`, `--resume-text-color`, `--resume-background-color`                                                                                                                                                                                |
+| Typographie            | `--resume-body-font-size`, `--resume-body-line-height`, `--resume-heading-font-size`, `--resume-heading-line-height`                                                                                                                                        |
+| Page et mise en page | `--resume-page-gap-x`, `--resume-page-gap-y`, `--resume-page-margin-x`, `--resume-page-margin-y`, `--resume-page-width`, `--resume-page-height`, `--resume-sidebar-width`                                                                                   |
+| Photo         | `--resume-picture-size`, `--resume-picture-rotation`, `--resume-picture-aspect-ratio`, `--resume-picture-border-radius`, `--resume-picture-border-width`, `--resume-picture-border-color`, `--resume-picture-shadow-width`, `--resume-picture-shadow-color` |
+
+Utilisez `pt` pour des tailles prévisibles dans un PDF. Les longueurs acceptent aussi `px`, `in`, `mm`, `cm`, `em` et `rem`, et `%` là où les
+[limites du moteur](#engine-limits) le permettent. `inherit` et `initial` fonctionnent comme valeurs, et `!important` est respecté.
+`line-height` prend un nombre ou un pourcentage (un multiple de la taille de police du texte) ou une longueur comme `14pt`.
+
+### Propriétés {#properties}
+
+| Objectif             | Propriétés                                                                                                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Texte             | `color`, `font-size`, `font-style`, `font-weight`, `letter-spacing`, `line-height`, `text-align`, `text-decoration`, `text-transform`, `text-overflow`, `direction`                    |
+| Espacement et taille | `margin`, `padding` (et leurs formes par côté), `gap`, `row-gap`, `column-gap`, `width`, `height`, `min-width`, `max-width`, `min-height`, `max-height`, `aspect-ratio`                    |
+| Mise en page           | `display` (`flex` ou `none`), `flex`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-self`, `order`, `position`, `top`, `right`, `bottom`, `left`, `overflow` |
+| Apparence             | `background-color`, `border` (et ses formes côté, largeur, style, couleur et rayon), `opacity`, `transform`, `transform-origin`                                                          |
+| Photo          | `object-fit`, `-resume-shadow-color`, `-resume-shadow-width`                                                                                                                           |
+| Sauts de page      | `break-before`, `break-inside`, `orphans`, `widows`, `size` (sur `page` uniquement)                                                                                                           |
+
+`background-color` et les bordures s'appliquent aux éléments conteneurs (comme `header`, `section`, `item`, `region`), pas aux
+éléments de texte. `display: none` masque un élément déjà là ; pour retirer du contenu, masquez-le plutôt dans **Écrire**,
+afin qu'il soit aussi exclu des exports.
+
+Les propriétés de texte héritées comme `color`, `font-size`, `font-weight` et `text-align` s'appliquent aux conteneurs comme
+`section` et `item-header`. Le texte à l'intérieur du conteneur hérite de la valeur sauf si une règle sur un descendant la remplace.
+Le moteur de feuille de style résout aussi `text-indent` sur les conteneurs. Le moteur de rendu PDF l'ignore comme décrit dans les
+[limites du moteur](#engine-limits). Les propriétés non héritées comme `text-decoration` et `text-overflow` ne s'appliquent qu'aux
+éléments de texte.
+
+Les fonds doivent être des couleurs unies. Les dégradés comme `linear-gradient(...)` ne sont pas pris en charge :
+
+```css
+header {
+  background-color: #1e293b;
+}
+```
+
+### Styliser des détails courants
+
+Lignes de liste, marqueurs et texte :
+
+```css
+rich-text list-item {
+  gap: 4pt;
+}
+
+list-marker {
+  color: var(--resume-primary-color);
+}
+
+list-item-content {
+  line-height: 1.35;
+}
+```
+
+Espacement entre les icônes de niveau d'une compétence (`gap` fonctionne aussi ; `row-gap` ne change pas cette ligne unique) :
+
+```css
+section[type="skills"] level {
+  column-gap: 4pt;
+}
+```
+
+Champs nommés à l'intérieur des entrées :
+
+```css
+section[type="experience"] field[name="position"] {
+  font-weight: 600;
+}
+
+section[type="experience"] field[name="company"] {
+  color: var(--resume-primary-color);
+}
+```
+
+Chaque type de section a ses propres noms de champs. Un champ n'est sur la page que lorsque l'entrée a une valeur pour lui.
+
+| Type de section     | Noms de champs                                                              |
+| ---------------- | ------------------------------------------------------------------------ |
+| `summary`        | `content`                                                                |
+| `profiles`       | `network`, `username`                                                    |
+| `experience`     | `company`, `position`, `location`, `period`, `description`               |
+| `education`      | `school`, `area`, `degree`, `grade`, `location`, `period`, `description` |
+| `projects`       | `name`, `period`, `description`                                          |
+| `skills`         | `name`, `proficiency`, `keywords`                                        |
+| `languages`      | `language`, `fluency`                                                    |
+| `interests`      | `name`, `keywords`                                                       |
+| `awards`         | `title`, `date`, `awarder`, `description`                                |
+| `certifications` | `title`, `date`, `issuer`, `description`                                 |
+| `publications`   | `title`, `date`, `publisher`, `description`                              |
+| `volunteer`      | `organization`, `location`, `period`, `description`                      |
+| `references`     | `name`, `position`, `phone`, `description`                               |
+
+Par exemple, pour empêcher les noms de compétences de s'imprimer en gras :
+
+```css
+section[type="skills"] field[name="name"] {
+  font-weight: normal;
+}
+```
+
+Dans l'en-tête, chaque `contact-item` a un `name` de `email`, `phone`, `location`, `website` ou `custom` (pour les champs
+personnalisés), donc `contact-item[name="email"]` cible l'adresse e-mail.
+
+Les icônes apparaissent dans les éléments de contact, les titres de section, les en-têtes d'entrée (sur les compétences, profils et centres d'intérêt) et les niveaux de compétence ou de
+langue. Elles acceptent `color`, `opacity` et `font-size`, qui définit la taille de l'icône :
+
+```css
+header icon {
+  color: var(--resume-primary-color);
+}
+
+section-heading icon {
+  font-size: 12pt;
+}
+```
+
+`display: none` ne s'applique pas aux icônes. Pour les masquer, utilisez plutôt les réglages d'icônes dans **Design → Page** (voir
+[Sélectionner le format de page](/fr/guides/selecting-page-format#show-or-hide-icons-and-link-underlines)).
+
+### Contrôler les sauts de page et le format de page
+
+Commencez une section sur une nouvelle page, gardez les entrées entières, ou définissez un format de page personnalisé. Vérifiez le PDF téléchargé après chaque
+changement.
+
+```css
+page {
+  size: 210mm 297mm;
+}
+
+section[type="projects"] {
+  break-before: page;
+}
+
+item {
+  break-inside: avoid;
+}
+```
+
+`size` prend `A4`, `letter`, ou une largeur et une hauteur. Il ne s'applique qu'à `page` et ne peut pas être dans `@media`.
+
+Les requêtes `@media` utilisent les dimensions de la page PDF, pas celles de votre fenêtre de navigateur. Les caractéristiques prises en charge sont `width`, `min-width`,
+`max-width`, `height`, `min-height`, `max-height` et `orientation` (`portrait` ou `landscape`).
+
+```css
+@media (max-width: 600pt) {
+  region[placement="sidebar"] {
+    padding: 12pt;
+  }
+}
+```
+
+### Parties propres à un modèle
+
+Certains modèles exposent des détails supplémentaires que d'autres n'ont pas. Protégez toujours ces règles avec `resume[template="..."]`, afin
+qu'elles ne s'appliquent pas par accident après un changement de modèle.
+
+```css
+resume[template="azurill"] template-part[name="timeline-line"] {
+  background-color: #94a3b8;
+}
+```
+
+| Modèle  | Sélecteurs                                                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Azurill   | `template-part[name="timeline-content"]`, `template-part[name="timeline-dot"]`, `template-part[name="timeline-line"]`, `template-part[name="timeline-marker"]` |
+| Bronzor   | `section[part~="interleaved-section-row"]`                                                                                                                     |
+| Chikorita | `template-part[name="contact-row-primary"]`, `template-part[name="contact-row-secondary"]`                                                                     |
+| Ditgar    | `template-part[name="featured-summary"]`, `item-header[part~="item-header-border"]`, `region[part~="sidebar-background"]`                                      |
+| Ditto     | `template-part[name="contact-offset"]`, `template-part[name="header-band"]`, `template-part[name="picture-anchor"]`                                            |
+| Gengar    | `template-part[name="featured-summary"]`, `region[part~="sidebar-background"]`                                                                                 |
+| Glalie    | `template-part[name="sidebar-background"]`                                                                                                                     |
+| Leafish   | `template-part[name="header-body"]`, `template-part[name="header-contact-band"]`, `template-part[name="header-intro"]`                                         |
+| Pikachu   | `template-part[name="header-divider"]`                                                                                                                         |
+| Rhyhorn   | `template-part[name="contact-item-content"]`, `contact-item[part~="contact-item-last"]`                                                                        |
+| Scizor    | `template-part[name="header-name-rule"]`                                                                                                                       |
+| Smeargle  | `template-part[name="featured-summary"]`                                                                                                                       |
+
+Kakuna, Lapras, Meowth, Onyx et Porygon n'ont pas de parties propres à un modèle.
+
+Chaque modèle a aussi `template-part[name="item-header-row"]` : la ligne avec le titre et la date dans les entrées Récompenses,
+Certifications, Projets et Publications. Elle n'a pas besoin d'une protection de modèle.
+
+Quand **Design → Entrées → Mise en page de l'en-tête** est sur **Une ligne**, chaque modèle a aussi les parties de cet en-tête sur une ligne dans les entrées
+Expérience, Formation et Bénévolat : `template-part[name="inline-item-header-leading"]`,
+`template-part[name="inline-item-header-middle"]` et `template-part[name="inline-item-header-trailing"]`, plus
+`template-part[name="education-grade-row"]` pour la note et le lieu sous un en-tête de Formation. Elles n'existent que dans les
+sections qui utilisent l'en-tête sur une ligne, pas dans la barre latérale ni dans les sections avec plus d'une colonne. Les styles personnalisés l'emportent toujours sur les réglages **Entrées**, donc une règle sur `item-header` peut restyliser ou retirer l'accent.
+
+### Non pris en charge
+
+Les classes, les pseudo-éléments (`::before`, `::after`), CSS Grid, `@import`, `@font-face` et les autres règles at sauf
+`@media`, `url()` et tout fichier externe, les dégradés, les ombres de boîte générales, les filtres, les animations et les transitions. Utilisez les
+contrôles Design pour les polices, la photo et les changements de mise en page plus larges.
+
+## Guides associés
+
+- [Choisir un modèle](/fr/guides/choosing-a-template) : un autre modèle peut vous mener l'essentiel du chemin sans CSS.
+- [Personnaliser la typographie](/fr/guides/customizing-typography) : polices, tailles et hauteur de ligne depuis Design.
+- [Organiser la mise en page](/fr/guides/arranging-the-layout) : colonnes, barre latérale et sauts de page sans CSS.
+- [Annuler des modifications et historique des versions](/fr/guides/undoing-changes-and-version-history) : revenez à une feuille de style qui fonctionnait.

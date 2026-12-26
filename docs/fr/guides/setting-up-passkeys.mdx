@@ -1,0 +1,62 @@
+---
+title: "Configurer les passkeys"
+description: "Ajoutez une passkey à votre compte Agent4Jobs Resume pour vous connecter avec votre empreinte digitale, votre visage, le code PIN de votre appareil ou une clé de sécurité au lieu d'un mot de passe."
+---
+
+Une passkey vous permet de vous connecter avec la même vérification que vous utilisez pour déverrouiller votre appareil : une empreinte digitale, votre visage, un code PIN ou une clé de sécurité matérielle. Il n'y a pas de mot de passe à taper ou à fuiter, et une passkey ne fonctionne que sur le vrai site Agent4Jobs Resume, donc elle résiste à l'hameçonnage.
+
+Dans l'application native, sélectionnez **Paramètres → Compte → Passkeys** pour ouvrir sa section dans le navigateur intégré authentifié. [Utilisez le même compte que l'application](/fr/guides/updating-your-profile#manage-sign-in-security-in-the-native-app).
+
+## Avant de commencer
+
+Vous avez besoin d'un appareil ou d'un gestionnaire de mots de passe qui prend en charge les passkeys. Les versions récentes de macOS, iOS, Windows, Android, Chrome, Safari, Edge et Firefox le font toutes, tout comme les gestionnaires de mots de passe tels que 1Password et Bitwarden.
+
+Votre adresse e-mail doit être vérifiée, et vous devez vous être connecté au cours des dernières 24 heures. Jusqu'à ce que l'e-mail soit vérifié, **Ajouter une passkey** est désactivé et la ligne dit pourquoi. Sur un serveur qui ne peut pas envoyer d'e-mail, une adresse non vérifiée ne peut pas être vérifiée, donc les passkeys ne lui sont pas disponibles ; un compte déjà vérifié peut toujours les ajouter. Si la vérification de connexion échoue, déconnectez-vous et reconnectez-vous avant d'ajouter une passkey. La récupération de mot de passe retire les passkeys existantes ; inscrivez-les à nouveau ensuite.
+
+## Ajouter une passkey
+
+<Steps>
+  <Step title="Ouvrir Connexion et sécurité">
+    Sélectionnez votre nom en bas de la barre latérale pour ouvrir **Paramètres**. Sur la page **Compte**, trouvez **Passkeys** sous **Connexion et sécurité**.
+  </Step>
+
+<Step title="Sélectionner Ajouter une passkey">
+  Votre navigateur ou appareil vous demande de créer une passkey. Suivez son invite : touchez le capteur d'empreinte digitale, regardez la
+  caméra, saisissez le code PIN de votre appareil, ou insérez et touchez votre clé de sécurité.
+</Step>
+
+  <Step title="Nommer la passkey">
+    Dans **Nommez ce mot de passe**, tapez un nom que vous reconnaîtrez plus tard, comme « MacBook Touch ID » ou « Ordinateur portable de travail », et sélectionnez **Enregistrer le nom**.
+
+    <Frame caption="Donnez à une passkey un nom reconnaissable">
+      <img src="/images/guides/setting-up-passkeys/name-this-passkey.webp" alt="Invite Nommez ce mot de passe avec Docs test passkey saisi, Annuler et Enregistrer le nom" />
+    </Frame>
+
+  </Step>
+</Steps>
+
+La passkey apparaît sous **Passkeys**. Si vous sautez le nom, elle est répertoriée comme **Clé d'accès sans nom**. Vous pouvez ajouter une passkey sur chaque appareil que vous utilisez.
+
+<Frame caption="Gérez vos passkeys depuis Compte">
+  <img
+    src="/images/guides/setting-up-passkeys/passkeys-list.webp"
+    alt="Gestion des passkeys du compte avec la passkey fictive MacBook Pro"
+  />
+</Frame>
+
+## Se connecter avec une passkey
+
+Sur la page de connexion, sélectionnez **Clé d'accès** sous **ou continuer avec** et confirmez sur votre appareil. De nombreux navigateurs suggèrent aussi votre passkey lorsque vous cliquez sur le champ **E-mail ou nom d'utilisateur**. Une connexion par passkey ne demande pas de mot de passe ni de code en deux étapes.
+
+## Retirer une passkey
+
+Sélectionnez **Retirer** à côté de la passkey, puis confirmez **Retirer**. Elle ne peut plus vous connecter. Pour terminer le nettoyage, supprimez-la aussi de votre appareil ou gestionnaire de mots de passe.
+
+## Renommer une passkey
+
+Sélectionnez **Rebaptiser** à côté de la passkey, saisissez son nouveau nom dans **Nommez ce mot de passe**, et sélectionnez **Enregistrer le nom**.
+
+## Guides associés
+
+- [Se connecter](/fr/guides/signing-in) : toutes les façons d'accéder à votre compte.
+- [Configurer la vérification en deux étapes](/fr/guides/setting-up-two-factor-authentication) : une deuxième vérification pour les connexions par mot de passe.

@@ -1,0 +1,154 @@
+---
+title: "Mettre le texte en forme"
+description: "Mettez en forme résumés et descriptions avec la barre d'outils de texte, les menus d'alignement et Plus de mise en forme, les raccourcis clavier, les liens et les suggestions IA facultatives."
+---
+
+Votre résumé et chaque champ de description acceptent du texte mis en forme. Utilisez-le pour rendre les réalisations faciles à parcourir : une liste à puces sous chaque emploi, une phrase en gras là où elle compte, un lien vers un projet. Cette page couvre la barre d'outils de mise en forme, les raccourcis Markdown, les liens, et le bouton **Améliorer**.
+
+## La barre d'outils de mise en forme
+
+Sur un ordinateur, la barre d'outils se trouve toujours au-dessus du texte d'un résumé ou d'une description, et cliquer sur ses boutons ne déplace pas votre curseur. Sur un téléphone, elle s'ancre au-dessus du clavier pendant que vous modifiez ; voir [Sur un téléphone](#on-a-phone).
+
+Sur un ordinateur, un champ de description commence à 200 pixels de haut et grandit avec votre texte. Pour le rendre plus haut, faites glisser son coin inférieur droit.
+
+<Frame caption="La barre d'outils de mise en forme actuelle sous Résumé">
+  <img
+    src="/images/guides/formatting-text/formatting-toolbar.webp"
+    alt="Champ Résumé focalisé avec les réglages Gras, Italique, Souligné, Lien, liste, Alignement du texte, Plus de mise en forme et Améliorer"
+  />
+</Frame>
+
+| Bouton              | Ce qu'il fait                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Gras**            | Met le texte sélectionné en gras.                                                                                                             |
+| **Italique**          | Met le texte sélectionné en italique.                                                                                                           |
+| **Souligné**       | Souligne le texte sélectionné.                                                                                                             |
+| **Lien**            | Ajoute, change ou retire un lien sur le texte sélectionné.                                                                                     |
+| **Liste à puces**   | Transforme le paragraphe actuel en liste à puces, ou le retransforme en paragraphe.                                                               |
+| **Liste numérotée**   | Transforme le paragraphe actuel en liste numérotée, ou le retransforme en paragraphe.                                                               |
+| **Alignement du texte**  | Ouvre **Aligner à gauche**, **Centrer**, **Aligner à droite** et **Justifier**.                                                                  |
+| **Plus de mise en forme** | Ouvre les réglages supplémentaires répertoriés ci-dessous, y compris **Effacer la mise en forme**.                                                               |
+| **Améliorer**         | Suggère une meilleure version de la ligne où se trouve votre curseur. Nécessite un fournisseur IA. Voir [Améliorer une ligne avec l'IA](#improving-a-line-with-ai). |
+
+Un bouton est surligné quand sa mise en forme s'applique là où se trouve votre curseur. Sous le texte, un pied affiche une indication pour le champ et combien de caractères il contient.
+
+### Plus de mise en forme
+
+| Réglage                 | Ce qu'il fait                                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| **Barré**       | Trace une ligne à travers le texte sélectionné.                                   |
+| **Code**                | Donne au texte sélectionné un style de code en ligne.                             |
+| **Surlignage**       | Ajoute ou retire un surlignage derrière le texte sélectionné.                     |
+| **Couleur du texte**          | Choisit une couleur de texte ; **Par défaut** revient à la couleur du modèle.    |
+| **Style de texte**          | Choisit **Paragraphe**, **Titre 1**, **Titre 2** ou **Titre 3**. |
+| **Augmenter le retrait**, **Diminuer le retrait** | Augmente ou diminue le retrait du paragraphe.                         |
+| **Ligne horizontale**     | Insère un séparateur.                                                  |
+| **Effacer la mise en forme**    | Retire les marques de texte, les listes et l'alignement de la sélection.           |
+
+<Frame caption="Plus de mise en forme contient des réglages supplémentaires et Effacer la mise en forme">
+  <img
+    src="/images/guides/formatting-text/more-formatting.webp"
+    alt="Menu Plus de mise en forme avec Barré, Code, Surlignage, Couleur du texte, Style de texte, Augmenter le retrait, Diminuer le retrait, Ligne horizontale et Effacer la mise en forme"
+  />
+</Frame>
+
+### Raccourcis clavier et Markdown
+
+La barre d'outils du site web est un seul arrêt Tab. Utilisez les touches fléchées pour vous déplacer entre ses réglages, puis Entrée ou Espace pour appliquer la mise en forme à la sélection. Les menus d'alignement et de mise en forme gardent cette sélection quand ils s'ouvrent. Tab quitte la barre d'outils.
+
+Vous pouvez mettre en forme sans la barre d'outils :
+
+| Tapez ou appuyez sur                                            | Résultat                 |
+| -------------------------------------------------------- | ---------------------- |
+| <kbd>⌘</kbd> <kbd>B</kbd> (<kbd>Ctrl</kbd> <kbd>B</kbd>) | Gras                   |
+| <kbd>⌘</kbd> <kbd>I</kbd> (<kbd>Ctrl</kbd> <kbd>I</kbd>) | Italique                 |
+| <kbd>⌘</kbd> <kbd>U</kbd> (<kbd>Ctrl</kbd> <kbd>U</kbd>) | Souligné              |
+| `- ` ou `* ` au début d'une ligne                      | Démarre une liste à puces |
+| `1. ` au début d'une ligne                             | Démarre une liste numérotée |
+| `**text**`                                               | Met « text » en gras      |
+| `*text*`                                                 | Met « text » en italique    |
+
+Appuyez sur <kbd>Entrée</kbd> pour une nouvelle puce, et sur <kbd>Entrée</kbd> deux fois pour terminer la liste.
+
+Dans un champ de texte, <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) annule votre saisie dans ce champ. Cliquez en dehors du champ, ou appuyez sur Échap, pour annuler des modifications dans tout le CV.
+
+## Ajouter un lien
+
+<Steps>
+  <Step title="Sélectionnez le texte">Surlignez les mots que vous voulez lier, par exemple un nom de projet.</Step>
+  <Step title="Sélectionnez Lien">La boîte de dialogue **Adresse du lien** s'ouvre avec `https://` rempli.</Step>
+  <Step title="Saisissez l'adresse et confirmez">
+    Tapez ou collez l'adresse web complète, puis sélectionnez **Confirmer**. Le texte devient un lien sur la page et dans le PDF.
+  </Step>
+</Steps>
+
+<Frame caption="Saisissez ou retirez une adresse de lien">
+  <img
+    src="/images/guides/formatting-text/link-address-dialog.webp"
+    alt="Boîte de dialogue Adresse du lien avec un champ https://, Laissez-le vide pour retirer le lien, Annuler et Confirmer"
+  />
+</Frame>
+
+Pour changer un lien, mettez votre curseur dedans et sélectionnez **Lien** à nouveau. Pour le retirer, effacez l'adresse (ou ne laissez que `https://`) et sélectionnez **Confirmer**.
+
+Les liens ne s'ouvrent pas quand vous cliquez dessus dans l'éditeur : vous pouvez donc cliquer dans un texte lié pour le modifier.
+
+## Garder la mise en forme lisible
+
+Utilisez les titres, les couleurs et les surlignages avec parcimonie. Des noms de section clairs, des paragraphes alignés à gauche et des puces courtes rendent un CV plus facile à parcourir. Vérifiez le contraste et relisez le [mode Vérification](/fr/guides/checking-your-resume) avant de postuler ; une mise en forme décorative ne garantit pas qu'un système de suivi des candidatures lira le document correctement.
+
+Pour retirer une mise en forme indésirable, sélectionnez le texte et choisissez **Plus de mise en forme → Effacer la mise en forme**.
+
+Si un tableau importé ne peut pas être modifié en sécurité, l'éditeur garde sa mise en forme et affiche « La mise en forme du tableau d'origine est conservée. Ce contenu est en lecture seule parce qu'il ne peut pas être modifié en sécurité. » Vous pouvez toujours le voir sur la page, mais vous ne pouvez pas le modifier dans la case de texte.
+
+## Améliorer une ligne avec l'IA {#improving-a-line-with-ai}
+
+**Améliorer** réécrit une ligne à la fois : un seul paragraphe de votre résumé ou une seule puce.
+
+<Steps>
+  <Step title="Mettez votre curseur dans la ligne">
+    Cliquez n'importe où dans la ligne que vous voulez améliorer. **Améliorer** est indisponible tant que le curseur n'est pas dans une ligne avec du texte.
+  </Step>
+  <Step title="Sélectionnez Améliorer et choisissez un changement">
+    Choisissez **Verbe plus fort**, **Ajouter un résultat** ou **Le rendre plus court**, ou sélectionnez **Demander autre chose…**, décrivez
+    ce qui devrait changer, et sélectionnez **Demander**. **Ajouter un résultat** demande d'abord ce qui a changé grâce à cette ligne : un nombre, un
+    temps économisé, qui l'a utilisée. Tapez-le et sélectionnez **Ajouter**, ou sélectionnez **Je n'en ai pas encore** pour faire resserrer la formulation
+    sans résultat. Les résultats des autres lignes du champ ne sont jamais déplacés sur celle-ci.
+  </Step>
+  <Step title="Approuvez la destination">
+    Vérifiez le fournisseur, le modèle et les données partagées nommés, puis sélectionnez **Autoriser cette opération**. **Ne pas partager** annule la
+    demande et laisse votre écriture inchangée.
+  </Step>
+  <Step title="Relisez la suggestion">
+    Sélectionnez **Remplacer** pour l'utiliser, **Garder la mienne** pour laisser votre ligne telle qu'elle était, ou **Essayer une autre** pour une
+    suggestion différente. Si la suggestion ajoute des faits, elle vous demande de vérifier qu'ils sont exacts. Si la demande échoue, le panneau
+    dit pourquoi, et **Réessayer** renvoie la même demande.
+  </Step>
+</Steps>
+
+La demande envoie cette ligne, tout le champ actuel et toute instruction de réécriture au fournisseur IA approuvé. Dans Notes, cela inclut tout le champ Notes. Seule cette ligne change, et seulement quand vous sélectionnez **Remplacer**. Si vous modifiez la ligne pendant que la suggestion charge, elle n'est pas appliquée.
+
+Améliorer a besoin d'un fournisseur IA testé et activé. Sur le site web, **Configurer l'IA** dans le panneau Améliorer vous permet d'en connecter un sans quitter le champ. La mise en forme et la modification manuelle fonctionnent sans IA. Voir [Connecter un fournisseur IA](/fr/guides/using-ai).
+
+## Sur un téléphone {#on-a-phone}
+
+Dans un navigateur de téléphone sur les écrans de moins de 768 pixels de large, comme les téléphones et les petites tablettes tenues à la verticale, la barre d'outils s'ancre en bas de l'écran, juste au-dessus du clavier, avec des boutons plus grands. Faites glisser les boutons de mise en forme latéralement pour atteindre chaque action. **Terminé** reste visible à droite ; sélectionnez-le pour fermer le clavier, ou touchez en dehors de la case de texte.
+
+<Frame caption="Les réglages de mise en forme s'ancrent pendant la modification dans un navigateur de téléphone">
+  <img
+    src="/images/guides/formatting-text/phone-formatting-toolbar.webp"
+    alt="Champ de description dans le navigateur du téléphone avec réglages de mise en forme ancrés en bas et Terminé à côté d'eux"
+  />
+</Frame>
+
+Voir [Modifier sur un téléphone ou une tablette](/fr/guides/editing-on-mobile) pour le reste de l'éditeur mobile.
+
+### Dans les applications iOS et Android
+
+La barre d'outils native s'ancre aussi au-dessus du clavier. Faites glisser pour atteindre **Gras**, **Italique**, les deux réglages de liste, **Lien** et **Style de texte**. **Style de texte** contient **Souligné**, **Barré**, **Paragraphe** et **Titre 1–3**. **Améliorer la ligne sélectionnée** et **Terminé** restent à côté des réglages défilants. L'alignement, la couleur du texte, le surlignage, le code, le retrait, les lignes horizontales et l'effacement de la mise en forme ne sont pas des actions de la barre d'outils native ; utilisez le site web pour ces réglages. La mise en forme existante est gardée jusqu'à ce que vous la modifiez.
+
+## Guides associés
+
+- [Remplir vos coordonnées](/fr/guides/filling-in-your-details) : le résumé et vos coordonnées.
+- [Modifier les entrées](/fr/guides/editing-entries) : descriptions pour emplois, projets et autres entrées.
+- [Utiliser l'assistant](/fr/guides/using-the-assistant) : réécritures plus grandes et questions sur tout votre CV.

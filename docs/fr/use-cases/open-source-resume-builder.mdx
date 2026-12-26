@@ -1,0 +1,50 @@
+---
+title: "Créateur de CV open source"
+description: "Agent4Jobs Resume est un créateur de CV open source sous licence MIT : lisez le code, contribuez, traduisez ou exécutez votre propre instance."
+---
+
+Agent4Jobs Resume est un créateur de CV open source. Son code source est public sur [GitHub](https://github.com/reactive-resume/reactive-resume) sous la [licence MIT](/fr/legal/license). Vous pouvez utiliser l'application hébergée sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app), lire exactement comment elle traite vos données, ou exécuter votre propre copie.
+
+## Ce que l'open source signifie ici
+
+- **Tout est au grand jour.** L'éditeur, le moteur de rendu PDF, l'API, le serveur MCP et cette documentation vivent tous dans un seul dépôt public.
+- **La licence MIT est permissive.** Vous pouvez utiliser, modifier et héberger le logiciel, y compris pour une organisation, tant que vous conservez l'avis de licence.
+- **L'application hébergée exécute le même code.** Il n'y a pas d'édition « pro » fermée. Les fonctions sur [agent4jobs.vercel.app](https://agent4jobs.vercel.app) sont les fonctions du dépôt.
+- **Vos données sont portables.** Téléchargez n'importe quel CV en JSON, ou exportez tous vos documents et candidatures en zip depuis **Paramètres → Compte**. Le fichier JSON d'un CV s'importe dans n'importe quelle autre instance d'Agent4Jobs Resume.
+
+## Ce que le logiciel comprend
+
+Agent4Jobs Resume v6 est plus qu'un éditeur de CV. Il couvre toute la recherche d'emploi :
+
+- CV et lettres de motivation comme documents séparés, avec 18 modèles et un design partagé.
+- Mode Vérification pour la lisibilité, les problèmes et les mots-clés de l'offre d'emploi, plus un vérificateur ATS public.
+- Liens publics avec mots de passe et statistiques de consultation.
+- Un suivi des candidatures avec vues tableau, liste, calendrier et aperçus.
+- Un assistant IA facultatif qui utilise votre propre fournisseur.
+- Une API et un serveur MCP pour l'automatisation.
+- Une interface traduite dans plus de 50 langues par des bénévoles.
+
+## Quand emprunter cette voie
+
+Partez du code source si vous voulez auditer comment les données du CV sont stockées et exportées, corriger un bogue, ajouter une traduction ou exécuter l'application vous-même. Si vous voulez seulement écrire un CV, utilisez [agent4jobs.vercel.app](https://agent4jobs.vercel.app) et suivez plutôt le [Démarrage rapide](/fr/getting-started/quickstart).
+
+L'open source ne rend pas un déploiement conforme à lui seul. Si vous exécutez une instance, vous êtes responsable de sa sécurité, de son stockage et de sa confidentialité.
+
+## Contribuer
+
+<CardGroup cols={2}>
+  <Card title="Configuration du développement" icon="code" href="/fr/contributing/development">
+    Exécutez le dépôt localement.
+  </Card>
+  <Card title="Architecture" icon="diagram-project" href="/fr/contributing/architecture">
+    Découvrez comment les applications et les paquets s'articulent.
+  </Card>
+  <Card title="Traductions" icon="language" href="/fr/contributing/translations">
+    Aidez à traduire l'interface dans votre langue.
+  </Card>
+  <Card title="Dépôt GitHub" icon="github" href="https://github.com/reactive-resume/reactive-resume">
+    Parcourez les issues, les pull requests et le code source.
+  </Card>
+</CardGroup>
+
+Pour exécuter votre propre instance, commencez par [Auto-hébergement avec Docker](/fr/self-hosting/docker).

@@ -1,0 +1,313 @@
+---
+title: "Utiliser l'API"
+description: "Créez une clé API Agent4Jobs Resume, envoyez des demandes REST authentifiées pour lire et modifier vos CV, et révoquez les clés dont vous n'avez plus besoin."
+---
+
+L'API REST d'Agent4Jobs Resume permet à vos propres scripts, extensions et automatisations de lire et de modifier vos documents et candidatures. Vous vous authentifiez avec une clé API que vous créez dans les Paramètres. Ce guide vous accompagne dans la création d'une clé, votre première demande et la révocation de la clé lorsque vous avez terminé.
+
+## Avant de commencer
+
+- Vous avez besoin d'un compte Agent4Jobs Resume. Les exemples utilisent l'instance hébergée à `https://agent4jobs.vercel.app`. Si vous auto-hébergez, remplacez-la par votre propre adresse.
+- Une clé API agit en votre nom avec l'accès que vous choisissez lorsque vous la créez. Une clé **Lecture seule** peut lire l'ensemble de votre compte ; une clé **Lecture, écriture et suppression** peut aussi le modifier et le supprimer. Quiconque possède une clé peut l'utiliser, traitez-la donc comme un mot de passe.
+
+## Créer une clé API
+
+<Steps>
+  <Step title="Ouvrir les paramètres Développeur">
+    Sélectionnez votre nom en bas de la barre latérale pour ouvrir les **Paramètres**, puis ouvrez **Développeur**. Vous pouvez aussi appuyer sur <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> sous Windows et Linux) et taper « Clés API ».
+  </Step>
+  <Step title="Commencer une nouvelle clé">
+    Dans la section **Clés API**, sélectionnez **Nouvelle clé**.
+  </Step>
+  <Step title="Nommer la clé, choisir son accès et son expiration">
+    Sous **À quoi sert-elle ?**, saisissez un nom qui vous rappelle où la clé est utilisée, comme « Script de synchronisation de CV ». Sous **Accès**, choisissez **Lecture seule** sauf si l'outil doit modifier vos documents ; **Lecture, écriture et suppression** lui permet aussi de les modifier et de les supprimer. Sous **Expire**, choisissez **30 jours**, **90 jours** ou **Jamais**, puis sélectionnez **Créer la clé**. Si vous vous êtes connecté il y a plus d'un jour, on vous demande d'abord de vous reconnecter.
+
+    <Frame caption="Choisissez l'accès et l'expiration d'une clé">
+      <img src="/images/guides/using-the-api/new-api-key-dialog.webp" alt="Boîte de dialogue Nouvelle clé API avec À quoi sert-elle, Lecture seule ou Lecture écriture et suppression, et les choix d'expiration" />
+    </Frame>
+
+  </Step>
+  <Step title="Copier la clé">
+    Sélectionnez **Copier**, stockez la clé en lieu sûr (un gestionnaire de mots de passe ou le magasin de secrets de votre déploiement), puis sélectionnez **Terminé**. Les nouvelles clés commencent par `rr_`, afin que les scanners de secrets puissent repérer celle qui fuit dans un dépôt. Envoyez la clé dans l'en-tête `x-api-key`. Pour un client MCP, **Copier la configuration MCP** copie une entrée de serveur prête à coller avec l'adresse de cette instance et la clé dans son en-tête.
+
+    <Frame caption="Copiez une nouvelle clé une fois ; valeur d'exemple masquée">
+      <img src="/images/guides/using-the-api/api-key-shown-once.webp" alt="Boîte de dialogue Nouvelle clé API avec la valeur de clé unique masquée pour l'exemple, Copier, un rappel de l'envoyer dans l'en-tête x-api-key, Copier la configuration MCP, et Terminé" />
+    </Frame>
+
+    <Warning>
+      Agent4Jobs Resume n'affiche la clé qu'une fois. Si vous la perdez, révoquez-la et créez-en une nouvelle.
+    </Warning>
+
+  </Step>
+</Steps>
+
+Vos clés sont listées dans le tableau **Clés API** avec leur accès (**Lecture seule** ou **Accès complet**), la date de création de chacune, la date de sa dernière utilisation et son expiration. L'application mobile affiche les mêmes détails sous **Paramètres → Compte → Clés API**. Les clés expirées disparaissent de la liste et cessent de fonctionner.
+
+<Frame caption="Les clés API vivent dans Développeur">
+  <img
+    src="/images/guides/using-the-api/api-keys-section.webp"
+    alt="Clés API dans les paramètres Développeur avec deux clés fictives et leur accès et expiration"
+  />
+</Frame>
+
+## Paramètres de partage public {#public-sharing-settings}
+
+Les contrôles de partage appartiennent aux métadonnées du CV, en dehors de l'objet `data` du CV :
+
+| Champ                 | Signification                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPublic`            | Publie ou dépublie la page web. Publier une page qui n'était pas publique rend le CV principal lorsque le compte n'a pas de CV principal et que la demande ne définit pas `isPrimary`. |
+| `showDownloadButtons` | Permet aux visiteurs de télécharger le PDF public. Le propriétaire conserve l'accès au téléchargement.                                                                                                          |
+| `allowWordDownload`   | Permet aux visiteurs de télécharger le fichier Word public. Par défaut `false`.                                                                                                                |
+| `showInSearchEngines` | Opte pour l'indexation par les moteurs de recherche d'un CV publié et non protégé par mot de passe. Par défaut `false`.                                                                                            |
+| `hideContactDetails`  | Masque les champs de contact dédiés des représentations publiques. Par défaut `false`.                                                                                                    |
+| `isPrimary`           | Sélectionne le CV du compte pour `/<username>` et son domaine vérifié. Seul un CV publié peut devenir principal.                                                                   |
+
+Les valeurs `slug` nouvelles ou modifiées doivent comporter de 1 à 64 caractères : des lettres latines a–z et des chiffres séparés par des traits d'union simples.
+Une valeur invalide renvoie `INVALID_SLUG` (HTTP 400). Les lectures et mises à jour qui conservent un slug hérité inchangé restent
+prises en charge. Les renommages préservent une ancienne adresse pendant 30 jours.
+
+Un slug généré à la création après ce changement suit le nom du CV tant que le CV n'a jamais été publié : un
+renommage ou le nouveau titre d'un CV vierge le déplace, sans redirection, puisque personne ne l'a reçu. Publier le CV
+ou définir `slug` conserve le slug à partir de là. Les slugs générés sautent les adresses depuis lesquelles l'ancienne adresse d'un autre CV redirige encore. Un titre ou un nom sans caractères inscriptibles (par exemple un texte uniquement CJK ou uniquement emoji) conserve l'adresse neutre `resume`, ou le prochain `resume-N` libre.
+
+Les slugs générés avant ce changement ne suivent jamais le nom. Renommer un tel CV conserve son adresse.
+
+Les opérations authentifiées de domaine personnalisé vivent sous `/api/openapi` : `GET /custom-domain`, `PUT /custom-domain` avec
+`{ "hostname": "resume.example.com" }`, `POST /custom-domain/verify`, et `DELETE /custom-domain`.
+Le statut inclut la cible DNS, le nom/valeur TXT de propriété, le statut de vérification et l'heure de la dernière vérification. Ces routes
+renvoient `PRECONDITION_FAILED` (HTTP 412) lorsque l'opérateur n'a pas activé les domaines personnalisés. Utilisez l'onglet Référence API pour les schémas complets de demande et de réponse, et
+[Domaines de partage](/fr/self-hosting/sharing-domains) pour les prérequis du serveur.
+
+Les lectures, pages et PDF de CV publics appliquent la visibilité et l'accès par mot de passe et omettent le contenu masqué et les
+notes privées. Le propriétaire connecté est exempté de son propre défi de mot de passe public. Les PDF des visiteurs appliquent aussi le paramètre de téléchargement. Télécharger le fichier et enregistrer un téléchargement explicite de visiteur sont des opérations distinctes ;
+récupérer un PDF seul n'enregistre pas un événement de téléchargement.
+
+Les liens d'aperçu générés par le propriétaire sont une façon distincte et temporaire de relire le rendu public avant publication.
+Quiconque détient ce lien d'aperçu peut l'ouvrir pendant sa durée de vie de 15 minutes, gardez-le donc privé.
+
+## Faire votre première demande
+
+L'API REST vit sous `/api/openapi` sur votre instance. Envoyez votre clé dans l'en-tête `x-api-key`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+La réponse est un tableau JSON de vos CV, sans leur contenu complet :
+
+```json
+[
+  {
+    "id": "01a0efa5-6529-745e-950a-521ef5b8afc7",
+    "name": "Game Developer Resume",
+    "slug": "game-developer-resume",
+    "tags": ["games"],
+    "isPublic": false,
+    "showDownloadButtons": true,
+    "isLocked": false,
+    "createdAt": "2026-09-30T00:09:49.101Z",
+    "updatedAt": "2026-09-30T00:09:49.101Z"
+  }
+]
+```
+
+Récupérez un CV avec ses données complètes, en utilisant un ID de la liste :
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/01a0efa5-6529-745e-950a-521ef5b8afc7" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+Pour les corps de demande, envoyez du JSON avec `Content-Type: application/json`. Par exemple, créez un CV rempli de contenu d'exemple :
+
+```bash
+curl -X POST "https://agent4jobs.vercel.app/api/openapi/resumes" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Product Designer Resume", "tags": ["design"], "withSampleData": true }'
+```
+
+La réponse est l'ID du nouveau CV sous forme de chaîne JSON.
+
+<Tip>
+  Pour modifier quelques champs dans un CV sans envoyer l'ensemble du document, utilisez [JSON Patch](/fr/guides/using-the-patch-api).
+</Tip>
+
+## Trouver le point de terminaison dont vous avez besoin
+
+Chaque point de terminaison, avec ses paramètres, son corps de demande et ses réponses, est listé dans l'onglet **Référence API** de ces docs. Votre propre instance sert aussi le document OpenAPI lisible par machine à `/api/openapi/spec.json` (par exemple `https://agent4jobs.vercel.app/api/openapi/spec.json`). Utilisez la spécification de la version que vous exécutez lorsque vous générez un client.
+
+| Zone          | Chemins                                   | Ce que vous pouvez faire                                                                                                                                        |
+| ------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CV       | `/resumes`, `/resumes/{id}`             | Lister, lire, créer, importer, mettre à jour, patcher, verrouiller, dupliquer, déplacer vers la Corbeille, définir un mot de passe de partage, télécharger un PDF, lire l'historique des versions et les statistiques |
+| Lettres de motivation | `/cover-letters`                        | Lister, lire, créer, mettre à jour, dupliquer, exporter et importer des lettres, restaurer des versions, actualiser leur design à partir d'un CV                                 |
+| Documents     | `/documents`                            | Travailler sur les CV et lettres : renommer, étiqueter, verrouiller, lier à une candidature, déplacer vers la Corbeille, restaurer ou supprimer des documents sélectionnés, vider la Corbeille           |
+| Candidatures  | `/applications`                         | Suivre les candidatures : étapes, notes, entretiens, PDF joints, modifications en masse, importation, statistiques                                                     |
+| IA            | `/ai-providers`, `/ai`, `/agent`        | Gérer vos fournisseurs d'IA, exécuter des outils IA tels que l'importation de CV depuis PDF, travailler avec les conversations de l'assistant                                               |
+| Compte       | `/auth/account/export`, `/auth/account` | Exporter les données de votre compte, supprimer votre compte                                                                                                          |
+
+Des flux d'application supplémentaires ont des points de terminaison REST :
+
+| Flux                                                                                | Point de terminaison                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Importations PDF, JSON Resume, Agent4Jobs Resume v4/actuelle, LinkedIn                          | `POST /resumes/file-imports`                                                     |
+| Aperçu d'importation PDF sans enregistrement                                                       | `POST /resumes/file-previews`                                                    |
+| Exportations PDF, Word, OpenDocument, Markdown et JSON                                      | `GET /resumes/{id}/exports/{format}`, `GET /cover-letters/{id}/exports/{format}` |
+| Rendus PDF des données de CV ou de lettre de motivation que vous envoyez, enregistrées ou non                       | `POST /resumes/pdf-renders`, `POST /cover-letters/pdf-renders`                   |
+| Contrôles de contenu de l'éditeur et correspondance de termes d'emploi                                             | `GET /resumes/{id}/checks`, `POST /resumes/{id}/job-matches`                     |
+| Vérificateur de lisibilité PDF public                                                          | `POST /pdf-checks`                                                               |
+| Téléversements et suppression de fichiers                                                               | `POST /files`, `DELETE /files`                                                   |
+| Paramètres d'intégration de recherche web et tests de connexion                                    | `/integrations/web-access`                                                       |
+| Connexion, sessions, profil, mots de passe, authentification à deux facteurs, clés d'accès et clés API | `/api/auth/*` (en dehors de `/api/openapi`)                                           |
+
+Les flux d'authentification utilisent l'API HTTP native de Better Auth et son propre contrat d'erreur. Votre instance publie leur spécification à `/api/auth/open-api/generate-schema` ; utilisez cette spécification pour les méthodes d'authentification activées. Les interactions du navigateur telles que le zoom, les boîtes de dialogue d'impression et l'annulation locale ne nécessitent pas de points de terminaison serveur distincts : utilisez les modifications de document, les versions et les exportations pour les flux de données correspondants.
+
+`GET /api/health` (en dehors de `/api/openapi`) rapporte si l'instance ainsi que sa base de données et son stockage sont sains. Il n'a besoin d'aucune clé.
+
+## Importations et exportations
+
+Les importations de fichiers acceptent un formulaire multipart. Le format est l'un de `PDF`, `REACTIVE_RESUME`, `REACTIVE_RESUME_V4`, `JSON_RESUME` ou `LINKEDIN` ; la taille maximale de fichier est de 10 Mio. Les importations PDF lisent la couche de texte sans IA. Pour prévisualiser un PDF sans l'enregistrer, envoyez-le comme `file` à `POST /resumes/file-previews`. La réponse inclut `data`, `source.lines` et `source.links`. Le lecteur vérifie jusqu'à 30 pages. S'il ne lit qu'une partie du fichier, `source.partial` est `true` et `data` est `null`. Un PDF sans lignes lisibles renvoie aussi `null` pour `data`. L'analyse PDF et Word assistée par IA reste disponible sous `/ai/pdf-parses` et `/ai/docx-parses` ; enregistrez les données résultantes via `/resumes/imports`.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/file-imports" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -F "format=JSON_RESUME" -F "file=@resume.json"
+
+curl "https://agent4jobs.vercel.app/api/openapi/resumes/RESUME_ID/exports/docx" \
+  -H "x-api-key: YOUR_API_KEY" -o resume.docx
+```
+
+Les exportations acceptent `pdf`, `docx`, `odt`, `md` ou `json` et renvoient un fichier téléchargeable. Elles appliquent la propriété du document. Les rendus PDF prennent les `data` du CV ou une `letter` de motivation (avec des `words` optionnels pour localiser ses salutations) dans un corps JSON d'au plus 4 Mio, renvoient le PDF et ne stockent rien. Le vérificateur public accepte un `file` multipart (PDF, maximum 25 Mo) et un texte `jobDescription` optionnel. Il ne stocke rien, examine au plus 30 pages et rapporte la troncature ou les contrôles sautés. L'analyse a un délai de 45 secondes. Les limites de demande du fournisseur d'hébergement s'appliquent toujours.
+
+## Pagination et mises à jour partielles
+
+Les points de terminaison de collection prennent en charge `limit` (1–100) et `offset` (basé sur zéro). Pour les réponses en tableau existantes, omettre les deux préserve le tableau complet pour compatibilité. Fournir uniquement `offset` sélectionne une taille de page de 20. L'en-tête `X-Total-Count` rapporte le total avant découpage ; les réponses paginées incluent aussi `X-Limit` et `X-Offset`. La liste des lettres de motivation conserve sa réponse `{ items, total }` existante et sa pagination par défaut.
+
+Les candidatures exposent aussi `GET /applications/summary` pour les vues en liste. Il accepte les mêmes paramètres `status`, `tags`, `limit` et `offset` que `GET /applications`, mais ne renvoie que des champs de liste légers et l'activité d'étape/entretien ; les descriptions d'emploi, notes, exigences, métadonnées IA et champs de documents téléversés sont omis. Utilisez `GET /applications/{id}` lorsque vous avez besoin des détails complets d'une candidature. La réponse `/applications` d'origine reste inchangée pour les intégrations qui ont besoin de l'objet candidature complet.
+
+Définissez `includeInitialDetails` (0–6) pour joindre des objets `initialDetail` complets pour les premières candidatures dans les ordres de liste par défaut web et mobile. Une valeur de N inclut l'union des N premières lignes de chaque client, donc au plus 2N lignes reçoivent des détails complets ; les candidatures fermées sont exclues sauf si elles sont explicitement sélectionnées avec `status`. Omettez le paramètre pour garder la réponse entièrement légère.
+
+```bash
+curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \
+  -H "x-api-key: YOUR_API_KEY" -i
+```
+
+Utilisez `PATCH` pour les mises à jour partielles de candidature, d'entretien, d'entrée de chronologie et de lettre de motivation. Le contenu du CV utilise JSON Patch à `/resumes/{id}` ; les métadonnées utilisent `PATCH /resumes/{id}/metadata`. Les chemins orientés ressources tels que `/resumes/{id}/copies` et `/documents/{type}/{id}/trash` sont préférés pour les nouvelles intégrations. Les routes basées sur des verbes existantes, les routes `PUT` partielles, les formes de réponse et les valeurs d'énumération restent prises en charge.
+
+Les brouillons de lettre de motivation de candidature à `POST /applications/{id}/ai/message-drafts` conservent `text` et `coverLetterId`, et ajoutent `reviewRequired: true`, les `aiOperationIds` enregistrés et `aiUsage`. Le corps de la nouvelle lettre liée reste vide : montrez le texte pour approbation avant de l'enregistrer avec `PATCH /cover-letters/{coverLetterId}`, l'`expectedRevision` actuel de la lettre, et ces ID d'opération. Convertissez le texte brut approuvé en paragraphes HTML échappés pour `content`. Ne traitez pas l'ID renvoyé comme une acceptation du texte généré. Le mode suivi renvoie toujours du texte sans créer ni envoyer de lettre.
+
+`POST /applications/{id}/ai/tailored-resumes` conserve `resumeId` et `name`, mais le contenu généré est maintenant en attente de revue. Il crée une copie privée inchangée en utilisant les règles normales de copie pour emploi, puis appelle l'assistant existant avec le CV et l'offre, sans notes privées, Connaissances ni accès web. `reviewRequired: true` identifie cette limite. `conversation` contient les propositions canoniques en attente ou les questions de clarification et leurs références d'origine de modèle/demande. Ouvrez `/builder/{resumeId}?assistant={conversation.thread.id}` pour les relire dans l'application, ou utilisez le patch de CV protégé existant et les reçus de proposition après approbation explicite. Les candidatures enregistrées peuvent lier vers la copie ; les liens de documents envoyés sont préservés. Une réponse échouée renvoie `generationStatus: "interrupted"` avec la copie inchangée et toute conversation disponible. Une demande annulée peut aussi laisser cette copie dans Documents. Lisez avant de réessayer ; répéter cette opération peut créer une autre copie. Créer ou accepter une proposition n'envoie jamais une candidature.
+
+## Nouvelles tentatives
+
+Les opérations qui changent l'état n'implémentent pas `Idempotency-Key`. Traitez les mutations comme dangereuses à réessayer automatiquement, y compris les demandes qui ont expiré : la modification pourrait déjà avoir eu lieu. Lisez la ressource actuelle avant de décider de répéter une écriture. Répéter des opérations de création, copie, importation ou IA peut créer des doublons ou entraîner des frais de fournisseur.
+
+Deux créations prennent un `newId` optionnel, un UUID que vous choisissez : créer une candidature et copier un CV pour un emploi. Répéter la même demande avec le même `newId` renvoie ce que la première a enregistré, sans l'enregistrer à nouveau. Le même `newId` avec une demande différente, un déjà utilisé par un CV ou une candidature, ou un dont la copie ou l'emploi a depuis été supprimé ou déplacé vers la Corbeille renvoie `409` (`CONFLICT`) et ne modifie rien.
+
+Les déplacements en masse `PATCH /applications` prennent un `expectedStages` optionnel : l'étape de chaque candidature, et l'ID de son dernier changement d'étape, lorsque vous avez choisi le déplacement. Une candidature qui a changé depuis est laissée telle quelle. La réponse liste l'étape de chaque candidature déplacée telle qu'enregistrée, avec son dernier changement d'étape, à envoyer comme étape attendue d'un déplacement ultérieur. Marquer une candidature comme postulée (`POST /career/workspace/{applicationId}/submit`) et appliquer les modifications d'un message (`POST /career/saved/{id}/apply`) répondent de la même manière, avec `stages`. Lorsque `expectedStages` porte un ID de changement d'étape, la voie n'est pas comparée : un déplacement de voie seule ajoute un changement d'étape, et les candidatures d'une étape retirée se déplaçant vers son remplacement n'est pas un déplacement.
+
+## Méthodes d'authentification
+
+L'API accepte trois types d'identifiants :
+
+1. `x-api-key: <key>`:: une clé API des Paramètres. Utilisez-la pour les scripts et les serveurs.
+2. `Authorization: Bearer <token>` : un jeton d'accès OAuth, que les clients MCP obtiennent lorsque vous les connectez avec OAuth. Voir [Utiliser le serveur MCP](/fr/guides/using-the-mcp-server).
+3. Le cookie de session d'un navigateur connecté.
+
+Les clients OAuth doivent envoyer `resource=<instance origin>` (par exemple `resource=https://agent4jobs.vercel.app`) sur les demandes d'autorisation, d'échange de jeton et d'actualisation. Découvrez la ressource exacte à `/.well-known/oauth-protected-resource`. L'autorisation sans `resource` est refusée avec `invalid_target` avant la connexion. L'erreur va à l'adresse de redirection du client lorsque le client est activé et que l'adresse correspond exactement à son enregistrement ; sinon le serveur répond `400` directement. Les comptes invités doivent créer un compte avant de se connecter.
+
+Envoyez un identifiant. Lorsque plusieurs sont présents, le serveur essaie la clé API, le jeton bearer, puis le cookie de session, en utilisant le premier identifiant valide. Les demandes authentifiées par cookie avec une `Origin` étrangère ou des métadonnées de récupération inter-sites sont rejetées ; les clés API explicites et les jetons bearer ne reposent pas sur les cookies du navigateur.
+
+La suppression de compte (`DELETE /auth/account`) nécessite une session de navigateur ; les clés API et les jetons OAuth reçoivent `403 FORBIDDEN`. Supprimez votre compte dans **Paramètres → Compte**.
+
+Une demande privée sans identifiants valides obtient `401` avec le code `UNAUTHORIZED`. Les opérations publiques sont marquées avec `security: []` dans la spécification OpenAPI. Les CV publics appliquent toujours la visibilité, le statut de corbeille et les mots de passe de partage, et masquent les données privées.
+
+Remplacer ou retirer une pièce jointe PDF de candidature existante nécessite `api:delete` ainsi que `api:write`. Les intégrations en écriture seule peuvent joindre le premier fichier mais ne peuvent pas en supprimer un antérieur en le remplaçant.
+
+Les réponses de données REST utilisent `Cache-Control: no-store`. Les images de profil téléversées sont publiques ; les autres fichiers téléversés nécessitent les identifiants du propriétaire, y compris les demandes de téléchargement conditionnelles. Les pièces jointes de l'assistant ne sont pas exposées via l'URL de téléversements. Les URL de fichiers inconnues et non autorisées renvoient `404`.
+
+## Limites
+
+| Limite                                                                                           | Valeur                                                         |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Demandes par clé API                                                                            | 1 000 par heure                                                |
+| Modifications d'un CV, document ou candidature (créer, mettre à jour, patcher, verrouiller, dupliquer, supprimer) | 300 par minute                                                |
+| Téléchargements PDF d'un CV (`GET /resumes/{id}/pdf`)                                           | 5 par minute                                                  |
+| Téléchargements PDF sur tous vos CV                                                           | 30 par minute                                                 |
+| Rendus PDF par compte (`/resumes/pdf-renders`, `/cover-letters/pdf-renders`)                  | 60 par minute                                                 |
+| Contrôles PDF publics par adresse client                                                            | 5 par minute                                                  |
+| Taille du corps de demande REST (avant les limites spécifiques au point de terminaison)                                        | 40 Mio                                                        |
+| Demandes IA par compte (la transcription vocale et la parole comptent séparément)                       | 20 par minute                                                 |
+| Taille du corps de demande sur les installations Vercel                                                       | 4,5 Mo (voir [Grandes demandes RPC](/fr/guides/large-rpc-requests)) |
+
+Les limites de procédure s'appliquent en production. Lorsque vous atteignez une limite, l'API répond avec `429`. Sur une installation auto-hébergée, `FLAG_DISABLE_API_RATE_LIMIT` désactive la limite par clé ainsi que les limites de connexion ; les limites de procédure se désactivent aussi (voir [Variables d'environnement](/fr/self-hosting/environment-variables)).
+
+## Erreurs
+
+Les erreurs reviennent en JSON avec un `code` lisible par machine, le `status` HTTP et un `message`. Les erreurs de validation incluent aussi les champs en échec dans `data.issues`.
+
+```json
+{ "defined": false, "code": "NOT_FOUND", "status": 404, "message": "Not Found" }
+```
+
+Branchez sur `code` plutôt que sur le texte du message. L'entrée invalide utilise `400`, l'authentification manquante `401`, les actions interdites `403`, les ressources manquantes ou inaccessibles `404`, les conflits `409`, les demandes surdimensionnées `413`, les limites de débit `429`, et les échecs inattendus `500`. Les échecs inattendus n'exposent pas les détails d'exception internes.
+
+## Révoquer une clé
+
+<Steps>
+  <Step title="Trouver la clé">
+    Ouvrez les **Paramètres**, puis **Développeur**. Dans le tableau **Clés API**, trouvez la clé que vous voulez arrêter.
+  </Step>
+  <Step title="La révoquer">
+    Sélectionnez **Révoquer**. La clé cesse de fonctionner immédiatement, et un message confirme quelle clé vous avez révoquée.
+
+    <Frame caption="Révoquez une clé dont vous n'avez plus besoin">
+      <img src="/images/guides/using-the-api/revoke-key-undo-toast.webp" alt="Message de révocation de clé API avec Annuler pour la clé fictive Script de synchronisation de CV, avec une autre clé toujours listée dans les paramètres actuels avec la navigation Profil autonome" />
+    </Frame>
+
+  </Step>
+  <Step title="Annuler si vous avez révoqué la mauvaise clé">
+    Sélectionnez **Annuler** dans le message pour réactiver la clé. Lorsque le message se ferme, la clé est supprimée pour de bon.
+  </Step>
+</Steps>
+
+## Le point de terminaison RPC
+
+L'application web parle au serveur via oRPC à `/api/rpc`, en utilisant les mêmes procédures, autorisation et validation que l'API REST. Il utilise le format filaire propre d'oRPC, et ses noms de procédure suivent le code source de l'application plutôt qu'un contrat publié. Pour les intégrations, utilisez l'API REST sous `/api/openapi`, qui a une spécification documentée et générée.
+
+## Changements depuis la v5
+
+Si vous avez construit contre l'API v5, vérifiez ces changements :
+
+- **Dates structurées.** Les entrées datées ont un objet `dates` (`start`, `end`, `present`). Les champs de texte `period` et `date` sont toujours renvoyés, mais le serveur les réécrit à partir de `dates` à chaque enregistrement, donc écrire uniquement le texte n'a aucun effet. Voir [Utiliser l'API patch](/fr/guides/using-the-patch-api#dates).
+- **Les lettres de motivation sont leurs propres documents.** Les CV ne contiennent plus de lettres de motivation. Utilisez les points de terminaison `/cover-letters`. Si vous envoyez un CV qui contient encore une section lettre de motivation (par exemple une ancienne exportation), le serveur enregistre chaque lettre comme une lettre de motivation distincte et retire la section du CV.
+- **Lien de candidature.** `GET /resumes/{id}` inclut `applicationId` pour un CV adapté. La Corbeille et la nomination automatique restent gérées via l'API documents.
+- **Aucun PDF de lettre de motivation depuis les CV.** `GET /resumes/{id}/pdf` n'accepte que `target=resume` (ou aucune cible). Les anciens liens de téléchargement signés qui demandent une lettre de motivation renvoient `404`.
+- **Supprimer déplace vers la Corbeille.** `DELETE /resumes/{id}` et `DELETE /cover-letters/{id}` déplacent le document vers la Corbeille pendant 30 jours. Utilisez les points de terminaison `/documents/restore` et `/documents/purge` pour le récupérer ou le supprimer immédiatement.
+- **Étapes de candidature.** L'étape `rejected` et le drapeau `archived` ont disparu. Fermez une candidature avec l'étape `closed` et un `closedReason` (`not-selected`, `withdrew`, `accepted-other` ou `no-response`).
+- **Versions de CV.** Les versions ont un `kind` et un `name` optionnel au lieu d'une étiquette en texte libre.
+
+Les auto-hébergeurs mettant à niveau une installation peuvent lire [Migrer depuis la v5](/fr/self-hosting/upgrading-to-v6).
+
+## Guides associés
+
+<CardGroup cols={2}>
+  <Card title="Utiliser l'API patch" href="/fr/guides/using-the-patch-api">
+    Modifiez des champs individuels d'un CV avec JSON Patch.
+  </Card>
+  <Card title="Utiliser le serveur MCP" href="/fr/guides/using-the-mcp-server">
+    Laissez des clients IA tels que Claude ou Cursor travailler avec vos documents.
+  </Card>
+  <Card title="Schéma JSON Agent4Jobs Resume" href="/fr/guides/json-resume-schema">
+    La structure des données de CV, pour la validation et la génération de code.
+  </Card>
+  <Card title="Grandes demandes RPC" href="/fr/guides/large-rpc-requests">
+    Comment les grands corps de demande atteignent les installations Vercel.
+  </Card>
+</CardGroup>
+
+Les événements d'étape peuvent inclure un `writeSequence` assigné par le serveur. Il enregistre l'ordre d'écriture indépendamment de la date `at` modifiable ; les anciens événements peuvent l'omettre. Les réponses `stages` de soumission Carrière et d'application de message ne reconnaissent que l'étape écrite par cet appel. Les répétitions acceptées renvoient un tableau vide, elles ne peuvent donc pas reconnaître un déplacement ultérieur d'un autre appareil. Rechargez avant de faire un autre déplacement après une réponse perdue.
+
+`POST /applications/{id}/ai/prepare` renvoie une revue contenant des propositions d'assistant canoniques en attente, un brouillon de lettre canonique non enregistré et des brouillons pour jusqu'à cinq questions de formulaire collées (2 000 caractères chacune). Approuvez via les écritures protégées existantes de CV/lettre/espace de travail. `POST /applications/{id}/ai/evidence-proposal` nécessite un fait de Connaissances actif et possédé explicitement relié à une preuve d'Adéquation. Ces routes n'envoient jamais de candidatures. Les résultats numériques de score de correspondance conservent leur contrat entier avec des ID d'opération additifs et la provenance de demande fournisseur/modèle ; la revue d'Adéquation qualitative reste distincte.

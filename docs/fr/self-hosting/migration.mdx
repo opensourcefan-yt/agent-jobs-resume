@@ -1,0 +1,234 @@
+---
+title: "Migration depuis v4"
+description: "Déplacez les utilisateurs et les CV d'une instance Agent4Jobs Resume v4 auto-hébergée vers la version actuelle, en important les CV un par un ou avec les scripts de migration."
+---
+
+Agent4Jobs Resume v4 utilisait un schéma de base de données différent, vous ne pouvez donc pas mettre à niveau une installation v4 sur place. À la place, vous configurez une nouvelle installation à côté et copiez vos utilisateurs et CV. Cette page couvre ce déplacement. Pour mettre à niveau une installation v5 existante, voir plutôt [Migration depuis v5](/fr/self-hosting/upgrading-to-v6).
+
+<Warning>
+  Gardez votre instance v4 en cours d'exécution jusqu'à ce que chaque utilisateur et CV soit dans la nouvelle installation et que vous ayez vérifié le résultat.
+  C'est votre repli si quelque chose va mal. Travaillez uniquement sur l'infrastructure et les sauvegardes que vous êtes autorisé à exploiter.
+</Warning>
+
+## Avant de commencer
+
+Il vous faut :
+
+- Votre instance v4 en cours d'exécution, et une sauvegarde récente de sa base de données PostgreSQL.
+- L'accès à la base de données v4 (la source) et à une nouvelle base de données PostgreSQL vide pour la nouvelle installation (la cible).
+- Un plan pour la nouvelle installation. [Auto-hébergement avec Docker](/fr/self-hosting/docker) est le choix habituel.
+
+## Choisir une méthode
+
+| Méthode                                                  | Idéal pour               | Comment ça fonctionne                                                                                     |
+| ------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| [Importer les CV un par un](#import-resumes-one-by-one) | Une poignée de CV   | Chaque personne exporte ses CV v4 en JSON et les importe dans la nouvelle installation.         |
+| [Exécuter les scripts de migration](#run-the-migration-scripts) | Beaucoup d'utilisateurs et de CV | Les scripts copient les utilisateurs, les méthodes de connexion, les CV et les statistiques directement de base de données à base de données. |
+
+## Importer les CV un par un {#import-resumes-one-by-one}
+
+La version actuelle lit directement les exports JSON v4 et les convertit.
+
+<Steps>
+  <Step title="Exportez depuis v4">Dans votre instance v4, ouvrez chaque CV et exportez-le en JSON.</Step>
+  <Step title="Importez dans la nouvelle installation">
+    Connectez-vous à la nouvelle installation (créez d'abord un compte si nécessaire), sélectionnez **Importer** dans Documents et choisissez le
+    fichier JSON. Agent4Jobs Resume reconnaît le format v4 tout seul. Voir [Importer des CV](/fr/guides/importing-resumes)
+    pour les détails.
+  </Step>
+  <Step title="Vérifiez et répétez">
+    Parcourez le CV importé, surtout les dates et la mise en page, puis répétez pour le suivant.
+  </Step>
+</Steps>
+
+## Exécuter les scripts de migration {#run-the-migration-scripts}
+
+Les scripts vivent dans le dépôt à l'étiquette `v5.0.20`, la dernière version qui les inclut. Ils ont été écrits contre le schéma de base de données de cette version, vous créez donc d'abord la base de données cible avec cette version, exécutez les scripts, et seulement ensuite démarrez la version actuelle, qui amène les données en avant avec ses propres migrations.
+
+<Warning>
+  N'exécutez pas les scripts contre une base de données qu'une version plus récente a déjà configurée. Ils ne remplissent pas les colonnes ajoutées
+  plus tard (comme l'`issuer` de connexion ajouté en v5.2.8), donc les utilisateurs migrés pourraient échouer à se connecter. Démarrer la version actuelle
+  après les scripts remplit ces colonnes.
+</Warning>
+
+### Préparer les scripts
+
+Installez `tsx` et un chargeur `.env` comme `dotenvx` sur la machine qui exécute les scripts, puis récupérez l'étiquette :
+
+```bash
+npm install -g tsx @dotenvx/dotenvx
+git clone --depth=1 --branch v5.0.20 https://github.com/reactive-resume/reactive-resume.git reactive-resume-migration
+cd reactive-resume-migration
+pnpm install
+```
+
+Utilisez ce checkout uniquement pour exécuter la migration. Votre installation réelle exécute la version actuelle.
+
+Créez un fichier `.env` à la racine du checkout :
+
+```bash .env
+# La NOUVELLE base de données vide (cible)
+DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume"
+
+# L'ANCIENNE base de données v4 (source)
+PRODUCTION_DATABASE_URL="postgresql://user:password@localhost:5432/reactive_resume_v4"
+```
+
+<Warning>
+  Vérifiez deux fois les deux chaînes de connexion. `DATABASE_URL` est la nouvelle cible et `PRODUCTION_DATABASE_URL` est l'ancienne source v4.
+  Les inverser peut détruire des données. `PRODUCTION_DATABASE_URL` n'est utilisé que par ces scripts, jamais par l'application.
+</Warning>
+
+### Créer le schéma cible
+
+Appliquez les migrations `v5.0.20` à la base de données cible vide :
+
+```bash
+dotenvx run -- pnpm db:migrate
+```
+
+### Migrer les utilisateurs
+
+```bash
+dotenvx run -- tsx scripts/migration/user.ts
+```
+
+Le script :
+
+- Lit les utilisateurs v4 par lots et crée des utilisateurs correspondants dans la cible.
+- Copie les méthodes de connexion (e-mail et mot de passe, Google, GitHub, OAuth personnalisé). L'authentification à deux facteurs n'est pas copiée : chaque utilisateur migré commence avec elle désactivée.
+- Écrit `scripts/migration/user-id-map.json`, qui lie chaque ID utilisateur v4 à son nouvel ID. Le script de CV en a besoin.
+- Enregistre la progression dans `scripts/migration/user-progress.json` après chaque lot. Si l'exécution s'arrête, exécutez-le à nouveau pour continuer depuis le dernier lot enregistré.
+
+Il se termine par un résumé des utilisateurs créés, comptes créés et utilisateurs ignorés.
+
+<Warning>
+  L'authentification à deux facteurs migrée est désactivée. Avant de basculer le trafic, dites aux utilisateurs concernés de la réactiver sur
+  la nouvelle installation. Traitez la transition comme un changement de sécurité de compte.
+</Warning>
+
+### Migrer les CV
+
+```bash
+dotenvx run -- tsx scripts/migration/resume.ts
+```
+
+Le script :
+
+- Lit les CV v4 par lots, convertit chacun au nouveau format et l'assigne au bon utilisateur via la carte d'ID.
+- Copie les statistiques de vues et téléchargements, la visibilité publique ou privée et l'état verrouillé.
+- Enregistre la progression dans `scripts/migration/resume-progress.json` après chaque lot, et continue depuis là si vous l'exécutez à nouveau.
+
+Il se termine par un résumé des CV créés, CV ignorés et erreurs.
+
+<Tip>
+  Chaque script supprime son fichier de progression quand il se termine. Gardez `user-id-map.json` comme enregistrement de quel utilisateur v4 est devenu
+  quel nouvel utilisateur. Ne réexécutez pas les scripts contre une cible peuplée pour « corriger » un problème ; examinez d'abord la sauvegarde source, la
+  carte et la cible.
+</Tip>
+
+<Note>
+  Ces scripts historiques enregistrent le nettoyage à la sortie normale, pas sur `SIGINT`. Préférez laisser un lot se terminer avant de
+  l'arrêter. Après une interruption, conservez les fichiers de progression et de carte d'ID et vérifiez le dernier lot avant de reprendre.
+</Note>
+
+### Démarrer la version actuelle
+
+Pointez une installation Agent4Jobs Resume actuelle vers la base de données cible et démarrez-la. Au démarrage, elle applique chaque migration depuis `v5.0.20`, ce qui remplit aussi les nouvelles colonnes pour les utilisateurs migrés. Surveillez les journaux pour `Database migrations completed`.
+
+## Après la migration
+
+<Steps>
+  <Step title="Vérifiez les données">Connectez-vous comme quelques utilisateurs et vérifiez leurs CV par échantillon.</Step>
+  <Step title="Testez l'essentiel">
+    Téléchargez un CV en PDF, et connectez-vous avec e-mail et mot de passe et avec chaque fournisseur social que vous utilisez.
+  </Step>
+  <Step title="Basculez le trafic">Pointez votre DNS ou proxy inverse vers la nouvelle installation.</Step>
+  <Step title="Retirez v4">Après une période de grâce sans problèmes, arrêtez l'instance v4.</Step>
+</Steps>
+
+## Ce qui est transféré
+
+<AccordionGroup>
+  <Accordion title="Mots de passe">
+    Les gens qui se sont inscrits avec e-mail et mot de passe gardent leur mot de passe. Aucune réinitialisation n'est nécessaire.
+  </Accordion>
+  <Accordion title="Photos de profil et images">
+    La base de données stocke des références aux photos, pas les fichiers. Donnez à la nouvelle installation l'accès au même stockage (par
+    exemple le même bucket S3), ou les gens retéléversent leurs photos.
+  </Accordion>
+  <Accordion title="Connexion sociale et OAuth personnalisé">
+    Configurez les mêmes fournisseurs avec les mêmes ID client dans la nouvelle installation. OAuth personnalisé utilise maintenant une URL de rappel différente,
+    mettez donc à jour votre fournisseur comme décrit dans [Authentification unique (SSO)](/fr/self-hosting/sso). À la première
+    connexion, le compte fournisseur est lié à l'utilisateur migré par e-mail. Pour OAuth personnalisé, cela ne fonctionne que si l'e-mail de
+    l'utilisateur était vérifié en v4 ; sinon la connexion s'arrête avec une erreur « account not linked ».
+  </Accordion>
+  <Accordion title="Authentification à deux facteurs">
+    Non transférée. Les utilisateurs qui avaient l'authentification à deux facteurs en v4 se connectent avec leur mot de passe seul, et peuvent la configurer
+    à nouveau dans **Paramètres → Compte**.
+  </Accordion>
+  <Accordion title="Différences de schéma">
+    La `visibility` de v4 est devenue un drapeau public/privé, le `title` d'un CV est devenu son `name`, et les données de CV ont été
+    réorganisées. Les scripts et l'importateur gèrent ces conversions.
+  </Accordion>
+</AccordionGroup>
+
+## Récupérer les CV d'une personne plus tard
+
+Parfois une personne change un CV en v4 après la migration principale, ou un CV n'est pas passé. Traitez cela comme un cas de récupération plutôt que de réexécuter les scripts, et n'écrasez jamais le CV dans la nouvelle installation.
+
+Gardez un enregistrement privé pour chaque cas, hors de Git, parce qu'il lie des identifiants de compte et de CV :
+
+- ID de cas et heure de capture de l'instantané source.
+- Comment vous avez vérifié que la personne possède le compte.
+- ID de CV source et ID de CV cible mappé, s'il y en a un.
+- Condensés de contenu source et cible, et le résultat : `no-op`, `export-copy` ou `blocked`.
+
+<Steps>
+  <Step title="Confirmez qu'une source existe">
+    Vérifiez qu'un instantané source existe et notez quand il a été pris. Les enregistrements manquants de chaque source disponible ne peuvent pas être
+    reconstruits.
+  </Step>
+  <Step title="Vérifiez la propriété et le mappage">
+    Vérifiez le demandeur via votre processus approuvé de propriété de compte, et confirmez le mappage ancien-vers-nouveau utilisateur. Un
+    e-mail, titre de CV ou nom d'utilisateur correspondant seul n'est pas une preuve. Arrêtez si l'une des vérifications est incomplète.
+  </Step>
+  <Step title="Comparez sans écrire">
+    Un contenu identique est un `no-op`. Un contenu qui n'existe que dans la source, ou diffère, est un `export-copy`. Une preuve,
+    un mappage, des données valides ou une source manquants sont `blocked`. Les condensés de contenu prouvent l'égalité uniquement, jamais la propriété ou
+    l'authenticité.
+  </Step>
+  <Step title="Livrez un export privé séparé">
+    Envoyez le JSON récupéré en privé via un canal approuvé, afin que la personne l'importe comme un nouveau CV. Confirmez que le
+    condensé livré correspond à la source.
+  </Step>
+</Steps>
+
+## Dépannage
+
+<AccordionGroup>
+  <Accordion title="Le script dit que PRODUCTION_DATABASE_URL n'est pas défini">
+    Mettez à la fois `DATABASE_URL` et `PRODUCTION_DATABASE_URL` dans `.env` et exécutez les scripts via `dotenvx run --` (ou
+    exportez les variables vous-même).
+  </Accordion>
+  <Accordion title="Des utilisateurs sont ignorés">
+    Un utilisateur est ignoré quand son e-mail ou nom d'utilisateur existe déjà dans la cible, ou quand une exécution antérieure l'a déjà migré.
+    La sortie console donne la raison.
+  </Accordion>
+  <Accordion title="Des CV sont ignorés">
+    Un CV est ignoré quand son propriétaire n'est pas dans la carte d'ID utilisateur, quand le propriétaire a déjà un CV avec le même slug,
+    ou quand une exécution antérieure l'a déjà migré.
+  </Accordion>
+  <Accordion title="Un CV passe vide">
+    Quand un CV v4 ne peut pas être analysé, les scripts peuvent créer des données par défaut vides. Traitez cela comme une conversion échouée, pas
+    un CV récupéré. Gardez l'export source et importez-le à la main une fois que vous avez confirmé qu'il est valide.
+  </Accordion>
+  <Accordion title="Les utilisateurs migrés ne peuvent pas se connecter">
+    Vérifiez que vous avez démarré la version actuelle contre la base de données cible après les scripts, afin que ses migrations s'exécutent. Le
+    journal de démarrage montre `Database migrations completed`.
+  </Accordion>
+  <Accordion title="La migration est lente">
+    Les scripts travaillent par lots pour épargner les bases de données. Exécutez-les hors pointe, donnez aux deux bases de données assez de ressources, ou
+    ajustez la taille de lot dans les fichiers de script.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,57 @@
+---
+title: "Créateur de CV avec IA"
+description: "Utilisez Agent4Jobs Resume comme créateur de CV avec IA : connectez votre propre fournisseur OpenAI, Anthropic, Gemini, Ollama ou autre pour rédiger, relire et adapter vos CV."
+---
+
+Agent4Jobs Resume est un créateur de CV avec IA qui utilise votre propre fournisseur d'IA. Vous connectez un fournisseur et une clé dans **Paramètres → IA**, et l'assistant, la relecture rédactionnelle, les brouillons de lettre de motivation et les importations de fichiers passent tous par ce fournisseur. Tout le reste d'Agent4Jobs Resume fonctionne sans IA.
+
+## Ce que l'IA peut faire dans Agent4Jobs Resume
+
+Une fois un fournisseur connecté, l'IA apparaît aux endroits suivants :
+
+- **L'assistant.** Ouvrez-le depuis la barre de l'éditeur, ou avec <kbd>⌘</kbd> <kbd>J</kbd> sur un Mac. Il lit le CV ou la lettre de motivation que vous avez ouvert et répond dans un panneau latéral. Quand il veut modifier quelque chose, il propose des modifications que vous relisez avant de les accepter ou de les rejeter. Les modifications de texte peuvent être acceptées une par une ; les changements portant sur des champs, des entrées ou des sections sont acceptés en un seul ensemble. Vous pouvez joindre des fichiers, et il peut vous poser une question de clarification avant d'écrire.
+- **Relecture rédactionnelle dans Vérification.** L'onglet **Rédaction** du mode Vérification envoie le texte de votre CV à votre fournisseur et revient avec des reformulations suggérées pour les puces faibles.
+- **Adaptation à un emploi.** Depuis une candidature enregistrée, **Adapter un CV** crée une copie de votre CV liée à cet emploi. L'assistant et Vérification travaillent alors par rapport à son offre, afin que vous puissiez demander des changements ciblés sur ce poste.
+- **Brouillons de lettre de motivation.** Dans une nouvelle lettre de motivation, **Brouillon de l'offre d'emploi** rédige un premier brouillon à partir de la candidature liée et de votre CV. Sans candidature, **Brouillon de votre CV** rédige à partir de votre CV seul. Vous modifiez ensuite le brouillon.
+- **Importation de fichiers.** Les fichiers Word nécessitent un fournisseur pour être importés. Pour un PDF, vous choisissez à chaque fois : le lire sans IA, même quand un fournisseur est connecté, ou le lire avec l'IA pour une importation plus fidèle des colonnes et des tableaux, ce qui envoie le fichier à votre fournisseur.
+
+Les contrôles du CV en mode Vérification (score de lisibilité, problèmes, correspondance avec l'emploi) et le [vérificateur ATS](/fr/guides/using-the-ats-checker) public fonctionnent sans IA.
+
+## Apportez votre propre fournisseur
+
+Agent4Jobs Resume ne vend pas de crédits IA et n'exécute pas de modèle pour vous. Vous choisissez le fournisseur, le modèle et la clé. **Paramètres → IA** liste 16 options : OpenAI, Anthropic, Google Gemini, Vercel AI Gateway, OpenRouter, Mistral, Cohere, xAI, Groq, DeepSeek, Together AI, Fireworks AI, Cerebras, Perplexity, Ollama, et tout point de terminaison compatible OpenAI (comme un modèle que vous exécutez vous-même).
+
+Cela signifie que :
+
+- Votre fournisseur vous facture directement ce que vous utilisez, à ses propres tarifs.
+- Le texte de votre CV ne va qu'au fournisseur que vous avez choisi, avec votre clé, et uniquement lorsque vous utilisez une fonction IA.
+- Vous pouvez changer de fournisseur ou retirer la clé à tout moment.
+
+## Quand utiliser l'IA
+
+L'IA aide surtout une fois que vous avez un contenu réel à partir duquel travailler : un CV existant, une offre d'emploi ou des notes brutes sur votre expérience. Demandez à l'assistant de resserrer un résumé, de reformuler des puces autour de résultats ou de vérifier un brouillon par rapport à une offre, puis relisez chaque modification proposée avant de l'accepter.
+
+## Quand ne pas utiliser l'IA
+
+Évitez les fonctions IA si vous ne voulez pas que le contenu de votre CV soit envoyé à un fournisseur tiers, ou si votre instance n'a pas configuré l'IA (les serveurs auto-hébergés ont besoin d'un secret de chiffrement et de Redis pour les fournisseurs enregistrés et l'assistant). N'envoyez jamais un résultat d'IA à un employeur sans le lire : vous êtes responsable de chaque affirmation figurant sur votre CV.
+
+<Warning>
+  Relisez chaque suggestion de l'IA avant de l'accepter. Les modèles peuvent inventer des détails, des dates ou des chiffres qui ne sont pas vrais.
+</Warning>
+
+## Étapes suivantes
+
+<CardGroup cols={2}>
+  <Card title="Connecter un fournisseur d'IA" icon="plug" href="/fr/guides/using-ai">
+    Ajoutez votre fournisseur et votre clé dans les Paramètres, puis testez la connexion.
+  </Card>
+  <Card title="Utiliser l'assistant" icon="sparkles" href="/fr/guides/using-the-assistant">
+    Demandez des changements et acceptez ou rejetez chaque modification proposée.
+  </Card>
+  <Card title="Vérifier votre CV" icon="list-check" href="/fr/guides/checking-your-resume">
+    Obtenez un score de lisibilité, des problèmes et une relecture rédactionnelle par IA.
+  </Card>
+  <Card title="Adapter un CV à un emploi" icon="bullseye" href="/fr/guides/tailoring-a-resume-for-a-job">
+    Commencez une copie adaptée ou une lettre de motivation à partir d'une candidature enregistrée.
+  </Card>
+</CardGroup>

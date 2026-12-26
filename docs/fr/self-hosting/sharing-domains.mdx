@@ -1,0 +1,151 @@
+---
+title: "Domaines de partage"
+description: "Servez les pages de CV publiques sur un domaine alias, activez les domaines propres des utilisateurs avec vérification DNS et HTTPS, et dépannez le partage après une mise à niveau."
+---
+
+Utilisez ce guide quand vous exploitez un serveur Agent4Jobs Resume et voulez une adresse publique plus courte ou voulez que les utilisateurs connectent
+leurs propres domaines. Les liens de CV publics ordinaires fonctionnent avec `APP_URL` seul. Les réglages de domaine sont facultatifs.
+
+## Choisissez l'adresse dont vous avez besoin
+
+| Adresse                                                      | Objectif                                       | Ce qu'elle sert                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| `APP_URL`, comme `https://resume.example.com`              | Votre adresse d'application principale                 | Connexion, éditeur, pages publiques et API                                           |
+| `APP_ALIAS_URL`, comme `https://cv.example.com`            | Une adresse plus courte pour tout le monde              | Les mêmes pages publiques ; connexion et éditeur redirigent vers `APP_URL`                 |
+| Le domaine vérifié d'un utilisateur, comme `https://jane.example.net` | Le site de CV personnel d'un compte            | Le CV principal de ce compte à `/`                                            |
+| `ROOT_RESUME_ID`                                             | Transformer la page d'accueil de votre instance en un CV | Le CV public sélectionné à `/`, tandis que l'application garde ses routes habituelles |
+
+Un alias ne déplace pas les comptes et ne crée pas une autre base de données. Un domaine personnalisé n'héberge pas l'éditeur. Choisissez
+`ROOT_RESUME_ID` pour une instance personnelle qui n'a besoin que de sa propre page d'accueil ; voir
+[Afficher un CV à votre adresse racine](/fr/self-hosting/examples#show-one-resume-at-your-root-address).
+
+## Ajouter un domaine alias
+
+1. Pointez le DNS du domaine alias vers le même serveur que votre domaine principal.
+2. Configurez votre proxy inverse pour accepter les deux noms d'hôte, envoyer les deux à Agent4Jobs Resume et fournir des certificats HTTPS valides
+   pour les deux. Préservez le nom d'hôte entrant afin que l'application puisse les distinguer.
+3. Ajoutez l'alias à l'environnement de l'application et recréez ou redéployez l'application :
+
+   ```dotenv
+   APP_URL=https://resume.example.com
+   APP_ALIAS_URL=https://cv.example.com
+   ```
+
+4. Ouvrez un CV publié à `https://cv.example.com/<username>/<slug>`. Il devrait montrer la même page que l'adresse principale.
+   Ouvrez `/auth/login` sur l'alias ; il devrait rediriger vers votre domaine principal.
+
+Le mode **Partager** copie l'alias quand il est configuré. Les pages publiques, la page d'accueil et les pages marketing restent disponibles
+sur les deux domaines. Les métadonnées canoniques pointent les moteurs de recherche vers `APP_URL`, sauf quand un CV principal a son propre
+domaine personnalisé vérifié. Gardez `APP_URL` comme origine de connexion ; les cookies, passkeys et rappels OAuth y appartiennent.
+
+## Activer les domaines personnalisés des utilisateurs
+
+### Avant de commencer
+
+- Contrôlez un nom d'hôte DNS public comme `domains.example.com`, pointant vers votre serveur. C'est la cible CNAME que les
+  utilisateurs verront ; ce n'est pas lui-même le domaine personnalisé d'un utilisateur.
+- Ayez un proxy inverse capable de router les noms d'hôte vérifiés et d'émettre un certificat pour chacun. L'application fournit une
+  configuration de routeur pour le fournisseur HTTP de Traefik ; les variables d'environnement seules ne configurent pas DNS ou TLS.
+- Partez d'un déploiement HTTPS fonctionnel, comme l'[exemple Traefik](/fr/self-hosting/examples#traefik), avec un service backend nommé,
+  un point d'entrée HTTPS et un résolveur de certificats.
+
+### Définir l'environnement de l'application
+
+```dotenv
+CUSTOM_DOMAIN_TARGET=domains.example.com
+CUSTOM_DOMAIN_PROVIDER_SECRET=<a-generated-secret-of-at-least-32-characters>
+```
+
+Utilisez un nom d'hôte pour `CUSTOM_DOMAIN_TARGET`, sans schéma, chemin ou port. Générez le secret du fournisseur dans votre
+gestionnaire de secrets, passez-le à la fois à l'application et au proxy, et recréez l'application. Les deux variables doivent être définies avant que les
+contrôles de domaine personnalisé deviennent disponibles sur web et mobile. Gardez le secret hors des URL, de la configuration publique et des journaux.
+
+### Connecter le proxy inverse
+
+Configurez le fournisseur HTTP de Traefik pour interroger le point de terminaison de l'application, en passant les noms propres de votre déploiement :
+
+```text
+GET /api/internal/traefik?service=reactive-resume%40docker&entryPoint=websecure&certResolver=letsencrypt
+X-Provider-Secret: <the-same-provider-secret>
+```
+
+L'exemple renvoie au service `reactive-resume` du fournisseur Docker. Remplacez le service, le point d'entrée et le
+résolveur par vos noms réels. Utilisez une URL d'application accessible depuis le proxy, et définissez l'en-tête dans la
+configuration du fournisseur. Le point de terminaison ne renvoie que des routeurs ; le service backend, le point d'entrée, le résolveur de certificats et la
+redirection HTTP vers HTTPS doivent déjà exister dans votre configuration de proxy.
+
+Une requête authentifiée renvoie du JSON avec `http.routers`. Avant qu'un utilisateur vérifie un domaine, une carte de routeurs vide
+est attendue. Des identifiants de fournisseur manquants ou incorrects renvoient `404`. Des noms de déploiement invalides renvoient `400`.
+Permettez au proxy d'atteindre le point de terminaison tout en gardant ses identifiants privés. Continuez à suivre la
+[configuration de proxy de confiance](/fr/self-hosting/environment-variables) de votre déploiement pour le traitement de l'IP client.
+
+### Vérifier un domaine de bout en bout
+
+1. Publiez un CV de test et activez **CV principal** dans **Partager**.
+2. Sous **Votre domaine**, saisissez un domaine que vous contrôlez et sélectionnez **Connecter**.
+3. Chez le fournisseur DNS du domaine, ajoutez l'enregistrement TXT de propriété exact montré dans Partager, plus son enregistrement de routage :
+
+   | Enregistrement | Nom                                                    | Valeur                                                   |
+   | ------ | ------------------------------------------------------- | ------------------------------------------------------- |
+   | CNAME  | Le sous-domaine choisi, comme `resume.jane.example.net` | Votre `CUSTOM_DOMAIN_TARGET`                             |
+   | TXT    | `_rx-verify.resume.jane.example.net`                    | La valeur `rx-verify=…` propre au compte montrée dans Partager |
+
+   Pour un domaine racine, utilisez des enregistrements A et/ou AAAA au lieu de CNAME. Chaque adresse renvoyée pour le domaine personnalisé doit
+   être parmi les adresses actuelles du nom d'hôte cible. Gardez aussi l'enregistrement TXT. Si un service DNS proxyfie l'enregistrement
+   et cache les adresses cibles, utilisez des enregistrements DNS uniquement pour cette vérification.
+
+4. Sélectionnez **Vérifier le DNS**. Attendez la propagation DNS et réessayez si les enregistrements ne sont pas encore visibles.
+5. Après la vérification, laissez le cache de noms d'hôte de l'application (jusqu'à une minute), la prochaine interrogation du fournisseur de votre proxy et l'émission du certificat
+   se terminer. Ouvrez `https://<custom-domain>/` depuis un navigateur déconnecté.
+6. Vérifiez que le CV principal apparaît, que ses réglages de mot de passe et de contact s'appliquent, et que ses téléchargements PDF suivent
+   **Les visiteurs peuvent télécharger le PDF**. Vérifiez HTTPS séparément : une vérification DNS réussie ne prouve pas qu'un certificat
+   a été émis.
+
+Chaque compte stocke un domaine. La vérification prouve la propriété en utilisant l'enregistrement TXT et le routage en utilisant CNAME ou les
+adresses. Un domaine vérifié ne peut passer à un autre compte qu'après que ce compte fournit sa propre preuve DNS valide.
+Les chemins autres que `/`, les routes PDF publiques et les favicons redirigent vers l'application principale, sauf `/robots.txt`.
+
+### Garder les domaines fonctionnels
+
+Laissez les enregistrements TXT de propriété et de routage en place. L'interrogation du fournisseur déclenche des revérifications en arrière-plan pour les domaines vérifiés
+non vérifiés depuis un jour. Après que le DNS d'un domaine échoue à la vérification continuellement pendant sept jours, sa vérification
+et son routeur sont retirés. Restaurer le DNS et choisir **Vérifier le DNS** le reconnecte. Sans interrogation du fournisseur, ces
+revérifications en arrière-plan ne s'exécutent pas.
+
+Désactiver le lien public d'un CV garde le domaine connecté mais montre une page indisponible. Changer le CV principal
+déplace la page d'accueil du domaine vers ce CV. Retirer le domaine dans Partager retire la connexion ; les adresses de CV publiques normales
+continuent de fonctionner. Un nom d'hôte peut rester dans le cache de l'application jusqu'à une minute.
+
+## Mettre à niveau une installation existante
+
+v6.0.7 ajoute une table `custom_domain` et les colonnes de CV `show_in_search_engines`, `hide_contact_details` et `is_primary`.
+Sauvegardez votre base de données, puis démarrez le nouveau serveur afin que les migrations au démarrage s'exécutent. Déployez le backend avant les
+mises à jour mobiles qui utilisent les nouveaux contrôles de partage.
+
+Les CV existants conservent le statut public/privé et les réglages de téléchargement. L'indexation par les moteurs de recherche et le masquage des coordonnées sont désactivés par défaut,
+et aucun CV ne devient principal automatiquement. Les adresses publiques existantes restent valides, y compris les anciennes
+adresses de plus de 64 caractères. Les adresses nouvelles ou changées utilisent des lettres minuscules et des chiffres séparés par des
+tirets simples, jusqu'à 64 caractères. Une adresse renommée redirige pendant 30 jours.
+
+Aucune nouvelle variable de domaine n'est requise si vous continuez à utiliser votre adresse principale. Les liens publics existants montrent maintenant des
+pages de CV HTML réactives ; le PDF public reste un téléchargement séparé. Examinez vos règles de proxy afin que les chemins de CV et
+leurs requêtes `/api/resumes/…` atteignent l'application. Si vous maintenez un client API, voir le
+[comportement de l'API de partage](/fr/guides/using-the-api#public-sharing-settings).
+
+## Dépannage
+
+| Symptôme                                   | Vérifiez                                                                                                                                                    |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Votre domaine** est manquant                | Définissez les deux variables de domaine personnalisé et redémarrez l'application.                                                                                                    |
+| **Vérifier le DNS** dit que les enregistrements ne sont pas visibles | Vérifiez le nom/valeur TXT exact, la cible CNAME ou toutes les adresses A/AAAA, et la propagation DNS. Gardez le routage DNS uniquement là où un proxy cache ces enregistrements. |
+| Le domaine est connecté mais HTTPS échoue       | Vérifiez la réponse du fournisseur HTTP, le nom de service, l'interrogation, le résolveur de certificats et l'accessibilité du défi de certificat.                                  |
+| Le domaine ouvre une page indisponible          | Publiez un CV et rendez-le principal ; vérifiez aussi s'il est dans la Corbeille.                                                                                 |
+| L'alias ouvre le mauvais site                | Route l'alias vers le même backend, préservez son nom d'hôte et émettez son certificat.                                                                    |
+| La visite du propriétaire est comptée                    | Les cookies de connexion appartiennent à l'origine principale ; un alias ou un domaine personnalisé peut voir un visiteur anonyme.                                                       |
+
+## Pages associées
+
+- [Partager votre CV comme page web](/fr/guides/sharing-your-resume-publicly) : les contrôles de publication et de confidentialité de l'utilisateur.
+- [Variables d'environnement](/fr/self-hosting/environment-variables) : réglages de domaine et de proxy.
+- [Exemples de déploiement](/fr/self-hosting/examples) : bases HTTPS fonctionnelles.
+- [Auto-hébergement avec Docker](/fr/self-hosting/docker) : mises à niveau et sauvegardes.

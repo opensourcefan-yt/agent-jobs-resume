@@ -1,0 +1,71 @@
+---
+title: "Vérifications de déploiement"
+description: "Comment la CI vérifie l'artefact de build Vercel à chaque pull request, et comment exécuter le test de fumée de déploiement contre une installation Vercel ou Docker."
+---
+
+Agent4Jobs Resume est livré comme image Docker et comme projet Vercel. Le workflow **CI** (`.github/workflows/ci.yml`) comprend un build d'artefact Vercel hors ligne qui s'exécute à chaque pull request et un test de fumée en direct que vous lancez à la main. Ces tâches attrapent les problèmes qui n'apparaissent que dans un build déployé. Vous pouvez exécuter le même test de fumée contre votre propre installation.
+
+## Build d'artefact
+
+La tâche `artifact` s'exécute à chaque pull request, à chaque push vers `main`, et lors des exécutions manuelles avec `live_smoke` désactivé. Elle n'a besoin d'aucun compte Vercel ni d'aucun secret, donc les pull requests depuis des forks l'exécutent en toute sécurité.
+
+La tâche :
+
+1. Démarre un service PostgreSQL isolé.
+2. Écrit un `.vercel/project.json` local avec le framework `services`, puis exécute `vercel build --prod --standalone` hors ligne avec des identifiants Blob fictifs. Vercel empaquette les dépendances dans la sortie Function ; le build applique les migrations à la base de données isolée.
+3. Vérifie la Function du service `backend` :
+   - son runtime est `nodejs26.x`, `maxDuration` est `300`, et son gestionnaire est `apps/server/vercel.mjs` ;
+   - une copie de la Function hors du checkout se charge avec `--no-experimental-require-module`, comme le fait le runtime Vercel, donc une dépendance que le build a laissée de côté fait échouer la tâche ;
+   - la copie rejette une requête de mise en attente de téléversement non authentifiée avec `401` et sert la page d'accueil pré-rendue avec ses métadonnées JSON-LD.
+
+### Quand la vérification de chargement échoue
+
+Si une nouvelle dépendance serveur casse la vérification de chargement, ajoutez-la et ses propres dépendances à `bundledInteropPackages` dans `apps/server/vite.config.ts`. Les dépendances CommonJS en ont besoin, car le constructeur de services de Vercel laisse de côté les liens pnpm par lesquels elles se chargent.
+
+## Test de fumée en direct
+
+La tâche `live-smoke` ne s'exécute que lorsque vous lancez **CI** manuellement (`workflow_dispatch`) avec `live_smoke` activé. Cela saute les autres tâches CI. Elle utilise l'environnement GitHub `vercel-smoke` et exécute `tooling/deployment/smoke.mjs` contre l'installation à `VERCEL_SMOKE_URL`.
+
+<Warning>
+  Ne pointez le test de fumée que vers une installation de test dédiée. Il inscrit un nouveau compte, publie un CV et téléverse des
+  fichiers, puis supprime le compte et tout ce qu'il contient.
+</Warning>
+
+Le script vérifie, dans l'ordre :
+
+1. `/api/health` rapporte `healthy`, et `/`, `/auth/login`, `/robots.txt`, `/sitemap.xml` et `/.well-known/oauth-protected-resource` répondent. Une ressource manquante renvoie `404`.
+2. Une inscription par e-mail crée une session.
+3. Un CV créé à partir de données d'exemple peut être relu et rendu public, et sa page publique et son PDF public rendu côté serveur se chargent.
+4. Un fichier de 10 Mio se téléverse, se télécharge intact et est supprimé. Sur Vercel, le téléversement passe par une requête mise en attente, et le script vérifie qu'une requête mise en attente ne peut pas être rejouée.
+5. Facultativement, une pièce jointe d'assistant de 25 Mio se téléverse et est supprimée (voir ci-dessous).
+6. Le compte est supprimé, même si une vérification antérieure a échoué.
+
+L'installation doit autoriser les inscriptions et la connexion par e-mail, donc `FLAG_DISABLE_SIGNUPS` et `FLAG_DISABLE_EMAIL_AUTH` ne doivent pas être `true`.
+
+### Vérification de pièce jointe
+
+Pour inclure la vérification de pièce jointe de 25 Mio, configurez un fournisseur de test compatible OpenAI qui répond à un test de connexion pour le modèle `smoke-model`. Aucun modèle d'IA payant n'est nécessaire ; un stub déterministe fonctionne.
+
+| Nom                        | Type     | Valeur                                |
+| -------------------------- | -------- | ------------------------------------- |
+| `VERCEL_SMOKE_URL`         | Variable | Origine de l'installation de test     |
+| `VERCEL_SMOKE_AI_BASE_URL` | Variable | URL de base du fournisseur de test    |
+| `VERCEL_SMOKE_AI_API_KEY`  | Secret   | Clé API pour le fournisseur de test   |
+
+L'installation a besoin que `ENCRYPTION_SECRET` soit défini pour enregistrer le fournisseur. Un fournisseur sur une adresse privée ou `http://` a aussi besoin de `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`, qui n'est sûr que sur une installation de test isolée.
+
+## Exécutez le test de fumée vous-même
+
+Le script n'a besoin que de Node.js 26 et d'un checkout. Définissez `SMOKE_URL` sur l'origine de l'installation :
+
+```bash
+SMOKE_URL=http://localhost:3000 node tooling/deployment/smoke.mjs
+```
+
+Ajoutez `SMOKE_AI_BASE_URL` et `SMOKE_AI_API_KEY` pour inclure la vérification de pièce jointe. Le script détecte la plateforme tout seul : sur Docker, le point de terminaison de mise en attente renvoie `404` et les téléversements vont directement au serveur.
+
+## Pages associées
+
+- [Configuration du développement](/fr/contributing/development) : exécutez l'application et les suites de tests localement.
+- [Déployer sur Vercel](/fr/self-hosting/vercel) : configurez votre propre installation Vercel.
+- [Auto-hébergement avec Docker](/fr/self-hosting/docker) : exécutez l'image de production.

@@ -1,0 +1,59 @@
+---
+title: "Automatisation des CV par API et MCP"
+description: "Automatisez CV, lettres de motivation et candidatures dans Agent4Jobs Resume avec des clés API, les points de terminaison OpenAPI, l'API Patch et le serveur MCP."
+---
+
+Agent4Jobs Resume dispose d'une API authentifiée et d'un serveur MCP, afin que les scripts, les intégrations et les clients IA tels que Claude ou Cursor puissent travailler avec vos documents et vos candidatures. Les deux utilisent les mêmes données de compte que celles que vous voyez dans l'application.
+
+## Ce que vous pouvez automatiser
+
+Via l'API et le serveur MCP, un client agissant en votre nom peut :
+
+- **CV :** lister, lire, créer, importer, dupliquer, corriger (patch), verrouiller, supprimer, télécharger en PDF et lire les statistiques de partage.
+- **Lettres de motivation :** lister, lire, créer, mettre à jour, dupliquer, exporter, importer et supprimer.
+- **Candidatures :** créer et mettre à jour des candidatures, les faire avancer entre les étapes, ajouter des notes et des entretiens, modifier la chronologie d'activité, joindre les documents que vous avez envoyés, mettre à jour ou supprimer en masse, et importer des lignes depuis un tableur.
+- **Actions centrées sur l'emploi :** remplir une candidature à partir d'une offre d'emploi, noter un CV par rapport à celle-ci, créer une copie de CV adaptée et rédiger un message tel qu'une relance.
+
+Les actions centrées sur l'emploi utilisent votre propre fournisseur d'IA, connecté dans **Paramètres → IA**.
+
+## API ou MCP ?
+
+Utilisez l'**API** pour les scripts, services et intégrations que vous écrivez vous-même. Elle est décrite par une spécification OpenAPI, et les requêtes volumineuses sont prises en charge.
+
+Utilisez le **serveur MCP** lorsque vous voulez qu'un client IA parlant le Model Context Protocol lise et modifie vos CV via des outils prêts à l'emploi. L'adresse à coller dans votre client est affichée sous **Serveur MCP** dans **Paramètres → Développeur**.
+
+Pour des modifications ciblées d'un CV, préférez l'API Patch (opérations JSON Patch) au remplacement de tout le CV. Elle ne change que les champs que vous nommez, donc elle risque moins d'écraser quelque chose par accident.
+
+## Authentification
+
+Créez une clé API dans **Paramètres → Développeur → Clés API**. Les clés agissent en votre nom avec l'accès que vous choisissez. Les nouvelles clés commencent en **Accès en lecture seule** ; ne choisissez **Lire, écrire et supprimer** que lorsque votre flux de travail doit modifier des données. Vous choisissez une expiration de **30 jours**, **90 jours** ou **Jamais**, la clé n'est affichée qu'une fois, et vous pouvez la révoquer à tout moment. Les clients MCP qui prennent en charge OAuth peuvent se connecter sans clé.
+
+Si vous auto-hébergez, remplacez `https://agent4jobs.vercel.app` par l'adresse de votre propre instance dans chaque exemple API et MCP.
+
+<Info>
+  Les changements automatisés sont de vrais changements sur votre compte. Essayez d'abord un nouveau flux de travail sur un doublon d'un CV, et utilisez
+  l'Historique dans l'éditeur pour revenir en arrière si quelque chose se passe mal.
+</Info>
+
+## Quand ne pas utiliser l'automatisation
+
+Pour modifier un seul CV à la main, choisir un modèle ou vérifier la mise en page, l'éditeur est plus rapide. L'automatisation devient rentable lorsque vous répétez le même changement sur de nombreux documents, gardez les candidatures synchronisées avec un autre outil, ou voulez qu'un client IA tape à votre place.
+
+## Étapes suivantes
+
+<CardGroup cols={2}>
+  <Card title="Utiliser l'API" icon="code" href="/fr/guides/using-the-api">
+    Créez une clé et faites votre première requête.
+  </Card>
+  <Card title="Utiliser l'API Patch" icon="pen-to-square" href="/fr/guides/using-the-patch-api">
+    Modifiez des champs précis du CV avec JSON Patch.
+  </Card>
+  <Card title="Utiliser le serveur MCP" icon="robot" href="/fr/guides/using-the-mcp-server">
+    Connectez Claude, Cursor ou un autre client MCP.
+  </Card>
+  <Card title="Gérer les candidatures avec MCP" icon="briefcase" href="/fr/guides/managing-applications-with-mcp">
+    Suivez vos candidatures depuis un client IA.
+  </Card>
+</CardGroup>
+
+Pour la forme des données d'un CV, voir le [schéma JSON Resume](/fr/guides/json-resume-schema). Pour les charges utiles volumineuses, voir [Requêtes RPC volumineuses](/fr/guides/large-rpc-requests).
