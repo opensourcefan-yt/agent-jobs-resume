@@ -183,7 +183,7 @@ function MessagesPanel() {
 			<span className="font-martian text-[.74em] font-medium text-ink-3">{t`Messages · Pasted from your email`}</span>
 			<div className="flex flex-col gap-[.15em] border-b border-line pb-[.7em] text-[.92em] text-ink-2">
 				<span>
-					<b className="font-semibold text-ink">{t`From`}</b> {t`Sam, Sapia LTD`}
+					<b className="font-semibold text-ink">{t`From`}</b> {t`Sam, Fieldnote`}
 				</span>
 				<span>
 					<b className="font-semibold text-ink">{t`Subject`}</b> {t`Re: Help Desk Specialist`}
@@ -413,7 +413,7 @@ function PractisePanel({ active }: { active: boolean }) {
 					<span className="font-medium text-accent-text">{t`Contribution clear`}</span>
 				</span>
 			</div>
-			<span className={cn(note, "mt-auto")}>{t`Practice questions are simulated, not from Sapia LTD.`}</span>
+			<span className={cn(note, "mt-auto")}>{t`Practice questions are simulated, not from Fieldnote.`}</span>
 		</div>
 	);
 }
@@ -672,7 +672,7 @@ export function Prepare() {
 							<span className="font-anybody grid size-[1.6em] place-items-center rounded-[.35em] bg-[oklch(0.22_0.01_95)] text-[1.05em] leading-none text-white">
 								F
 							</span>
-							{t`Sapia LTD`}
+							{t`Fieldnote`}
 							<span className="grid">
 								<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-[calc(1-var(--mc))]">
 									<span className="size-[.5em] rounded-full bg-stage-applied" />

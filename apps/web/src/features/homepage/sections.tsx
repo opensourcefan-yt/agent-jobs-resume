@@ -474,7 +474,7 @@ export function Closing() {
 						{t`Yours`}
 					</span>
 					<span className="col-start-3 flex h-11 min-w-0 flex-col justify-center rounded-lg border border-line bg-raised px-2 font-ui text-[11.5px] leading-[1.2] font-semibold text-ink shadow-e2">
-						{t`Sapia LTD`}
+						{t`Fieldnote`}
 						<span className="truncate text-[10.5px] font-normal text-ink-3">{t`Interview done`}</span>
 					</span>
 				</div>

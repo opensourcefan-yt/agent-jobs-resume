@@ -118,7 +118,7 @@ export function Tailor() {
 							</span>
 							<div className="flex flex-col">
 								<b className="text-[15px] font-semibold">{t`Help Desk Specialist`}</b>
-								<span className="text-[12.5px] text-ink-3">{t`Sapia LTD · Remote, EU`}</span>
+								<span className="text-[12.5px] text-ink-3">{t`Fieldnote · Remote, EU`}</span>
 							</div>
 							<span className={cn(labelClass, "ms-auto text-[10px] tracking-[.06em] text-ink-3")}>{t`Posting`}</span>
 						</div>
@@ -149,7 +149,7 @@ export function Tailor() {
 						</div>
 						<div className="relative h-10">
 							<div className="absolute start-[calc(var(--ap)*25%)] top-0 flex h-10 w-[calc(25%-6px)] min-w-max flex-col justify-center overflow-hidden rounded-lg border border-line bg-raised px-2 font-ui text-[11.5px] leading-[1.2] font-semibold whitespace-nowrap text-ink shadow-e2 [transition:inset-inline-start_.5s_var(--ease)]">
-								{t`Sapia LTD`}
+								{t`Fieldnote`}
 								<span className="text-[10.5px] font-normal text-ink-3">{t`Resume attached`}</span>
 							</div>
 						</div>
@@ -163,9 +163,9 @@ export function Tailor() {
 					>
 						<div className="flex flex-col gap-[2.6cqw] p-[9cqw] font-display text-[2.2cqw] leading-normal text-[oklch(0.3_0.01_95)]">
 							<span className="font-martian text-[1.6cqw] font-medium text-[oklch(0.48_0.1_150)]">
-								{t`Cover letter · Sapia LTD`}
+								{t`Cover letter · Fieldnote`}
 							</span>
-							<span className="text-[3cqw]">{t`Dear Sapia LTD team,`}</span>
+							<span className="text-[3cqw]">{t`Dear Fieldnote team,`}</span>
 							{["92%", "86%", "90%", "62%"].map((width) => (
 								<span key={width} className="h-[1.2cqw] rounded-sm bg-[oklch(0.9_0.006_95)]" style={{ width }} />
 							))}
