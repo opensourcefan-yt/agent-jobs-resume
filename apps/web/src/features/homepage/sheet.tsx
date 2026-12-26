@@ -250,7 +250,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 						className="flex flex-wrap gap-x-[3cqw] gap-y-[.4cqw] text-[1.6cqw] opacity-78"
 						style={{ justifyContent: template.align }}
 					>
-						<span>{davide ? "opensourcefan.yt@gmail.com" : "alex@morgan.design"}</span>
+						<span>{davide ? "opensourcefan.yt+agent4jobs@gmail.com" : "alex@morgan.design"}</span>
 						<span>{davide ? t`Genoa, Italy` : t`Lisbon, Portugal`}</span>
 						<span>{davide ? "github.com/opensourcefan-yt" : "morgan.design"}</span>
 					</span>
