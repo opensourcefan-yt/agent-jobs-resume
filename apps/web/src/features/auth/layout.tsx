@@ -18,7 +18,7 @@ export function AuthLayout() {
 					className="absolute start-5 top-4 flex h-9 items-center gap-2.5 rounded-md px-2 text-[15px] leading-5 font-semibold [view-transition-name:auth-brand]"
 				>
 					<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
-					Reactive Resume
+					Agent4Jobs Resume
 				</Link>
 
 				<div className="flex w-full max-w-[412px] flex-col px-4">

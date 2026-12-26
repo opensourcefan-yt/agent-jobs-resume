@@ -100,7 +100,7 @@ export function LandingFooter({ languagePicker }: LanguagePickerProps) {
 					<img
 						loading="lazy"
 						src="/logo/light.svg"
-						alt="Reactive Resume"
+						alt="Agent4Jobs Resume"
 						width={140}
 						height={140}
 						className="-ms-[18px] -mt-[22px] -mb-[22px] size-[140px] dark:hidden"
@@ -108,7 +108,7 @@ export function LandingFooter({ languagePicker }: LanguagePickerProps) {
 					<img
 						loading="lazy"
 						src="/logo/dark.svg"
-						alt="Reactive Resume"
+						alt="Agent4Jobs Resume"
 						width={140}
 						height={140}
 						className="-ms-[18px] -mt-[22px] -mb-[22px] hidden size-[140px] dark:block"
