@@ -58,7 +58,7 @@ export function PreferencesSettings() {
 				<p className="pt-2.5 text-[13px]/[18px] text-ink-3">
 					<Trans>Reactive Resume is translated by volunteers.</Trans>{" "}
 					<a
-						href="https://crowdin.com/project/reactive-resume"
+						href="https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales"
 						target="_blank"
 						rel="noopener noreferrer"
 						className="inline-block font-medium text-accent-text hover:underline"
