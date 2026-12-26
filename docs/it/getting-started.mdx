@@ -1,61 +1,97 @@
 ---
 title: "Introduzione"
-description: "Agent4Jobs Resume è un generatore di curriculum gratuito e open source. Scrivi curriculum e lettere, segui le candidature e condividi o scarica il tuo lavoro."
+description: "Agent4Jobs Resume è un costruttore di curriculum gratuito e open source. Scrivi curriculum e lettere di presentazione, segui le candidature e condividi o scarica il tuo lavoro."
 ---
 
-Agent4Jobs Resume è un generatore di curriculum gratuito e open source. Scrivi il curriculum da un lato dello schermo e vedi la pagina finita dall'altro, poi la scarichi in PDF o la condividi con un link. Niente pubblicità, niente tracciamento e niente piano a pagamento.
+Agent4Jobs Resume è un costruttore di curriculum gratuito e open source. Scrivi il curriculum su un lato dello schermo e vedi la pagina finita sull'altro, poi lo scarichi in PDF o lo condividi con un collegamento. Niente pubblicità, niente tracciamento e niente piano a pagamento.
 
-[Crea il tuo account gratuito](https://agent4jobs.vercel.app/auth/register) per costruire un curriculum e scaricarlo in PDF o Word.
-Vuoi prima guardare? [Sfoglia tutti i 18 modelli](https://agent4jobs.vercel.app/resume-templates), con PDF di esempio, oppure [controlla un curriculum PDF senza registrarti](https://agent4jobs.vercel.app/ats-checker).
+[Crea il tuo account gratuito](https://agent4jobs.vercel.app/auth/register) per costruire un curriculum e scaricarlo in PDF o Word. Vuoi prima guardarti intorno? [Sfoglia tutti i 18 modelli di curriculum](https://agent4jobs.vercel.app/resume-templates), compresi PDF di esempio scaricabili, oppure [controlla un curriculum PDF senza accedere](https://agent4jobs.vercel.app/ats-checker).
 
 <Frame caption="Scrivi i tuoi dati accanto al curriculum reso">
-  <img src="/images/getting-started/editor-overview.webp" alt="Editor curriculum con dati di esempio, Base modificabile e pagina resa, con modalità Scrivi, Design, Controlla e Condividi" />
+  <img
+    src="/images/getting-started/editor-overview.webp"
+    alt="Editor curriculum con esempio fittizio di David Kowalski, Base modificabile e pagina resa, più modalità Scrivi, Design, Controlla e Condividi"
+  />
 </Frame>
 
-## Cosa puoi fare
+## Cosa puoi farci
 
 <CardGroup cols={2}>
-  <Card title="Scrivi curriculum e lettere" icon="file-lines">
-    Tieni ogni curriculum e lettera in **Documenti**. Parti da zero, da un esempio, oppure importando PDF, Word, JSON o esportazione LinkedIn.
+  <Card title="Scrivi curriculum e lettere di presentazione" icon="file-lines">
+    Tieni ogni curriculum e lettera in **Documenti**. Parti da zero, da un esempio, oppure importando un PDF, un file Word, JSON o un'esportazione LinkedIn.
   </Card>
   <Card title="Progetta la pagina" icon="palette" href="https://agent4jobs.vercel.app/resume-templates">
-    Scegli tra 18 modelli, poi regola caratteri, colori, formato pagina e impaginazione. La pagina si aggiorna mentre scrivi.
+    Scegli tra 18 modelli, poi regola caratteri, colori, formato pagina e layout. La pagina si aggiorna mentre scrivi.
   </Card>
   <Card title="Controlla prima di inviare" icon="list-check">
-    La modalità **Controlla** segnala i problemi sulle righe giuste e confronta il curriculum con un annuncio di lavoro.
+    La modalità **Controlla** segnala i problemi sulle righe a cui appartengono e confronta il curriculum con un annuncio di lavoro.
   </Card>
   <Card title="Condividi e scarica" icon="share-nodes">
-    Scarica PDF, Word, OpenDocument, Markdown o JSON, oppure pubblica un link proteggibile con password.
+    Scarica un file PDF, Word, OpenDocument, Markdown o JSON, oppure pubblica un collegamento che puoi proteggere con password.
   </Card>
-  <Card title="Segui le candidature" icon="briefcase">
-    Segui ogni candidatura da salvata a offerta in elenco, bacheca o calendario, e guarda cosa funziona in Approfondimenti.
+  <Card title="Segui le candidature di lavoro" icon="briefcase">
+    Segui ogni candidatura da salvata a offerta in elenco, bacheca o calendario, e vedi cosa funziona in Statistiche.
   </Card>
-  <Card title="Aiuto da un assistente" icon="sparkles">
-    Collega il tuo fornitore AI e l'assistente propone modifiche che rivedi prima di accettarle o rifiutarle.
+  <Card title="Pianifica la prossima mossa di carriera" icon="compass" href="/it/guides/career-overview">
+    Usa **Carriera** per coaching, libreria di conoscenze, preferenze e scoperta dei ruoli. Preparati per ogni lavoro nel suo spazio candidatura, con percorsi manuali disponibili senza AI.
+  </Card>
+  <Card title="Ricevi aiuto da un assistente" icon="sparkles">
+    Collega il tuo provider AI e l'assistente propone modifiche che rivedi prima di accettare o rifiutare.
   </Card>
 </CardGroup>
 
 ## Per chi è
 
-Agent4Jobs Resume è per chiunque cerchi lavoro. Non servono competenze grafiche né account di altri servizi.
-L'app è disponibile in 55 lingue, funziona su telefoni, tablet e computer, con tema chiaro e scuro.
+Agent4Jobs Resume è per chiunque si candidi a un lavoro. Non servono competenze di design né un account con altri servizi. L'app è disponibile in 55 lingue, funziona su telefoni, tablet e computer, e ha temi chiaro e scuro.
 
-Puoi usarla in due modi:
+Puoi usarlo in due modi:
 
-- **Versione ospitata su [agent4jobs.vercel.app](https://agent4jobs.vercel.app/auth/register).** Crea un account gratuito e inizia a scrivere. È la scelta giusta per la maggior parte delle persone.
-- **La tua copia.** Agent4Jobs Resume è open source con licenza MIT, quindi tu o la tua organizzazione potete eseguirla sul vostro server con Docker.
+- **La versione ospitata su [agent4jobs.vercel.app](https://agent4jobs.vercel.app/auth/register).** Crea un account gratuito e inizia a scrivere. È la scelta giusta per la maggior parte delle persone.
+- **La tua copia.** Agent4Jobs Resume è open source con licenza MIT, quindi tu o la tua organizzazione potete eseguirlo sul vostro server con Docker. Le copie self-hosted hanno le stesse funzioni della versione ospitata.
 
 ## I tuoi dati
 
-I tuoi curriculum sono tuoi. Puoi scaricare ogni documento in JSON e reimportarlo, esportare tutto l'account da **Impostazioni** ed eliminare l'account in qualsiasi momento. Il codice sorgente è pubblico su [GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume), così chiunque può controllare cosa fa l'app con i tuoi dati.
+I tuoi curriculum sono tuoi. Puoi scaricare ogni documento in JSON e reimportarlo più tardi, esportare tutto il tuo account da **Impostazioni** ed eliminare l'account in qualsiasi momento. Il codice sorgente è pubblico su [GitHub](https://github.com/reactive-resume/reactive-resume), così chiunque può controllare cosa fa l'app con i tuoi dati.
 
-## Aiuto
+## Inizia
 
 <CardGroup cols={2}>
-  <Card title="GitHub Discussions" icon="comments" href="https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a">
-    Fai domande su uso o hosting di Agent4Jobs Resume.
+  <Card title="Avvio rapido" icon="rocket" href="/it/getting-started/quickstart">
+    Crea un account, costruisci un curriculum da un esempio e scarica il primo PDF in circa dieci minuti.
   </Card>
-  <Card title="GitHub Issues" icon="github" href="https://github.com/opensourcefan-yt/agent-jobs-resume/issues">
-    Segnala un bug riproducibile o proponi una funzione.
+  <Card title="Novità in v6" icon="star" href="/it/guides/whats-new-in-v6">
+    Hai già usato Agent4Jobs Resume? Vedi cosa è cambiato e dove si sono spostate le cose.
+  </Card>
+  <Card title="Guide video" icon="circle-play" href="/it/guides/video-guides">
+    Guarda brevi tutorial su creare, migliorare e condividere un curriculum, scrivere una lettera di presentazione e seguire le candidature.
+  </Card>
+  <Card title="Self-hosting con Docker" icon="docker" href="/it/self-hosting/docker">
+    Esegui Agent4Jobs Resume sul tuo server.
+  </Card>
+  <Card title="Contribuisci" icon="code" href="/it/contributing/development">
+    Configura un ambiente di sviluppo per correggere bug o aggiungere funzioni.
   </Card>
 </CardGroup>
+
+## Ricevi aiuto
+
+<CardGroup cols={2}>
+  <Card
+    title="Discussioni GitHub"
+    icon="comments"
+    href="https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a"
+  >
+    Fai domande su uso o hosting di Agent4Jobs Resume.
+  </Card>
+  <Card title="Problemi GitHub" icon="github" href="https://github.com/reactive-resume/reactive-resume/issues">
+    Segnala un bug riproducibile o proponi una funzione.
+  </Card>
+  <Card title="Discord" icon="discord" href="https://discord.gg/aSyA5ZSxpb">
+    Scambia feedback sui curriculum, ricevi aiuto sul prodotto e condividi idee con utenti e contributori. Rimuovi i dati personali prima di pubblicare un curriculum.
+  </Card>
+  <Card title="Reddit" icon="reddit" href="https://reddit.com/r/reactiveresume">
+    Condividi consigli e chiedi aiuto sul subreddit.
+  </Card>
+</CardGroup>
+
+Agent4Jobs Resume resta gratuito grazie alle donazioni. Se ti aiuta, valuta di [sostenere il progetto su Open Collective](https://opencollective.com/reactive-resume/donate).
