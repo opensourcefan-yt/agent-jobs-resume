@@ -1,0 +1,264 @@
+---
+title: "Informativa sulla privacy"
+description: "Come il servizio ospitato Agent4Jobs Resume gestisce dati personali, informazioni account, file caricati, cookie, statistiche e stampa PDF."
+---
+
+## Panoramica
+
+Questa Informativa sulla privacy spiega come **Agent4Jobs Resume** (il "Servizio") raccoglie, usa, conserva e condivide informazioni quando lo utilizzi.
+
+Agent4Jobs Resume è open source e può essere gestito in modi diversi (per esempio dal servizio ospitato ufficiale, oppure da un'organizzazione o con installazione in proprio). Il titolare del trattamento per il tuo uso dipende da chi gestisce l'istanza che stai usando.
+
+- **Gestore del Servizio**: Davide Savo
+- **Contatto**: opensourcefan.yt+agent4jobs@gmail.com
+- **URL del Servizio**: https://agent4jobs.vercel.app
+- **Data di efficacia**: 2026-12-23
+- **Ultimo aggiornamento**: 2026-12-23
+
+Se ospiti in proprio, **tu** sei il Gestore del Servizio e responsabile della conformità (inclusa configurazione appropriata di invio email, archiviazione e registri).
+
+<Note>
+  **Nota per installazioni in proprio:** se usi il servizio ospitato ufficiale su <code>agent4jobs.vercel.app</code>, il contatto di supporto pubblicato dal progetto è <code>opensourcefan.yt+agent4jobs@gmail.com</code>. Sostituisci i dati sopra con quelli corretti del gestore per la tua installazione se ospiti in proprio.
+</Note>
+
+---
+
+## Cosa fa il Servizio
+
+Agent4Jobs Resume è un generatore di curriculum che ti permette di:
+
+- Creare e modificare curriculum e lettere di presentazione in un editor nel browser
+- Conservare documenti in un account, rendere facoltativamente pubblico un curriculum e condividerlo tramite link
+- Esportare curriculum e lettere (per esempio in PDF, DOCX, Markdown o JSON)
+- Seguire candidature, inclusi note, contatti, colloqui e documenti inviati
+- Caricare file come foto profilo (e altre risorse usate in un curriculum)
+- Collegare facoltativamente il tuo fornitore AI (per esempio OpenAI, Anthropic, Google Gemini o altro fornitore supportato) per funzioni AI come l'assistente
+- Collegare facoltativamente agenti e app AI (per esempio Claude, ChatGPT, Codex o Cursor) al tuo account tramite server MCP o API del Servizio
+
+---
+
+## Informazioni che raccogliamo
+
+### Informazioni account
+
+Quando crei un account o accedi, il Servizio conserva:
+
+- **Identità e profilo**: nome, indirizzo email, nome utente/nome utente visualizzato, immagine profilo facoltativa
+- **Stato autenticazione**: se email è verificata; se autenticazione a due fattori è attiva
+
+Se usi accesso social (per esempio Google, GitHub, LinkedIn o fornitore OAuth personalizzato), il Servizio conserva identificativi e token necessari a collegare e mantenere quell'accesso.
+
+### Dati autenticazione e sicurezza
+
+Per mantenere sicuro il tuo account e tenerti connesso, il Servizio conserva:
+
+- **Dati sessione**: token sessione, scadenza sessione e (se forniti) indirizzo IP e user agent
+- **Dati verifica**: valori usati per verifica email, reimpostazione password o cambio email
+- **Autenticazione a due fattori**: segreto 2FA e codici di backup (se attivi 2FA)
+- **Passkey** (se le usi): chiave pubblica, ID credenziale, metadati dispositivo, contatori e campi collegati
+
+Il Gestore del Servizio può anche inviare **email transazionali** (per esempio reimpostazione password o verifica email). A seconda dell'installazione, queste email possono essere consegnate tramite fornitore email oppure (in sviluppo/test) i link possono essere registrati nell'output del server.
+
+### Contenuto curriculum e lettere
+
+Quando crei o importi un curriculum o una lettera, il Servizio conserva i dati che fornisci, che possono includere dati personali come:
+
+- Contatti, luogo, riepilogo
+- Lavoro, formazione, progetti, link e altre sezioni curriculum
+- Testo lettera e dati destinatario
+- Qualsiasi altro contenuto aggiungi (inclusi testo formattato e note private)
+
+I curriculum possono avere anche metadati come tag, slug, visibilità (pubblico/privato) e password curriculum facoltativa (se proteggi un curriculum con password). Il Servizio mantiene anche cronologia versioni dei documenti, così puoi ripristinare versioni precedenti.
+
+### Candidature
+
+Se usi il registro candidature, il Servizio conserva i dettagli candidatura che inserisci o importi, come azienda, ruolo, dettagli annuncio, fasi, colloqui, note, contatti e quale curriculum o lettera hai inviato.
+
+### Accesso pubblico al curriculum e statistiche
+
+Se pubblichi un curriculum, altri possono accedervi tramite link pubblico. Il Servizio può mantenere anche statistiche semplici come:
+
+- Numero visualizzazioni e download, inclusi totali giornalieri
+- Orari ultima visualizzazione/download
+
+### File caricati (per esempio foto profilo)
+
+Se carichi file, il Servizio li conserva:
+
+- Sul **filesystem locale** del server (predefinito: in una cartella `data/`), oppure
+- In **archiviazione oggetti compatibile S3**, se configurata dal Gestore del Servizio, oppure
+- In archiviazione **Vercel Blob**, quando il Servizio gira su Vercel
+
+A seconda della configurazione, i file caricati possono essere accessibili pubblicamente (per esempio alcune configurazioni S3 possono avere lettura pubblica predefinita per oggetti caricati). Il Gestore del Servizio è responsabile di scegliere controlli di accesso appropriati per i caricamenti.
+
+### Chiavi API create nel Servizio
+
+Se il Gestore del Servizio attiva le chiavi API, il Servizio può conservare:
+
+- Metadati chiave API e contatori limiti di frequenza
+- Forma con hash della chiave API, usata per verificarla
+
+### Agenti e applicazioni AI collegati
+
+Se colleghi un agente o un'applicazione AI al tuo account (per esempio Claude, ChatGPT, Codex, Cursor o il plugin Agent4Jobs Resume) tramite server MCP o API del Servizio, il Servizio conserva:
+
+- Dettagli registrazione applicazione, come nome e indirizzi di reindirizzamento
+- Il tuo consenso a quell'applicazione, permessi (ambiti) concessi e token necessari a mantenere attiva la connessione
+- Contatori limiti di frequenza per richieste fatte tramite la connessione
+
+### Preferenze e impostazioni solo locali
+
+Alcune impostazioni sono conservate sul tuo dispositivo:
+
+- **Cookie**: preferenze interfaccia come `theme` e `locale`
+- **Archiviazione locale**: alcuni stati lato client, come preferenze visualizzazione e bozze non salvate
+
+Questi valori solo locali sono conservati nel browser e non sono necessariamente trasmessi al Gestore del Servizio, salvo che tu scelga di usare funzioni collegate.
+
+---
+
+## Estensione browser Agent4Jobs Resume
+
+Quando apri l'estensione **Agent4Jobs Resume**, legge indirizzo scheda attiva, metadati annuncio di lavoro e qualsiasi testo visibile selezioni. Il popup mostra anteprima annuncio in locale. Conserva solo la tua preferenza server nell'archiviazione estensione. Tornare su agent4jobs.vercel.app cancella quella preferenza.
+
+Scegliere **Rivedi lavoro in Candidature** o **Rivedi solo link** apre il sito Agent4Jobs Resume selezionato con i dettagli che scegli di includere. L'app rimuove l'annuncio dalla barra indirizzi, ma cronologia browser locale o sincronizzata può conservare l'URL. I lavori salvati seguono regole conservazione ed eliminazione account del servizio selezionato. L'estensione non invia la cronologia di navigazione a un servizio di statistiche e non vende i tuoi dati.
+
+**Compila un modulo** è facoltativo. Quando scegli un pacchetto candidatura, l'estensione legge il file in locale. Solo dopo che approvi la compilazione inserisce risposte supportate, contatti e allegati nell'esatta pagina datore di lavoro che hai rivisto. Quella pagina può leggere quei valori subito, anche prima dell'invio. Si applica l'informativa privacy del suo gestore. Chiudere il popup cancella il pacchetto in memoria. Il download originale resta sul dispositivo finché non lo rimuovi.
+
+---
+
+## App nativa iOS e Android
+
+L'app mobile si collega al server Agent4Jobs Resume che selezioni. Dati account, documenti, candidature, caricamenti e richieste AI vanno a quel server; un server ospitato in proprio ha gestore e pratiche dati propri. Questa informativa descrive il servizio ospitato ufficiale, non ogni installazione in proprio.
+
+L'app conserva token di accesso nell'archiviazione sicura del sistema operativo. L'archiviazione privata app contiene preferenze, bozze non salvate e documenti, font, immagini ed esportazioni in cache. Anteprime PDF ed esportazioni PDF sono rese sul dispositivo. Altre esportazioni e controlli documento possono inviare contenuto al server selezionato. Caricare immagini e font remoti fa anche richieste di rete ai loro host.
+
+Prima di un'operazione AI, l'app identifica server e fornitore selezionati e chiede permesso di condividere i dati necessari per quell'operazione. Rifiutare blocca quell'operazione. Attivare una pianificazione carriera automatica autorizza il suo trattamento ricorrente finché la pianificazione resta attiva; disattivala per fermare esecuzioni future.
+
+La selezione foto usa il selettore di sistema. L'accesso fotocamera è facoltativo e usato quando scegli di scattare una foto profilo. La pratica colloquio chiede accesso microfono quando registri una risposta. Se scegli trascrizione, la registrazione è caricata tramite il tuo server al fornitore trascrizione selezionato; la voce generata invia il suo testo tramite il tuo server al fornitore vocale selezionato. Queste funzioni non sono riconoscimento vocale sul dispositivo. L'impostazione Conserva audio controlla conservazione registrazione locale, non conservazione del tuo server o fornitore.
+
+I promemoria facoltativi usano notifiche locali del sistema operativo. L'app non si registra per notifiche push remote. Puoi gestire permessi fotocamera, microfono e notifiche nelle impostazioni dispositivo.
+
+Puoi segnalare contenuto generato da AI non sicuro dentro l'app, anche tramite **Impostazioni → AI → Segnala contenuto AI**. Una segnalazione conserva solo contenuto che scegli di inviare, categoria, spiegazione, identificativo account e orari revisione sul server selezionato per revisione privata del gestore. Le segnalazioni non sono inviate a un fornitore AI. Sono incluse nell'esportazione account ed eliminate con l'account, oppure possono essere rimosse prima dal gestore dopo revisione.
+
+Il visualizzatore nativo curriculum condivisi ti permette anche di segnalare un curriculum condiviso al gestore server e bloccare il suo autore. Il modulo segnalazione parte dall'URL curriculum pubblico; solo ciò che invii è conservato secondo i termini segnalazione sopra. Le preferenze autori bloccati restano sul dispositivo, limitate ad account e server. Bloccare nasconde i curriculum condivisi di quell'autore nel visualizzatore nativo; non rimuove il suo contenuto dal sito o da altri dispositivi. Apri un link bloccato e scegli **Sblocca autore** per ripristinare l'accesso.
+
+Per eliminare l'account, apri **Impostazioni → Account → Elimina account**. L'app apre la conferma eliminazione nel browser del server selezionato; potresti dover accedere di nuovo. Confermare l'eliminazione rimuove account e dati associati secondo i termini conservazione sotto. Rimuovere l'app dal dispositivo non elimina l'account.
+
+---
+
+## Come usiamo le informazioni
+
+Usiamo le informazioni sopra per:
+
+- Fornire e gestire il Servizio (accesso account, modifica curriculum, archiviazione, condivisione)
+- Autenticare utenti e prevenire abusi/frodi (sessioni, registri/metadati sicurezza)
+- Generare PDF, anteprime e altre esportazioni che richiedi
+- Mantenere funzioni base come localizzazione e preferenze tema
+- Fornire supporto e rispondere a richieste utenti (se contatti il Gestore del Servizio)
+
+---
+
+## Cookie e tecnologie simili
+
+Il Servizio usa cookie principalmente per funzionalità:
+
+- **Cookie autenticazione**: per tenerti connesso
+- **Cookie preferenze**: tema (`theme`) e lingua (`locale`)
+
+Il Servizio non include pubblicità comportamentale integrata né statistiche di terze parti per impostazione predefinita. (Per esempio, la telemetria integrata del livello autenticazione è disattivata in questo codice.)
+
+---
+
+## Condivisione e terze parti
+
+Condividiamo informazioni solo quanto necessario per fornire il Servizio:
+
+### Generazione PDF
+
+Quando scarichi un PDF dall'editor, il Servizio rende il documento direttamente nel browser usando il motore PDF Forme, che gira nel browser come WebAssembly. Il contenuto curriculum è trattato in locale sul dispositivo per questo scopo. Quando un visitatore scarica il PDF di un curriculum pubblico, o quando un PDF è richiesto tramite API, il server stesso del Servizio lo rende con lo stesso motore. In nessun caso è coinvolto un servizio terzo di "stampa" o browser senza interfaccia.
+
+### Fornitori archiviazione (facoltativi)
+
+Se configurati, i file caricati possono essere conservati in un fornitore compatibile S3 o in Vercel Blob. In quel caso, il fornitore archiviazione tratta e conserva dati file per conto del Gestore del Servizio.
+
+### Fornitori OAuth (facoltativi)
+
+Se accedi tramite OAuth (Google/GitHub/LinkedIn/personalizzato), quei fornitori ricevono richieste autenticazione e restituiscono informazioni profilo (come email/nome) al Servizio, come permesso dalle impostazioni del tuo fornitore.
+
+### Agenti e applicazioni AI che colleghi (facoltativi)
+
+Quando colleghi un agente o un'applicazione AI al tuo account e approvi il suo accesso, può leggere e cambiare i dati coperti dai suoi permessi: profilo (nome, indirizzo email e nome utente), curriculum, lettere, candidature (inclusi contatti, note e colloqui), cronologia versioni, statistiche documenti e informazioni carriera salvate come fatti, storie e offerte. Il Servizio invia questi dati all'applicazione solo quando l'applicazione li richiede per tuo conto.
+
+Una volta che i dati raggiungono l'applicazione, sono trattati dal fornitore di quell'applicazione (per esempio Anthropic per Claude o OpenAI per ChatGPT e Codex) secondo termini e informativa privacy propri di quel fornitore, non questa. Il Gestore del Servizio non controlla come quei fornitori li conservano o usano. Il Servizio non vende questi dati né li usa per pubblicità.
+
+Puoi vedere e revocare applicazioni collegate in qualsiasi momento in **Impostazioni → Sviluppatore → Applicazioni collegate**. Revocare l'accesso invalida token di accesso e aggiornamento esistenti dell'applicazione.
+
+### Pagine annuncio di lavoro (facoltative)
+
+Quando chiedi al Servizio di compilare una candidatura da un link annuncio, il Servizio recupera quella pagina pubblica. Se tu o il Gestore del Servizio configurate un fornitore accesso web (Firecrawl, Tavily o Exa), il link o i termini di ricerca sono inviati a quel fornitore per leggere o cercare la pagina.
+
+### Fornitori AI (facoltativi, forniti dall'utente)
+
+Se attivi funzioni AI e fornisci la tua chiave API, il Servizio conserva impostazioni fornitore e conserva la chiave API cifrata. Quando usi funzioni AI, il Servizio invia prompt, contenuto documento pertinente e qualsiasi file alleghi al fornitore AI selezionato (per esempio OpenAI, Anthropic o Google Gemini), secondo il tuo uso di quelle funzioni e le politiche del fornitore. Il Servizio conserva conversazioni assistente, allegati e modifiche proposte nel tuo account finché non li elimini o elimini l'account.
+
+---
+
+## Conservazione dati
+
+La conservazione dipende da configurazione del Gestore del Servizio e dalle tue azioni.
+
+Come base:
+
+- Dati account e curriculum sono conservati finché non li elimini (o l'account è eliminato).
+- Dati sessione e sicurezza possono essere conservati quanto necessario per autenticazione e sicurezza.
+- File caricati sono conservati finché non eliminati (per esempio quando rimuovi una foto o elimini curriculum/account).
+- Registrazioni applicazioni collegate, consensi e token sono conservati finché non revochi accesso, i token scadono o l'account è eliminato.
+- Documenti spostati nel Cestino sono eliminati definitivamente dopo 30 giorni, salvo ripristino o eliminazione prima.
+
+Il Gestore del Servizio può anche conservare backup e registri per periodi limitati.
+
+---
+
+## Sicurezza
+
+Adottiamo misure ragionevoli per proteggere i dati (autenticazione, controlli accesso e separazione archiviazione). Nessun metodo trasmissione o archiviazione è sicuro al 100%; dovresti usare password forti e attivare 2FA/passkey dove disponibili.
+
+Se ospiti in proprio, sei responsabile di:
+
+- Proteggere infrastruttura, database e contenitori archiviazione
+- Usare HTTPS e impostazioni cookie sicure
+- Configurare controlli accesso per archiviazione oggetti (ed evitare accesso pubblico involontario)
+
+---
+
+## Trasferimenti internazionali
+
+Se il Gestore del Servizio (o i suoi fornitori) conserva o tratta dati in altri Paesi, le tue informazioni possono essere trasferite a livello internazionale. Il Gestore del Servizio è responsabile di fornire garanzie appropriate dove richiesto dalla legge.
+
+---
+
+## Tue scelte e diritti
+
+A seconda di dove ti trovi, puoi avere diritti di accedere, correggere, eliminare, esportare o limitare trattamento dei tuoi dati personali. Spesso puoi esercitare questi diritti direttamente nel Servizio (per esempio modificando o eliminando curriculum), oppure contattando il Gestore del Servizio.
+
+---
+
+## Privacy dei minori
+
+Il Servizio non è destinato a minori sotto i 13 anni (o età minima richiesta nella tua giurisdizione). Se ritieni che un minore abbia fornito dati personali, contatta il Gestore del Servizio.
+
+---
+
+## Modifiche a questa Informativa
+
+Possiamo aggiornare questa Informativa sulla privacy di tanto in tanto. Le modifiche saranno pubblicate su questa pagina con data di efficacia aggiornata.
+
+---
+
+## Contatto
+
+Per richieste o domande sulla privacy, contatta:
+
+- **Gestore del Servizio**: Davide Savo
+- **Email**: opensourcefan.yt+agent4jobs@gmail.com
