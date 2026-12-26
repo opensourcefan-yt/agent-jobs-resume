@@ -1,0 +1,57 @@
+---
+title: "Costruttore di curriculum con AI"
+description: "Usa Agent4Jobs Resume come costruttore di curriculum con AI: collega il tuo provider OpenAI, Anthropic, Gemini, Ollama o altro per redigere, revisionare e adattare curriculum."
+---
+
+Agent4Jobs Resume è un costruttore di curriculum con AI che usa il tuo provider AI. Colleghi un provider e una chiave in **Impostazioni → AI**, e assistente, revisione della scrittura, bozze di lettere di presentazione e importazioni di file passano tutti da lì. Tutto il resto in Agent4Jobs Resume funziona senza AI.
+
+## Cosa può fare l'AI in Agent4Jobs Resume
+
+Una volta collegato un provider, l'AI compare in questi punti:
+
+- **L'assistente.** Aprilo dalla barra dell'editor, oppure con <kbd>⌘</kbd> <kbd>J</kbd> su Mac. Legge il curriculum o la lettera di presentazione aperta e risponde in un pannello laterale. Quando vuole cambiare qualcosa, propone modifiche che revisioni prima di accettare o rifiutare. Le modifiche al testo si accettano una alla volta; le modifiche a campi, voci o sezioni si accettano come un unico insieme. Puoi allegare file e può farti una domanda di chiarimento prima di scrivere.
+- **Revisione della scrittura in Controlla.** La scheda **Scrittura** nella modalità Controlla invia il testo del curriculum al tuo provider e restituisce riscritture suggerite per i punti deboli.
+- **Adattamento per un lavoro.** Da una candidatura salvata, **Adatta un curriculum** crea una copia del curriculum collegata a quel lavoro. Assistente e Controlla lavorano poi sul suo annuncio, così puoi chiedere modifiche mirate a quel ruolo.
+- **Bozze di lettere di presentazione.** In una nuova lettera di presentazione, **Bozza dall'annuncio** scrive una prima bozza dalla candidatura collegata e dal curriculum. Senza candidatura, **Bozza dal curriculum** redige solo dal curriculum. Poi modifichi la bozza.
+- **Importazione di file.** I file Word richiedono un provider per essere importati. Per un PDF scegli ogni volta: leggerlo senza AI, anche con un provider collegato, oppure leggerlo con AI per un'importazione più fedele di colonne e tabelle, inviando il file al provider.
+
+I controlli del curriculum in modalità Controlla (punteggio di leggibilità, problemi, corrispondenza con il lavoro) e il [controllo ATS](/guides/using-the-ats-checker) pubblico funzionano senza AI.
+
+## Porta il tuo provider
+
+Agent4Jobs Resume non vende crediti AI né esegue un modello per te. Scegli provider, modello e chiave. **Impostazioni → AI** elenca 16 opzioni: OpenAI, Anthropic, Google Gemini, Vercel AI Gateway, OpenRouter, Mistral, Cohere, xAI, Groq, DeepSeek, Together AI, Fireworks AI, Cerebras, Perplexity, Ollama e qualsiasi endpoint compatibile OpenAI (come un modello che esegui tu).
+
+Questo significa:
+
+- Il provider ti fattura direttamente ciò che usi, ai suoi prezzi.
+- Il testo del curriculum va solo al provider scelto, con la tua chiave, e solo quando usi una funzione AI.
+- Puoi cambiare provider o rimuovere la chiave in qualsiasi momento.
+
+## Quando usare l'AI
+
+L'AI aiuta di più quando hai contenuti reali da cui partire: un curriculum esistente, un annuncio di lavoro o appunti grezzi sulla tua esperienza. Chiedi all'assistente di stringere un riepilogo, riscrivere punti intorno ai risultati o controllare una bozza rispetto a un annuncio, poi revisiona ogni modifica proposta prima di accettarla.
+
+## Quando non usare l'AI
+
+Salta le funzioni AI se non vuoi che il contenuto del curriculum sia inviato a un provider terzo, o se la tua istanza non ha configurato l'AI (i server self-hosted richiedono un segreto di crittografia e Redis per provider salvati e assistente). Non inviare mai output AI a un datore di lavoro senza leggerlo: sei responsabile di ogni affermazione sul curriculum.
+
+<Warning>
+  Revisiona ogni suggerimento AI prima di accettarlo. I modelli possono inventare dettagli, date o numeri non veri.
+</Warning>
+
+## Passi successivi
+
+<CardGroup cols={2}>
+  <Card title="Collega un provider AI" icon="plug" href="/guides/using-ai">
+    Aggiungi provider e chiave in Impostazioni, poi prova la connessione.
+  </Card>
+  <Card title="Usa l'assistente" icon="sparkles" href="/guides/using-the-assistant">
+    Chiedi modifiche e accetta o rifiuta ogni modifica proposta.
+  </Card>
+  <Card title="Controlla il curriculum" icon="list-check" href="/guides/checking-your-resume">
+    Ottieni punteggio di leggibilità, problemi e revisione AI della scrittura.
+  </Card>
+  <Card title="Adatta un curriculum per un lavoro" icon="bullseye" href="/guides/tailoring-a-resume-for-a-job">
+    Avvia una copia adattata o una lettera di presentazione da una candidatura salvata.
+  </Card>
+</CardGroup>
