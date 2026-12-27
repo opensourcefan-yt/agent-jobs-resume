@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
-// Recreate the English Getting Started screenshots from a running local Agent4Jobs instance.
+// Recreate English documentation screenshots from a running local Agent4Jobs instance.
 //
-//   node tooling/docs/capture-getting-started.mjs --base-url http://localhost:3000
+//   node tooling/docs/capture-getting-started.mjs --base-url http://localhost:3000 [--block getting-started|guide-2]
 //
 // The instance must use an isolated database: this script registers a fictional account and creates
 // fictional resumes through the public API. It writes *.agent4jobs-candidate.webp files beside the
@@ -17,6 +17,10 @@ const root = resolve(import.meta.dirname, "../..");
 const baseArg = process.argv.indexOf("--base-url");
 const baseURL = (baseArg >= 0 ? process.argv[baseArg + 1] : process.env.DOCS_CAPTURE_BASE_URL)?.replace(/\/$/, "");
 if (!baseURL) throw new Error("Pass --base-url http://localhost:<port> for an isolated local instance.");
+
+const blockArg = process.argv.indexOf("--block");
+const block = blockArg >= 0 ? process.argv[blockArg + 1] : "getting-started";
+if (!["getting-started", "guide-2"].includes(block)) throw new Error(`Unknown block: ${block}`);
 
 const scenes = [
 	{
@@ -59,6 +63,35 @@ const scenes = [
 		scale: { width: 440, height: 1000 },
 	},
 ];
+
+const guideScenes = [
+	["documents-first-visit", "docs/images/guides/creating-your-first-resume/documents-first-visit", 1440, 900],
+	["new-document-language", "docs/images/guides/creating-your-first-resume/new-document-language", 640, 688, "png"],
+	["phone-new", "docs/images/guides/creating-your-first-resume/phone-new", 390, 844, "png"],
+	["editor-with-basics", "docs/images/guides/creating-your-first-resume/editor-with-basics", 1440, 1000],
+	["starter-sections", "docs/images/guides/creating-your-first-resume/starter-sections", 1440, 1000],
+	["first-entry", "docs/images/guides/creating-your-first-resume/first-entry", 1440, 1000],
+	["download-pdf-button", "docs/images/guides/creating-your-first-resume/download-pdf-button", 1440, 56],
+	["basics-card", "docs/images/guides/filling-in-your-details/basics-card", 1440, 1000],
+	["photo-upload-error", "docs/images/guides/career/photo-upload-error", 1280, 720, "png"],
+	["photo-popover", "docs/images/guides/filling-in-your-details/photo-popover", 360, 552],
+	["crop-picture-dialog", "docs/images/guides/filling-in-your-details/crop-picture-dialog", 480, 492],
+	["summary-editor", "docs/images/guides/filling-in-your-details/summary-editor", 341, 288],
+	["document-menu", "docs/images/guides/editor-overview/document-menu", 240, 494],
+	["zoom-bar", "docs/images/guides/editor-overview/zoom-bar", 200, 42],
+	["offline-save-status", "docs/images/guides/editor-overview/offline-save-status", 1440, 1000],
+	["locked-document", "docs/images/guides/editor-overview/locked-document", 1440, 1000],
+].map(([name, path, width, height, format = "webp"]) => ({
+	...(name === "summary-editor" ? { scale: { width: 341, height: 288 } } : {}),
+	...(name === "document-menu" ? { scale: { width: 240, height: 494 } } : {}),
+	...(name === "crop-picture-dialog" ? { scale: { width: 480, height: 492 } } : {}),
+	name,
+	output: `${path}.agent4jobs-candidate.${format}`,
+	width,
+	height,
+	format,
+}));
+const guideScene = Object.fromEntries(guideScenes.map((scene) => [scene.name, scene]));
 
 const id = (prefix, index) => `019bef5a-93e4-7746-ad39-${prefix}${String(index).padStart(8, "0")}`;
 
@@ -197,7 +230,7 @@ function alexData(data) {
 			marginX: 14,
 			marginY: 12,
 			format: "a4",
-			locale: "en-US",
+			locale: "en-GB",
 			hideIcons: false,
 			hideSectionIcons: true,
 		},
@@ -253,6 +286,11 @@ async function settle(page) {
 
 function convert(png, scene) {
 	const output = resolve(root, scene.output);
+	if (scene.format === "png" && !scene.crop && !scene.scale) {
+		copyFileSync(png, output);
+		console.log(`${scene.name}: ${scene.output} (${scene.width}x${scene.height})`);
+		return;
+	}
 	const filters = [];
 	if (scene.crop) filters.push(`crop=${scene.crop.width}:${scene.crop.height}:${scene.crop.x}:${scene.crop.y}`);
 	if (scene.scale) filters.push(`scale=${scene.scale.width}:${scene.scale.height}:flags=lanczos`);
@@ -265,10 +303,7 @@ function convert(png, scene) {
 			"-i",
 			png,
 			...(filters.length ? ["-vf", filters.join(",")] : []),
-			"-c:v",
-			"libwebp",
-			"-quality",
-			"82",
+			...(scene.format === "png" ? ["-c:v", "png"] : ["-c:v", "libwebp", "-quality", "82"]),
 			"-frames:v",
 			"1",
 			output,
@@ -302,13 +337,21 @@ for (const font of JSON.parse(readFileSync(resolve(root, "packages/fonts/src/web
 			localFonts.set(new URL(url).pathname, resolve(root, "apps/web/public/fonts", file));
 		}
 	}
+	if (font.family === "Source Serif 4") {
+		for (const url of Object.values(font.files))
+			localFonts.set(new URL(url).pathname, resolve(root, "apps/web/public/fonts/ibm-plex-serif-400.ttf"));
+	}
+	if (font.family === "Source Sans 3") {
+		for (const url of Object.values(font.files))
+			localFonts.set(new URL(url).pathname, resolve(root, "apps/web/public/fonts/fira-sans-condensed-500.ttf"));
+	}
 	if (font.family === "Fira Sans Condensed") {
 		for (const url of Object.values(font.files))
 			localFonts.set(new URL(url).pathname, resolve(root, "apps/web/public/fonts/fira-sans-condensed-500.ttf"));
 	}
 }
 const routeLocalFonts = (targetPage) =>
-	targetPage.route("https://fonts.gstatic.com/**", (route) => {
+	targetPage.route(/https:\/\/fonts\.gstatic\.(com|cn)\/.*/, (route) => {
 		const file = localFonts.get(new URL(route.request().url()).pathname);
 		if (!file) return route.abort("blockedbyclient");
 		return route.fulfill({ path: file, contentType: "font/ttf", headers: { "access-control-allow-origin": "*" } });
@@ -317,144 +360,450 @@ await routeLocalFonts(page);
 const work = mkdtempSync(resolve(tmpdir(), "agent4jobs-docs-capture-"));
 
 try {
-	const capture = async (scene, targetPage = page) => {
+	const capture = async (scene, targetPage, clip) => {
 		await audit(targetPage, scene.name);
 		const png = resolve(work, `${scene.name}.png`);
-		await targetPage.screenshot({ path: png, animations: "disabled" });
+		await targetPage.screenshot({ path: png, animations: "disabled", ...(clip ? { clip } : {}) });
 		convert(png, scene);
 	};
 
-	const signup = await page.request.post("/api/auth/sign-up/email", {
-		headers: { origin: baseURL, referer: `${baseURL}/auth/register` },
-		data: {
-			name: "Alex Morgan",
-			email: "alex.morgan@example.test",
-			password: "docs-capture-only-password",
-			username: "alex",
-			displayUsername: "alex",
-			callbackURL: "/dashboard",
-		},
-	});
-	if (!signup.ok()) throw new Error(`Sign-up failed (${signup.status()}): ${await signup.text()}`);
+	const captureGuideBlock = async () => {
+		const makeContext = async ({
+			width = 1440,
+			height = 1000,
+			locale = "en-US",
+			timezoneId = "Europe/Lisbon",
+		} = {}) => {
+			const context = await browser.newContext({
+				baseURL,
+				viewport: { width, height },
+				deviceScaleFactor: 1,
+				locale,
+				timezoneId,
+				colorScheme: "light",
+				reducedMotion: "reduce",
+				userAgent:
+					"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+			});
+			await context.addInitScript(() => Object.defineProperty(navigator, "platform", { get: () => "MacIntel" }));
+			const targetPage = await context.newPage();
+			await routeLocalFonts(targetPage);
+			return { context, page: targetPage };
+		};
+		const signup = async (targetPage, name, email, username) => {
+			const response = await targetPage.request.post("/api/auth/sign-up/email", {
+				headers: { origin: baseURL, referer: `${baseURL}/auth/register` },
+				data: {
+					name,
+					email,
+					password: "docs-capture-only-password",
+					username,
+					displayUsername: username,
+					callbackURL: "/dashboard",
+				},
+			});
+			if (!response.ok()) throw new Error(`Sign-up failed (${response.status()}): ${await response.text()}`);
+		};
+		const createResume = async (targetPage, name, withSampleData) => {
+			const response = await targetPage.request.post("/api/openapi/resumes", {
+				data: { name, tags: [], withSampleData },
+			});
+			if (!response.ok()) throw new Error(`Resume creation failed (${response.status()}): ${await response.text()}`);
+			return response.json();
+		};
+		const updateResume = async (targetPage, resumeId, name, mutate, extra = {}) => {
+			const response = await targetPage.request.get(`/api/openapi/resumes/${resumeId}`);
+			if (!response.ok()) throw new Error(`Resume read failed (${response.status()})`);
+			const saved = await response.json();
+			const data = mutate(saved.data);
+			const updated = await targetPage.request.put(`/api/openapi/resumes/${resumeId}`, {
+				data: { name, data, ...extra },
+			});
+			if (!updated.ok()) throw new Error(`Resume update failed (${updated.status()}): ${await updated.text()}`);
+		};
+		const sampleData = (data) => {
+			data.basics.email = "david.kowalski@example.test";
+			data.basics.website = { url: "https://portfolio.example.test", label: "portfolio.example.test" };
+			data.basics.customFields = [];
+			data.sections.profiles.hidden = true;
+			data.picture.size = 80;
+			return data;
+		};
+		const openEditor = async (targetPage, resumeId, name) => {
+			await targetPage.goto(`/builder/${resumeId}`);
+			await targetPage.getByRole("tab", { name: "Write", exact: true }).waitFor();
+			await targetPage.locator(`text=${name} >> visible=true`).first().waitFor();
+			await targetPage.waitForFunction(() => !document.body.innerText.includes("Loading page"), null, {
+				timeout: 30_000,
+			});
+			const retryFonts = targetPage.getByRole("button", { name: "Try again", exact: true });
+			if (await retryFonts.isVisible().catch(() => false)) {
+				await retryFonts.click();
+				await targetPage.waitForFunction(() => !document.body.innerText.includes("Fonts could not be loaded"), null, {
+					timeout: 30_000,
+				});
+			}
+			await settle(targetPage);
+		};
+		const clipOf = async (locator, width, height, offsetX = 0, offsetY = 0) => {
+			const box = await locator.boundingBox();
+			if (!box) throw new Error("Capture target has no bounding box");
+			console.log(`clip target ${JSON.stringify(box)} -> ${width}x${height}`);
+			return { x: Math.round(box.x + offsetX), y: Math.round(box.y + offsetY), width, height };
+		};
 
-	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto("/dashboard/documents");
-	await page.getByRole("heading", { name: "Documents", exact: true }).waitFor();
-	await page.getByText("Agent4Jobs Resume", { exact: true }).waitFor();
-	await settle(page);
-	await capture(scenes[1]);
-	await page.setViewportSize({ width: 1440, height: 1000 });
+		// Alex Morgan: empty Documents, new-document dialogs, Basics, first entry and Summary.
+		const alex = await makeContext({ height: 900, locale: "en-US", timezoneId: "Europe/London" });
+		await signup(alex.page, "Alex Morgan", "alex.morgan@example.test", "alex");
+		await alex.page.goto("/dashboard/documents");
+		await alex.page.getByRole("heading", { name: "Documents", exact: true }).waitFor();
+		await alex.page.getByText("Agent4Jobs Resume", { exact: true }).waitFor();
+		await settle(alex.page);
+		await capture(guideScene["documents-first-visit"], alex.page);
 
-	const created = await page.request.post("/api/openapi/resumes", {
-		data: { name: "Product designer", tags: [], withSampleData: true },
-	});
-	if (!created.ok()) throw new Error(`Resume creation failed (${created.status()}): ${await created.text()}`);
-	const resumeId = await created.json();
-	const savedResponse = await page.request.get(`/api/openapi/resumes/${resumeId}`);
-	if (!savedResponse.ok()) throw new Error(`Resume read failed (${savedResponse.status()})`);
-	const saved = await savedResponse.json();
-	const updated = await page.request.put(`/api/openapi/resumes/${resumeId}`, {
-		data: { name: "Product designer", slug: "product-designer", isPublic: true, data: alexData(saved.data) },
-	});
-	if (!updated.ok()) throw new Error(`Resume update failed (${updated.status()}): ${await updated.text()}`);
+		const alexResumeId = await createResume(alex.page, "Product designer", true);
+		await updateResume(alex.page, alexResumeId, "Product designer", alexData, {
+			slug: "product-designer",
+			isPublic: true,
+		});
+		await alex.page.setViewportSize({ width: 1440, height: 1000 });
+		await alex.page.clock.setFixedTime(Date.now() + 16 * 60 * 1000);
+		await alex.page.goto("/dashboard/documents");
+		await alex.page.getByRole("button", { name: "New document", exact: true }).first().click();
+		const dialog = alex.page.getByRole("dialog", { name: "New document", exact: true });
+		await dialog.waitFor();
+		await dialog.getByRole("button", { name: /More options/ }).click();
+		await dialog.getByText("Resume language", { exact: true }).waitFor({ state: "attached" });
+		await dialog.getByRole("combobox").first().click();
+		await alex.page.getByText("British English", { exact: true }).first().click();
+		await dialog.evaluate((element) => {
+			element.scrollTop = element.scrollHeight;
+		});
+		await settle(alex.page);
+		const dialogBox = await dialog.boundingBox();
+		console.log(`new document dialog ${JSON.stringify(dialogBox)}`);
+		await capture(guideScene["new-document-language"], alex.page, {
+			x: Math.round(dialogBox.x + dialogBox.width / 2 - 320),
+			y: Math.max(0, Math.round(dialogBox.y)),
+			width: 640,
+			height: 688,
+		});
+		await alex.page.keyboard.press("Escape");
+		await alex.page.clock.setFixedTime(Date.now());
 
-	await page.goto(`/builder/${resumeId}`);
-	await page.getByRole("tab", { name: "Write", exact: true }).waitFor();
-	await page.locator("text=Alex Morgan >> visible=true").first().waitFor();
-	await page.getByText("Page 1 of 1 · A4", { exact: true }).waitFor({ timeout: 30_000 });
-	await settle(page);
+		await openEditor(alex.page, alexResumeId, "Alex Morgan");
+		await alex.page
+			.getByRole("button", { name: /^Basics\b/ })
+			.first()
+			.click();
+		await alex.page.getByLabel("Full name", { exact: true }).waitFor();
+		await alex.page.mouse.move(720, 500);
+		await settle(alex.page);
+		await capture(guideScene["editor-with-basics"], alex.page);
+		await capture(guideScene["basics-card"], alex.page);
+		await capture(guideScene["download-pdf-button"], alex.page, { x: 0, y: 0, width: 1440, height: 56 });
 
-	// Basics beside the rendered page.
-	await page
-		.getByRole("button", { name: /^Basics\b/ })
-		.first()
-		.click();
-	await page.getByLabel("Full name", { exact: true }).waitFor();
-	await page.mouse.move(720, 500);
-	await settle(page);
-	await capture(scenes[2]);
+		await alex.page.getByRole("button", { name: "Sections", exact: true }).click();
+		await alex.page
+			.getByRole("button", { name: /^Summary\b/ })
+			.first()
+			.click();
+		await alex.page.getByText("Senior product designer with seven years", { exact: false }).first().waitFor();
+		await settle(alex.page);
+		await capture(guideScene["summary-editor"], alex.page, { x: 0, y: 56, width: 399, height: 337 });
 
-	// The same editor bar, cropped to the original strip.
-	await capture(scenes[4]);
+		await alex.page.getByRole("button", { name: "Sections", exact: true }).click();
+		await alex.page
+			.getByRole("button", { name: /^Experience\b/ })
+			.first()
+			.click();
+		await alex.page.getByRole("button", { name: "Add entry", exact: true }).waitFor();
+		await alex.page.locator('[role="listitem"]').filter({ hasText: "Northwind Labs" }).first().click();
+		await alex.page.getByLabel("Company", { exact: true }).waitFor();
+		await alex.page.mouse.move(720, 500);
+		await settle(alex.page);
+		await capture(guideScene["first-entry"], alex.page);
+		await alex.context.close();
 
-	// Download formats menu over the Write outline, as in the original.
-	await page.getByRole("button", { name: "Sections", exact: true }).click();
-	await page.getByRole("button", { name: "More download formats", exact: true }).click();
-	await page.getByRole("dialog", { name: "Download", exact: true }).waitFor();
-	await page.mouse.move(720, 500);
-	await settle(page);
-	await capture(scenes[5]);
-	await page.keyboard.press("Escape");
+		// Phone new-document sheet, same fictional account data in a fresh context.
+		const phone = await makeContext({ width: 390, height: 844, locale: "en-US", timezoneId: "Europe/London" });
+		await signup(phone.page, "Alex Morgan", "alex.phone@example.test", "alex-phone");
+		const phoneResumeId = await createResume(phone.page, "Product designer", true);
+		await updateResume(phone.page, phoneResumeId, "Product designer", alexData, {
+			slug: "product-designer",
+			isPublic: true,
+		});
+		await phone.page.clock.setFixedTime(Date.now() + 16 * 60 * 1000);
+		await phone.page.goto("/dashboard/documents");
+		await phone.page.getByRole("button", { name: "New document", exact: true }).first().click();
+		const phoneDialog = phone.page.getByRole("dialog", { name: "New document", exact: true });
+		await phoneDialog.waitFor();
+		await phoneDialog.getByRole("button", { name: /More options/ }).click();
+		await phoneDialog.getByRole("combobox").first().click();
+		await phone.page.getByText("British English", { exact: true }).first().click();
+		await phoneDialog.getByRole("button", { name: /More options/ }).click();
+		await settle(phone.page);
+		await capture(guideScene["phone-new"], phone.page);
+		await phone.context.close();
 
-	// Design > Template, with Onyx current and its detail card over the canvas.
-	await page.getByRole("tab", { name: "Design", exact: true }).click();
-	await page
-		.getByRole("button", { name: /^Template\b/ })
-		.first()
-		.click();
-	await page.getByRole("searchbox", { name: "Filter templates" }).waitFor();
-	await page.getByRole("button", { name: "Preview Onyx", exact: true }).waitFor();
-	await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
-	await page.mouse.move(720, 500);
-	await settle(page);
-	await capture(scenes[3]);
-	// Editor overview: the built-in sample, with fictional contact details and the original zoom.
-	const editorContext = await browser.newContext({
-		baseURL,
-		viewport: { width: 1440, height: 1000 },
-		deviceScaleFactor: 1,
-		locale: "en-US",
-		timezoneId: "Europe/Lisbon",
-		colorScheme: "light",
-		reducedMotion: "reduce",
-	});
-	await editorContext.addInitScript(() => Object.defineProperty(navigator, "platform", { get: () => "MacIntel" }));
-	const editorPage = await editorContext.newPage();
-	await routeLocalFonts(editorPage);
-	const editorSignup = await editorPage.request.post("/api/auth/sign-up/email", {
-		headers: { origin: baseURL, referer: `${baseURL}/auth/register` },
-		data: {
-			name: "David Kowalski",
-			email: "david.kowalski@example.test",
-			password: "docs-capture-only-password",
-			username: "david-kowalski",
-			displayUsername: "david-kowalski",
-			callbackURL: "/dashboard",
-		},
-	});
-	if (!editorSignup.ok()) throw new Error(`Editor sign-up failed (${editorSignup.status()})`);
-	const editorCreated = await editorPage.request.post("/api/openapi/resumes", {
-		data: { name: "Game Developer Resume", tags: [], withSampleData: true },
-	});
-	if (!editorCreated.ok()) throw new Error(`Editor resume creation failed (${editorCreated.status()})`);
-	const editorResumeId = await editorCreated.json();
-	const editorSaved = await (await editorPage.request.get(`/api/openapi/resumes/${editorResumeId}`)).json();
-	editorSaved.data.basics.email = "david.kowalski@example.test";
-	editorSaved.data.basics.website = { url: "https://portfolio.example.test", label: "portfolio.example.test" };
-	editorSaved.data.basics.customFields = [];
-	editorSaved.data.sections.profiles.hidden = true;
-	const editorUpdated = await editorPage.request.put(`/api/openapi/resumes/${editorResumeId}`, {
-		data: { name: "Game Developer Resume", data: editorSaved.data },
-	});
-	if (!editorUpdated.ok()) throw new Error(`Editor resume update failed (${editorUpdated.status()})`);
-	await editorPage.goto(`/builder/${editorResumeId}`);
-	await editorPage.getByRole("tab", { name: "Write", exact: true }).waitFor();
-	await editorPage
-		.getByRole("button", { name: /^Basics\b/ })
-		.first()
-		.click();
-	await editorPage.getByLabel("Full name", { exact: true }).waitFor();
-	await editorPage.getByText(/Page 1 of 3/).waitFor({ timeout: 30_000 });
-	for (let attempt = 0; attempt < 12; attempt++) {
-		if (await editorPage.getByText("140%", { exact: true }).isVisible()) break;
-		await editorPage.getByRole("button", { name: /zoom in/i }).click();
-		await editorPage.waitForTimeout(150);
+		// David Kowalski sample: starter outline, photo controls, menu, zoom, offline and locked states.
+		const david = await makeContext();
+		await signup(david.page, "David Kowalski", "david.kowalski@example.test", "david-kowalski");
+		const blankId = await createResume(david.page, "First Resume", false);
+		await openEditor(david.page, blankId, "David Kowalski");
+		await settle(david.page);
+		await capture(guideScene["starter-sections"], david.page);
+
+		const sampleId = await createResume(david.page, "Game Developer Resume", true);
+		await updateResume(david.page, sampleId, "Game Developer Resume", sampleData);
+		await openEditor(david.page, sampleId, "David Kowalski");
+		await david.page.getByText(/Page 1 of 3/).waitFor({ timeout: 30_000 });
+		await david.page
+			.getByRole("button", { name: /^Basics\b/ })
+			.first()
+			.click();
+		await david.page.getByLabel("Full name", { exact: true }).waitFor();
+		await david.page
+			.getByLabel("Upload photo", { exact: true })
+			.setInputFiles(resolve(root, "apps/web/public/photos/sample-picture.jpg"));
+		const cropDialog = david.page.getByRole("dialog", { name: "Crop photo", exact: true });
+		await cropDialog.waitFor();
+		await settle(david.page);
+		await capture(guideScene["crop-picture-dialog"], david.page, await clipOf(cropDialog, 480, 456));
+		await cropDialog.getByRole("button", { name: "Skip and upload", exact: true }).click();
+		await david.page.getByText("Photo added", { exact: true }).waitFor({ timeout: 30_000 });
+		await david.page.getByRole("button", { name: "Edit", exact: true }).click();
+		const popover = david.page.locator('[data-slot="popover-content"]').last();
+		await popover.waitFor();
+		await settle(david.page);
+		await capture(guideScene["photo-popover"], david.page, await clipOf(popover, 360, 552));
+		await david.page.keyboard.press("Escape");
+
+		await david.page
+			.getByRole("button", { name: /Game Developer Resume/ })
+			.first()
+			.click();
+		const menu = david.page.locator('[data-slot="dropdown-menu-content"]').last();
+		await menu.waitFor();
+		await settle(david.page);
+		await capture(guideScene["document-menu"], david.page, await clipOf(menu, 248, 469));
+		await david.page.keyboard.press("Escape");
+
+		const zoom = david.page.getByRole("button", { name: /Fit|100%/ }).last();
+		const zoomBar = zoom.locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+		await capture(guideScene["zoom-bar"], david.page, await clipOf(zoomBar, 200, 42, -36, -1));
+
+		await david.context.setOffline(true);
+		const headline = david.page.getByLabel("Headline", { exact: true });
+		await headline.fill("Game Developer | Unity & Unreal Engine Specialist — offline edit");
+		await david.page
+			.getByText(/Offline · saved on this device/)
+			.last()
+			.waitFor({ timeout: 30_000 });
+		await david.page.mouse.move(720, 500);
+		await settle(david.page);
+		await capture(guideScene["offline-save-status"], david.page);
+		await david.context.setOffline(false);
+		await david.page.waitForTimeout(1500);
+		await headline.fill("Game Developer | Unity & Unreal Engine Specialist");
+		await david.page.waitForTimeout(1500);
+		await openEditor(david.page, sampleId, "David Kowalski");
+		await david.page
+			.getByRole("button", { name: /^Basics\b/ })
+			.first()
+			.click();
+		await david.page.getByLabel("Full name", { exact: true }).waitFor();
+
+		await david.page
+			.getByRole("button", { name: /Game Developer Resume/ })
+			.first()
+			.click();
+		await david.page.getByRole("menuitem", { name: "Lock editing", exact: true }).click();
+		await david.page.waitForTimeout(1500);
+		await openEditor(david.page, sampleId, "David Kowalski");
+		await david.page
+			.getByText(/Locked\. Unlock to edit\./)
+			.last()
+			.waitFor();
+		await david.page.mouse.move(720, 500);
+		await settle(david.page);
+		await capture(guideScene["locked-document"], david.page);
+		await david.context.close();
+
+		// German unreadable-photo error with an existing fictional red photo.
+		const morgan = await makeContext({ width: 1280, height: 720, locale: "de-DE", timezoneId: "Europe/Berlin" });
+		await signup(morgan.page, "Morgan Vale", "morgan.vale@example.test", "morgan-vale");
+		const morganId = await createResume(morgan.page, "Morgan Vale", false);
+		await morgan.page.goto(`/builder/${morganId}`);
+		await morgan.page.getByRole("tab", { name: "Schreiben", exact: true }).waitFor();
+		await morgan.page
+			.getByRole("button", { name: /^Grunddaten\b/ })
+			.first()
+			.click();
+		await morgan.page.getByLabel("Vollständiger Name", { exact: true }).waitFor();
+		const redPng = resolve(work, "red-photo.png");
+		execFileSync("ffmpeg", [
+			"-y",
+			"-loglevel",
+			"error",
+			"-f",
+			"lavfi",
+			"-i",
+			"color=c=red:s=400x400",
+			"-frames:v",
+			"1",
+			redPng,
+		]);
+		await morgan.page.getByLabel("Foto hochladen", { exact: true }).setInputFiles(redPng);
+		const germanCrop = morgan.page.getByRole("dialog", { name: "Foto zuschneiden", exact: true });
+		await germanCrop.waitFor();
+		await germanCrop.getByRole("button", { name: "Überspringen und hochladen", exact: true }).click();
+		await morgan.page.getByRole("button", { name: "Bearbeiten", exact: true }).waitFor({ timeout: 30_000 });
+		await morgan.page.getByRole("button", { name: "Bearbeiten", exact: true }).click();
+		await morgan.page.locator('[data-slot="popover-content"]').last().waitFor();
+		const invalid = resolve(work, "not-a-photo.png");
+		writeFileSync(invalid, "not an image");
+		await morgan.page.getByLabel("Foto hochladen", { exact: true }).setInputFiles(invalid);
+		await morgan.page.getByText(/Diese Datei ist kein lesbares Bild/).waitFor();
+		await settle(morgan.page);
+		await capture(guideScene["photo-upload-error"], morgan.page);
+		await morgan.context.close();
+	};
+
+	if (block === "guide-2") await captureGuideBlock();
+	else {
+		const signup = await page.request.post("/api/auth/sign-up/email", {
+			headers: { origin: baseURL, referer: `${baseURL}/auth/register` },
+			data: {
+				name: "Alex Morgan",
+				email: "alex.morgan@example.test",
+				password: "docs-capture-only-password",
+				username: "alex",
+				displayUsername: "alex",
+				callbackURL: "/dashboard",
+			},
+		});
+		if (!signup.ok()) throw new Error(`Sign-up failed (${signup.status()}): ${await signup.text()}`);
+
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto("/dashboard/documents");
+		await page.getByRole("heading", { name: "Documents", exact: true }).waitFor();
+		await page.getByText("Agent4Jobs Resume", { exact: true }).waitFor();
+		await settle(page);
+		await capture(scenes[1], page);
+		await page.setViewportSize({ width: 1440, height: 1000 });
+
+		const created = await page.request.post("/api/openapi/resumes", {
+			data: { name: "Product designer", tags: [], withSampleData: true },
+		});
+		if (!created.ok()) throw new Error(`Resume creation failed (${created.status()}): ${await created.text()}`);
+		const resumeId = await created.json();
+		const savedResponse = await page.request.get(`/api/openapi/resumes/${resumeId}`);
+		if (!savedResponse.ok()) throw new Error(`Resume read failed (${savedResponse.status()})`);
+		const saved = await savedResponse.json();
+		const updated = await page.request.put(`/api/openapi/resumes/${resumeId}`, {
+			data: { name: "Product designer", slug: "product-designer", isPublic: true, data: alexData(saved.data) },
+		});
+		if (!updated.ok()) throw new Error(`Resume update failed (${updated.status()}): ${await updated.text()}`);
+
+		await page.goto(`/builder/${resumeId}`);
+		await page.getByRole("tab", { name: "Write", exact: true }).waitFor();
+		await page.locator("text=Alex Morgan >> visible=true").first().waitFor();
+		await page.getByText("Page 1 of 1 · A4", { exact: true }).waitFor({ timeout: 30_000 });
+		await settle(page);
+
+		// Basics beside the rendered page.
+		await page
+			.getByRole("button", { name: /^Basics\b/ })
+			.first()
+			.click();
+		await page.getByLabel("Full name", { exact: true }).waitFor();
+		await page.mouse.move(720, 500);
+		await settle(page);
+		await capture(scenes[2], page);
+
+		// The same editor bar, cropped to the original strip.
+		await capture(scenes[4], page);
+
+		// Download formats menu over the Write outline, as in the original.
+		await page.getByRole("button", { name: "Sections", exact: true }).click();
+		await page.getByRole("button", { name: "More download formats", exact: true }).click();
+		await page.getByRole("dialog", { name: "Download", exact: true }).waitFor();
+		await page.mouse.move(720, 500);
+		await settle(page);
+		await capture(scenes[5], page);
+		await page.keyboard.press("Escape");
+
+		// Design > Template, with Onyx current and its detail card over the canvas.
+		await page.getByRole("tab", { name: "Design", exact: true }).click();
+		await page
+			.getByRole("button", { name: /^Template\b/ })
+			.first()
+			.click();
+		await page.getByRole("searchbox", { name: "Filter templates" }).waitFor();
+		await page.getByRole("button", { name: "Preview Onyx", exact: true }).waitFor();
+		await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
+		await page.mouse.move(720, 500);
+		await settle(page);
+		await capture(scenes[3], page);
+		// Editor overview: the built-in sample, with fictional contact details and the original zoom.
+		const editorContext = await browser.newContext({
+			baseURL,
+			viewport: { width: 1440, height: 1000 },
+			deviceScaleFactor: 1,
+			locale: "en-US",
+			timezoneId: "Europe/Lisbon",
+			colorScheme: "light",
+			reducedMotion: "reduce",
+		});
+		await editorContext.addInitScript(() => Object.defineProperty(navigator, "platform", { get: () => "MacIntel" }));
+		const editorPage = await editorContext.newPage();
+		await routeLocalFonts(editorPage);
+		const editorSignup = await editorPage.request.post("/api/auth/sign-up/email", {
+			headers: { origin: baseURL, referer: `${baseURL}/auth/register` },
+			data: {
+				name: "David Kowalski",
+				email: "david.kowalski@example.test",
+				password: "docs-capture-only-password",
+				username: "david-kowalski",
+				displayUsername: "david-kowalski",
+				callbackURL: "/dashboard",
+			},
+		});
+		if (!editorSignup.ok()) throw new Error(`Editor sign-up failed (${editorSignup.status()})`);
+		const editorCreated = await editorPage.request.post("/api/openapi/resumes", {
+			data: { name: "Game Developer Resume", tags: [], withSampleData: true },
+		});
+		if (!editorCreated.ok()) throw new Error(`Editor resume creation failed (${editorCreated.status()})`);
+		const editorResumeId = await editorCreated.json();
+		const editorSaved = await (await editorPage.request.get(`/api/openapi/resumes/${editorResumeId}`)).json();
+		editorSaved.data.basics.email = "david.kowalski@example.test";
+		editorSaved.data.basics.website = { url: "https://portfolio.example.test", label: "portfolio.example.test" };
+		editorSaved.data.basics.customFields = [];
+		editorSaved.data.sections.profiles.hidden = true;
+		const editorUpdated = await editorPage.request.put(`/api/openapi/resumes/${editorResumeId}`, {
+			data: { name: "Game Developer Resume", data: editorSaved.data },
+		});
+		if (!editorUpdated.ok()) throw new Error(`Editor resume update failed (${editorUpdated.status()})`);
+		await editorPage.goto(`/builder/${editorResumeId}`);
+		await editorPage.getByRole("tab", { name: "Write", exact: true }).waitFor();
+		await editorPage
+			.getByRole("button", { name: /^Basics\b/ })
+			.first()
+			.click();
+		await editorPage.getByLabel("Full name", { exact: true }).waitFor();
+		await editorPage.getByText(/Page 1 of 3/).waitFor({ timeout: 30_000 });
+		for (let attempt = 0; attempt < 12; attempt++) {
+			if (await editorPage.getByText("140%", { exact: true }).isVisible()) break;
+			await editorPage.getByRole("button", { name: /zoom in/i }).click();
+			await editorPage.waitForTimeout(150);
+		}
+		await editorPage.getByText("140%", { exact: true }).waitFor();
+		await editorPage.mouse.move(720, 500);
+		await settle(editorPage);
+		await capture(scenes[0], editorPage);
+		await editorContext.close();
 	}
-	await editorPage.getByText("140%", { exact: true }).waitFor();
-	await editorPage.mouse.move(720, 500);
-	await settle(editorPage);
-	await capture(scenes[0], editorPage);
-	await editorContext.close();
 } finally {
 	await browser.close();
 	rmSync(work, { recursive: true, force: true });
