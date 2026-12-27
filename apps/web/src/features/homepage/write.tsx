@@ -98,7 +98,7 @@ export function Write() {
 					 * translated: --oh, --nh and --cmh-* are their measured heights (scroll.ts), the --w*v values how much of each
 					 * shows, and --row-off how far everything beneath has to rise to sit where the old reflow put it.
 					 */}
-					<div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[3vw] gap-y-[.5em] [--row-off:calc(max(var(--oh,0px)+var(--nh,0px),var(--cmh-side,0px))-max(var(--wov)+var(--wnv),var(--cmh-side,0px))+var(--cmh-inline,0px)-var(--wcv))] [--wcv:min(var(--cmh-inline,0px),calc(var(--cm)*16em))] [--wnv:min(var(--nh,0px),calc(clamp(0,var(--ti)*40,1)*(1.6em+var(--ti)*6.4em)))] [--wov:min(var(--oh,0px),calc((1-var(--oc))*(1.6em+var(--ta)*6.4em)))] min-[1280px]:[--row-off:calc(var(--oh,0px)+var(--nh,0px)-var(--wov)-var(--wnv))] min-[1280px]:grid-cols-[minmax(0,1fr)_minmax(0,max(15vw,210px))]">
+					<div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[3vw] gap-y-[.5em] [--row-off:calc(max(var(--oh,0px)+var(--nh,0px),var(--cmh-side,0px))-max(var(--wov)+var(--wnv),var(--cmh-side,0px))+var(--cmh-inline,0px)-var(--wcv))] [--wcv:min(var(--cmh-inline,0px),calc(var(--cm)*16em))] [--wnv:min(var(--nh,0px),calc(clamp(0,var(--ti)*40,1)*(1.6em+var(--ti)*6.4em)))] [--wov:min(var(--oh,0px),calc((1-var(--oc))*(1.6em+var(--ta)*6.4em)))] min-[1280px]:[--row-off:calc(var(--oh,0px)+var(--nh,0px)-var(--wov)-var(--wnv)-(1-var(--ti))*18px+var(--cl)*29px-var(--kept,0)*29px)] min-[1280px]:grid-cols-[minmax(0,1fr)_minmax(0,max(15vw,210px))]">
 						<div className="col-start-1 flex flex-col gap-[.25em]">
 							<span className="font-martian mb-[.8em] border-b border-[oklch(0.45_0.1_150/.35)] pb-[.6em] text-[.7em] leading-[1.4] text-[oklch(0.45_0.1_150)]">
 								{t`Experience`}
@@ -205,7 +205,7 @@ export function Write() {
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
-							<ul className="mt-[.3em] list-disc ps-[1.1em]"><li><ResearchBullet /></li></ul>
+							<ul className="mt-[.3em]"><li className="relative ps-[1.1em] before:absolute before:start-[.25em] before:content-['•']"><ResearchBullet /></li></ul>
 						</div>
 						<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
@@ -213,8 +213,8 @@ export function Write() {
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{t`2017 – 2021`}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT support · Genoa`}</span>
-							<ul className="mt-[.3em] list-disc ps-[1.1em]">
-								<li>
+							<ul className="mt-[.3em]">
+								<li className="relative ps-[1.1em] before:absolute before:start-[.25em] before:content-['•']">
 									<AccessibilityBullet />
 								</li>
 							</ul>
