@@ -562,7 +562,7 @@ const emptyWebsite = { url: "", label: "", inlineLink: false };
  */
 export const davideSampleResumeData: ResumeData = {
 	...structuredClone(sampleResumeData),
-	picture: { ...sampleResumeData.picture, hidden: true, url: "" },
+	picture: { ...sampleResumeData.picture, hidden: false, url: "/photos/sample-picture.jpg" },
 	basics: {
 		name: "Davide Savo",
 		headline: "Help Desk Specialist",
@@ -575,7 +575,7 @@ export const davideSampleResumeData: ResumeData = {
 	summary: {
 		...sectionDefaults("article"),
 		content:
-			"<p>Technical assistance and public-facing work since 1997. Since 2019, client workstation systems support at second and third level, now first-level help desk by choice, in daily contact with users. Skills in access control, information security, privacy, account management and procedures.</p>",
+			"<p>Technical assistance and public-facing work since 1997; IT technician in the sector since 1998. Since 2019, client workstation systems support at second and third level, now first-level help desk by choice, in daily contact with users. Skills in access control, information security, privacy, account management and procedures. I build open-source projects with AI agents.</p>",
 	},
 	sections: {
 		...structuredClone(sampleResumeData.sections),
@@ -788,7 +788,7 @@ export const davideSampleResumeData: ResumeData = {
 					name: "Client workstations",
 					proficiency: "",
 					level: 5,
-					keywords: ["Configuration", "Windows", "Linux", "Inventory"],
+					keywords: ["Configuration", "Windows", "Linux and Omarchy", "Android", "Inventory"],
 				},
 				{
 					id: "davide-skill-security",
@@ -809,6 +809,16 @@ export const davideSampleResumeData: ResumeData = {
 					proficiency: "",
 					level: 4,
 					keywords: ["Functional testing", "Security testing", "Reporting"],
+				},
+				{
+					id: "davide-skill-open-source",
+					hidden: false,
+					icon: "code-simple",
+					iconColor: "",
+					name: "AI agents and open source",
+					proficiency: "",
+					level: 4,
+					keywords: ["AI agents", "Open source"],
 				},
 			],
 		},
@@ -852,6 +862,7 @@ export const davideSampleResumeData: ResumeData = {
 
 export const createDavideSampleResumeData = (template: "eu" | "global"): ResumeData => {
 	const data = structuredClone(davideSampleResumeData);
+	data.picture.hidden = template === "global";
 	data.metadata.template = template;
 	data.metadata.layout.pages = [
 		template === "eu"

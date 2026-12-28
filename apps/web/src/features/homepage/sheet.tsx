@@ -387,8 +387,8 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 							</Heading>
 							<div className="flex flex-col gap-[.3cqw]">
 								<span>{davide ? t`Italian (native)` : t`English (native)`}</span>
-								<span>{davide ? t`Romanian (basic)` : t`Portuguese (native)`}</span>
-								<span>{davide ? t`English (working)` : t`Spanish (B2)`}</span>
+								<span>{davide ? "Romanian (A1)" : t`Portuguese (native)`}</span>
+								<span>{davide ? "English (B1/B2)" : t`Spanish (B2)`}</span>
 							</div>
 						</section>
 					</div>
