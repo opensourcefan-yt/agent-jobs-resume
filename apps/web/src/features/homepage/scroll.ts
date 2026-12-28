@@ -273,9 +273,9 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const stack = design?.querySelector<HTMLElement>("[data-stack]");
 			if (!design || !stack) return;
 			const pageWidth = stack.offsetWidth || 1;
-			// Seven columns and three rows of pages, 0.12 of a page apart, kept clear of the closing line beneath.
+			// Eight columns and three rows of pages, 0.12 of a page apart, kept clear of the closing line beneath.
 			const scale = Math.min(
-				(window.innerWidth * 0.94) / (7.72 * pageWidth),
+				(window.innerWidth * 0.94) / (8.84 * pageWidth),
 				(window.innerHeight * 0.57) / (4.122 * pageWidth),
 			);
 			design.style.setProperty("--smin", scale.toFixed(4));
@@ -384,7 +384,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				reducedMotion: reduced,
 				scrolled: window.scrollY > 8,
 				writeStep: at(SCENE.write) >= 0.84 ? 2 : at(SCENE.write) >= 0.4 ? 1 : 0,
-				designStep: stepsPassed(at(SCENE.design), [0.15, 0.31, 0.47, 0.63]),
+				designStep: stepsPassed(at(SCENE.design), [0.12, 0.24, 0.36, 0.48, 0.6]),
 				designZoomed: at(SCENE.design) >= 0.84,
 				designExiting,
 				checkProgress: Math.round(scan * 40) / 40,

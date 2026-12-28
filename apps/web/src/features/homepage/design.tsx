@@ -12,20 +12,20 @@ import { Doodle, SceneCaption } from "./ui";
 import { templates, templateSample } from "@/dialogs/resume/template/data";
 
 /** Where each template tab scrolls the scene to: just past its wipe. */
-const TEMPLATE_AT = [0.05, 0.2, 0.36, 0.52, 0.7];
+const TEMPLATE_AT = [0.04, 0.16, 0.28, 0.4, 0.52, 0.64];
 
 /**
- * The contact sheet the scene zooms out to: every real template, seven by three, with Alex's page in the middle cell,
+ * The contact sheet the scene zooms out to: every real template, eight by three, with Alex's page in the middle cell,
  * so the page stays centred as the sheet comes in. Cells past the last template stay empty.
  */
-const SHEET_COLUMNS = 7;
+const SHEET_COLUMNS = 8;
 const STACK_CELL = SHEET_COLUMNS + Math.floor(SHEET_COLUMNS / 2);
 const sheetCells = (() => {
 	const names = [...templateSchema.options];
-	return Array.from({ length: Math.max(SHEET_COLUMNS * 3, names.length + 1) }, (_, index) => {
+	return Array.from({ length: Math.max(SHEET_COLUMNS * 3, names.length + 2) }, (_, index) => {
 		const template = index === STACK_CELL || index === STACK_CELL + 1 ? null : (names.shift() ?? null);
 		// Davide's page is the centred default; Alex's original page keeps the first free cell,
-		// so the grid shows 18 templates + Davide + Alex = 20 sheets and one empty cell.
+		// so the grid shows 20 templates + Davide + Alex = 22 sheets and two empty cells.
 		const alex = index === STACK_CELL + 1;
 		return { index, template, alex, rise: 30 + ((index * 37) % 60) };
 	});
@@ -39,7 +39,7 @@ function pageNumber(value: number, name: string) {
 const pageLabel = "font-martian font-medium text-[calc(var(--pw)*.045)] leading-none tracking-[.06em] text-ink-3";
 
 /**
- * 02 Design. The word "Design." changes its type as five looks wipe across the page in turn, then the scene zooms out
+ * 02 Design. The word "Design." changes its type as six looks wipe across the page in turn, then the scene zooms out
  * to a contact sheet of every real template, with Alex's page settling into a cell of its own. The tabs jump to each
  * wipe.
  *
@@ -79,7 +79,7 @@ export function Design() {
 			aria-labelledby="design-title"
 			className="relative h-[280vh] min-[900px]:h-[320vh]"
 		>
-			<div className="sticky top-0 h-svh overflow-clip [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.1)/.1,1)] [--w2:clamp(0,(var(--p)-.26)/.1,1)] [--w3:clamp(0,(var(--p)-.42)/.1,1)] [--w4:clamp(0,(var(--p)-.58)/.1,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
+			<div className="sticky top-0 h-svh overflow-clip [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.08)/.08,1)] [--w2:clamp(0,(var(--p)-.2)/.08,1)] [--w3:clamp(0,(var(--p)-.32)/.08,1)] [--w4:clamp(0,(var(--p)-.44)/.08,1)] [--w5:clamp(0,(var(--p)-.56)/.08,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
 				<Doodle
 					name="curve"
 					wipe="clamp(0, (var(--p) - .03) / .2, 1)"
@@ -113,14 +113,19 @@ export function Design() {
 					<span
 						aria-hidden="true"
 						data-text={`${design}.`}
-						className="font-anybody absolute inset-0 text-center leading-none font-light tracking-[-.03em] uppercase font-stretch-[90%] opacity-[clamp(0,(var(--w4)-.35)*3.4,1)] before:content-[attr(data-text)]"
+						className="font-anybody absolute inset-0 text-center leading-none font-light tracking-[-.03em] uppercase font-stretch-[90%] opacity-[calc(clamp(0,(var(--w4)-.35)*3.4,1)*(1-clamp(0,(var(--w5)-.35)*3.4,1)))] before:content-[attr(data-text)]"
+					/>
+					<span
+						aria-hidden="true"
+						data-text={`${design}.`}
+						className="absolute inset-0 text-center font-ui leading-[1.05] font-bold tracking-[-.035em] text-[oklch(0.42_0.14_258)] opacity-[calc(clamp(0,(var(--w5)-.35)*3.4,1))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.11_258)]"
 					/>
 				</div>
 
 				{/* The mask stays over the headline bands. Size samples near half opacity, midway
-				    between a full sheet and the seven-column contact sheet. */}
+				    between a full sheet and the eight-column contact sheet. */}
 				<div aria-hidden="true" className="design-wall pointer-events-none absolute inset-0">
-					<div className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(7,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]">
+					<div className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(8,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]">
 						{sheetCells.map((cell) => (
 							<div
 								key={cell.index}

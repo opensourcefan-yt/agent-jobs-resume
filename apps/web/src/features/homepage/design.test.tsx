@@ -10,7 +10,7 @@ import { useLanding } from "./scroll";
 
 vi.mock("./sheet", () => ({
 	Sheet: () => null,
-	sheetTemplates: ["Classic", "Sidebar", "Banner", "Mono", "Editorial"].map((name) => ({
+	sheetTemplates: ["Classic", "Sidebar", "Banner", "Mono", "Editorial", "Europass"].map((name) => ({
 		name: { id: name, message: name },
 	})),
 }));
@@ -41,6 +41,8 @@ it("releases focus and makes the closing link inert when Design exits", async ()
 		</RouterContextProvider>,
 	);
 
+	expect(screen.getByRole("radio", { name: "Europass" })).toBeTruthy();
+	expect(screen.getByRole("heading", { name: /20 free resume templates/ })).toBeTruthy();
 	const link = screen.getByRole("link");
 	link.focus();
 	expect(document.activeElement).toBe(link);

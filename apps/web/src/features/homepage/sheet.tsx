@@ -5,7 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { Icon } from "@reactive-resume/ui/components/icon";
 
 /*
- * The demo resume page that every scene shows: Alex Morgan's resume, in one of five looks. Everything is sized in
+ * The demo resume page that every scene shows: Alex Morgan's resume, in one of six looks. Everything is sized in
  * cqw so a page reads the same at any width. The scenes steer it through inherited CSS variables:
  *   --chk        Check's scan progress; ticks each section heading as the scan passes it.
  *   --dw         Check's date warning; flags the second job's mixed date format.
@@ -148,6 +148,34 @@ export const sheetTemplates: SheetTemplate[] = [
 		columns: "minmax(0,64fr) minmax(0,36fr)",
 		main: { padding: "4.4cqw 4cqw 4cqw 7cqw" },
 		side: { order: 2, padding: "4.4cqw 7cqw 6cqw 2cqw", gridTemplateColumns: "minmax(0,1fr)" },
+	},
+	{
+		name: msg`Europass`,
+		root: { ...bodyText(fonts.sans), "--accent-ink": "oklch(0.42 0.14 258)" } as CSSProperties,
+		header: {
+			padding: "7.5cqw 7cqw 5cqw",
+			background: "oklch(0.42 0.14 258)",
+			color: "#fff",
+			borderBottom: "0.7cqw solid oklch(0.78 0.13 85)",
+		},
+		align: "flex-start",
+		title: { fontFamily: fonts.sans, fontSize: "6.2cqw", fontWeight: 700, letterSpacing: "-.025em" },
+		subtitleColor: "oklch(0.88 0.05 258)",
+		heading: {
+			fontFamily: fonts.sans,
+			fontSize: "1.7cqw",
+			fontWeight: 800,
+			textTransform: "uppercase",
+			letterSpacing: ".12em",
+		},
+		columns: "minmax(0,34fr) minmax(0,66fr)",
+		main: { padding: "4.4cqw 7cqw 4cqw 5cqw" },
+		side: {
+			order: 0,
+			padding: "1cqw 4.5cqw 6cqw 7cqw",
+			background: "oklch(0.96 0.02 258)",
+			gridTemplateColumns: "minmax(0,1fr)",
+		},
 	},
 ];
 
