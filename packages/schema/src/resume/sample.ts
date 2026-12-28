@@ -705,7 +705,7 @@ export const davideSampleResumeData: ResumeData = {
 				{
 					id: "davide-forensics",
 					hidden: false,
-					school: "",
+					school: "Professional training provider",
 					degree: "Professional course: information security, privacy and digital forensics technician",
 					area: "Windows, Linux and Apple systems, networks and data security",
 					grade: "",
@@ -717,7 +717,7 @@ export const davideSampleResumeData: ResumeData = {
 				{
 					id: "davide-ecdl",
 					hidden: false,
-					school: "",
+					school: "Certification body",
 					degree: "ECDL / ICDL Base, Standard and IT-Security",
 					area: "",
 					grade: "",
@@ -729,7 +729,7 @@ export const davideSampleResumeData: ResumeData = {
 				{
 					id: "davide-m365",
 					hidden: false,
-					school: "",
+					school: "Training provider",
 					degree: "Microsoft 365 training",
 					area: "",
 					grade: "",
@@ -741,7 +741,7 @@ export const davideSampleResumeData: ResumeData = {
 				{
 					id: "davide-access",
 					hidden: false,
-					school: "",
+					school: "Training provider",
 					degree: "Seminars on physical access control and access management",
 					area: "",
 					grade: "",
@@ -753,7 +753,7 @@ export const davideSampleResumeData: ResumeData = {
 				{
 					id: "davide-lower-secondary",
 					hidden: false,
-					school: "",
+					school: "Lower secondary school",
 					degree: "Lower secondary school licence",
 					area: "",
 					grade: "",
@@ -866,7 +866,11 @@ export const createDavideSampleResumeData = (template: "eu" | "global"): ResumeD
 	data.metadata.template = template;
 	data.metadata.layout.pages = [
 		template === "eu"
-			? { fullWidth: false, main: ["summary", "experience", "education"], sidebar: ["profiles", "skills", "languages"] }
+			? {
+					fullWidth: true,
+					main: ["summary", "experience", "education", "languages", "skills", "profiles"],
+					sidebar: [],
+				}
 			: { fullWidth: true, main: ["summary", "skills", "experience", "education", "languages"], sidebar: [] },
 	];
 	return data;

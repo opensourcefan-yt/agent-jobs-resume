@@ -50,6 +50,17 @@ describe("Europass and Global templates", () => {
 		expect(images).toBeGreaterThan(0);
 		expect(text).toContain("Davide Savo");
 		expect(text).toContain("not an official Europass document");
+		expect(text).toContain("PERSONAL INFORMATION");
+		expect(text).toContain("WORK EXPERIENCE");
+		expect(text).toContain("EDUCATION AND TRAINING");
+		expect(text).toContain("PERSONAL SKILLS");
+		expect(text).toContain("Mother tongue");
+		expect(text).toContain("B1");
+		expect(text).toContain("B2");
+		expect(text).toContain("Digital competence");
+		expect(text).toContain("Signature");
+		expect(text).toContain("ticketing system");
+		expect(text).toContain("Lower secondary school licence");
 		expect(text).toContain("4JR");
 		expect(text).toContain("since 1997");
 		expect(text).not.toContain("SIMTEL");

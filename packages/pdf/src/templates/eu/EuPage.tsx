@@ -6,65 +6,92 @@ import { Page, StyleSheet, View } from "#react-pdf-renderer";
 import { useRender } from "../../context";
 import { useRenderedSectionIds, useResolvedNode } from "../../semantic/context";
 import { semanticNodeKeys } from "../../semantic/node-keys";
-import {
-	CustomFieldContactItem,
-	EmailContactItem,
-	LocationContactItem,
-	PhoneContactItem,
-	WebsiteContactItem,
-} from "../shared/contact-item";
 import { TemplateProvider } from "../shared/context";
 import { filterSections } from "../shared/filtering";
-import { getTemplateMetrics } from "../shared/metrics";
 import { hasTemplatePicture } from "../shared/picture";
-import {
-	Heading,
-	SemanticContactListView,
-	SemanticHeaderPicture,
-	SemanticHeaderView,
-	SemanticRegionView,
-	Text,
-} from "../shared/primitives";
+import { Heading, SemanticHeaderPicture, SemanticHeaderView, SemanticRegionView, Text } from "../shared/primitives";
 import { Section } from "../shared/sections";
 import { composeStyles, headerNameLineHeight } from "../shared/styles";
 import { createIconSlot, useTemplateBase } from "../shared/template-base";
 
-const EU_BLUE = "#003399";
-const EU_GOLD = "#ffcc00";
+/**
+ * Europass-compatible layout, modelled on the official Europass CV structure:
+ * clean white page, blue section labels in a left column, dates in a left
+ * column inside each entry, a CEFR language table, digital skills and a
+ * declaration/signature block. It is not an official Europass document.
+ */
+const EU_BLUE = "#004494";
+const EU_BLUE_DARK = "#003366";
+const EU_BLUE_LIGHT = "#dbe7f3";
+const EU_GREY = "#5a6b7c";
+const EU_LINE = "#b9c9da";
+const LABEL_WIDTH = 118;
+const DATE_WIDTH = 92;
+
+const SECTION_LABELS: Record<string, string> = {
+	summary: "Profile",
+	experience: "Work experience",
+	education: "Education and training",
+	languages: "Personal skills",
+	skills: "Personal skills",
+	profiles: "Online profiles",
+	projects: "Projects",
+	certifications: "Certificates",
+	awards: "Honours and awards",
+	publications: "Publications",
+	volunteer: "Volunteering",
+	interests: "Interests",
+	references: "References",
+};
 
 type EuStyles = Omit<TemplateStyleSlots, "page"> & {
 	page: Style;
 	header: Style;
+	headerLabel: Style;
+	headerMain: Style;
 	picture: Style;
-	headerTitle: Style;
-	headerIdentity: Style;
+	kicker: Style;
 	headerName: Style;
-	contactList: Style;
-	contactItem: Style;
-	sectionGroup: Style;
+	headline: Style;
+	contactRow: Style;
+	contactLabel: Style;
+	contactValue: Style;
+	sectionRow: Style;
+	sectionLabel: Style;
+	sectionContent: Style;
+	entryRow: Style;
+	entryDate: Style;
+	entryBody: Style;
+	entryTitle: Style;
+	entryMeta: Style;
+	table: Style;
+	tableHeaderRow: Style;
+	tableRow: Style;
+	tableCell: Style;
+	tableCellFirst: Style;
+	tableHeaderCell: Style;
+	skillRow: Style;
+	skillName: Style;
+	skillDetail: Style;
 	declaration: Style;
 	declarationText: Style;
+	signatureRow: Style;
+	signatureCell: Style;
+	signatureLine: Style;
 	mark: Style;
 };
 
-type EuTemplate = {
-	colors: TemplateColorRoles;
-	styles: EuStyles;
-};
-
-type EuHeaderProps = {
-	styles: EuStyles;
-};
+type EuTemplate = { colors: TemplateColorRoles; styles: EuStyles };
 
 export const EuPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) => {
 	const data = useRender();
 	const pageNodeKey = semanticNodeKeys.page(pageNumber);
 	const { style: semanticPageStyle, size: semanticPageSize, ...semanticPageProps } = useResolvedNode(pageNodeKey);
-	const { metadata } = data;
 	const { colors, styles } = useEuTemplate();
-	const metrics = getTemplateMetrics(metadata.page);
-	const mainSections = useRenderedSectionIds(pageNodeKey, filterSections(page.main, data));
-	const sidebarSections = useRenderedSectionIds(pageNodeKey, filterSections(page.sidebar, data));
+	// Europass is a single column: sidebar sections follow the main ones.
+	const mainSectionIds = useRenderedSectionIds(pageNodeKey, filterSections(page.main, data));
+	const sidebarSectionIds = useRenderedSectionIds(pageNodeKey, filterSections(page.sidebar, data));
+	const sectionIds = [...mainSectionIds, ...(page.fullWidth ? [] : sidebarSectionIds)];
 
 	return (
 		<Page
@@ -74,161 +101,440 @@ export const EuPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNum
 		>
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors}>
 				{showHeader && <Header styles={styles} />}
-
-				<SemanticRegionView region="main" style={composeStyles(styles.sectionGroup, { rowGap: metrics.sectionGap })}>
-					{mainSections.map((section) => (
-						<Section key={section} section={section} placement="main" />
+				<SemanticRegionView region="main" style={{ rowGap: 11 }}>
+					{sectionIds.map((section) => (
+						<EuSection key={section} section={section} styles={styles} />
 					))}
 				</SemanticRegionView>
-
-				{!page.fullWidth && (
-					<SemanticRegionView
-						region="sidebar"
-						style={composeStyles(styles.sectionGroup, { rowGap: metrics.sectionGap })}
-					>
-						{sidebarSections.map((section) => (
-							<Section key={section} section={section} placement="sidebar" />
-						))}
-					</SemanticRegionView>
-				)}
-				<View style={styles.declaration}>
-					<Text bindSemanticNode={false} style={styles.declarationText}>
-						I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs
-						Resume; not an official Europass document.
-					</Text>
-					<Text bindSemanticNode={false} style={styles.mark}>
-						4JR
-					</Text>
-				</View>
+				{showHeader && <Declaration styles={styles} />}
 			</TemplateProvider>
 		</Page>
 	);
 };
 
-const Header = ({ styles }: EuHeaderProps) => {
+const Label = ({ styles, children }: { styles: EuStyles; children: string }) => (
+	<View style={styles.sectionLabel}>
+		<Text bindSemanticNode={false} style={{ color: EU_BLUE, textTransform: "uppercase" }}>
+			{children}
+		</Text>
+	</View>
+);
+
+const EuSection = ({ section, styles }: { section: string; styles: EuStyles }) => {
+	const data = useRender();
+	// Official Europass has one Personal skills section: languages and digital skills together.
+	if (section === "skills" && data.sections.languages.items.some((item) => !item.hidden)) return null;
+	const label = SECTION_LABELS[section] ?? data.customSections.find((item) => item.id === section)?.title ?? section;
+	return (
+		<View style={styles.sectionRow}>
+			<Label styles={styles}>{label}</Label>
+			<View style={styles.sectionContent}>
+				{section === "experience" ? (
+					<ExperienceEntries styles={styles} />
+				) : section === "education" ? (
+					<EducationEntries styles={styles} />
+				) : section === "languages" ? (
+					<View style={{ rowGap: 12 }}>
+						<LanguageTable styles={styles} />
+						<DigitalSkills styles={styles} />
+					</View>
+				) : section === "skills" ? (
+					<DigitalSkills styles={styles} />
+				) : section === "profiles" ? (
+					<Profiles styles={styles} />
+				) : (
+					<Section section={section} placement="main" showHeading={false} />
+				)}
+			</View>
+		</View>
+	);
+};
+
+const Entry = ({
+	styles,
+	date,
+	title,
+	meta,
+	description,
+}: {
+	styles: EuStyles;
+	date: string;
+	title: string;
+	meta: string;
+	description?: string;
+}) => (
+	<View style={styles.entryRow}>
+		<View style={styles.entryDate}>
+			<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
+				{date}
+			</Text>
+		</View>
+		<View style={styles.entryBody}>
+			{title ? (
+				<Text bindSemanticNode={false} style={styles.entryTitle}>
+					{title}
+				</Text>
+			) : null}
+			{meta ? (
+				<Text bindSemanticNode={false} style={styles.entryMeta}>
+					{meta}
+				</Text>
+			) : null}
+			{descriptionLines(description).map((line, index) => (
+				<Text key={index} bindSemanticNode={false}>
+					{line}
+				</Text>
+			))}
+		</View>
+	</View>
+);
+
+/** Description HTML as plain Europass lines: list items keep their bullet, paragraphs stay paragraphs. */
+const descriptionLines = (html?: string): string[] => {
+	if (!html) return [];
+	const decode = (value: string) =>
+		value
+			.replace(/&nbsp;/g, " ")
+			.replace(/&amp;/g, "&")
+			.replace(/&lt;/g, "<")
+			.replace(/&gt;/g, ">")
+			.replace(/&quot;/g, '"')
+			.replace(/&#39;/g, "'");
+	const items = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((match) =>
+		decode((match[1] ?? "").replace(/<[^>]+>/g, " "))
+			.replace(/\s+/g, " ")
+			.trim(),
+	);
+	if (items.length > 0) return items.filter(Boolean).map((item) => `• ${item}`);
+	const text = decode(html.replace(/<\/p>/gi, "\n").replace(/<[^>]+>/g, " "))
+		.split("\n")
+		.map((line) => line.replace(/\s+/g, " ").trim())
+		.filter(Boolean);
+	return text;
+};
+
+const ExperienceEntries = ({ styles }: { styles: EuStyles }) => {
+	const { sections } = useRender();
+	return (
+		<View style={{ rowGap: 7 }}>
+			{sections.experience.items
+				.filter((item) => !item.hidden)
+				.map((item) => (
+					<Entry
+						key={item.id}
+						styles={styles}
+						date={item.period}
+						title={item.position || item.company}
+						meta={[item.position ? item.company : "", item.location].filter(Boolean).join(" · ")}
+						description={item.description}
+					/>
+				))}
+		</View>
+	);
+};
+
+const EducationEntries = ({ styles }: { styles: EuStyles }) => {
+	const { sections } = useRender();
+	return (
+		<View style={{ rowGap: 7 }}>
+			{sections.education.items
+				.filter((item) => !item.hidden)
+				.map((item) => (
+					<Entry
+						key={item.id}
+						styles={styles}
+						date={item.period}
+						title={item.degree || item.area || item.school}
+						meta={[item.degree && item.area ? item.area : "", item.school, item.location, item.grade]
+							.filter(Boolean)
+							.join(" · ")}
+						description={item.description}
+					/>
+				))}
+		</View>
+	);
+};
+
+const CEFR = /\b(A1|A2|B1|B2|C1|C2)\b/g;
+
+/** Listening, Reading, Spoken interaction, Spoken production, Writing — from the declared fluency text. */
+const cefrLevels = (fluency: string): string[] => {
+	const codes = [...fluency.matchAll(CEFR)].map((match) => match[1] ?? "");
+	if (codes.length === 0) return ["—", "—", "—", "—", "—"];
+	if (codes.length === 1) return Array.from({ length: 5 }, () => codes[0] ?? "—");
+	const spoken = /([A-C][12])\s+spoken/i.exec(fluency)?.[1] ?? codes[0] ?? "—";
+	const reading = /([A-C][12])\s+reading/i.exec(fluency)?.[1] ?? codes[codes.length - 1] ?? "—";
+	const writing =
+		[...fluency.matchAll(/([A-C][12])(?![^,]*[A-C][12][^,]*writing)[^,]*writing/gi)].at(-1)?.[1] ?? reading;
+	return [spoken, reading, spoken, spoken, writing];
+};
+
+const LanguageTable = ({ styles }: { styles: EuStyles }) => {
+	const { sections } = useRender();
+	const items = sections.languages.items.filter((item) => !item.hidden);
+	const motherTongues = items.filter((item) => /native|mother/i.test(item.fluency));
+	const others = items.filter((item) => !motherTongues.includes(item));
+	const columns = ["Listening", "Reading", "Spoken interaction", "Spoken production", "Writing"];
+	return (
+		<View style={{ rowGap: 6 }}>
+			{motherTongues.length > 0 && (
+				<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
+					Mother tongue
+				</Text>
+			)}
+			{motherTongues.map((item) => (
+				<View key={item.id} style={styles.skillRow}>
+					<Text bindSemanticNode={false} style={styles.skillName}>
+						{item.language}
+					</Text>
+					<Text bindSemanticNode={false} style={styles.skillDetail}>
+						{""}
+					</Text>
+				</View>
+			))}
+			{others.length > 0 && (
+				<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
+					Other language(s)
+				</Text>
+			)}
+			{others.length > 0 && (
+				<View style={styles.table}>
+					<View style={styles.tableHeaderRow}>
+						<Text bindSemanticNode={false} style={[styles.tableHeaderCell, styles.tableCellFirst]}>
+							Language
+						</Text>
+						{columns.map((column) => (
+							<Text key={column} bindSemanticNode={false} style={styles.tableHeaderCell}>
+								{column}
+							</Text>
+						))}
+					</View>
+					{others.map((item) => (
+						<View key={item.id} style={styles.tableRow}>
+							<Text bindSemanticNode={false} style={[styles.tableCell, styles.tableCellFirst]}>
+								{item.language}
+							</Text>
+							{cefrLevels(item.fluency).map((level, index) => (
+								<Text key={index} bindSemanticNode={false} style={styles.tableCell}>
+									{level}
+								</Text>
+							))}
+						</View>
+					))}
+				</View>
+			)}
+			<Text bindSemanticNode={false} style={{ color: EU_GREY, fontSize: 8 }}>
+				Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of
+				Reference for Languages).
+			</Text>
+		</View>
+	);
+};
+
+const DigitalSkills = ({ styles }: { styles: EuStyles }) => {
+	const { sections } = useRender();
+	if (!sections.skills.items.some((item) => !item.hidden)) return null;
+	return (
+		<View style={{ rowGap: 6 }}>
+			<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
+				Digital competence
+			</Text>
+			{sections.skills.items
+				.filter((item) => !item.hidden)
+				.map((item) => (
+					<View key={item.id} style={styles.skillRow}>
+						<Text bindSemanticNode={false} style={styles.skillName}>
+							{item.name}
+						</Text>
+						<Text bindSemanticNode={false} style={styles.skillDetail}>
+							{[item.proficiency, item.keywords.join(", ")].filter(Boolean).join(" · ")}
+						</Text>
+					</View>
+				))}
+		</View>
+	);
+};
+
+const Profiles = ({ styles }: { styles: EuStyles }) => {
+	const { sections } = useRender();
+	return (
+		<View style={{ rowGap: 4 }}>
+			{sections.profiles.items
+				.filter((item) => !item.hidden)
+				.map((item) => (
+					<View key={item.id} style={styles.skillRow}>
+						<Text bindSemanticNode={false} style={styles.skillName}>
+							{item.network}
+						</Text>
+						<Text bindSemanticNode={false} style={styles.skillDetail}>
+							{item.website.label || item.website.url || item.username}
+						</Text>
+					</View>
+				))}
+		</View>
+	);
+};
+
+const Header = ({ styles }: { styles: EuStyles }) => {
 	const { basics, picture } = useRender();
-	const white = { color: "#ffffff" };
+	const contacts: [string, string][] = [
+		["Email", basics.email],
+		["Phone", basics.phone],
+		["Location", basics.location],
+		["Website", basics.website.label || basics.website.url],
+		...basics.customFields.map((field): [string, string] => [field.name, field.value]),
+	].filter(([, value]) => value.trim()) as [string, string][];
 	return (
 		<SemanticHeaderView style={styles.header}>
-			{hasTemplatePicture(picture) && <SemanticHeaderPicture src={picture.url} style={styles.picture} />}
-			<View style={styles.headerTitle}>
-				<View style={styles.headerIdentity}>
-					<Heading style={styles.headerName}>{basics.name}</Heading>
-					<Text style={white}>{basics.headline}</Text>
-				</View>
-				<SemanticContactListView style={styles.contactList}>
-					<EmailContactItem email={basics.email} style={styles.contactItem} textStyle={white} />
-					<PhoneContactItem phone={basics.phone} style={styles.contactItem} textStyle={white} />
-					<LocationContactItem location={basics.location} style={styles.contactItem} textStyle={white} />
-					<WebsiteContactItem website={basics.website} style={styles.contactItem} textStyle={white} />
-					{basics.customFields.map((field) => (
-						<CustomFieldContactItem key={field.id} field={field} style={styles.contactItem} textStyle={white} />
-					))}
-				</SemanticContactListView>
+			<View style={styles.headerLabel}>
+				<Text bindSemanticNode={false} style={styles.kicker}>
+					Curriculum Vitae
+				</Text>
+				<Text bindSemanticNode={false} style={{ color: EU_BLUE, textTransform: "uppercase" }}>
+					Personal information
+				</Text>
 			</View>
+			<View style={styles.headerMain}>
+				<Heading style={styles.headerName}>{basics.name}</Heading>
+				{basics.headline ? (
+					<Text bindSemanticNode={false} style={styles.headline}>
+						{basics.headline}
+					</Text>
+				) : null}
+				{contacts.map(([label, value]) => (
+					<View key={label} style={styles.contactRow}>
+						<Text bindSemanticNode={false} style={styles.contactLabel}>
+							{label}
+						</Text>
+						<Text bindSemanticNode={false} style={styles.contactValue}>
+							{value}
+						</Text>
+					</View>
+				))}
+			</View>
+			{hasTemplatePicture(picture) && <SemanticHeaderPicture src={picture.url} style={styles.picture} />}
 		</SemanticHeaderView>
 	);
 };
 
+const Declaration = ({ styles }: { styles: EuStyles }) => {
+	const { basics } = useRender();
+	return (
+		<View style={styles.declaration}>
+			<View style={styles.sectionRow}>
+				<Label styles={styles}>Declaration</Label>
+				<View style={styles.sectionContent}>
+					<Text bindSemanticNode={false} style={styles.declarationText}>
+						I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs
+						Resume; not an official Europass document.
+					</Text>
+					<View style={styles.signatureRow}>
+						<View style={styles.signatureCell}>
+							<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
+								Date
+							</Text>
+							<View style={styles.signatureLine} />
+						</View>
+						<View style={styles.signatureCell}>
+							<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
+								Signature
+							</Text>
+							<Text bindSemanticNode={false}>{basics.name}</Text>
+							<View style={styles.signatureLine} />
+						</View>
+					</View>
+				</View>
+			</View>
+			<Text bindSemanticNode={false} style={styles.mark}>
+				4JR
+			</Text>
+		</View>
+	);
+};
+
 const useEuTemplate = (): EuTemplate => {
-	const { metadata, r, foreground, background, primary, metrics, base } = useTemplateBase();
+	const { metadata, r, foreground, metrics, base } = useTemplateBase();
+	const body = metadata.typography.body.fontSize;
 
 	return useMemo(() => {
-		const colors: TemplateColorRoles = { foreground, background, primary };
-
+		const colors: TemplateColorRoles = { foreground, background: "#ffffff", primary: EU_BLUE };
 		const baseStyles = StyleSheet.create({
 			...base,
 			page: {
 				...base.page,
+				backgroundColor: "#ffffff",
+				color: "#1a1a1a",
 				paddingHorizontal: metrics.page.paddingHorizontal,
 				paddingVertical: metrics.page.paddingVertical,
-				rowGap: metrics.sectionGap,
+				rowGap: 11,
 			},
-			section: {
-				flexDirection: "column",
-				rowGap: metrics.gapY(0.25),
-			},
-			item: {
-				rowGap: metrics.gapY(0.125),
-			},
-			levelContainer: {
-				width: "100%",
-			},
-			levelItem: {
-				borderColor: primary,
-			},
-			levelItemActive: {
-				backgroundColor: primary,
-			},
+			section: { flexDirection: "column", rowGap: metrics.gapY(0.25) },
+			item: { rowGap: metrics.gapY(0.125) },
+			levelContainer: { width: "100%" },
+			levelItem: { borderColor: EU_BLUE },
+			levelItemActive: { backgroundColor: EU_BLUE },
 			header: {
 				flexDirection: r.row,
-				alignItems: "center",
-				columnGap: metrics.gapX(1),
-				backgroundColor: EU_BLUE,
-				borderBottomWidth: 3,
-				borderBottomColor: EU_GOLD,
-				marginHorizontal: -metrics.page.paddingHorizontal,
-				marginTop: -metrics.page.paddingVertical,
-				paddingHorizontal: metrics.page.paddingHorizontal,
-				paddingVertical: metrics.page.paddingVertical,
-				color: "#ffffff",
+				alignItems: "flex-start",
+				columnGap: metrics.gapX(1.25),
+				borderBottomWidth: 2,
+				borderBottomColor: EU_BLUE,
+				paddingBottom: metrics.gapY(0.75),
 			},
-			picture: { ...base.picture, borderWidth: 2, borderColor: "#ffffff" },
-			headerTitle: {
-				flex: 1,
-				rowGap: metrics.gapY(0.5),
-			},
-			headerIdentity: {
-				...r.headerIdentity,
-				rowGap: metrics.gapY(0.35),
-			},
+			headerLabel: { width: LABEL_WIDTH, flexShrink: 0, rowGap: 6, paddingTop: 4 },
+			headerMain: { flex: 1, rowGap: 4 },
+			picture: { width: 84, height: 105, objectFit: "cover", borderWidth: 1, borderColor: EU_LINE },
+			kicker: { color: EU_GREY, fontSize: body * 0.95, textTransform: "uppercase" },
 			headerName: {
-				color: "#ffffff",
-				fontSize: metadata.typography.heading.fontSize * 1.5,
+				color: EU_BLUE_DARK,
+				fontSize: metadata.typography.heading.fontSize * 1.7,
 				lineHeight: headerNameLineHeight,
 			},
-			contactList: {
-				flexDirection: r.row,
-				flexWrap: "wrap",
-				rowGap: metrics.gapY(0.125),
-				columnGap: metrics.gapX(0.75),
+			headline: { color: EU_BLUE, fontSize: body * 1.1 },
+			contactRow: { flexDirection: r.row, columnGap: metrics.gapX(0.75) },
+			contactLabel: { width: 64, flexShrink: 0, color: EU_GREY },
+			contactValue: { flex: 1 },
+			sectionRow: { flexDirection: r.row, columnGap: metrics.gapX(1.25), alignItems: "flex-start" },
+			sectionLabel: { width: LABEL_WIDTH, flexShrink: 0, paddingTop: 1 },
+			sectionContent: { flex: 1 },
+			entryRow: { flexDirection: r.row, columnGap: metrics.gapX(1), alignItems: "flex-start" },
+			entryDate: { width: DATE_WIDTH, flexShrink: 0, paddingTop: 1 },
+			entryBody: { flex: 1, rowGap: 2 },
+			entryTitle: { fontWeight: 600, color: "#1a1a1a" },
+			entryMeta: { color: EU_BLUE_DARK },
+			table: { borderWidth: 1, borderColor: EU_LINE },
+			tableHeaderRow: { flexDirection: r.row, backgroundColor: EU_BLUE_LIGHT },
+			tableRow: { flexDirection: r.row, borderTopWidth: 1, borderTopColor: EU_LINE },
+			tableCell: { flex: 1, paddingHorizontal: 6, paddingVertical: 4, textAlign: "center" },
+			tableCellFirst: { flex: 1.4, textAlign: "left", fontWeight: 600 },
+			tableHeaderCell: {
+				flex: 1,
+				paddingHorizontal: 6,
+				paddingVertical: 4,
+				textAlign: "center",
+				color: EU_BLUE_DARK,
+				fontSize: body * 0.85,
 			},
-			contactItem: {
-				color: "#ffffff",
-				flexDirection: r.row,
-				alignItems: "center",
-				columnGap: metrics.gapX(1 / 6),
-			},
-			sectionHeading: {
-				color: EU_BLUE,
-				textTransform: "uppercase",
-				borderBottomWidth: 1,
-				borderBottomColor: EU_BLUE,
-				paddingBottom: metrics.gapY(0.15),
-			},
-			sectionGroup: {},
-			declaration: {
-				flexDirection: r.row,
-				alignItems: "flex-end",
-				columnGap: metrics.gapX(1),
-				borderTopWidth: 1,
-				borderTopColor: EU_BLUE,
-				paddingTop: metrics.gapY(0.35),
-			},
-			declarationText: { flex: 1, fontSize: metadata.typography.body.fontSize * 0.82, color: foreground },
-			mark: { color: EU_BLUE, fontSize: metadata.typography.body.fontSize * 0.9 },
+			skillRow: { flexDirection: r.row, columnGap: metrics.gapX(1), alignItems: "flex-start" },
+			skillName: { width: DATE_WIDTH, flexShrink: 0, fontWeight: 600 },
+			skillDetail: { flex: 1 },
+			declaration: { rowGap: 6 },
+			declarationText: { fontSize: body * 0.92 },
+			signatureRow: { flexDirection: r.row, columnGap: metrics.gapX(2), marginTop: 8 },
+			signatureCell: { flex: 1, rowGap: 12 },
+			signatureLine: { borderBottomWidth: 1, borderBottomColor: EU_GREY },
+			mark: { color: EU_GREY, fontSize: body * 0.8, textAlign: "right" },
+			sectionHeading: { color: EU_BLUE, textTransform: "uppercase" },
 		});
-
 		const accentFor = ({ colors }: TemplateStyleContext) => colors.primary;
-
 		return {
 			colors,
 			styles: {
 				...baseStyles,
-				levelItem: (context) => ({ borderColor: accentFor(context) }),
-				levelItemActive: (context) => ({ backgroundColor: accentFor(context) }),
+				levelItem: () => ({ borderColor: EU_BLUE }),
+				levelItemActive: () => ({ backgroundColor: EU_BLUE }),
 				icon: createIconSlot({ metadata, accentFor }),
 			} satisfies EuStyles,
 		};
-	}, [metadata, r, primary, metrics, base, foreground, background]);
+	}, [metadata, r, metrics, base, foreground, body]);
 };
