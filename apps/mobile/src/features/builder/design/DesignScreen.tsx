@@ -11,7 +11,8 @@ import { BuilderPageBand } from "../shared/page-band";
 import { PAPER, accentName, matchFontPairing, matchMargins, MARGINS, points } from "./presets";
 import { BottomSheet, Dialog, haptic, Icon, IconButton, ListRow, Switch, Text, useSwitchRow } from "@/ui";
 
-export const templateName = (template: string) => template.charAt(0).toUpperCase() + template.slice(1);
+export const templateName = (template: string) =>
+	template === "eu" ? "Europass" : template.charAt(0).toUpperCase() + template.slice(1);
 
 /** A row's quiet value and an 18 pt caret, as B6 draws them. */
 export function RowValue({ children, swatch }: { children: string; swatch?: string | null | undefined }) {

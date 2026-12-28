@@ -7,8 +7,10 @@ import { bronzorSemanticManifest } from "../templates/bronzor/semantic";
 import { chikoritaSemanticManifest } from "../templates/chikorita/semantic";
 import { ditgarSemanticManifest } from "../templates/ditgar/semantic";
 import { dittoSemanticManifest } from "../templates/ditto/semantic";
+import { euSemanticManifest } from "../templates/eu/semantic";
 import { gengarSemanticManifest } from "../templates/gengar/semantic";
 import { glalieSemanticManifest } from "../templates/glalie/semantic";
+import { globalSemanticManifest } from "../templates/global/semantic";
 import { kakunaSemanticManifest } from "../templates/kakuna/semantic";
 import { laprasSemanticManifest } from "../templates/lapras/semantic";
 import { leafishSemanticManifest } from "../templates/leafish/semantic";
@@ -145,7 +147,9 @@ const TEMPLATE_SEMANTIC_MANIFESTS = {
 	chikorita: chikoritaSemanticManifest,
 	ditgar: ditgarSemanticManifest,
 	ditto: dittoSemanticManifest,
+	eu: euSemanticManifest,
 	gengar: gengarSemanticManifest,
+	global: globalSemanticManifest,
 	glalie: glalieSemanticManifest,
 	kakuna: kakunaSemanticManifest,
 	lapras: laprasSemanticManifest,

@@ -72,6 +72,16 @@ export const templates = {
 			msg({ message: "Traditional", context: "Template style tag" }),
 		],
 	},
+	eu: {
+		name: "Europass",
+		description: msg`Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document.`,
+		imageUrl: "/templates/jpg/eu.jpg",
+		tags: [
+			msg({ message: "Europe", context: "Template style tag" }),
+			msg({ message: "Europass-compatible", context: "Template style tag" }),
+			msg({ message: "Structured", context: "Template style tag" }),
+		],
+	},
 	gengar: {
 		name: "Gengar",
 		description: msg`Two-column with accent colors and clean typography; balanced choice for business analysts or operations roles.`,
@@ -81,6 +91,16 @@ export const templates = {
 			msg({ message: "Clean typography", context: "Template style tag" }),
 			msg({ message: "Business analyst", context: "Template style tag" }),
 			msg({ message: "Operations", context: "Template style tag" }),
+		],
+	},
+	global: {
+		name: "Global",
+		description: msg`Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications.`,
+		imageUrl: "/templates/jpg/global.jpg",
+		tags: [
+			msg({ message: "ATS friendly", context: "Template style tag" }),
+			msg({ message: "International", context: "Template style tag" }),
+			msg({ message: "Clean", context: "Template style tag" }),
 		],
 	},
 	glalie: {
