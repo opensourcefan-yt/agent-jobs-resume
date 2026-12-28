@@ -11,7 +11,7 @@ Agent4Jobs Resume esegue un server [Model Context Protocol (MCP)](https://modelc
 - Il tuo client MCP deve supportare server remoti tramite Streamable HTTP, oppure poter eseguire il bridge [`mcp-remote`](https://www.npmjs.com/package/mcp-remote).
 - Decidi come il client accede:
   - **OAuth (consigliato).** Approvi il client nel browser. Nessun segreto viene copiato da nessuna parte.
-  - **Chiave API.** Per i client che non possono usare OAuth ma possono inviare un header personalizzato. Crea prima una chiave, come descritto in [Usare l'API](/guides/using-the-api).
+  - **Chiave API.** Per i client che non possono usare OAuth ma possono inviare un header personalizzato. Crea prima una chiave, come descritto in [Usare l'API](/it/guides/using-the-api).
 
 ## Trova l'indirizzo del server
 
@@ -157,13 +157,13 @@ Chiedi al tuo client qualcosa come:
 - "Crea una copia del mio Game Developer Resume per un ruolo da technical designer".
 - "Rivedi il mio curriculum e dammi un punteggio". (usa il prompt `review_resume`)
 
-Prima di modificare, il client legge il curriculum con `read_resume`, poi lo cambia con `apply_resume_patch`. Ogni modifica che apporta appare nella cronologia del curriculum come **Modifica AI**, così puoi ripristinare una versione precedente. Vedi [Annullare le modifiche e cronologia delle versioni](/guides/undoing-changes-and-version-history).
+Prima di modificare, il client legge il curriculum con `read_resume`, poi lo cambia con `apply_resume_patch`. Ogni modifica che apporta appare nella cronologia del curriculum come **Modifica AI**, così puoi ripristinare una versione precedente. Vedi [Annullare le modifiche e cronologia delle versioni](/it/guides/undoing-changes-and-version-history).
 
 Per le candidature, vedi [Gestire le candidature con MCP](/it/guides/managing-applications-with-mcp).
 
 <Tip>
   Per flussi di lavoro guidati come personalizzare un curriculum o prepararti a un colloquio, installa le [competenze
-  degli agenti](/guides/using-agent-skills). Usano questi strumenti quando il server è collegato.
+  degli agenti](/it/guides/using-agent-skills). Usano questi strumenti quando il server è collegato.
 </Tip>
 
 ## Strumenti
@@ -228,7 +228,7 @@ Il server mantiene i 43 nomi di strumento originali e aggiunge strumenti derivat
 | `tailor_resume_for_application`     | Crea una copia privata invariata del curriculum collegato e chiede all'assistente proposte di personalizzazione che rivedi prima che venga applicato qualsiasi cosa. |
 | `draft_application_message`         | Prepara una bozza di lettera di presentazione da rivedere (la sua nuova lettera collegata inizia vuota) o un follow-up per il recruiter con il tuo provider AI. |
 
-Gli ultimi quattro strumenti inviano dati al provider AI che hai configurato in Agent4Jobs Resume e richiedono un provider predefinito provato. Vedi [Collegare un provider AI](/guides/using-ai).
+Gli ultimi quattro strumenti inviano dati al provider AI che hai configurato in Agent4Jobs Resume e richiedono un provider predefinito provato. Vedi [Collegare un provider AI](/it/guides/using-ai).
 
 ### Flussi di lavoro API aggiuntivi
 
@@ -339,6 +339,6 @@ Questa sezione è per gli sviluppatori di client e chi usa il self-hosting.
 
 - [Gestire le candidature con MCP](/it/guides/managing-applications-with-mcp): prompt per seguire la tua ricerca di lavoro da un client AI.
 - [Usare l'API patch](/it/guides/using-the-patch-api): come vengono espresse le modifiche al curriculum.
-- [Usare l'API](/guides/using-the-api): chiavi API e API REST.
-- [Usare le competenze degli agenti](/guides/using-agent-skills): flussi di lavoro guidati che usano questi strumenti.
-- [Usare WebMCP](/guides/using-webmcp): strumenti per l'agente AI nel tuo browser, sul documento che hai aperto.
+- [Usare l'API](/it/guides/using-the-api): chiavi API e API REST.
+- [Usare le competenze degli agenti](/it/guides/using-agent-skills): flussi di lavoro guidati che usano questi strumenti.
+- [Usare WebMCP](/it/guides/using-webmcp): strumenti per l'agente AI nel tuo browser, sul documento che hai aperto.

@@ -80,7 +80,7 @@ Le operazioni autenticate sui domini personalizzati si trovano in `/api/openapi`
 Lo stato include il target DNS, nome/valore TXT di proprietà, stato di verifica e ora dell'ultimo controllo. Queste route
 restituiscono `PRECONDITION_FAILED` (HTTP 412) quando l'operatore non ha abilitato i domini personalizzati. Usa la
 scheda Riferimento API per gli schemi completi di richiesta e risposta e
-[Domini di condivisione](/self-hosting/sharing-domains) per i prerequisiti del server.
+[Domini di condivisione](/it/self-hosting/sharing-domains) per i prerequisiti del server.
 
 Letture, pagine e PDF pubblici dei curriculum applicano visibilità e accesso con password e omettono contenuti nascosti e
 note private. Il proprietario che ha effettuato l'accesso è esente dalla propria richiesta di password pubblica. Anche i PDF dei visitatori applicano
@@ -136,7 +136,7 @@ curl -X POST "https://agent4jobs.vercel.app/api/openapi/resumes" \
 La risposta è l'ID del nuovo curriculum come stringa JSON.
 
 <Tip>
-  Per modificare alcuni campi di un curriculum senza inviare l'intero documento, usa [JSON Patch](/guides/using-the-patch-api).
+  Per modificare alcuni campi di un curriculum senza inviare l'intero documento, usa [JSON Patch](/it/guides/using-the-patch-api).
 </Tip>
 
 ## Trovare l'endpoint che ti serve
@@ -217,7 +217,7 @@ Gli spostamenti in blocco `PATCH /applications` accettano `expectedStages` facol
 L'API accetta tre tipi di credenziali:
 
 1. `x-api-key: <key>`: una chiave API da Impostazioni. Usala per script e server.
-2. `Authorization: Bearer <token>`: un token di accesso OAuth, che i client MCP ottengono quando li colleghi con OAuth. Vedi [Usare il server MCP](/guides/using-the-mcp-server).
+2. `Authorization: Bearer <token>`: un token di accesso OAuth, che i client MCP ottengono quando li colleghi con OAuth. Vedi [Usare il server MCP](/it/guides/using-the-mcp-server).
 3. Il cookie di sessione di un browser che ha effettuato l'accesso.
 
 I client OAuth devono inviare `resource=<instance origin>` (ad esempio `resource=https://agent4jobs.vercel.app`) nelle richieste di autorizzazione, scambio del token e aggiornamento. Scopri la risorsa esatta su `/.well-known/oauth-protected-resource`. L'autorizzazione senza `resource` viene rifiutata con `invalid_target` prima dell'accesso. L'errore va all'indirizzo di reindirizzamento del client quando il client è abilitato e l'indirizzo corrisponde esattamente alla sua registrazione; altrimenti il server risponde direttamente `400`. Gli account ospite devono creare un account prima di collegarsi.
@@ -246,7 +246,7 @@ Le risposte dati REST usano `Cache-Control: no-store`. Le immagini profilo caric
 | Richieste AI per account (trascrizione vocale e parlato contano separatamente)                       | 20 al minuto                                                 |
 | Dimensione del corpo della richiesta sulle installazioni Vercel                                                       | 4,5 MB (vedi [Richieste RPC grandi](/it/guides/large-rpc-requests)) |
 
-I limiti di procedura si applicano in produzione. Quando raggiungi un limite, l'API risponde con `429`. Su un'installazione self-hosted, `FLAG_DISABLE_API_RATE_LIMIT` disattiva il limite per chiave insieme ai limiti di accesso; anche i limiti di procedura si disattivano (vedi [Variabili d'ambiente](/self-hosting/environment-variables)).
+I limiti di procedura si applicano in produzione. Quando raggiungi un limite, l'API risponde con `429`. Su un'installazione self-hosted, `FLAG_DISABLE_API_RATE_LIMIT` disattiva il limite per chiave insieme ai limiti di accesso; anche i limiti di procedura si disattivano (vedi [Variabili d'ambiente](/it/self-hosting/environment-variables)).
 
 ## Errori
 
@@ -285,7 +285,7 @@ L'app web parla con il server tramite oRPC su `/api/rpc`, usando le stesse proce
 
 Se hai sviluppato con l'API v5, controlla queste modifiche:
 
-- **Date strutturate.** Le voci datate hanno un oggetto `dates` (`start`, `end`, `present`). I campi di testo `period` e `date` vengono ancora restituiti, ma il server li riscrive da `dates` a ogni salvataggio, quindi scrivere solo il testo non ha effetto. Vedi [Usare l'API patch](/guides/using-the-patch-api#dates).
+- **Date strutturate.** Le voci datate hanno un oggetto `dates` (`start`, `end`, `present`). I campi di testo `period` e `date` vengono ancora restituiti, ma il server li riscrive da `dates` a ogni salvataggio, quindi scrivere solo il testo non ha effetto. Vedi [Usare l'API patch](/it/guides/using-the-patch-api#dates).
 - **Le lettere di presentazione sono documenti propri.** I curriculum non contengono più lettere di presentazione. Usa gli endpoint `/cover-letters`. Se invii un curriculum che contiene ancora una sezione lettera di presentazione (ad esempio una vecchia esportazione), il server salva ciascuna lettera come lettera di presentazione separata e rimuove la sezione dal curriculum.
 - **Collegamento alla candidatura.** `GET /resumes/{id}` include `applicationId` per un curriculum adattato. Cestino e denominazione automatica restano gestiti tramite l'API dei documenti.
 - **Nessun PDF della lettera di presentazione dai curriculum.** `GET /resumes/{id}/pdf` accetta solo `target=resume` (o nessun target). I vecchi link di download firmati che chiedono una lettera di presentazione restituiscono `404`.
@@ -293,15 +293,15 @@ Se hai sviluppato con l'API v5, controlla queste modifiche:
 - **Fasi della candidatura.** La fase `rejected` e il flag `archived` non ci sono più. Chiudi una candidatura con la fase `closed` e un `closedReason` (`not-selected`, `withdrew`, `accepted-other` o `no-response`).
 - **Versioni del curriculum.** Le versioni hanno un `kind` e un `name` facoltativo invece di un'etichetta a testo libero.
 
-Chi fa self-hosting e aggiorna un'installazione può leggere [Migrare da v5](/self-hosting/upgrading-to-v6).
+Chi fa self-hosting e aggiorna un'installazione può leggere [Migrare da v5](/it/self-hosting/upgrading-to-v6).
 
 ## Guide correlate
 
 <CardGroup cols={2}>
-  <Card title="Usare l'API patch" href="/guides/using-the-patch-api">
+  <Card title="Usare l'API patch" href="/it/guides/using-the-patch-api">
     Modifica singoli campi di un curriculum con JSON Patch.
   </Card>
-  <Card title="Usare il server MCP" href="/guides/using-the-mcp-server">
+  <Card title="Usare il server MCP" href="/it/guides/using-the-mcp-server">
     Permetti a client AI come Claude o Cursor di lavorare con i tuoi documenti.
   </Card>
   <Card title="Schema JSON Agent4Jobs Resume" href="/it/guides/json-resume-schema">

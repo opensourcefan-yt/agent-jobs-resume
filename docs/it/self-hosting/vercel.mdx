@@ -3,7 +3,7 @@ title: "Self-hosting su Vercel"
 description: "Distribuisci Agent4Jobs Resume su Vercel come due Vercel Services, con Neon PostgreSQL, Vercel Blob privato e Upstash Redis predisposti dalla procedura guidata."
 ---
 
-Questa guida distribuisce Agent4Jobs Resume sul tuo progetto Vercel con la procedura guidata **Deploy with Vercel**. La procedura collega database, archiviazione file e Redis per te; tu fornisci due segreti. Usala quando vuoi una distribuzione gestita senza eseguire server. Se preferisci eseguire contenitori, vedi [Self-hosting con Docker](/self-hosting/docker). Entrambi eseguono la stessa applicazione e formato dati.
+Questa guida distribuisce Agent4Jobs Resume sul tuo progetto Vercel con la procedura guidata **Deploy with Vercel**. La procedura collega database, archiviazione file e Redis per te; tu fornisci due segreti. Usala quando vuoi una distribuzione gestita senza eseguire server. Se preferisci eseguire contenitori, vedi [Self-hosting con Docker](/it/self-hosting/docker). Entrambi eseguono la stessa applicazione e formato dati.
 
 ## Come è disposta la distribuzione
 
@@ -89,13 +89,13 @@ Quote e uso consentito dipendono dai tuoi piani Vercel, Neon e Upstash. Controll
 2. Apri il dominio di produzione e crea un account.
 3. Facoltativo: per usare funzionalità AI, ogni persona aggiunge il proprio provider in **Impostazioni → AI**.
 4. Facoltativo: configura SMTP per email di verifica e reimpostazione password. Senza SMTP, nessuna email viene inviata; i log Function mostrano solo destinatario e oggetto di ogni email.
-5. Facoltativo: aggiungi Google, GitHub, LinkedIn o il tuo provider di identità. Vedi [Accesso singolo (SSO)](/self-hosting/sso) per gli URL di callback.
+5. Facoltativo: aggiungi Google, GitHub, LinkedIn o il tuo provider di identità. Vedi [Accesso singolo (SSO)](/it/self-hosting/sso) per gli URL di callback.
 
 ## Lavoro carriera pianificato
 
 Imposta un `CRON_SECRET` casuale separato (almeno 16 caratteri) nell'ambiente **Production** e ridistribuisci. Generalo con `openssl rand -hex 32`. Vercel Cron invia `GET /api/career/run` con `Authorization: Bearer <CRON_SECRET>` automaticamente; non serve un servizio cron separato. Senza questo token, la pianificazione non è disponibile e l'esecutore HTTP è chiuso. Cron gira su distribuzioni di produzione.
 
-Gli utenti abilitano le proprie ricerche, attività di preparazione e promemoria. Verifica un promemoria dovuto dopo la distribuzione; vedi [pianificazione carriera](/contributing/career-platform#operate-scheduled-work) per limiti di consegna e riprova.
+Gli utenti abilitano le proprie ricerche, attività di preparazione e promemoria. Verifica un promemoria dovuto dopo la distribuzione; vedi [pianificazione carriera](/it/contributing/career-platform#operate-scheduled-work) per limiti di consegna e riprova.
 
 ## Usa un dominio personalizzato
 
@@ -114,7 +114,7 @@ Ridistribuisci lo stesso progetto, per esempio sincronizzando il tuo fork. Manti
 - Tornare a una distribuzione più vecchia non ripristina lo schema database. Ripristina un backup database o segui le note di rollback nella guida di aggiornamento della versione.
 
 <Warning>
-  I progetti creati prima che Agent4Jobs Resume usasse Vercel Services (v5.3 e precedenti) devono cambiare prima di distribuire v6. Apri **Settings → Build and Deployment**, imposta **Framework Preset** su **Services**, salva e poi ridistribuisci. Vercel compila la configurazione `services` solo con questo preset. Leggi [Migrazione da v5](/self-hosting/upgrading-to-v6) prima di ridistribuire.
+  I progetti creati prima che Agent4Jobs Resume usasse Vercel Services (v5.3 e precedenti) devono cambiare prima di distribuire v6. Apri **Settings → Build and Deployment**, imposta **Framework Preset** su **Services**, salva e poi ridistribuisci. Vercel compila la configurazione `services` solo con questo preset. Leggi [Migrazione da v5](/it/self-hosting/upgrading-to-v6) prima di ridistribuire.
 </Warning>
 
 ## Distribuzioni di anteprima
@@ -147,7 +147,7 @@ Sostituisci prima i valori sensibili recuperati con valori solo locali. La CLI n
 
 ## Variabili specifiche Vercel
 
-Su Vercel, il server legge le variabili che le integrazioni Marketplace iniettano. Una variabile impostata esplicitamente vince sempre su questi fallback. Per tutto il resto (SMTP, provider OAuth, flag funzionalità), vedi [Variabili d'ambiente](/self-hosting/environment-variables).
+Su Vercel, il server legge le variabili che le integrazioni Marketplace iniettano. Una variabile impostata esplicitamente vince sempre su questi fallback. Per tutto il resto (SMTP, provider OAuth, flag funzionalità), vedi [Variabili d'ambiente](/it/self-hosting/environment-variables).
 
 | Variabile | Obbligatoria | Comportamento su Vercel |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ Vercel limita i corpi richieste Function a 4,5 MB. L'app web invia richieste pi�
 - Caricamenti (immagini e file): 10 MB per file.
 - Allegati assistente: 25 MiB per file e 100 MiB per conversazione.
 
-Gli oggetti Blob non sono mai pubblici. Il server serve immagini pubbliche e controlla da solo l'accesso a file privati. I client API che inviano grandi richieste RPC devono seguire il protocollo [grandi richieste RPC](/guides/large-rpc-requests). I corpi richieste REST (`/api/openapi`) e MCP restano soggetti al limite 4,5 MB.
+Gli oggetti Blob non sono mai pubblici. Il server serve immagini pubbliche e controlla da solo l'accesso a file privati. I client API che inviano grandi richieste RPC devono seguire il protocollo [grandi richieste RPC](/it/guides/large-rpc-requests). I corpi richieste REST (`/api/openapi`) e MCP restano soggetti al limite 4,5 MB.
 
 ## Risoluzione dei problemi
 
@@ -181,13 +181,13 @@ Gli oggetti Blob non sono mai pubblici. Il server serve immagini pubbliche e con
 | La compilazione fallisce con "Vercel requires Redis and ENCRYPTION_SECRET" | Collega Upstash Redis all'ambiente e imposta `ENCRYPTION_SECRET`. |
 | Una compilazione di anteprima rifiuta di migrare | Collega risorse di anteprima isolate, poi imposta `ALLOW_PREVIEW_MIGRATIONS=true` per Preview. |
 | Le pagine restituiscono 404 o contenuto sbagliato | Controlla che la radice progetto sia la radice repository e `vercel.json` sia invariato. Non aggiungere una riscrittura fallback SPA. |
-| Un grande caricamento restituisce `413` | Usa l'app web o il protocollo [grandi richieste RPC](/guides/large-rpc-requests). Vercel Pro non alza il limite corpo richiesta. |
+| Un grande caricamento restituisce `413` | Usa l'app web o il protocollo [grandi richieste RPC](/it/guides/large-rpc-requests). Vercel Pro non alza il limite corpo richiesta. |
 | Le risposte assistente non riprendono dopo ricaricamento, o **Ferma** non funziona | Controlla URL TLS Upstash, quota Upstash restante e che ogni ambiente usi il `DEPLOYMENT_NAMESPACE` atteso. |
 | L'accesso reindirizza a un altro nome host | Imposta `APP_URL` sul dominio che usi e ridistribuisci. |
 | I file mancano dopo un cambiamento configurazione | Ripristina `DEPLOYMENT_NAMESPACE` originale e collegamento Blob. |
 
 ## Pagine correlate
 
-- [Migrazione da v5](/self-hosting/upgrading-to-v6): cosa cambia quando un'installazione esistente passa a v6.
-- [Accesso singolo (SSO)](/self-hosting/sso): accedi tramite il tuo provider di identità.
-- [Variabili d'ambiente](/self-hosting/environment-variables): ogni variabile letta dal server.
+- [Migrazione da v5](/it/self-hosting/upgrading-to-v6): cosa cambia quando un'installazione esistente passa a v6.
+- [Accesso singolo (SSO)](/it/self-hosting/sso): accedi tramite il tuo provider di identità.
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni variabile letta dal server.

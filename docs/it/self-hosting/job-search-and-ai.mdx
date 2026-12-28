@@ -5,7 +5,7 @@ description: "Configura una connessione facoltativa Firecrawl, Tavily o Exa e un
 
 Gli utenti possono salvare descrizioni di lavoro incollate, leggere link pubblici supportati e preparare curriculum manualmente senza aggiungere
 account API. Questa guida aggiunge ricerca per parole chiave facoltativa, lettura pagine migliorata e assistenza IA a una distribuzione funzionante
-[Docker](/self-hosting/docker), [Kubernetes](/self-hosting/kubernetes) o [Vercel](/self-hosting/vercel).
+[Docker](/it/self-hosting/docker), [Kubernetes](/it/self-hosting/kubernetes) o [Vercel](/it/self-hosting/vercel).
 
 | Servizio                  | Cosa fa                                                                      | Necessario per                                  |
 | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -38,7 +38,7 @@ conservano chiavi. Le connessioni personali usano sempre endpoint cloud ufficial
 configurazione dell'operatore. La configurazione condivisa non ha bisogno di `ENCRYPTION_SECRET`.
 
 Puoi combinare queste scelte, come accesso web condiviso con chiavi IA personali. Consulta il
-[riferimento ambiente](/self-hosting/environment-variables#ai-and-redis) per tutte le impostazioni.
+[riferimento ambiente](/it/self-hosting/environment-variables#ai-and-redis) per tutte le impostazioni.
 
 ## 2. Collega Firecrawl
 
@@ -164,10 +164,10 @@ AI_API_KEY="replace-with-your-openai-api-key"
 Resume ha bisogno di un modello supportato con chiamata strumenti. Lascia `AI_BASE_URL` non impostata
 per l'endpoint predefinito OpenAI. L'app legge `AI_API_KEY`, non `OPENAI_API_KEY`.
 
-Altri [provider supportati](/guides/using-ai#supported-providers) usano le stesse variabili condivise con identificatore provider
+Altri [provider supportati](/it/guides/using-ai#supported-providers) usano le stesse variabili condivise con identificatore provider
 e modello. Un gateway compatibile con OpenAI ha bisogno anche di `AI_BASE_URL`. Per un modello locale, consulta
-[configurazione Ollama](/self-hosting/examples#use-a-local-ai-model-with-ollama) e il
-[riferimento ambiente IA](/self-hosting/environment-variables#ai-and-redis). Gli endpoint IA locali o privati hanno bisogno di
+[configurazione Ollama](/it/self-hosting/examples#use-a-local-ai-model-with-ollama) e il
+[riferimento ambiente IA](/it/self-hosting/environment-variables#ai-and-redis). Gli endpoint IA locali o privati hanno bisogno di
 `FLAG_ALLOW_UNSAFE_AI_BASE_URL=true`; abilitalo solo dove ti fidi di ogni utente. Ollama e server compatibili con OpenAI, come LM Studio, possono omettere `AI_API_KEY`.
 
 La chiave IA appartiene ad Agent4Jobs Resume per questo flusso. I servizi web ricevono query di ricerca e URL pubblici selezionati;
@@ -175,7 +175,7 @@ non hanno bisogno della chiave del provider IA né dei dati curriculum del candi
 
 ## 5. Applica le impostazioni e verifica il flusso
 
-Per la [configurazione della guida Docker](/self-hosting/docker), metti le variabili Agent4Jobs Resume in `.env` ed esegui
+Per la [configurazione della guida Docker](/it/self-hosting/docker), metti le variabili Agent4Jobs Resume in `.env` ed esegui
 `docker compose up -d reactive-resume`. Il servizio Compose del repository sorgente si chiama invece `reactive_resume`.
 Per sviluppo locale, modifica `.env.local` e riavvia `pnpm dev`. Su altre piattaforme, aggiorna l'ambiente del server
 e riavvialo o ridistribuiscilo. Conserva le chiavi nella configurazione server o in archivio segreti, mai in variabili di build browser.
@@ -194,7 +194,7 @@ e riavvialo o ridistribuiscilo. Conserva le chiavi nella configurazione server o
 | Nessuna ricerca parole chiave             | Configura una connessione condivisa, salva una chiave personale in Accesso web, oppure imposta `WEB_SEARCH_SEARXNG_URL`.                                                                                                                  |
 | Accesso migliorato fallisce         | Prova ricerca e lettura separatamente. Controlla credenziali provider, quota e supporto servizio. Per Firecrawl, controlla anche indirizzo di rete e [guida self-hosting](https://docs.firecrawl.dev/contributing/self-host). |
 | SearXNG restituisce HTML o `403` | Abilita JSON e controlla regole proxy/accesso rispetto alla sua [API di ricerca](https://docs.searxng.org/dev/search_api.html).                                                                                                      |
-| Estrazione IA fallisce           | Controlla fatturazione provider, chiave e accesso modello; verifica tutte le [variabili IA](/self-hosting/environment-variables#ai-and-redis) richieste.                                                                                   |
+| Estrazione IA fallisce           | Controlla fatturazione provider, chiave e accesso modello; verifica tutte le [variabili IA](/it/self-hosting/environment-variables#ai-and-redis) richieste.                                                                                   |
 
 Gli errori di lettura possono ripiegare sul lettore integrato, quindi un'importazione URL riuscita da sola non prova che il servizio esterno
 sia stato usato. La ricevuta di lettura relativa nomina l'host sorgente conservato, non il servizio di recupero, e non
@@ -224,9 +224,9 @@ reali. Non committare credenziali o output shell che le contenga.
 
 ## Programmazioni carriera
 
-La stessa connessione web supporta la [scoperta automatica ruoli](/guides/finding-roles-automatically). Gli utenti abilitano una programmazione di ricerca in **Oggi**. I briefing colloquio usano l'IA separatamente e gli utenti devono abilitare anche la programmazione di preparazione. Il lavoro viene eseguito sul server mentre il browser è chiuso.
+La stessa connessione web supporta la [scoperta automatica ruoli](/it/guides/finding-roles-automatically). Gli utenti abilitano una programmazione di ricerca in **Oggi**. I briefing colloquio usano l'IA separatamente e gli utenti devono abilitare anche la programmazione di preparazione. Il lavoro viene eseguito sul server mentre il browser è chiuso.
 
-Node.js e Docker eseguono lo scheduler nel server a lunga esecuzione. Vercel usa la configurazione cron versionata e richiede `CRON_SECRET`; Cloudflare usa il suo Cron Trigger. Controlla i limiti piattaforma e verifica un promemoria dovuto in un'installazione di prova dedicata. Consulta [Gestire il lavoro programmato](/contributing/career-platform#operate-scheduled-work) per dettagli configurazione, consegna e nuovi tentativi.
+Node.js e Docker eseguono lo scheduler nel server a lunga esecuzione. Vercel usa la configurazione cron versionata e richiede `CRON_SECRET`; Cloudflare usa il suo Cron Trigger. Controlla i limiti piattaforma e verifica un promemoria dovuto in un'installazione di prova dedicata. Consulta [Gestire il lavoro programmato](/it/contributing/career-platform#operate-scheduled-work) per dettagli configurazione, consegna e nuovi tentativi.
 
 Le copie email facoltative richiedono email utente verificata, consenso esplicito utente e SMTP funzionante. I risultati in app restano disponibili in Oggi. Un controllo salute riuscito non stabilisce che programmazioni o connessioni provider funzionino.
 
@@ -240,8 +240,8 @@ La colonna aggiuntiva `career_opportunity.discovery_source` registra ora e query
 
 ## Acquisizione browser e condivisioni native
 
-L'aiutante browser usa predefinito agent4jobs.vercel.app. Prima di trasferire un annuncio, apri **Impostazioni server**, inserisci la tua origine HTTPS senza percorso e scegli **Usa questo server**. Controlla la destinazione in fondo al popup. **Esamina lavoro in Candidature** apre il normale modulo di esame autenticato. Non memorizza chiave API o token OAuth e non ha bisogno di servizio backend extra, allowlist CORS, ampio permesso host o account scraping. Servi `capture-helper.zip` creato accanto agli asset web per browser Chromium. Firefox richiede un [pacchetto separato](/guides/adding-an-application#install-the-extension) firmato da Mozilla per installazione permanente. Crea da sorgente con `pnpm exec vp run @reactive-resume/tooling#capture:build`; la normale build web lo include. HTTP localhost è supportato solo per sviluppo.
+L'aiutante browser usa predefinito agent4jobs.vercel.app. Prima di trasferire un annuncio, apri **Impostazioni server**, inserisci la tua origine HTTPS senza percorso e scegli **Usa questo server**. Controlla la destinazione in fondo al popup. **Esamina lavoro in Candidature** apre il normale modulo di esame autenticato. Non memorizza chiave API o token OAuth e non ha bisogno di servizio backend extra, allowlist CORS, ampio permesso host o account scraping. Servi `capture-helper.zip` creato accanto agli asset web per browser Chromium. Firefox richiede un [pacchetto separato](/it/guides/adding-an-application#install-the-extension) firmato da Mozilla per installazione permanente. Crea da sorgente con `pnpm exec vp run @reactive-resume/tooling#capture:build`; la normale build web lo include. HTTP localhost è supportato solo per sviluppo.
 
-Gli utenti possono disconnettere l'aiutante e ricollegarsi a un'altra installazione. La condivisione mobile nativa usa il selettore server esistente dell'app e accesso OAuth; non prende mai un server destinazione da un annuncio datore di lavoro. Le destinazioni ricezione native richiedono nuovi binari app-store su entrambe le piattaforme. iOS conserva il testo grezzo nel gruppo app privato, lo rende disponibile per esame per 15 minuti, scarta il testo scaduto alla prossima attivazione, completa normalmente l'estensione e richiede all'utente di riaprire l'app. Disconnettiti o cambia server per cancellare testo in attesa e contesto connessione. Nessun percorso di acquisizione trasferisce cookie browser o credenziali sessione. Consulta [acquisizione ed esame](/guides/adding-an-application#capture-from-your-browser).
+Gli utenti possono disconnettere l'aiutante e ricollegarsi a un'altra installazione. La condivisione mobile nativa usa il selettore server esistente dell'app e accesso OAuth; non prende mai un server destinazione da un annuncio datore di lavoro. Le destinazioni ricezione native richiedono nuovi binari app-store su entrambe le piattaforme. iOS conserva il testo grezzo nel gruppo app privato, lo rende disponibile per esame per 15 minuti, scarta il testo scaduto alla prossima attivazione, completa normalmente l'estensione e richiede all'utente di riaprire l'app. Disconnettiti o cambia server per cancellare testo in attesa e contesto connessione. Nessun percorso di acquisizione trasferisce cookie browser o credenziali sessione. Consulta [acquisizione ed esame](/it/guides/adding-an-application#capture-from-your-browser).
 
 Acquisizione, esame e salvataggio manuale non richiedono provider IA. Sul web, **Leggilo** invia l'annuncio alla connessione IA dell'utente. Per un link pubblico, **Leggi la pagina senza IA** usa solo il lettore web. Nell'app nativa, le azioni corrispondenti sono **Leggi con IA** e **Leggi annuncio**. Le descrizioni salvate restano dati sorgente non fidati nei prompt IA successivi. Non viene introdotto nessun nuovo record database acquisizione o impostazione conservazione; esportazione candidature esistente ed eliminazione account coprono gli annunci salvati.

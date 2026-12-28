@@ -3,9 +3,9 @@ title: "Migrazione da v5"
 description: "Aggiorna un'installazione self-hosted Agent4Jobs Resume v5 a v6: backup, migrazioni di avvio, conversione dei vecchi stili e controllo dei cambiamenti API e MCP."
 ---
 
-Agent4Jobs Resume v6 è una riprogettazione completa. Per chi lo usa, quasi tutto sembra diverso; per te come operatore, l'aggiornamento è un normale aggiornamento di immagine o distribuzione con alcune cose da pianificare. Questa pagina accompagna l'aggiornamento ed elenca cosa cambia in database, rotte, API e server MCP. Per i cambiamenti rivolti agli utenti, vedi [Novità in v6](/guides/whats-new-in-v6).
+Agent4Jobs Resume v6 è una riprogettazione completa. Per chi lo usa, quasi tutto sembra diverso; per te come operatore, l'aggiornamento è un normale aggiornamento di immagine o distribuzione con alcune cose da pianificare. Questa pagina accompagna l'aggiornamento ed elenca cosa cambia in database, rotte, API e server MCP. Per i cambiamenti rivolti agli utenti, vedi [Novità in v6](/it/guides/whats-new-in-v6).
 
-Questa pagina vale per installazioni già su v5. Arrivi da v4? Segui prima [Migrazione da v4](/self-hosting/migration).
+Questa pagina vale per installazioni già su v5. Arrivi da v4? Segui prima [Migrazione da v4](/it/self-hosting/migration).
 
 ## Cosa aspettarsi
 
@@ -44,20 +44,20 @@ Questa pagina vale per installazioni già su v5. Arrivi da v4? Segui prima [Migr
 
     Usa il tuo nome di servizio se non è `reactive-resume`. Osserva il log per `Running database migrations...` seguito da `Database migrations completed`. Il server inizia a servire solo dopo.
 
-    Compili dal `compose.yml` del repository invece? Vedi [Self-hosting con Docker](/self-hosting/docker) per il comando di compilazione.
+    Compili dal `compose.yml` del repository invece? Vedi [Self-hosting con Docker](/it/self-hosting/docker) per il comando di compilazione.
 
   </Tab>
   <Tab title="Kubernetes">
     Scala il Deployment v5 a zero, o imposta la strategia di aggiornamento del Deployment su `Recreate`, così nessun pod v5 gira accanto a un pod v6. Poi cambia il tag dell'immagine e applica. Il primo pod v6 prende un lock consultivo del database e applica le migrazioni; gli altri pod lo attendono.
 
-    Vedi [Self-hosting con Kubernetes](/self-hosting/kubernetes) per i manifest.
+    Vedi [Self-hosting con Kubernetes](/it/self-hosting/kubernetes) per i manifest.
 
   </Tab>
   <Tab title="Vercel">
     1. Nel progetto Vercel, apri **Settings → Build and Deployment**, imposta **Framework Preset** su **Services** e salva.
     2. Sincronizza il tuo fork con la versione v6 e ridistribuisci.
 
-    Le migrazioni avvengono nel passo di compilazione, prima che la nuova distribuzione riceva traffico. Non promuovere dopo una distribuzione v5 più vecchia; non può funzionare sul database migrato. Vedi [Self-hosting su Vercel](/self-hosting/vercel).
+    Le migrazioni avvengono nel passo di compilazione, prima che la nuova distribuzione riceva traffico. Non promuovere dopo una distribuzione v5 più vecchia; non può funzionare sul database migrato. Vedi [Self-hosting su Vercel](/it/self-hosting/vercel).
 
   </Tab>
 </Tabs>
@@ -143,7 +143,7 @@ Le migrazioni v5 esistenti restano invariate. I cambiamenti v6 sono consolidati 
 
 Aggiornare da una versione v6 precedente aggiunge la tabella `custom_domain` e le colonne del curriculum `show_in_search_engines`, `hide_contact_details` e `is_primary`. L'avvio applica questa migrazione aggiuntiva; fai un nuovo backup del database prima di aggiornare. Link pubblici e impostazioni di download esistenti restano, mentre indicizzazione nei motori di ricerca, nascondimento contatti e stato principale sono disattivati per impostazione predefinita.
 
-I link pubblici ora aprono pagine web responsive, con PDF come download separato. I nuovi indirizzi hanno limite di 64 caratteri; gli indirizzi legacy invariati continuano a funzionare. `APP_ALIAS_URL` è facoltativo e i domini personalizzati degli utenti richiedono entrambe le variabili di dominio più reverse proxy e certificati configurati. Vedi [Domini di condivisione](/self-hosting/sharing-domains) per controlli di aggiornamento e configurazione. Distribuisci il backend prima di aggiornare client mobile che dipendono da questi controlli.
+I link pubblici ora aprono pagine web responsive, con PDF come download separato. I nuovi indirizzi hanno limite di 64 caratteri; gli indirizzi legacy invariati continuano a funzionare. `APP_ALIAS_URL` è facoltativo e i domini personalizzati degli utenti richiedono entrambe le variabili di dominio più reverse proxy e certificati configurati. Vedi [Domini di condivisione](/it/self-hosting/sharing-domains) per controlli di aggiornamento e configurazione. Distribuisci il backend prima di aggiornare client mobile che dipendono da questi controlli.
 
 ### Le lettere lasciano i curriculum
 
@@ -158,11 +158,11 @@ Da allora, qualsiasi curriculum che raggiunge il server con una sezione lettera,
 
 ### Date strutturate
 
-Le date sulle voci (esperienza e suoi ruoli, formazione, progetti, volontariato, premi, certificazioni e pubblicazioni) ora sono memorizzate come `dates` strutturate: anno o anno-mese di inizio e fine e se è in corso. Nessuna migrazione cambia i dati memorizzati per questo. Invece, ogni lettura riempie `dates` dal vecchio testo e ogni salvataggio scrive il testo (`period` o `date`) da `dates`. Testo che non poteva essere letto esattamente, come "Summer 2016", viene mantenuto come testo data personalizzato e continua a stampare come digitato. Il formato data è dedotto da come le date sono state digitate. Vedi [Inserire date](/guides/entering-dates).
+Le date sulle voci (esperienza e suoi ruoli, formazione, progetti, volontariato, premi, certificazioni e pubblicazioni) ora sono memorizzate come `dates` strutturate: anno o anno-mese di inizio e fine e se è in corso. Nessuna migrazione cambia i dati memorizzati per questo. Invece, ogni lettura riempie `dates` dal vecchio testo e ogni salvataggio scrive il testo (`period` o `date`) da `dates`. Testo che non poteva essere letto esattamente, come "Summer 2016", viene mantenuto come testo data personalizzato e continua a stampare come digitato. Il formato data è dedotto da come le date sono state digitate. Vedi [Inserire date](/it/guides/entering-dates).
 
 ### Cestino
 
-Eliminare un curriculum o una lettera ora lo sposta nel Cestino. I documenti nel Cestino smettono di essere condivisi pubblicamente e il loro indirizzo pubblico resta riservato. Vengono eliminati definitivamente, con i loro file, 30 giorni dopo. Non c'è un lavoro pianificato per questo: avviene la prossima volta che il proprietario apre i documenti, quindi lo spazio viene liberato allora. Vedi [Usare il Cestino](/guides/using-the-trash).
+Eliminare un curriculum o una lettera ora lo sposta nel Cestino. I documenti nel Cestino smettono di essere condivisi pubblicamente e il loro indirizzo pubblico resta riservato. Vengono eliminati definitivamente, con i loro file, 30 giorni dopo. Non c'è un lavoro pianificato per questo: avviene la prossima volta che il proprietario apre i documenti, quindi lo spazio viene liberato allora. Vedi [Usare il Cestino](/it/guides/using-the-trash).
 
 ## Rotte rimosse e reindirizzate
 
@@ -182,7 +182,7 @@ Le lettere ora si aprono nel loro editor su `/builder/letter/<id>`. Indirizzi AP
 
 ## Cambiamenti API
 
-Percorsi base, autenticazione e chiavi API sono invariati. Questi cambiamenti possono interessare client esistenti. Il [riferimento API](/guides/using-the-api) ha l'elenco completo.
+Percorsi base, autenticazione e chiavi API sono invariati. Questi cambiamenti possono interessare client esistenti. Il [riferimento API](/it/guides/using-the-api) ha l'elenco completo.
 
 **Dati curriculum**
 
@@ -222,7 +222,7 @@ Percorsi base, autenticazione e chiavi API sono invariati. Questi cambiamenti po
 - `list_applications` non prende più `includeArchived`. `update_application` non prende più `archived` e accetta `closedReason` con la fase `closed`.
 - I percorsi patch curriculum documentano il nuovo campo `dates`. La risorsa schema curriculum, come `/schema.json`, è ora generata dallo schema attivo.
 
-Vedi [Usare il server MCP](/guides/using-the-mcp-server) e [Gestire candidature con MCP](/guides/managing-applications-with-mcp).
+Vedi [Usare il server MCP](/it/guides/using-the-mcp-server) e [Gestire candidature con MCP](/it/guides/managing-applications-with-mcp).
 
 ## Variabili d'ambiente
 
@@ -235,7 +235,7 @@ Le variabili esistenti restano supportate. Le nuove impostazioni sono facoltativ
 - `REDIS_URL` è facoltativo per l'assistente. Senza Redis, le risposte non possono riprendere dopo ricaricamento pagina e **Ferma** raggiunge solo una risposta in esecuzione sullo stesso server. `ENCRYPTION_SECRET` è ancora richiesto per provider AI e assistente. Vercel richiede ancora Redis.
 - La compilazione web ora produce anche `apps/web/dist-prerender` (pagine di presentazione localizzate). L'immagine Docker lo include. Se compili e distribuisci il server da solo, copialo accanto a `apps/web/dist`; senza, quelle pagine si rendono nel browser invece.
 
-Vedi [Variabili d'ambiente](/self-hosting/environment-variables) per l'elenco completo.
+Vedi [Variabili d'ambiente](/it/self-hosting/environment-variables) per l'elenco completo.
 
 ## Controllo schema
 
@@ -268,6 +268,6 @@ Colonne e tabelle aggiunte da v6 restano; v5 le ignora. Restano anche le lettere
 
 ## Pagine correlate
 
-- [Novità in v6](/guides/whats-new-in-v6): cambiamenti rivolti agli utenti.
-- [Self-hosting con Docker](/self-hosting/docker): aggiornare e fare backup di un'installazione a contenitori.
-- [Stili personalizzati](/applying-custom-styles): come sembrano gli stili convertiti e come modificarli.
+- [Novità in v6](/it/guides/whats-new-in-v6): cambiamenti rivolti agli utenti.
+- [Self-hosting con Docker](/it/self-hosting/docker): aggiornare e fare backup di un'installazione a contenitori.
+- [Stili personalizzati](/it/applying-custom-styles): come sembrano gli stili convertiti e come modificarli.

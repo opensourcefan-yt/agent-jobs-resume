@@ -45,38 +45,38 @@ Seleziona il nome del documento per aprire il menu del documento.
 | **Tag…**                               | Apre modifica tag separata. Seleziona **Salva tag** per salvare i tag.                                                                                                      |
 | **Duplica**                            | Fa una copia del curriculum.                                                                                                                                                |
 | **Blocca modifica** / **Sblocca modifica** | Rende il curriculum di sola lettura, o di nuovo modificabile. Vedi [Bloccare un curriculum](#bloccare-un-curriculum).                                                  |
-| **Note**                               | Apre le tue note private per questo curriculum. Vedi [Usare note private](/guides/using-private-notes).                                                                    |
+| **Note**                               | Apre le tue note private per questo curriculum. Vedi [Usare note private](/it/guides/using-private-notes).                                                                    |
 | **Dettagli**                           | Mostra quando il curriculum è stato creato e modificato per ultimo, modello, lingua, lunghezza in pagine e se è condiviso.                                                 |
 | **Stampa**                             | Prepara il PDF e apre la finestra di stampa del browser.                                                                                                                   |
-| **Sposta nel cestino**                 | Sposta il curriculum nel Cestino e ti riporta a Documenti. Un messaggio offre **Annulla** e il curriculum resta nel Cestino per 30 giorni. Vedi [Usare il cestino](/guides/using-the-trash). |
+| **Sposta nel cestino**                 | Sposta il curriculum nel Cestino e ti riporta a Documenti. Un messaggio offre **Annulla** e il curriculum resta nel Cestino per 30 giorni. Vedi [Usare il cestino](/it/guides/using-the-trash). |
 
 ## Le quattro modalità
 
 Il selettore modalità al centro della barra cambia ciò che mostra il pannello. La pagina resta in vista in ogni modalità.
 
-- **Scrivi** è per il contenuto: nome e contatti, riepilogo e ogni sezione e voce. Vedi [Compilare i tuoi dati](/it/guides/filling-in-your-details) e [Gestire le sezioni](/guides/managing-sections).
+- **Scrivi** è per il contenuto: nome e contatti, riepilogo e ogni sezione e voce. Vedi [Compilare i tuoi dati](/it/guides/filling-in-your-details) e [Gestire le sezioni](/it/guides/managing-sections).
 - **Design** è per l'aspetto della pagina: modello, intestazioni voci, caratteri, colori, formato pagina e layout. Vedi [Scegliere un modello](/it/guides/choosing-a-template) e [Cambiare l'aspetto delle voci](/it/guides/changing-how-entries-look).
 - **Controlla** rivede il curriculum per problemi e può confrontarlo con un annuncio di lavoro. Vedi [Controllare il tuo curriculum](/it/guides/checking-your-resume).
-- **Condividi** pubblica il curriculum come pagina web e imposta indirizzo e privacy. L'area pagina anteprime la pagina web invece del PDF. Vedi [Condividere il tuo curriculum come pagina web](/guides/sharing-your-resume-publicly).
+- **Condividi** pubblica il curriculum come pagina web e imposta indirizzo e privacy. L'area pagina anteprime la pagina web invece del PDF. Vedi [Condividere il tuo curriculum come pagina web](/it/guides/sharing-your-resume-publicly).
 
 Quando non stai scrivendo in un campo, premi <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> o <kbd>4</kbd> per passare a Scrivi, Design, Controlla o Condividi. La modalità fa parte dell'indirizzo della pagina, quindi ricaricare la pagina o aprire un segnalibro ti mantiene nella stessa modalità.
 
 ### L'indirizzo dell'editor
 
-Ogni curriculum ha la propria pagina editor. Il suo indirizzo è l'indirizzo della tua istanza seguito da `/builder/` e l'ID del curriculum, per esempio `https://agent4jobs.vercel.app/builder/01a0efa5-6529-745e-950a-521ef5b8afc7`. Aprire quell'indirizzo carica il curriculum per la modifica; devi aver effettuato l'accesso al tuo account e puoi aprire solo curriculum che ti appartengono. L'ID è lo stesso che l'API usa per un curriculum. Vedi [Usare l'API](/guides/using-the-api).
+Ogni curriculum ha la propria pagina editor. Il suo indirizzo è l'indirizzo della tua istanza seguito da `/builder/` e l'ID del curriculum, per esempio `https://agent4jobs.vercel.app/builder/01a0efa5-6529-745e-950a-521ef5b8afc7`. Aprire quell'indirizzo carica il curriculum per la modifica; devi aver effettuato l'accesso al tuo account e puoi aprire solo curriculum che ti appartengono. L'ID è lo stesso che l'API usa per un curriculum. Vedi [Usare l'API](/it/guides/using-the-api).
 
 L'indirizzo può portare impostazioni extra, che l'editor legge quando la pagina si apre:
 
 | Impostazione       | Apre l'editor con                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | `?mode=design`     | Il pannello Design. Usa `write`, `design`, `check` o `share` per scegliere qualsiasi modalità.                    |
-| `?version=<id>`    | Una versione passata, di sola lettura. Vedi [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history). |
+| `?version=<id>`    | Una versione passata, di sola lettura. Vedi [Annullare modifiche e cronologia versioni](/it/guides/undoing-changes-and-version-history). |
 | `?assistant=new`   | L'assistente aperto su una nuova conversazione.                                                                    |
 | `?ask=<text>`      | Il compositore dell'assistente compilato, pronto da inviare.                                                       |
 | `?applicationId=`  | L'editor preparato per una candidatura.                                                                            |
 | `?imported=<file>` | Una nota che il curriculum proviene da un file importato.                                                          |
 
-Le lettere di presentazione funzionano allo stesso modo e si aprono a `/builder/letter/<cover-letter-id>`. Vedi [Scrivere una lettera di presentazione](/guides/writing-a-cover-letter).
+Le lettere di presentazione funzionano allo stesso modo e si aprono a `/builder/letter/<cover-letter-id>`. Vedi [Scrivere una lettera di presentazione](/it/guides/writing-a-cover-letter).
 
 ## La tela della pagina
 
@@ -128,7 +128,7 @@ Alcune cose da sapere:
 - **Lasciare l'editor attende il salvataggio.** Se il salvataggio richiede più di circa 10 secondi, resti nell'editor e vedi un messaggio che le modifiche sono ancora aperte.
 - Premere <kbd>⌘</kbd> <kbd>S</kbd> (<kbd>Ctrl</kbd> <kbd>S</kbd>) ricorda solo che le modifiche si salvano automaticamente.
 
-Ogni visita in cui fai modifiche lascia anche una versione di salvataggio automatico in Cronologia, così puoi tornare a come appariva il curriculum prima. Dentro una visita, premi <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) mentre non stai scrivendo in un campo per annullare l'ultima modifica, e <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Y</kbd>) per ripeterla. I pulsanti **Annulla** e **Ripeti** nella barra dell'editor funzionano anche mentre un campo è focalizzato. Vedi [Annullare modifiche e cronologia versioni](/guides/undoing-changes-and-version-history).
+Ogni visita in cui fai modifiche lascia anche una versione di salvataggio automatico in Cronologia, così puoi tornare a come appariva il curriculum prima. Dentro una visita, premi <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) mentre non stai scrivendo in un campo per annullare l'ultima modifica, e <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Y</kbd>) per ripeterla. I pulsanti **Annulla** e **Ripeti** nella barra dell'editor funzionano anche mentre un campo è focalizzato. Vedi [Annullare modifiche e cronologia versioni](/it/guides/undoing-changes-and-version-history).
 
 ### Modificare in più di un posto
 
@@ -166,12 +166,12 @@ Mentre un curriculum è bloccato:
 
 Per modificarlo di nuovo, seleziona **Sblocca** nell'avviso, o scegli **Sblocca modifica** dal menu del documento.
 
-Puoi anche bloccare e sbloccare curriculum dalla pagina Documenti. Vedi [Gestire i documenti](/guides/managing-documents).
+Puoi anche bloccare e sbloccare curriculum dalla pagina Documenti. Vedi [Gestire i documenti](/it/guides/managing-documents).
 
 ## Guide correlate
 
 - [Compilare i tuoi dati](/it/guides/filling-in-your-details): nome, contatti, foto e riepilogo.
 - [Formattare il testo](/it/guides/formatting-text): grassetto, elenchi, link e barra di formattazione.
 - [Modificare su telefono o tablet](/it/guides/editing-on-mobile): come cambia l'editor su schermi più piccoli.
-- [Scorciatoie da tastiera](/guides/keyboard-shortcuts): ogni scorciatoia in un elenco.
+- [Scorciatoie da tastiera](/it/guides/keyboard-shortcuts): ogni scorciatoia in un elenco.
 - [Scaricare il tuo curriculum](/it/guides/exporting-your-resume): PDF, Word, OpenDocument, Markdown e JSON.

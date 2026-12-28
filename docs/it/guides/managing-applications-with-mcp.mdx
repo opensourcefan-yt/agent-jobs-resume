@@ -7,9 +7,9 @@ Una volta collegato il tuo client AI al server MCP di Agent4Jobs Resume, puoi ge
 
 ## Prima di iniziare
 
-- Collega il client al server MCP con OAuth o una chiave API. Vedi [Usare il server MCP](/guides/using-the-mcp-server).
+- Collega il client al server MCP con OAuth o una chiave API. Vedi [Usare il server MCP](/it/guides/using-the-mcp-server).
 - Chiedi al client di elencare i suoi strumenti Agent4Jobs Resume. Dovresti vedere `list_applications`, `create_application`, `update_application` e gli altri strumenti per le candidature.
-- Per punteggi di corrispondenza, curriculum su misura, bozze di lettere e compilazione automatica da annuncio, configura e prova un provider AI predefinito in Agent4Jobs Resume. Vedi [Collegare un provider AI](/guides/using-ai). Questi strumenti inviano il tuo curriculum e la descrizione del lavoro a quel provider.
+- Per punteggi di corrispondenza, curriculum su misura, bozze di lettere e compilazione automatica da annuncio, configura e prova un provider AI predefinito in Agent4Jobs Resume. Vedi [Collegare un provider AI](/it/guides/using-ai). Questi strumenti inviano il tuo curriculum e la descrizione del lavoro a quel provider.
 
 ## Come sono organizzate le candidature
 
@@ -17,7 +17,7 @@ Ogni candidatura si trova in una fase: `saved`, `applied`, `screening`, `intervi
 
 Se hai aggiunto fasi tue, come **Compito a casa** o **Ghosted**, ciascuna ha un ID e conta come una di quelle sei. Il client legge le tue fasi con `api_applications_lanes_get` e passa l'ID di una fase come `laneId` a `list_applications`, `create_application`, `update_application` o `bulk_update_applications`. Spostare in una fase Chiusa con un esito preimpostato, come **Ghosted**, non richiede un motivo. Vedi [Personalizzare le fasi di candidatura](/it/guides/customizing-application-stages).
 
-Sono le stesse candidature che vedi nelle viste Elenco, Bacheca, Approfondimenti e Calendario dell'app. Vedi [Seguire le candidature](/guides/tracking-job-applications).
+Sono le stesse candidature che vedi nelle viste Elenco, Bacheca, Approfondimenti e Calendario dell'app. Vedi [Seguire le candidature](/it/guides/tracking-job-applications).
 
 ## Rivedi prima la tua pipeline
 
@@ -97,7 +97,7 @@ Sposta il colloquio Northwind Games al 9 ottobre alla stessa ora.
 Annulla il colloquio in sede con Blue Harbor Studio.
 ```
 
-I colloqui hanno un tipo (`screening`, `technical`, `behavioral`, `onsite` o `other`), un'ora di inizio, una durata (60 minuti se non la indichi) e luogo e note facoltativi. Appaiono nella cronologia della candidatura e nel calendario Candidature. Il client usa `add_application_interview`, `update_application_interview` e, per annullare, `delete_application_timeline_entry`. Vedi [Programmare i colloqui](/guides/scheduling-interviews).
+I colloqui hanno un tipo (`screening`, `technical`, `behavioral`, `onsite` o `other`), un'ora di inizio, una durata (60 minuti se non la indichi) e luogo e note facoltativi. Appaiono nella cronologia della candidatura e nel calendario Candidature. Il client usa `add_application_interview`, `update_application_interview` e, per annullare, `delete_application_timeline_entry`. Vedi [Programmare i colloqui](/it/guides/scheduling-interviews).
 
 ## Allega ciò che hai inviato
 
@@ -109,7 +109,7 @@ Allega questo PDF come curriculum che ho inviato a Northwind Games.
 Rimuovi il PDF della lettera di presentazione dalla candidatura Blue Harbor Studio.
 ```
 
-`attach_application_document` accetta un PDF di curriculum e un PDF di lettera di presentazione per candidatura, fino a 10 MiB ciascuno. Il `dataBase64` inline è limitato a 3 MiB di testo codificato (circa 2,25 MiB di byte del file). Per un PDF più grande, caricalo prima nel tuo account e fornisci invece il suo `storagePath` di tua proprietà. Fornisci esattamente uno tra `dataBase64` e `storagePath`; URL esterni e file di altri utenti non possono essere usati. Vedi [Limiti e riferimenti dei file](/guides/using-the-mcp-server#file-limits-and-references).
+`attach_application_document` accetta un PDF di curriculum e un PDF di lettera di presentazione per candidatura, fino a 10 MiB ciascuno. Il `dataBase64` inline è limitato a 3 MiB di testo codificato (circa 2,25 MiB di byte del file). Per un PDF più grande, caricalo prima nel tuo account e fornisci invece il suo `storagePath` di tua proprietà. Fornisci esattamente uno tra `dataBase64` e `storagePath`; URL esterni e file di altri utenti non possono essere usati. Vedi [Limiti e riferimenti dei file](/it/guides/using-the-mcp-server#file-limits-and-references).
 
 Allegare un nuovo file sostituisce quello vecchio. Scaricare un PDF allegato richiede l'autenticazione come proprietario con permesso di lettura; le altre richieste ricevono una risposta 404. Allegare un file non lo invia mai a un datore di lavoro.
 
@@ -170,7 +170,7 @@ La modalità lettera di presentazione usa il prompt di bozza lettera e le regole
 Prepara una bozza di lettera di presentazione per Northwind Games. Mostrami prima il testo restituito. Mantieni vuoto il corpo della lettera collegata finché non lo approvo, poi salva quella versione con le sue fonti di richiesta.
 ```
 
-Leggi qualsiasi cosa scriva l'AI prima di usarla. Puoi anche personalizzare curriculum e scrivere lettere dall'app; vedi [Personalizzare un curriculum per un lavoro](/guides/tailoring-a-resume-for-a-job).
+Leggi qualsiasi cosa scriva l'AI prima di usarla. Puoi anche personalizzare curriculum e scrivere lettere dall'app; vedi [Personalizzare un curriculum per un lavoro](/it/guides/tailoring-a-resume-for-a-job).
 
 ## Fai pulizia
 
@@ -205,8 +205,8 @@ Usa Agent4Jobs Resume MCP per le candidature. Chiama list_applications prima di 
 
 ## Guide correlate
 
-- [Usare il server MCP](/guides/using-the-mcp-server): collegare un client e l'elenco completo degli strumenti.
-- [Seguire le candidature](/guides/tracking-job-applications): le viste Candidature nell'app.
+- [Usare il server MCP](/it/guides/using-the-mcp-server): collegare un client e l'elenco completo degli strumenti.
+- [Seguire le candidature](/it/guides/tracking-job-applications): le viste Candidature nell'app.
 - [Gestire una candidatura](/it/guides/managing-an-application): la scheda dettagli della candidatura.
 
 Il vecchio `matchScore` numerico resta una valutazione di compatibilità 0–100, distinta dalla revisione qualitativa Idoneità nell'app; non viene inventata nessuna conversione numerica di Idoneità. Invia il testo visibile del curriculum invece di note private o impostazioni di design. I risultati includono dettagli aggiuntivi sulla fonte della richiesta, salvati con la candidatura e conservati dopo l'eliminazione della connessione. Una candidatura o un curriculum cambiati invalidano un punteggio in corso prima che venga salvato.

@@ -26,7 +26,7 @@ L'assistente lavora attraverso un piccolo insieme fisso di strumenti. Non li chi
 
 ## Come vengono collocate le modifiche
 
-I suggerimenti solo testo raggiungono paragrafi o punti tramite gli ID restituiti dallo strumento di lettura. Campi, voci e sezioni del curriculum usano i propri bersagli visibili. Un insieme con cambiamenti strutturali viene revisionato e accettato insieme come un passaggio annullabile; le modifiche solo testo possono essere accettate singolarmente. Vedi [Usare l'assistente](/guides/using-the-assistant#review-proposed-edits).
+I suggerimenti solo testo raggiungono paragrafi o punti tramite gli ID restituiti dallo strumento di lettura. Campi, voci e sezioni del curriculum usano i propri bersagli visibili. Un insieme con cambiamenti strutturali viene revisionato e accettato insieme come un passaggio annullabile; le modifiche solo testo possono essere accettate singolarmente. Vedi [Usare l'assistente](/it/guides/using-the-assistant#review-proposed-edits).
 
 Riepilogo, sezioni e voci nascosti sono esclusi dalla vista documento dell'assistente e non possono essere raggiunti dalle sue proposte. Le istantanee complete delle candidature restano nel tuo archivio documenti/conversazioni per revisione, controlli di obsolescenza e Annulla; non vengono inviate al provider AI. Il modello riceve la vista di lettura visibile e una conferma di preparazione/stato. Testo precedente utente/assistente e fatti già condivisi restano contesto della conversazione.
 
@@ -48,7 +48,7 @@ Oltre a ciò che restituiscono gli strumenti, ogni messaggio può includere:
 
 La ricerca tramite `search_web` viene da SearXNG del server quando l'operatore lo ha configurato, altrimenti da una connessione **Accesso web** selezionata, indipendentemente dal provider AI usato. Viene offerto un solo meccanismo di ricerca per risposta. Leggere un link fornito usa `read_page`; la lettura integrata non richiede account web commerciale.
 
-Dopo approvazione esplicita di condivisione, `search_web` può riprovare un fallimento di autenticazione o quota tramite la ricerca nativa della connessione diretta OpenAI, Anthropic o Google Gemini selezionata. Vengono usati stessa query approvata e stesso Paese, senza contesto documento o Conoscenze aggiuntivo. Solo fonti URL recuperate diventano risultati; link in prosa generata no. I modelli possono rifiutare la ricerca nativa ed endpoint personalizzati o gateway compatibili sono esclusi. Le richieste di ripiego AI sono incluse in [Uso AI](/guides/using-ai#see-your-ai-usage). Altri fallimenti e annullamento non lo attivano.
+Dopo approvazione esplicita di condivisione, `search_web` può riprovare un fallimento di autenticazione o quota tramite la ricerca nativa della connessione diretta OpenAI, Anthropic o Google Gemini selezionata. Vengono usati stessa query approvata e stesso Paese, senza contesto documento o Conoscenze aggiuntivo. Solo fonti URL recuperate diventano risultati; link in prosa generata no. I modelli possono rifiutare la ricerca nativa ed endpoint personalizzati o gateway compatibili sono esclusi. Le richieste di ripiego AI sono incluse in [Uso AI](/it/guides/using-ai#see-your-ai-usage). Altri fallimenti e annullamento non lo attivano.
 
 Senza connessione web, l'assistente può scegliere `read_page` per recuperare un URL pubblico fornito con il lettore integrato. Se la pagina non può essere letta, incolla il testo rilevante. Il modello AI non recupera contenuto pagina da un URL da solo.
 
@@ -73,4 +73,4 @@ Fermare una risposta annulla anche ricerca e lettura in sospeso oltre alla richi
 
 ## Verifica di rilascio
 
-Usa il [controllo connessione live](/self-hosting/job-search-and-ai#opt-in-live-connection-check) su un'installazione di prova dedicata per verificare ricerca e lettura con ogni servizio web configurato. Controlli SDK simulati coprono serializzazione endpoint assistente e strumenti funzione; non provano account live o accesso modello di un manutentore.
+Usa il [controllo connessione live](/it/self-hosting/job-search-and-ai#opt-in-live-connection-check) su un'installazione di prova dedicata per verificare ricerca e lettura con ogni servizio web configurato. Controlli SDK simulati coprono serializzazione endpoint assistente e strumenti funzione; non provano account live o accesso modello di un manutentore.

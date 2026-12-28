@@ -82,7 +82,7 @@ Entrambi sono disattivati se non impostati. Il link breve di ogni account, `/<us
 | `OLACV_API_KEY`                 | non impostata | Un token API OlaCV. Con `FLAG_OLACV_SUGGESTION`, **Condividi** controlla quali nomi `.cv` sono liberi prima di suggerirne uno. Il server chiama `https://ola.cv/api/v1/domains/check` solo con i nomi candidati dell'account; il token non raggiunge mai il browser.                                                                                          |
 
 Per DNS, HTTPS, instradamento degli alias e l'endpoint del provider di domini personalizzati, vedi
-[Domini di condivisione](/self-hosting/sharing-domains). Impostare le variabili di dominio non crea rotte proxy né certificati.
+[Domini di condivisione](/it/self-hosting/sharing-domains). Impostare le variabili di dominio non crea rotte proxy né certificati.
 
 ## Mirror dei font
 
@@ -121,7 +121,7 @@ Vedi [Self-hosting dei font del curriculum](/it/self-hosting/fonts) per la dispo
 
 ### Accesso social
 
-Ogni provider appare nella pagina di accesso una volta impostate entrambe le sue variabili. Vedi [Single sign-on](/self-hosting/sso)
+Ogni provider appare nella pagina di accesso una volta impostate entrambe le sue variabili. Vedi [Single sign-on](/it/self-hosting/sso)
 per gli URL di callback e la configurazione dei provider.
 
 | Variabili                                      | Provider |
@@ -234,7 +234,7 @@ Cambiare backend non sposta i file già archiviati. Copiali tu stesso prima di c
 
 ## AI e Redis
 
-Per le istruzioni di configurazione e le guide ufficiali dei provider, vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+Per le istruzioni di configurazione e le guide ufficiali dei provider, vedi [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai).
 
 Per consentire alle persone di portare le proprie chiavi, imposta `ENCRYPTION_SECRET`. Potranno poi aggiungere provider in
 **Impostazioni → AI**; vedi [Collegare un provider AI](/it/guides/using-ai).
@@ -287,7 +287,7 @@ I provider AI salvati e le conversazioni dell'Assistente sono mantenuti in Postg
 | ------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CRON_SECRET` | non impostata | Autentica `GET` e `POST /api/career/run` con `Authorization: Bearer <secret>`. Almeno 16 caratteri; generalo con `openssl rand -hex 32`. Obbligatoria per Vercel Cron o uno scheduler HTTP esterno. Node.js/Docker e Cloudflare pianificano internamente senza questo token. |
 
-Senza `CRON_SECRET`, il runner HTTP restituisce `404`; un token bearer non valido restituisce `401`. Su Vercel, imposta il segreto nell'ambiente Production e ridistribuisci così che Vercel Cron possa fornirlo. Gli utenti devono comunque aderire a ogni pianificazione. Vedi [Pianificazione Carriera](/contributing/career-platform#operate-scheduled-work) per tempi di distribuzione e verifica, e [Self-hosting su Vercel](/self-hosting/vercel#scheduled-career-work) per la sua configurazione.
+Senza `CRON_SECRET`, il runner HTTP restituisce `404`; un token bearer non valido restituisce `401`. Su Vercel, imposta il segreto nell'ambiente Production e ridistribuisci così che Vercel Cron possa fornirlo. Gli utenti devono comunque aderire a ogni pianificazione. Vedi [Pianificazione Carriera](/it/contributing/career-platform#operate-scheduled-work) per tempi di distribuzione e verifica, e [Self-hosting su Vercel](/it/self-hosting/vercel#scheduled-career-work) per la sua configurazione.
 
 ## Accesso web
 
@@ -318,7 +318,7 @@ Ogni Paese di ricerca di un utente è una richiesta SearXNG, usando la sua lingu
 indipendentemente dalla lingua dell'interfaccia. La lettura usa ancora la connessione web, poi il lettore
 integrato, quindi i siti che bloccano le semplici richieste richiedono ancora Firecrawl, Tavily o Exa. Con essa impostata, **Prova la connessione** prova
 la ricerca contro SearXNG e la lettura contro la connessione. Vedi
-[Cercare direttamente da Agent4Jobs Resume](/self-hosting/job-search-and-ai#search-directly-from-reactive-resume).
+[Cercare direttamente da Agent4Jobs Resume](/it/self-hosting/job-search-and-ai#search-directly-from-reactive-resume).
 
 Le connessioni abilitano la ricerca per parola chiave in Candidature e gli strumenti web dell'assistente. L'importazione da URL usa il lettore selezionato, poi
 ricade sul lettore integrato in caso di errori recuperabili. Salvare testo incollato e la preparazione manuale funzionano senza
@@ -328,7 +328,7 @@ finché l'utente non la revisiona e la salva.
 **Prova la connessione** controlla ricerca e lettura migliorata in modo indipendente, senza fallback del lettore. Renderizzare le impostazioni
 non chiama servizi esterni. Gli errori di quota e autenticazione lasciano disponibili i flussi di lavoro manuali.
 
-Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai) per la configurazione della connessione, la distribuzione di Firecrawl, la ricerca SearXNG facoltativa
+Vedi [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai) per la configurazione della connessione, la distribuzione di Firecrawl, la ricerca SearXNG facoltativa
 e le indicazioni sul backup. Gli URL delle pagine pubbliche restano protetti contro destinazioni private, reindirizzamenti
 e DNS rebinding. Anche un lettore remoto deve applicare internamente queste protezioni. Le query di ricerca e gli URL selezionati
 vanno al servizio scelto; i dati del curriculum e le chiavi AI no.
@@ -369,7 +369,7 @@ impostato da te prevale sempre.
 | `DEPLOYMENT_NAMESPACE`   | `production`, oppure `VERCEL_BRANCH_URL` nelle anteprime                                          |
 
 Le build Vercel leggono anche `ALLOW_PREVIEW_MIGRATIONS`: le build di anteprima si rifiutano di eseguire le migrazioni a meno che non sia `true`, così un'anteprima
-non può modificare per errore il tuo database di produzione. Vedi [Self-hosting su Vercel](/self-hosting/vercel).
+non può modificare per errore il tuo database di produzione. Vedi [Self-hosting su Vercel](/it/self-hosting/vercel).
 
 ## Solo sviluppo e strumenti
 
@@ -381,13 +381,13 @@ Queste compaiono in `.env.example` ma non sono usate da un server in esecuzione:
 | `CROWDIN_PROJECT_ID`, `CROWDIN_API_TOKEN`                                                     | Strumenti di sincronizzazione delle traduzioni.                                                                                       |
 | `COVER_LETTER_TEST_DATABASE_URL`, `OAUTH_TEST_DATABASE_URL`, `INTEGRATIONS_TEST_DATABASE_URL` | Suite di test che richiedono un database usa e getta. I test delle credenziali di integrazione creano e rimuovono uno schema isolato. |
 
-Vedi [Configurazione di sviluppo](/contributing/development) per lavorare sul codice.
+Vedi [Configurazione di sviluppo](/it/contributing/development) per lavorare sul codice.
 
 ## Pagine correlate
 
 - [Self-hosting con Docker](/it/self-hosting/docker): una configurazione completa con PostgreSQL.
 - [Esempi di distribuzione](/it/self-hosting/examples): reverse proxy, archiviazione S3, Redis e AI locale.
-- [Single sign-on](/self-hosting/sso): configurazione dei provider per le variabili di accesso.
+- [Single sign-on](/it/self-hosting/sso): configurazione dei provider per le variabili di accesso.
 
 ## Cloudflare Workers
 

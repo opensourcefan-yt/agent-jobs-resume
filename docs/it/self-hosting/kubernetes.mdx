@@ -4,7 +4,7 @@ description: "Distribuisci Agent4Jobs Resume su Kubernetes con manifest semplici
 ---
 
 Questa guida distribuisce Agent4Jobs Resume in un cluster Kubernetes con manifest semplici. Il risultato corrisponde alla
-[configurazione Docker](/self-hosting/docker): un Deployment dell'app che serve tutto sulla porta `3000`, un database PostgreSQL separato
+[configurazione Docker](/it/self-hosting/docker): un Deployment dell'app che serve tutto sulla porta `3000`, un database PostgreSQL separato
 e archiviazione persistente per i caricamenti. Adatta la classe di archiviazione e le impostazioni Ingress al tuo cluster.
 
 ## Prima di iniziare
@@ -53,7 +53,7 @@ stringData:
 ```
 
 Genera i segreti e la password del database con `openssl rand -hex 32` e incollali. Consulta
-[Variabili d'ambiente](/self-hosting/environment-variables) per tutto il resto che puoi aggiungere, come SMTP, S3 e
+[Variabili d'ambiente](/it/self-hosting/environment-variables) per tutto il resto che puoi aggiungere, come SMTP, S3 e
 accesso singolo.
 
 <Tip>
@@ -263,7 +263,7 @@ spec:
 
 Sostituisci `resume.example.com`, `ingressClassName` e `cluster-issuer` con i tuoi valori e punta il DNS al
 controller Ingress. Le annotazioni consentono all'Ingress di accettare allegati Assistente fino a 25 MB e risposte in streaming
-che richiedono fino a 4 minuti; [Cosa serve a ogni reverse proxy](/self-hosting/examples#what-every-reverse-proxy-needs)
+che richiedono fino a 4 minuti; [Cosa serve a ogni reverse proxy](/it/self-hosting/examples#what-every-reverse-proxy-needs)
 spiega perché. Quella sezione tratta anche gli header IP client: assicurati che il controller non trasmetta
 header `CF-Connecting-IP`, `CF-Connecting-IPv6` o `True-Client-IP` inviati dai client, altrimenti possono aggirare i limiti
 di velocità per IP.
@@ -323,7 +323,7 @@ imposta `STORAGE_HEALTHCHECK_TIMEOUT_MS` (millisecondi) nel Secret dell'app. Imp
 sopra quella durata (per esempio, `STORAGE_HEALTHCHECK_TIMEOUT_MS=10000` e `timeoutSeconds: 11`). I controlli database e
 Redis mantengono le scadenze di 1,5 secondi.
 
-Consulta [Controlla l'endpoint di salute](/self-hosting/docker#check-the-health-endpoint) per il formato di risposta. Per chiamarlo
+Consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#check-the-health-endpoint) per il formato di risposta. Per chiamarlo
 tu stesso:
 
 ```bash
@@ -336,7 +336,7 @@ curl http://localhost:3000/api/health
 L'esempio esegue una replica perché i caricamenti vivono su un volume `ReadWriteOnce`. Per eseguirne di più:
 
 1. Passa i caricamenti ad archiviazione compatibile con S3: aggiungi le variabili `S3_*` al Secret, poi rimuovi PVC, volume e
-   montaggio `/app/data`. Consulta [Memorizza i caricamenti in archiviazione compatibile con S3](/self-hosting/examples#store-uploads-in-s3-compatible-storage).
+   montaggio `/app/data`. Consulta [Memorizza i caricamenti in archiviazione compatibile con S3](/it/self-hosting/examples#store-uploads-in-s3-compatible-storage).
 2. Aggiungi Redis e imposta `REDIS_URL` nel Secret, in modo che limiti di velocità, interruzione risposte Assistente e aggiornamenti in diretta funzionino
    tra i Pod.
 3. Cambia `strategy` in `RollingUpdate` e aumenta `replicas`.
@@ -357,7 +357,7 @@ I Pod che si avviano insieme sono sicuri: si alternano sulle migrazioni e solo u
 
 Per distribuzioni completamente riproducibili, fissa un tag esatto come `v6.0.0` (o un digest immagine), cambialo in
 `reactive-resume.yaml` ed esegui `kubectl apply -f reactive-resume.yaml`. Vieni da v5? Leggi prima
-[Migrazione da v5](/self-hosting/upgrading-to-v6).
+[Migrazione da v5](/it/self-hosting/upgrading-to-v6).
 
 Fai backup programmati di PostgreSQL e dei caricamenti (PVC o bucket S3) e conserva una copia del Secret. Aggiorna
 PostgreSQL separatamente dall'app, seguendo il processo di aggiornamento del tuo operatore o provider.
@@ -402,6 +402,6 @@ Un chart Helm mantenuto dalla community è disponibile da HelmForge:
 
 ## Pagine correlate
 
-- [Variabili d'ambiente](/self-hosting/environment-variables): ogni impostazione che puoi mettere nel Secret.
-- [Self-hosting con Docker](/self-hosting/docker): la stessa configurazione con Docker Compose, più backup.
-- [Esempi di distribuzione](/self-hosting/examples): archiviazione S3, Redis, IA locale e istanze private.
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione che puoi mettere nel Secret.
+- [Self-hosting con Docker](/it/self-hosting/docker): la stessa configurazione con Docker Compose, più backup.
+- [Esempi di distribuzione](/it/self-hosting/examples): archiviazione S3, Redis, IA locale e istanze private.

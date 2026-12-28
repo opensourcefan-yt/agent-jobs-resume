@@ -14,7 +14,7 @@ I piani con il modello partono da 6,49 $/mese.
 <Note>
   Hostinger sponsorizza Agent4Jobs Resume e i link Hostinger in questa pagina sono link partner. Hostinger crea e
   mantiene il modello. Se preferisci configurare tutto da solo, segui [Self-hosting con
-  Docker](/self-hosting/docker); esegue la stessa app.
+  Docker](/it/self-hosting/docker); esegue la stessa app.
 </Note>
 
 ## Cosa configura il modello
@@ -30,7 +30,7 @@ Il modello distribuisce un progetto Docker Compose con cinque container:
 | Browserless (Chrome) | Un browser headless. Agent4Jobs Resume v6 genera i PDF da solo e non usa questo container. |
 
 Il database e l'archiviazione vengono eseguiti sul tuo VPS accanto all'app, non come servizi gestiti separati. Redis non è incluso; un
-singolo container dell'app non ne ha bisogno. Consulta [Come si incastrano i pezzi](/self-hosting/docker#how-the-pieces-fit) per sapere cosa fa ogni
+singolo container dell'app non ne ha bisogno. Consulta [Come si incastrano i pezzi](/it/self-hosting/docker#how-the-pieces-fit) per sapere cosa fa ogni
 servizio.
 
 I segreti e le altre impostazioni obbligatorie vengono generati per te quando il progetto viene creato. L'app viene servita a un
@@ -53,7 +53,7 @@ sul VPS.
     Apri il progetto nel Docker Manager di Hostinger e seleziona il suo indirizzo (`https://<project>.srvXXXX.hstgr.cloud`).
   </Step>
   <Step title="Crea il tuo account">
-    Registrati con il tuo indirizzo email; consulta [Creare un account](/guides/creating-an-account). Accedi subito.
+    Registrati con il tuo indirizzo email; consulta [Creare un account](/it/guides/creating-an-account). Accedi subito.
     Finché non aggiungi le impostazioni SMTP, le email di verifica non vengono inviate e l'indirizzo resta non verificato; il link non viene
     mai registrato nei log.
   </Step>
@@ -67,13 +67,13 @@ ed eseguendo `docker compose up -d` nella sua cartella. L'app si riavvia con i n
 
 - **Mantienila privata.** Dopo aver creato il tuo account, imposta `FLAG_DISABLE_SIGNUPS="true"`. Nessun altro potrà registrarsi;
   gli account esistenti continueranno a funzionare.
-- **Invia email reali.** Aggiungi le impostazioni `SMTP_*` dal [riferimento](/self-hosting/environment-variables#email) in modo che
+- **Invia email reali.** Aggiungi le impostazioni `SMTP_*` dal [riferimento](/it/self-hosting/environment-variables#email) in modo che
   le email di verifica e di reimpostazione della password arrivino nella tua casella di posta.
 - **Usa il tuo dominio.** Punta un record DNS per il dominio al tuo VPS, aggiungi il dominio alle impostazioni proxy del progetto
   e imposta `APP_URL` sul nuovo indirizzo `https://`.
-- **Accedi con Google, GitHub o SSO.** Aggiungi le impostazioni del provider da [Accesso singolo (SSO)](/self-hosting/sso).
+- **Accedi con Google, GitHub o SSO.** Aggiungi le impostazioni del provider da [Accesso singolo (SSO)](/it/self-hosting/sso).
 - **Attiva ricerca di lavoro e IA.** Collega servizi Firecrawl e IA condivisi, oppure consenti agli utenti di salvare le proprie chiavi IA. Consulta
-  [Ricerca di lavoro e IA](/self-hosting/job-search-and-ai).
+  [Ricerca di lavoro e IA](/it/self-hosting/job-search-and-ai).
 
 <Warning>
   `APP_URL` deve corrispondere esattamente all'indirizzo nella barra degli indirizzi del browser, incluso `https://`. In caso contrario, i
@@ -102,27 +102,27 @@ progetto dopo la distribuzione, quindi scaricare una nuova versione spetta a te:
   </Step>
 </Steps>
 
-Aggiorni da v5? Leggi prima [Migrazione da v5](/self-hosting/upgrading-to-v6).
+Aggiorni da v5? Leggi prima [Migrazione da v5](/it/self-hosting/upgrading-to-v6).
 
 ## Fai un backup dei tuoi dati
 
 I piani VPS Hostinger includono backup settimanali dell'intero server. Per backup che puoi ripristinare da soli, o su
 un altro host, esporta il database e copia i caricamenti come descritto in [Fai un backup dei tuoi
-dati](/self-hosting/docker#back-up-your-data). Conserva anche una copia dei segreti generati: senza lo stesso
+dati](/it/self-hosting/docker#back-up-your-data). Conserva anche una copia dei segreti generati: senza lo stesso
 `AUTH_SECRET`, un'istanza ripristinata disconnette tutti.
 
 ## Risoluzione dei problemi
 
 Controlla il log del container dell'app in Docker Manager, oppure esegui `docker compose logs` nella cartella del progetto. La maggior parte dei problemi,
 come loop di accesso o email mancanti, è trattata nella [risoluzione dei problemi della guida
-Docker](/self-hosting/docker#troubleshooting). `GET /api/health` sul tuo indirizzo segnala se l'app può
-raggiungere il database e l'archiviazione; consulta [Controlla l'endpoint di salute](/self-hosting/docker#check-the-health-endpoint).
+Docker](/it/self-hosting/docker#troubleshooting). `GET /api/health` sul tuo indirizzo segnala se l'app può
+raggiungere il database e l'archiviazione; consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#check-the-health-endpoint).
 
 Per problemi con il VPS stesso o con il modello, contatta l'assistenza Hostinger.
 
 ## Pagine correlate
 
-- [Self-hosting con Docker](/self-hosting/docker): la stessa configurazione, fatta a mano.
-- [Variabili d'ambiente](/self-hosting/environment-variables): ogni impostazione, con valori predefiniti.
-- [Accesso singolo (SSO)](/self-hosting/sso): accesso Google, GitHub e OpenID Connect.
-- [Ricerca di lavoro e IA](/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider IA condivisi o personali.
+- [Self-hosting con Docker](/it/self-hosting/docker): la stessa configurazione, fatta a mano.
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione, con valori predefiniti.
+- [Accesso singolo (SSO)](/it/self-hosting/sso): accesso Google, GitHub e OpenID Connect.
+- [Ricerca di lavoro e IA](/it/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider IA condivisi o personali.

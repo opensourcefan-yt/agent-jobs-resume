@@ -201,7 +201,7 @@ Aggiungi `ACME_EMAIL="you@example.com"` a `.env` per gli avvisi di Let's Encrypt
 di integrità fallisce, quindi instrada verso l'app solo una volta che `/api/health` risponde `200`.
 
 Questo esempio serve un unico nome host dell'applicazione. Per aggiungere un alias breve o permettere agli utenti di
-collegare i propri domini, segui [Domini condivisi](/self-hosting/sharing-domains); i domini personalizzati richiedono
+collegare i propri domini, segui [Domini condivisi](/it/self-hosting/sharing-domains); i domini personalizzati richiedono
 anche la verifica DNS e il provider HTTP.
 
 ## nginx
@@ -341,7 +341,7 @@ loro percorsi, se converti un'istanza esistente.
 ## Aggiungere Redis e attivare l'AI
 
 I provider AI personali richiedono `ENCRYPTION_SECRET`; la
-[configurazione AI condivisa](/self-hosting/job-search-and-ai) no. Redis è facoltativo su un singolo server, ma con esso
+[configurazione AI condivisa](/it/self-hosting/job-search-and-ai) no. Redis è facoltativo su un singolo server, ma con esso
 una risposta dell'assistente continua ad arrivare in streaming dopo il ricaricamento della pagina. Aggiungi un servizio
 Redis al tuo file compose:
 
@@ -449,7 +449,7 @@ Le nuove registrazioni vengono poi rifiutate, sia via email sia con accesso soci
 accedono come al solito.
 
 Per consentire l'accesso solo tramite il provider di identità della tua azienda, configura un provider OAuth personalizzato
-(vedi [Accesso singolo (SSO)](/self-hosting/sso)), poi aggiungi `FLAG_DISABLE_EMAIL_AUTH="true"`. Questo rimuove l'accesso
+(vedi [Accesso singolo (SSO)](/it/self-hosting/sso)), poi aggiungi `FLAG_DISABLE_EMAIL_AUTH="true"`. Questo rimuove l'accesso
 con email e password, insieme ai ripristini della password.
 
 ## Mostrare un curriculum all'indirizzo radice
@@ -531,6 +531,6 @@ qualcuno la userebbe, la configurazione completa e le variabili d'ambiente di cu
 ## Pagine correlate
 
 - [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione, con i valori predefiniti.
-- [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai): collega Firecrawl, SearXNG facoltativo e un provider AI.
-- [Self-hosting con Kubernetes](/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
-- [Accesso singolo (SSO)](/self-hosting/sso): Google, GitHub, LinkedIn e provider OAuth personalizzati.
+- [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai): collega Firecrawl, SearXNG facoltativo e un provider AI.
+- [Self-hosting con Kubernetes](/it/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
+- [Accesso singolo (SSO)](/it/self-hosting/sso): Google, GitHub, LinkedIn e provider OAuth personalizzati.

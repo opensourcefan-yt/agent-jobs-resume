@@ -14,7 +14,7 @@ Usa questa guida quando gestisci un server Agent4Jobs Resume e vuoi un indirizzo
 | Dominio verificato di un utente, per esempio `https://jane.example.net` | Sito personale del curriculum di un account | Il curriculum principale di quell'account su `/` |
 | `ROOT_RESUME_ID` | Trasforma la home della tua istanza in un curriculum | Il curriculum pubblico scelto su `/`, mentre l'applicazione mantiene le sue rotte abituali |
 
-Un alias non sposta account né crea un altro database. Un dominio personalizzato non ospita l'editor. Scegli `ROOT_RESUME_ID` per un'istanza personale che ha bisogno solo della propria home; vedi [Mostra un curriculum all'indirizzo radice](/self-hosting/examples#show-one-resume-at-your-root-address).
+Un alias non sposta account né crea un altro database. Un dominio personalizzato non ospita l'editor. Scegli `ROOT_RESUME_ID` per un'istanza personale che ha bisogno solo della propria home; vedi [Mostra un curriculum all'indirizzo radice](/it/self-hosting/examples#show-one-resume-at-your-root-address).
 
 ## Aggiungi un dominio alias
 
@@ -37,7 +37,7 @@ La modalità **Condividi** copia l'alias quando è configurato. Pagine pubbliche
 
 - Controlla un nome host DNS pubblico come `domains.example.com`, che punti al tuo server. È il target CNAME che vedranno gli utenti; non è di per sé il dominio personalizzato di un utente.
 - Abbi un reverse proxy capace di instradare nomi host verificati ed emettere un certificato per ciascuno. L'app fornisce la configurazione del router per il provider HTTP di Traefik; le sole variabili d'ambiente non configurano DNS o TLS.
-- Parti da una distribuzione HTTPS funzionante, come l'[esempio Traefik](/self-hosting/examples#traefik), con servizio backend con nome, punto di ingresso HTTPS e risolutore di certificati.
+- Parti da una distribuzione HTTPS funzionante, come l'[esempio Traefik](/it/self-hosting/examples#traefik), con servizio backend con nome, punto di ingresso HTTPS e risolutore di certificati.
 
 ### Imposta l'ambiente dell'app
 
@@ -59,7 +59,7 @@ X-Provider-Secret: <the-same-provider-secret>
 
 L'esempio si riferisce al servizio `reactive-resume` del provider Docker. Sostituisci servizio, punto di ingresso e risolutore con i tuoi nomi reali. Usa un URL dell'app raggiungibile dal proxy e imposta l'intestazione nella configurazione del provider. L'endpoint restituisce solo router; servizio backend, punto di ingresso, risolutore di certificati e reindirizzamento HTTP-HTTPS devono già esistere nella configurazione del proxy.
 
-Una richiesta autenticata restituisce JSON con `http.routers`. Prima che un utente verifichi un dominio, è attesa una mappa di router vuota. Credenziali del provider mancanti o errate restituiscono `404`. Nomi di distribuzione non validi restituiscono `400`. Consenti al proxy di raggiungere l'endpoint mantenendo private le sue credenziali. Continua a seguire la [configurazione del proxy fidato](/self-hosting/environment-variables) della tua distribuzione per la gestione dell'IP client.
+Una richiesta autenticata restituisce JSON con `http.routers`. Prima che un utente verifichi un dominio, è attesa una mappa di router vuota. Credenziali del provider mancanti o errate restituiscono `404`. Nomi di distribuzione non validi restituiscono `400`. Consenti al proxy di raggiungere l'endpoint mantenendo private le sue credenziali. Continua a seguire la [configurazione del proxy fidato](/it/self-hosting/environment-variables) della tua distribuzione per la gestione dell'IP client.
 
 ### Verifica un dominio dall'inizio alla fine
 
@@ -92,7 +92,7 @@ v6.0.7 aggiunge una tabella `custom_domain` e le colonne del curriculum `show_in
 
 I curriculum esistenti mantengono stato pubblico/privato e impostazioni di download. Indicizzazione nei motori di ricerca e nascondimento dei contatti sono disattivati per impostazione predefinita e nessun curriculum diventa principale automaticamente. Gli indirizzi pubblici esistenti restano validi, inclusi quelli più vecchi più lunghi di 64 caratteri. Gli indirizzi nuovi o modificati usano lettere minuscole e numeri separati da trattini singoli, fino a 64 caratteri. Un indirizzo rinominato reindirizza per 30 giorni.
 
-Non servono nuove variabili di dominio se continui a usare l'indirizzo principale. I link pubblici esistenti ora mostrano pagine HTML responsive del curriculum; il PDF pubblico resta un download separato. Rivedi le regole del proxy così che sia i percorsi dei curriculum sia le loro richieste `/api/resumes/…` raggiungano l'app. Se mantieni un client API, vedi [comportamento API di condivisione](/guides/using-the-api#public-sharing-settings).
+Non servono nuove variabili di dominio se continui a usare l'indirizzo principale. I link pubblici esistenti ora mostrano pagine HTML responsive del curriculum; il PDF pubblico resta un download separato. Rivedi le regole del proxy così che sia i percorsi dei curriculum sia le loro richieste `/api/resumes/…` raggiungano l'app. Se mantieni un client API, vedi [comportamento API di condivisione](/it/guides/using-the-api#public-sharing-settings).
 
 ## Risoluzione dei problemi
 
@@ -107,7 +107,7 @@ Non servono nuove variabili di dominio se continui a usare l'indirizzo principal
 
 ## Pagine correlate
 
-- [Condividere il curriculum come pagina web](/guides/sharing-your-resume-publicly): controlli di pubblicazione e privacy dell'utente.
-- [Variabili d'ambiente](/self-hosting/environment-variables): impostazioni di dominio e proxy.
-- [Esempi di distribuzione](/self-hosting/examples): basi HTTPS funzionanti.
-- [Self-hosting con Docker](/self-hosting/docker): aggiornamenti e backup.
+- [Condividere il curriculum come pagina web](/it/guides/sharing-your-resume-publicly): controlli di pubblicazione e privacy dell'utente.
+- [Variabili d'ambiente](/it/self-hosting/environment-variables): impostazioni di dominio e proxy.
+- [Esempi di distribuzione](/it/self-hosting/examples): basi HTTPS funzionanti.
+- [Self-hosting con Docker](/it/self-hosting/docker): aggiornamenti e backup.

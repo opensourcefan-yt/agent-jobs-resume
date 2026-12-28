@@ -29,7 +29,7 @@ servizio di stampa separato.
 | Archiviazione dei caricamenti | Sì          | Una cartella montata su `/app/data`, oppure un bucket compatibile con S3.                                                            |
 | Server SMTP                  | No           | Invia le email di verifica e di reimpostazione della password. Senza, nessuna email viene inviata, quindi nessuna delle due può essere completata. |
 | Redis                        | No           | Condivide lo stato tra più processi dell'app e permette alle risposte dell'Assistente di sopravvivere al ricaricamento della pagina. |
-| Firecrawl e un provider AI   | No           | Abilitano la ricerca di lavoro per parole chiave, la lettura degli URL degli annunci e l'estrazione dei dettagli della candidatura. Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai). |
+| Firecrawl e un provider AI   | No           | Abilitano la ricerca di lavoro per parole chiave, la lettura degli URL degli annunci e l'estrazione dei dettagli della candidatura. Vedi [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai). |
 
 L'immagine è pubblicata su due registri con gli stessi tag:
 
@@ -174,7 +174,7 @@ La tua istanza è in esecuzione. Ora potresti voler:
 - **Ospitare in proprio i caratteri del curriculum.** Imposta `FONT_MIRROR_URL` dopo aver preparato un mirror statico dei caratteri. Vedi [Mirror dei caratteri](/it/self-hosting/fonts) per configurazione Docker, copertura client e verifica.
 - **Inviare email vere.** Aggiungi le impostazioni `SMTP_*` dal [riferimento](/it/self-hosting/environment-variables#email).
 - **Attivare ricerca di lavoro e AI.** Collega servizi Firecrawl e AI condivisi, oppure abilita le chiavi personali con
-  `ENCRYPTION_SECRET`. Vedi [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+  `ENCRYPTION_SECRET`. Vedi [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai).
 - **Servirla tramite HTTPS.** Metti un reverse proxy davanti e imposta `APP_URL` sull'indirizzo pubblico `https://`. Vedi
   [Esempi di distribuzione](/it/self-hosting/examples). Imposta `TRUSTED_PROXIES` sull'indirizzo socket privato di quel proxy (per
   esempio, `TRUSTED_PROXIES="172.30.107.2"` solo quando gli hai assegnato quell'indirizzo), così i visitatori non condividono un unico
@@ -255,7 +255,7 @@ dell'archiviazione, quindi evita di usarlo per uccidere i container.
   TABLE`. Per tornare indietro attraverso questa modifica, ripristina il backup pre-aggiornamento corrispondente con l'immagine più vecchia.
 </Warning>
 
-Aggiorni da v5? Leggi prima [Migrazione da v5](/self-hosting/upgrading-to-v6). Copre un comando una tantum per i curriculum
+Aggiorni da v5? Leggi prima [Migrazione da v5](/it/self-hosting/upgrading-to-v6). Copre un comando una tantum per i curriculum
 che usano ancora il vecchio editor di stile.
 
 PostgreSQL si aggiorna separatamente. Scaricare una nuova immagine dell'app non cambia mai la versione major del server di database. Per passare
@@ -378,7 +378,7 @@ Non c'è un template ufficiale dell'app. Usa le impostazioni generiche per conta
 
 <Accordion title="L'Assistente dice che non è configurato su questo server">
   Configura un provider AI condiviso, oppure imposta `ENCRYPTION_SECRET` ad almeno 32 caratteri così gli utenti possono salvare provider
-  personali. Ricrea il container, poi controlla [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai).
+  personali. Ricrea il container, poi controlla [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai).
 </Accordion>
 
   <Accordion title="Il download PDF fallisce nel browser">
@@ -391,7 +391,7 @@ Non c'è un template ufficiale dell'app. Usa le impostazioni generiche per conta
 
 - [Variabili d'ambiente](/it/self-hosting/environment-variables): ogni impostazione, con i valori predefiniti.
 - [Esempi di distribuzione](/it/self-hosting/examples): reverse proxy, archiviazione S3, Redis e AI locale.
-- [Ricerca di lavoro e AI](/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider AI condivisi o personali.
-- [Self-hosting con Kubernetes](/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
-- [Self-hosting su Hostinger](/self-hosting/hostinger): una distribuzione in 1 clic dello stesso stack su un VPS Hostinger.
+- [Ricerca di lavoro e AI](/it/self-hosting/job-search-and-ai): Firecrawl, SearXNG e provider AI condivisi o personali.
+- [Self-hosting con Kubernetes](/it/self-hosting/kubernetes): la stessa configurazione come manifest Kubernetes.
+- [Self-hosting su Hostinger](/it/self-hosting/hostinger): una distribuzione in 1 clic dello stesso stack su un VPS Hostinger.
 - [Controllare lo stato del servizio](/it/guides/checking-service-status): lo stato dell'istanza ospitata.

@@ -227,7 +227,7 @@ previste anche richieste di rete del browser agli host originali dei caratteri.
 Con il sottoinsieme multilingue di esempio preparato e servito, esegui il test browser dedicato rispetto al database
 locale usa e getta. Controlla i flag runtime effettivi, il download PDF dal browser, l'esportazione PDF dal server e
 l'HTML pubblico bloccando le richieste del browser agli host originali dei caratteri. Richiede Chromium, `pdftotext`
-di Poppler e PostgreSQL locale, come descritto in [Configurazione di sviluppo](/contributing/development):
+di Poppler e PostgreSQL locale, come descritto in [Configurazione di sviluppo](/it/contributing/development):
 
 ```sh
 FONT_MIRROR_URL=http://127.0.0.1:8080 pnpm test:e2e:local --build tests/e2e/specs/font-mirror.spec.ts

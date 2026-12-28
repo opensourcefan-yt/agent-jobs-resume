@@ -3,7 +3,7 @@ title: "Migrazione da v4"
 description: "Sposta utenti e curriculum da un'istanza self-hosted Agent4Jobs Resume v4 alla versione corrente, importando i curriculum uno alla volta o con gli script di migrazione."
 ---
 
-Agent4Jobs Resume v4 usava uno schema di database diverso, quindi non puoi aggiornare un'installazione v4 sul posto. Invece, configuri una nuova installazione accanto a essa e copi utenti e curriculum. Questa pagina tratta questo spostamento. Per aggiornare un'installazione v5 esistente, consulta invece [Migrazione da v5](/self-hosting/upgrading-to-v6).
+Agent4Jobs Resume v4 usava uno schema di database diverso, quindi non puoi aggiornare un'installazione v4 sul posto. Invece, configuri una nuova installazione accanto a essa e copi utenti e curriculum. Questa pagina tratta questo spostamento. Per aggiornare un'installazione v5 esistente, consulta invece [Migrazione da v5](/it/self-hosting/upgrading-to-v6).
 
 <Warning>
   Mantieni in esecuzione la tua istanza v4 finché ogni utente e curriculum non si trova nella nuova installazione e non hai controllato il risultato.
@@ -16,7 +16,7 @@ Ti servono:
 
 - La tua istanza v4 in esecuzione e un backup recente del suo database PostgreSQL.
 - Accesso al database v4 (l'origine) e a un nuovo database PostgreSQL vuoto per la nuova installazione (la destinazione).
-- Un piano per la nuova installazione. [Self-hosting con Docker](/self-hosting/docker) è la scelta abituale.
+- Un piano per la nuova installazione. [Self-hosting con Docker](/it/self-hosting/docker) è la scelta abituale.
 
 ## Scegli un metodo
 
@@ -33,7 +33,7 @@ La versione corrente legge direttamente le esportazioni JSON v4 e le converte.
   <Step title="Esporta da v4">Nella tua istanza v4, apri ogni curriculum ed esportalo come JSON.</Step>
   <Step title="Importa nella nuova installazione">
     Accedi alla nuova installazione (crea prima un account se necessario), seleziona **Importa** in Documenti e scegli il
-    file JSON. Agent4Jobs Resume riconosce da solo il formato v4. Consulta [Importare curriculum](/guides/importing-resumes)
+    file JSON. Agent4Jobs Resume riconosce da solo il formato v4. Consulta [Importare curriculum](/it/guides/importing-resumes)
     per i dettagli.
   </Step>
   <Step title="Controlla e ripeti">
@@ -159,7 +159,7 @@ Punta un'installazione corrente di Agent4Jobs Resume al database di destinazione
   </Accordion>
   <Accordion title="Accesso social e OAuth personalizzato">
     Configura gli stessi provider con gli stessi ID client nella nuova installazione. OAuth personalizzato ora usa un diverso
-    URL di callback, quindi aggiorna il provider come descritto in [Accesso singolo (SSO)](/self-hosting/sso). Al primo
+    URL di callback, quindi aggiorna il provider come descritto in [Accesso singolo (SSO)](/it/self-hosting/sso). Al primo
     accesso, l'account del provider viene collegato all'utente migrato tramite email. Per OAuth personalizzato, questo funziona solo se
     l'email dell'utente era verificata in v4; altrimenti l'accesso si interrompe con un errore "account not linked".
   </Accordion>
