@@ -553,3 +553,310 @@ export const createSampleResumeData = (name?: string): ResumeData => {
 
 	return { ...sampleResumeData, basics: { ...sampleResumeData.basics, name: trimmed } };
 };
+
+const emptyWebsite = { url: "", label: "", inlineLink: false };
+
+/**
+ * Davide Savo's real profile, anonymized for public samples: no employer or
+ * university names, no invented dates, companies or metrics.
+ */
+export const davideSampleResumeData: ResumeData = {
+	...structuredClone(sampleResumeData),
+	picture: { ...sampleResumeData.picture, hidden: true, url: "" },
+	basics: {
+		name: "Davide Savo",
+		headline: "Help Desk Specialist",
+		email: "opensourcefan.yt+agent4jobs@gmail.com",
+		phone: "",
+		location: "Genoa, Italy",
+		website: { url: "https://github.com/opensourcefan-yt", label: "github.com/opensourcefan-yt" },
+		customFields: [],
+	},
+	summary: {
+		...sectionDefaults("article"),
+		content:
+			"<p>Technical assistance and public-facing work since 1997. Since 2019, client workstation systems support at second and third level, now first-level help desk by choice, in daily contact with users. Skills in access control, information security, privacy, account management and procedures.</p>",
+	},
+	sections: {
+		...structuredClone(sampleResumeData.sections),
+		profiles: {
+			...sectionDefaults("messenger-logo"),
+			items: [
+				{
+					id: "davide-github",
+					hidden: false,
+					icon: "github-logo",
+					iconColor: "",
+					network: "GitHub",
+					username: "opensourcefan-yt",
+					website: {
+						url: "https://github.com/opensourcefan-yt",
+						label: "github.com/opensourcefan-yt",
+						inlineLink: false,
+					},
+				},
+				{
+					id: "davide-linkedin",
+					hidden: false,
+					icon: "linkedin-logo",
+					iconColor: "",
+					network: "LinkedIn",
+					username: "davide-savo",
+					website: {
+						url: "https://www.linkedin.com/in/davide-savo",
+						label: "linkedin.com/in/davide-savo",
+						inlineLink: false,
+					},
+				},
+			],
+		},
+		experience: {
+			...sectionDefaults("briefcase"),
+			items: [
+				{
+					id: "davide-help-desk",
+					hidden: false,
+					company: "ICT services",
+					position: "Help Desk, first level; previously client workstation systems support",
+					location: "Genoa, Italy",
+					period: "April 2019 - Present",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Currently, by choice, first-level help desk: first contact with users, request handling and routing following procedures.</p></li><li><p>Previously client workstation systems support, with second and third level assistance through a ticketing system.</p></li><li><p>Public information point, workstation and phone preparation for relocations, inventory and asset cataloguing, account and licence management, training of new staff.</p></li></ul>",
+				},
+				{
+					id: "davide-qa",
+					hidden: false,
+					company: "Software testing",
+					position: "Freelance software quality tester",
+					location: "Remote",
+					period: "2014 - Present",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Functional and security testing for international clients, with structured reporting.</p></li></ul>",
+				},
+				{
+					id: "davide-mapping",
+					hidden: false,
+					company: "Road mapping services",
+					position: "Picker / driver, road mapping",
+					location: "Italy and Europe",
+					period: "2017 - 2019",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Driver and operator for road mapping in Italy, Spain, Portugal, France, Germany and the Netherlands, working independently under procedures and road safety rules.</p></li></ul>",
+				},
+				{
+					id: "davide-owner",
+					hidden: false,
+					company: "Computer shop",
+					position: "Owner",
+					location: "Genoa, Italy",
+					period: "2007 - 2017",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>PC sales and assistance for private customers and organisations; public relations, on-site and remote assistance, security advice and website creation.</p></li></ul>",
+				},
+				{
+					id: "davide-privacy",
+					hidden: false,
+					company: "Consulting",
+					position: "Privacy, information security and digital forensics consultant",
+					location: "",
+					period: "2010 - 2015",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Advice on privacy, information security and digital forensic analysis.</p></li></ul>",
+				},
+				{
+					id: "davide-fitter",
+					hidden: false,
+					company: "Window and shutter workshop",
+					position: "Window fitter worker, apprenticeship",
+					location: "Genoa, Italy",
+					period: "2004 - 2006",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Construction of aluminium window and shutter boxes; manual and workshop work.</p></li></ul>",
+				},
+				{
+					id: "davide-early",
+					hidden: false,
+					company: "Family computer business",
+					position: "Technical assistance and public relations",
+					location: "Genoa, Italy",
+					period: "1997 - 2004",
+					website: emptyWebsite,
+					roles: [],
+					description:
+						"<ul><li><p>Technical assistance, public relations, computerisation and networking work.</p></li></ul>",
+				},
+			],
+		},
+		education: {
+			...sectionDefaults("graduation-cap"),
+			items: [
+				{
+					id: "davide-forensics",
+					hidden: false,
+					school: "",
+					degree: "Professional course: information security, privacy and digital forensics technician",
+					area: "Windows, Linux and Apple systems, networks and data security",
+					grade: "",
+					location: "",
+					period: "2013 - 2014",
+					website: emptyWebsite,
+					description: "",
+				},
+				{
+					id: "davide-ecdl",
+					hidden: false,
+					school: "",
+					degree: "ECDL / ICDL Base, Standard and IT-Security",
+					area: "",
+					grade: "",
+					location: "",
+					period: "2021",
+					website: emptyWebsite,
+					description: "",
+				},
+				{
+					id: "davide-m365",
+					hidden: false,
+					school: "",
+					degree: "Microsoft 365 training",
+					area: "",
+					grade: "",
+					location: "",
+					period: "2019, 2022",
+					website: emptyWebsite,
+					description: "",
+				},
+				{
+					id: "davide-access",
+					hidden: false,
+					school: "",
+					degree: "Seminars on physical access control and access management",
+					area: "",
+					grade: "",
+					location: "",
+					period: "2015 - 2016",
+					website: emptyWebsite,
+					description: "",
+				},
+				{
+					id: "davide-lower-secondary",
+					hidden: false,
+					school: "",
+					degree: "Lower secondary school licence",
+					area: "",
+					grade: "",
+					location: "Italy",
+					period: "1997",
+					website: emptyWebsite,
+					description: "",
+				},
+			],
+		},
+		projects: { ...sectionDefaults("code-simple"), items: [] },
+		skills: {
+			...sectionDefaults("compass-tool"),
+			layout: "default",
+			keywordLayout: "inline",
+			items: [
+				{
+					id: "davide-skill-help-desk",
+					hidden: false,
+					icon: "headset",
+					iconColor: "",
+					name: "Help desk and public assistance",
+					proficiency: "",
+					level: 5,
+					keywords: ["Ticketing", "Procedures", "User support"],
+				},
+				{
+					id: "davide-skill-workstations",
+					hidden: false,
+					icon: "desktop",
+					iconColor: "",
+					name: "Client workstations",
+					proficiency: "",
+					level: 5,
+					keywords: ["Configuration", "Windows", "Linux", "Inventory"],
+				},
+				{
+					id: "davide-skill-security",
+					hidden: false,
+					icon: "shield-check",
+					iconColor: "",
+					name: "Access control, privacy and security",
+					proficiency: "",
+					level: 4,
+					keywords: ["GDPR", "Accounts", "Digital forensics"],
+				},
+				{
+					id: "davide-skill-qa",
+					hidden: false,
+					icon: "bug",
+					iconColor: "",
+					name: "QA testing",
+					proficiency: "",
+					level: 4,
+					keywords: ["Functional testing", "Security testing", "Reporting"],
+				},
+			],
+		},
+		languages: {
+			...sectionDefaults("translate"),
+			items: [
+				{ id: "davide-lang-it", hidden: false, language: "Italian", fluency: "Native", level: 5 },
+				{
+					id: "davide-lang-en",
+					hidden: false,
+					language: "English",
+					fluency: "B1 spoken, B2 reading and writing",
+					level: 3,
+				},
+				{ id: "davide-lang-ro", hidden: false, language: "Romanian", fluency: "A1", level: 1 },
+			],
+		},
+		interests: { ...sectionDefaults("football"), items: [] },
+		awards: { ...sectionDefaults("trophy"), items: [] },
+		certifications: { ...sectionDefaults("certificate"), items: [] },
+		publications: { ...sectionDefaults("books"), items: [] },
+		volunteer: { ...sectionDefaults("hand-heart"), items: [] },
+		references: { ...sectionDefaults("phone"), items: [] },
+	},
+	customSections: [],
+	metadata: {
+		...structuredClone(sampleResumeData.metadata),
+		template: "eu",
+		layout: {
+			sidebarWidth: 32,
+			pages: [
+				{
+					fullWidth: false,
+					main: ["summary", "experience", "education"],
+					sidebar: ["profiles", "skills", "languages"],
+				},
+			],
+		},
+	},
+};
+
+export const createDavideSampleResumeData = (template: "eu" | "global"): ResumeData => {
+	const data = structuredClone(davideSampleResumeData);
+	data.metadata.template = template;
+	data.metadata.layout.pages = [
+		template === "eu"
+			? { fullWidth: false, main: ["summary", "experience", "education"], sidebar: ["profiles", "skills", "languages"] }
+			: { fullWidth: true, main: ["summary", "skills", "experience", "education", "languages"], sidebar: [] },
+	];
+	return data;
+};
