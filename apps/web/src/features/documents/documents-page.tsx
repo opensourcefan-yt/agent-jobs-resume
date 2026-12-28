@@ -665,6 +665,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 								columns="var(--cols)"
 								className={cn(
 									"mt-3 [--cols:minmax(0,1fr)_44px] sm:[--cols:36px_minmax(0,1.7fr)_104px_minmax(0,1fr)_132px_28px]",
+									selecting && "max-sm:[--cols:36px_minmax(0,1fr)_44px]",
 									viewEnter,
 								)}
 							>

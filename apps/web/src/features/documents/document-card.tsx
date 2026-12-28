@@ -372,7 +372,6 @@ export function DocumentRow({
 					style={introIndex === undefined ? undefined : stagger(introIndex)}
 					className={cn(
 						"max-sm:min-h-16",
-						selecting && "max-sm:[--cols:36px_minmax(0,1fr)_44px]",
 						introIndex !== undefined && ENTER_CLASS,
 					)}
 				/>
