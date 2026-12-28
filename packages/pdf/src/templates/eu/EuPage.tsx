@@ -136,10 +136,10 @@ const EuSection = ({ section, styles }: { section: string; styles: EuStyles }) =
 				) : section === "languages" ? (
 					<View style={{ rowGap: 12 }}>
 						<LanguageTable styles={styles} />
-						<DigitalSkills styles={styles} />
+						<DigitalSkills />
 					</View>
 				) : section === "skills" ? (
-					<DigitalSkills styles={styles} />
+					<DigitalSkills />
 				) : section === "profiles" ? (
 					<Profiles styles={styles} />
 				) : (
@@ -255,26 +255,12 @@ const EducationEntries = ({ styles }: { styles: EuStyles }) => {
 	);
 };
 
-const CEFR = /\b(A1|A2|B1|B2|C1|C2)\b/g;
-
-/** Listening, Reading, Spoken interaction, Spoken production, Writing — from the declared fluency text. */
-const cefrLevels = (fluency: string): string[] => {
-	const codes = [...fluency.matchAll(CEFR)].map((match) => match[1] ?? "");
-	if (codes.length === 0) return ["—", "—", "—", "—", "—"];
-	if (codes.length === 1) return Array.from({ length: 5 }, () => codes[0] ?? "—");
-	const spoken = /([A-C][12])\s+spoken/i.exec(fluency)?.[1] ?? codes[0] ?? "—";
-	const reading = /([A-C][12])\s+reading/i.exec(fluency)?.[1] ?? codes[codes.length - 1] ?? "—";
-	const writing =
-		[...fluency.matchAll(/([A-C][12])(?![^,]*[A-C][12][^,]*writing)[^,]*writing/gi)].at(-1)?.[1] ?? reading;
-	return [spoken, reading, spoken, spoken, writing];
-};
-
 const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 	const { sections } = useRender();
 	const items = sections.languages.items.filter((item) => !item.hidden);
 	const motherTongues = items.filter((item) => /native|mother/i.test(item.fluency));
 	const others = items.filter((item) => !motherTongues.includes(item));
-	const columns = ["Listening", "Reading", "Spoken interaction", "Spoken production", "Writing"];
+	const columns = ["Level"];
 	return (
 		<View style={{ rowGap: 6 }}>
 			{motherTongues.length > 0 && (
@@ -314,11 +300,9 @@ const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 							<Text bindSemanticNode={false} style={[styles.tableCell, styles.tableCellFirst]}>
 								{item.language}
 							</Text>
-							{cefrLevels(item.fluency).map((level, index) => (
-								<Text key={index} bindSemanticNode={false} style={styles.tableCell}>
-									{level}
-								</Text>
-							))}
+							<Text bindSemanticNode={false} style={styles.tableCell}>
+								{item.fluency}
+							</Text>
 						</View>
 					))}
 				</View>
@@ -331,7 +315,7 @@ const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 	);
 };
 
-const DigitalSkills = ({ styles }: { styles: EuStyles }) => {
+const DigitalSkills = () => {
 	const { sections } = useRender();
 	if (!sections.skills.items.some((item) => !item.hidden)) return null;
 	return (
@@ -339,18 +323,12 @@ const DigitalSkills = ({ styles }: { styles: EuStyles }) => {
 			<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
 				Digital competence
 			</Text>
-			{sections.skills.items
-				.filter((item) => !item.hidden)
-				.map((item) => (
-					<View key={item.id} style={styles.skillRow}>
-						<Text bindSemanticNode={false} style={styles.skillName}>
-							{item.name}
-						</Text>
-						<Text bindSemanticNode={false} style={styles.skillDetail}>
-							{[item.proficiency, item.keywords.join(", ")].filter(Boolean).join(" · ")}
-						</Text>
-					</View>
-				))}
+			<Text bindSemanticNode={false}>
+				{sections.skills.items
+					.filter((item) => !item.hidden)
+					.map((item) => [item.name, item.proficiency, item.keywords.join(", ")].filter(Boolean).join(" · "))
+					.join(" · ")}
+			</Text>
 		</View>
 	);
 };

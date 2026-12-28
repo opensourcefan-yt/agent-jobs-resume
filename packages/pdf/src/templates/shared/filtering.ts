@@ -59,7 +59,15 @@ const hasValidPrimaryTitle = (item: HiddenItem, sectionType?: string): boolean =
 
 	if (!titleField) return true;
 
-	return hasText((item as Record<string, unknown>)[titleField]);
+	if (hasText((item as Record<string, unknown>)[titleField])) return true;
+
+	// Homepage education can name the training without naming a school.
+	if (sectionType === "education") {
+		const education = item as Record<string, unknown>;
+		return hasText(education.degree) || hasText(education.area);
+	}
+
+	return false;
 };
 
 const hasVisibleExperienceRole = (role: unknown): boolean => {
