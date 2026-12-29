@@ -17,21 +17,16 @@ const TEMPLATE_FROM = [0, 0.03, 0.13, 0.23, 0.33, 0.43, 0.53];
 const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
 
 /**
- * The contact sheet the scene zooms out to: every real template, eight by three, with Alex's page in the middle cell,
- * so the page stays centred as the sheet comes in. Cells past the last template stay empty.
+ * The contact sheet the scene zooms out to: exactly the real templates, seven per row as in the original,
+ * Europass and Global included, with no extra sample pages. The stack page shrinks into the middle cell and
+ * fades out there, so the settled sheet shows the 20 templates and nothing else. The last cell stays empty.
  */
-const SHEET_COLUMNS = 8;
-const STACK_CELL = SHEET_COLUMNS + Math.floor(SHEET_COLUMNS / 2);
-const sheetCells = (() => {
-	const names = [...templateSchema.options];
-	return Array.from({ length: Math.max(SHEET_COLUMNS * 3, names.length + 2) }, (_, index) => {
-		const template = index === STACK_CELL || index === STACK_CELL + 1 ? null : (names.shift() ?? null);
-		// Davide's page is the centred default; Alex's original page keeps the first free cell,
-		// so the grid shows 20 templates + Davide + Alex = 22 sheets and two empty cells.
-		const alex = index === STACK_CELL + 1;
-		return { index, template, alex, rise: 30 + ((index * 37) % 60) };
-	});
-})();
+const SHEET_COLUMNS = 7;
+const sheetCells = Array.from({ length: SHEET_COLUMNS * 3 }, (_, index) => ({
+	index,
+	template: templateSchema.options[index] ?? null,
+	rise: 30 + ((index * 37) % 60),
+}));
 
 /** "No. 02 · Sidebar": a look's place in the stack and its name. */
 function pageNumber(value: number, name: string) {
@@ -42,7 +37,7 @@ const pageLabel = "font-martian font-medium text-[calc(var(--pw)*.045)] leading-
 
 /**
  * 02 Design. The word "Design." changes its type as seven looks wipe across the page in turn, then the scene zooms out
- * to a contact sheet of every real template, with Alex's page settling into a cell of its own. The tabs jump to each
+ * to a contact sheet of exactly the real templates, seven per row. The tabs jump to each
  * wipe.
  *
  * Everything that moves with the scroll sits on its own layer (will-change), and the wipes slide clipped layers
@@ -130,26 +125,18 @@ export function Design() {
 				</div>
 
 				{/* The mask stays over the headline bands. Size samples near half opacity, midway
-				    between a full sheet and the eight-column contact sheet. */}
+				    between a full sheet and the seven-column contact sheet. */}
 				<div aria-hidden="true" className="design-wall pointer-events-none absolute inset-0">
-					<div className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(8,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]">
+					<div className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(7,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]">
 						{sheetCells.map((cell) => (
 							<div
 								key={cell.index}
 								className={cn(
 									"relative aspect-[612/792] [transform:translateY(calc((1-var(--z))*var(--rise)))] will-change-transform [transition:transform_.5s_var(--ease)]",
-									!cell.template && !cell.alex && "invisible",
+									!cell.template && "invisible",
 								)}
 								style={{ "--rise": `${cell.rise}px` } as CSSProperties}
 							>
-								{cell.alex && (
-									<>
-										<Sheet person="alex" />
-										<span className={cn(pageLabel, "absolute start-0 top-[calc(100%+10px)]")}>
-											Alex Morgan
-										</span>
-									</>
-								)}
 								{cell.template && (
 									<>
 										<img
@@ -175,7 +162,7 @@ export function Design() {
 
 				<div
 					data-stack
-					className="absolute top-(--dpt) left-1/2 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
+					className="absolute top-(--dpt) left-1/2 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[calc(clamp(0,var(--p)*20,1)*(1-clamp(0,(var(--z)-.85)/.15,1)))] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
 				>
 					<div className="absolute inset-0 rounded-paper shadow-paper" />
 					{sheetTemplates.map((template, index) => (
@@ -205,7 +192,7 @@ export function Design() {
 						aria-hidden="true"
 						className={cn(
 							pageLabel,
-							"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-(--z) will-change-[opacity]",
+							"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-[calc(clamp(0,var(--z)*3,1)*(1-clamp(0,(var(--z)-.85)/.15,1)))] will-change-[opacity]",
 						)}
 					>
 						{t`Yours · ${templateNames[step] ?? ""}`}
