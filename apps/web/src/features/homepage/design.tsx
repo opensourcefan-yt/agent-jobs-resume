@@ -11,8 +11,9 @@ import { Sheet, sheetTemplates } from "./sheet";
 import { Doodle, SceneCaption } from "./ui";
 import { templates, templateSample } from "@/dialogs/resume/template/data";
 
-/** Where each template tab scrolls the scene to: just past its wipe. */
-const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
+/** Each template tab replays its wipe from the start: cut to just before it, then scroll to just past it. */
+const TEMPLATE_FROM = [0, 0.06, 0.16, 0.26, 0.36, 0.46, 0.56];
+const TEMPLATE_AT = [0.03, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65];
 
 /**
  * The contact sheet the scene zooms out to: every real template, eight by three, with Alex's page in the middle cell,
@@ -214,7 +215,6 @@ export function Design() {
 					ref={railRef}
 					aria-label={t`Templates`}
 					value={step}
-					onValueChange={(value) => goToScene(SCENE.design, TEMPLATE_AT[value as number] ?? 0)}
 					inert={zoomed}
 					className={cn(
 						"blur-ok:backdrop-blur-[8px] absolute bottom-[5vh] left-1/2 flex h-auto max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 scroll-px-1 [scrollbar-width:none] overflow-x-auto rounded-lg bg-sunken p-0.5 whitespace-nowrap opacity-[calc(1-var(--z)*2)] min-[900px]:bottom-[clamp(20px,5vh,44px)]",
@@ -225,6 +225,7 @@ export function Design() {
 						<label key={name} className="contents">
 							<SegmentedControlItem
 								value={index}
+								onClick={() => goToScene(SCENE.design, TEMPLATE_AT[index] ?? 0, TEMPLATE_FROM[index] ?? 0)}
 								className="h-8 flex-none rounded-md px-3 font-ui duration-300 min-[900px]:px-[13px]"
 							>
 								{name}

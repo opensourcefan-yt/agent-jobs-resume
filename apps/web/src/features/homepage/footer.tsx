@@ -222,6 +222,13 @@ function FooterDesk() {
 	return (
 		<div className="footer-desk">
 			<div aria-hidden="true" className="footer-dawn" />
+			<div aria-hidden="true" className="footer-city-fx">
+				<span className="footer-city-spark footer-city-spark-a" />
+				<span className="footer-city-spark footer-city-spark-b" />
+				<span className="footer-city-spark footer-city-spark-c" />
+				<span className="footer-city-trail footer-city-trail-cyan" />
+				<span className="footer-city-trail footer-city-trail-magenta" />
+			</div>
 			<img
 				key={mode}
 				src={`/illustrations/footer-city-theme3-${mode}-2400.webp`}
@@ -233,15 +240,8 @@ function FooterDesk() {
 				loading="lazy"
 				decoding="async"
 				draggable={false}
-				className={cn("footer-desk-art", mode === "dark" ? "mix-blend-lighten" : "mix-blend-multiply")}
+				className={cn("footer-desk-art z-[1]", mode === "dark" ? "mix-blend-lighten" : "mix-blend-multiply")}
 			/>
-			<div aria-hidden="true" className="footer-city-fx">
-				<span className="footer-city-spark footer-city-spark-a" />
-				<span className="footer-city-spark footer-city-spark-b" />
-				<span className="footer-city-spark footer-city-spark-c" />
-				<span className="footer-city-trail footer-city-trail-cyan" />
-				<span className="footer-city-trail footer-city-trail-magenta" />
-			</div>
 			{getDeskSpots().map((spot) => (
 				<a key={spot.href} href={spot.href} className={spotClass} style={spotStyle(spot.box)}>
 					<span aria-hidden="true" className={spotWashClass} />

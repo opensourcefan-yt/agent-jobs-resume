@@ -132,7 +132,7 @@ const supportsTransitionTypes = () => globalThis.CSS?.supports?.("selector(:acti
  * fast-forwarding through every scene between, fading through like a page change (index.css) where the browser can.
  * Reduced motion always cuts.
  */
-export function goToScene(index: number, at: number) {
+export function goToScene(index: number, at: number, from?: number) {
 	const section = document.querySelector<HTMLElement>(`[data-scene="${index}"]`);
 	if (!section) return;
 	stopSceneNavigation?.();
@@ -144,7 +144,17 @@ export function goToScene(index: number, at: number) {
 	};
 
 	if (prefersReducedMotion()) return cut();
-	if (Math.abs(index - useLanding.getState().activeScene) <= 1) return window.scrollTo({ top, behavior: "smooth" });
+	if (Math.abs(index - useLanding.getState().activeScene) <= 1) {
+		if (from !== undefined) {
+			const start = rect.top + window.scrollY + from * Math.max(0, rect.height - window.innerHeight);
+			window.scrollTo({ top: start, behavior: "instant" });
+			requestAnimationFrame(() => {
+				if (navigation === sceneNavigation) window.scrollTo({ top, behavior: "smooth" });
+			});
+			return;
+		}
+		return window.scrollTo({ top, behavior: "smooth" });
+	}
 	if (!document.startViewTransition || !supportsTransitionTypes()) return cut();
 	const controller = new AbortController();
 	const cleanup = () => {
