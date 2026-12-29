@@ -11,6 +11,7 @@ import { SCENE } from "./scroll";
 import { LanguageDoorway, type LanguagePickerProps } from "./sections";
 import { labelClass } from "./ui";
 import { useTheme } from "@/features/theme/provider";
+import { getBrandName } from "@/libs/brand-name";
 
 const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
@@ -107,7 +108,7 @@ export function LandingFooter({ languagePicker }: LanguagePickerProps) {
 					<img
 						loading="lazy"
 						src="/logo/light.svg"
-						alt="Agent4Jobs Resume"
+						alt={getBrandName()}
 						width={140}
 						height={140}
 						className="-ms-[18px] -mt-[22px] -mb-[22px] size-[140px] dark:hidden"
@@ -115,7 +116,7 @@ export function LandingFooter({ languagePicker }: LanguagePickerProps) {
 					<img
 						loading="lazy"
 						src="/logo/dark.svg"
-						alt="Agent4Jobs Resume"
+						alt={getBrandName()}
 						width={140}
 						height={140}
 						className="-ms-[18px] -mt-[22px] -mb-[22px] hidden size-[140px] dark:block"

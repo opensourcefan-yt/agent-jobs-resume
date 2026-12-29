@@ -7,18 +7,8 @@ type Props = React.ComponentProps<"img"> & {
 export function BrandIcon({ variant = "logo", className, ...props }: Props) {
 	return (
 		<>
-			<img
-				src={`/${variant}/dark.svg`}
-				alt="Agent4Jobs Resume"
-				className={cn("hidden size-12 dark:block", className)}
-				{...props}
-			/>
-			<img
-				src={`/${variant}/light.svg`}
-				alt="Agent4Jobs Resume"
-				className={cn("block size-12 dark:hidden", className)}
-				{...props}
-			/>
+			<img src={`/${variant}/dark.svg`} alt="" className={cn("hidden size-12 dark:block", className)} {...props} />
+			<img src={`/${variant}/light.svg`} alt="" className={cn("block size-12 dark:hidden", className)} {...props} />
 		</>
 	);
 }

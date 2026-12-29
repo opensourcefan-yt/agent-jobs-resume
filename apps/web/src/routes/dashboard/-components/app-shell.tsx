@@ -28,6 +28,7 @@ import { shortcutOverlayOpen } from "@/features/keyboard-shortcuts/blocking";
 import { LEAD_GROUP } from "@/features/keyboard-shortcuts/groups";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
+import { getBrandName } from "@/libs/brand-name";
 import { isEditableElementFocused } from "@/libs/input-modality";
 import { orpc } from "@/libs/orpc/client";
 
@@ -288,7 +289,7 @@ function Sidebar() {
 		>
 			<Link to="/" className="mb-2 flex h-9 items-center gap-2.5 px-2 text-[15px] leading-5 font-semibold">
 				<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
-				Agent4Jobs Resume
+				{getBrandName()}
 			</Link>
 
 			<button
@@ -414,7 +415,7 @@ function Rail() {
 			aria-label={t`Main`}
 			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e border-line bg-bg pt-4 pb-3 [view-transition-name:app-nav]"
 		>
-			<Link to="/" aria-label="Agent4Jobs Resume" className="mb-2 grid size-9 place-items-center rounded-md">
+			<Link to="/" aria-label={getBrandName()} className="mb-2 grid size-9 place-items-center rounded-md">
 				<BrandIcon variant="icon" alt="" className="size-6" />
 			</Link>
 			<RailTip label={t`Search or jump to…`} icon="magnifying-glass">

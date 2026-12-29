@@ -35,6 +35,7 @@ import { getLocaleOptions } from "@/features/locale/locale-options";
 import { getSectionName } from "@/features/resume/editor/check/issues";
 import { summarizeImport } from "@/features/resume/import/read-file";
 import { AiProviderLoadState } from "@/features/settings/integrations/ai-provider-load-state";
+import { getBrandName } from "@/libs/brand-name";
 import { ENTER_CLASS, POP_CLASS } from "@/libs/motion";
 
 /** A text action at the end of a row (`.ttb`). */
@@ -862,7 +863,7 @@ function Formats() {
 			note: <Trans>Read with your AI connection. Save an older .doc file as .docx first.</Trans>,
 		},
 		{
-			name: "Agent4Jobs Resume",
+			name: getBrandName(),
 			extension: ".json",
 			note: <Trans>A file exported from this app, version 4 included. Comes in exactly as it is.</Trans>,
 		},

@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link, Outlet } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
+import { getBrandName } from "@/libs/brand-name";
 
 const paper = "absolute h-[614px] w-[434px] overflow-hidden rounded-paper bg-paper shadow-page";
 
@@ -18,7 +19,7 @@ export function AuthLayout() {
 					className="absolute start-5 top-4 flex h-9 items-center gap-2.5 rounded-md px-2 text-[15px] leading-5 font-semibold [view-transition-name:auth-brand]"
 				>
 					<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
-					Agent4Jobs Resume
+					{getBrandName()}
 				</Link>
 
 				<div className="flex w-full max-w-[412px] flex-col px-4">

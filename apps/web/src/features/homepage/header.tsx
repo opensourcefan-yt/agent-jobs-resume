@@ -8,6 +8,7 @@ import { LanguageDoorway, type LanguagePickerProps } from "./sections";
 import { useStarCount } from "./statistics";
 import { CtaLink, SignInLink } from "./ui";
 import { useTheme } from "@/features/theme/provider";
+import { getBrandName } from "@/libs/brand-name";
 
 const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 
@@ -59,7 +60,7 @@ export function LandingHeader({ languagePicker }: LanguagePickerProps) {
 					className={cn("hidden size-[30px] dark:block", night && "block")}
 				/>
 				{/* The wordmark stays in the DOM for screen readers and crawlers; the logomark is what shows. */}
-				<span className="sr-only">Agent4Jobs Resume</span>
+				<span className="sr-only">{getBrandName()}</span>
 			</a>
 
 			{story && (

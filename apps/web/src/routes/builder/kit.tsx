@@ -63,6 +63,7 @@ import { StageStepper } from "@/components/calm/stage-stepper";
 import { Combobox } from "@/components/ui/combobox";
 import { providerOptions } from "@/features/settings/ai/catalog";
 import { useTheme } from "@/features/theme/provider";
+import { getBrandName } from "@/libs/brand-name";
 
 /*
  * The Calm kit: every primitive and shared component on one page, in the order of the design bundle's Kit board.
@@ -655,7 +656,7 @@ function KitPage() {
 								>
 									<div className="mb-2 flex h-9 items-center gap-2.5 px-2 text-[15px]/5 font-semibold">
 										<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
-										Agent4Jobs Resume
+										{getBrandName()}
 									</div>
 									<div
 										data-design="srch"

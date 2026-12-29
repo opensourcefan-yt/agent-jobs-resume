@@ -3,6 +3,7 @@ import { Link, useRouteContext } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { buttonVariants } from "@reactive-resume/ui/components/button";
 import { cn } from "@reactive-resume/utils/style";
+import { getBrandName } from "@/libs/brand-name";
 
 type NotFoundScreenProps = {
 	/** Inside a layout that already shows the logo (the sign-in pages): no second logo, no full-screen height. */
@@ -18,7 +19,7 @@ export function NotFoundScreen({ inLayout = false }: NotFoundScreenProps) {
 		<div
 			className={cn("mx-auto flex max-w-md flex-col items-center justify-center gap-y-4 px-4", !inLayout && "h-svh")}
 		>
-			{!inLayout && <BrandIcon variant="icon" className="size-12" />}
+			{!inLayout && <BrandIcon variant="icon" alt={getBrandName()} className="size-12" />}
 
 			<h1 className="text-center t-page-title">
 				<Trans>Page not found</Trans>

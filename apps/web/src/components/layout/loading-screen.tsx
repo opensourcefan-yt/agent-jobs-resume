@@ -4,6 +4,7 @@ import { useRouter } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { cn } from "@reactive-resume/utils/style";
+import { getBrandName } from "@/libs/brand-name";
 
 export function LoadingScreen() {
 	// Fades in on in-app navigations. On first load it takes over from the identical HTML loader in index.html, which
@@ -20,7 +21,7 @@ export function LoadingScreen() {
 				hasNavigated && "transition-opacity duration-standard ease-enter starting:opacity-0",
 			)}
 		>
-			<BrandIcon variant="icon" className="size-12" />
+			<BrandIcon variant="icon" alt={getBrandName()} className="size-12" />
 			<Spinner {...label} className="size-6" />
 		</div>
 	);

@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { getBrandName } from "@/libs/brand-name";
 
 /**
  * The router's error screen. An error outside every page (a dialog, the command palette) replaces the root layout,
@@ -21,7 +22,7 @@ export function ErrorScreen({ error }: ErrorComponentProps) {
 	return (
 		<I18nProvider i18n={i18n}>
 			<div className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-y-4 px-4">
-				<BrandIcon variant="icon" className="size-12" />
+				<BrandIcon variant="icon" alt={getBrandName()} className="size-12" />
 
 				<h1 className="text-center t-page-title">
 					<Trans>This page didn't load</Trans>

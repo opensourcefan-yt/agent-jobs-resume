@@ -12,6 +12,7 @@ import { prefersReducedMotion, SCENE } from "./scroll";
 import { Sheet } from "./sheet";
 import { CtaLink, Doodle } from "./ui";
 import { authClient } from "@/libs/auth/client";
+import { getBrandName } from "@/libs/brand-name";
 import { sessionQueryKey } from "@/libs/root-context";
 
 const fragmentKind = {
@@ -134,7 +135,7 @@ const getFragments = () => [
 		className: cn(fragmentKind.mono, "text-ink-3"),
 	},
 	{
-		text: t`Agent4Jobs Resume`,
+		text: getBrandName(),
 		at: ["30vw", "45vh", "5vw", "17vh", "-2deg", 1, 0.6],
 		className: cn(fragmentKind.display, "text-[1.5vw] text-ink-3 font-stretch-[110%]"),
 	},
