@@ -12,7 +12,7 @@ import { Doodle, SceneCaption } from "./ui";
 import { templates, templateSample } from "@/dialogs/resume/template/data";
 
 /** Where each template tab scrolls the scene to: just past its wipe. */
-const TEMPLATE_AT = [0.04, 0.16, 0.28, 0.4, 0.52, 0.64];
+const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
 
 /**
  * The contact sheet the scene zooms out to: every real template, eight by three, with Alex's page in the middle cell,
@@ -39,7 +39,7 @@ function pageNumber(value: number, name: string) {
 const pageLabel = "font-martian font-medium text-[calc(var(--pw)*.045)] leading-none tracking-[.06em] text-ink-3";
 
 /**
- * 02 Design. The word "Design." changes its type as six looks wipe across the page in turn, then the scene zooms out
+ * 02 Design. The word "Design." changes its type as seven looks wipe across the page in turn, then the scene zooms out
  * to a contact sheet of every real template, with Alex's page settling into a cell of its own. The tabs jump to each
  * wipe.
  *
@@ -79,7 +79,7 @@ export function Design() {
 			aria-labelledby="design-title"
 			className="relative h-[280vh] min-[900px]:h-[320vh]"
 		>
-			<div className="sticky top-0 h-svh overflow-clip [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.08)/.08,1)] [--w2:clamp(0,(var(--p)-.2)/.08,1)] [--w3:clamp(0,(var(--p)-.32)/.08,1)] [--w4:clamp(0,(var(--p)-.44)/.08,1)] [--w5:clamp(0,(var(--p)-.56)/.08,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
+			<div className="sticky top-0 h-svh overflow-clip [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.07)/.07,1)] [--w2:clamp(0,(var(--p)-.17)/.07,1)] [--w3:clamp(0,(var(--p)-.27)/.07,1)] [--w4:clamp(0,(var(--p)-.37)/.07,1)] [--w5:clamp(0,(var(--p)-.47)/.07,1)] [--w6:clamp(0,(var(--p)-.57)/.07,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
 				<Doodle
 					name="curve"
 					wipe="clamp(0, (var(--p) - .03) / .2, 1)"
@@ -118,7 +118,12 @@ export function Design() {
 					<span
 						aria-hidden="true"
 						data-text={`${design}.`}
-						className="absolute inset-0 text-center font-ui leading-[1.05] font-bold tracking-[-.035em] text-[oklch(0.42_0.14_258)] opacity-[calc(clamp(0,(var(--w5)-.35)*3.4,1))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.11_258)]"
+						className="absolute inset-0 text-center font-ui leading-[1.05] font-bold tracking-[-.035em] text-[oklch(0.42_0.14_258)] opacity-[calc(clamp(0,(var(--w5)-.35)*3.4,1)*(1-clamp(0,(var(--w6)-.35)*3.4,1)))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.11_258)]"
+					/>
+					<span
+						aria-hidden="true"
+						data-text={`${design}.`}
+						className="absolute inset-0 text-center font-ui leading-[1.05] font-semibold tracking-[-.03em] text-ink opacity-[calc(clamp(0,(var(--w6)-.35)*3.4,1))] before:content-[attr(data-text)]"
 					/>
 				</div>
 

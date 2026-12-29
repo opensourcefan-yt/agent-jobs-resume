@@ -5,7 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { Icon } from "@reactive-resume/ui/components/icon";
 
 /*
- * The demo resume page that every scene shows: Alex Morgan's resume, in one of six looks. Everything is sized in
+ * The demo resume page that every scene shows: Alex Morgan's resume, in one of seven looks. Everything is sized in
  * cqw so a page reads the same at any width. The scenes steer it through inherited CSS variables:
  *   --chk        Check's scan progress; ticks each section heading as the scan passes it.
  *   --dw         Check's date warning; flags the second job's mixed date format.
@@ -176,6 +176,24 @@ export const sheetTemplates: SheetTemplate[] = [
 			background: "oklch(0.96 0.02 258)",
 			gridTemplateColumns: "minmax(0,1fr)",
 		},
+	},
+	{
+		name: msg`Global`,
+		root: { ...bodyText(fonts.sans), "--accent-ink": "oklch(0.3 0.02 260)" } as CSSProperties,
+		header: { margin: "0 8cqw", padding: "7cqw 0 3.4cqw", borderBottom: "0.35cqw solid oklch(0.3 0.02 260)" },
+		align: "flex-start",
+		title: { fontFamily: fonts.sans, fontSize: "6.4cqw", fontWeight: 700, letterSpacing: "-.02em" },
+		subtitleColor: "oklch(0.45 0.02 260)",
+		heading: {
+			fontFamily: fonts.sans,
+			fontSize: "1.7cqw",
+			fontWeight: 700,
+			textTransform: "uppercase",
+			letterSpacing: ".1em",
+		},
+		columns: "minmax(0,1fr)",
+		main: { padding: "4.2cqw 8cqw 3.4cqw" },
+		side: { order: 2, padding: "0 8cqw 6cqw", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" },
 	},
 ];
 

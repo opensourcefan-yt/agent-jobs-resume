@@ -384,7 +384,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				reducedMotion: reduced,
 				scrolled: window.scrollY > 8,
 				writeStep: at(SCENE.write) >= 0.84 ? 2 : at(SCENE.write) >= 0.4 ? 1 : 0,
-				designStep: stepsPassed(at(SCENE.design), [0.12, 0.24, 0.36, 0.48, 0.6]),
+				designStep: stepsPassed(at(SCENE.design), [0.105, 0.205, 0.305, 0.405, 0.505, 0.605]),
 				designZoomed: at(SCENE.design) >= 0.84,
 				designExiting,
 				checkProgress: Math.round(scan * 40) / 40,
