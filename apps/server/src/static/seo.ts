@@ -3,7 +3,7 @@ import { publicResumeUrl } from "@reactive-resume/resume/sharing";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { getLocaleAlternates } from "@reactive-resume/utils/locale";
 
-const DOCS_URL = "https://docs.rxresu.me";
+const DOCS_URL = "https://agent4jobs.mintlify.site";
 export const CONTEXT7_ASK_URL = "https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac";
 const CONTEXT7_ASK_DESCRIPTION = `This site has a search endpoint: ${CONTEXT7_ASK_URL}&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.`;
 
@@ -132,7 +132,7 @@ export function handleLlms() {
 		"- Sharing: private by default; a public link or a password-protected link, changeable at any time.",
 		"- AI: optional, with the user's own API key (OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama and others). Nothing is sent to an AI service without one.",
 		"- Also includes: cover letters, a job application tracker, version history, passkeys and two-factor authentication.",
-		"- Languages: the interface is translated into more than 50 languages by volunteers on Crowdin.",
+		"- Languages: the interface is translated into more than 50 languages.",
 		"- Self-hosting: a Docker image, with PostgreSQL and local or S3-compatible storage.",
 		"",
 		"## Documentation",
@@ -149,10 +149,9 @@ export function handleLlms() {
 		"",
 		"## Community",
 		"",
-		"- [Source code on GitHub](https://github.com/reactive-resume/reactive-resume)",
-		"- [Discord](https://discord.gg/aSyA5ZSxpb)",
-		"- [Subreddit](https://www.reddit.com/r/reactiveresume)",
-		"- [Translations on Crowdin](https://crowdin.com/project/reactive-resume)",
+		"- [Source code on GitHub](https://github.com/opensourcefan-yt/agent-jobs-resume)",
+		"- [GitHub Discussions](https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a)",
+		"- [Translations](https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales)",
 		"",
 	].join("\n");
 

@@ -160,7 +160,7 @@ function prepareHtml(html: string, headers: Record<string, string>, template = h
 	};
 }
 
-const githubUrl = "https://github.com/reactive-resume/reactive-resume";
+const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 // The English copy, for a build without prerendered pages; a prerendered page carries its own locale's title and
 // description, and the social cards reuse them.
 const ROOT_TITLE = "Free resume builder with PDF &amp; Word downloads | Agent4Jobs Resume";
@@ -182,15 +182,12 @@ function organization(origin: string): StructuredData {
 		"@id": `${origin}/#organization`,
 		name: "Agent4Jobs Resume",
 		url: `${origin}/`,
-		contactPoint: { "@type": "ContactPoint", contactType: "support", email: "amruth@rxresu.me" },
+		contactPoint: { "@type": "ContactPoint", contactType: "support", email: "opensourcefan.yt+agent4jobs@gmail.com" },
 		logo: { "@type": "ImageObject", url: `${origin}/pwa-512x512.png`, width: 512, height: 512 },
 		sameAs: [
 			githubUrl,
-			"https://www.linkedin.com/company/reactive-resume",
-			"https://opencollective.com/reactive-resume",
-			"https://www.reddit.com/r/reactiveresume",
-			"https://discord.gg/aSyA5ZSxpb",
-			"https://crowdin.com/project/reactive-resume",
+			"https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a",
+			"https://x.com/DavideAsBuyMe",
 		],
 	};
 }
