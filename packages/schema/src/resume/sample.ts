@@ -715,6 +715,98 @@ export const davideSampleResumeData: ResumeData = {
 	},
 };
 
+/** Alex Morgan sample for the Europass/Global template thumbnails, mirroring the homepage example. */
+export const alexSampleResumeData: ResumeData = (() => {
+	const data = structuredClone(davideSampleResumeData);
+	data.basics = {
+		name: "Alex Morgan",
+		headline: "Senior Product Designer",
+		email: "alex@morgan.design",
+		phone: "",
+		location: "Lisbon, Portugal",
+		website: { url: "https://morgan.design", label: "morgan.design" },
+		customFields: [],
+	};
+	data.summary.content =
+		"<p>Product designer with nine years of experience building design systems and research-led products for B2B teams.</p>";
+	data.sections.experience.items = [
+		{
+			id: "alex-lead-designer",
+			hidden: false,
+			company: "Northwind Labs",
+			position: "Lead Product Designer",
+			location: "Lisbon",
+			period: "2021 - Present",
+			website: emptyWebsite,
+			roles: [],
+			description:
+				"<ul><li><p>Built a shared design system used by six product teams, cutting UI review time by 40%.</p></li><li><p>Led user research for the onboarding redesign; activation rose from 31% to 44%.</p></li></ul>",
+		},
+		{
+			id: "alex-designer",
+			hidden: false,
+			company: "Parcel & Co.",
+			position: "Product Designer",
+			location: "Porto",
+			period: "2017 - 2021",
+			website: emptyWebsite,
+			roles: [],
+			description: "<ul><li><p>Shipped accessible checkout flows for web and iOS, meeting WCAG 2.1 AA.</p></li></ul>",
+		},
+	];
+	data.sections.education.items = [
+		{
+			id: "alex-education",
+			hidden: false,
+			school: "University of Porto",
+			degree: "BA, Communication Design",
+			area: "",
+			grade: "",
+			location: "Porto",
+			period: "2013 - 2017",
+			website: emptyWebsite,
+			description: "",
+		},
+	];
+	data.sections.skills.items = [
+		"Design systems",
+		"User research",
+		"Accessibility",
+		"Prototyping",
+		"Figma, HTML and CSS",
+	].map((name, index) => ({
+		id: `alex-skill-${index}`,
+		hidden: false,
+		icon: "",
+		iconColor: "",
+		name,
+		proficiency: "",
+		level: 0,
+		keywords: [],
+	}));
+	data.sections.languages.items = [
+		{ id: "alex-lang-en", hidden: false, language: "English", fluency: "Native", level: 5 },
+		{ id: "alex-lang-pt", hidden: false, language: "Portuguese", fluency: "B2", level: 3 },
+	];
+	return data;
+})();
+
+export const createAlexSampleResumeData = (template: "eu" | "global"): ResumeData => {
+	const data = structuredClone(alexSampleResumeData);
+	data.picture.hidden = template === "global";
+	data.metadata.template = template;
+	data.metadata.layout.pages = [
+		template === "eu"
+			? {
+					fullWidth: true,
+					main: ["summary", "experience", "education", "languages", "skills", "profiles"],
+					sidebar: [],
+				}
+			: { fullWidth: true, main: ["summary", "skills", "experience", "education", "languages"], sidebar: [] },
+	];
+	return data;
+};
+
 export const createDavideSampleResumeData = (template: "eu" | "global"): ResumeData => {
 	const data = structuredClone(davideSampleResumeData);
 	data.picture.hidden = template === "global";
