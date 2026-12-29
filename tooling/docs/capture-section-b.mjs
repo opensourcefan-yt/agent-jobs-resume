@@ -355,14 +355,14 @@ try {
 		// The header band is a solid block: its rows are mostly blue, unlike the
 		// blue section headings and links further down the page. Take the first
 		// tall run of such rows, so a blue divider line below cannot extend it.
-		let minX = width,
-			minY = height,
-			maxX = 0,
-			maxY = 0;
+		let minX = width;
+		let minY = height;
+		let maxX = 0;
+		let maxY = 0;
 		for (let y = 0; y < scanHeight; y++) {
-			let rowMin = width,
-				rowMax = 0,
-				blue = 0;
+			let rowMin = width;
+			let rowMax = 0;
+			let blue = 0;
 			for (let x = 0; x < width; x++) {
 				if (!isBandBlue(x, y)) continue;
 				blue++;

@@ -461,14 +461,19 @@ const scenes = {
 			globalThis.chrome = {
 				runtime: { getURL: () => "chrome-extension://fictional/" },
 				storage: {
-					local: { get: async () => ({}), set: async () => {}, remove: async () => {}, setAccessLevel: async () => {} },
+					local: {
+						get: () => Promise.resolve({}),
+						set: () => Promise.resolve(),
+						remove: () => Promise.resolve(),
+						setAccessLevel: () => Promise.resolve(),
+					},
 				},
 				tabs: {
-					query: async () => [{ id: 1, url: posting.url }],
-					create: async () => {},
+					query: () => Promise.resolve([{ id: 1, url: posting.url }]),
+					create: () => Promise.resolve(),
 				},
-				scripting: { executeScript: async () => [{ result: posting }] },
-				permissions: { request: async () => true, contains: async () => true },
+				scripting: { executeScript: () => Promise.resolve([{ result: posting }]) },
+				permissions: { request: () => Promise.resolve(true), contains: () => Promise.resolve(true) },
 			};
 		});
 		await page.goto("/capture-helper/popup.html");
@@ -819,7 +824,7 @@ const scenes = {
 	},
 	async "coach-practice-handoff"() {
 		const { context, page } = await makePage(1440, 1000);
-		const { cedarId } = await seed(page, "handoff");
+		await seed(page, "handoff");
 		await page.goto("/dashboard/career/coach");
 		await page.waitForTimeout(4000);
 		await page.locator("textarea:visible").first().fill("Ask me a question first");

@@ -63,7 +63,7 @@ function setStub(mode) {
 	stubMode = mode;
 	stubStep = 0;
 }
-function toolText(messages, name) {
+function toolText(messages, _name) {
 	for (const m of [...messages].reverse()) {
 		const text = typeof m.content === "string" ? m.content : JSON.stringify(m.content ?? "");
 		if (m.role === "tool" && text.length > 40) return text;
