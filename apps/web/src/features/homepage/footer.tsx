@@ -13,6 +13,15 @@ import { useTheme } from "@/features/theme/provider";
 
 const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
+const docsBaseUrl = "https://agent4jobs.mintlify.site";
+// The documentation exists in English plus these languages; every other interface language falls back to English.
+const docsLanguages = new Set(["it", "ro", "fr", "es", "de"]);
+
+export function getDocsUrl(locale: string | undefined, path = ""): string {
+	const language = locale?.split("-")[0]?.toLowerCase();
+	const prefix = language && docsLanguages.has(language) ? `/${language}` : "";
+	return `${docsBaseUrl}${prefix}${path}`;
+}
 // On touch, each link is a 44px row; the column gap closes so the columns don't grow.
 const linkClass =
 	"text-ink transition-colors hover:text-accent-text pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center";
@@ -21,54 +30,56 @@ type FooterLink =
 	| { label: string; href: string }
 	| { label: string; to: "/ats-checker" | "/auth/login" | "/auth/register" | "/resume-templates" };
 
-const getColumns = (story: boolean): { id: string; title: string; links: FooterLink[] }[] => [
-	{
-		id: "product",
-		title: t`Product`,
-		links: [
-			{ label: t`Templates`, to: "/resume-templates" },
-			{ label: t`Features`, href: story ? "#write" : "https://agent4jobs.vercel.app/#write" },
-			{ label: t`ATS checker`, to: "/ats-checker" },
-			{ label: t`Get started`, to: "/auth/register" },
-			{ label: t`Sign in`, to: "/auth/login" },
-		],
-	},
-	{
-		id: "resources",
-		title: t`Resources`,
-		links: [
-			{ label: t`About`, href: "https://agent4jobs.mintlify.site/getting-started" },
-			{ label: t`Documentation`, href: "https://agent4jobs.mintlify.site" },
-			{ label: t`Changelog`, href: "https://agent4jobs.mintlify.site/changelog" },
-			{ label: t`Source code`, href: githubUrl },
-			{ label: t`Self-hosting`, href: "https://agent4jobs.mintlify.site/self-hosting/docker" },
-		],
-	},
-	{
-		id: "community",
-		title: t`Community`,
-		links: [
-			{ label: t`Join Discord`, href: "https://discord.gg/jSVSJyWd2k" },
-			{ label: t`Subreddit`, href: "https://reddit.com/r/reactiveresume" },
-			{
-				label: t`Translations`,
-				href: "https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales",
-			},
-			{ label: t`Contact`, href: "mailto:opensourcefan.yt+agent4jobs@gmail.com" },
-			{ label: "LinkedIn", href: "https://www.linkedin.com/in/david-one" },
-			{ label: "DavideAsBuyMe · X", href: "https://x.com/DavideAsBuyMe" },
-			{ label: t`Report a bug`, href: `${githubUrl}/issues` },
-		],
-	},
-	{
-		id: "legal",
-		title: t`Legal`,
-		links: [
-			{ label: t`Privacy policy`, href: "https://agent4jobs.mintlify.site/legal/privacy-policy" },
-			{ label: t`MIT License`, href: licenseUrl },
-		],
-	},
-];
+const getColumns = (story: boolean): { id: string; title: string; links: FooterLink[] }[] => {
+	const docs = (path = "") => getDocsUrl(i18n.locale, path);
+	return [
+		{
+			id: "product",
+			title: t`Product`,
+			links: [
+				{ label: t`Templates`, to: "/resume-templates" },
+				{ label: t`Features`, href: story ? "#write" : "https://agent4jobs.vercel.app/#write" },
+				{ label: t`ATS checker`, to: "/ats-checker" },
+				{ label: t`Get started`, to: "/auth/register" },
+				{ label: t`Sign in`, to: "/auth/login" },
+			],
+		},
+		{
+			id: "resources",
+			title: t`Resources`,
+			links: [
+				{ label: t`About`, href: docs("/getting-started") },
+				{ label: t`Documentation`, href: docs() },
+				{ label: t`Changelog`, href: docs("/changelog") },
+				{ label: t`Source code`, href: githubUrl },
+				{ label: t`Self-hosting`, href: docs("/self-hosting/docker") },
+			],
+		},
+		{
+			id: "community",
+			title: t`Community`,
+			links: [
+				{ label: "GitHub Discussions", href: `${githubUrl}/discussions/categories/q-a` },
+				{
+					label: t`Translations`,
+					href: "https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales",
+				},
+				{ label: t`Contact`, href: "mailto:opensourcefan.yt+agent4jobs@gmail.com" },
+				{ label: "LinkedIn", href: "https://www.linkedin.com/in/davide-savo" },
+				{ label: "DavideAsBuyMe · X", href: "https://x.com/DavideAsBuyMe" },
+				{ label: t`Report a bug`, href: `${githubUrl}/issues` },
+			],
+		},
+		{
+			id: "legal",
+			title: t`Legal`,
+			links: [
+				{ label: t`Privacy policy`, href: docs("/legal/privacy-policy") },
+				{ label: t`MIT License`, href: licenseUrl },
+			],
+		},
+	];
+};
 
 function FooterLinkItem({ link }: { link: FooterLink }): ReactNode {
 	if ("to" in link) {
