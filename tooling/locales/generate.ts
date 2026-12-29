@@ -34,8 +34,7 @@ await writeFile(expectedOutput, `${JSON.stringify(expectedLabels, null, "\t")}\n
 console.log(`Updated "Expected" for ${Object.keys(expectedLabels).length} locales.`);
 
 const webPage = await generateMessageCatalog(catalogs, WEB_PAGE_SOURCE_MESSAGES);
-// English needs no catalog: the page falls back to its source strings.
-delete webPage["en-US"];
+// Keep en-US: its brand msgstr differs from the source msgid, so fallback would show the old name.
 const webPageOutput = new URL("../../packages/pdf/src/html/web-page-catalog.json", import.meta.url);
 await writeFile(webPageOutput, `${JSON.stringify(webPage, null, "\t")}\n`);
 console.log(`Updated the web page's interface text for ${Object.keys(webPage).length} locales.`);
