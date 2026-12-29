@@ -8,7 +8,7 @@ import { api, contactPermission, needsFormConsent } from "./api.mjs";
 import { setupPacket } from "./packet.mjs";
 
 const $ = (id) => document.getElementById(id);
-const hosted = "https://rxresu.me";
+const hosted = "https://agent4jobs.vercel.app";
 const description = $("description");
 const clearPacket = setupPacket();
 function formAccess(allowed) {

@@ -79,7 +79,7 @@ async function popup(url = "https://jobs.example.test/role", description = "Post
 	const sent = async () => {
 		await vi.waitFor(() => expect(chrome.tabs.create).toHaveBeenCalledOnce());
 		const dest = new URL(chrome.tabs.create.mock.calls[0]?.[0].url ?? "");
-		expect(dest.origin).toBe("https://rxresu.me");
+		expect(dest.origin).toBe("https://agent4jobs.vercel.app");
 		return JSON.parse(decodeURIComponent(dest.hash.slice(9)));
 	};
 	return { get, connect, stored, chrome, edit, sent, permissions };

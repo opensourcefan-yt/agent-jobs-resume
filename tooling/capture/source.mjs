@@ -52,7 +52,7 @@ export async function writeSources(destination, assets) {
 						: {},
 		});
 	}
-	source["README.md"] = strToU8(`# Reactive Resume extension reviewer build
+	source["README.md"] = strToU8(`# Agent4Jobs Resume extension reviewer build
 
 Use Node.js ${process.versions.node} and ${packageManager} on macOS or Linux. Run from this directory.
 
