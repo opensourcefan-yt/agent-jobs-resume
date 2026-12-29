@@ -146,7 +146,7 @@ function FaqItem({ item, index }: FaqItemProps) {
 }
 
 /**
- * 11 Questions: the answers people look for before they start, as folded notes. Opening a question circles its number
+ * Questions: the answers people look for before they start, as folded notes. Opening a question circles its number
  * in pencil, underlines it and unfolds the answer; only one stays open. The same answers go out as FAQPage structured
  * data, so search engines and assistants can quote them.
  */
