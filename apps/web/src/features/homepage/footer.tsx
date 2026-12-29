@@ -3,7 +3,6 @@ import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { useSyncExternalStore } from "react";
 import { cn } from "@reactive-resume/utils/style";
 import { getDocsUrl } from "./docs-url";
 import { getHeadline } from "./hero";
@@ -210,42 +209,23 @@ const spotLabelClass =
 const deskSizes = "(max-width: 699px) 188vw, (min-width: 1800px) 1800px, 100vw";
 
 /**
- * The desk at the end of the page: a resume, letters, a calendar, glasses and a lamp in front of an open window. Day
- * in the light theme, night in the dark one. Each drawing is blended into the page (white vanishes into the light
- * page, black into the dark one), so the desk seems to stand on the footer itself.
+ * The desk at the end of the page: a resume, letters, a calendar, glasses and a lamp in front of an open window onto
+ * the agent city-workshop, with resume drones overhead. Day in the light theme, night in the dark one. Each drawing
+ * is blended into the page (white vanishes into the light page, black into the dark one), so the desk seems to stand
+ * on the footer itself.
  */
-const subscribeCityTheme = (onChange: () => void) => {
-	window.addEventListener("storage", onChange);
-	window.addEventListener("agent4jobs-city-theme", onChange);
-	return () => {
-		window.removeEventListener("storage", onChange);
-		window.removeEventListener("agent4jobs-city-theme", onChange);
-	};
-};
-const getCityTheme = (): 1 | 2 | 3 => {
-	const fromUrl = Number(new URLSearchParams(window.location.search).get("city-theme"));
-	if (fromUrl === 2 || fromUrl === 3) return fromUrl;
-	const stored = Number(window.localStorage.getItem("agent4jobs-city-theme"));
-	return stored === 2 || stored === 3 ? stored : 1;
-};
-
 function FooterDesk() {
 	const { resolvedTheme, toggleTheme } = useTheme();
 	const lampLabel = resolvedTheme === "dark" ? t`Switch to light mode` : t`Switch to dark mode`;
-	const cityTheme = useSyncExternalStore(subscribeCityTheme, getCityTheme, () => 1 as const);
-	const chooseCityTheme = (theme: 1 | 2 | 3) => {
-		window.localStorage.setItem("agent4jobs-city-theme", String(theme));
-		window.dispatchEvent(new Event("agent4jobs-city-theme"));
-	};
 	const mode = resolvedTheme === "dark" ? "dark" : "light";
 
 	return (
 		<div className="footer-desk">
 			<div aria-hidden="true" className="footer-dawn" />
 			<img
-				key={`${cityTheme}-${mode}`}
-				src={`/illustrations/footer-city-theme${cityTheme}-${mode}-2400.webp`}
-				srcSet={`/illustrations/footer-city-theme${cityTheme}-${mode}-1600.webp 1600w, /illustrations/footer-city-theme${cityTheme}-${mode}-2400.webp 2400w`}
+				key={mode}
+				src={`/illustrations/footer-city-theme3-${mode}-2400.webp`}
+				srcSet={`/illustrations/footer-city-theme3-${mode}-1600.webp 1600w, /illustrations/footer-city-theme3-${mode}-2400.webp 2400w`}
 				sizes={deskSizes}
 				alt=""
 				width={2400}
@@ -262,27 +242,6 @@ function FooterDesk() {
 				<span className="footer-city-trail footer-city-trail-cyan" />
 				<span className="footer-city-trail footer-city-trail-magenta" />
 			</div>
-			<div
-				role="group"
-				aria-label={t`Theme`}
-				className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-line bg-bg/85 p-1 font-ui text-xs shadow-e2 backdrop-blur"
-			>
-				{([1, 2, 3] as const).map((theme) => (
-					<button
-						key={theme}
-						type="button"
-						aria-pressed={cityTheme === theme}
-						onClick={() => chooseCityTheme(theme)}
-						className={cn(
-							"min-h-8 rounded-full px-2.5 whitespace-nowrap transition-colors",
-							cityTheme === theme ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
-						)}
-					>
-						Theme {theme}
-					</button>
-				))}
-			</div>
-
 			{getDeskSpots().map((spot) => (
 				<a key={spot.href} href={spot.href} className={spotClass} style={spotStyle(spot.box)}>
 					<span aria-hidden="true" className={spotWashClass} />
