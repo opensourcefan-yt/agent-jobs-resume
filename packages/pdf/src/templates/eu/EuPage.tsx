@@ -5,9 +5,15 @@ import { useMemo } from "react";
 import { Page, StyleSheet, View } from "#react-pdf-renderer";
 import { useRender } from "../../context";
 import { findSection } from "../../section-title";
-import { useRenderedSectionIds, useResolvedNode } from "../../semantic/context";
+import {
+	SemanticNodeKeyProvider,
+	useRenderedSectionIds,
+	useResolvedNode,
+	useSemanticNodeVisible,
+	useSemanticSectionNodeKey,
+} from "../../semantic/context";
 import { semanticNodeKeys } from "../../semantic/node-keys";
-import { TemplateProvider } from "../shared/context";
+import { TemplateProvider, useTemplatePageNodeKey } from "../shared/context";
 import { filterSections } from "../shared/filtering";
 import { hasTemplatePicture } from "../shared/picture";
 import { Heading, SemanticHeaderPicture, SemanticHeaderView, SemanticRegionView, Text } from "../shared/primitives";
@@ -94,6 +100,7 @@ export const EuPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNum
 							section={section}
 							styles={styles}
 							languagesRendered={sectionIds.includes("languages")}
+							skillsRendered={sectionIds.includes("skills")}
 						/>
 					))}
 				</SemanticRegionView>
@@ -115,10 +122,12 @@ const EuSection = ({
 	section,
 	styles,
 	languagesRendered,
+	skillsRendered,
 }: {
 	section: string;
 	styles: EuStyles;
 	languagesRendered: boolean;
+	skillsRendered: boolean;
 }) => {
 	const data = useRender();
 	const messages = europassMessages(data.metadata.page.locale);
@@ -144,7 +153,8 @@ const EuSection = ({
 	// A title the user typed wins over the Europass label, like in every other template.
 	const storedTitle = findSection(data, section)?.title.trim();
 	const label = storedTitle || labels[section] || section;
-	return (
+	const custom = ["experience", "education", "languages", "skills", "profiles"].includes(section);
+	const row = (
 		<View style={styles.sectionRow}>
 			<Label styles={styles}>{label}</Label>
 			<View style={styles.sectionContent}>
@@ -155,7 +165,11 @@ const EuSection = ({
 				) : section === "languages" ? (
 					<View style={{ rowGap: 12 }}>
 						<LanguageTable styles={styles} />
-						<DigitalSkills />
+						{skillsRendered ? (
+							<EuSemanticSection sectionId="skills">
+								<DigitalSkills />
+							</EuSemanticSection>
+						) : null}
 					</View>
 				) : section === "skills" ? (
 					<DigitalSkills />
@@ -166,6 +180,25 @@ const EuSection = ({
 				)}
 			</View>
 		</View>
+	);
+	// Sections rendered by the shared Section already carry their semantic node; the Europass-specific
+	// ones need it here or they vanish from the page map and semantic stylesheet.
+	return custom ? <EuSemanticSection sectionId={section}>{row}</EuSemanticSection> : row;
+};
+
+/** The semantic section node for a Europass-rendered section, as SectionShell emits for shared sections. */
+const EuSemanticSection = ({ sectionId, children }: { sectionId: string; children: React.ReactNode }) => {
+	const pageNodeKey = useTemplatePageNodeKey();
+	const sectionNodeKey = useSemanticSectionNodeKey(pageNodeKey, sectionId);
+	const resolved = useResolvedNode(sectionNodeKey);
+	const visible = useSemanticNodeVisible(sectionNodeKey);
+	if (!visible) return null;
+	return (
+		<SemanticNodeKeyProvider nodeKey={sectionNodeKey}>
+			<View style={resolved.style} data-resume-node={sectionNodeKey}>
+				{children}
+			</View>
+		</SemanticNodeKeyProvider>
 	);
 };
 
