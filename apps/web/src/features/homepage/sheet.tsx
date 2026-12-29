@@ -341,27 +341,31 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 										<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
 											<li><ResearchBullet /></li>
 										</ul>
+										<b className="mt-[.8cqw] block font-semibold">{t`Client workstation technician`}</b>
+										<div className="opacity-78">{t`IT support · Genoa`}</div>
+										<ul className="mt-[.6cqw] list-disc ps-[2.2cqw]">
+											<li><AccessibilityBullet /></li>
+										</ul>
 									</div>
-								) : null}
-								<div>
-									<div className="flex justify-between gap-[2cqw]">
-										<b className="font-semibold">{davide ? t`Client workstation technician` : t`Product Designer`}</b>
-										<span className="grid justify-items-end whitespace-nowrap">
-											<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0)))]">
-												{davide ? t`Earlier experience` : t`2017 – 2021`}
+								) : (
+									<div>
+										<div className="flex justify-between gap-[2cqw]">
+											<b className="font-semibold">{t`Product Designer`}</b>
+											<span className="grid justify-items-end whitespace-nowrap">
+												<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0)))]">
+													{t`2017 – 2021`}
+												</span>
+												<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
+													{t`06/2017 – 2021`}
+												</span>
 											</span>
-											<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
-												{t`06/2017 – 2021`}
-											</span>
-										</span>
+										</div>
+										<div className="opacity-78">{t`Parcel & Co. · Porto`}</div>
+										<ul className="mt-[.6cqw] list-disc ps-[2.2cqw]">
+											<li><AlexAccessibilityBullet /></li>
+										</ul>
 									</div>
-									<div className="opacity-78">{davide ? t`IT support · Genoa` : t`Parcel & Co. · Porto`}</div>
-									<ul className="mt-[.6cqw] list-disc ps-[2.2cqw]">
-										<li>
-											{davide ? <AccessibilityBullet /> : <AlexAccessibilityBullet />}
-										</li>
-									</ul>
-								</div>
+								)}
 							</div>
 						</section>
 
