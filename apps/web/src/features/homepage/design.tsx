@@ -11,9 +11,10 @@ import { Sheet, sheetTemplates } from "./sheet";
 import { Doodle, SceneCaption } from "./ui";
 import { templates, templateSample } from "@/dialogs/resume/template/data";
 
-/** Each template tab replays its wipe from the start: cut to just before it, then scroll to just past it. */
-const TEMPLATE_FROM = [0, 0.06, 0.16, 0.26, 0.36, 0.46, 0.56];
-const TEMPLATE_AT = [0.03, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65];
+/** Each template tab replays its original segment: cut to the previous look's resting point, then scroll to this
+ * look's original resting point. These resting points are the approved initial states; do not shift them. */
+const TEMPLATE_FROM = [0, 0.03, 0.13, 0.23, 0.33, 0.43, 0.53];
+const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
 
 /**
  * The contact sheet the scene zooms out to: every real template, eight by three, with Alex's page in the middle cell,
