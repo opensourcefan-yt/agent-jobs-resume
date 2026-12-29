@@ -15,7 +15,7 @@ const field = "text-[oklch(0.62_0.08_150)]";
  * What the Check lens reveals: the page as a parser sees it, fields and sections, flagging the mixed dates until the
  * fix lands. The date line is where the lens comes to rest (`data-park`).
  */
-function ParsedText({ fixed }: { fixed: boolean }) {
+function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 	const { i18n } = useLingui();
 	const section = (name: string, count?: number) => (
 		<span className={field}>
@@ -50,17 +50,28 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 				<span className={field}>role</span> {t`Help Desk, second and third level`} <span className={field}>org</span>{" "}
 				{t`IT services · Genoa`}
 				<br />
-				<span className={field}>dates</span> 2019 – 2026
+				<span className={field}>dates</span>{" "}
+				<span
+					data-park
+					className={
+						phase === "fixed"
+							? "text-[oklch(0.86_0.12_150)]"
+							: phase === "warning"
+								? "text-[oklch(0.85_0.13_85)]"
+								: undefined
+					}
+				>
+					{phase === "fixed"
+						? `2019 – 2026 ✓ ${t`one format`}`
+						: phase === "warning"
+							? `04/2019 – 2026 ⚠ ${t`mixed format`}`
+							: "04/2019 – 2026"}
+				</span>
 				<span className="block truncate">
 					· <ResearchBullet />
 				</span>
 				<span className={field}>role</span> {t`Client workstation technician`} <span className={field}>org</span>{" "}
 				{t`IT support · Genoa`}
-				<br />
-				<span className={field}>dates</span>{" "}
-				<span data-park className={fixed ? "text-[oklch(0.86_0.12_150)]" : "text-[oklch(0.85_0.13_85)]"}>
-					{fixed ? `${t`2017 – 2021`} ✓ ${t`one format`}` : `${t`06/2017 – 2021`} ⚠ ${t`mixed format`}`}
-				</span>
 				<span className="block truncate">
 					· <AccessibilityBullet />
 				</span>
@@ -152,8 +163,8 @@ function ScanResult() {
 
 /** The parsed text under the lens, fixed once the date formats are made consistent. */
 function ParsedTextLive() {
-	const fixed = useLanding((state) => state.checkProgress > 0.72);
-	return <ParsedText fixed={fixed} />;
+	const progress = useLanding((state) => state.checkProgress);
+	return <ParsedText phase={progress > 0.72 ? "fixed" : progress > 0.42 ? "warning" : "initial"} />;
 }
 
 /**

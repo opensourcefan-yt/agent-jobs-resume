@@ -335,7 +335,17 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 									<div>
 										<div className="flex justify-between gap-[2cqw]">
 											<b className="font-semibold">{t`Help Desk, second and third level`}</b>
-											<span className="whitespace-nowrap opacity-70">{"2019 – 2026"}</span>
+											<span className="grid justify-items-end whitespace-nowrap [--date-fixed:clamp(0,calc((var(--chk,1)-.72)*20),1)]">
+												<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0))*(1-var(--date-fixed)))]">
+													{"04/2019 – 2026"}
+												</span>
+												<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
+													{"04/2019 – 2026"}
+												</span>
+												<span className="col-start-1 row-start-1 opacity-[calc(.7*var(--date-fixed)*(1-var(--dw,0)))]">
+													{"2019 – 2026"}
+												</span>
+											</span>
 										</div>
 										<div className="opacity-78">{t`IT services · Genoa`}</div>
 										<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
