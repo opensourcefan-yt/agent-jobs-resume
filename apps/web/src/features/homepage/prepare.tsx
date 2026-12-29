@@ -348,6 +348,26 @@ function PlanPanel() {
 	);
 }
 
+
+/**
+ * The voice to read with: the locale's own voice when the system has one, otherwise any voice at all.
+ * Firefox on Linux often has no voice for the page language (it depends on speech-dispatcher), and an
+ * utterance whose lang matches no installed voice is silently dropped there; falling back to an
+ * installed voice at least reads aloud. Local voices first, so nothing leaves the device.
+ */
+export function pickSpeechVoice(voices: SpeechSynthesisVoice[], locale: string) {
+	const wanted = locale.toLowerCase();
+	const language = wanted.slice(0, 2);
+	const matching = voices.filter((voice) => voice.lang.toLowerCase().startsWith(language));
+	const pool = matching.length > 0 ? matching : voices;
+	return (
+		pool.find((voice) => voice.lang.toLowerCase() === wanted && voice.localService) ??
+		pool.find((voice) => voice.localService) ??
+		pool.find((voice) => voice.default) ??
+		pool[0]
+	);
+}
+
 /**
  * 3 Practise: an index card with the question, read aloud on request by the browser's own voice, an answer typed in,
  * and how this attempt compares with the morning's.
@@ -358,25 +378,65 @@ function PractisePanel({ active }: { active: boolean }) {
 	const now = useTime(15 * 60 + 20);
 	const question = t`Tell me about a product improvement you led. What was your contribution, and how did you measure success?`;
 	const [speaking, setSpeaking] = useState(false);
+	// Kept alive while it speaks: a dropped utterance can be collected before it finishes.
+	const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
 	// Leaving the tab, or the page, stops the voice.
 	useEffect(() => {
 		if (!active && speaking) window.speechSynthesis.cancel();
 	}, [active, speaking]);
 	useEffect(() => () => window.speechSynthesis?.cancel(), []);
+	// Warm the voice list up: on Firefox/Linux it can arrive late, after the click.
+	useEffect(() => {
+		window.speechSynthesis?.getVoices();
+	}, []);
 
 	const hear = () => {
 		const synthesis = window.speechSynthesis;
 		if (!synthesis) return;
-		synthesis.cancel();
-		if (speaking) return setSpeaking(false);
-		const utterance = new SpeechSynthesisUtterance(question);
-		utterance.lang = i18n.locale;
-		utterance.rate = 0.98;
-		utterance.onend = () => setSpeaking(false);
-		utterance.onerror = () => setSpeaking(false);
-		synthesis.speak(utterance);
-		setSpeaking(true);
+		if (speaking) {
+			synthesis.cancel();
+			return setSpeaking(false);
+		}
+		const speak = () => {
+			const utterance = new SpeechSynthesisUtterance(question);
+			const voice = pickSpeechVoice(synthesis.getVoices(), i18n.locale);
+			if (voice) {
+				utterance.voice = voice;
+				// Say it in the voice's own language when no voice matches the page's, or Firefox/Linux stays silent.
+				utterance.lang = voice.lang.toLowerCase().startsWith(i18n.locale.slice(0, 2).toLowerCase())
+					? i18n.locale
+					: voice.lang;
+			} else {
+				utterance.lang = i18n.locale;
+			}
+			utterance.rate = 0.98;
+			utterance.onend = () => setSpeaking(false);
+			utterance.onerror = () => setSpeaking(false);
+			utteranceRef.current = utterance;
+			synthesis.resume();
+			synthesis.speak(utterance);
+			setSpeaking(true);
+		};
+		// Cancelling and speaking in the same tick can swallow the new utterance on Firefox; only
+		// cancel what is actually queued, and give it a beat before speaking.
+		if (synthesis.speaking || synthesis.pending) {
+			synthesis.cancel();
+			window.setTimeout(speak, 60);
+		} else if (synthesis.getVoices().length === 0) {
+			// Voices not loaded yet: wait briefly for them, then speak with whatever there is.
+			let spoken = false;
+			const once = () => {
+				if (spoken) return;
+				spoken = true;
+				synthesis.removeEventListener("voiceschanged", once);
+				speak();
+			};
+			synthesis.addEventListener("voiceschanged", once);
+			window.setTimeout(once, 800);
+		} else {
+			speak();
+		}
 	};
 
 	return (
