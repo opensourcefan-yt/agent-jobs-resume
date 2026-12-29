@@ -17,16 +17,20 @@ const TEMPLATE_FROM = [0, 0.03, 0.13, 0.23, 0.33, 0.43, 0.53];
 const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
 
 /**
- * The contact sheet the scene zooms out to: exactly the real templates, seven per row as in the original,
- * Europass and Global included, with no extra sample pages. The stack page shrinks into the middle cell and
- * fades out there, so the settled sheet shows the 20 templates and nothing else. The last cell stays empty.
+ * The contact sheet the scene zooms out to: seven per row as in the original, 21 sheets in all —
+ * the 20 real templates, Europass and Global included, around Davide's page in the middle cell.
+ * Alex Morgan is not in this grid.
  */
 const SHEET_COLUMNS = 7;
-const sheetCells = Array.from({ length: SHEET_COLUMNS * 3 }, (_, index) => ({
-	index,
-	template: templateSchema.options[index] ?? null,
-	rise: 30 + ((index * 37) % 60),
-}));
+const STACK_CELL = SHEET_COLUMNS + Math.floor(SHEET_COLUMNS / 2);
+const sheetCells = (() => {
+	const names = [...templateSchema.options];
+	return Array.from({ length: SHEET_COLUMNS * 3 }, (_, index) => ({
+		index,
+		template: index === STACK_CELL ? null : (names.shift() ?? null),
+		rise: 30 + ((index * 37) % 60),
+	}));
+})();
 
 /** "No. 02 · Sidebar": a look's place in the stack and its name. */
 function pageNumber(value: number, name: string) {
@@ -162,7 +166,7 @@ export function Design() {
 
 				<div
 					data-stack
-					className="absolute top-(--dpt) left-1/2 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[calc(clamp(0,var(--p)*20,1)*(1-clamp(0,(var(--z)-.85)/.15,1)))] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
+					className="absolute top-(--dpt) left-1/2 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
 				>
 					<div className="absolute inset-0 rounded-paper shadow-paper" />
 					{sheetTemplates.map((template, index) => (
@@ -192,7 +196,7 @@ export function Design() {
 						aria-hidden="true"
 						className={cn(
 							pageLabel,
-							"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-[calc(clamp(0,var(--z)*3,1)*(1-clamp(0,(var(--z)-.85)/.15,1)))] will-change-[opacity]",
+							"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-(--z) will-change-[opacity]",
 						)}
 					>
 						{t`Yours · ${templateNames[step] ?? ""}`}

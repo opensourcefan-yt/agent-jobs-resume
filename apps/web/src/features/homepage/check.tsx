@@ -72,6 +72,23 @@ function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 				</span>
 				<span className={field}>role</span> {t`Client workstation technician`} <span className={field}>org</span>{" "}
 				{t`IT support · Genoa`}
+				<br />
+				<span className={field}>dates</span>{" "}
+				<span
+					className={
+						phase === "fixed"
+							? "text-[oklch(0.86_0.12_150)]"
+							: phase === "warning"
+								? "text-[oklch(0.85_0.13_85)]"
+								: undefined
+					}
+				>
+					{phase === "fixed"
+						? `2019 – 2026 ✓ ${t`one format`}`
+						: phase === "warning"
+							? `04/2019 – 2026 ⚠ ${t`mixed format`}`
+							: "04/2019 – 2026"}
+				</span>
 				<span className="block truncate">
 					· <AccessibilityBullet />
 				</span>
