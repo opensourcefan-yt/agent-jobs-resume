@@ -8,7 +8,10 @@ import { renderToBuffer } from "../forme/testing";
 
 afterEach(() => vi.unstubAllGlobals());
 
-const render = async (template: "eu" | "global") => {
+const render = async (
+	template: "eu" | "global",
+	mutate?: (data: ReturnType<typeof createDavideSampleResumeData>) => void,
+) => {
 	const photo = await readFile(new URL("../../../../apps/web/public/photos/sample-picture.jpg", import.meta.url));
 	vi.stubGlobal(
 		"fetch",
@@ -17,6 +20,7 @@ const render = async (template: "eu" | "global") => {
 		),
 	);
 	const data = createDavideSampleResumeData(template);
+	mutate?.(data);
 	const element = createElement(ResumeDocument, { data, template }) as unknown as Parameters<typeof renderToBuffer>[0];
 	let bytes = new Uint8Array();
 	await act(async () => {
@@ -71,6 +75,43 @@ describe("Europass and Global templates", () => {
 		expect(text).not.toContain("since 1997");
 		expect(text).not.toContain("SIMTEL");
 		expect(text).not.toContain("University of Genoa");
+	});
+	it("renders Europass labels in the resume locale and keeps a typed section title", async () => {
+		const { text } = await render("eu", (data) => {
+			data.metadata.page.locale = "it-IT";
+			data.sections.experience.title = "Il mio percorso";
+		});
+		expect(text).toContain("INFORMAZIONI PERSONALI");
+		expect(text).toContain("IL MIO PERCORSO");
+		expect(text).toContain("ISTRUZIONE E FORMAZIONE");
+		expect(text).toContain("COMPETENZE PERSONALI");
+		expect(text).toContain("Lingua madre");
+		expect(text).toContain("DICHIARAZIONE");
+		expect(text).not.toContain("WORK EXPERIENCE");
+	});
+	it("keeps Europass digital skills when the languages section is off the page", async () => {
+		const { text } = await render("eu", (data) => {
+			data.metadata.layout.pages = [{ fullWidth: true, main: ["summary", "experience", "skills"], sidebar: [] }];
+		});
+		expect(text).toContain("Digital competence");
+		expect(text).toContain("Help desk");
+	});
+	it("prints Europass experience roles", async () => {
+		const { text } = await render("eu", (data) => {
+			const first = data.sections.experience.items[0];
+			if (first)
+				first.roles = [
+					{ id: "role-1", position: "Senior help desk", period: "2025 - Present", description: "<p>Escalations.</p>" },
+				];
+		});
+		expect(text).toContain("Senior help desk");
+		expect(text).toContain("Escalations.");
+	});
+	it("prints Europass custom contact fields", async () => {
+		const { text } = await render("eu", (data) => {
+			data.basics.customFields = [{ id: "cf-1", icon: "", text: "Driving licence B", link: "" }];
+		});
+		expect(text).toContain("Driving licence B");
 	});
 	it("renders Global ATS prototype without declaration", async () => {
 		const { bytes, images, text } = await render("global");

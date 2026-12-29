@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { AUTH_EMAIL_SOURCE_MESSAGES } from "@reactive-resume/email/templates/auth-messages";
+import { EUROPASS_SOURCE_MESSAGES } from "@reactive-resume/pdf/europass-messages";
 import { WEB_PAGE_SOURCE_MESSAGES } from "@reactive-resume/pdf/web-page-messages";
 import {
 	generateExpectedLabels,
@@ -38,6 +39,13 @@ delete webPage["en-US"];
 const webPageOutput = new URL("../../packages/pdf/src/html/web-page-catalog.json", import.meta.url);
 await writeFile(webPageOutput, `${JSON.stringify(webPage, null, "\t")}\n`);
 console.log(`Updated the web page's interface text for ${Object.keys(webPage).length} locales.`);
+
+const europass = await generateMessageCatalog(catalogs, EUROPASS_SOURCE_MESSAGES);
+// English needs no catalog: the template falls back to its source strings.
+delete europass["en-US"];
+const europassOutput = new URL("../../packages/pdf/src/templates/eu/europass-catalog.json", import.meta.url);
+await writeFile(europassOutput, `${JSON.stringify(europass, null, "\t")}\n`);
+console.log(`Updated the Europass template labels for ${Object.keys(europass).length} locales.`);
 
 const authEmails = await generateMessageCatalog(catalogs, AUTH_EMAIL_SOURCE_MESSAGES);
 // English needs no catalog: the emails fall back to their source strings.

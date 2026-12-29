@@ -11,6 +11,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { useEditorStore } from "../store";
+import "./europass-text";
 import { useTemplateThumbnail } from "./thumbnails";
 import { Chip, FilterField } from "@/components/calm/filter-bar";
 import { templates, templateSample } from "@/dialogs/resume/template/data";

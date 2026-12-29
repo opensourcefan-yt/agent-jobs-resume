@@ -4,6 +4,7 @@ import type { TemplateColorRoles, TemplateStyleContext, TemplateStyleSlots } fro
 import { useMemo } from "react";
 import { Page, StyleSheet, View } from "#react-pdf-renderer";
 import { useRender } from "../../context";
+import { findSection } from "../../section-title";
 import { useRenderedSectionIds, useResolvedNode } from "../../semantic/context";
 import { semanticNodeKeys } from "../../semantic/node-keys";
 import { TemplateProvider } from "../shared/context";
@@ -13,6 +14,7 @@ import { Heading, SemanticHeaderPicture, SemanticHeaderView, SemanticRegionView,
 import { Section } from "../shared/sections";
 import { composeStyles, headerNameLineHeight } from "../shared/styles";
 import { createIconSlot, useTemplateBase } from "../shared/template-base";
+import { europassMessages } from "./messages";
 
 /**
  * Europass-compatible layout, modelled on the official Europass CV structure:
@@ -27,22 +29,6 @@ const EU_GREY = "#5a6b7c";
 const EU_LINE = "#b9c9da";
 const LABEL_WIDTH = 118;
 const DATE_WIDTH = 92;
-
-const SECTION_LABELS: Record<string, string> = {
-	summary: "Profile",
-	experience: "Work experience",
-	education: "Education and training",
-	languages: "Personal skills",
-	skills: "Personal skills",
-	profiles: "Online profiles",
-	projects: "Projects",
-	certifications: "Certificates",
-	awards: "Honours and awards",
-	publications: "Publications",
-	volunteer: "Volunteering",
-	interests: "Interests",
-	references: "References",
-};
 
 type EuStyles = Omit<TemplateStyleSlots, "page"> & {
 	page: Style;
@@ -103,7 +89,12 @@ export const EuPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNum
 				{showHeader && <Header styles={styles} />}
 				<SemanticRegionView region="main" style={{ rowGap: 11 }}>
 					{sectionIds.map((section) => (
-						<EuSection key={section} section={section} styles={styles} />
+						<EuSection
+							key={section}
+							section={section}
+							styles={styles}
+							languagesRendered={sectionIds.includes("languages")}
+						/>
 					))}
 				</SemanticRegionView>
 				{showHeader && <Declaration styles={styles} />}
@@ -120,11 +111,39 @@ const Label = ({ styles, children }: { styles: EuStyles; children: string }) => 
 	</View>
 );
 
-const EuSection = ({ section, styles }: { section: string; styles: EuStyles }) => {
+const EuSection = ({
+	section,
+	styles,
+	languagesRendered,
+}: {
+	section: string;
+	styles: EuStyles;
+	languagesRendered: boolean;
+}) => {
 	const data = useRender();
-	// Official Europass has one Personal skills section: languages and digital skills together.
-	if (section === "skills" && data.sections.languages.items.some((item) => !item.hidden)) return null;
-	const label = SECTION_LABELS[section] ?? data.customSections.find((item) => item.id === section)?.title ?? section;
+	const messages = europassMessages(data.metadata.page.locale);
+	// Official Europass has one Personal skills section: languages and digital skills together. Only merge
+	// when the languages section itself is on the page, or the digital skills would vanish with it.
+	if (section === "skills" && languagesRendered && data.sections.languages.items.some((item) => !item.hidden))
+		return null;
+	const labels: Record<string, string> = {
+		summary: messages.profile,
+		experience: messages.workExperience,
+		education: messages.educationAndTraining,
+		languages: messages.personalSkills,
+		skills: messages.personalSkills,
+		profiles: messages.onlineProfiles,
+		projects: messages.projects,
+		certifications: messages.certificates,
+		awards: messages.honoursAndAwards,
+		publications: messages.publications,
+		volunteer: messages.volunteering,
+		interests: messages.interests,
+		references: messages.references,
+	};
+	// A title the user typed wins over the Europass label, like in every other template.
+	const storedTitle = findSection(data, section)?.title.trim();
+	const label = storedTitle || labels[section] || section;
 	return (
 		<View style={styles.sectionRow}>
 			<Label styles={styles}>{label}</Label>
@@ -156,12 +175,14 @@ const Entry = ({
 	title,
 	meta,
 	description,
+	extraLines = [],
 }: {
 	styles: EuStyles;
 	date: string;
 	title: string;
 	meta: string;
 	description?: string;
+	extraLines?: string[];
 }) => (
 	<View style={styles.entryRow}>
 		<View style={styles.entryDate}>
@@ -180,7 +201,7 @@ const Entry = ({
 					{meta}
 				</Text>
 			) : null}
-			{descriptionLines(description).map((line, index) => (
+			{[...descriptionLines(description), ...extraLines].map((line, index) => (
 				<Text key={index} bindSemanticNode={false}>
 					{line}
 				</Text>
@@ -227,6 +248,13 @@ const ExperienceEntries = ({ styles }: { styles: EuStyles }) => {
 						title={item.position || item.company}
 						meta={[item.position ? item.company : "", item.location].filter(Boolean).join(" · ")}
 						description={item.description}
+						extraLines={item.roles
+							.filter((role) => role.position.trim())
+							.flatMap((role) => [
+								[role.position, role.period].filter(Boolean).join(" · "),
+								...descriptionLines(role.description),
+							])
+							.filter(Boolean)}
 					/>
 				))}
 		</View>
@@ -256,16 +284,17 @@ const EducationEntries = ({ styles }: { styles: EuStyles }) => {
 };
 
 const LanguageTable = ({ styles }: { styles: EuStyles }) => {
-	const { sections } = useRender();
+	const { sections, metadata } = useRender();
+	const messages = europassMessages(metadata.page.locale);
 	const items = sections.languages.items.filter((item) => !item.hidden);
 	const motherTongues = items.filter((item) => /native|mother/i.test(item.fluency));
 	const others = items.filter((item) => !motherTongues.includes(item));
-	const columns = ["Level"];
+	const columns = [messages.level];
 	return (
 		<View style={{ rowGap: 6 }}>
 			{motherTongues.length > 0 && (
 				<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
-					Mother tongue
+					{messages.motherTongue}
 				</Text>
 			)}
 			{motherTongues.map((item) => (
@@ -280,14 +309,14 @@ const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 			))}
 			{others.length > 0 && (
 				<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
-					Other language(s)
+					{messages.otherLanguages}
 				</Text>
 			)}
 			{others.length > 0 && (
 				<View style={styles.table}>
 					<View style={styles.tableHeaderRow}>
 						<Text bindSemanticNode={false} style={[styles.tableHeaderCell, styles.tableCellFirst]}>
-							Language
+							{messages.language}
 						</Text>
 						{columns.map((column) => (
 							<Text key={column} bindSemanticNode={false} style={styles.tableHeaderCell}>
@@ -308,20 +337,20 @@ const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 				</View>
 			)}
 			<Text bindSemanticNode={false} style={{ color: EU_GREY, fontSize: 8 }}>
-				Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of
-				Reference for Languages).
+				{messages.levelsNote}
 			</Text>
 		</View>
 	);
 };
 
 const DigitalSkills = () => {
-	const { sections } = useRender();
+	const { sections, metadata } = useRender();
+	const messages = europassMessages(metadata.page.locale);
 	if (!sections.skills.items.some((item) => !item.hidden)) return null;
 	return (
 		<View style={{ rowGap: 6 }}>
 			<Text bindSemanticNode={false} style={{ color: EU_BLUE_DARK, fontWeight: 600 }}>
-				Digital competence
+				{messages.digitalCompetence}
 			</Text>
 			<Text bindSemanticNode={false}>
 				{sections.skills.items
@@ -354,22 +383,23 @@ const Profiles = ({ styles }: { styles: EuStyles }) => {
 };
 
 const Header = ({ styles }: { styles: EuStyles }) => {
-	const { basics, picture } = useRender();
+	const { basics, picture, metadata } = useRender();
+	const messages = europassMessages(metadata.page.locale);
 	const contacts: [string, string][] = [
-		["Email", basics.email],
-		["Phone", basics.phone],
-		["Location", basics.location],
-		["Website", basics.website.label || basics.website.url],
-		...basics.customFields.map((field): [string, string] => [field.name, field.value]),
-	].filter(([, value]) => value.trim()) as [string, string][];
+		[messages.email, basics.email],
+		[messages.phone, basics.phone],
+		[messages.location, basics.location],
+		[messages.website, basics.website.label || basics.website.url],
+		...basics.customFields.map((field): [string, string] => ["", field.text || field.link]),
+	].filter(([, value]) => value?.trim()) as [string, string][];
 	return (
 		<SemanticHeaderView style={styles.header}>
 			<View style={styles.headerLabel}>
 				<Text bindSemanticNode={false} style={styles.kicker}>
-					Curriculum Vitae
+					{messages.curriculumVitae}
 				</Text>
 				<Text bindSemanticNode={false} style={{ color: EU_BLUE, textTransform: "uppercase" }}>
-					Personal information
+					{messages.personalInformation}
 				</Text>
 			</View>
 			<View style={styles.headerMain}>
@@ -396,26 +426,26 @@ const Header = ({ styles }: { styles: EuStyles }) => {
 };
 
 const Declaration = ({ styles }: { styles: EuStyles }) => {
-	const { basics } = useRender();
+	const { basics, metadata } = useRender();
+	const messages = europassMessages(metadata.page.locale);
 	return (
 		<View style={styles.declaration}>
 			<View style={styles.sectionRow}>
-				<Label styles={styles}>Declaration</Label>
+				<Label styles={styles}>{messages.declaration}</Label>
 				<View style={styles.sectionContent}>
 					<Text bindSemanticNode={false} style={styles.declarationText}>
-						I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs
-						Resume; not an official Europass document.
+						{messages.declarationText}
 					</Text>
 					<View style={styles.signatureRow}>
 						<View style={styles.signatureCell}>
 							<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
-								Date
+								{messages.date}
 							</Text>
 							<View style={styles.signatureLine} />
 						</View>
 						<View style={styles.signatureCell}>
 							<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
-								Signature
+								{messages.signature}
 							</Text>
 							<Text bindSemanticNode={false}>{basics.name}</Text>
 							<View style={styles.signatureLine} />
