@@ -9,6 +9,7 @@ import { templateSchema } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { getLanguageName, isRTL, supportedLocales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
+import { getDocsUrl } from "./docs-url";
 import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
 import { useStarCount, useTotals } from "./statistics";
 import { CtaLink, SignInLink, Doodle, labelClass } from "./ui";
@@ -372,7 +373,7 @@ export function Support() {
 	const doorways: { href: string; label: string }[] = [
 		{ href: crowdinUrl, label: t`Translate the app` },
 		{ href: `${githubUrl}/issues`, label: t`Report a bug` },
-		{ href: "https://agent4jobs.mintlify.site/contributing/development", label: t`Contribute code` },
+		{ href: getDocsUrl(i18n.locale, "/contributing/development"), label: t`Contribute code` },
 	];
 
 	return (

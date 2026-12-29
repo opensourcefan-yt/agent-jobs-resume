@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { supportedLocales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
+import { getDocsUrl } from "./docs-url";
 import { SCENE } from "./scroll";
 import { Doodle, labelClass } from "./ui";
 import { serializeJsonLd } from "@/libs/seo";
@@ -65,7 +66,7 @@ function useQuestions(): Question[] {
 			id: "self-host",
 			question: t`Can I host it myself?`,
 			answer: t`Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage.`,
-			link: { label: t`Read the self-hosting guide`, href: "https://agent4jobs.mintlify.site/self-hosting/docker" },
+			link: { label: t`Read the self-hosting guide`, href: getDocsUrl(i18n.locale, "/self-hosting/docker") },
 		},
 		{
 			id: "languages",

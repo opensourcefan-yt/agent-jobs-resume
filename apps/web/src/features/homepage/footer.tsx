@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 import { cn } from "@reactive-resume/utils/style";
+import { getDocsUrl } from "./docs-url";
 import { getHeadline } from "./hero";
 import { SCENE } from "./scroll";
 import { LanguageDoorway, type LanguagePickerProps } from "./sections";
@@ -13,15 +14,6 @@ import { useTheme } from "@/features/theme/provider";
 
 const githubUrl = "https://github.com/opensourcefan-yt/agent-jobs-resume";
 const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
-const docsBaseUrl = "https://agent4jobs.mintlify.site";
-// The documentation exists in English plus these languages; every other interface language falls back to English.
-const docsLanguages = new Set(["it", "ro", "fr", "es", "de"]);
-
-export function getDocsUrl(locale: string | undefined, path = ""): string {
-	const language = locale?.split("-")[0]?.toLowerCase();
-	const prefix = language && docsLanguages.has(language) ? `/${language}` : "";
-	return `${docsBaseUrl}${prefix}${path}`;
-}
 // On touch, each link is a 44px row; the column gap closes so the columns don't grow.
 const linkClass =
 	"text-ink transition-colors hover:text-accent-text pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center";

@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { getDocsUrl } from "./footer";
+import { getDocsUrl } from "./docs-url";
 
 it("links footer resources to the documentation in the interface language, with English fallback", () => {
 	expect(getDocsUrl("it-IT", "/getting-started")).toBe("https://agent4jobs.mintlify.site/it/getting-started");
