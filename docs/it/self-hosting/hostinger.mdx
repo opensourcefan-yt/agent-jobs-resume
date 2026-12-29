@@ -30,7 +30,7 @@ Il modello distribuisce un progetto Docker Compose con cinque container:
 | Browserless (Chrome) | Un browser headless. Agent4Jobs Resume v6 genera i PDF da solo e non usa questo container. |
 
 Il database e l'archiviazione vengono eseguiti sul tuo VPS accanto all'app, non come servizi gestiti separati. Redis non è incluso; un
-singolo container dell'app non ne ha bisogno. Consulta [Come si incastrano i pezzi](/it/self-hosting/docker#how-the-pieces-fit) per sapere cosa fa ogni
+singolo container dell'app non ne ha bisogno. Consulta [Come si incastrano i pezzi](/it/self-hosting/docker#come-si-incastrano-i-pezzi) per sapere cosa fa ogni
 servizio.
 
 I segreti e le altre impostazioni obbligatorie vengono generati per te quando il progetto viene creato. L'app viene servita a un
@@ -87,7 +87,7 @@ progetto dopo la distribuzione, quindi scaricare una nuova versione spetta a te:
 
 <Steps>
   <Step title="Prima fai un backup">
-    Fai un backup del database e dei caricamenti prima di ogni aggiornamento. Consulta [Fai un backup dei tuoi dati](#back-up-your-data).
+    Fai un backup del database e dei caricamenti prima di ogni aggiornamento. Consulta [Fai un backup dei tuoi dati](#fai-un-backup-dei-tuoi-dati).
   </Step>
   <Step title="Scarica la nuova immagine e ricrea l'app">
     Ridistribuisci il progetto da Docker Manager, oppure tramite SSH esegui questo nella cartella del progetto:
@@ -108,15 +108,15 @@ Aggiorni da v5? Leggi prima [Migrazione da v5](/it/self-hosting/upgrading-to-v6)
 
 I piani VPS Hostinger includono backup settimanali dell'intero server. Per backup che puoi ripristinare da soli, o su
 un altro host, esporta il database e copia i caricamenti come descritto in [Fai un backup dei tuoi
-dati](/it/self-hosting/docker#back-up-your-data). Conserva anche una copia dei segreti generati: senza lo stesso
+dati](/it/self-hosting/docker#esegui-il-backup-dei-tuoi-dati). Conserva anche una copia dei segreti generati: senza lo stesso
 `AUTH_SECRET`, un'istanza ripristinata disconnette tutti.
 
 ## Risoluzione dei problemi
 
 Controlla il log del container dell'app in Docker Manager, oppure esegui `docker compose logs` nella cartella del progetto. La maggior parte dei problemi,
 come loop di accesso o email mancanti, è trattata nella [risoluzione dei problemi della guida
-Docker](/it/self-hosting/docker#troubleshooting). `GET /api/health` sul tuo indirizzo segnala se l'app può
-raggiungere il database e l'archiviazione; consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#check-the-health-endpoint).
+Docker](/it/self-hosting/docker#risoluzione-dei-problemi). `GET /api/health` sul tuo indirizzo segnala se l'app può
+raggiungere il database e l'archiviazione; consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#controlla-lendpoint-di-stato).
 
 Per problemi con il VPS stesso o con il modello, contatta l'assistenza Hostinger.
 

@@ -84,7 +84,7 @@ Si la hoja de estilos ya tiene una regla con ese selector exacto, hacer clic en 
 existente en lugar de añadir otra.
 
 Las reglas hechas así usan el ID de la entrada, así que solo afectan a esa entrada en este currículum. Para dar estilo a cada entrada de un
-tipo, usa en su lugar el tipo de sección (consulta [Apunta a la parte correcta de tu currículum](#apunta-a-la-parte-correcta-de-tu-curriculum)).
+tipo, usa en su lugar el tipo de sección (consulta [Apunta a la parte correcta de tu currículum](#apunta-a-la-parte-correcta-de-tu-currículum)).
 
 ## Encontrar una entrada por nombre
 
@@ -138,7 +138,7 @@ no se muestra:
    selector no coincide con nada. Comprueba la ortografía (los nombres van en minúsculas y distinguen mayúsculas), los valores de atributos y si
    la plantilla actual tiene esa parte.
 2. **Comprueba que la propiedad es admitida** para ese elemento. Consulta las [propiedades](#propiedades) y los
-   [límites del motor](#limites-del-motor) más abajo. Por ejemplo, `background-color` funciona en contenedores como `section` y
+   [límites del motor](#límites-del-motor) más abajo. Por ejemplo, `background-color` funciona en contenedores como `section` y
    `header`, pero no en elementos de texto como `field`.
 3. **Simplifica.** Reduce la regla a un selector y una declaración, confirma que funciona y luego añade más.
 4. **Comprueba el mensaje de límite.** Más de 128 KB, 1.024 reglas, 8.192 declaraciones, 64 selectores en una regla o cuatro bloques de medios anidados hace que toda la hoja de estilos sea inutilizable; el editor lo informa.
@@ -293,7 +293,7 @@ No asignes un valor a una variable `--resume-*`; crea la tuya, como `--accent`, 
 | Foto | `--resume-picture-size`, `--resume-picture-rotation`, `--resume-picture-aspect-ratio`, `--resume-picture-border-radius`, `--resume-picture-border-width`, `--resume-picture-border-color`, `--resume-picture-shadow-width`, `--resume-picture-shadow-color` |
 
 Usa `pt` para tamaños predecibles en un PDF. Las longitudes también aceptan `px`, `in`, `mm`, `cm`, `em` y `rem`, y `%` donde los
-[límites del motor](#limites-del-motor) lo permiten. `inherit` e `initial` funcionan como valores, y `!important` se respeta.
+[límites del motor](#límites-del-motor) lo permiten. `inherit` e `initial` funcionan como valores, y `!important` se respeta.
 `line-height` acepta un número o un porcentaje (un múltiplo del tamaño de fuente del texto) o una longitud como `14pt`.
 
 ### Propiedades
@@ -314,7 +314,7 @@ para que también quede fuera de las exportaciones.
 Las propiedades de texto heredadas como `color`, `font-size`, `font-weight` y `text-align` se aplican a contenedores como
 `section` e `item-header`. El texto dentro del contenedor hereda el valor a menos que una regla en un descendiente lo anule.
 El motor de hojas de estilos también resuelve `text-indent` en contenedores. El renderizador PDF lo ignora como se describe en los
-[límites del motor](#limites-del-motor). Las propiedades no heredadas como `text-decoration` y `text-overflow` solo se aplican a
+[límites del motor](#límites-del-motor). Las propiedades no heredadas como `text-decoration` y `text-overflow` solo se aplican a
 elementos de texto.
 
 Los fondos deben ser colores planos. Los degradados como `linear-gradient(...)` no se admiten:

@@ -39,7 +39,9 @@ export async function checkDocs(root) {
 					const anchors = new Set();
 					const counts = new Map();
 					for (const match of text.matchAll(/^#{1,6}\s+(.+)$/gm)) {
-						const id = slug(match[1]);
+						const custom = match[1].match(/\{#([^}]+)\}\s*$/);
+						if (custom) anchors.add(custom[1]);
+						const id = slug(match[1].replace(/\{#[^}]+\}\s*$/, ""));
 						const count = counts.get(id) ?? 0;
 						anchors.add(count ? `${id}-${count}` : id);
 						counts.set(id, count + 1);

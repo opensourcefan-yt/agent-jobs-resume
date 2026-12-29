@@ -46,7 +46,7 @@ attivare una funzionalità facoltativa.
 | `PORT`            | `3000`                     | Porta su cui ascolta il server di produzione. L'immagine ufficiale la imposta a `3000`. Se la cambi, aggiorna di conseguenza la mappatura delle porte e il controllo di integrità.                                                                                                                                                                                                                                                             |
 | `NODE_ENV`        | `production` nell'immagine | Quando è `production`, il server ascolta su `PORT` e attiva la limitazione della frequenza. Lasciala come la imposta l'immagine.                                                                                                                                                                                                                                                                                                               |
 | `SERVER_PORT`     | `3001`                     | Porta su cui ascolta il server quando `NODE_ENV` non è `production`, cioè la configurazione di sviluppo locale. Ignorata dall'immagine.                                                                                                                                                                                                                                                                                                        |
-| `ROOT_RESUME_ID`  | non impostata              | Mostra un curriculum pubblico su `/` invece della home page. Vedi [Mostrare un curriculum al tuo indirizzo radice](/it/self-hosting/examples#show-one-resume-at-your-root-address).                                                                                                                                                                                                                                                            |
+| `ROOT_RESUME_ID`  | non impostata              | Mostra un curriculum pubblico su `/` invece della home page. Vedi [Mostrare un curriculum al tuo indirizzo radice](/it/self-hosting/examples#mostrare-un-curriculum-allindirizzo-radice).                                                                                                                                                                                                                                                            |
 | `TRUSTED_PROXIES` | vuota (nessuna fiducia)    | Indirizzi IPv4/IPv6 o CIDR dei tuoi reverse proxy, separati da virgola. Il server Node accetta `X-Forwarded-For` solo da un peer socket fidato, percorre la catena da destra a sinistra attraverso i salti fidati e usa il primo indirizzo non fidato per i limiti basati su IP. Le catene malformate ricadono sull'indirizzo socket. Vedi [Fiducia nel reverse proxy](#fiducia-nel-reverse-proxy).                                            |
 | `APP_REVISION`    | non impostata              | SHA completo facoltativo di un commit Git: esattamente 40 caratteri esadecimali minuscoli. `/api/health` lo riporta come `revision`, oppure `null` quando non è impostata. Le build Docker ufficiali incorporano il loro SHA sorgente; le build personalizzate possono usare l'argomento di build Docker o impostare la variabile a runtime. Sono metadati di distribuzione, non un controllo di integrità né una sostituzione della versione. |
 
@@ -68,7 +68,7 @@ o aggiungere correttamente l'indirizzo effettivo del peer. Non usare mai `0.0.0.
 la propria identità e aggirare i limiti di frequenza. Se davanti c'è un altro proxy o una CDN, configura anche quel confine di fiducia e
 fidati solo degli indirizzi intermediari che controlli. Vercel e Cloudflare usano i loro adattatori di distribuzione per risolvere
 l'indirizzo del client; questa variabile configura il percorso Node basato su socket. Cloudron fornisce il suo indirizzo proxy quando
-non è impostato nessun valore esplicito. Vedi gli [esempi sicuri di proxy Docker](/it/self-hosting/examples#what-every-reverse-proxy-needs).
+non è impostato nessun valore esplicito. Vedi gli [esempi sicuri di proxy Docker](/it/self-hosting/examples#cosa-serve-a-ogni-reverse-proxy).
 
 ## Secondo dominio e domini personalizzati
 
@@ -272,7 +272,7 @@ Redis è facoltativo su un singolo server. Senza di esso, tutto funziona, con qu
   tra tutte le sottoscrizioni attive.
 
 Imposta `REDIS_URL` quando esegui più di un processo server, o quando vuoi che le risposte sopravvivano a un ricaricamento. Quando Redis è
-configurato, l'[endpoint di integrità](/it/self-hosting/docker#check-the-health-endpoint) lo controlla anche.
+configurato, l'[endpoint di integrità](/it/self-hosting/docker#controlla-lendpoint-di-stato) lo controlla anche.
 
 Per l'autenticazione solo con password (`redis-server --requirepass`), lascia il nome utente vuoto —
 `redis://:<password>@<host>` — oppure usa l'utente ACL integrato, `redis://default:<password>@<host>`. Un nome utente con nome
@@ -287,7 +287,7 @@ I provider AI salvati e le conversazioni dell'Assistente sono mantenuti in Postg
 | ------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CRON_SECRET` | non impostata | Autentica `GET` e `POST /api/career/run` con `Authorization: Bearer <secret>`. Almeno 16 caratteri; generalo con `openssl rand -hex 32`. Obbligatoria per Vercel Cron o uno scheduler HTTP esterno. Node.js/Docker e Cloudflare pianificano internamente senza questo token. |
 
-Senza `CRON_SECRET`, il runner HTTP restituisce `404`; un token bearer non valido restituisce `401`. Su Vercel, imposta il segreto nell'ambiente Production e ridistribuisci così che Vercel Cron possa fornirlo. Gli utenti devono comunque aderire a ogni pianificazione. Vedi [Pianificazione Carriera](/it/contributing/career-platform#operate-scheduled-work) per tempi di distribuzione e verifica, e [Self-hosting su Vercel](/it/self-hosting/vercel#scheduled-career-work) per la sua configurazione.
+Senza `CRON_SECRET`, il runner HTTP restituisce `404`; un token bearer non valido restituisce `401`. Su Vercel, imposta il segreto nell'ambiente Production e ridistribuisci così che Vercel Cron possa fornirlo. Gli utenti devono comunque aderire a ogni pianificazione. Vedi [Pianificazione Carriera](/it/contributing/career-platform#gestisci-il-lavoro-pianificato) per tempi di distribuzione e verifica, e [Self-hosting su Vercel](/it/self-hosting/vercel#lavoro-carriera-pianificato) per la sua configurazione.
 
 ## Accesso web
 
@@ -318,7 +318,7 @@ Ogni Paese di ricerca di un utente è una richiesta SearXNG, usando la sua lingu
 indipendentemente dalla lingua dell'interfaccia. La lettura usa ancora la connessione web, poi il lettore
 integrato, quindi i siti che bloccano le semplici richieste richiedono ancora Firecrawl, Tavily o Exa. Con essa impostata, **Prova la connessione** prova
 la ricerca contro SearXNG e la lettura contro la connessione. Vedi
-[Cercare direttamente da Agent4Jobs Resume](/it/self-hosting/job-search-and-ai#search-directly-from-reactive-resume).
+[Cercare direttamente da Agent4Jobs Resume](/it/self-hosting/job-search-and-ai#cerca-direttamente-da-agent4jobs-resume).
 
 Le connessioni abilitano la ricerca per parola chiave in Candidature e gli strumenti web dell'assistente. L'importazione da URL usa il lettore selezionato, poi
 ricade sul lettore integrato in caso di errori recuperabili. Salvare testo incollato e la preparazione manuale funzionano senza

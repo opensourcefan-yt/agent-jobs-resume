@@ -109,7 +109,7 @@ Adjunta este PDF como el currículum que envié a Northwind Games.
 Quita el PDF de la carta de presentación de la candidatura de Blue Harbor Studio.
 ```
 
-`attach_application_document` acepta un PDF de currículum y un PDF de carta de presentación por candidatura, de hasta 10 MiB cada uno. El `dataBase64` en línea está limitado a 3 MiB de texto codificado (unos 2,25 MiB de bytes de archivo). Para un PDF más grande, súbelo primero bajo tu cuenta y proporciona en su lugar su `storagePath` de tu propiedad. Proporciona exactamente uno de `dataBase64` o `storagePath`; no pueden usarse URL externas ni archivos de otros usuarios. Consulta [Límites y referencias de archivos](/es/guides/using-the-mcp-server#limites-y-referencias-de-archivos).
+`attach_application_document` acepta un PDF de currículum y un PDF de carta de presentación por candidatura, de hasta 10 MiB cada uno. El `dataBase64` en línea está limitado a 3 MiB de texto codificado (unos 2,25 MiB de bytes de archivo). Para un PDF más grande, súbelo primero bajo tu cuenta y proporciona en su lugar su `storagePath` de tu propiedad. Proporciona exactamente uno de `dataBase64` o `storagePath`; no pueden usarse URL externas ni archivos de otros usuarios. Consulta [Límites y referencias de archivos](/es/guides/using-the-mcp-server#límites-y-referencias-de-archivos).
 
 Adjuntar un archivo nuevo reemplaza el antiguo. Descargar un PDF adjunto requiere autenticación como su propietario con permiso de lectura; otras solicitudes reciben una respuesta 404. Adjuntar un archivo nunca lo envía a un empleador.
 

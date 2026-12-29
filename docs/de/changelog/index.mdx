@@ -973,7 +973,7 @@ on **2026-10-02**. For a shorter orientation, read
 
 ## Integrationen und Authentifizierung
 
-- **Changed cover-letter REST endpoints.** REST clients must migrate from `/api/openapi/coverLetters/*` to `/api/openapi/cover-letters` resource paths and the documented HTTP methods; the old URLs now return `404`. Follow the [endpoint migration guide](https://agent4jobs.mintlify.site/de/guides/using-the-api#cover-letter-rest-endpoint-migration) and regenerate SDKs from your instance's OpenAPI spec. Existing `/api/rpc` clients are unaffected. Thanks to [@emanuelet](https://github.com/emanuelet). [fbf1f8fba](https://github.com/reactive-resume/reactive-resume/commit/fbf1f8fba)
+- **Changed cover-letter REST endpoints.** REST clients must migrate from `/api/openapi/coverLetters/*` to `/api/openapi/cover-letters` resource paths and the documented HTTP methods; the old URLs now return `404`. Follow the [endpoint migration guide](https://agent4jobs.mintlify.site/de/guides/using-the-api#änderungen-gegenüber-v5) and regenerate SDKs from your instance's OpenAPI spec. Existing `/api/rpc` clients are unaffected. Thanks to [@emanuelet](https://github.com/emanuelet). [fbf1f8fba](https://github.com/reactive-resume/reactive-resume/commit/fbf1f8fba)
 - Fixed OAuth registration for MCP clients that request client-secret authentication, allowing integrations such as Composio to complete their token exchange. [3fc0896a3](https://github.com/reactive-resume/reactive-resume/commit/3fc0896a3)
 - Improved MCP tool descriptions and action hints so connected clients can identify operations that replace content, change public access, or send data to a configured provider. [81341a107](https://github.com/reactive-resume/reactive-resume/commit/81341a107)
 

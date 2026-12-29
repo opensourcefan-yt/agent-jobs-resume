@@ -57,7 +57,7 @@ Quote e uso consentito dipendono dai tuoi piani Vercel, Neon e Upstash. Controll
   <Step title="Avvia la procedura guidata">
     Seleziona il pulsante:
 
-    [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Freactive-resume%2Freactive-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fagent4jobs.mintlify.site%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
+    [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Freactive-resume%2Freactive-resume&project-name=reactive-resume&repository-name=reactive-resume&env=AUTH_SECRET%2CENCRYPTION_SECRET&envDescription=Generate+two+independent+secrets+with+openssl+rand+-hex+32.+Keep+these+values+across+deployments.&envLink=https%3A%2F%2Fagent4jobs.mintlify.site%2Fit%2Fself-hosting%2Fvercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
 
   </Step>
 
@@ -95,7 +95,7 @@ Quote e uso consentito dipendono dai tuoi piani Vercel, Neon e Upstash. Controll
 
 Imposta un `CRON_SECRET` casuale separato (almeno 16 caratteri) nell'ambiente **Production** e ridistribuisci. Generalo con `openssl rand -hex 32`. Vercel Cron invia `GET /api/career/run` con `Authorization: Bearer <CRON_SECRET>` automaticamente; non serve un servizio cron separato. Senza questo token, la pianificazione non è disponibile e l'esecutore HTTP è chiuso. Cron gira su distribuzioni di produzione.
 
-Gli utenti abilitano le proprie ricerche, attività di preparazione e promemoria. Verifica un promemoria dovuto dopo la distribuzione; vedi [pianificazione carriera](/it/contributing/career-platform#operate-scheduled-work) per limiti di consegna e riprova.
+Gli utenti abilitano le proprie ricerche, attività di preparazione e promemoria. Verifica un promemoria dovuto dopo la distribuzione; vedi [pianificazione carriera](/it/contributing/career-platform#gestisci-il-lavoro-pianificato) per limiti di consegna e riprova.
 
 ## Usa un dominio personalizzato
 

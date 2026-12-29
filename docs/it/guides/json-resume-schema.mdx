@@ -77,7 +77,7 @@ Una voce competenza non ha campo `description`. Usa `keywords` per strumenti o a
 
 ## Cose da sapere
 
-- **Date.** Le voci datate hanno un oggetto `dates` con `start`, `end` (un anno come `"2022"` o un anno e mese come `"2022-03"`) e `present`. Il testo in `period` (o `date` per premi, certificazioni e pubblicazioni) è ancora obbligatorio e ancora esportato, ma Agent4Jobs Resume lo riscrive da `dates` ogni volta che salva. Scrivi `dates`. Vedi [Usare l'API patch](/it/guides/using-the-patch-api#dates).
+- **Date.** Le voci datate hanno un oggetto `dates` con `start`, `end` (un anno come `"2022"` o un anno e mese come `"2022-03"`) e `present`. Il testo in `period` (o `date` per premi, certificazioni e pubblicazioni) è ancora obbligatorio e ancora esportato, ma Agent4Jobs Resume lo riscrive da `dates` ogni volta che salva. Scrivi `dates`. Vedi [Usare l'API patch](/it/guides/using-the-patch-api#date).
 - **Il testo formattato è HTML.** Campi come `description` e `summary.content` contengono stringhe HTML.
 - **ID.** Ogni voce e sezione personalizzata richiede un `id` univoco. Usa un UUID.
 - **Lettere di presentazione.** Lo schema accetta ancora sezioni personalizzate di tipo `cover-letter` così le esportazioni più vecchie restano valide. Quando salvi o importi un curriculum del genere, Agent4Jobs Resume sposta ogni lettera in una lettera di presentazione propria e rimuove la sezione. Vedi [Scrivere una lettera di presentazione](/it/guides/writing-a-cover-letter).

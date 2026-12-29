@@ -263,7 +263,7 @@ spec:
 
 Sostituisci `resume.example.com`, `ingressClassName` e `cluster-issuer` con i tuoi valori e punta il DNS al
 controller Ingress. Le annotazioni consentono all'Ingress di accettare allegati Assistente fino a 25 MB e risposte in streaming
-che richiedono fino a 4 minuti; [Cosa serve a ogni reverse proxy](/it/self-hosting/examples#what-every-reverse-proxy-needs)
+che richiedono fino a 4 minuti; [Cosa serve a ogni reverse proxy](/it/self-hosting/examples#cosa-serve-a-ogni-reverse-proxy)
 spiega perché. Quella sezione tratta anche gli header IP client: assicurati che il controller non trasmetta
 header `CF-Connecting-IP`, `CF-Connecting-IPv6` o `True-Client-IP` inviati dai client, altrimenti possono aggirare i limiti
 di velocità per IP.
@@ -323,7 +323,7 @@ imposta `STORAGE_HEALTHCHECK_TIMEOUT_MS` (millisecondi) nel Secret dell'app. Imp
 sopra quella durata (per esempio, `STORAGE_HEALTHCHECK_TIMEOUT_MS=10000` e `timeoutSeconds: 11`). I controlli database e
 Redis mantengono le scadenze di 1,5 secondi.
 
-Consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#check-the-health-endpoint) per il formato di risposta. Per chiamarlo
+Consulta [Controlla l'endpoint di salute](/it/self-hosting/docker#controlla-lendpoint-di-stato) per il formato di risposta. Per chiamarlo
 tu stesso:
 
 ```bash
@@ -336,7 +336,7 @@ curl http://localhost:3000/api/health
 L'esempio esegue una replica perché i caricamenti vivono su un volume `ReadWriteOnce`. Per eseguirne di più:
 
 1. Passa i caricamenti ad archiviazione compatibile con S3: aggiungi le variabili `S3_*` al Secret, poi rimuovi PVC, volume e
-   montaggio `/app/data`. Consulta [Memorizza i caricamenti in archiviazione compatibile con S3](/it/self-hosting/examples#store-uploads-in-s3-compatible-storage).
+   montaggio `/app/data`. Consulta [Memorizza i caricamenti in archiviazione compatibile con S3](/it/self-hosting/examples#conservare-i-caricamenti-in-uno-storage-compatibile-con-s3).
 2. Aggiungi Redis e imposta `REDIS_URL` nel Secret, in modo che limiti di velocità, interruzione risposte Assistente e aggiornamenti in diretta funzionino
    tra i Pod.
 3. Cambia `strategy` in `RollingUpdate` e aumenta `replicas`.

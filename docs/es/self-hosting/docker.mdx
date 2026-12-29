@@ -161,7 +161,7 @@ Pi 4 o más nueva con un sistema operativo de 64 bits.
 
     Inicias sesión de inmediato. Agent4Jobs Resume también envía un correo de verificación, pero no tienes que abrirlo para
     usar la app. Sin ajustes SMTP el correo no se envía y la dirección permanece sin verificar; el registro de la app registra
-    solo el destinatario y el asunto, nunca el enlace. Consulta [Correo electrónico](/es/self-hosting/environment-variables#correo-electronico) para lo que
+    solo el destinatario y el asunto, nunca el enlace. Consulta [Correo electrónico](/es/self-hosting/environment-variables#correo-electrónico) para lo que
     eso desactiva.
 
   </Step>
@@ -172,7 +172,7 @@ Tu instancia está en ejecución. A continuación, podrías querer:
 - **Mantenerla privada.** Después de que exista tu propia cuenta, añade `FLAG_DISABLE_SIGNUPS="true"` a `.env` y ejecuta
   `docker compose up -d`. Nadie más puede registrarse; las cuentas existentes siguen funcionando.
 - **Autoalojar fuentes de currículum.** Establece `FONT_MIRROR_URL` tras preparar un espejo estático de fuentes. Consulta [Espejado de fuentes](/es/self-hosting/fonts) para configuración Docker, cobertura de clientes y verificación.
-- **Enviar correos reales.** Añade los ajustes `SMTP_*` de la [referencia](/es/self-hosting/environment-variables#correo-electronico).
+- **Enviar correos reales.** Añade los ajustes `SMTP_*` de la [referencia](/es/self-hosting/environment-variables#correo-electrónico).
 - **Activar búsqueda de empleo e IA.** Conecta servicios compartidos de Firecrawl e IA, o activa claves personales con
   `ENCRYPTION_SECRET`. Consulta [Búsqueda de empleo e IA](/es/self-hosting/job-search-and-ai).
 - **Servirla por HTTPS.** Pon un proxy inverso delante y establece `APP_URL` en la dirección pública `https://`. Consulta

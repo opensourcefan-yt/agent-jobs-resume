@@ -285,7 +285,7 @@ L'app web parla con il server tramite oRPC su `/api/rpc`, usando le stesse proce
 
 Se hai sviluppato con l'API v5, controlla queste modifiche:
 
-- **Date strutturate.** Le voci datate hanno un oggetto `dates` (`start`, `end`, `present`). I campi di testo `period` e `date` vengono ancora restituiti, ma il server li riscrive da `dates` a ogni salvataggio, quindi scrivere solo il testo non ha effetto. Vedi [Usare l'API patch](/it/guides/using-the-patch-api#dates).
+- **Date strutturate.** Le voci datate hanno un oggetto `dates` (`start`, `end`, `present`). I campi di testo `period` e `date` vengono ancora restituiti, ma il server li riscrive da `dates` a ogni salvataggio, quindi scrivere solo il testo non ha effetto. Vedi [Usare l'API patch](/it/guides/using-the-patch-api#date).
 - **Le lettere di presentazione sono documenti propri.** I curriculum non contengono più lettere di presentazione. Usa gli endpoint `/cover-letters`. Se invii un curriculum che contiene ancora una sezione lettera di presentazione (ad esempio una vecchia esportazione), il server salva ciascuna lettera come lettera di presentazione separata e rimuove la sezione dal curriculum.
 - **Collegamento alla candidatura.** `GET /resumes/{id}` include `applicationId` per un curriculum adattato. Cestino e denominazione automatica restano gestiti tramite l'API dei documenti.
 - **Nessun PDF della lettera di presentazione dai curriculum.** `GET /resumes/{id}/pdf` accetta solo `target=resume` (o nessun target). I vecchi link di download firmati che chiedono una lettera di presentazione restituiscono `404`.

@@ -14,7 +14,7 @@ Usa questa guida quando gestisci un server Agent4Jobs Resume e vuoi un indirizzo
 | Dominio verificato di un utente, per esempio `https://jane.example.net` | Sito personale del curriculum di un account | Il curriculum principale di quell'account su `/` |
 | `ROOT_RESUME_ID` | Trasforma la home della tua istanza in un curriculum | Il curriculum pubblico scelto su `/`, mentre l'applicazione mantiene le sue rotte abituali |
 
-Un alias non sposta account né crea un altro database. Un dominio personalizzato non ospita l'editor. Scegli `ROOT_RESUME_ID` per un'istanza personale che ha bisogno solo della propria home; vedi [Mostra un curriculum all'indirizzo radice](/it/self-hosting/examples#show-one-resume-at-your-root-address).
+Un alias non sposta account né crea un altro database. Un dominio personalizzato non ospita l'editor. Scegli `ROOT_RESUME_ID` per un'istanza personale che ha bisogno solo della propria home; vedi [Mostra un curriculum all'indirizzo radice](/it/self-hosting/examples#mostrare-un-curriculum-allindirizzo-radice).
 
 ## Aggiungi un dominio alias
 
@@ -92,7 +92,7 @@ v6.0.7 aggiunge una tabella `custom_domain` e le colonne del curriculum `show_in
 
 I curriculum esistenti mantengono stato pubblico/privato e impostazioni di download. Indicizzazione nei motori di ricerca e nascondimento dei contatti sono disattivati per impostazione predefinita e nessun curriculum diventa principale automaticamente. Gli indirizzi pubblici esistenti restano validi, inclusi quelli più vecchi più lunghi di 64 caratteri. Gli indirizzi nuovi o modificati usano lettere minuscole e numeri separati da trattini singoli, fino a 64 caratteri. Un indirizzo rinominato reindirizza per 30 giorni.
 
-Non servono nuove variabili di dominio se continui a usare l'indirizzo principale. I link pubblici esistenti ora mostrano pagine HTML responsive del curriculum; il PDF pubblico resta un download separato. Rivedi le regole del proxy così che sia i percorsi dei curriculum sia le loro richieste `/api/resumes/…` raggiungano l'app. Se mantieni un client API, vedi [comportamento API di condivisione](/it/guides/using-the-api#public-sharing-settings).
+Non servono nuove variabili di dominio se continui a usare l'indirizzo principale. I link pubblici esistenti ora mostrano pagine HTML responsive del curriculum; il PDF pubblico resta un download separato. Rivedi le regole del proxy così che sia i percorsi dei curriculum sia le loro richieste `/api/resumes/…` raggiungano l'app. Se mantieni un client API, vedi [comportamento API di condivisione](/it/guides/using-the-api#impostazioni-di-condivisione-pubblica).
 
 ## Risoluzione dei problemi
 

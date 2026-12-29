@@ -30,7 +30,7 @@ La plantilla despliega un proyecto de Docker Compose con cinco contenedores:
 | Browserless (Chrome) | Un navegador sin interfaz. Agent4Jobs Resume v6 renderiza los PDF por sí mismo y no usa este contenedor. |
 
 La base de datos y el almacenamiento se ejecutan en tu VPS junto a la app, no como servicios gestionados separados. Redis no está incluido; un
-solo contenedor de app no lo necesita. Consulta [Cómo encajan las piezas](/es/self-hosting/docker#como-encajan-las-piezas) para ver qué hace cada
+solo contenedor de app no lo necesita. Consulta [Cómo encajan las piezas](/es/self-hosting/docker#cómo-encajan-las-piezas) para ver qué hace cada
 servicio.
 
 Los secretos y otros ajustes necesarios se generan por ti cuando se crea el proyecto. La app se sirve en una
@@ -67,7 +67,7 @@ y ejecutando `docker compose up -d` en su carpeta. La app se reinicia con los nu
 
 - **Mantenlo privado.** Después de que exista tu propia cuenta, establece `FLAG_DISABLE_SIGNUPS="true"`. Nadie más puede registrarse;
   las cuentas existentes siguen funcionando.
-- **Envía correos reales.** Añade los ajustes `SMTP_*` de la [referencia](/es/self-hosting/environment-variables#correo-electronico) para que
+- **Envía correos reales.** Añade los ajustes `SMTP_*` de la [referencia](/es/self-hosting/environment-variables#correo-electrónico) para que
   los correos de verificación y restablecimiento de contraseña lleguen a tu bandeja de entrada.
 - **Usa tu propio dominio.** Apunta un registro DNS del dominio a tu VPS, añade el dominio a los ajustes de proxy del proyecto
   y establece `APP_URL` en la nueva dirección `https://`.
@@ -115,7 +115,7 @@ datos](/es/self-hosting/docker#haz-una-copia-de-seguridad-de-tus-datos). Guarda 
 
 Comprueba el registro del contenedor de la app en Docker Manager, o ejecuta `docker compose logs` en la carpeta del proyecto. La mayoría de los problemas,
 como bucles de inicio de sesión o correos faltantes, están cubiertos en la [solución de problemas de la guía de
-Docker](/es/self-hosting/docker#solucion-de-problemas). `GET /api/health` en tu dirección informa si la app puede
+Docker](/es/self-hosting/docker#solución-de-problemas). `GET /api/health` en tu dirección informa si la app puede
 alcanzar su base de datos y almacenamiento; consulta [Comprobar el endpoint de estado](/es/self-hosting/docker#comprobar-el-endpoint-de-estado).
 
 Para problemas con el propio VPS o la plantilla, contacta con el soporte de Hostinger.

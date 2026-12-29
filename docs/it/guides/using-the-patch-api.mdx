@@ -43,7 +43,7 @@ Il corpo contiene le operazioni e, facoltativamente, la versione del curriculum 
 | Campo               | Obbligatorio | Descrizione                                                                                                                                                                        |
 | ------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `operations`        | Sì           | Almeno un'operazione JSON Patch. Vengono eseguite in ordine.                                                                                                                       |
-| `expectedUpdatedAt` | No           | Il valore `updatedAt` del curriculum quando lo hai letto. Se da allora il curriculum è cambiato, la patch viene rifiutata con `409`. Vedi [Evitare di sovrascrivere altre modifiche](#avoid-overwriting-other-edits). |
+| `expectedUpdatedAt` | No           | Il valore `updatedAt` del curriculum quando lo hai letto. Se da allora il curriculum è cambiato, la patch viene rifiutata con `409`. Vedi [Evitare di sovrascrivere altre modifiche](#evitare-di-sovrascrivere-altre-modifiche). |
 
 Ogni operazione ha queste proprietà:
 

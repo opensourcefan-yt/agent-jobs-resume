@@ -125,7 +125,7 @@ Per un dominio personalizzato, aggiungilo al Worker in Cloudflare e aggiorna `AP
 
 `wrangler.jsonc` alla radice include un Cron Trigger una volta al minuto. La distribuzione lo registra automaticamente. Il gestore `scheduled()` del Worker esegue direttamente i lavori di carriera dovuti usando Hyperdrive, R2 e Durable Objects; non servono scheduler esterno, Redis o token di autenticazione del runner. Gli utenti attivano esplicitamente le proprie pianificazioni. Le modifiche ai trigger possono richiedere fino a 15 minuti per propagarsi.
 
-Verifica un promemoria dovuto dopo la distribuzione e controlla lo stato degli eventi Cron Trigger. I tick minuto per minuto interrogano PostgreSQL anche senza lavoro dovuto e possono mantenere attivo un database. Vedi [pianificazione di carriera](/it/contributing/career-platform#operate-scheduled-work) e [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+Verifica un promemoria dovuto dopo la distribuzione e controlla lo stato degli eventi Cron Trigger. I tick minuto per minuto interrogano PostgreSQL anche senza lavoro dovuto e possono mantenere attivo un database. Vedi [pianificazione di carriera](/it/contributing/career-platform#gestisci-il-lavoro-pianificato) e [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
 
 ## Differenze di runtime
 
