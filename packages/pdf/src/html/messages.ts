@@ -2,6 +2,7 @@ import webPageCatalog from "./web-page-catalog.json";
 
 /** The interface text on a web page, in English; `web-page-catalog.json` translates it (`pnpm pdf:translations`). */
 const ENGLISH = {
+	brandName: "Reactive Resume",
 	downloadPdf: "Download PDF",
 	download: "Download",
 	downloadWord: "Download Word",

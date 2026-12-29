@@ -8,7 +8,7 @@ import { getFeatureFlags } from "@reactive-resume/api/features/flags";
 import { getHomepageStatistics } from "@reactive-resume/api/features/statistics/cache";
 import { getPublicAuthProviders } from "@reactive-resume/auth/providers";
 import { env } from "@reactive-resume/env/server";
-import { jsonLdScript, socialMetaTags } from "@reactive-resume/pdf/web-page-document";
+import { jsonLdScript, socialMetaTags, webPageMessages } from "@reactive-resume/pdf/web-page-document";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { isAppSectionPath, isFeedbackPath, RESERVED_SEGMENTS } from "@reactive-resume/utils/app-paths";
 import { defaultLocale, getLocaleAlternates, languageTag, localizedUrl } from "@reactive-resume/utils/locale";
@@ -297,7 +297,7 @@ function createPageSeoMarkup(options: PageSeoOptions) {
 		<link rel="canonical" href="${url}">
 		${alternates}
 		<meta property="og:locale" content="${options.locale.replace("-", "_")}">
-		${socialMetaTags({ type: "website", title: options.title, description: options.description, url, image: options.imageUrl })}
+		${socialMetaTags({ siteName: escapeHtml(webPageMessages(options.locale).brandName), type: "website", title: options.title, description: options.description, url, image: options.imageUrl })}
 		${jsonLdScript(options.structuredData)}
 	`;
 }
