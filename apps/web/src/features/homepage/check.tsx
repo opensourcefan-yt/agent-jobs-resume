@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
-import { designSystemBullet, ProfileSummary, Sheet } from "./sheet";
+import { AccessibilityBullet, designSystemBullet, ProfileSummary, ResearchBullet, Sheet } from "./sheet";
 import { Doodle, labelClass, SceneCaption } from "./ui";
 
 const field = "text-[oklch(0.62_0.08_150)]";
@@ -31,8 +31,8 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 				<br />
 				<span className={field}>title</span> {t`Help Desk Specialist`}
 				<br />
-				<span className={field}>email</span> opensourcefan.yt+agent4jobs@gmail.com <span className={field}>loc</span> {t`Genoa, Italy`}{" "}
-				<span className={field}>url</span> opensourcefan.pages.dev
+				<span className={field}>email</span> opensourcefan.yt+agent4jobs@gmail.com <span className={field}>loc</span>{" "}
+				{t`Genoa, Italy`} <span className={field}>url</span> github.com/opensourcefan-yt
 			</div>
 			<div>
 				{section(t`Profile`)}
@@ -40,36 +40,56 @@ function ParsedText({ fixed }: { fixed: boolean }) {
 				<ProfileSummary />
 			</div>
 			<div>
-				{section(t`Experience`, 2)}
+				{section(t`Experience`, 3)}
 				<br />
 				<span className={field}>role</span> {t`Help Desk, first level`} <span className={field}>org</span>{" "}
-				{t`IT services`}
+				{t`IT services · Genoa`.replace("IT", "ICT")}
 				<br />
-				<span className={field}>dates</span> {t`2021 – Present`}
+				<span className={field}>dates</span> {t`2019 – Present`.replace("2019", "2026")}
 				<span className="block truncate">· {designSystemBullet()}</span>
-				<span className={field}>role</span> {t`Client workstation technician`} <span className={field}>org</span> {t`IT support`}
+				<span className={field}>role</span> {t`Help Desk, second and third level`} <span className={field}>org</span>{" "}
+				{t`IT services · Genoa`}
+				<br />
+				<span className={field}>dates</span> 2019 – 2026
+				<span className="block truncate">
+					· <ResearchBullet />
+				</span>
+				<span className={field}>role</span> {t`Client workstation technician`} <span className={field}>org</span>{" "}
+				{t`IT support · Genoa`}
 				<br />
 				<span className={field}>dates</span>{" "}
 				<span data-park className={fixed ? "text-[oklch(0.86_0.12_150)]" : "text-[oklch(0.85_0.13_85)]"}>
 					{fixed ? `${t`2017 – 2021`} ✓ ${t`one format`}` : `${t`06/2017 – 2021`} ⚠ ${t`mixed format`}`}
 				</span>
+				<span className="block truncate">
+					· <AccessibilityBullet />
+				</span>
 			</div>
 			<div>
 				{section(t`Education`, 1)}
 				<br />
-				{t`BA, Communication Design`} · {t`University of Porto`} · {t`2013 – 2017`}
+				{t`Information forensics training`} · {t`Windows, Linux and Apple systems, networks and data security`} · 2013 –
+				2014
 			</div>
 			<div>
-				{section(t`Skills`, 6)}
+				{section(t`Skills`, 7)}
 				<br />
 				<span className="lowercase">
-					{[t`Design systems`, t`User research`, t`Accessibility`, t`Prototyping`, t`Figma, HTML and CSS`].join(", ")}
+					{[
+						t`Help desk`,
+						t`Workstations`,
+						"Windows",
+						t`Linux and Omarchy`,
+						"Android",
+						t`AI agents`,
+						t`Open source`,
+					].join(", ")}
 				</span>
 			</div>
 			<div>
 				{section(t`Languages`, 3)}
 				<br />
-				<span className="lowercase">{[t`English (native)`, t`Portuguese (native)`, t`Spanish (B2)`].join(", ")}</span>
+				<span className="lowercase">{[t`Italian (native)`, "Romanian (A1)", "English (B1/B2)"].join(", ")}</span>
 			</div>
 		</>
 	);
