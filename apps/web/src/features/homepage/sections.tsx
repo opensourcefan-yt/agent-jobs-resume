@@ -288,16 +288,62 @@ const receiptButtonClass =
 
 /** 10 Support: the case for donations, printed as a receipt that totals nothing. */
 const receiptCurrencies: Record<string, string> = {
-	"af-ZA": "ZAR", "am-ET": "ETB", "ar-SA": "SAR", "az-AZ": "AZN", "bg-BG": "BGN", "bn-BD": "BDT",
-	"ca-ES": "EUR", "cs-CZ": "CZK", "da-DK": "DKK", "de-DE": "EUR", "el-GR": "EUR", "en-GB": "GBP",
-	"en-US": "USD", "es-ES": "EUR", "fa-IR": "IRR", "fi-FI": "EUR", "fr-FR": "EUR", "he-IL": "ILS",
-	"hi-IN": "INR", "hu-HU": "HUF", "hy-AM": "AMD", "id-ID": "IDR", "it-IT": "EUR", "ja-JP": "JPY",
-	"km-KH": "KHR", "kn-IN": "INR", "ko-KR": "KRW", "lt-LT": "EUR", "lv-LV": "EUR", "ml-IN": "INR",
-	"mr-IN": "INR", "ms-MY": "MYR", "ne-NP": "NPR", "nl-NL": "EUR", "no-NO": "NOK", "or-IN": "INR",
-	"pl-PL": "PLN", "pt-BR": "BRL", "pt-PT": "EUR", "ro-RO": "RON", "ru-RU": "RUB", "sk-SK": "EUR",
-	"sl-SI": "EUR", "sq-AL": "ALL", "sr-SP": "RSD", "sv-SE": "SEK", "ta-IN": "INR", "te-IN": "INR",
-	"th-TH": "THB", "tr-TR": "TRY", "uk-UA": "UAH", "uz-UZ": "UZS", "vi-VN": "VND", "zh-CN": "CNY",
-	"zh-TW": "TWD", "zu-ZA": "ZAR",
+	"af-ZA": "ZAR",
+	"am-ET": "ETB",
+	"ar-SA": "SAR",
+	"az-AZ": "AZN",
+	"bg-BG": "BGN",
+	"bn-BD": "BDT",
+	"ca-ES": "EUR",
+	"cs-CZ": "CZK",
+	"da-DK": "DKK",
+	"de-DE": "EUR",
+	"el-GR": "EUR",
+	"en-GB": "GBP",
+	"en-US": "USD",
+	"es-ES": "EUR",
+	"fa-IR": "IRR",
+	"fi-FI": "EUR",
+	"fr-FR": "EUR",
+	"he-IL": "ILS",
+	"hi-IN": "INR",
+	"hu-HU": "HUF",
+	"hy-AM": "AMD",
+	"id-ID": "IDR",
+	"it-IT": "EUR",
+	"ja-JP": "JPY",
+	"km-KH": "KHR",
+	"kn-IN": "INR",
+	"ko-KR": "KRW",
+	"lt-LT": "EUR",
+	"lv-LV": "EUR",
+	"ml-IN": "INR",
+	"mr-IN": "INR",
+	"ms-MY": "MYR",
+	"ne-NP": "NPR",
+	"nl-NL": "EUR",
+	"no-NO": "NOK",
+	"or-IN": "INR",
+	"pl-PL": "PLN",
+	"pt-BR": "BRL",
+	"pt-PT": "EUR",
+	"ro-RO": "RON",
+	"ru-RU": "RUB",
+	"sk-SK": "EUR",
+	"sl-SI": "EUR",
+	"sq-AL": "ALL",
+	"sr-SP": "RSD",
+	"sv-SE": "SEK",
+	"ta-IN": "INR",
+	"te-IN": "INR",
+	"th-TH": "THB",
+	"tr-TR": "TRY",
+	"uk-UA": "UAH",
+	"uz-UZ": "UZS",
+	"vi-VN": "VND",
+	"zh-CN": "CNY",
+	"zh-TW": "TWD",
+	"zu-ZA": "ZAR",
 };
 
 export function Support() {
@@ -370,8 +416,11 @@ export function Support() {
 					<p className="font-ui text-sm leading-normal text-ink-2">
 						{t`Exchange resume feedback, ask questions, and help shape Reactive Resume with the community.`}
 					</p>
-					<a href="https://discord.gg/jSVSJyWd2k" className={cn(doorwayLinkClass, "w-fit")}>
-						{t`Join the Discord community`} <span aria-hidden="true">↗</span>
+					<a
+						href="https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a"
+						className={cn(doorwayLinkClass, "w-fit")}
+					>
+						GitHub Discussions <span aria-hidden="true">↗</span>
 					</a>
 				</div>
 			</div>

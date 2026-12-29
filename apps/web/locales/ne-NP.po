@@ -2053,10 +2053,6 @@ msgstr "१० मिनेटको संस्करण"
 msgid "10–11 recommended"
 msgstr "१०-११ सिफारिस गर्नुभयो"
 
-#: src/features/homepage/sheet.tsx
-msgid "1998 – Present"
-msgstr "1998 – हालसम्म"
-
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
 msgstr "२ टिप्पणी, दुवै सकियो"
@@ -2111,8 +2107,8 @@ msgid "30 days"
 msgstr "३० दिन"
 
 #: src/features/homepage/faq.tsx
-msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
-msgstr "सुरु गर्नुअघि मानिसहरूले सोध्ने प्रश्नहरूका केही छोटा जवाफ। अरू केही भए <0>Discord</0> मा सोध्नुहोस्।"
+msgid "9 short answers to what people ask before they start. Anything else, ask on <0>GitHub Discussions</0>."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "90 days"
@@ -5118,6 +5114,10 @@ msgid "Clean"
 msgstr "सफा"
 
 #: src/dialogs/resume/template/data.ts
+msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
+msgstr ""
+
+#: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Clean typography"
 msgstr "सफा टाइपोग्राफी"
@@ -8025,6 +8025,10 @@ msgstr "प्रत्येक कार्यले तपाईंको ड
 msgid "Earlier discovery result · last seen {0}"
 msgstr "अघिल्लो खोज नतिजा · अन्तिम पटक {0} मा देखियो"
 
+#: src/features/homepage/sheet.tsx
+msgid "Earlier experience"
+msgstr ""
+
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "यो कुराकानीका अघिका सन्देश र संलग्न फाइलहरू तपाईंले फेरि पठाउँदा यो गन्तव्यमा पठाइनेछन्।"
@@ -8377,10 +8381,6 @@ msgstr "अंग्रेजी (देशी)"
 msgid "English (United Kingdom)"
 msgstr "अंग्रेजी (संयुक्त अधिराज्य)"
 
-#: src/features/homepage/sheet.tsx
-msgid "English (working)"
-msgstr "अङ्ग्रेजी (कामका लागि)"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 msgid "Enhanced reading unavailable; used the built-in reader."
@@ -8563,6 +8563,24 @@ msgstr "इक्विटी {0}"
 #: src/features/resume/editor/proposals/page-fit.tsx
 msgid "Estimated overflow change: {change} lines."
 msgstr "अनुमानित ओभरफ्लो परिवर्तन: {change} हरफहरू।"
+
+#: src/features/homepage/sheet.tsx
+msgid "Europass"
+msgstr ""
+
+#: src/dialogs/resume/template/data.ts
+msgctxt "Template style tag"
+msgid "Europass-compatible"
+msgstr ""
+
+#: src/dialogs/resume/template/data.ts
+msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
+msgstr ""
+
+#: src/dialogs/resume/template/data.ts
+msgctxt "Template style tag"
+msgid "Europe"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -9557,8 +9575,8 @@ msgid "Get ready in the workspace: likely questions, who you'll meet and stories
 msgstr "कार्यस्थलमा तयार हुनुहोस्: सम्भावित प्रश्न, भेट्ने व्यक्तिहरू र सुनाउने कथाहरू।"
 
 #: src/features/resume/share/download-tab.tsx
-msgid "Get resume feedback on Discord"
-msgstr "Discord मा आफ्नो रिज्युमेबारे प्रतिक्रिया पाउनुहोस्"
+msgid "Get resume feedback on GitHub Discussions"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9777,6 +9795,11 @@ msgstr "हेल्प डेस्क विशेषज्ञ"
 #: src/features/homepage/write.tsx
 msgid "Help Desk, first level"
 msgstr "हेल्प डेस्क, पहिलो तह"
+
+#: src/features/homepage/sheet.tsx
+#: src/features/homepage/write.tsx
+msgid "Help Desk, second and third level"
+msgstr "हेल्प डेस्क, दोस्रो र तेस्रो स्तर"
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "Help me prepare for a first call"
@@ -10355,6 +10378,10 @@ msgstr "इन्डोनेसियन"
 msgid "Inferred"
 msgstr "अनुमानित"
 
+#: src/features/homepage/sheet.tsx
+msgid "Information forensics training"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "मसी नीलो"
@@ -10378,6 +10405,11 @@ msgstr "रुचिहरू"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "इन्टरफेस भाषा"
+
+#: src/dialogs/resume/template/data.ts
+msgctxt "Template style tag"
+msgid "International"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10595,7 +10627,6 @@ msgid "It reads the posting, your notes and what you sent, and knows you are on 
 msgstr "यसले पोस्टिङ, तपाईंका नोटहरू र तपाईंले पठाएका कुराहरू पढ्छ, र तपाईं {tabName} मा हुनुहुन्छ भनेर थाहा पाउँछ।"
 
 #: src/features/homepage/hero.tsx
-#: src/features/homepage/sheet.tsx
 msgid "IT sector since 1998"
 msgstr "1998 देखि आईटी क्षेत्रमा"
 
@@ -10753,14 +10784,6 @@ msgstr "जागिर ट्र्याकर"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Jobs"
 msgstr "जागिरहरू"
-
-#: src/features/homepage/footer.tsx
-msgid "Join Discord"
-msgstr "Discord मा सामेल हुनुहोस्"
-
-#: src/features/homepage/sections.tsx
-msgid "Join the Discord community"
-msgstr "Discord समुदायमा सामेल हुनुहोस्"
 
 #: src/features/resume/import/read-file.ts
 msgid "JSON read"
@@ -17222,10 +17245,6 @@ msgstr "पद, स्थान, तलब र काम गर्ने तर�
 msgid "Romanian"
 msgstr "रुमानियन"
 
-#: src/features/homepage/sheet.tsx
-msgid "Romanian (basic)"
-msgstr "रोमानियन (आधारभूत)"
-
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -19550,10 +19569,6 @@ msgstr "पेस गरिएको संलग्न कभर लेटर: 
 msgid "Submitted attached resume: {0}"
 msgstr "पेश गरिएको संलग्न रिजुमे: {0}"
 
-#: src/features/homepage/footer.tsx
-msgid "Subreddit"
-msgstr "सबरेडिट"
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Success at 90 days · next step"
 msgstr "९० दिनमा सफलता · अर्को कदम"
@@ -19690,10 +19705,6 @@ msgstr "प्रणालीहरूले अनुभव खण्ड खो
 #: src/features/homepage/sheet.tsx
 msgid "Systems support and practical problem solving for end users."
 msgstr "अन्तिम प्रयोगकर्ताहरूका लागि प्रणाली सहयोग र व्यावहारिक समस्या समाधान।"
-
-#: src/features/homepage/sheet.tsx
-msgid "Systems, support and AI agents"
-msgstr "प्रणाली, सहयोग र AI एजेन्टहरू"
 
 #: src/features/homepage/remember.tsx
 msgid "T"
@@ -20693,6 +20704,7 @@ msgstr "Word कागजातको पाठ।"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "थिम"
@@ -23178,6 +23190,10 @@ msgstr "स्थानान्तरण गर्न इच्छुक"
 msgid "Willing to relocate: not answered"
 msgstr "स्थानान्तरण गर्न इच्छुक: जवाफ दिइएको छैन"
 
+#: src/features/homepage/sheet.tsx
+msgid "Windows, Linux and Apple systems, networks and data security"
+msgstr ""
+
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
 msgid "With {0}"
@@ -24093,12 +24109,3 @@ msgstr "जूम आउट"
 #: src/libs/locale.ts
 msgid "Zulu"
 msgstr "जुलु"
-
-msgid "Help Desk, second and third level"
-msgstr "हेल्प डेस्क, दोस्रो र तेस्रो स्तर"
-
-msgid "2026 – Present"
-msgstr "2026 – हालसम्म"
-
-msgid "2019 – 2026"
-msgstr "2019 – 2026"

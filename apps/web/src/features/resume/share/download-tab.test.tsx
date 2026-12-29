@@ -41,15 +41,17 @@ it("offers peer feedback only after a successful export and clears it for a new 
 			<DownloadTab onReview={() => undefined} />
 		</I18nProvider>,
 	);
-	const invite = () => screen.queryByRole("link", { name: "Get resume feedback on Discord" });
+	const invite = () => screen.queryByRole("link", { name: "Get resume feedback on GitHub Discussions" });
 	expect(invite()).toBeNull();
 	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
 	fireEvent.click(screen.getByRole("button", { name: "Download PDF" }));
 	expect(invite()).toBeNull();
 	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
 	finish(file);
-	const link = await screen.findByRole("link", { name: "Get resume feedback on Discord" });
-	expect(link.getAttribute("href")).toBe("https://discord.gg/9kAqrGcwn5");
+	const link = await screen.findByRole("link", { name: "Get resume feedback on GitHub Discussions" });
+	expect(link.getAttribute("href")).toBe(
+		"https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a",
+	);
 	expect(mocks.download).toHaveBeenCalledWith(file, "resume.pdf");
 	expect(screen.getByRole("link", { name: "Donate" })).toBeTruthy();
 
@@ -64,7 +66,7 @@ it("offers peer feedback only after a successful export and clears it for a new 
 	expect(mocks.download).toHaveBeenCalledTimes(1);
 	mocks.generate.mockResolvedValueOnce(file);
 	fireEvent.click(screen.getByRole("button", { name: "Download PDF instead" }));
-	expect(await screen.findByRole("link", { name: "Get resume feedback on Discord" })).toBeTruthy();
+	expect(await screen.findByRole("link", { name: "Get resume feedback on GitHub Discussions" })).toBeTruthy();
 });
 
 it("starts from the saved file name and keeps an edited one with the resume", async () => {

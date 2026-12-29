@@ -182,10 +182,10 @@ export function Faq() {
 					<Trans>
 						9 short answers to what people ask before they start. Anything else, ask on{" "}
 						<a
-							href="https://discord.gg/jSVSJyWd2k"
+							href="https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a"
 							className="text-accent-text italic underline underline-offset-[3px] transition-colors hover:text-accent-hover"
 						>
-							Discord
+							GitHub Discussions
 						</a>
 						.
 					</Trans>
