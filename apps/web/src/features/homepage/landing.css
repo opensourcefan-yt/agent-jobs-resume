@@ -637,3 +637,94 @@
 :where(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(ps)) :is(.italic, em, i) {
 	font-style: normal;
 }
+
+/* City-engine window life: painted scenes stay still, only light moves. */
+@utility footer-city-fx {
+	position: absolute;
+	left: 31%;
+	top: 13%;
+	width: 38%;
+	height: 52%;
+	overflow: hidden;
+	pointer-events: none;
+	@media (width < 700px) {
+		left: 8%;
+		width: 84%;
+	}
+}
+@utility footer-city-spark {
+	position: absolute;
+	width: 5px;
+	height: 5px;
+	border-radius: 999px;
+	background: #ffd98a;
+	box-shadow: 0 0 9px 3px rgb(255 200 100 / 0.55);
+	animation: footer-city-twinkle 4.5s ease-in-out infinite;
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+		opacity: 0.7;
+	}
+}
+@utility footer-city-spark-a {
+	left: 24%;
+	top: 62%;
+}
+@utility footer-city-spark-b {
+	left: 58%;
+	top: 48%;
+	animation-delay: -1.6s;
+}
+@utility footer-city-spark-c {
+	left: 79%;
+	top: 66%;
+	animation-delay: -3s;
+}
+@utility footer-city-trail {
+	position: absolute;
+	left: 0;
+	width: 64px;
+	height: 2px;
+	border-radius: 2px;
+	opacity: 0;
+	filter: blur(0.4px);
+	animation: footer-city-fly 12s linear infinite;
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+@utility footer-city-trail-cyan {
+	top: 27%;
+	background: linear-gradient(90deg, transparent, #22d3ee);
+}
+@utility footer-city-trail-magenta {
+	top: 41%;
+	background: linear-gradient(90deg, transparent, #e879f9);
+	animation-delay: -6s;
+}
+@keyframes footer-city-twinkle {
+	0%,
+	100% {
+		opacity: 0.15;
+		transform: scale(0.65);
+	}
+	50% {
+		opacity: 0.95;
+		transform: scale(1.15);
+	}
+}
+@keyframes footer-city-fly {
+	0% {
+		transform: translate(-80px, 0) rotate(-4deg);
+		opacity: 0;
+	}
+	14% {
+		opacity: 0.8;
+	}
+	86% {
+		opacity: 0.65;
+	}
+	100% {
+		transform: translate(46vw, -18px) rotate(2deg);
+		opacity: 0;
+	}
+}

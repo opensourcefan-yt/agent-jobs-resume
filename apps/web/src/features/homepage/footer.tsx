@@ -3,6 +3,7 @@ import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
+import { useSyncExternalStore } from "react";
 import { cn } from "@reactive-resume/utils/style";
 import { getHeadline } from "./hero";
 import { SCENE } from "./scroll";
@@ -49,7 +50,10 @@ const getColumns = (story: boolean): { id: string; title: string; links: FooterL
 		links: [
 			{ label: t`Join Discord`, href: "https://discord.gg/jSVSJyWd2k" },
 			{ label: t`Subreddit`, href: "https://reddit.com/r/reactiveresume" },
-			{ label: t`Translations`, href: "https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales" },
+			{
+				label: t`Translations`,
+				href: "https://github.com/opensourcefan-yt/agent-jobs-resume/tree/main/apps/web/locales",
+			},
 			{ label: t`Contact`, href: "mailto:opensourcefan.yt+agent4jobs@gmail.com" },
 			{ label: "LinkedIn", href: "https://www.linkedin.com/in/david-one" },
 			{ label: "DavideAsBuyMe · X", href: "https://x.com/DavideAsBuyMe" },
@@ -206,37 +210,74 @@ const deskSizes = "(max-width: 699px) 188vw, (min-width: 1800px) 1800px, 100vw";
  * in the light theme, night in the dark one. Each drawing is blended into the page (white vanishes into the light
  * page, black into the dark one), so the desk seems to stand on the footer itself.
  */
+const subscribeCityTheme = (onChange: () => void) => {
+	window.addEventListener("storage", onChange);
+	window.addEventListener("agent4jobs-city-theme", onChange);
+	return () => {
+		window.removeEventListener("storage", onChange);
+		window.removeEventListener("agent4jobs-city-theme", onChange);
+	};
+};
+const getCityTheme = (): 1 | 2 | 3 => {
+	const fromUrl = Number(new URLSearchParams(window.location.search).get("city-theme"));
+	if (fromUrl === 2 || fromUrl === 3) return fromUrl;
+	const stored = Number(window.localStorage.getItem("agent4jobs-city-theme"));
+	return stored === 2 || stored === 3 ? stored : 1;
+};
+
 function FooterDesk() {
 	const { resolvedTheme, toggleTheme } = useTheme();
 	const lampLabel = resolvedTheme === "dark" ? t`Switch to light mode` : t`Switch to dark mode`;
+	const cityTheme = useSyncExternalStore(subscribeCityTheme, getCityTheme, () => 1 as const);
+	const chooseCityTheme = (theme: 1 | 2 | 3) => {
+		window.localStorage.setItem("agent4jobs-city-theme", String(theme));
+		window.dispatchEvent(new Event("agent4jobs-city-theme"));
+	};
+	const mode = resolvedTheme === "dark" ? "dark" : "light";
 
 	return (
 		<div className="footer-desk">
 			<div aria-hidden="true" className="footer-dawn" />
 			<img
-				src="/illustrations/footer-desk-light.webp"
-				srcSet="/illustrations/footer-desk-light-1600.webp 1600w, /illustrations/footer-desk-light-2400.webp 2400w, /illustrations/footer-desk-light.webp 3200w"
+				key={`${cityTheme}-${mode}`}
+				src={`/illustrations/footer-city-theme${cityTheme}-${mode}-2400.webp`}
+				srcSet={`/illustrations/footer-city-theme${cityTheme}-${mode}-1600.webp 1600w, /illustrations/footer-city-theme${cityTheme}-${mode}-2400.webp 2400w`}
 				sizes={deskSizes}
 				alt=""
-				width={2172}
-				height={724}
+				width={2400}
+				height={800}
 				loading="lazy"
 				decoding="async"
 				draggable={false}
-				className="footer-desk-art mix-blend-multiply dark:hidden"
+				className={cn("footer-desk-art", mode === "dark" ? "mix-blend-lighten" : "mix-blend-multiply")}
 			/>
-			<img
-				src="/illustrations/footer-desk-dark.webp"
-				srcSet="/illustrations/footer-desk-dark-1600.webp 1600w, /illustrations/footer-desk-dark-2400.webp 2400w, /illustrations/footer-desk-dark.webp 3200w"
-				sizes={deskSizes}
-				alt=""
-				width={2172}
-				height={724}
-				loading="lazy"
-				decoding="async"
-				draggable={false}
-				className="footer-desk-art hidden mix-blend-lighten dark:block"
-			/>
+			<div aria-hidden="true" className="footer-city-fx">
+				<span className="footer-city-spark footer-city-spark-a" />
+				<span className="footer-city-spark footer-city-spark-b" />
+				<span className="footer-city-spark footer-city-spark-c" />
+				<span className="footer-city-trail footer-city-trail-cyan" />
+				<span className="footer-city-trail footer-city-trail-magenta" />
+			</div>
+			<div
+				role="group"
+				aria-label={t`Theme`}
+				className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-line bg-bg/85 p-1 font-ui text-xs shadow-e2 backdrop-blur"
+			>
+				{([1, 2, 3] as const).map((theme) => (
+					<button
+						key={theme}
+						type="button"
+						aria-pressed={cityTheme === theme}
+						onClick={() => chooseCityTheme(theme)}
+						className={cn(
+							"min-h-8 rounded-full px-2.5 whitespace-nowrap transition-colors",
+							cityTheme === theme ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
+						)}
+					>
+						Theme {theme}
+					</button>
+				))}
+			</div>
 
 			{getDeskSpots().map((spot) => (
 				<a key={spot.href} href={spot.href} className={spotClass} style={spotStyle(spot.box)}>
