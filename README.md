@@ -96,7 +96,7 @@ Feedback comes from fellow community members. Remove contact details and other p
 
 **Templates and Customization**
 
-- 18 templates, including the new Porygon and Smeargle, previewed with your own content
+- 20 templates, including Europass and Global, previewed with your own content
 - One-column, two-column, and ATS-safe template filters
 - Font presets, custom fonts, colors, spacing, A4 and Letter paper, and left or right sidebars
 - Fit overflowing content by adjusting density, margins, and text size
