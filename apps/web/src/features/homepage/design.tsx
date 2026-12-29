@@ -11,10 +11,12 @@ import { Sheet, sheetTemplates } from "./sheet";
 import { Doodle, SceneCaption } from "./ui";
 import { templates, templateSample } from "@/dialogs/resume/template/data";
 
-/** Each template tab replays its original segment: cut to the previous look's resting point, then scroll to this
- * look's original resting point. These resting points are the approved initial states; do not shift them. */
-const TEMPLATE_FROM = [0, 0.03, 0.13, 0.23, 0.33, 0.43, 0.53];
-const TEMPLATE_AT = [0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63];
+/** Each template tab replays its segment from the previous look's resting point to this look's resting point.
+ * The first resting point is the original 0.05: the stack's fade-in (opacity --p*20) is complete there, so the
+ * first sheet is fully opaque and covers the descender of the "g" in Design. Landing earlier leaves it greyish
+ * with the "g" showing through. Later resting points sit just past each wipe (w1 ends 0.14, w2 0.24, …). */
+const TEMPLATE_FROM = [0, 0.05, 0.14, 0.24, 0.34, 0.44, 0.54];
+const TEMPLATE_AT = [0.05, 0.14, 0.24, 0.34, 0.44, 0.54, 0.64];
 
 /**
  * The contact sheet the scene zooms out to: seven per row as in the original, 21 sheets in all —
@@ -166,7 +168,7 @@ export function Design() {
 
 				<div
 					data-stack
-					className="absolute top-(--dpt) left-1/2 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
+					className="absolute top-(--dpt) left-1/2 z-10 aspect-[612/792] w-(--pw) [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
 				>
 					<div className="absolute inset-0 rounded-paper shadow-paper" />
 					{sheetTemplates.map((template, index) => (
