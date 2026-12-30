@@ -229,19 +229,26 @@ function FooterDesk() {
 				<span className="footer-city-trail footer-city-trail-cyan" />
 				<span className="footer-city-trail footer-city-trail-magenta" />
 			</div>
-			<img
-				key={mode}
-				src={`/illustrations/footer-city-theme3-${mode}-2400.webp`}
-				srcSet={`/illustrations/footer-city-theme3-${mode}-1600.webp 1600w, /illustrations/footer-city-theme3-${mode}-2400.webp 2400w`}
-				sizes={deskSizes}
-				alt=""
-				width={2400}
-				height={800}
-				loading="lazy"
-				decoding="async"
-				draggable={false}
-				className={cn("footer-desk-art z-[1]", mode === "dark" ? "mix-blend-lighten" : "mix-blend-multiply")}
-			/>
+			{/* Both drawings stay mounted and load together, so flipping the lamp never waits on the network. */}
+			{(["light", "dark"] as const).map((drawing) => (
+				<img
+					key={drawing}
+					src={`/illustrations/footer-city-theme3-${drawing}-2400.webp`}
+					srcSet={`/illustrations/footer-city-theme3-${drawing}-1600.webp 1600w, /illustrations/footer-city-theme3-${drawing}-2400.webp 2400w`}
+					sizes={deskSizes}
+					alt=""
+					width={2400}
+					height={800}
+					loading="lazy"
+					decoding="async"
+					draggable={false}
+					className={cn(
+						"footer-desk-art z-[1]",
+						drawing === "dark" ? "mix-blend-lighten" : "mix-blend-multiply",
+						drawing === mode ? "opacity-100" : "opacity-0",
+					)}
+				/>
+			))}
 			{getDeskSpots().map((spot) => (
 				<a key={spot.href} href={spot.href} className={spotClass} style={spotStyle(spot.box)}>
 					<span aria-hidden="true" className={spotWashClass} />
