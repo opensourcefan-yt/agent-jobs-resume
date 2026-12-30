@@ -47,6 +47,10 @@ it("offers returning visitors direct sign-in beside header and closing registrat
 	}
 	expect(screen.getAllByRole("link", { name: "Sign in" })).toHaveLength(2);
 	expect(screen.getAllByRole("link", { name: "Build your resume" })).toHaveLength(3);
+	const github = screen.getByRole("link", { name: "Star Agent4Jobs Resume on GitHub" });
+	expect(github.getAttribute("href")).toBe("https://github.com/opensourcefan-yt/agent-jobs-resume");
+	expect(github.textContent).toContain("0");
+	expect(github.className).not.toContain("hidden");
 });
 
 it("takes signed-in visitors from every main CTA directly to their dashboard", async () => {

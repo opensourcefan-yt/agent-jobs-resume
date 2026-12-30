@@ -46,7 +46,7 @@ it("shares the GitHub retry, and allows the next request to recover", async () =
 	const fetch = vi.fn(async () => new Response(new ReadableStream({ cancel }), { status: 503 }));
 	vi.stubGlobal("fetch", fetch);
 	const results = await Promise.all([statisticsService.getStarCount(), statisticsService.getStarCount()]);
-	expect(results[0]).toBe(results[1]);
+	expect(results).toEqual([0, 0]);
 	expect(fetch).toHaveBeenCalledTimes(2);
 	expect(cancel).toHaveBeenCalledTimes(2);
 	fetch.mockResolvedValueOnce(Response.json({ stargazers_count: 55_055 }));

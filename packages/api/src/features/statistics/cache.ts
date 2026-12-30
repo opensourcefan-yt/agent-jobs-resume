@@ -4,7 +4,8 @@ const CACHE_DURATION_MS = 6 * 60 * 60 * 1000; // 6 hours
 const LAST_KNOWN = {
 	users: 1_213_116,
 	resumes: 1_651_895,
-	stars: 42_315,
+	// Agent4Jobs starts from its own repository: never inherit the upstream star total as a fallback.
+	stars: 0,
 } as const;
 
 type Counter = keyof typeof LAST_KNOWN;
