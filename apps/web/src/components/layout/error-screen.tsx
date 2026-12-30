@@ -8,6 +8,7 @@ import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { getBrandName } from "@/libs/brand-name";
+import { recoverFromStaleChunk } from "@/libs/stale-chunk";
 
 /**
  * The router's error screen. An error outside every page (a dialog, the command palette) replaces the root layout,
@@ -17,6 +18,10 @@ import { getBrandName } from "@/libs/brand-name";
 export function ErrorScreen({ error }: ErrorComponentProps) {
 	useEffect(() => {
 		console.error(error);
+		// A tab left open across a deploy can request a chunk from the previous build.
+		if (error instanceof Error && /dynamically imported module|Importing a module script failed/i.test(error.message)) {
+			recoverFromStaleChunk();
+		}
 	}, [error]);
 
 	return (
