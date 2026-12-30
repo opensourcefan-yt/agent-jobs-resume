@@ -229,6 +229,8 @@ function FooterDesk() {
 				<span className="footer-city-trail footer-city-trail-cyan" />
 				<span className="footer-city-trail footer-city-trail-magenta" />
 			</div>
+			{/* Transparent window grille above the light trails, so they pass behind the frame. */}
+			<div aria-hidden="true" className="footer-city-grille" />
 			<img
 				key={mode}
 				src={`/illustrations/footer-city-theme3-${mode}-2400.webp`}
