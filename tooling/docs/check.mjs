@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, extname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatter } from "@lingui/format-po";
+import { missingLanguageFallbacks } from "./language-fallback.mjs";
 
 async function files(directory) {
 	const entries = await readdir(directory, { withFileTypes: true });
@@ -136,6 +137,19 @@ export async function checkDocs(root) {
 				line: 1,
 				message: "Image has no documentation reference; verify before removing it.",
 			});
+	const { docsJson, redirects } = await missingLanguageFallbacks(root);
+	const configured = new Set(
+		(docsJson.redirects ?? []).map((redirect) => `${redirect.source} -> ${redirect.destination}`),
+	);
+	for (const redirect of redirects) {
+		if (!configured.has(`${redirect.source} -> ${redirect.destination}`)) {
+			findings.push({
+				file: "docs/docs.json",
+				line: 1,
+				message: `Missing translation without English fallback redirect: ${redirect.source} -> ${redirect.destination} (run pnpm docs:language-fallback)`,
+			});
+		}
+	}
 	return findings;
 }
 
