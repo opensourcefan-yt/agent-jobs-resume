@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { act, createElement } from "react";
-import { createAlexSampleResumeData } from "@reactive-resume/schema/resume/sample";
+import { createAlexSampleResumeData, createDavideSampleResumeData } from "@reactive-resume/schema/resume/sample";
 import { ResumeDocument } from "../document";
 import { renderToBuffer } from "../forme/testing";
 
@@ -48,6 +48,15 @@ const render = async (
 };
 
 describe("Europass and Global templates", () => {
+	it("keeps Davide's sample photo-free while Alex keeps the Europass example photo", () => {
+		expect(createDavideSampleResumeData("eu").picture).toMatchObject({ hidden: true, url: "" });
+		expect(createDavideSampleResumeData("global").picture).toMatchObject({ hidden: true, url: "" });
+		expect(createAlexSampleResumeData("eu").picture).toMatchObject({
+			hidden: false,
+			url: "/photos/sample-picture.jpg",
+		});
+		expect(createAlexSampleResumeData("global").picture.hidden).toBe(true);
+	});
 	it("renders Europass-compatible prototype with declaration", async () => {
 		const { bytes, images, text } = await render("eu");
 		expect(bytes.length).toBeGreaterThan(1000);

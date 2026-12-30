@@ -532,7 +532,8 @@ const emptyWebsite = { url: "", label: "", inlineLink: false };
  */
 export const davideSampleResumeData: ResumeData = {
 	...structuredClone(sampleResumeData),
-	picture: { ...sampleResumeData.picture, hidden: false, url: "/photos/sample-picture.jpg" },
+	// Davide's homepage resume carries no photo; the Europass example photo belongs to Alex Morgan below.
+	picture: { ...sampleResumeData.picture, hidden: true, url: "" },
 	basics: {
 		name: "Davide Savo",
 		headline: "Help Desk Specialist",
@@ -718,6 +719,7 @@ export const davideSampleResumeData: ResumeData = {
 /** Alex Morgan sample for the Europass/Global template thumbnails, mirroring the homepage example. */
 export const alexSampleResumeData: ResumeData = (() => {
 	const data = structuredClone(davideSampleResumeData);
+	data.picture = { ...sampleResumeData.picture, hidden: false, url: "/photos/sample-picture.jpg" };
 	data.basics = {
 		name: "Alex Morgan",
 		headline: "Senior Product Designer",
@@ -809,7 +811,8 @@ export const createAlexSampleResumeData = (template: "eu" | "global"): ResumeDat
 
 export const createDavideSampleResumeData = (template: "eu" | "global"): ResumeData => {
 	const data = structuredClone(davideSampleResumeData);
-	data.picture.hidden = template === "global";
+	data.picture.hidden = true;
+	data.picture.url = "";
 	data.metadata.template = template;
 	data.metadata.layout.pages = [
 		template === "eu"
