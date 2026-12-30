@@ -688,29 +688,18 @@
 @utility footer-city-trail {
 	position: absolute;
 	left: 0;
-	width: 46px;
-	height: 1.5px;
-	border-radius: 999px;
+	width: 84px;
+	height: 3px;
+	border-radius: 2px;
 	opacity: 0;
-	filter: blur(0.3px);
-	animation: footer-city-fly 15s linear infinite;
-	&::after {
-		content: "";
-		position: absolute;
-		right: -1px;
-		top: 50%;
-		width: 3px;
-		height: 3px;
-		border-radius: 999px;
-		background: currentColor;
-		box-shadow: 0 0 6px 1px currentColor;
-		transform: translateY(-50%);
-	}
+	filter: blur(0.2px);
+	animation: footer-city-fly 9s linear infinite;
 	.dark & {
-		width: 38px;
-		height: 1px;
+		width: 64px;
+		height: 2px;
 		filter: blur(0.4px);
-		animation-duration: 17s;
+		animation-name: footer-city-fly-dark;
+		animation-duration: 12s;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		animation: none;
@@ -718,22 +707,18 @@
 }
 @utility footer-city-trail-cyan {
 	top: 27%;
-	color: #0891b2;
-	background: linear-gradient(90deg, transparent, rgb(8 145 178 / 0.35) 55%, #0891b2);
+	background: linear-gradient(90deg, transparent, #0891b2);
 	.dark & {
-		color: #22d3ee;
-		background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.3) 55%, #a5f3fc);
+		background: linear-gradient(90deg, transparent, #22d3ee);
 	}
 }
 @utility footer-city-trail-magenta {
 	top: 41%;
-	color: #c026d3;
-	background: linear-gradient(90deg, transparent, rgb(192 38 211 / 0.32) 55%, #c026d3);
-	animation-delay: -7.5s;
+	background: linear-gradient(90deg, transparent, #c026d3);
+	animation-delay: -4.5s;
 	.dark & {
-		color: #e879f9;
-		background: linear-gradient(90deg, transparent, rgb(232 121 249 / 0.28) 55%, #f5d0fe);
-		animation-delay: -8.5s;
+		background: linear-gradient(90deg, transparent, #e879f9);
+		animation-delay: -6s;
 	}
 }
 @keyframes footer-city-twinkle {
@@ -747,23 +732,42 @@
 		transform: scale(1.15);
 	}
 }
+/* Original beams, fading out after 5s of every loop (gone by 6s), then the loop restarts. */
 @keyframes footer-city-fly {
 	0% {
-		transform: translate(-56px, 6px) rotate(-2deg);
+		transform: translate(-80px, 0) rotate(-4deg);
 		opacity: 0;
 	}
-	18% {
-		opacity: 0.42;
+	14% {
+		opacity: 0.8;
 	}
-	50% {
-		transform: translate(20vw, -4px) rotate(0deg);
-		opacity: 0.5;
+	55.556% {
+		opacity: 0.65;
 	}
-	82% {
-		opacity: 0.34;
+	66.667%,
+	100% {
+		opacity: 0;
 	}
 	100% {
-		transform: translate(42vw, -14px) rotate(1.5deg);
+		transform: translate(46vw, -18px) rotate(2deg);
+	}
+}
+@keyframes footer-city-fly-dark {
+	0% {
+		transform: translate(-80px, 0) rotate(-4deg);
 		opacity: 0;
+	}
+	14% {
+		opacity: 0.8;
+	}
+	41.667% {
+		opacity: 0.65;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+	100% {
+		transform: translate(46vw, -18px) rotate(2deg);
 	}
 }
