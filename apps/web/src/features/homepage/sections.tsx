@@ -460,6 +460,16 @@ export function Support() {
 							</p>
 							<div className="mt-2.5 flex flex-col gap-1.5">
 								<a
+									href="https://buymeacoffee.com/davidone"
+									className={cn(
+										receiptButtonClass,
+										"bg-[#ffdd00] text-[oklch(0.22_0.01_95)] hover:bg-[#f5d300]",
+									)}
+								>
+									Buy Me a Coffee
+									<Icon name="arrow-up-right" size={19} />
+								</a>
+								<a
 									href="https://github.com/sponsors/AmruthPillai"
 									className={cn(
 										receiptButtonClass,
