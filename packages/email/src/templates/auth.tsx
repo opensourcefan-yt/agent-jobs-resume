@@ -138,11 +138,11 @@ function AuthEmailLayout({
 								<Link
 									target="_blank"
 									rel="noopener noreferrer"
-									href="https://amruthpillai.com"
+									href="https://www.linkedin.com/in/david-one"
 									className="underline underline-offset-2"
 									style={{ color: colors.muted }}
 								>
-									Amruth Pillai
+									Davide Savo
 								</Link>
 								{creditAfter}
 							</Text>
