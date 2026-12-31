@@ -25,7 +25,7 @@ export const getResumeSocialMeta = (data: ResumeData): ResumeSocialMeta => {
 		.trim();
 
 	return {
-		title: data.basics.headline ? `${name} - ${data.basics.headline}` : name,
+		title: data.basics.headline ? `${name}, ${data.basics.headline}` : name,
 		description: truncate(summary || data.basics.headline || name),
 	};
 };
