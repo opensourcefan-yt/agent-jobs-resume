@@ -21,7 +21,7 @@ export function McpSection() {
 				</Trans>
 			</p>
 			<div className="flex flex-wrap items-center gap-2">
-				<span className="flex h-10 min-w-0 flex-1 items-center rounded-lg border border-control-border bg-raised px-3 font-mono text-[13px]/4 font-medium">
+				<span className="flex h-10 min-w-0 basis-full items-center truncate rounded-lg border border-control-border bg-raised px-3 font-mono text-[13px]/4 font-medium sm:basis-auto sm:flex-1">
 					{address}
 				</span>
 				<Button
