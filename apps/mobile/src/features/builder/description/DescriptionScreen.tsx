@@ -407,7 +407,7 @@ export function DescriptionScreen() {
 				))}
 				{lines.length === 0 && !locked ? (
 					<Text variant="prose" color="ink3" onPress={() => write([{ text: "", list: !summary }])}>
-						{summary ? t`2–3 sentences reads best` : t`Description`}
+						{summary ? t`2-3 sentences reads best` : t`Description`}
 					</Text>
 				) : null}
 			</View>

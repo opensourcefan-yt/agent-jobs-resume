@@ -996,7 +996,7 @@ function Proposal({ items, knowledge, company }: ProposalProps) {
 		return (
 			<p className="flex items-center gap-1.5 text-sm text-ink-3">
 				<Icon name="info" size={18} />
-				<Trans>Not saved — this fact was forgotten before.</Trans>
+				<Trans>Not saved - this fact was forgotten before.</Trans>
 			</p>
 		);
 	return (

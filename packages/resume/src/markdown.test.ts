@@ -90,7 +90,7 @@ describe("buildMarkdown", () => {
 		expect(buildMarkdown(data)).toContain("Company-wide impact");
 		expect(buildMarkdown(data)).toContain("Role impact");
 		item.roles = [{ id: "blank-role", position: " ", period: "", description: "<p>Role impact</p>" }];
-		expect(buildMarkdown(data)).toContain(`### ${item.company} — ${item.position}`);
+		expect(buildMarkdown(data)).toContain(`### ${item.company} - ${item.position}`);
 		expect(buildMarkdown(data)).not.toContain("Role impact");
 	});
 

@@ -99,7 +99,7 @@ function ShortcutsRow() {
 			}
 			description={
 				<Trans>
-					Keys such as <Kbd>?</Kbd> <Kbd>N</Kbd> <Kbd>/</Kbd> and <Kbd>1</Kbd>–<Kbd>4</Kbd> for the editor's modes,
+					Keys such as <Kbd>?</Kbd> <Kbd>N</Kbd> <Kbd>/</Kbd> and <Kbd>1</Kbd>-<Kbd>4</Kbd> for the editor's modes,
 					outside text fields. Turn off if you use speech input.
 				</Trans>
 			}

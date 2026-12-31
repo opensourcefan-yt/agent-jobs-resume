@@ -4,16 +4,16 @@ import { readPastedPostingHeader } from "./job-posting";
 describe("readPastedPostingHeader", () => {
 	it("reads role, company and a parenthesised location from the first line, and a salary line", () => {
 		const text = [
-			"Director of Engineering, Payments Platform — Northwind Labs (Berlin, hybrid)",
+			"Director of Engineering, Payments Platform - Northwind Labs (Berlin, hybrid)",
 			"",
 			"About the role",
-			"Salary: €165,000 – €190,000",
+			"Salary: €165,000 - €190,000",
 		].join("\n");
 		expect(readPastedPostingHeader(text)).toEqual({
 			role: "Director of Engineering, Payments Platform",
 			company: "Northwind Labs",
 			location: "Berlin, hybrid",
-			salary: "€165,000 – €190,000",
+			salary: "€165,000 - €190,000",
 		});
 	});
 

@@ -23,14 +23,14 @@ export function collectExpectedColumns() {
 // a manual DROP TABLE, or a recreated "public" schema while the "drizzle" schema survives).
 // Comparing the live catalog with the declared schema turns that silent drift into a startup
 // failure instead of runtime "relation does not exist" (42P01) errors. The comparison covers
-// tables and columns only — indexes, constraints, and enums are intentionally out of scope.
+// tables and columns only - indexes, constraints, and enums are intentionally out of scope.
 export async function verifyMigratedSchema(queryable: SchemaQueryable): Promise<void> {
 	const expected = collectExpectedColumns();
 	if (expected.length === 0) return;
 
 	// $1 and $2 are index-aligned: $1[i] is the name of the table expected to contain $2[i].
 	// Names are qualified as "public.<table>" so the lookup does not follow the connection's
-	// search_path — migrations always create these tables in the public schema.
+	// search_path - migrations always create these tables in the public schema.
 	const result = await queryable.query(
 		`select e.table_name, e.column_name
 			from unnest($1::text[], $2::text[]) as e(table_name, column_name)

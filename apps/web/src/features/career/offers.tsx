@@ -316,7 +316,7 @@ export function OffersPage({ a, b, highlight }: OffersPageProps) {
 						</>
 					}
 				/>
-				{/* calm: request to lead — PageHeader's subtitle is a flex row, which splits a sentence around its link. */}
+				{/* calm: request to lead - PageHeader's subtitle is a flex row, which splits a sentence around its link. */}
 				<p className="pt-0.5 text-sm text-ink-3">
 					{!ready ? undefined : comparing ? (
 						<>
@@ -532,7 +532,7 @@ function OneOffer({ place, offer, menu, onPair }: OneOfferProps) {
 
 	return (
 		<>
-			{/* calm: request to lead — HeroCard has no leading slot for the company tile, so the hero is drawn here. */}
+			{/* calm: request to lead - HeroCard has no leading slot for the company tile, so the hero is drawn here. */}
 			<section
 				data-design="hero"
 				data-offer={offer.id}

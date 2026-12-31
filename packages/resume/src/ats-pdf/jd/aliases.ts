@@ -2,7 +2,7 @@
  * Surface form -> canonical form.
  *
  * A posting says "K8s", a resume says "Kubernetes", and a keyword comparison that misses that is
- * worse than useless — it tells the candidate to add something they already have. The list is
+ * worse than useless - it tells the candidate to add something they already have. The list is
  * deliberately curated rather than derived: every entry is a pair a recruiter would treat as the
  * same thing, and nothing here guesses.
  */

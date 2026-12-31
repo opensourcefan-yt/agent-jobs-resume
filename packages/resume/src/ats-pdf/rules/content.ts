@@ -5,8 +5,8 @@ import { THRESHOLDS } from "./thresholds";
 /**
  * Content advice. Every rule in this file is a tip, and no tip moves any number in the report.
  *
- * These are human-preference items — how a reader reacts to a bullet, not whether software can
- * read it — and folding them into a score would be inventing precision that does not exist.
+ * These are human-preference items - how a reader reacts to a bullet, not whether software can
+ * read it - and folding them into a score would be inventing precision that does not exist.
  */
 
 function bulletBodies(context: PdfCheckContext): string[] {

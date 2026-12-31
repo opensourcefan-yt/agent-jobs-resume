@@ -119,7 +119,7 @@ function ResumeMenu() {
 			}
 			const copy = (await documents.duplicateResume({
 				id,
-				name: `${document.name} — ${languageName(locale)}`,
+				name: `${document.name} - ${languageName(locale)}`,
 				pageLocale: locale,
 			})) as unknown as string | { id: string } | undefined;
 			await cache.invalidateQueries();

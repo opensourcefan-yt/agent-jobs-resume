@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "A „{value}” a kezdet előtt véget ér."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "A(z) „{value}” formátumot a rendszerek nem ismerik fel. Példa: 2020. márc. – jelen."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "A(z) „{value}” formátumot a rendszerek nem ismerik fel. Példa: 2020. márc. - jelen."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {A kiválasztott betűtípus nem tudja megjeleníteni ez
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · mentve: {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Ez a szerver nem tud e-mailt küldeni, ezért a cím itt nem módosítható. Kérdezd meg az üzemeltetőjét."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (másolat)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1437,7 +1432,7 @@ msgstr "A {entry} nem mondja meg, hogy mikor. A dátumok helyezik el az idővona
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "{entry} dátumok nélkül úgy olvasódik, mint a felette lévő bejegyzésből levágott mondat – ez akkor fordul elő, amikor a PDF-import szétvág egy felsorolási pontot. A dátumok hozzáadásával külön állásként mutatna."
+msgstr "{entry} dátumok nélkül úgy olvasódik, mint a felette lévő bejegyzésből levágott mondat - ez akkor fordul elő, amikor a PDF-import szétvág egy felsorolási pontot. A dátumok hozzáadásával külön állásként mutatna."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} interjú"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — A levél már el lett küldve"
+msgid "{label} - Letter already sent"
+msgstr "{label} - A levél már el lett küldve"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Csillagozd a Agent4Jobs Resume-ot a GitHubon, # csillag} other {Csillagozd a Agent4Jobs Resume-ot a GitHubon, # csillag}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -1861,7 +1856,7 @@ msgstr "{title} törölve"
 
 #: src/features/career/schedules.tsx
 msgid "{title} for {name}"
-msgstr "{title} – {name}"
+msgstr "{title} - {name}"
 
 #: src/features/career/today.tsx
 msgid "{title} is off"
@@ -1964,7 +1959,7 @@ msgstr "Látható szakaszok: {visible}, rejtett: {hidden}"
 
 #: src/features/career/offers.tsx
 msgid "{where}, not one of your places"
-msgstr "{where} – nem tartozik a helyeid közé"
+msgstr "{where} - nem tartozik a helyeid közé"
 
 #: src/features/career/hooks.ts
 msgid "{who} didn't respond. Nothing was changed; try again."
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} évente ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 elrejti"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2039,7 +2033,11 @@ msgstr "1 passkey · {first}"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
-msgstr "10–11 olvasható a legjobban"
+msgstr "10-11 olvasható a legjobban"
+
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 ajánlott"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
@@ -2048,10 +2046,6 @@ msgstr "10 perces eligazítás"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 perces változat"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 ajánlott"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 órával előtte"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 mondat olvasható a legjobban"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - jelenleg"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – jelenleg"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – jelen"
+msgid "2021 - Present"
+msgstr "2026 - jelen"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Egy számjegyekkel írt dátum országonként másképp értelmezhető."
 msgid "A page is rotated."
 msgstr "Egy oldal el van forgatva."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Szenvedélyprojekt. Készítette: {author}."
@@ -2410,7 +2401,7 @@ msgstr "Időzített terv, a nyitásod, a magaddal viendő történetek és a fel
 
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
-msgstr "A–Z"
+msgstr "A-Z"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2523,7 +2514,6 @@ msgstr "A hozzáférés biztosított <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Hozzáférés a fiókodhoz az API-n keresztül, beleértve a dokumentumaid és jelentkezéseid olvasását, módosítását és törlését."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Akadálymentesség"
@@ -3057,6 +3047,7 @@ msgstr "Az elvárásaidhoz mérve"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Díjak"
 msgid "Azerbaijani"
 msgstr "azerbajdzsáni"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, kommunikációtervezés"
@@ -5351,7 +5341,7 @@ msgstr "Az oszlopok kódolhatják a sorrend szövegének beolvasását."
 
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Columns, 1 to 6"
-msgstr "Oszlopok, 1–6"
+msgstr "Oszlopok, 1-6"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
@@ -6560,7 +6550,7 @@ msgstr "Nem sikerült menteni a módosításaidat. Próbáld újra."
 
 #: src/features/resume/builder/draft.ts
 msgid "Couldn't save your latest changes. They're kept on this device: retry, or leave and they'll be back when you open this resume again."
-msgstr "A legutóbbi módosítások mentése nem sikerült. Megvannak ezen az eszközön: próbáld újra, vagy lépj ki – visszajönnek, ha legközelebb megnyitod ezt az önéletrajzot."
+msgstr "A legutóbbi módosítások mentése nem sikerült. Megvannak ezen az eszközön: próbáld újra, vagy lépj ki - visszajönnek, ha legközelebb megnyitod ezt az önéletrajzot."
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -7512,7 +7502,6 @@ msgstr "A tervezés visszaállt az alapértelmezett értékekre"
 msgid "Design system trade-offs"
 msgstr "A dizájnrendszer kompromisszumai"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizájnrendszerek"
@@ -8038,10 +8027,6 @@ msgstr "Minden feladat megkérdez, mielőtt megosztja az adataidat."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Korábbi keresési találat · utoljára látva: {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "A beszélgetés korábbi üzenetei és csatolmányai el lesznek küldve erre a célra, amikor legközelebb küldesz."
@@ -8390,7 +8375,6 @@ msgstr "Mérnöki"
 msgid "English"
 msgstr "Angol"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "angol (anyanyelv)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Távoli, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML és CSS"
@@ -9799,6 +9782,7 @@ msgstr "hallotta vissza"
 msgid "Hebrew"
 msgstr "héber"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Help desk szakember"
 msgid "Help Desk, first level"
 msgstr "Help desk, első szint"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "indonéz"
 msgid "Inferred"
 msgstr "Kikövetkeztetett"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "IT-szektor 1998 óta"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT-szolgáltatások"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Azonnali megnyitása leáll. A korábban hagyott hozzászólások megmaradnak. Bármikor készíthetsz új linket."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT-támogatás"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Eltávolításra kerül ebből az álláspályázatból. Ezután töltse
 msgid "Italian"
 msgstr "olasz"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Olasz (anyanyelv)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "A kulcsok az Ön nevében járnak el a kiválasztott hozzáféréssel. Az új kulcsok kezdetben csak olvasási hozzáférést kapnak."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Billentyűk, például <0>?</0> <1>N</1> <2>/</2> és <3>1</3>–<4>4</4> a szerkesztő módjaihoz, szövegmezőkön kívül. Kapcsold ki, ha beszédbevitelt használsz."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Billentyűk, például <0>?</0> <1>N</1> <2>/</2> és <3>1</3>-<4>4</4> a szerkesztő módjaihoz, szövegmezőkön kívül. Kapcsold ki, ha beszédbevitelt használsz."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "A már megosztott linkek még 30 napig működnek, utána leállnak. Osz
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux és Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Az IT services új csapatainak többsége elakadt a beállítás során, és soha nem jutott el az aktiválásig."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "A legtöbb toborzó 180–320 szót olvas. Az árnyékolt sáv mutatja a tartományt."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "A legtöbb toborzó 180-320 szót olvas. Az árnyékolt sáv mutatja a tartományt."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Nincs mentve"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Nincs mentve — ezt a tényt korábban elfelejtetted."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Nincs mentve - ezt a tényt korábban elfelejtetted."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Elküldött verzió megnyitása"
 msgid "Open Share"
 msgstr "Megosztás megnyitása"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Álló"
 msgid "Portuguese (Brazil)"
 msgstr "portugál (Brazília)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugál (natív)"
@@ -15636,7 +15618,6 @@ msgstr "Vázlatot javasol. A szöveged megmarad, amíg el nem fogadod."
 msgid "Protect your resume with a password"
 msgstr "Védje jelszóval az önéletrajzát"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipizálás"
@@ -19194,7 +19175,6 @@ msgstr "Források"
 msgid "Spanish"
 msgstr "spanyol"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "spanyol (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "A fiók megváltozott. Próbáld újra."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "A cím csak latin betűket (a–z) és számokat tartalmazhat, egyszeres kötőjelekkel elválasztva."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "A cím csak latin betűket (a-z) és számokat tartalmazhat, egyszeres kötőjelekkel elválasztva."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "A Word-dokumentum szövege."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Téma"
@@ -21965,7 +21944,6 @@ msgstr "Utána visszavonhatod."
 msgid "Undo resume change"
 msgstr "Az önéletrajz módosításának visszavonása"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Használja a {url}-t"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Használjon 3–64 latin betűt (a–z), számokat, pontokat, kötőjeleket és aláhúzásjeleket."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Használjon 3-64 latin betűt (a-z), számokat, pontokat, kötőjeleket és aláhúzásjeleket."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Használat a coachingban: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Használjon latin betűket (a–z), számokat és kötőjeleket."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Használjon latin betűket (a-z), számokat és kötőjeleket."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Használjon egy oszlopot"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Csak latin betűket (a–z), számokat, pontokat, kötőjeleket és aláhúzásjeleket használj."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Csak latin betűket (a-z), számokat, pontokat, kötőjeleket és aláhúzásjeleket használj."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Akkor használjuk, ha ez nem tud beolvasni egy oldalt: {connectedProvide
 msgid "User assistance"
 msgstr "Felhasználói segítség"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Felhasználói kutatás"
@@ -23266,6 +23243,7 @@ msgstr "Nyitott az átköltözésre"
 msgid "Willing to relocate: not answered"
 msgstr "Költözési hajlandóság: nincs megválaszolva"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI és új kutatás nélkül is működik"
 msgid "Works without your password, if you added one"
 msgstr "Jelszó nélkül is működik, ha hozzáadtál egyet"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

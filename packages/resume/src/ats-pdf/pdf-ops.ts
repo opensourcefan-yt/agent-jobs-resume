@@ -5,7 +5,7 @@
  * `packages/pdf/src/ats-extraction.integration.test.tsx` asserts every number here against the
  * real `OPS` export, so a renumbering fails a test rather than silently mis-reading a file.
  *
- * Note the gaps at 78, 79 and 82 — those numbers are unused in current builds. Nothing here
+ * Note the gaps at 78, 79 and 82 - those numbers are unused in current builds. Nothing here
  * may assume the sequence is dense.
  */
 export const PDF_OPS = {

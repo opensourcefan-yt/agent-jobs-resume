@@ -16,7 +16,7 @@ type PdfRuleReference =
 
 const PDF_ATS_RULE_CATALOG_V1 = {
 	// -------------------------------------------------------------------------
-	// Parseability — can software recover the words at all?
+	// Parseability - can software recover the words at all?
 	// -------------------------------------------------------------------------
 	NO_TEXT_LAYER: {
 		severity: "blocker",
@@ -151,7 +151,7 @@ const PDF_ATS_RULE_CATALOG_V1 = {
 	},
 
 	// -------------------------------------------------------------------------
-	// Layout — does the geometry preserve reading order?
+	// Layout - does the geometry preserve reading order?
 	// -------------------------------------------------------------------------
 	MULTI_COLUMN_LAYOUT: {
 		severity: "blocker",
@@ -223,7 +223,7 @@ const PDF_ATS_RULE_CATALOG_V1 = {
 	},
 
 	// -------------------------------------------------------------------------
-	// Sections — is the resume segmented the way a parser expects?
+	// Sections - is the resume segmented the way a parser expects?
 	// -------------------------------------------------------------------------
 	NO_EXPERIENCE_SECTION: {
 		severity: "blocker",
@@ -276,7 +276,7 @@ const PDF_ATS_RULE_CATALOG_V1 = {
 	},
 
 	// -------------------------------------------------------------------------
-	// Contact — will the system be able to reach you?
+	// Contact - will the system be able to reach you?
 	// -------------------------------------------------------------------------
 	NO_EMAIL: {
 		severity: "blocker",
@@ -326,7 +326,7 @@ const PDF_ATS_RULE_CATALOG_V1 = {
 	},
 
 	// -------------------------------------------------------------------------
-	// Dates — can your timeline be reconstructed?
+	// Dates - can your timeline be reconstructed?
 	// -------------------------------------------------------------------------
 	NO_DATES_FOUND: {
 		severity: "blocker",
@@ -368,7 +368,7 @@ const PDF_ATS_RULE_CATALOG_V1 = {
 	},
 
 	// -------------------------------------------------------------------------
-	// Content — unscored advice. These never move any number in this report.
+	// Content - unscored advice. These never move any number in this report.
 	// -------------------------------------------------------------------------
 	NO_QUANTIFIED_IMPACT: {
 		severity: "tip",

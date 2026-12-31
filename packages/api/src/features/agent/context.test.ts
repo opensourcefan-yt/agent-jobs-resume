@@ -57,7 +57,7 @@ function snapshotValue(message: ModelMessage | undefined) {
 	return ((part?.output ?? {}) as { value?: Record<string, unknown> }).value ?? {};
 }
 
-describe("pruneAgentModelContext — tier 0 (snapshot supersession)", () => {
+describe("pruneAgentModelContext - tier 0 (snapshot supersession)", () => {
 	it("keeps only the last cover letter snapshot too", () => {
 		const messages = [
 			user("hi"),
@@ -72,7 +72,7 @@ describe("pruneAgentModelContext — tier 0 (snapshot supersession)", () => {
 	});
 });
 
-describe("pruneAgentModelContext — tier 3 (turn dropping)", () => {
+describe("pruneAgentModelContext - tier 3 (turn dropping)", () => {
 	function textTurn(userText: string, assistantText: string): ModelMessage[] {
 		return [
 			{ role: "user", content: [{ type: "text", text: userText }] },
@@ -91,7 +91,7 @@ describe("pruneAgentModelContext — tier 3 (turn dropping)", () => {
 
 		const pruned = pruneAgentModelContext(messages, 40);
 
-		// The dropped turn takes both the tool call and its result with it — no orphaned side.
+		// The dropped turn takes both the tool call and its result with it - no orphaned side.
 		const text = JSON.stringify(pruned);
 		expect(text).not.toContain("call-old");
 		expect(text).not.toContain('"tool-result"');

@@ -69,7 +69,7 @@ function isNumericArray(value: unknown): value is number[] {
 /**
  * Repeat and group image operators carry per-instance data whose exact argument position has
  * moved between pdf.js releases. Rather than pin one shape, find the first array argument and
- * read an instance count off it — an over- or under-count only nudges a ratio that is clamped
+ * read an instance count off it - an over- or under-count only nudges a ratio that is clamped
  * to the page area anyway.
  */
 function countRepeatInstances(args: unknown): number {
@@ -98,7 +98,7 @@ function readsAsWhite(args: unknown, operator: number): boolean {
 		return list[0] === 0 && list[1] === 0 && list[2] === 0 && list[3] === 0;
 	}
 
-	// setFillRGBColor carries 0–255 components.
+	// setFillRGBColor carries 0-255 components.
 	return list[0] === 255 && list[1] === 255 && list[2] === 255;
 }
 

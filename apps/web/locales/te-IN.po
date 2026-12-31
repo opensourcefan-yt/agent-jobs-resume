@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" ప్రారంభమయ్యే ముందు ముగుస్తుంది."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” అనేది మార్చి 2020 – ప్రస్తుతం వంటి సిస్టమ్‌లు గుర్తించే ఫారమ్ కాదు."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” అనేది మార్చి 2020 - ప్రస్తుతం వంటి సిస్టమ్‌లు గుర్తించే ఫారమ్ కాదు."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {మీరు ఎంచుకున్న ఫాంట�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} న సేవ్ చేయబడింది"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · ఈ సర్వర్ ఈమెయిల్ పంపలేదు, కాబట్టి ఇక్కడ చిరునామా మార్చలేరు. దీన్ని నడిపే వ్యక్తిని అడగండి."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (కాపీ)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} ఇంటర్వ్యూ"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — లేఖ ఇప్పటికే పంపబడింది"
+msgid "{label} - Letter already sent"
+msgstr "{label} - లేఖ ఇప్పటికే పంపబడింది"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHubలో Agent4Jobs Resumeకి స్టార్ ఇవ్వండి, # స్టార్} other {GitHubలో Agent4Jobs Resumeకి స్టార్ ఇవ్వండి, # స్టార్‌లు}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{total}లో {start}–{end}"
+msgid "{start}-{end} of {total}"
+msgstr "{total}లో {start}-{end}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ సంవత్సరానికి {yearly} ({months} × {monthly}
 msgid "0 hides it"
 msgstr "0 దాన్ని దాచుతుంది"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 పాస్‌కీ · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 నుండి 11 బాగా చదవబడుతుంది"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 సిఫార్సు చేయబడింది"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 నిమిషాల బ్రీఫింగ్"
@@ -2048,10 +2046,6 @@ msgstr "10 నిమిషాల బ్రీఫింగ్"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 నిమిషాల వెర్షన్"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 సిఫార్సు చేయబడింది"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "2 గంటల ముందు"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 వాక్యాలు ఉత్తమంగా చదవబడతాయి"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - ప్రస్తుతం"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – ప్రస్తుతం"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - ప్రస్తుతం"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,7 +2309,7 @@ msgstr "సంఖ్యా తేదీ వేర్వేరు దేశాల
 msgid "A page is rotated."
 msgstr "ఒక పేజీ తిప్పబడింది."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author} చేసిన, మక్కువతో కూడిన ఒక ప్రాజెక్ట్."
@@ -2523,7 +2514,6 @@ msgstr "యాక్సెస్ మంజూరు చేయబడింది 
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API ద్వారా మీ ఖాతాను యాక్సెస్ చేయడం, మీ పత్రాలు మరియు దరఖాస్తులను చదవడం, మార్చడం మరియు తొలగించడంతో సహా."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "యాక్సెసిబిలిటీ"
@@ -3057,6 +3047,7 @@ msgstr "మీ అవసరాలతో పోలిస్తే"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "పురస్కారాలు"
 msgid "Azerbaijani"
 msgstr "అజర్బైజానీ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, కమ్యూనికేషన్ డిజైన్"
@@ -5634,7 +5624,7 @@ msgstr "సంప్రదింపు వివరాలు"
 
 #: src/features/settings/profile.tsx
 msgid "Contact details and standard answers for job application forms, kept apart from your resumes. They're added to an application only when you choose to include them."
-msgstr "ఉద్యోగ దరఖాస్తు ఫారాల కోసం సంప్రదింపు వివరాలు, ప్రామాణిక జవాబులు — ఇవి మీ రెజ్యూమ్‌ల నుంచి విడిగా ఉంచబడతాయి. మీరు చేర్చాలని నిర్ణయించినప్పుడే అవి దరఖాస్తుకు జోడించబడతాయి."
+msgstr "ఉద్యోగ దరఖాస్తు ఫారాల కోసం సంప్రదింపు వివరాలు, ప్రామాణిక జవాబులు - ఇవి మీ రెజ్యూమ్‌ల నుంచి విడిగా ఉంచబడతాయి. మీరు చేర్చాలని నిర్ణయించినప్పుడే అవి దరఖాస్తుకు జోడించబడతాయి."
 
 #: src/features/homepage/check.tsx
 msgid "Contact details found"
@@ -6947,7 +6937,7 @@ msgstr "పత్రాలు, దరఖాస్తులు మరియు �
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Create and change documents, applications and your profile."
-msgstr "పత్రాలు, దరఖాస్తులు, మీ ప్రొఫైల్ — ఇవి సృష్టించడం, మార్చడం."
+msgstr "పత్రాలు, దరఖాస్తులు, మీ ప్రొఫైల్ - ఇవి సృష్టించడం, మార్చడం."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Create and change your documents and applications, seeing each one it changes in full, and change your profile and username."
@@ -7512,7 +7502,6 @@ msgstr "డిజైన్ డిఫాల్ట్‌లకు రీసెట�
 msgid "Design system trade-offs"
 msgstr "డిజైన్ సిస్టమ్ ట్రేడ్-ఆఫ్‌లు"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "డిజైన్ సిస్టమ్స్"
@@ -8038,10 +8027,6 @@ msgstr "ప్రతి పని మీ డేటాను పంచుకు�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "మునుపటి అన్వేషణ ఫలితం · చివరిగా {0} న చూశారు"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "మీరు మళ్లీ పంపినప్పుడు, ఈ సంభాషణలోని ఇంతకుముంది మెసేజ్‌లు, అటాచ్‌మెంట్‌లు ఈ గమ్యానికి పంపబడతాయి."
@@ -8390,7 +8375,6 @@ msgstr "ఇంజనీరింగ్"
 msgid "English"
 msgstr "ఆంగ్లం"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "ఇంగ్లీష్ (స్థానిక)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · రిమోట్, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML మరియు CSS"
@@ -9799,6 +9782,7 @@ msgstr "తిరిగి వినిపించింది"
 msgid "Hebrew"
 msgstr "హీబ్రూ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "హెల్ప్ డెస్క్ నిపుణుడు"
 msgid "Help Desk, first level"
 msgstr "హెల్ప్ డెస్క్, మొదటి స్థాయి"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "ఇండోనేషియన్"
 msgid "Inferred"
 msgstr "ఊహించబడింది"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998 నుండి IT రంగం"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT సేవలు"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "అది వెంటనే తెరుచుకోవడం ఆగిపోతుంది. ఇంతకుముందు వదిలిన కామెంట్‌లు ఉంటాయి. ఎప్పుడైనా కొత్త లింక్ తయారు చేయవచ్చు."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT మద్దతు"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "ఈ ఉద్యోగ దరఖాస్తు నుండి ఇద�
 msgid "Italian"
 msgstr "ఇటాలియన్"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "ఇటాలియన్ (మాతృభాష)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "మీరు ఎంచుకున్న యాక్సెస్ అనుమతులతో కీలు మీ తరఫున పనిచేస్తాయి. కొత్త కీలకు మొదట చదవడానికి మాత్రమే అనుమతి ఉంటుంది."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "టెక్స్ట్ ఫీల్డ్‌ల వెలుపల <0>?</0> <1>N</1> <2>/</2> మరియు ఎడిటర్ మోడ్‌ల కోసం <3>1</3>–<4>4</4> వంటి కీలు. మీరు స్పీచ్ ఇన్‌పుట్ ఉపయోగిస్తే ఆఫ్ చేయండి."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "టెక్స్ట్ ఫీల్డ్‌ల వెలుపల <0>?</0> <1>N</1> <2>/</2> మరియు ఎడిటర్ మోడ్‌ల కోసం <3>1</3>-<4>4</4> వంటి కీలు. మీరు స్పీచ్ ఇన్‌పుట్ ఉపయోగిస్తే ఆఫ్ చేయండి."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "మీరు ఇప్పటికే షేర్ చేసిన ల�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux మరియు Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT సేవల్లో చాలా కొత్త బృందాలు సెటప్ సమయంలో నిలిచిపోయి, యాక్టివేషన్‌ను ఎప్పుడూ చేరుకోలేదు."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "చాలా మంది రిక్రూటర్‌లు 180–320 పదాలను చదువుతారు. షేడెడ్ బ్యాండ్ పరిధిని చూపుతుంది."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "చాలా మంది రిక్రూటర్‌లు 180-320 పదాలను చదువుతారు. షేడెడ్ బ్యాండ్ పరిధిని చూపుతుంది."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "సేవ్ కాలేదు"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "సేవ్ చేయలేదు — ఈ వాస్తవం ఇంతకుముందే మరచిపోబడింది."
+msgid "Not saved - this fact was forgotten before."
+msgstr "సేవ్ చేయలేదు - ఈ వాస్తవం ఇంతకుముందే మరచిపోబడింది."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "పంపిన వెర్షన్ తెరవండి"
 msgid "Open Share"
 msgstr "Share తెరవండి"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14895,7 +14878,7 @@ msgstr "చెల్లింపు వ్యవధి"
 
 #: src/features/applications/next-step.ts
 msgid "Pay, deadline and conditions, so you can compare and decide"
-msgstr "జీతం, గడువు, షరతులు — పోల్చి నిర్ణయించుకోవడానికి"
+msgstr "జీతం, గడువు, షరతులు - పోల్చి నిర్ణయించుకోవడానికి"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download off"
@@ -15140,7 +15123,6 @@ msgstr "పోర్ట్రెయిట్"
 msgid "Portuguese (Brazil)"
 msgstr "పోర్చుగీస్ (బ్రెజిల్)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "పోర్చుగీస్ (స్థానిక)"
@@ -15636,7 +15618,6 @@ msgstr "డ్రాఫ్ట్‌ను ప్రతిపాదిస్త�
 msgid "Protect your resume with a password"
 msgstr "మీ రెజ్యూమ్‌ను పాస్‌వర్డ్‌తో రక్షించుకోండి"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "ప్రోటోటైపింగ్"
@@ -19194,7 +19175,6 @@ msgstr "మూలాలు"
 msgid "Spanish"
 msgstr "స్పానిష్"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "స్పానిష్ (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "ఖాతా మారింది. మళ్లీ ప్రయత్నించండి."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "చిరునామాలో లాటిన్ అక్షరాలు a–z మరియు సంఖ్యలు మాత్రమే ఉండాలి, సింగిల్ డాష్‌లతో వేరు చేయబడాలి."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "చిరునామాలో లాటిన్ అక్షరాలు a-z మరియు సంఖ్యలు మాత్రమే ఉండాలి, సింగిల్ డాష్‌లతో వేరు చేయబడాలి."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word డాక్యుమెంట్ టెక్స్ట్."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "థీమ్"
@@ -21965,7 +21944,6 @@ msgstr "తర్వాత రద్దు చేసే అవకాశం ఉ�
 msgid "Undo resume change"
 msgstr "రెజ్యూమ్ మార్పును అన్డు చేయండి"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url}ని ఉపయోగించండి"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3 నుండి 64 లాటిన్ అక్షరాలు a–z, సంఖ్యలు, చుక్కలు, హైఫన్‌లు మరియు అండర్‌స్కోర్‌లను ఉపయోగించండి."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3 నుండి 64 లాటిన్ అక్షరాలు a-z, సంఖ్యలు, చుక్కలు, హైఫన్‌లు మరియు అండర్‌స్కోర్‌లను ఉపయోగించండి."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "కోచింగ్‌లో ఉపయోగించు: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "లాటిన్ అక్షరాలు a–z, సంఖ్యలు మరియు సింగిల్ డాష్‌లను ఉపయోగించండి."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "లాటిన్ అక్షరాలు a-z, సంఖ్యలు మరియు సింగిల్ డాష్‌లను ఉపయోగించండి."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "ఒక నిలువు వరుసను ఉపయోగించండి"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "లాటిన్ అక్షరాలు a–z, సంఖ్యలు, చుక్కలు, హైఫన్‌లు మరియు అండర్‌స్కోర్‌లను మాత్రమే ఉపయోగించండి."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "లాటిన్ అక్షరాలు a-z, సంఖ్యలు, చుక్కలు, హైఫన్‌లు మరియు అండర్‌స్కోర్‌లను మాత్రమే ఉపయోగించండి."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider} పేజీని చదవలేనప్పుడ
 msgid "User assistance"
 msgstr "వినియోగదారు సహాయం"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "యూజర్ రీసెర్చ్"
@@ -23266,6 +23243,7 @@ msgstr "రీలొకేట్ చేయడానికి సిద్ధం"
 msgid "Willing to relocate: not answered"
 msgstr "స్థలం మారడానికి సిద్ధం: సమాధానం ఇవ్వలేదు"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI లేదా కొత్త పరిశోధన లేకుండ
 msgid "Works without your password, if you added one"
 msgstr "మీరు పాస్‌వర్డ్ జోడించి ఉంటే, అది లేకుండానే పనిచేస్తుంది"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

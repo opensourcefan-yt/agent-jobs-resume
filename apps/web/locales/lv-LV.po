@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” beidzas pirms tā sākuma."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” nav sistēmām atpazīstams formāts, piemēram, 2020. gada marts – tagad."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” nav sistēmām atpazīstams formāts, piemēram, 2020. gada marts - tagad."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, zero {Atlasītais fonts nevar attēlot {list}. Tās tiek rā
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · saglabāts {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Šis serveris nevar sūtīt e-pastu, tāpēc adresi šeit nevar mainīt. Vērsieties pie servera uzturētāja."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (kopija)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1468,7 +1463,7 @@ msgstr "{failing, plural, one {#, lai pārskatītu} other {#, lai pārskatītu}}
 #. placeholder {1}: met[1] ?? ""
 #: src/features/career/offers.tsx
 msgid "{first} meets {0} of {total} · {second} {1} of {total}"
-msgstr "{first} atbilst {0} no {total} · {second} — {1} no {total}"
+msgstr "{first} atbilst {0} no {total} · {second} - {1} no {total}"
 
 #: src/features/documents/import/import-page.tsx
 msgid "{flagged, plural, one {# date to check} other {# dates to check}}"
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} intervija"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — vēstule jau nosūtīta"
+msgid "{label} - Letter already sent"
+msgstr "{label} - vēstule jau nosūtīta"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, zero {Novērtējiet Agent4Jobs Resume GitHub ar zvaigzni, # zvaigznes} one {Novērtējiet Agent4Jobs Resume GitHub ar zvaigzni, # zvaigzne} other {Novērtējiet Agent4Jobs Resume GitHub ar zvaigzni, # zvaigznes}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} no {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} no {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -1861,7 +1856,7 @@ msgstr "{title} notīrīts"
 
 #: src/features/career/schedules.tsx
 msgid "{title} for {name}"
-msgstr "{title} — {name}"
+msgstr "{title} - {name}"
 
 #: src/features/career/today.tsx
 msgid "{title} is off"
@@ -1964,7 +1959,7 @@ msgstr "Rādītas sadaļas: {visible}, paslēptas: {hidden}"
 
 #: src/features/career/offers.tsx
 msgid "{where}, not one of your places"
-msgstr "{where} — nav starp jūsu vietām"
+msgstr "{where} - nav starp jūsu vietām"
 
 #: src/features/career/hooks.ts
 msgid "{who} didn't respond. Nothing was changed; try again."
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} gadā ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 to paslēpj"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 piekļuves atslēga · {first}"
 msgid "10 to 11 reads best"
 msgstr "Vislabāk lasāms 10 līdz 11"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "Ieteicams 10-11"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 minūšu atgādne"
@@ -2048,10 +2046,6 @@ msgstr "10 minūšu atgādne"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 minūšu versija"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "Ieteicams 10–11"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 stundas iepriekš"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
-msgstr "Vislabāk izlasāmi 2–3 teikumi"
+msgid "2-3 sentences reads best"
+msgstr "Vislabāk izlasāmi 2-3 teikumi"
+
+#: src/features/homepage/sheet.tsx
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2019 - Present"
+msgstr "2019 - pašlaik"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – pašlaik"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026. gads – tagadne"
+msgid "2021 - Present"
+msgstr "2026. gads - tagadne"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Skaitlisks datums dažādās valstīs tiek lasīts atšķirīgi."
 msgid "A page is rotated."
 msgstr "Lapa ir pagriezta."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Aizraujošs projekts, ko veido {author}."
@@ -2523,7 +2514,6 @@ msgstr "Piekļuve tiek piešķirta <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Piekļūt jūsu kontam caur API, tostarp lasīt, mainīt un dzēst jūsu dokumentus un pieteikumus."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Piekļūstamība"
@@ -3057,6 +3047,7 @@ msgstr "Salīdzinot ar jūsu prasībām"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Apbalvojumi"
 msgid "Azerbaijani"
 msgstr "Azerbaidžāņu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Komunikācijas dizains"
@@ -4771,7 +4761,7 @@ msgstr "Pārbaudīt citu"
 
 #: src/features/homepage/check.tsx
 msgid "Check any PDF, no account needed"
-msgstr "Pārbaudiet jebkuru PDF — konts nav nepieciešams"
+msgstr "Pārbaudiet jebkuru PDF - konts nav nepieciešams"
 
 #. placeholder {0}: proposal.note
 #: src/features/career/workspace/apply.tsx
@@ -7512,7 +7502,6 @@ msgstr "Dizains ir atiestatīts uz noklusējuma iestatījumiem"
 msgid "Design system trade-offs"
 msgstr "Dizaina sistēmas kompromisi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizaina sistēmas"
@@ -8038,10 +8027,6 @@ msgstr "Katrs uzdevums pajautā, pirms kopīgo jūsu datus."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Iepriekšējs meklēšanas rezultāts · pēdējoreiz redzēts {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Iepriekšējās ziņas un pielikumi šajā sarunā tiks nosūtīti uz šo galamērķi, kad sūtīsiet vēlreiz."
@@ -8390,7 +8375,6 @@ msgstr "Inženierija"
 msgid "English"
 msgstr "Angļu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "angļu (dzimtā)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Attālināti, ES"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML un CSS"
@@ -9799,6 +9782,7 @@ msgstr "dzirdēja atpakaļ"
 msgid "Hebrew"
 msgstr "Ivrits"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Palīdzības dienesta speciālists"
 msgid "Help Desk, first level"
 msgstr "Palīdzības dienests, pirmais līmenis"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Indonēziešu"
 msgid "Inferred"
 msgstr "Secināts"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "IT nozarē kopš 1998. gada"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT pakalpojumi"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Tas uzreiz pārstās atvērties. Atstātie komentāri tiek saglabāti. Jaunu saiti varat izveidot jebkurā laikā."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT atbalsts"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Tā tiek noņemta no šī darba pieteikuma. Pēc tam lejupielādējiet a
 msgid "Italian"
 msgstr "Itāļu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Itāļu valoda (dzimtā)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Atslēgas darbojas jūsu vārdā ar jūsu izvēlētajām piekļuves tiesībām. Jaunām atslēgām sākotnēji ir tikai lasīšanas piekļuve."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Taustiņi, piemēram, <0>?</0> <1>N</1> <2>/</2> un <3>1</3>–<4>4</4> redaktora režīmiem ārpus teksta laukiem. Izslēdziet, ja izmantojat runas ievadi."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Taustiņi, piemēram, <0>?</0> <1>N</1> <2>/</2> un <3>1</3>-<4>4</4> redaktora režīmiem ārpus teksta laukiem. Izslēdziet, ja izmantojat runas ievadi."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11290,7 +11271,7 @@ msgstr "Atstājiet vismaz pusi collas brīvas vietas ap lapu."
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
-msgstr "Atstājiet abus laukus tukšus, lai izmantotu augstāk redzamo modeli. Ātrais modelis veic CV importēšanu, uzlabošanu un darba sludinājumu lasīšanu; spējīgais — asistentu un vēstuļu melnrakstus."
+msgstr "Atstājiet abus laukus tukšus, lai izmantotu augstāk redzamo modeli. Ātrais modelis veic CV importēšanu, uzlabošanu un darba sludinājumu lasīšanu; spējīgais - asistentu un vēstuļu melnrakstus."
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave empty to keep the saved key"
@@ -11695,6 +11676,7 @@ msgstr "Jau kopīgotās saites darbojas vēl 30 dienas, pēc tam apstājas. Līd
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux un Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Lielākā daļa jauno IT pakalpojumu komandu iestrēga iestatīšanas laikā un nekad nenonāca līdz aktivizēšanai."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Lielākā daļa vervētāju izlasa 180–320 vārdus. Iekrāsotā josla parāda diapazonu."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Lielākā daļa vervētāju izlasa 180-320 vārdus. Iekrāsotā josla parāda diapazonu."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Nav saglabāts"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Nav saglabāts — šis fakts jau iepriekš tika aizmirsts."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Nav saglabāts - šis fakts jau iepriekš tika aizmirsts."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Atvērt nosūtīto versiju"
 msgid "Open Share"
 msgstr "Atvērt Kopīgošanu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Portrets"
 msgid "Portuguese (Brazil)"
 msgstr "Portugāļu (Brazīlija)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugāļu (dzimtā)"
@@ -15636,7 +15618,6 @@ msgstr "Piedāvā melnrakstu. Jūsu teksts paliek, līdz to pieņemat."
 msgid "Protect your resume with a password"
 msgstr "Aizsargājiet savu CV ar paroli"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipēšana"
@@ -18058,7 +18039,7 @@ msgstr "Meklē un lasa lapas, izmantojot {connectedProvider}, neatkarīgi no izm
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Searches public job pages through {searchService}, your search service. Only these words are sent."
-msgstr "Meklē publiskās darba lapas, izmantojot {searchService} — jūsu meklēšanas pakalpojumu. Tiek nosūtīti tikai šie vārdi."
+msgstr "Meklē publiskās darba lapas, izmantojot {searchService} - jūsu meklēšanas pakalpojumu. Tiek nosūtīti tikai šie vārdi."
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Searches start from your roles, places and countries."
@@ -19194,7 +19175,6 @@ msgstr "Avoti"
 msgid "Spanish"
 msgstr "Spāņu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "spāņu (B2)"
@@ -20096,7 +20076,7 @@ msgstr "Paldies, ka paturat to bez maksas."
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sam. Here’s one: at IT services I led the onboarding redesign, from 14 customer interviews to a shorter setup."
-msgstr "Paldies, Sem. Lūk, viens piemērs: IT pakalpojumos vadīju ievadīšanas procesa pārveidi – no 14 klientu intervijām līdz īsākai iestatīšanai."
+msgstr "Paldies, Sem. Lūk, viens piemērs: IT pakalpojumos vadīju ievadīšanas procesa pārveidi - no 14 klientu intervijām līdz īsākai iestatīšanai."
 
 #. placeholder {0}: still.user.email
 #: src/features/auth/pages/reset-password.tsx
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Konts mainījās. Mēģiniet vēlreiz."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Adresē drīkst būt tikai latīņu burti a–z un cipari, kas atdalīti ar atsevišķām defisēm."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Adresē drīkst būt tikai latīņu burti a-z un cipari, kas atdalīti ar atsevišķām defisēm."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word dokumenta teksts."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tēma"
@@ -21965,7 +21944,6 @@ msgstr "Pēc tam tiks piedāvāta atsaukšana."
 msgid "Undo resume change"
 msgstr "Atsaukt CV izmaiņas"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Izmantojiet {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Izmantojiet 3–64 latīņu burtus a–z, ciparus, punktus, defises un pasvītras."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Izmantojiet 3-64 latīņu burtus a-z, ciparus, punktus, defises un pasvītras."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Izmantot konsultēšanā: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Izmantojiet latīņu burtus a–z, ciparus un atsevišķas domuzīmes."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Izmantojiet latīņu burtus a-z, ciparus un atsevišķas domuzīmes."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Izmantojiet vienu kolonnu"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Izmantojiet tikai latīņu burtus a–z, ciparus, punktus, defises un pasvītras."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Izmantojiet tikai latīņu burtus a-z, ciparus, punktus, defises un pasvītras."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Izmanto, kad {connectedProvider} nevar nolasīt lapu · konts nav nepiec
 msgid "User assistance"
 msgstr "Lietotāju palīdzība"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Lietotāju izpēte"
@@ -23266,6 +23243,7 @@ msgstr "Ar mieru pārcelties"
 msgid "Willing to relocate: not answered"
 msgstr "Gatavība pārcelties: nav atbildēts"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Darbojas bez AI vai jaunas izpētes"
 msgid "Works without your password, if you added one"
 msgstr "Darbojas bez paroles, ja tādu pievienojāt"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

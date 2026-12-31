@@ -73,7 +73,7 @@ export function RememberMessage({ message, applicationId, company, answer }: Rem
 				{state === "saved" ? (
 					<Trans>Added to Knowledge.</Trans>
 				) : (
-					<Trans>Not saved — this fact was forgotten before.</Trans>
+					<Trans>Not saved - this fact was forgotten before.</Trans>
 				)}
 			</p>
 		);

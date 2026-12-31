@@ -15,7 +15,7 @@ const resume = () => {
 			company: "Northwind Labs",
 			position: "Senior Designer",
 			location: "Berlin",
-			period: "2021 – Present",
+			period: "2021 - Present",
 			website: { url: "", label: "", inlineLink: false },
 			description: "<ul><li><p>Improved checkout-flow accessibility.</p></li></ul>",
 			roles: [],
@@ -50,7 +50,7 @@ describe("reviewImport lines not imported", () => {
 
 describe("reviewImport lines not imported across entries", () => {
 	it("lists a date range or number line the resume lacks", () => {
-		expect(reviewImport(resume(), ["2016 – 2019", "2021 – Present"]).notImported).toEqual(["2016 – 2019"]);
+		expect(reviewImport(resume(), ["2016-2019", "2021 - Present"]).notImported).toEqual(["2016-2019"]);
 	});
 
 	it("doesn't count a bullet as imported because its words are scattered over other entries", () => {

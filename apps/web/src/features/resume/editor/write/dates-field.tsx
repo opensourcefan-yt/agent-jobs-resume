@@ -189,8 +189,7 @@ export function DatesField({
 					{!single && (
 						<>
 							<span aria-hidden="true" className="text-ink-3">
-								–
-							</span>
+ - 							</span>
 							<MonthYearInput
 								label={t`End`}
 								value={dates.end}

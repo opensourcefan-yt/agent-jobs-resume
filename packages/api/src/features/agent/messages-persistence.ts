@@ -164,7 +164,7 @@ function toolPartFromCall(part: StepContentPart): UiMessagePart {
 }
 
 // Pure fold: append one step's content (text, reasoning, tool call/result/error) to a UI message.
-// Files and approval parts are skipped — the authoritative onFinish message carries them.
+// Files and approval parts are skipped - the authoritative onFinish message carries them.
 export function applyStepToUiMessage(message: UIMessage, step: AgentStepLike): UIMessage {
 	const parts: UiMessagePart[] = [...message.parts, { type: "step-start" } as UiMessagePart];
 	const toolPartIndexByCallId = new Map<string, number>();

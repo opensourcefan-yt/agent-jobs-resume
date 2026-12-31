@@ -39,7 +39,7 @@ const prerenderRoot = `${staticRoot}-prerender`;
 /**
  * Marketing pages the SPA owns that search engines should index.
  *
- * Without an entry here the fallback below returns 404 for the path in production — the dev Vite
+ * Without an entry here the fallback below returns 404 for the path in production - the dev Vite
  * server serves the shell for anything, so this failure only ever shows up once deployed.
  */
 const indexableAppPaths = new Set(["/ats-checker", "/resume-templates"]);

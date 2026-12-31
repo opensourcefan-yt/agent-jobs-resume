@@ -1291,7 +1291,7 @@ it("keeps an amount-only job salary annual beside monthly Preferences", async ()
 	api.data.profile = { ...profile(), minBase: { amount: 8000, currency: "EUR", period: "month" } };
 	mount(
 		<OfferEntry
-			application={{ id: "salary-job", company: "Fictional Salary", role: "Engineer", salary: "$120k–140k" }}
+			application={{ id: "salary-job", company: "Fictional Salary", role: "Engineer", salary: "$120k-140k" }}
 		/>,
 	);
 	fireEvent.click(screen.getByRole("button", { name: "Add offer" }));

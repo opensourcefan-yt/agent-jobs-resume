@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” kết thúc trước khi bắt đầu."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” không phải là định dạng mà hệ thống nhận diện được, chẳng hạn như Mar 2020 – Present."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” không phải là định dạng mà hệ thống nhận diện được, chẳng hạn như Mar 2020 - Present."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Phông chữ bạn chọn không hiển thị được 
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · đã lưu {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Máy chủ này không gửi được email nên không thể đổi địa chỉ tại đây. Hãy hỏi người quản lý máy chủ."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (bản sao)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "Phỏng vấn {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Thư đã được gửi"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Thư đã được gửi"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, other {Gắn sao cho Agent4Jobs Resume trên GitHub, # sao}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} mỗi năm ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 sẽ ẩn nó"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 khóa truy cập · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 đến 11 dễ đọc nhất"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "đề xuất 10-11"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "Bản tóm tắt 10 phút"
@@ -2048,10 +2046,6 @@ msgstr "Bản tóm tắt 10 phút"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Bản 10 phút"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "đề xuất 10–11"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "Trước 2 giờ"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
-msgstr "2–3 câu đọc tốt nhất"
+msgid "2-3 sentences reads best"
+msgstr "2-3 câu đọc tốt nhất"
+
+#: src/features/homepage/sheet.tsx
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2019 - Present"
+msgstr "2019 - Hiện tại"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – Hiện tại"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – Hiện tại"
+msgid "2021 - Present"
+msgstr "2026 - Hiện tại"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Một ngày dạng số được đọc khác nhau ở mỗi quốc gia.
 msgid "A page is rotated."
 msgstr "Một trang bị xoay."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Một dự án tâm huyết của {author}."
@@ -2523,7 +2514,6 @@ msgstr "Quyền truy cập được cấp cho <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Truy cập tài khoản của bạn qua API, bao gồm đọc, thay đổi và xóa tài liệu và hồ sơ ứng tuyển."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Khả năng tiếp cận"
@@ -3057,6 +3047,7 @@ msgstr "So với yêu cầu của bạn"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Giải thưởng"
 msgid "Azerbaijani"
 msgstr "Tiếng Azerbaijan"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Cử nhân, Thiết kế Truyền thông"
@@ -7512,7 +7502,6 @@ msgstr "Đặt lại thiết kế về mặc định"
 msgid "Design system trade-offs"
 msgstr "Đánh đổi trong hệ thống thiết kế"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Hệ thống thiết kế"
@@ -8038,10 +8027,6 @@ msgstr "Mỗi tác vụ đều hỏi trước khi chia sẻ dữ liệu của b�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Kết quả tìm kiếm trước · thấy lần cuối {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Các tin nhắn và tệp đính kèm trước đó trong cuộc trò chuyện này sẽ được gửi đến đích này khi bạn gửi lại."
@@ -8390,7 +8375,6 @@ msgstr "Kỹ sư"
 msgid "English"
 msgstr "Tiếng Anh"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Tiếng Anh (bản ngữ)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Từ xa, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML và CSS"
@@ -9799,6 +9782,7 @@ msgstr "nghe lại"
 msgid "Hebrew"
 msgstr "Tiếng Do Thái"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Chuyên viên Help Desk"
 msgid "Help Desk, first level"
 msgstr "Help Desk, cấp một"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Tiếng Indonesia"
 msgid "Inferred"
 msgstr "Suy ra"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "Ngành IT từ năm 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Dịch vụ IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Liên kết ngừng mở ngay lập tức. Các bình luận đã để lại vẫn được giữ. Bạn có thể tạo liên kết mới bất cứ lúc nào."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Hỗ trợ CNTT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Cuộc phỏng vấn sẽ bị xóa khỏi hồ sơ ứng tuyển này. 
 msgid "Italian"
 msgstr "Tiếng Ý"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Tiếng Ý (bản ngữ)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Khóa hoạt động thay mặt bạn với quyền truy cập bạn chọn. Khóa mới ban đầu chỉ có quyền đọc."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Các phím như <0>?</0> <1>N</1> <2>/</2> và <3>1</3>–<4>4</4> cho các chế độ của trình chỉnh sửa, bên ngoài trường văn bản. Hãy tắt nếu bạn dùng nhập liệu bằng giọng nói."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Các phím như <0>?</0> <1>N</1> <2>/</2> và <3>1</3>-<4>4</4> cho các chế độ của trình chỉnh sửa, bên ngoài trường văn bản. Hãy tắt nếu bạn dùng nhập liệu bằng giọng nói."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Các liên kết bạn đã chia sẻ vẫn hoạt động trong 30 ngà
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux và Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Hầu hết các nhóm mới tại Dịch vụ CNTT bị kẹt trong quá trình thiết lập và không bao giờ đạt đến bước kích hoạt."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Hầu hết các nhà tuyển dụng đều đọc 180–320 từ. Dải bóng mờ hiển thị phạm vi."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Hầu hết các nhà tuyển dụng đều đọc 180-320 từ. Dải bóng mờ hiển thị phạm vi."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Chưa lưu"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Không lưu — dữ kiện này đã bị quên trước đó."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Không lưu - dữ kiện này đã bị quên trước đó."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Mở phiên bản đã gửi"
 msgid "Open Share"
 msgstr "Mở Chia sẻ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Chân dung"
 msgid "Portuguese (Brazil)"
 msgstr "Bồ Đào Nha (Brazil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Tiếng Bồ Đào Nha (bản xứ)"
@@ -15636,7 +15618,6 @@ msgstr "Đề xuất bản nháp. Văn bản của bạn được giữ cho đ�
 msgid "Protect your resume with a password"
 msgstr "Bảo vệ sơ yếu lý lịch của bạn bằng mật khẩu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Xây dựng bản mẫu"
@@ -19194,7 +19175,6 @@ msgstr "Nguồn"
 msgid "Spanish"
 msgstr "Tây Ban Nha"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Tiếng Tây Ban Nha (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Tài khoản đã thay đổi. Hãy thử lại."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Địa chỉ chỉ được chứa chữ cái Latinh a–z và số, được phân tách bằng dấu gạch ngang đơn."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Địa chỉ chỉ được chứa chữ cái Latinh a-z và số, được phân tách bằng dấu gạch ngang đơn."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Văn bản của tài liệu Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Chủ đề"
@@ -21965,7 +21944,6 @@ msgstr "Bạn có thể hoàn tác sau đó."
 msgid "Undo resume change"
 msgstr "Hoàn tác thay đổi sơ yếu lý lịch"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Sử dụng {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Sử dụng từ 3 đến 64 chữ cái Latinh a–z, số, dấu chấm, dấu gạch nối và dấu gạch dưới."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Sử dụng từ 3 đến 64 chữ cái Latinh a-z, số, dấu chấm, dấu gạch nối và dấu gạch dưới."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Dùng khi tư vấn: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Sử dụng chữ cái Latinh a–z, số và dấu gạch ngang đơn."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Sử dụng chữ cái Latinh a-z, số và dấu gạch ngang đơn."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Sử dụng một cột"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Chỉ sử dụng chữ cái Latinh a–z, số, dấu chấm, dấu gạch nối và dấu gạch dưới."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Chỉ sử dụng chữ cái Latinh a-z, số, dấu chấm, dấu gạch nối và dấu gạch dưới."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Dùng khi {connectedProvider} không đọc được trang · không c�
 msgid "User assistance"
 msgstr "Hỗ trợ người dùng"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Nghiên cứu người dùng"
@@ -23266,6 +23243,7 @@ msgstr "Sẵn sàng chuyển nơi ở"
 msgid "Willing to relocate: not answered"
 msgstr "Sẵn sàng chuyển nơi ở: chưa trả lời"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Hoạt động không cần AI hay nghiên cứu mới"
 msgid "Works without your password, if you added one"
 msgstr "Hoạt động không cần mật khẩu, nếu bạn đã thêm"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

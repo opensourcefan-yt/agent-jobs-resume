@@ -93,14 +93,14 @@ it.each([
 		roles: 10,
 		position: (role: number) => `Engineering Role ${role}`,
 		person: "Morgan Chen",
-		period: (index: number) => (index === 0 ? "2020 – Present" : `${2020 - index - 1} – ${2020 - index}`),
+		period: (index: number) => (index === 0 ? "2020 - Present" : `${2020 - index - 1} - ${2020 - index}`),
 	},
 	{
 		name: "freelancer-azurill.pdf",
 		roles: 4,
 		position: () => "Consultant",
 		person: "Sam Taylor",
-		period: () => "2020 – Present",
+		period: () => "2020 - Present",
 	},
 ])(
 	"imports $name through extraction, validation and authenticated creation",
@@ -199,7 +199,7 @@ it.each(importMatrixTemplates)(
 			company,
 			position,
 			location,
-			period: `${2020 - index} – ${2021 - index}`,
+			period: `${2020 - index} - ${2021 - index}`,
 			dates: { start: String(2020 - index), end: String(2021 - index), present: false },
 			description: `<ul>${[1, 2, 3].map((bullet) => `<li>${bulletText(index + 1, bullet)}</li>`).join("")}</ul>`,
 		}));
@@ -286,7 +286,7 @@ it.each(flowTemplates)(
 				company: "Example Labs",
 				position: "Engineer",
 				location: "Remote",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				dates: { start: "2020", end: "2021", present: false },
 				description: `<ul><li>${text}</li><li>Second complete bullet</li></ul>`,
 			},
@@ -317,7 +317,7 @@ it.each(flowTemplates)(
 			company: "Example Labs",
 			position: "Engineer",
 			location: "Remote",
-			period: "2020 – 2021",
+			period: "2020-2021",
 			description: source.sections.experience.items[0]?.description,
 		});
 		expect(saved.data.customSections).toHaveLength(kind === "custom" || kind === "flat-custom" ? 1 : 0);
@@ -362,7 +362,7 @@ it.each(boundaryTemplates)(
 				company: "eBay",
 				position: "Engineer, Platform",
 				location: "Remote",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				dates: { start: "2020", end: "2021", present: false },
 				website: { url: "", label: "", inlineLink: false },
 				description,
@@ -407,7 +407,7 @@ it.each(boundaryTemplates)(
 				company: "eBay",
 				position: "Engineer, Platform",
 				location: "Remote",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				description,
 			});
 	},
@@ -433,7 +433,7 @@ it.each(["custom-only.pdf", "ditto-short.pdf", "bullet-prose-page.pdf"])(
 				company: "eBay",
 				position: "Engineer, Platform",
 				location: "Remote",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				description: "<ul><li>Built useful tools</li></ul>",
 			});
 		} else
@@ -511,7 +511,7 @@ it.each(importMatrixTemplates.flatMap((template) => geometryCases.map((kind) => 
 					company: "eBay",
 					position: "Engineer, Platform",
 					location: "Remote",
-					period: "2020 – 2021",
+					period: "2020-2021",
 					dates: { start: "2020", end: "2021", present: false },
 					website: { url: "", label: "", inlineLink: false },
 					description: `<ul><li>${text}</li></ul><p style="margin-left: 12pt">References available on request.</p>`,
@@ -568,7 +568,7 @@ it.each(["custom-flat.pdf", "custom-no-name.pdf", "indented-prose.pdf", "glalie-
 				company: "eBay",
 				position: "Engineer, Platform",
 				location: "Remote",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				description: "<ul><li>Built useful tools</li></ul><p>References available on request.</p>",
 			});
 		else {
@@ -585,7 +585,7 @@ it.each(["custom-flat.pdf", "custom-no-name.pdf", "indented-prose.pdf", "glalie-
 					company: companies[i],
 					position: positions[i],
 					location: locations[i],
-					period: `${2020 - i} – ${2021 - i}`,
+					period: `${2020 - i} - ${2021 - i}`,
 					description: `<ul><li>${text}</li><li>Last complete bullet</li></ul>`,
 				});
 		}
@@ -635,7 +635,7 @@ it.each(importMatrixTemplates.flatMap((template) => recordCases.map((kind) => ({
 				company: "Orbital Labs",
 				position: "Engineer, Platform",
 				location: "HQ",
-				period: "2020 – 2021",
+				period: "2020-2021",
 				dates: { start: "2020", end: "2021", present: false },
 				website: { url: "", label: "", inlineLink: false },
 				description: `<ul><li>${words}</li><li>Final item</li></ul>`,
@@ -651,7 +651,7 @@ it.each(importMatrixTemplates.flatMap((template) => recordCases.map((kind) => ({
 				company: "eBay",
 				position: "Director, Product",
 				location: "Berlin, Germany",
-				period: "2019 – 2020",
+				period: "2019-2020",
 				dates: { start: "2019", end: "2020", present: false },
 				description: "<ul><li>Second employer complete achievement</li></ul>",
 			});
@@ -662,7 +662,7 @@ it.each(importMatrixTemplates.flatMap((template) => recordCases.map((kind) => ({
 					company: "3M",
 					position: "Staff Engineer",
 					location: "Remote",
-					period: "2018 – 2019",
+					period: "2018-2019",
 					dates: { start: "2018", end: "2019", present: false },
 				});
 			if (kind === "four-records")
@@ -672,7 +672,7 @@ it.each(importMatrixTemplates.flatMap((template) => recordCases.map((kind) => ({
 					company: "iRobot",
 					position: "Analyst",
 					location: "Boston",
-					period: "2017 – 2018",
+					period: "2017-2018",
 					dates: { start: "2017", end: "2018", present: false },
 				});
 		} else if (kind === "local-leading") firstRecord.description = `<ul><li style="line-height: 2">${words}</li></ul>`;
@@ -723,7 +723,7 @@ it.each(importMatrixTemplates.flatMap((template) => recordCases.map((kind) => ({
 							hidden: false,
 							content:
 								kind === "custom-date"
-									? "<p>Presented 2020 – 2021 research</p>"
+									? "<p>Presented 2020-2021 research</p>"
 									: kind === "custom-links"
 										? "<p>Discussed https://one.invalid and https://two.invalid systems</p>"
 										: "<p>Discussed https://example.invalid systems with colleagues</p>",
@@ -785,7 +785,7 @@ it("preserves external PDF word separators and adjacent split words", async () =
 		company: "External Labs",
 		position: "Engineer",
 		location: "Remote",
-		period: "2020 – 2021",
+		period: "2020-2021",
 		description: "<ul><li>Built Important Systems for customers.</li></ul><p>Interoperable tools.</p>",
 	});
 });

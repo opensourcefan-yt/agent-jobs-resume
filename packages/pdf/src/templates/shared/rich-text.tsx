@@ -45,7 +45,7 @@ type RichTextProps = {
 
 // react-pdf textkit reads BiDi base direction from each run's own `direction` attribute
 // (default "ltr"), and react-pdf-html buckets inline content into styleless inner <Text>
-// frames — so the rtl style has to be injected onto every descendant, not just a wrapper.
+// frames - so the rtl style has to be injected onto every descendant, not just a wrapper.
 // The paragraph's own direction (see `paragraphDirection`) goes on every run, aligned to the page's start.
 const applyRtlDirectionRecursively = (
 	node: ReactNode,
@@ -301,7 +301,7 @@ export const RichText = ({ children, semanticField }: RichTextProps) => {
 						</PdfText>
 					);
 
-					// Same BiDi-injection trick as the <p> renderer — see applyRtlDirectionRecursively.
+					// Same BiDi-injection trick as the <p> renderer - see applyRtlDirectionRecursively.
 					const contentNode = rtl ? (
 						<PdfText
 							key="content"

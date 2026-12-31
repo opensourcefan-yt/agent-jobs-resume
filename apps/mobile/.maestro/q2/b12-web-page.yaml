@@ -1,4 +1,4 @@
-# B12 · The address validates as you type ("Use Latin letters a–z, numbers and single dashes."); the privacy switches
+# B12 · The address validates as you type ("Use Latin letters a-z, numbers and single dashes."); the privacy switches
 # turn on and off.
 appId: me.rxresu.storyboard
 ---
@@ -12,10 +12,10 @@ appId: me.rxresu.storyboard
 - waitForAnimationToEnd
 - tapOn: product-designer
 - inputText: " X"
-- assertVisible: "Use Latin letters a–z, numbers and single dashes."
+- assertVisible: "Use Latin letters a-z, numbers and single dashes."
 - eraseText: 2
 - inputText: "-x"
-- assertNotVisible: "Use Latin letters a–z, numbers and single dashes."
+- assertNotVisible: "Use Latin letters a-z, numbers and single dashes."
 - hideKeyboard
 - tapOn: Hide contact details
 - assertNotVisible: "Couldn't update sharing. Try again."

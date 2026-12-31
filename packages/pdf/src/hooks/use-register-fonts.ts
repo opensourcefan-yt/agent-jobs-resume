@@ -142,19 +142,19 @@ const hanRegex = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=K
 const arabicRegex = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-ﻼ]/;
 const hebrewRegex = /[֐-׿יִ-ﭏ]/;
 const thaiRegex = /[฀-๿]/;
-// Armenian block (U+0531–U+058F) and the Armenian ligatures in the Alphabetic Presentation Forms block (U+FB13–U+FB17).
+// Armenian block (U+0531-U+058F) and the Armenian ligatures in the Alphabetic Presentation Forms block (U+FB13-U+FB17).
 const armenianRegex = /[Ա-֏ﬓ-ﬗ]/;
 // Each Indic script, Ethiopic and Khmer needs its own Noto face; Latin and CJK fonts have none of them.
 const scriptRegex = (script: string) => new RegExp(`\\p{Script=${script}}`, "u");
 
 // Emoji: regional indicators (flags) are NOT Extended_Pictographic, so union
 // them explicitly with the pictographic property (#3321). Keycap sequences
-// (e.g. "1\uFE0F\u20E3") carry no pictographic codepoint either — their
+// (e.g. "1\uFE0F\u20E3") carry no pictographic codepoint either - their
 // discriminator is the combining enclosing keycap U+20E3, unioned here for the
 // same reason: without it, keycap-only content falls back to a font without
 // the enclosure mark and renders garbled.
 const emojiRegex = /[\u{1F1E6}-\u{1F1FF}]|\u{20E3}|\p{Extended_Pictographic}/u;
-// Basic arrows U+2190–U+2199 need Noto Sans Symbols; Symbols 2 has ★ but no → (#3608).
+// Basic arrows U+2190-U+2199 need Noto Sans Symbols; Symbols 2 has ★ but no → (#3608).
 const arrowsRegex = /(?!\p{Extended_Pictographic})[←-↙]/u;
 // The rest of the Arrows block, Geometric Shapes, Miscellaneous Symbols, Dingbats and Miscellaneous Symbols
 // and Arrows need Symbols 2 (#3581). Pictographs (☀, ✔, ⭐) use Noto Emoji instead.
@@ -256,14 +256,14 @@ export const resolvePdfFonts = (
 	const headingRange = getFontWeightRange(pdfTypography.heading.fontWeights);
 	// Bold styles resolve to the family's true Bold face when one exists
 	// (#3310), which can be heavier than the stored weight range (e.g.
-	// ["400", "600"] for Open Sans) — make sure that face is registered or
+	// ["400", "600"] for Open Sans) - make sure that face is registered or
 	// @react-pdf/renderer would silently fall back to the nearest one.
 	const bodyBoldWeight = resolveBoldFontWeight(bodyFontFamily, pdfTypography.body.fontWeights);
 
 	const registerFont = (family: string, weight: number, italic = false) => {
 		if (isStandardPdfFontFamily(family)) return;
 
-		// A CJK face is 10–15 MB, so CJK families get Regular and Bold only; Forme draws other weights with the
+		// A CJK face is 10-15 MB, so CJK families get Regular and Bold only; Forme draws other weights with the
 		// nearest one. Every stored weight made a CJK resume's first preview download up to ~70 MB (#3593, #3627).
 		const normalizedWeight = isCjkFontFamily(family) ? (weight <= 500 ? "400" : "700") : toFontWeight(weight);
 		const key = `${family}:${normalizedWeight}:${italic}`;

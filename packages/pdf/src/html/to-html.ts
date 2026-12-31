@@ -311,7 +311,12 @@ function convertNode(node: HostNode, parent: Context): string {
 			const fill =
 				typeof flat.backgroundColor === "string" &&
 				!/^(transparent|none|rgba\([^)]*,\s*0\))$/i.test(flat.backgroundColor);
+			const euMarkers = Object.entries(props)
+				.filter(([key, value]) => key.startsWith("data-eu-") && value === true)
+				.map(([key]) => ` ${key}`)
+				.join("");
 			const extra = [
+				euMarkers,
 				semantic?.attributes ?? "",
 				region ? ` data-region="${region}"` : "",
 				split ? " data-split" : "",
@@ -336,7 +341,12 @@ function convertNode(node: HostNode, parent: Context): string {
 			const contact =
 				parent.inHeader &&
 				(props["data-contact-detail"] === true || href?.startsWith("mailto:") || href?.startsWith("tel:"));
-			const link = (href ? ` href="${escapeHtml(href)}"${external}` : "") + (contact ? " data-contact-detail" : "");
+			const euMarkers = Object.entries(props)
+				.filter(([key, value]) => key.startsWith("data-eu-") && value === true)
+				.map(([key]) => ` ${key}`)
+				.join("");
+			const link =
+				(href ? ` href="${escapeHtml(href)}"${external}` : "") + (contact ? " data-contact-detail" : "") + euMarkers;
 			const own = className(declarations, context);
 
 			if (parent.inText) {
@@ -450,6 +460,22 @@ const BASE_CSS = `
 .rr [data-fold]>*{width:auto!important;max-width:100%!important;flex:none!important}
 .rr [data-fold]>[data-fill]{align-self:stretch!important}
 .rr [data-region][data-fill]{flex-grow:1!important}
+.rr [data-eu-header],[data-eu-section-row]{flex-direction:column!important;align-items:stretch!important;row-gap:8px!important}
+.rr [data-eu-label],[data-eu-content]{width:auto!important;max-width:none!important;flex:none!important;align-self:stretch!important}
+.rr [data-eu-label] .t{font-size:11.5pt!important;line-height:1.35!important}
+.rr [data-eu-content] .t:not(h1):not(h2){font-size:12pt!important;line-height:1.5!important}
+.rr [data-eu-entry]{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:start}
+.rr [data-eu-body]{display:contents!important}
+.rr [data-eu-content] [data-eu-entry-title]{grid-column:1;grid-row:1;font-size:13pt!important;line-height:1.3!important}
+.rr [data-eu-date]{grid-column:2;grid-row:1;width:auto!important;max-width:118px;flex:none!important;text-align:right}
+.rr [data-eu-date] .t{font-size:11.5pt!important;line-height:1.35!important;text-align:right}
+.rr [data-eu-entry-meta],[data-eu-entry-line]{grid-column:1/-1;font-size:12pt!important;line-height:1.5!important}
+.rr [data-eu-content] section>.v{flex-direction:column!important;row-gap:14px!important}
+.rr [data-eu-content] section>.v>*{width:auto!important;max-width:none!important;flex:none!important;align-self:stretch!important}
+.rr [data-eu-skill-row]{flex-wrap:wrap!important;row-gap:2px!important}
+.rr [data-eu-content] section>.v{flex-direction:column!important;row-gap:14px!important}
+.rr [data-eu-content] section>.v>*{width:auto!important;max-width:none!important;flex:none!important;align-self:stretch!important}
+.rr [data-eu-skill-row]>*{width:auto!important;max-width:100%!important}
 .rr [data-fixed]{display:none!important}
 }
 `;

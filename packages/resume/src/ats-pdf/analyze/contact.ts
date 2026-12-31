@@ -55,7 +55,7 @@ function hostOf(value: string): string | null {
 const SPACED_EMAIL = /(?<![\w.+-])[\w.+-]+\s*@\s*[\w-]+(?:\s*\.\s*[\w-]+)+/g;
 
 /**
- * An email that survived layout but not extraction shows up as `name @ example.com` — every
+ * An email that survived layout but not extraction shows up as `name @ example.com` - every
  * character is there, but a space landed inside the address.
  *
  * Matched against a line's own text rather than a re-joined run of spans: on a two-column page one

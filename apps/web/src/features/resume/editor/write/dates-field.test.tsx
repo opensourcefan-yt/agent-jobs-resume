@@ -91,7 +91,7 @@ describe("custom date text", () => {
 		const view = mount({ start: "2022-03", end: null, present: true });
 		await userEvent.click(screen.getByRole("checkbox", { name: "Custom text" }));
 		const input = screen.getByRole("textbox", { name: "Dates" });
-		expect(input).toHaveValue("Mar 2022 – Present");
+		expect(input).toHaveValue("Mar 2022 - Present");
 		fireEvent.change(input, { target: { value: "During university / bis heute" } });
 		fireEvent.blur(input);
 		expect(input).toHaveValue("During university / bis heute");
@@ -115,7 +115,7 @@ describe("custom date text", () => {
 	it("restores untouched Japanese preset dates without reparsing the formatted wording", async () => {
 		mount({ start: "2022-03", end: null, present: true }, false, "ja-JP");
 		await userEvent.click(screen.getByRole("checkbox", { name: "Custom text" }));
-		expect(screen.getByRole("textbox", { name: "Dates" })).toHaveValue("2022年3月 – 現在");
+		expect(screen.getByRole("textbox", { name: "Dates" })).toHaveValue("2022年3月 - 現在");
 		expect(screen.getByRole("checkbox", { name: "Custom text" })).not.toHaveAttribute("data-disabled");
 		await userEvent.click(screen.getByRole("checkbox", { name: "Custom text" }));
 		expect(screen.getByRole("textbox", { name: "Start" })).toHaveValue("2022年3月");

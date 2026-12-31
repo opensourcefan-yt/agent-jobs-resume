@@ -286,7 +286,7 @@ export function isEmptyEntry(entry: Entry): boolean {
 	return true;
 }
 
-/** Start and end years of an entry ("2022 – now", "2019 – 2022", "2021"). */
+/** Start and end years of an entry ("2022 - now", "2019-2022", "2021"). */
 function years(entry: Entry, locale: string): string {
 	const e = entry as { dates?: ResumeDates; period?: string; date?: string };
 	const single = e.period === undefined;
@@ -294,12 +294,12 @@ function years(entry: Entry, locale: string): string {
 	if (d.raw?.trim() && !d.start) return d.raw.trim();
 	const start = d.start?.slice(0, 4) ?? "";
 	const end = d.present ? t`now` : (d.end?.slice(0, 4) ?? "");
-	return start && end ? `${start} – ${end}` : start || end;
+	return start && end ? `${start} - ${end}` : start || end;
 }
 
 const join = (...parts: unknown[]) => parts.map(str).filter(Boolean).join(" · ");
 
-/** B2's second line: what and when ("Senior product designer · 2022 – now"). */
+/** B2's second line: what and when ("Senior product designer · 2022 - now"). */
 export function entryDetails(type: CustomSectionType, entry: Entry, locale: string): string {
 	const e = entry as Record<string, unknown> & { keywords?: string[] };
 	const when = years(entry, locale);

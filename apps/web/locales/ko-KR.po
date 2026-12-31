@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}”는 시작되기 전에 종료됩니다."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}”은(는) 시스템이 인식하는 형식이 아닙니다. 예: Mar 2020 – Present."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}”은(는) 시스템이 인식하는 형식이 아닙니다. 예: Mar 2020 - Present."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {선택한 글꼴로는 {list}을(를) 표시할 수 없
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} 저장"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · 이 서버는 이메일을 보낼 수 없어 여기서 주소를 변경할 수 없습니다. 서버 운영자에게 문의하세요."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (사본)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} 인터뷰"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — 이미 보낸 레터"
+msgid "{label} - Letter already sent"
+msgstr "{label} - 이미 보낸 레터"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHub에서 Agent4Jobs Resume에 별표 주기, 별 #개} other {GitHub에서 Agent4Jobs Resume에 별표 주기, 별 #개}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ 연 {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0이면 숨김"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "패스키 1개 · {first}"
 msgid "10 to 11 reads best"
 msgstr "10~11이 가장 읽기 좋습니다"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10~11 권장"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10분 브리핑"
@@ -2048,10 +2046,6 @@ msgstr "10분 브리핑"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10분 버전"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10~11 권장"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2시간 전"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2~3개의 문장이 가장 잘 읽힙니다."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - 현재"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – 현재"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – 현재"
+msgid "2021 - Present"
+msgstr "2026 - 현재"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "숫자로만 된 날짜는 국가마다 다르게 해석됩니다."
 msgid "A page is rotated."
 msgstr "페이지가 회전되어 있습니다."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author}의 열정 프로젝트입니다."
@@ -2523,7 +2514,6 @@ msgstr "다음에 대한 액세스 권한이 부여됩니다. <0>{destination}</
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API를 통해 계정에 접근합니다. 서류와 지원 내역의 읽기, 변경, 삭제를 포함합니다."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "접근성"
@@ -3057,6 +3047,7 @@ msgstr "내 요건과 비교"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "수상 내역"
 msgid "Azerbaijani"
 msgstr "아제르바이잔어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "학사, 커뮤니케이션 디자인"
@@ -7512,7 +7502,6 @@ msgstr "디자인을 기본값으로 재설정"
 msgid "Design system trade-offs"
 msgstr "디자인 시스템의 트레이드오프"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "디자인 시스템"
@@ -8038,10 +8027,6 @@ msgstr "각 작업은 데이터를 공유하기 전에 묻습니다."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "이전 탐색 결과 · 마지막 확인 {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "다시 보내면 이 대화의 이전 메시지와 첨부 파일이 이 대상으로 전송됩니다."
@@ -8390,7 +8375,6 @@ msgstr "엔지니어링"
 msgid "English"
 msgstr "영어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "영어(원어민)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · 원격, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML 및 CSS"
@@ -9799,6 +9782,7 @@ msgstr "답장을 들었다"
 msgid "Hebrew"
 msgstr "헤브루어"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "헬프데스크 전문가"
 msgid "Help Desk, first level"
 msgstr "헬프데스크, 1차"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "인도네시아어"
 msgid "Inferred"
 msgstr "추론됨"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998년부터 IT 업계"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT 서비스"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "링크가 즉시 열리지 않게 됩니다. 이미 남겨진 댓글은 유지됩니다. 언제든지 새 링크를 만들 수 있습니다."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT 지원"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "이 지원서에서 삭제됩니다. 그다음 취소 파일을 다운�
 msgid "Italian"
 msgstr "이탈리아어"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "이탈리아어 (모국어)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "키는 선택한 접근 권한으로 사용자를 대신해 작업합니다. 새 키는 읽기 전용으로 시작합니다."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "텍스트 필드 밖에서 <0>?</0> <1>N</1> <2>/</2> 및 편집기 모드용 <3>1</3>–<4>4</4> 같은 키를 사용합니다. 음성 입력을 사용한다면 끄세요."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "텍스트 필드 밖에서 <0>?</0> <1>N</1> <2>/</2> 및 편집기 모드용 <3>1</3>-<4>4</4> 같은 키를 사용합니다. 음성 입력을 사용한다면 끄세요."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "이미 공유한 링크는 30일 동안 작동한 후 중단됩니다. �
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux 및 Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT 서비스의 새 팀 대부분은 설정 중에 멈춰 활성화까지 도달하지 못했습니다."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "대부분의 채용 담당자는 180~320단어를 읽습니다. 음영처리된 띠는 범위를 나타냅니다."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "저장되지 않음"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "저장하지 않음 — 이전에 잊은 사실입니다."
+msgid "Not saved - this fact was forgotten before."
+msgstr "저장하지 않음 - 이전에 잊은 사실입니다."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "보낸 버전 열기"
 msgid "Open Share"
 msgstr "공유 열기"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "세로"
 msgid "Portuguese (Brazil)"
 msgstr "포르투갈어(브라질)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "포르투갈어(원어민)"
@@ -15636,7 +15618,6 @@ msgstr "초안을 제안합니다. 수락하기 전까지 내 텍스트는 그�
 msgid "Protect your resume with a password"
 msgstr "비밀번호로 이력서 보호하기"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "프로토타이핑"
@@ -19194,7 +19175,6 @@ msgstr "출처"
 msgid "Spanish"
 msgstr "스페인어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "스페인어(B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "계정이 변경되었습니다. 다시 시도하세요."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "주소에는 영문자(a–z)와 숫자만 포함되어야 하며 단일 대시로 구분되어야 합니다."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "주소에는 영문자(a-z)와 숫자만 포함되어야 하며 단일 대시로 구분되어야 합니다."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word 문서의 텍스트."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "테마"
@@ -21965,7 +21944,6 @@ msgstr "이후에 실행 취소할 수 있습니다."
 msgid "Undo resume change"
 msgstr "이력서 변경 취소"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url} 사용"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3~64자의 영문자(a–z), 숫자, 점, 하이픈, 밑줄을 사용하세요."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3~64자의 영문자(a-z), 숫자, 점, 하이픈, 밑줄을 사용하세요."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "코칭에 사용: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "영문자(a–z), 숫자, 단일 대시를 사용하세요."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "영문자(a-z), 숫자, 단일 대시를 사용하세요."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "하나의 열을 사용하세요"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "영문자(a–z), 숫자, 점, 하이픈, 밑줄만 사용하세요."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "영문자(a-z), 숫자, 점, 하이픈, 밑줄만 사용하세요."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider}이(가) 페이지를 읽지 못할 때 사용 · 계
 msgid "User assistance"
 msgstr "사용자 지원"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "사용자 리서치"
@@ -23266,6 +23243,7 @@ msgstr "근무지 이전 가능"
 msgid "Willing to relocate: not answered"
 msgstr "이주 의사: 미응답"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI나 새 리서치 없이 작동"
 msgid "Works without your password, if you added one"
 msgstr "비밀번호를 추가했더라도 비밀번호 없이 작동합니다"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

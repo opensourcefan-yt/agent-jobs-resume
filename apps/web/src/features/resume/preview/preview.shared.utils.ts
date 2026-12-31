@@ -7,7 +7,7 @@ export type PreviewPageSize = {
 };
 
 // Pages are drawn at the screen's pixel density, and never below 2x so text stays crisp on 1x screens. A fixed 4x
-// drew 4–16 times the pixels the screen shows, on every update of every page.
+// drew 4-16 times the pixels the screen shows, on every update of every page.
 const MIN_PREVIEW_RENDER_SCALE = 2;
 const MAX_PREVIEW_CANVAS_PIXELS = 16_777_216; // 4096 * 4096
 

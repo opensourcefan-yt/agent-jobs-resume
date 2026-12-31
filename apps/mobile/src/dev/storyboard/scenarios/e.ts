@@ -1,7 +1,7 @@
 import type { Scenario } from "../harness";
 import { router } from "expo-router";
-// Storyboard scenarios owned by screen agent E (see PLAN.md): Applications (J1–J9) and the application workspace
-// (W1–W5). `prepare` fills in what the shared storyboard fixture doesn't carry yet (contacts, interview details,
+// Storyboard scenarios owned by screen agent E (see PLAN.md): Applications (J1-J9) and the application workspace
+// (W1-W5). `prepare` fills in what the shared storyboard fixture doesn't carry yet (contacts, interview details,
 // stage history, follow-ups), through the fake backend's own write path.
 import { overBackdrop } from "../backdrop";
 import { failFake, invokeFake } from "@/data/fixtures";

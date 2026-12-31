@@ -45,7 +45,7 @@ export function getModelContext(): ModelContext | null {
 	if (typeof document === "undefined") return null;
 	const current = (document as Document & WithModelContext).modelContext;
 	if (isModelContext(current)) return current;
-	// Read only as a fallback: Chrome 150–152 log a deprecation warning when the navigator alias is touched.
+	// Read only as a fallback: Chrome 150-152 log a deprecation warning when the navigator alias is touched.
 	const legacy =
 		typeof navigator === "undefined" ? undefined : (navigator as Navigator & WithModelContext).modelContext;
 	return isModelContext(legacy) ? legacy : null;

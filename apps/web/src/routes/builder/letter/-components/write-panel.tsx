@@ -1265,7 +1265,7 @@ function LengthLine({ content, scale = false }: { content: string; scale?: boole
 			)}
 			<p className={scale ? "t-small text-ink-2" : "text-xs/4 text-ink-3"}>
 				{length === "empty" ? (
-					<Trans>Most recruiters read 180–320 words. The shaded band shows the range.</Trans>
+					<Trans>Most recruiters read 180-320 words. The shaded band shows the range.</Trans>
 				) : length === "short" ? (
 					<Trans>Short and direct. Fine if the posting asks for brevity.</Trans>
 				) : length === "comfortable" ? (

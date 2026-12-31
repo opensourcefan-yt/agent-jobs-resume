@@ -71,7 +71,7 @@ export function DocumentDetails() {
 					{languageName(page.locale, i18n.locale) ?? i18n._(localeMap[resolveLocale(page.locale)])}
 				</Row>
 				<Row label={<Trans>Length</Trans>}>
-					{pageCount > 0 ? <Plural value={pageCount} one="# page" other="# pages" /> : "—"}
+					{pageCount > 0 ? <Plural value={pageCount} one="# page" other="# pages" /> : "-"}
 				</Row>
 				<Row label={<Trans>Sharing</Trans>}>
 					{resume.isPublic ? (

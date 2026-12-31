@@ -71,8 +71,8 @@ export function useCareerTime() {
 		time: clock,
 		/** "17:58" with no zone, where space is short and the zone is said once nearby. */
 		plainTime: plain,
-		/** "17:58 – 18:58", with the zone once at the end when the account's timezone isn't this device's. */
-		timeRange: (start: Date | string, end: Date | string) => `${plain(start)} – ${clock(end)}`,
+		/** "17:58-18:58", with the zone once at the end when the account's timezone isn't this device's. */
+		timeRange: (start: Date | string, end: Date | string) => `${plain(start)} - ${clock(end)}`,
 		format,
 		/** "In 23 hours", "Yesterday": the largest whole unit. */
 		relative: (value: Date | string, now = new Date()) => {
@@ -323,7 +323,7 @@ export const workingSteps = (task: GenerateTask["task"] | "tighten" | "chat") =>
 type WorkingProps = { steps: string[] };
 
 /**
- * A 10–30 second wait reads as progress: the label moves through the work's steps every 2.2 seconds, then stays on
+ * A 10-30 second wait reads as progress: the label moves through the work's steps every 2.2 seconds, then stays on
  * "Still working". Each phrase rises in from below out of a 2px blur as the last one leaves upward; all of them share
  * one grid cell, so a button keeps the width of the longest.
  */

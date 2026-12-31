@@ -131,7 +131,7 @@ it("offers no Edit for a structural change, which is reviewed and applied whole"
 		id: "structure",
 		target: { sectionId: "resume", field: "data" },
 		location: "Resume",
-		before: "Basics · headline\n—",
+		before: "Basics · headline\n-",
 		after: "Basics · headline\nDesign lead",
 		snapshot: { before: "{}", after: "{}" },
 	};

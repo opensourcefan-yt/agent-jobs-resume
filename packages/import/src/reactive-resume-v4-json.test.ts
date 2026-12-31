@@ -126,7 +126,7 @@ function makeV4Base(overrides: Record<string, unknown> = {}) {
 
 // ─── Bug #2726-A: Custom section items without a name ("description-only") ───
 
-describe("parseReactiveResumeV4JSON – custom section description-only items", () => {
+describe("parseReactiveResumeV4JSON - custom section description-only items", () => {
 	it("puts description in the body (not the title) when item has no name", () => {
 		const v4 = makeV4Base({
 			custom: {
@@ -140,7 +140,7 @@ describe("parseReactiveResumeV4JSON – custom section description-only items", 
 						{
 							id: "item-1",
 							visible: true,
-							// No 'name' — this is a description-only item
+							// No 'name' - this is a description-only item
 							description: "React, TypeScript, GraphQL",
 						},
 					],
@@ -157,7 +157,7 @@ describe("parseReactiveResumeV4JSON – custom section description-only items", 
 		expect(item.company).toBe("#1");
 		// The description content must appear in the BODY field (not silently discarded)
 		expect(item.description).toBe("React, TypeScript, GraphQL");
-		// position (subtitle) must be empty — description IS the whole content, not a subtitle
+		// position (subtitle) must be empty - description IS the whole content, not a subtitle
 		expect(item.position).toBe("");
 	});
 
@@ -203,7 +203,7 @@ describe("parseReactiveResumeV4JSON – custom section description-only items", 
 						{
 							id: "item-3",
 							visible: true,
-							// No name — description-only
+							// No name - description-only
 							description: "plain text fallback",
 							summary: "<p>Rich HTML content</p>",
 						},
@@ -263,7 +263,7 @@ describe("parseReactiveResumeV4JSON – custom section description-only items", 
 
 		const result = parseReactiveResumeV4JSON(JSON.stringify(v4));
 		const section = result.customSections[0];
-		// Both items must migrate — hidden items must NOT be dropped
+		// Both items must migrate - hidden items must NOT be dropped
 		expect(section?.items).toHaveLength(2);
 		const hiddenItem = section?.items.find((i) => (i as { id: string }).id === "hidden-item") as
 			| { hidden: boolean }
@@ -274,7 +274,7 @@ describe("parseReactiveResumeV4JSON – custom section description-only items", 
 
 // ─── Bug #2726-B: Skill / Language levels incorrectly clamped to max ──────────
 
-describe("parseReactiveResumeV4JSON – skill levels (v4 and v5 both use 0-5)", () => {
+describe("parseReactiveResumeV4JSON - skill levels (v4 and v5 both use 0-5)", () => {
 	function makeWithSkills(items: Array<{ id: string; visible: boolean; name: string; level: number }>) {
 		return makeV4Base({
 			skills: {
@@ -310,7 +310,7 @@ describe("parseReactiveResumeV4JSON – skill levels (v4 and v5 both use 0-5)", 
 	});
 });
 
-describe("parseReactiveResumeV4JSON – language levels (v4 and v5 both use 0-5)", () => {
+describe("parseReactiveResumeV4JSON - language levels (v4 and v5 both use 0-5)", () => {
 	function makeWithLanguages(items: Array<{ id: string; visible: boolean; name: string; level: number }>) {
 		return makeV4Base({
 			languages: {
@@ -334,7 +334,7 @@ describe("parseReactiveResumeV4JSON – language levels (v4 and v5 both use 0-5)
 
 // ─── Guard: non-v4 JSON must fail with a readable error, not a raw TypeError ───
 
-describe("parseReactiveResumeV4JSON – rejects non-v4 input gracefully", () => {
+describe("parseReactiveResumeV4JSON - rejects non-v4 input gracefully", () => {
 	it("throws a readable error (not a TypeError) for an empty object", () => {
 		expect(() => parseReactiveResumeV4JSON("{}")).toThrow(/v4/i);
 	});

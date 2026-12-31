@@ -204,7 +204,7 @@ function pageBox(page: PdfPageLike): { width: number; height: number } {
 		return { width: Math.abs((x1 as number) - (x0 as number)), height: Math.abs((y1 as number) - (y0 as number)) };
 	}
 
-	// A4 in points — a last resort so ratios stay finite rather than dividing by zero.
+	// A4 in points - a last resort so ratios stay finite rather than dividing by zero.
 	return { width: 595.28, height: 841.89 };
 }
 

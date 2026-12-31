@@ -14,7 +14,7 @@ export const CSV_SAMPLE =
 // Minimal RFC-4180-ish CSV parser: handles quoted fields, escaped quotes (""), commas and
 // newlines inside quotes, and \r\n. Enough for spreadsheet exports; not a full streaming parser.
 export function parseCsv(input: string): string[][] {
-	// Strip a UTF-8 BOM (Excel prepends one) — trim() doesn't remove ﻿, so the first header
+	// Strip a UTF-8 BOM (Excel prepends one) - trim() doesn't remove ﻿, so the first header
 	// would otherwise become "﻿company" and never match an alias.
 	const text = input.replace(/^﻿/, "");
 	const rows: string[][] = [];
@@ -250,7 +250,7 @@ function isFormulaLike(value: string) {
 
 // Drops the apostrophe the export adds as a CSV-injection guard, so a re-imported cell reads back
 // as the value that was exported. A user value that genuinely starts with an apostrophe is only
-// touched when the rest would also have been guarded — the same ambiguity spreadsheets have.
+// touched when the rest would also have been guarded - the same ambiguity spreadsheets have.
 function stripFormulaGuard(value: string) {
 	return value.startsWith("'") && isFormulaLike(value.slice(1)) ? value.slice(1) : value;
 }
@@ -295,7 +295,7 @@ export type CsvMapResult = {
 
 // Maps parsed CSV rows to application inputs using the header row. Rows missing company or role
 // are skipped (and counted). Invalid stages, dates and metadata require correction before import. A contact that fails
-// validation (bad email, or contact columns with no name) is dropped on its own — the application
+// validation (bad email, or contact columns with no name) is dropped on its own - the application
 // still imports, since losing the whole row would silently discard company/role/salary/tags too.
 export function mapCsvToApplications(
 	table: string[][],

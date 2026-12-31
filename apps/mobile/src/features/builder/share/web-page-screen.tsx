@@ -138,7 +138,7 @@ export function WebPageScreen() {
 							autoCorrect={false}
 							error={
 								slug !== undefined && !isValidSlug(slug)
-									? t`Use Latin letters a–z, numbers and single dashes.`
+									? t`Use Latin letters a-z, numbers and single dashes.`
 									: slug !== undefined && taken(slug)
 										? t`Another of your resumes uses this address.`
 										: undefined

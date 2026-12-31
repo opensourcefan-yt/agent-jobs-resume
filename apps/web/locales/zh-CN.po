@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}”在开始之前就结束了。"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}”不是系统能识别的格式，例如 Mar 2020 – Present。"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}”不是系统能识别的格式，例如 Mar 2020 - Present。"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {您选择的字体无法显示 {list}，它会显示为
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · 保存于 {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · 此服务器无法发送邮件，因此无法在此更改地址。请联系服务器管理员。"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0}（副本）"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind}采访"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — 求职信已发送"
+msgid "{label} - Letter already sent"
+msgstr "{label} - 求职信已发送"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, other {在 GitHub 上为 Agent4Jobs Resume 加星，# 颗星}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "第 {start}–{end} 个，共 {total} 个"
+msgid "{start}-{end} of {total}"
+msgstr "第 {start}-{end} 个，共 {total} 个"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ 每年 {yearly}（{months} × {monthly}）"
 msgid "0 hides it"
 msgstr "设为 0 即隐藏"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 个通行密钥 · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 到 11 最易阅读"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "推荐 10-11"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 分钟简报"
@@ -2048,10 +2046,6 @@ msgstr "10 分钟简报"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 分钟版本"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "推荐 10–11"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "提前 2 小时"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 句话阅读效果最佳"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019年 - 至今"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019年 – 至今"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 年 – 至今"
+msgid "2021 - Present"
+msgstr "2026 年 - 至今"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "数字格式的日期在不同国家的读法不同。"
 msgid "A page is rotated."
 msgstr "有一页被旋转了。"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author} 的热爱之作。"
@@ -2523,7 +2514,6 @@ msgstr "访问权限授予对象 <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "通过 API 访问您的账户，包括读取、更改和删除您的文档和申请。"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "无障碍设计"
@@ -3057,6 +3047,7 @@ msgstr "对照您的要求"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "奖项"
 msgid "Azerbaijani"
 msgstr "阿塞拜疆语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "传播设计学士"
@@ -7512,7 +7502,6 @@ msgstr "设计重置为默认值"
 msgid "Design system trade-offs"
 msgstr "设计系统中的取舍"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "设计系统"
@@ -8038,10 +8027,6 @@ msgstr "每项任务在共享您的数据之前都会询问。"
 msgid "Earlier discovery result · last seen {0}"
 msgstr "较早的发现结果 · 最后出现于 {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "再次发送时，此对话中之前的消息和附件将发送到此目标。"
@@ -8390,7 +8375,6 @@ msgstr "工程"
 msgid "English"
 msgstr "英语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "英语（母语）"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · 远程，欧盟"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma、HTML 和 CSS"
@@ -9799,6 +9782,7 @@ msgstr "收到回音"
 msgid "Hebrew"
 msgstr "希伯来语"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "服务台专员"
 msgid "Help Desk, first level"
 msgstr "服务台，一级"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "印尼语"
 msgid "Inferred"
 msgstr "推断"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "自1998年起从事IT行业"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT服务"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "它将立即无法打开。已留下的评论会保留。您可以随时创建新链接。"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT 支持"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "面试将从此求职申请中移除。之后请下载取消文件以更
 msgid "Italian"
 msgstr "意大利语"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "意大利语（母语）"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "密钥以你选择的访问权限代表你操作。新密钥默认为只读权限。"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "在文本框外使用 <0>?</0> <1>N</1> <2>/</2> 和 <3>1</3>–<4>4</4> 等按键切换编辑器模式。如果您使用语音输入，请关闭。"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "在文本框外使用 <0>?</0> <1>N</1> <2>/</2> 和 <3>1</3>-<4>4</4> 等按键切换编辑器模式。如果您使用语音输入，请关闭。"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "您已分享的链接在 30 天内仍然有效，之后将失效。请�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux 和 Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT 服务部门的大多数新团队在设置过程中卡住，从未完成激活。"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "大多数招聘人员会阅读 180-320 个单词。阴影带显示范围。"
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "未保存"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "未保存 — 这个事实之前已被忘记。"
+msgid "Not saved - this fact was forgotten before."
+msgstr "未保存 - 这个事实之前已被忘记。"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "打开已发送版本"
 msgid "Open Share"
 msgstr "打开分享"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "纵向"
 msgid "Portuguese (Brazil)"
 msgstr "葡萄牙语（巴西）"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "葡萄牙语（母语）"
@@ -15636,7 +15618,6 @@ msgstr "提出草稿。在您接受之前，您的文本保持不变。"
 msgid "Protect your resume with a password"
 msgstr "用密码保护你的简历"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "原型设计"
@@ -19194,7 +19175,6 @@ msgstr "来源"
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "西班牙语（B2）"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "账户已更改。请重试。"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "地址只能包含拉丁字母 a–z和数字，并用单个短划线分隔。"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "地址只能包含拉丁字母 a-z和数字，并用单个短划线分隔。"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word 文档的文本。"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "主题"
@@ -21965,7 +21944,6 @@ msgstr "之后可以撤销。"
 msgid "Undo resume change"
 msgstr "撤消简历更改"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "使用{url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "使用 3 到 64 个拉丁字母 a–z、数字、点、连字符和下划线。"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "使用 3 到 64 个拉丁字母 a-z、数字、点、连字符和下划线。"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "用于辅导：{excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "使用拉丁字母 a–z、数字和单破折号。"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "使用拉丁字母 a-z、数字和单破折号。"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "使用一列"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "只能使用拉丁字母 a–z、数字、点、连字符和下划线。"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "只能使用拉丁字母 a-z、数字、点、连字符和下划线。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "在 {connectedProvider} 无法读取页面时使用 · 无需账户"
 msgid "User assistance"
 msgstr "用户支持"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "用户研究"
@@ -23266,6 +23243,7 @@ msgstr "愿意搬迁"
 msgid "Willing to relocate: not answered"
 msgstr "愿意搬迁：未回答"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "无需 AI 或新的调研"
 msgid "Works without your password, if you added one"
 msgstr "无需密码即可使用（如果您设置过密码）"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

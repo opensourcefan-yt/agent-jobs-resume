@@ -38,7 +38,7 @@ const formSchema = z.object({
 					.min(3, { error: () => t`Use at least 3 characters.` })
 					.max(64, { error: () => t`Use 64 characters or fewer.` })
 					.regex(/^[a-z0-9._-]+$/, {
-						error: () => t`Use only Latin letters a–z, numbers, dots, hyphens and underscores.`,
+						error: () => t`Use only Latin letters a-z, numbers, dots, hyphens and underscores.`,
 					}),
 			]),
 		),

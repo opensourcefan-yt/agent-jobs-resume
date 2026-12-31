@@ -246,7 +246,7 @@ describe("resumeContentScripts", () => {
 		const scripts = resumeContentScripts(data);
 		expect(scripts.has("emoji")).toBe(true);
 		// Regional indicators are not Extended_Pictographic and pictographs are
-		// not any other script — the emoji detector must catch both alone.
+		// not any other script - the emoji detector must catch both alone.
 		expect(scripts.size).toBe(1);
 	});
 

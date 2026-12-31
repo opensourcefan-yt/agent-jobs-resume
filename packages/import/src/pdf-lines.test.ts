@@ -56,7 +56,7 @@ const first: Cell[] = [
 	{ text: "School Alpha", x: 40, y: 110, font: "strong" },
 	{ text: "Degree Alpha", x: 450, y: 110 },
 	{ text: "Area Alpha", x: 40, y: 130 },
-	{ text: "Place Alpha • 2010 – 2014", x: 385, y: 130 },
+	{ text: "Place Alpha • 2010-2014", x: 385, y: 130 },
 ];
 
 it("keeps a URL annotation when an overlapping internal link appears first", () => {
@@ -96,11 +96,11 @@ it.each(["Principal Engineer", "Engineer"])(
 				{ text: "Company Alpha", x: 40, y: 100, font: "strong" },
 				{ text: "Remote", x: 450, y: 100 },
 				{ text: "Engineer", x: 40, y: 120 },
-				{ text: "2020 – 2021", x: 450, y: 120 },
+				{ text: "2020-2021", x: 450, y: 120 },
 				{ text: "• Built useful tools.", x: 40, y: 140 },
 				{ text: "Company Alpha", x: 40, y: 180 },
 				{ text: position, x: 40, y: 200 },
-				{ text: "2018 – 2019", x: 40, y: 220 },
+				{ text: "2018-2019", x: 40, y: 220 },
 				{ text: "• Led platform work.", x: 40, y: 240 },
 			]),
 		);
@@ -164,7 +164,7 @@ it("keeps an unassigned right-hand body cell in its record description", () => {
 		degree: "Degree Alpha",
 		area: "Area Alpha",
 		location: "Place Alpha",
-		period: "2010 – 2014",
+		period: "2010-2014",
 		description: "<p>Unassigned right-hand detail</p>",
 	});
 });
@@ -187,7 +187,7 @@ it("declines destructive projection when a later title pair lacks a corroborated
 		"Degree Alpha",
 		"Area Alpha",
 		"Place Alpha",
-		"2010 – 2014",
+		"2010-2014",
 		"School Beta",
 		"Degree Beta",
 		"Uncertain external header and prose",
@@ -198,7 +198,7 @@ it("declines destructive projection when a later title pair lacks a corroborated
 it("leaves identical-typography external records with the generic parser and retains their text", () => {
 	const data = parsePdfResume(document([...prefix, ...first.map((cell) => ({ ...cell, font: "body" }))]));
 	const stored = JSON.stringify(data.sections.education.items);
-	for (const text of ["School Alpha", "Degree Alpha", "Area Alpha", "Place Alpha", "2010 – 2014"])
+	for (const text of ["School Alpha", "Degree Alpha", "Area Alpha", "Place Alpha", "2010-2014"])
 		expect(stored).toContain(text);
 	expect(data.sections.education.items[0]?.area).toBe("");
 });
@@ -312,7 +312,7 @@ it.each([false, true])("joins a cross-page bullet only with a filled previous li
 			{ text: "EXPERIENCE", x: 40, y: 80, font: "heading" },
 			{ text: "Company Alpha", x: 40, y: 110, font: "strong" },
 			{ text: "Engineer", x: 40, y: 130 },
-			{ text: "2020 – 2021", x: 450, y: 130 },
+			{ text: "2020-2021", x: 450, y: 130 },
 			{ text: "•", x: 40, y: 800 },
 			{ text: "Delivered useful work", x: 50, y: 800, width: filled ? 500 : 100 },
 			{ text: "Company Beta", x: 50, y: 40, page: 2 },
@@ -331,7 +331,7 @@ it("recognizes tight uppercase section labels that share the body style when no 
 			{ text: "EXPERIENCE", x: 40, y: 55 },
 			{ text: "Company Alpha", x: 40, y: 70, font: "strong" },
 			{ text: "Engineer", x: 40, y: 85 },
-			{ text: "2020 – 2021", x: 450, y: 85 },
+			{ text: "2020-2021", x: 450, y: 85 },
 			{ text: "•", x: 40, y: 100 },
 			{ text: "Built useful", x: 50, y: 100 },
 			{ text: "EXPERIENCE", x: 50, y: 115 },
@@ -353,7 +353,7 @@ it("keeps body-style uppercase sub-labels in a role when a distinct heading styl
 			{ text: "EXPERIENCE", x: 40, y: 80, font: "heading" },
 			{ text: "Company Alpha", x: 40, y: 100, font: "strong" },
 			{ text: "Engineer", x: 40, y: 120 },
-			{ text: "2020 – 2021", x: 450, y: 120 },
+			{ text: "2020-2021", x: 450, y: 120 },
 			{ text: "PROJECTS", x: 40, y: 135 },
 			{ text: "• Built Atlas tooling.", x: 40, y: 150 },
 			{ text: "SKILLS", x: 40, y: 165 },
@@ -421,7 +421,7 @@ it("keeps a dense run of body-style aliases and contact rows on the geometry pat
 		...first.map((cell) => ({ ...cell, page })),
 	]);
 	// Geometry joins separate fields with two spaces; the flat fallback keeps the extractor's single space.
-	expect(documentToLines(doc)).toContain("Area Alpha  Place Alpha • 2010 – 2014");
+	expect(documentToLines(doc)).toContain("Area Alpha  Place Alpha • 2010-2014");
 	const data = parsePdfResume(doc);
 	expect(data.sections.education.items.map((item) => item.school)).toEqual(["School Alpha"]);
 	for (const key of ["experience", "skills", "projects", "awards", "languages", "interests", "references"] as const)
@@ -481,7 +481,7 @@ const shortResume = (labels: Cell[]) => [
 	{ text: "Experience", x: 40, y: 190, font: "heading" },
 	{ text: "Company Alpha", x: 40, y: 210, font: "strong" },
 	{ text: "Engineer", x: 40, y: 225 },
-	{ text: "2020 – 2021", x: 450, y: 225 },
+	{ text: "2020-2021", x: 450, y: 225 },
 	...labels,
 ];
 
@@ -562,7 +562,7 @@ it.each([
 			heading("Experience", 190),
 			{ text: "Company Alpha", x: 40, y: 210, font: "strong" },
 			{ text: "Engineer", x: 40, y: 225 },
-			{ text: "2020 – 2021", x: 450, y: 225 },
+			{ text: "2020-2021", x: 450, y: 225 },
 			{ text: "• Delivered careful platform work for the team.", x: 40, y: 245 },
 			{
 				text: "Projects",
@@ -601,7 +601,7 @@ it("does not let one differently styled title swallow the section headings below
 			{ text: "Experience", x: 40, y: 190, font: "heading" },
 			{ text: "Company Alpha", x: 40, y: 210, font: "strong" },
 			{ text: "Engineer", x: 40, y: 225 },
-			{ text: "2020 – 2021", x: 450, y: 225 },
+			{ text: "2020-2021", x: 450, y: 225 },
 			{ text: "• Delivered careful platform work for the team.", x: 40, y: 245 },
 		]),
 	);

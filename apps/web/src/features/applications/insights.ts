@@ -50,7 +50,7 @@ export function computeInsights(byStage: StageCount[], locale: string): Insights
 			count: at(status),
 			reached: reachedCount,
 			pct: total > 0 ? Math.round((reachedCount / total) * 100) : 0,
-			conv: prev > 0 ? `${format.format(Math.round((reachedCount / prev) * 100))}%` : "—",
+			conv: prev > 0 ? `${format.format(Math.round((reachedCount / prev) * 100))}%` : "-",
 		};
 	});
 
@@ -72,7 +72,7 @@ export function computeInsights(byStage: StageCount[], locale: string): Insights
 export type TimelineBucket = { label: string; count: number };
 
 // Bucket application dates into the last `weeks` calendar weeks (Monday first, as the calendar draws them) so the
-// Insights view can show application velocity over time — a dimension the funnel/tiles don't capture.
+// Insights view can show application velocity over time - a dimension the funnel/tiles don't capture.
 export function computeTimeline(
 	applications: readonly OutcomeSource[],
 	locale: string,

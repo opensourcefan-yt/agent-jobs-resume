@@ -91,7 +91,7 @@ export function Contacts({ application, disabled, onChange, inline = false, peop
 		);
 	return (
 		<Popover>
-			{/* Named for the field, so "—" isn't read out as the button's name. */}
+			{/* Named for the field, so "-" isn't read out as the button's name. */}
 			<PopoverTrigger
 				aria-label={
 					!primary
@@ -102,7 +102,7 @@ export function Contacts({ application, disabled, onChange, inline = false, peop
 				}
 				className="grid min-w-0 rounded-md text-start hover:underline"
 			>
-				<span className="truncate text-sm font-medium">{primary ? primary.name : "—"}</span>
+				<span className="truncate text-sm font-medium">{primary ? primary.name : "-"}</span>
 				{others.length > 0 && <span className="text-xs text-ink-3">{t`and ${i18n.number(others.length)} more`}</span>}
 			</PopoverTrigger>
 			<PopoverContent align="start" className="grid w-80 gap-3 p-3">

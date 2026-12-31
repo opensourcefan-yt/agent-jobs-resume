@@ -1,5 +1,5 @@
 import type { Scenario } from "../harness";
-// Storyboard scenarios owned by screen agent A (see PLAN.md): sign-in A1–A4 and Settings S1–S8, then the states no
+// Storyboard scenarios owned by screen agent A (see PLAN.md): sign-in A1-A4 and Settings S1-S8, then the states no
 // board draws (opened by hand with `<scheme>://storyboard/<ID>`).
 import { overBackdrop } from "../backdrop";
 

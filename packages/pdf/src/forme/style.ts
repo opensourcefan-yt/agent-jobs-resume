@@ -13,7 +13,7 @@ export type ConvertedStyle = {
 	style: FormeStyle;
 	/** Properties dropped because Forme has no equivalent. */
 	dropped: string[];
-	/** `display: none` — the element isn't drawn. */
+	/** `display: none` - the element isn't drawn. */
 	hidden: boolean;
 };
 

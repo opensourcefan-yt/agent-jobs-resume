@@ -191,7 +191,7 @@ function describeFinding(finding: AtsFinding, data: ResumeData, target: PageMapT
 		case "UNPARSEABLE_PERIOD":
 			return {
 				title: t`Dates won't be read`,
-				body: t`“${value}” isn't a form systems recognize, such as Mar 2020 – Present.`,
+				body: t`“${value}” isn't a form systems recognize, such as Mar 2020 - Present.`,
 				fix: write(t`Fix the dates`),
 			};
 		case "UNPARSEABLE_DATE":

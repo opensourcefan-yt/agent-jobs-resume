@@ -128,7 +128,7 @@ const CURRENCY_SYMBOLS: Readonly<Record<string, string>> = {
 
 /**
  * What the job's own salary line says, to start an offer from: its currency (an ISO code, or a symbol such as € or £),
- * the lower end of the range as the base, read as a whole amount ("€165,000 – €190,000", "$120k–140k", "$120–140k"),
+ * the lower end of the range as the base, read as a whole amount ("€165,000 - €190,000", "$120k-140k", "$120-140k"),
  * and its pay period ("/hour", "per month"; a year when it names none). Each is null when the line doesn't say; the
  * person edits them before saving.
  */
@@ -154,7 +154,7 @@ export function offerHintFromSalary(salary: string | null | undefined): {
 			: /(?:\/|\bper\s+|\ba\s+)(?:yr|year|annum)\b|\bannual(?:ly)?\b|\byearly\b/i.test(text)
 				? "year"
 				: null;
-	// Each amount (or range, whose unit may follow only its upper end: "120–140k"). The first one written with a
+	// Each amount (or range, whose unit may follow only its upper end: "120-140k"). The first one written with a
 	// currency or a unit wins, so "2026 compensation: $120,000" reads 120,000, not the year.
 	const amounts = [
 		...text.matchAll(

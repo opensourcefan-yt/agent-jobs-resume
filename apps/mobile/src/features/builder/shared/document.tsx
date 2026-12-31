@@ -191,7 +191,7 @@ export type BuilderScreenProps = Omit<PushScreenProps, "status" | "subtitle"> & 
 	/** The status line's words. Undo · Redo join them once there is something to undo. */
 	status?: string | undefined;
 	/**
-	 * Shown instead of the status words while nothing can be undone (B6–B8 describe themselves); `null` shows nothing
+	 * Shown instead of the status words while nothing can be undone (B6-B8 describe themselves); `null` shows nothing
 	 * until there is something to undo (B5).
 	 */
 	subtitle?: PushScreenProps["subtitle"] | null;

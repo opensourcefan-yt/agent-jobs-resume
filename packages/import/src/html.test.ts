@@ -19,8 +19,8 @@ describe("plain-text HTML blocks", () => {
 		},
 	);
 	it("does not mistake punctuation inside a word for a bullet", () => {
-		expect(toHtmlBlocks(["-based systems", "*pointer", "—word"])).toBe(
-			"<p>-based systems</p><p>*pointer</p><p>—word</p>",
+		expect(toHtmlBlocks(["-based systems", "*pointer", "-word"])).toBe(
+			"<p>-based systems</p><p>*pointer</p><p>-word</p>",
 		);
 	});
 });

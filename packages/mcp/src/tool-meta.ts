@@ -114,7 +114,7 @@ const interviewKindFieldSchema = interviewKindSchema.describe(
 );
 const interviewDurationSchema = interviewDetailsSchema.shape.durationMinutes
 	.unwrap()
-	.describe("Length in minutes (5–1440).");
+	.describe("Length in minutes (5-1440).");
 const interviewLocationSchema = interviewDetailsSchema.shape.location
 	.unwrap()
 	.describe("Meeting link, address, or phone number.");
@@ -316,16 +316,16 @@ export const TOOL_META = withAnnotationTitles({
 			"Can remove or overwrite existing content; edits to a public resume change its published content.",
 			"",
 			"Common path examples:",
-			"  /basics/name                          — Change the name",
-			"  /basics/headline                      — Change the headline",
-			"  /summary/content                      — Replace summary (HTML string)",
-			"  /sections/experience/items/-           — Append a new experience item",
-			"  /sections/experience/items/0/company   — Update first experience's company",
-			"  /sections/skills/items/-               — Append a new skill",
-			"  /metadata/template                     — Change the template (e.g. 'azurill', 'bronzor', 'onyx')",
-			"  /metadata/design/colors/primary        — Change the primary color (rgba string)",
-			"  /sections/interests/hidden              — Hide/show a section",
-			"  /sections/experience/items/0/dates      — Set dates: { start, end, present } with years or",
+			"  /basics/name - Change the name",
+			"  /basics/headline - Change the headline",
+			"  /summary/content - Replace summary (HTML string)",
+			"  /sections/experience/items/- - Append a new experience item",
+			"  /sections/experience/items/0/company - Update first experience's company",
+			"  /sections/skills/items/- - Append a new skill",
+			"  /metadata/template - Change the template (e.g. 'azurill', 'bronzor', 'onyx')",
+			"  /metadata/design/colors/primary - Change the primary color (rgba string)",
+			"  /sections/interests/hidden - Hide/show a section",
+			"  /sections/experience/items/0/dates - Set dates: { start, end, present } with years or",
 			"                                            year-months ('2022' or '2022-03')",
 			"",
 			"Dates: write `dates`; the text in `period` (or `date` for awards, certifications and",
@@ -612,7 +612,7 @@ export const TOOL_META = withAnnotationTitles({
 				id: applicationIdSchema,
 				at: interviewAtSchema,
 				kind: interviewKindFieldSchema,
-				durationMinutes: interviewDurationSchema.optional().describe("Length in minutes (5–1440). Defaults to 60."),
+				durationMinutes: interviewDurationSchema.optional().describe("Length in minutes (5-1440). Defaults to 60."),
 				location: interviewLocationSchema.optional(),
 				notes: interviewNotesSchema.optional(),
 				participants: interviewParticipantsSchema

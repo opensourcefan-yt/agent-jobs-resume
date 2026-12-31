@@ -49,7 +49,7 @@ it("shows server week, connection/action/model totals and refreshes without prov
 	expect(screen.getAllByText("AI request attempts: 5")).toHaveLength(1);
 	expect(screen.getByText("Reply · fast · Removed connection · 2")).toBeVisible();
 	expect(screen.getByText("Form answer · capable · Removed connection · 3")).toBeVisible();
-	expect(screen.getByText(/Oct 26 – .*Nov 1/)).toBeVisible();
+	expect(screen.getByText(/Oct 26 - .*Nov 1/)).toBeVisible();
 	expect(screen.getByText(/^Europe\/Berlin/)).toBeVisible();
 	api.read.mockResolvedValue({ ...report, requests: 0, groups: [] });
 	fireEvent.click(screen.getByRole("button", { name: "Refresh usage" }));

@@ -167,7 +167,7 @@ it("compares structural snapshots by content across JSONB/date-normalized key or
 		status: "pending" as const,
 		target: { sectionId: "resume", field: "data" },
 		location: "Resume",
-		before: "Headline: —",
+		before: "Headline: -",
 		after: "Headline: Design lead",
 		why: "Requested.",
 		snapshot: { before: oldSnapshot, after: resumeStructureSnapshot(after) },
@@ -177,7 +177,7 @@ it("compares structural snapshots by content across JSONB/date-normalized key or
 	const role = upgraded.sections.experience.items[0]?.roles[0];
 	if (!role) throw new Error("Expected legacy role");
 	role.dates = { start: "2021", end: "2022", present: false };
-	role.period = "2021 – 2022";
+	role.period = "2021-2022";
 	expect(getProposalState(upgraded, proposal)).toBe("pending");
 	expect(data.sections.experience.items[0]?.roles[0]?.dates).toBeUndefined();
 	role.dates.end = "2023";
@@ -334,7 +334,7 @@ it("records only real structural writes, retains accepted identity after refinem
 	const after = structuredClone(data);
 	after.basics.headline = "Design lead";
 	const edit: Proposal = {
-		...proposal("Headline: —", "Headline: Design lead"),
+		...proposal("Headline: -", "Headline: Design lead"),
 		target: { sectionId: "resume", field: "data" },
 		snapshot: { before, after: resumeStructureSnapshot(after) },
 	};

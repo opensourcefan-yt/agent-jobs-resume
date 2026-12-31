@@ -66,23 +66,23 @@ function ScopedOffersScreen() {
 	const rows = [t`Base, a year`, t`Bonus`, t`Equity`, t`Work`, t`Holidays`, t`Start`, t`Reply by`];
 	const terms = (data: OfferTerms) => [
 		data.base === null
-			? "—"
+			? "-"
 			: new Intl.NumberFormat("en", { style: "currency", currency: data.currency, maximumFractionDigits: 0 }).format(
 					data.base,
 				),
 		data.variablePercent != null
 			? `${data.variablePercent}%`
 			: data.variable === null
-				? "—"
+				? "-"
 				: new Intl.NumberFormat("en", { style: "currency", currency: data.currency }).format(data.variable),
-		data.equity || "—",
-		data.location || "—",
-		data.leave || "—",
+		data.equity || "-",
+		data.location || "-",
+		data.leave || "-",
 		data.startDate
 			? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(
 					new Date(data.startDate),
 				)
-			: "—",
+			: "-",
 		data.respondBy
 			? new Intl.DateTimeFormat("en-GB", {
 					// A reply due within the week names its day ("Fri 13 Nov").
@@ -93,7 +93,7 @@ function ScopedOffersScreen() {
 				})
 					.format(new Date(data.respondBy))
 					.replace(",", "")
-			: "—",
+			: "-",
 	];
 	const edit = (id: string) => {
 		const offer = offers.find((item) => item.id === id);
@@ -142,7 +142,7 @@ function ScopedOffersScreen() {
 						>
 							{mixedPay
 								? t`Different currencies or pay periods. Amounts are not compared.`
-								: t`"Better for you" follows your priorities: ${lowerFirst(profile.data?.priorities ?? "—")}.`}
+								: t`"Better for you" follows your priorities: ${lowerFirst(profile.data?.priorities ?? "-")}.`}
 						</Text>
 						{lastLine ? (
 							<Touch

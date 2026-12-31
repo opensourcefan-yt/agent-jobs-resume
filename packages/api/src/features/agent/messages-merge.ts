@@ -2,7 +2,7 @@ import type { UIMessage } from "ai";
 
 // Pure merge of client-authored tool responses into a stored assistant message. Handles both
 // ask_user_question answers and tool-approval responses in one pass (a message can carry both).
-// For approvals only the client's decision fields are copied — the stored, server-signed request
+// For approvals only the client's decision fields are copied - the stored, server-signed request
 // payload (approval id + signature) is kept, so a client cannot substitute a forged request.
 
 type AgentToolPart = UIMessage["parts"][number] & {
@@ -34,7 +34,7 @@ export type MergeClientToolResponsesResult = {
 	 */
 	idempotentQuestionCount: number;
 	/**
-	 * Matches on approval parts that are responded but not yet executed — a continuation run was
+	 * Matches on approval parts that are responded but not yet executed - a continuation run was
 	 * claimed (or persisted) earlier but never completed. Callers should proceed with a run so the
 	 * recorded decision can still execute instead of stranding it.
 	 */

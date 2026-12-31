@@ -100,7 +100,7 @@ it("offers explicit save only beneath a successfully read page", () => {
 					input: {},
 					output: {
 						requestedUrl: "https://jobs.example/engineer",
-						content: "Engineer — Fictional Labs\nBuild accessible tools.",
+						content: "Engineer - Fictional Labs\nBuild accessible tools.",
 						format: "text",
 						retrievedAt: "2026-11-03T00:00:00Z",
 						method: "builtin",

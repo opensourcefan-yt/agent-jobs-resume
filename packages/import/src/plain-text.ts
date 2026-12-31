@@ -165,7 +165,7 @@ export function findPeriod(line: string): string {
 
 	for (const match of line.match(PERIOD_CANDIDATE) ?? []) {
 		if (parsePeriod(match)) return match.trim();
-		// The optional month can consume a role title before a year-only range ("Engineer 2020 – Present").
+		// The optional month can consume a role title before a year-only range ("Engineer 2020 - Present").
 		const yearRange = match.replace(/^\p{L}{3,}\.?\s+/u, "");
 		if (parsePeriod(yearRange)) return yearRange.trim();
 	}

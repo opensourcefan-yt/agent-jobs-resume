@@ -25,8 +25,7 @@ type GeneratedSpecView = {
 };
 
 // Building the spec walks every router and resume JSON schema, which costs seconds. It is
-// deterministic and every test here only reads it, so generate it once for the whole file —
-// regenerating per test made the first case time out under a loaded machine.
+// deterministic and every test here only reads it, so generate it once for the whole file - // regenerating per test made the first case time out under a loaded machine.
 let specPromise: ReturnType<typeof generateOnce> | undefined;
 
 async function generateOnce() {

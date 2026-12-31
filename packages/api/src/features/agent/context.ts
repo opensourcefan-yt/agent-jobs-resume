@@ -7,7 +7,7 @@ import { resumeDataSchema } from "@reactive-resume/schema/resume/data";
 import { translationView } from "./translation";
 
 // Pure model-context pruning, wired into the agent loop via prepareStep so it runs before every
-// step. Tier 0 always runs (a stale resume snapshot is actively harmful — shifted array indexes);
+// step. Tier 0 always runs (a stale resume snapshot is actively harmful - shifted array indexes);
 // the remaining tiers only fire once the estimated token count exceeds the budget.
 
 const AGENT_CONTEXT_TOKEN_BUDGET = 40_000;
@@ -19,7 +19,7 @@ const PRUNED_TOOL_RESULT_NOTE = "Older tool result pruned to fit the context bud
 
 type LoosePart = Record<string, unknown> & { type: string };
 
-// Binary attachment data (up to 25MB per file) must never be JSON.stringified — each byte would
+// Binary attachment data (up to 25MB per file) must never be JSON.stringified - each byte would
 // expand into a numeric-key object entry and repeated estimation would exhaust the heap.
 function isBinary(value: unknown): value is ArrayBufferView | ArrayBuffer {
 	return ArrayBuffer.isView(value) || value instanceof ArrayBuffer;
@@ -174,7 +174,7 @@ function supersedeSnapshotPart(part: LoosePart): LoosePart {
 	return { ...part, output: wrapToolOutput(part.output, { ...rest, note: SUPERSEDED_SNAPSHOT_NOTE }) };
 }
 
-// Tier 0: exactly one full resume snapshot survives — the last one, positioned where the model
+// Tier 0: exactly one full resume snapshot survives - the last one, positioned where the model
 // last acted. Runs regardless of budget.
 function supersedeStaleSnapshots(messages: ModelMessage[]): ModelMessage[] {
 	const locations: Array<{ messageIndex: number; partIndex: number }> = [];
@@ -206,7 +206,7 @@ function hasApprovalContent(message: ModelMessage): boolean {
 	);
 }
 
-// Tier 2: collapse the oldest tool call/result pairs into stubs — always both sides of a pair
+// Tier 2: collapse the oldest tool call/result pairs into stubs - always both sides of a pair
 // (several BYOK gateways reject unpaired tool messages), never the protected regions.
 function collapseOldestToolPairs(messages: ModelMessage[], budget: number): ModelMessage[] {
 	const lastAssistantIndex = messages.findLastIndex((message) => message.role === "assistant");

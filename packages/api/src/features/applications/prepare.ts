@@ -55,7 +55,7 @@ export async function prepareApplication(
 	)
 		selectedLetter = await coverLetterService.create({
 			userId: input.userId,
-			name: `${application.company} — ${application.role}`.slice(0, 100),
+			name: `${application.company} - ${application.role}`.slice(0, 100),
 			content: "",
 			applicationId: application.id,
 			resumeId: resume.id,

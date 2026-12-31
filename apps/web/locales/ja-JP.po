@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "「{value}」は始まる前に終わってしまいます。"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "「{value}」は、2020 年 3 月 – 現在など、システムが認識する形式ではありません。"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "「{value}」は、2020 年 3 月 - 現在など、システムが認識する形式ではありません。"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {選択したフォントでは {list} を表示でき�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} 保存"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · このサーバーはメールを送信できないため、ここではアドレスを変更できません。サーバーの管理者に依頼してください。"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0}（コピー）"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} インタビュー"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — レターは送信済み"
+msgid "{label} - Letter already sent"
+msgstr "{label} - レターは送信済み"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHub で Agent4Jobs Resume にスターを付ける（# スター）} other {GitHub で Agent4Jobs Resume にスターを付ける（# スター）}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ 年額{yearly}（{months} × {monthly}）"
 msgid "0 hides it"
 msgstr "0 で非表示"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "パスキー 1 件 · {first}"
 msgid "10 to 11 reads best"
 msgstr "10〜11 が最も読みやすい"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10 ～ 11 を推奨"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10分間のブリーフィング"
@@ -2048,10 +2046,6 @@ msgstr "10分間のブリーフィング"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 分版"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10 ～ 11 を推奨"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2時間前"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2 ～ 3 文が最もよく読まれます"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019年 - 現在"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019年 – 現在"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026年 – 現在"
+msgid "2021 - Present"
+msgstr "2026年 - 現在"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "数字だけの日付は、国によって読み方が異なります。
 msgid "A page is rotated."
 msgstr "ページが回転しています。"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author} による情熱のプロジェクト。"
@@ -2523,7 +2514,6 @@ msgstr "アクセス権の付与先 <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API を通じてアカウントにアクセスします。書類や応募の閲覧、変更、削除を含みます。"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "アクセシビリティ"
@@ -3057,6 +3047,7 @@ msgstr "あなたの条件との比較"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "受賞歴"
 msgid "Azerbaijani"
 msgstr "アゼルバイジャン語"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "学士、コミュニケーションデザイン"
@@ -7512,7 +7502,6 @@ msgstr "デザインをデフォルトにリセット"
 msgid "Design system trade-offs"
 msgstr "デザインシステムのトレードオフ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "デザインシステム"
@@ -8038,10 +8027,6 @@ msgstr "各タスクはデータを共有する前に確認します。"
 msgid "Earlier discovery result · last seen {0}"
 msgstr "以前の検索結果 · 最終確認 {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "次に送信すると、この会話のこれまでのメッセージと添付ファイルがこの送信先に送られます。"
@@ -8390,7 +8375,6 @@ msgstr "エンジニアリング"
 msgid "English"
 msgstr "英語"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "英語（ネイティブ）"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · リモート、EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma、HTML、CSS"
@@ -9799,6 +9782,7 @@ msgstr "聞き返された"
 msgid "Hebrew"
 msgstr "ヘブライ語"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "ヘルプデスクスペシャリスト"
 msgid "Help Desk, first level"
 msgstr "ヘルプデスク、一次対応"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "インドネシア語"
 msgid "Inferred"
 msgstr "推測"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998年からIT業界"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "ITサービス"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "すぐに開けなくなります。すでに残されたコメントは保持されます。新しいリンクはいつでも作成できます。"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "ITサポート"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "この応募から削除されます。その後、キャンセルファ
 msgid "Italian"
 msgstr "イタリア語"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "イタリア語（母語）"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "キーは選択したアクセス権限であなたに代わって操作します。新しいキーは読み取り専用で作成されます。"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "テキスト入力欄以外で <0>?</0> <1>N</1> <2>/</2>、エディタのモード切り替えの <3>1</3>–<4>4</4> などのキーが使えます。音声入力を使う場合はオフにしてください。"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "テキスト入力欄以外で <0>?</0> <1>N</1> <2>/</2>、エディタのモード切り替えの <3>1</3>-<4>4</4> などのキーが使えます。音声入力を使う場合はオフにしてください。"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "すでに共有したリンクは 30 日間使え、その後は使え�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "LinuxとOmarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "ITサービスの新しいチームのほとんどはセットアップ中に止まってしまい、アクティベーションまで到達しませんでした。"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "ほとんどの採用担当者は 180 ～ 320 語を読みます。影付きの帯は範囲を示します。"
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "保存されていません"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "保存されませんでした — この事実は以前に忘れさせています。"
+msgid "Not saved - this fact was forgotten before."
+msgstr "保存されませんでした - この事実は以前に忘れさせています。"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "送信したバージョンを開く"
 msgid "Open Share"
 msgstr "「共有」を開く"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "縦長"
 msgid "Portuguese (Brazil)"
 msgstr "ポルトガル語（ブラジル）"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "ポルトガル語 (母国語)"
@@ -15636,7 +15618,6 @@ msgstr "下書きを提案します。承認するまであなたのテキスト
 msgid "Protect your resume with a password"
 msgstr "履歴書をパスワードで保護する"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "プロトタイピング"
@@ -19194,7 +19175,6 @@ msgstr "ソース"
 msgid "Spanish"
 msgstr "スペイン語"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "スペイン語(B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "アカウントが変更されました。もう一度お試しください。"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "アドレスには半角英字（a–z）と数字のみを含め、単一のダッシュで区切る必要があります。"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "アドレスには半角英字（a-z）と数字のみを含め、単一のダッシュで区切る必要があります。"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word 文書のテキスト。"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "テーマ"
@@ -21965,7 +21944,6 @@ msgstr "後から元に戻せます。"
 msgid "Undo resume change"
 msgstr "履歴書の変更を元に戻す"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url}を使用"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3 ～ 64 文字の半角英字（a–z）、数字、ドット、ハイフン、アンダースコアを使用します。"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3 ～ 64 文字の半角英字（a-z）、数字、ドット、ハイフン、アンダースコアを使用します。"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "コーチングで使用: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "半角英字（a–z）、数字、単一ダッシュを使用してください。"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "半角英字（a-z）、数字、単一ダッシュを使用してください。"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "1 つの列を使用する"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "半角英字（a–z）、数字、ドット、ハイフン、アンダースコアのみを使用してください。"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "半角英字（a-z）、数字、ドット、ハイフン、アンダースコアのみを使用してください。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider} でページを読めない場合に使用 · アカ
 msgid "User assistance"
 msgstr "ユーザー支援"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "ユーザーリサーチ"
@@ -23266,6 +23243,7 @@ msgstr "転居可能"
 msgid "Willing to relocate: not answered"
 msgstr "転居の可否：未回答"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AIや新たな調査なしで使えます"
 msgid "Works without your password, if you added one"
 msgstr "パスワードを設定している場合も、パスワードなしで使えます"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

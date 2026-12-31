@@ -77,7 +77,7 @@ const periodLabel = (period: "year" | "month" | "hour") =>
 		hour: t`per hour`,
 	})[period];
 
-/** W15–W17: paste what the employer wrote, read it, reply, and apply the changes it implies only if you choose. */
+/** W15-W17: paste what the employer wrote, read it, reply, and apply the changes it implies only if you choose. */
 export function MessagesTab({ application, version, now, offerForm }: WorkspaceTabProps) {
 	const [pasting, setPasting] = useState(false);
 	const [editingDeadline, setEditingDeadline] = useState(false);
@@ -619,7 +619,7 @@ type ProposalCardProps = {
 };
 
 /**
- * W16–W17: changes the message implies, each one ticked by default. Nothing changes until Apply; Apply saves at once,
+ * W16-W17: changes the message implies, each one ticked by default. Nothing changes until Apply; Apply saves at once,
  * and its toast's Undo reverses exactly what it changed while nothing else has changed it since.
  */
 function ProposalCard({ reply, application, now, readOnly, onDismiss }: ProposalCardProps) {

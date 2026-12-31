@@ -75,8 +75,8 @@ export function InsightsScreen() {
 					<ThreeUpStats
 						items={[
 							{ value: String(data.sent), label: t`applied` },
-							{ value: data.repliedShare === null ? "–" : `${data.repliedShare}%`, label: t`replied` },
-							{ value: data.medianDays === null ? "–" : t`${data.medianDays} d`, label: t`to first reply` },
+							{ value: data.repliedShare === null ? "-" : `${data.repliedShare}%`, label: t`replied` },
+							{ value: data.medianDays === null ? "-" : t`${data.medianDays} d`, label: t`to first reply` },
 						]}
 					/>
 					<SectionHeading title={t`How far they got`} />

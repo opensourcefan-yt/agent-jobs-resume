@@ -343,7 +343,7 @@ export function ProfileSection({ session }: ProfileSectionProps) {
 				validate={(value) =>
 					usernameSchema.safeParse(value).success
 						? null
-						: t`Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores.`
+						: t`Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores.`
 				}
 				confirm={confirmUsername}
 				save={(value) => {

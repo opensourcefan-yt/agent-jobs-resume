@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "«{value}»-ն ավարտվում է նախքան այն սկսվելը:"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "«{value}»-ը համակարգերի կողմից ճանաչված ձև չէ, ինչպիսին է 2020 թվականի մարտը – Ներկա:"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "«{value}»-ը համակարգերի կողմից ճանաչված ձև չէ, ինչպիսին է 2020 թվականի մարտը - Ներկա:"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Ձեր ընտրած տառատեսակը չի կարո�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · պահպանված {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Այս սերվերը չի կարող էլ-նամակ ուղարկել, ուստի հասցեն այստեղ հնարավոր չէ փոխել: Հարցրեք նրան, ով ղեկավարում է այն:"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (պատճեն)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} հարցազրույց"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Նամակ արդեն ուղարկված է"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Նամակ արդեն ուղարկված է"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Աստղ Agent4Jobs Resume GitHub-ում, # աստղ} other {Աստղ Agent4Jobs Resume GitHub-ում, # աստղ}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} {total}-ից"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} {total}-ից"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} տարեկան ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0-ը թաքցնում է այն"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 passkey · {first}"
 msgid "10 to 11 reads best"
 msgstr "10-ից 11-ը լավագույնն է"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 խորհուրդ է տրվում"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 րոպեանոց ճեպազրույց"
@@ -2048,10 +2046,6 @@ msgstr "10 րոպեանոց ճեպազրույց"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 րոպեանոց տարբերակ"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 խորհուրդ է տրվում"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 ժամ առաջ"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 նախադասությունը լավագույնս կարդացվում է"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - այժմ"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – այժմ"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – Ներկա"
+msgid "2021 - Present"
+msgstr "2026 - Ներկա"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Տարբեր երկրներում թվային ամսաթիվը տարբ
 msgid "A page is rotated."
 msgstr "Էջը պտտվում է:"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Կրքոտ նախագիծ {author}-ի կողմից:"
@@ -2523,7 +2514,6 @@ msgstr "Մուտքն ուղարկված է <0>{destination}</0> հասցեին"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Մուտք գործեք ձեր հաշիվ API-ի միջոցով, ներառյալ՝ կարդալով, փոխելով և ջնջելով ձեր փաստաթղթերն ու դիմումները:"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Մատչելիություն"
@@ -3057,6 +3047,7 @@ msgstr "Ձեր պահանջներին հակառակ"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Մրցանակներ"
 msgid "Azerbaijani"
 msgstr "ադրբեջաներեն"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Բակալավրիատ, կապի դիզայն"
@@ -7512,7 +7502,6 @@ msgstr "Դիզայնը վերականգնվել է լռելյայն"
 msgid "Design system trade-offs"
 msgstr "Դիզայնի համակարգերի փոխզիջումներ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Դիզայնի համակարգեր"
@@ -8038,10 +8027,6 @@ msgstr "Յուրաքանչյուր առաջադրանք հարցնում է նա
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Ավելի վաղ հայտնաբերման արդյունք · վերջին անգամ տեսած {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Այս խոսակցության ավելի վաղ հաղորդագրությունները և կցորդները կուղարկվեն այս ուղղությամբ, երբ նորից ուղարկեք:"
@@ -8390,7 +8375,6 @@ msgstr "Ինժեներություն"
 msgid "English"
 msgstr "անգլերեն"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "անգլերեն (մայրենի)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Հեռավար, ԵՄ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML և CSS"
@@ -9617,7 +9600,7 @@ msgstr "GitHub"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
-msgstr "Յուրաքանչյուր պաշտոնի ժամանակ տվեք, օրինակ՝ «Հունվար 2020 – Ներկա», որպեսզի ձեր ժամանակացույցը վերակառուցվի:"
+msgstr "Յուրաքանչյուր պաշտոնի ժամանակ տվեք, օրինակ՝ «Հունվար 2020 - Ներկա», որպեսզի ձեր ժամանակացույցը վերակառուցվի:"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role and qualification a date range."
@@ -9799,6 +9782,7 @@ msgstr "լսվեց ետ"
 msgid "Hebrew"
 msgstr "եբրայերեն"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Օգնության ծառայության մասնագետ"
 msgid "Help Desk, first level"
 msgstr "Օգնության ծառայություն, առաջին մակարդակ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "ինդոնեզերեն"
 msgid "Inferred"
 msgstr "Եզրակացվեց"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "ՏՏ ոլորտում 1998 թվականից"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "ՏՏ ծառայություններ"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Այն միանգամից դադարում է բացվել: Արդեն թողնված մեկնաբանությունները պահվում են: Ցանկացած ժամանակ կարող եք նոր հղում կատարել:"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "ՏՏ աջակցություն"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Այն հեռացվել է այս դիմումից: Դրանից հետ�
 msgid "Italian"
 msgstr "իտալերեն"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Իտալերեն (մայրենի)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Ձեր ընտրած մուտքով ստեղները գործում են այնպես, ինչպես դուք: Նոր ստեղները սկսում են միայն կարդալու համար:"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Ստեղներ, ինչպիսիք են <0>?</0> <1>N</1> <2>/</2> և <3>1</3>–<4>4</4> խմբագրի ռեժիմների համար, տեքստային դաշտերից դուրս: Անջատեք, եթե օգտագործում եք խոսքի մուտքագրում:"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Ստեղներ, ինչպիսիք են <0>?</0> <1>N</1> <2>/</2> և <3>1</3>-<4>4</4> խմբագրի ռեժիմների համար, տեքստային դաշտերից դուրս: Անջատեք, եթե օգտագործում եք խոսքի մուտքագրում:"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Հղումները, որոնք դուք արդեն տարածել եք, 
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux և Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "ՏՏ ծառայությունների նոր թիմերի մեծ մասը խրվում էր կարգավորման փուլում և երբեք չէր հասնում ակտիվացման։"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Հավաքագրողների մեծ մասը կարդում է 180–320 բառ: Ստվերավորված ժապավենը ցույց է տալիս շրջանակը:"
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Հավաքագրողների մեծ մասը կարդում է 180-320 բառ: Ստվերավորված ժապավենը ցույց է տալիս շրջանակը:"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,7 +13617,7 @@ msgstr "Պահպանված չէ"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
+msgid "Not saved - this fact was forgotten before."
 msgstr "Չի պահպանվել. այս փաստը նախկինում մոռացվել էր:"
 
 #: src/features/resume/editor/save-status.tsx
@@ -14347,6 +14329,7 @@ msgstr "Բացեք ուղարկված տարբերակը"
 msgid "Open Share"
 msgstr "Բացեք Համօգտագործումը"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Դիմանկար"
 msgid "Portuguese (Brazil)"
 msgstr "պորտուգալերեն (Բրազիլիա)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "պորտուգալերեն (մայրենի)"
@@ -15636,7 +15618,6 @@ msgstr "Առաջարկում է նախագիծ. Ձեր տեքստը մնում �
 msgid "Protect your resume with a password"
 msgstr "Պաշտպանեք ձեր ռեզյումեն գաղտնաբառով"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Նախատիպավորում"
@@ -19194,7 +19175,6 @@ msgstr "Աղբյուրներ"
 msgid "Spanish"
 msgstr "իսպաներեն"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "իսպաներեն (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Հաշիվը փոխվել է. Նորից փորձեք:"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Հասցեն պետք է պարունակի միայն լատիներեն a–z տառեր և թվեր՝ առանձնացված մեկ գծիկներով։"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Հասցեն պետք է պարունակի միայն լատիներեն a-z տառեր և թվեր՝ առանձնացված մեկ գծիկներով։"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word փաստաթղթի տեքստը."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Թեմա"
@@ -21965,7 +21944,6 @@ msgstr "Հետագայում առաջարկվում է հետարկել:"
 msgid "Undo resume change"
 msgstr "Հետարկել ռեզյումեի փոփոխությունը"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Օգտագործեք {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Օգտագործեք 3-ից 64 լատիներեն a–z տառեր, թվեր, կետեր, գծիկներ և ընդգծումներ:"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Օգտագործեք 3-ից 64 լատիներեն a-z տառեր, թվեր, կետեր, գծիկներ և ընդգծումներ:"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Օգտագործեք մարզչական աշխատանքում՝ {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Օգտագործեք լատիներեն a–z տառեր, թվեր և առանձին գծիկներ:"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Օգտագործեք լատիներեն a-z տառեր, թվեր և առանձին գծիկներ:"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Օգտագործեք մեկ սյունակ"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Օգտագործեք միայն լատիներեն a–z տառերը, թվերը, կետերը, գծիկները և ընդգծումները:"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Օգտագործեք միայն լատիներեն a-z տառերը, թվերը, կետերը, գծիկները և ընդգծումները:"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Օգտագործվում է, երբ {connectedProvider}-ը չի կարո
 msgid "User assistance"
 msgstr "Օգտատերերի օգնություն"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Օգտագործողի հետազոտություն"
@@ -23266,6 +23243,7 @@ msgstr "Պատրաստ է տեղափոխվել"
 msgid "Willing to relocate: not answered"
 msgstr "Տեղափոխվելու պատրաստակամություն. չի պատասխանել"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Աշխատում է առանց AI կամ նոր հետազոտությա
 msgid "Works without your password, if you added one"
 msgstr "Աշխատում է առանց ձեր գաղտնաբառի, եթե ավելացրել եք"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

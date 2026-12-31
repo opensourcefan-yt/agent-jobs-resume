@@ -136,13 +136,14 @@ function NewDocument({ data, mobileSheet = false }: NewDocumentDialogProps) {
 	const { mutateAsync: copyResume, isPending: copying } = useMutation(orpc.documents.copyForJob.mutationOptions());
 	const busy = creating || copying;
 
+	const base = copySource?.name.split(/ [—-] /)[0] ?? "";
 	const suggestedName =
 		kind === "letter"
 			? job
 				? [job.company, job.role.trim()].filter(Boolean).join(" · ")
 				: t`Untitled letter`
 			: from === "copy" && copySource
-				? t`${copySource.name.split(" — ")[0] ?? ""} (copy)`
+				? t`${base} (copy)`
 				: t`Untitled resume`;
 	const typedName = name?.trim().slice(0, 100) ?? "";
 	const finalName = typedName || suggestedName;
@@ -324,7 +325,7 @@ function NewDocument({ data, mobileSheet = false }: NewDocumentDialogProps) {
 												Boolean(application.sentCoverLetterVersionId) && application.id !== data?.applicationId;
 											return (
 												<option key={application.id} value={application.id} disabled={sent}>
-													{sent ? t`${label} — Letter already sent` : label}
+													{sent ? t`${label} - Letter already sent` : label}
 												</option>
 											);
 										})}
@@ -458,7 +459,7 @@ function NewDocument({ data, mobileSheet = false }: NewDocumentDialogProps) {
 							>
 								{letters.map((letter) => (
 									<option key={letter.id} value={letter.id}>
-										{letter.application ? t`${letter.name} — ${letter.application.company}` : letter.name}
+										{letter.application ? t`${letter.name} - ${letter.application.company}` : letter.name}
 									</option>
 								))}
 							</NativeSelect>
@@ -681,7 +682,7 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCancel, onCreated
 	const waitingForJob = !adding && Boolean(jobId) && !job && applications.isFetching;
 	const company = adding ? newJob.company.trim() : job?.company;
 	// "Product designer · Kiln Studio": a copy of a copy keeps the base name, whichever separator it was named with.
-	const base = (source?.name ?? "").split(/ [—·] /)[0] ?? "";
+	const base = (source?.name ?? "").split(/ [—·-] /)[0] ?? "";
 	const suggested = (company ? `${base} · ${company}` : t`${base} (copy)`).slice(0, 100);
 	const finalName = (name ?? suggested).trim();
 	const newJobReady = !adding || (newJob.company.trim().length > 0 && newJob.role.trim().length > 0);

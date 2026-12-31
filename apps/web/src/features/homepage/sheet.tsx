@@ -321,7 +321,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 								<div>
 									<div className="flex justify-between gap-[2cqw]">
 										<b className="font-semibold">{davide ? t`Help Desk, first level` : t`Lead Product Designer`}</b>
-										<span className="whitespace-nowrap opacity-70">{davide ? t`2019 – Present`.replace("2019","2026") : t`2021 – Present`}</span>
+										<span className="whitespace-nowrap opacity-70">{davide ? t`2019 - Present`.replace("2019","2026") : t`2021 - Present`}</span>
 									</div>
 									<div className="opacity-78">{davide ? t`IT services · Genoa`.replace("IT","ICT") : t`Northwind Labs · Lisbon`}</div>
 									<ul className="mt-[.6cqw] flex list-disc flex-col gap-[.4cqw] ps-[2.2cqw]">
@@ -337,13 +337,13 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 											<b className="font-semibold">{t`Help Desk, second and third level`}</b>
 											<span className="grid justify-items-end whitespace-nowrap [--date-fixed:clamp(0,calc((var(--chk,1)-.72)*20),1)]">
 												<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0))*(1-var(--date-fixed)))]">
-													{"04/2019 – 2026"}
+													{"04/2019-2026"}
 												</span>
 												<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
-													{"04/2019 – 2026"}
+													{"04/2019-2026"}
 												</span>
 												<span className="col-start-1 row-start-1 opacity-[calc(.7*var(--date-fixed)*(1-var(--dw,0)))]">
-													{"2019 – 2026"}
+													{"2019-2026"}
 												</span>
 											</span>
 										</div>
@@ -355,13 +355,13 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 											<b className="font-semibold">{t`Client workstation technician`}</b>
 											<span className="grid justify-items-end whitespace-nowrap [--date-fixed:clamp(0,calc((var(--chk,1)-.72)*20),1)]">
 												<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0))*(1-var(--date-fixed)))]">
-													{"04/2019 – 2026"}
+													{"04/2019-2026"}
 												</span>
 												<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
-													{"04/2019 – 2026"}
+													{"04/2019-2026"}
 												</span>
 												<span className="col-start-1 row-start-1 opacity-[calc(.7*var(--date-fixed)*(1-var(--dw,0)))]">
-													{"2019 – 2026"}
+													{"2019-2026"}
 												</span>
 											</span>
 										</div>
@@ -376,10 +376,10 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 											<b className="font-semibold">{t`Product Designer`}</b>
 											<span className="grid justify-items-end whitespace-nowrap">
 												<span className="col-start-1 row-start-1 opacity-[calc(.7*(1-var(--dw,0)))]">
-													{t`2017 – 2021`}
+													{t`2017-2021`}
 												</span>
 												<span className="col-start-1 row-start-1 -mx-[.5cqw] rounded-[.4cqw] bg-[oklch(0.92_0.09_85)] px-[.5cqw] text-[oklch(0.4_0.09_70)] opacity-[var(--dw,0)] shadow-[0_0_0_.3cqw_oklch(0.75_0.13_80)]">
-													{t`06/2017 – 2021`}
+													{t`06/2017-2021`}
 												</span>
 											</span>
 										</div>
@@ -400,7 +400,7 @@ export function Sheet({ template = sheetTemplates[0] as SheetTemplate, person = 
 								<b className="font-semibold">
 									{davide ? t`Information forensics training` : t`BA, Communication Design`}
 								</b>
-								<span className="whitespace-nowrap opacity-70">{davide ? "2013 – 2014" : t`2013 – 2017`}</span>
+								<span className="whitespace-nowrap opacity-70">{davide ? "2013-2014" : t`2013-2017`}</span>
 							</div>
 							<div className="opacity-78">
 								{davide ? t`Windows, Linux and Apple systems, networks and data security` : t`University of Porto`}

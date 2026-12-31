@@ -202,7 +202,7 @@ export const documentsDto = {
 				.pick({ company: true, role: true, location: true, sourceUrl: true, jobDescription: true, postingSource: true })
 				.optional()
 				.describe("A new job to save with the copy: both are saved together, or neither is. Not with `applicationId`."),
-			name: z.string().trim().min(1).max(100).optional().describe("Defaults to “{source} — {company}”."),
+			name: z.string().trim().min(1).max(100).optional().describe("Defaults to “{source} - {company}”."),
 			newId: z
 				.uuid()
 				.optional()

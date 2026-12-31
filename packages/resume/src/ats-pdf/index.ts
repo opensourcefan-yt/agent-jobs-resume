@@ -19,7 +19,7 @@ import { scoreChecks } from "./score";
 export type AnalyzePdfOptions = {
 	/** Injected so a report is reproducible: the same bytes and the same clock give the same report. */
 	now?: Date;
-	/** When present, keyword coverage is computed and reported alongside — never inside — the score. */
+	/** When present, keyword coverage is computed and reported alongside - never inside - the score. */
 	jobDescription?: string;
 };
 
@@ -75,7 +75,7 @@ function hiddenTextPresent(raw: RawExtraction): boolean {
  *
  * What this measures is whether software can recover the facts on the page. It does not predict
  * whether an application will be rejected, and nothing in the report should be read as if it
- * could — no tool has that information.
+ * could - no tool has that information.
  */
 export function analyzePdfResume(raw: RawExtraction, options: AnalyzePdfOptions = {}): PdfAtsReport {
 	const now = options.now ?? new Date();

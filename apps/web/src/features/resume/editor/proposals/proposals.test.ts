@@ -72,7 +72,7 @@ describe("proposals", () => {
 		after.basics.headline = "Design lead";
 		const structural = proposal({
 			target: { sectionId: "resume", field: "data" },
-			before: "Headline: —",
+			before: "Headline: -",
 			after: "Headline: Design lead",
 			snapshot: { before: resumeStructureSnapshot(data), after: resumeStructureSnapshot(after) },
 		});

@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "„{value}“ се завршава пре него што почне."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "„{value}“ није облик који системи препознају, као што је мар. 2020 – данас."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "„{value}“ није облик који системи препознају, као што је мар. 2020 - данас."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Изабрани фонт не може да прика
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · сачувано {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Овај сервер не може да шаље е-пошту, па се адреса овде не може променити. Обратите се особи која га одржава."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (копија)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} интервју"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Писмо је већ послато"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Писмо је већ послато"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Дајте звездицу Agent4Jobs Resume-у на GitHub-у, # звездица} few {Дајте звездицу Agent4Jobs Resume-у на GitHub-у, # звездице} other {Дајте звездицу Agent4Jobs Resume-у на GitHub-у, # звездица}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} од {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} од {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} годишње ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 га скрива"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 кључ за приступ · {first}"
 msgid "10 to 11 reads best"
 msgstr "Најбоље се чита од 10 до 11"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 препоручено"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "Брифинг од 10 минута"
@@ -2048,10 +2046,6 @@ msgstr "Брифинг од 10 минута"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Верзија од 10 минута"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10–11 препоручено"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 сата пре"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 реченице најбоље читају"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - danas"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – danas"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – данас"
+msgid "2021 - Present"
+msgstr "2026 - данас"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Нумерички датум се различито чита у раз
 msgid "A page is rotated."
 msgstr "Страница је ротирана."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Пројекат из страсти аутора {author}."
@@ -2523,7 +2514,6 @@ msgstr "Приступ је одобрен за <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Приступ вашем налогу преко API-ја, укључујући читање, мењање и брисање ваших докумената и пријава."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Приступачност"
@@ -3057,6 +3047,7 @@ msgstr "У односу на ваше захтеве"
 msgid "AI"
 msgstr "АИ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Награде"
 msgid "Azerbaijani"
 msgstr "Азербејџански"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "БА, комуникациони дизајн"
@@ -7512,7 +7502,6 @@ msgstr "Дизајн је ресетован на подразумеване в�
 msgid "Design system trade-offs"
 msgstr "Компромиси дизајн система"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Системи дизајна"
@@ -8038,10 +8027,6 @@ msgstr "Сваки задатак пита пре него што подели �
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Ранији резултат откривања · последњи пут виђено {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Раније поруке и прилози у овом разговору биће послати на ово одредиште када поново пошаљете."
@@ -8390,7 +8375,6 @@ msgstr "Инжењерство"
 msgid "English"
 msgstr "Енглески"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "енглески (матерњи)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · На даљину, ЕУ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML и CSS"
@@ -9799,6 +9782,7 @@ msgstr "чуо узвратио"
 msgid "Hebrew"
 msgstr "Хебрејски"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Specijalista za help desk"
 msgid "Help Desk, first level"
 msgstr "Help desk, prvi nivo"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Индонежански"
 msgid "Inferred"
 msgstr "Изведено"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "IT sektor od 1998. godine"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT usluge"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Одмах престаје да се отвара. Већ остављени коментари се задржавају. Нову везу можете направити било када."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT podrška"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Уклања се из ове пријаве за посао. Затим
 msgid "Italian"
 msgstr "Италијански"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italijanski (maternji)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Кључеви делују у ваше име са приступом који изаберете. Нови кључеви у почетку имају приступ само за читање."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Тастери као што су <0>?</0> <1>N</1> <2>/</2> и <3>1</3>–<4>4</4> за режиме уређивача, ван поља за текст. Искључите ако користите гласовни унос."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Тастери као што су <0>?</0> <1>N</1> <2>/</2> и <3>1</3>-<4>4</4> за режиме уређивача, ван поља за текст. Искључите ако користите гласовни унос."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Везе које сте већ поделили раде још 30 да
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux i Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Većina novih timova u IT uslugama zaglavila se tokom podešavanja i nikada nije stigla do aktivacije."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Већина регрутоваца чита 180–320 речи. Осенчена трака показује опсег."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Већина регрутоваца чита 180-320 речи. Осенчена трака показује опсег."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Није сачувано"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Није сачувано — ова чињеница је раније заборављена."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Није сачувано - ова чињеница је раније заборављена."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Отвори послату верзију"
 msgid "Open Share"
 msgstr "Отвори Дељење"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Портрет"
 msgid "Portuguese (Brazil)"
 msgstr "Португалски (Бразил)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "португалски (матерњи)"
@@ -15636,7 +15618,6 @@ msgstr "Предлаже нацрт. Ваш текст остаје док не 
 msgid "Protect your resume with a password"
 msgstr "Заштитите свој резиме лозинком"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Израда прототипа"
@@ -19194,7 +19175,6 @@ msgstr "Извори"
 msgid "Spanish"
 msgstr "Шпански"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "шпански (Б2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Налог је промењен. Покушајте поново."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Адреса мора садржати само латинична слова a–z и бројеве, раздвојене појединачним цртицама."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Адреса мора садржати само латинична слова a-z и бројеве, раздвојене појединачним цртицама."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Текст Word документа."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Тема"
@@ -21965,7 +21944,6 @@ msgstr "Након тога се нуди поништавање."
 msgid "Undo resume change"
 msgstr "Поништите промену резимеа"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Користите {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Користите 3 до 64 латинична слова a–z, бројеве, тачке, цртице и доње црте."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Користите 3 до 64 латинична слова a-z, бројеве, тачке, цртице и доње црте."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Користи у саветовању: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Користите латинична слова a–z, бројеве и појединачне цртице."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Користите латинична слова a-z, бројеве и појединачне цртице."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Користите једну колону"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Користите само латинична слова a–z, бројеве, тачке, цртице и доње црте."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Користите само латинична слова a-z, бројеве, тачке, цртице и доње црте."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Користи се када {connectedProvider} не може да пр
 msgid "User assistance"
 msgstr "Помоћ корисницима"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Корисничко истраживање"
@@ -23266,6 +23243,7 @@ msgstr "Спреман/на на пресељење"
 msgid "Willing to relocate: not answered"
 msgstr "Спремност на пресељење: нема одговора"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Ради без АИ или новог истраживања"
 msgid "Works without your password, if you added one"
 msgstr "Ради без лозинке, ако сте је додали"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

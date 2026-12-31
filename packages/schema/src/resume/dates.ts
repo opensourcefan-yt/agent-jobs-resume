@@ -134,7 +134,7 @@ export function readLegacyDates(text: string, options: { locale: string; single:
 		return isExact(reading) ? dates : { ...dates, raw: value };
 	}
 
-	// "Sep 2023 – Expected May 2027", as an expected end date prints: read the date, and keep that it's still to come.
+	// "Sep 2023 - Expected May 2027", as an expected end date prints: read the date, and keep that it's still to come.
 	const { expected, unlabeled } = withoutExpectedLabel(value, options.locale);
 	const reading = readPeriod(unlabeled, options.locale, [getPresentLabel(options.locale)]);
 	if (!reading?.start) return { ...EMPTY_RESUME_DATES, raw: value };
@@ -156,7 +156,7 @@ export function inferDateFormat(texts: readonly string[], locale: string): DateF
 	const votes: Record<DateFormat, number> = { short: 0, long: 0, numeric: 0, iso: 0 };
 
 	for (const text of texts) {
-		// An expected end ("Sep 2023 – Expected May 2027") votes like any other end date.
+		// An expected end ("Sep 2023 - Expected May 2027") votes like any other end date.
 		const { unlabeled } = withoutExpectedLabel(text, locale);
 		const reading = readPeriod(unlabeled, locale) ?? { start: readSingleDate(unlabeled, locale) ?? undefined };
 		for (const endpoint of [reading.start, "end" in reading ? reading.end : undefined]) {
@@ -297,7 +297,7 @@ export function formatEditableYearMonth(value: YearMonth, options: DateFormatOpt
 }
 
 /**
- * Dates as they print: "Mar 2022 – Present", "2014 – 2018" or one date. Dates carrying `raw` (custom or imported text) print that text verbatim, regardless of the selected format.
+ * Dates as they print: "Mar 2022 - Present", "2014-2018" or one date. Dates carrying `raw` (custom or imported text) print that text verbatim, regardless of the selected format.
  */
 export function formatResumeDates(dates: ResumeDates, options: DateFormatOptions): string {
 	if (dates.raw !== undefined) return dates.raw;
@@ -310,7 +310,7 @@ export function formatResumeDates(dates: ResumeDates, options: DateFormatOptions
 			? `${options.expectedLabel ?? getExpectedLabel(options.locale)} ${endDate}`
 			: endDate;
 
-	return start && end ? `${start} – ${end}` : start || end;
+	return start && end ? `${start} - ${end}` : start || end;
 }
 
 /**

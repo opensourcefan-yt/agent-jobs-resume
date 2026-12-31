@@ -93,7 +93,7 @@ describe("Trash", () => {
 
 describe("copyForJob", () => {
 	const source = {
-		name: "Product Designer — Lumen",
+		name: "Product Designer - Lumen",
 		tags: ["design"],
 		data: { metadata: { page: { locale: "en-US" } } },
 	};

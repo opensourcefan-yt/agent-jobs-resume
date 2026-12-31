@@ -11,7 +11,7 @@ const representativeCustomSectionItemByType = {
 		company: "Analytical Engines",
 		position: "Programmer",
 		location: "London",
-		period: "1842–1843",
+		period: "1842-1843",
 		description: "<p>Wrote the first algorithm.</p>",
 	},
 } as const satisfies Partial<Record<CustomSectionType, Record<string, unknown>>>;

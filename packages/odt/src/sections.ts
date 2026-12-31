@@ -8,18 +8,18 @@ import { paragraph, text } from "./types";
 type Sections = ResumeData["sections"];
 type ItemOf<T extends SectionType> = Sections[T]["items"][number];
 
-/** `Primary — Secondary`, with an optional right-aligned meta suffix (period, date). */
+/** `Primary - Secondary`, with an optional right-aligned meta suffix (period, date). */
 function entryHeading(primary: string, secondary?: string, meta?: string, bold = true): OdtBlock {
 	const children: OdtInline[] = [text(primary, bold ? { bold: true } : {})];
-	if (secondary) children.push(text(` — ${secondary}`));
+	if (secondary) children.push(text(` - ${secondary}`));
 	if (meta) children.push({ type: "tab" }, text(meta, { italic: true }));
 	return paragraph(children, "EntryHeading");
 }
 
-/** `**Name** — detail: extras`, for the compact sections (skills, languages, profiles, …). */
+/** `**Name** - detail: extras`, for the compact sections (skills, languages, profiles, …). */
 function labelled(name: string, detail?: string, extras?: string): OdtBlock {
 	const children = [text(name, { bold: true })];
-	if (detail) children.push(text(` — ${detail}`));
+	if (detail) children.push(text(` - ${detail}`));
 	if (extras) children.push(text(`: ${extras}`));
 	return paragraph(children);
 }

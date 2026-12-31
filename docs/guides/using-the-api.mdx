@@ -63,7 +63,7 @@ Sharing controls belong to resume metadata, outside the resume's `data` object:
 | `hideContactDetails`  | Redacts dedicated contact fields from public representations. Defaults to `false`.                                                                                                    |
 | `isPrimary`           | Selects the account's resume for `/<username>` and its verified domain. Only a published resume can become primary.                                                                   |
 
-New or changed `slug` values must be 1–64 characters: Latin letters a–z and numbers separated by single dashes.
+New or changed `slug` values must be 1-64 characters: Latin letters a-z and numbers separated by single dashes.
 An invalid value returns `INVALID_SLUG` (HTTP 400). Reads and updates that retain an unchanged legacy slug remain
 supported. Renames preserve an old address for 30 days.
 
@@ -187,11 +187,11 @@ Exports accept `pdf`, `docx`, `odt`, `md` or `json` and return a downloadable fi
 
 ## Pagination and partial updates
 
-Collection endpoints support `limit` (1–100) and `offset` (zero-based). For existing array responses, omitting both preserves the complete array for compatibility. Supplying only `offset` selects a page size of 20. The `X-Total-Count` header reports the total before slicing; paginated responses also include `X-Limit` and `X-Offset`. The cover-letter list retains its existing `{ items, total }` response and default pagination.
+Collection endpoints support `limit` (1-100) and `offset` (zero-based). For existing array responses, omitting both preserves the complete array for compatibility. Supplying only `offset` selects a page size of 20. The `X-Total-Count` header reports the total before slicing; paginated responses also include `X-Limit` and `X-Offset`. The cover-letter list retains its existing `{ items, total }` response and default pagination.
 
 Applications also expose `GET /applications/summary` for list views. It accepts the same `status`, `tags`, `limit` and `offset` parameters as `GET /applications`, but returns only lightweight list fields and stage/interview activity; job descriptions, notes, requirements, AI metadata and uploaded document fields are omitted. Use `GET /applications/{id}` when you need one application's full details. The original `/applications` response remains unchanged for integrations that need the complete application object.
 
-Set `includeInitialDetails` (0–6) to attach full `initialDetail` objects for the first few applications in the web and mobile default list orders. A value of N includes the union of each client's first N rows, so at most 2N rows receive full details; closed applications are excluded unless explicitly selected with `status`. Omit the parameter to keep the response entirely lightweight.
+Set `includeInitialDetails` (0-6) to attach full `initialDetail` objects for the first few applications in the web and mobile default list orders. A value of N includes the union of each client's first N rows, so at most 2N rows receive full details; closed applications are excluded unless explicitly selected with `status`. Omit the parameter to keep the response entirely lightweight.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

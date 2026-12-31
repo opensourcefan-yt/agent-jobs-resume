@@ -126,7 +126,7 @@ marketing:
         fontWeight: 300,
         fontVariantNumeric: tabular-nums,
       }
-    body: { fontFamily: Instrument Serif, fontSize: "16–21px", lineHeight: "1.45–1.5", fontWeight: 400 }
+    body: { fontFamily: Instrument Serif, fontSize: "16-21px", lineHeight: "1.45-1.5", fontWeight: 400 }
     accent: { fontFamily: Instrument Serif, fontStyle: italic, color: accent-text }
     label: { fontFamily: Figtree, fontSize: 13px, fontWeight: 500 }
   colors:
@@ -214,7 +214,7 @@ Icons inside resumes use Phosphor names stored in resume data, drawn by the Phos
 
 ## Space, shape, and elevation
 
-- **Spacing:** the 4px scale in the front matter. 40px page margins (32px at 640–1023, 16px below 640), 32px above a section title, 48px between a page's main column and its aside.
+- **Spacing:** the 4px scale in the front matter. 40px page margins (32px at 640-1023, 16px below 640), 32px above a section title, 48px between a page's main column and its aside.
 - **Radius:** `rounded-xs` 6 badges, checkboxes and keys · `rounded-sm` 8 chips, small buttons, menu items and avatars · `rounded-md` 10 buttons, inputs, icon buttons and sidebar items · `rounded-lg` 12 large buttons, segmented controls, menus, toasts, callouts and board cards · `rounded-xl` 16 cards, the hero and the composer · `rounded-2xl` 20 dialogs, sheets and the command palette · `rounded-full` switches, radios and dots. **Paper stays square:** document pages and thumbnails use `rounded-paper` (2px).
 - **A card is allowed in three places:** the hero, dialogs and sheets, and board cards. Everything else is rows.
 - **Elevation:** `shadow-e1` for cards and the selected segment; `shadow-e2` for menus and popovers; `shadow-e3` for dialogs, sheets, and toasts; `shadow-page` for editor paper.
@@ -283,7 +283,7 @@ Generic primitives live in `packages/ui/src/components`, using Base UI and cmdk 
 - **Switches:** prefer `SwitchRow` so the label is part of the target. The off track is `control-border`, the on track `accent`. Checkboxes are 18px with a 6px radius and a 1.5px `control-border` edge; radios are 18px with an 8px accent dot.
 - **Codes:** `OTPField` boxes are 36px, 44px on phones; pass a translated `digitLabel` (“Digit 2 of 6”) so each box has a name.
 - **Shortcuts:** write shortcuts with Mac glyphs (“⌘K”, “⇧⌘Z”). `Kbd` always reads left to right; `formatShortcut` shows them as “Ctrl+K” and “Ctrl+Shift+Z” off Apple devices (`IconButton` tooltips already do), and `ariaShortcut` gives the matching `aria-keyshortcuts` value.
-- **Segments and tabs:** use `SegmentedControl` for 2–4 options in a radio group. Use `Tabs` to switch panels; set `TabsList variant="line"` for underline tabs.
+- **Segments and tabs:** use `SegmentedControl` for 2-4 options in a radio group. Use `Tabs` to switch panels; set `TabsList variant="line"` for underline tabs.
 - **Menus:** 12px radius and 36px items with 8px corners; past six items, groups get small labels. Size popups for their content and trigger; put destructive items last, after a separator.
 - **Layers:** menus and popovers provide lightweight choices; sheets hold tasks beside the document and use the bottom variant on mobile; dialogs hold decisions. Use `AlertDialog` for destructive confirmation and name what cancel keeps. Dialog and sheet close buttons need a translated `closeLabel` whenever they show. `right` and `left` sheets open from the inline end and start, so they swap sides in RTL.
 - **Creating things:** a short create form (up to about six fields, such as New document or Save a job) is a dialog. New document uses a bottom sheet on phones, matching the native creation form; its presentation stays fixed while open so a resize cannot discard work. A long form, or one that needs the page behind it, is a sheet (New schedule, Add offer on Offers). A form tied to one item already on screen opens in place beside it (Add fact, Add offer in a job's Offer stage).
@@ -296,12 +296,12 @@ Generic primitives live in `packages/ui/src/components`, using Base UI and cmdk 
 
 AI is optional and runs on a provider the person connects. Every AI surface follows “AI proposes, you decide”: say what will be sent and where, show progress, return proposals to review, and keep the person's words when something fails. Shared parts live in `apps/web/src/features/assistant/chat-chrome.tsx` and `apps/web/src/features/career/shared.tsx`.
 
-- **Mark:** `sparkle` is the AI glyph: 20px in `accent-text` beside the Assistant and Coach titles, and 16–18px before the label of a button that starts AI work (the button's spinner replaces it while the work runs). Don't use it for anything that makes no AI request.
+- **Mark:** `sparkle` is the AI glyph: 20px in `accent-text` beside the Assistant and Coach titles, and 16-18px before the label of a button that starts AI work (the button's spinner replaces it while the work runs). Don't use it for anything that makes no AI request.
 - **Disclosure:** no standing disclaimers. Context chips show what goes and the connection menu shows where. `PrivacyLine` (12px `ink-3` with a 15px `lock`) appears only when a send is blocked or waits: a conversation whose connection was switched off, or Knowledge still loading or failed. The `cost` variant is a `warn-soft` callout with a `key` icon for billing reminders, and the connection-changed notice stays. Nothing leaves before the person presses send or approves.
 - **Approvals:** a request the model makes on its own, such as a web search query or saving a story to Knowledge, waits in a `raised` card with a `line` border that shows the exact text and explicit verbs: “Search the web”, “Save story”, “Edit first”, “Skip” (`apps/web/src/features/assistant/tool-approvals.tsx`).
 - **Composer:** `ChatComposer` is a `raised` box with a `control-border` edge and the input focus treatment. Enter sends, Shift+Enter adds a line, and Escape stops a reply; the send button becomes a filled stop button while a reply streams. Context chips are 26px: included context is `sunken` with an icon and a remove button; context left out stays as a dashed `line-2` outline in `ink-3`, and selecting it includes it again. A 12px `ink-3` line under the box appears only when sending is blocked. The connection menu in the header reads “Name · model” on a 28px `sunken` chip.
 - **Starting points:** an empty conversation opens with a 22px Instrument Serif question, a 14px `ink-2` line and starter rows: 44px, `raised`, `line` border, a 20px `ink-2` icon, a 14px medium label and a 12px `ink-3` hint (“Suggests cuts, never deletes on its own”).
-- **Progress:** agent steps are `Trace` lines. A 10–30 second task shows `Working`: its label moves through the task's steps every 2.2 seconds (“Reading the posting”, “Matching your facts”) and then rests on “Still working”, and the button keeps the width of its longest phrase. Stop stays available while work runs.
+- **Progress:** agent steps are `Trace` lines. A 10-30 second task shows `Working`: its label moves through the task's steps every 2.2 seconds (“Reading the posting”, “Matching your facts”) and then rests on “Still working”, and the button keeps the width of its longest phrase. Stop stays available while work runs.
 - **Questions:** when the assistant needs something the document doesn't say, it asks on an `info-soft` card in `info-text` (`apps/web/src/features/assistant/question-card.tsx`): the question in 14px medium, choices as small secondary buttons and an “Or in your own words…” field. Answered, passed-over and failed questions say so in 13px.
 - **Proposed edits:** edits arrive as a numbered list to review (`apps/web/src/features/resume/editor/proposals/proposal-list.tsx`). The header sits on `bg` with the count, Reject all and Accept all; each edit is numbered on a 20px `accent` square; only the changed words are marked, removed words struck through in `ink-2` and added words on `accent-soft`; the reason follows in 12px `ink-2`. Tailoring adds “Posting asks for:”, the sources the model cites (“check they say this”), and a `warn-soft` box, “Nothing checked backs these. Confirm each before accepting:”, for figures and words the resume doesn't contain. An edit that adds a detail carries a `warn-soft` “New detail: check it's true” tag and is accepted on its own. Each edit offers Accept, Edit (rewrite the wording first) and Reject; A and R act on the focused edit, ↑ and ↓ move between edits. A decided edit folds to one line (“Applied” or “Rejected”, with Undo and Show); an edit whose passage has changed says it is out of date and offers “Suggest again”.
 - **Improve:** on the line holding the caret, Improve offers presets (Stronger verb, Add a result, Make it shorter) and a free request. The original sits on `sunken` and the suggestion on `accent-soft`, with Replace, Keep mine and Try another.
@@ -333,7 +333,7 @@ The shared `theme` cookie stores `light`, `dark`, or `system` (the default). Sys
 - UI primitives receive translated labels as props, such as `closeLabel`; they do not depend on Lingui.
 - Supported locales come from `packages/utils/src/locale.ts`. The root route updates `<html lang>` and `<html dir>` and passes direction to Base UI's `DirectionProvider`.
 - Prefer logical properties and utilities (`ps`, `pe`, `ms`, `me`, `start`, `end`, `inset-s`, `inset-e`).
-- Allow 30–50% text expansion; avoid fixed widths for translated labels.
+- Allow 30-50% text expansion; avoid fixed widths for translated labels.
 - What people type keeps its own direction: inputs, textareas and Typeset blocks use `unicode-bidi: plaintext`, so German stays left to right in the Arabic interface and Arabic right to left in an English one. Email, URL and phone inputs and `Kbd` always read left to right.
 
 ## Marketing site

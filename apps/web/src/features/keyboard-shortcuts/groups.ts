@@ -16,7 +16,7 @@ export type ShortcutGroups = { page: ShortcutLine[]; row: ShortcutLine[] };
 // "⌘K", as every other key hint in the app writes it.
 const display = (shortcut: HotkeyRegistrationView) => formatForDisplay(shortcut.hotkey).replaceAll(" ", "");
 
-/** Runs of three or more digit keys whose names start alike become one line: "Move to Saved … Offer", 1 – 5. */
+/** Runs of three or more digit keys whose names start alike become one line: "Move to Saved … Offer", 1-5. */
 function collapseRanges(lines: ShortcutLine[]): ShortcutLine[] {
 	const result: ShortcutLine[] = [];
 	for (let index = 0; index < lines.length;) {
@@ -35,7 +35,7 @@ function collapseRanges(lines: ShortcutLine[]): ShortcutLine[] {
 			result.push({
 				id: first.id,
 				name: `${prefix} ${rest(words[0])} … ${rest(words.at(-1))}`,
-				keys: [first.keys[0] ?? "", "–", last.keys[0] ?? ""],
+				keys: [first.keys[0] ?? "", "-", last.keys[0] ?? ""],
 			});
 		} else result.push(...run);
 		index = end + 1;

@@ -55,8 +55,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" ಪ್ರಾರಂಭವಾಗುವ ಮೊದಲು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ."
 
 #: src/features/builder/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” ಸಿಸ್ಟಂಗಳು ಗುರುತಿಸುವ ರೂಪದಲ್ಲಿಲ್ಲ, ಉದಾಹರಣೆಗೆ ಮಾರ್ 2020 – ಪ್ರಸ್ತುತ."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” ಸಿಸ್ಟಂಗಳು ಗುರುತಿಸುವ ರೂಪದಲ್ಲಿಲ್ಲ, ಉದಾಹರಣೆಗೆ ಮಾರ್ 2020 - ಪ್ರಸ್ತುತ."
 
 #: src/features/builder/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -74,7 +74,7 @@ msgstr "“{value}” ಸರಳ ಪಠ್ಯವಾಗಿ ಓದಲಾಗುತ�
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" ಇಂದಿನ ನಂತರ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ವರ್ಷವನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಪ್ರಸ್ತುತ ಎಂದು ಗುರುತಿಸಿ."
 
-#. placeholder {0}: lowerFirst(profile.data?.priorities ?? "—")
+#. placeholder {0}: lowerFirst(profile.data?.priorities ?? "-")
 #: src/features/career/offers.tsx
 msgid "\"Better for you\" follows your priorities: {0}."
 msgstr "\"ನಿಮಗೆ ಉತ್ತಮ\" ನಿಮ್ಮ ಆದ್ಯತೆಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ: {0}."
@@ -551,7 +551,7 @@ msgid "1 week"
 msgstr "1 ವಾರ"
 
 #: src/features/builder/design/TypographyScreen.tsx
-msgid "10–11 recommended"
+msgid "10-11 recommended"
 msgstr "10-11 ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/builder/share/share-screen.tsx
@@ -571,7 +571,7 @@ msgid "2 weeks"
 msgstr "2 ವಾರಗಳು"
 
 #: src/features/builder/description/DescriptionScreen.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 ವಾಕ್ಯಗಳು ಉತ್ತಮವಾಗಿ ಓದುತ್ತವೆ"
 
 #: src/features/career/coach.tsx
@@ -2883,12 +2883,12 @@ msgstr "ಪ್ರತಿ ಅವಶ್ಯಕತೆಯನ್ನು ರೆಸ್ಯ�
 msgid "Each role reads as one entry"
 msgstr "ಪ್ರತಿ ಹುದ್ದೆ ಒಂದೇ ನಮೂದಾಗಿ ಓದಲಾಗುತ್ತದೆ"
 
-#. placeholder {0}: connection ? new URL(connection.host).host : "—"
+#. placeholder {0}: connection ? new URL(connection.host).host : "-"
 #: src/features/career/schedules.tsx
 msgid "Each run sends your interview, application, resume and Knowledge to {0} with your key."
 msgstr "ಪ್ರತಿ ಬಾರಿ ನಿಮ್ಮ ಕೀ ಬಳಸಿ ಸಂದರ್ಶನ, ಅರ್ಜಿ, ರೆಸ್ಯೂಮೆ ಮತ್ತು ಜ್ಞಾನ ಸಂಗ್ರಹವನ್ನು {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
 
-#. placeholder {0}: connection ? new URL(connection.host).host : "—"
+#. placeholder {0}: connection ? new URL(connection.host).host : "-"
 #: src/features/career/schedules.tsx
 msgid "Each run sends your target roles, places and pay to {0} with your key."
 msgstr "ಪ್ರತಿ ಬಾರಿ ನಿಮ್ಮ ಕೀ ಬಳಸಿ ಗುರಿ ಹುದ್ದೆಗಳು, ಸ್ಥಳಗಳು ಮತ್ತು ವೇತನವನ್ನು {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
@@ -6349,7 +6349,7 @@ msgstr "ಸುತ್ತು"
 msgid "Routines"
 msgstr "ನಿಯಮಿತ ಕಾರ್ಯಗಳು"
 
-#. placeholder {0}: provider?.label ?? "—"
+#. placeholder {0}: provider?.label ?? "-"
 #: src/features/career/schedules.tsx
 msgid "Runs with {0}"
 msgstr "{0} ಜೊತೆ ನಡೆಯುತ್ತದೆ"
@@ -8141,8 +8141,8 @@ msgstr "ಬಣ್ಣ ಬಳಸಿ"
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳು a–z, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಏಕ ಡ್ಯಾಶ್‌ಗಳನ್ನು ಬಳಸಿ."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳು a-z, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಏಕ ಡ್ಯಾಶ್‌ಗಳನ್ನು ಬಳಸಿ."
 
 #: src/features/builder/check/issues.ts
 msgid "Use one column"

@@ -45,7 +45,7 @@ function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 				<span className={field}>role</span> {t`Help Desk, first level`} <span className={field}>org</span>{" "}
 				{t`IT services · Genoa`.replace("IT", "ICT")}
 				<br />
-				<span className={field}>dates</span> {t`2019 – Present`.replace("2019", "2026")}
+				<span className={field}>dates</span> {t`2019 - Present`.replace("2019", "2026")}
 				<span className="block truncate">· {designSystemBullet()}</span>
 				<span className={field}>role</span> {t`Help Desk, second and third level`} <span className={field}>org</span>{" "}
 				{t`IT services · Genoa`}
@@ -62,10 +62,10 @@ function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 					}
 				>
 					{phase === "fixed"
-						? `2019 – 2026 ✓ ${t`one format`}`
+						? `2019-2026 ✓ ${t`one format`}`
 						: phase === "warning"
-							? `04/2019 – 2026 ⚠ ${t`mixed format`}`
-							: "04/2019 – 2026"}
+							? `04/2019-2026 ⚠ ${t`mixed format`}`
+							: "04/2019-2026"}
 				</span>
 				<span className="block truncate">
 					· <ResearchBullet />
@@ -84,10 +84,10 @@ function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 					}
 				>
 					{phase === "fixed"
-						? `2019 – 2026 ✓ ${t`one format`}`
+						? `2019-2026 ✓ ${t`one format`}`
 						: phase === "warning"
-							? `04/2019 – 2026 ⚠ ${t`mixed format`}`
-							: "04/2019 – 2026"}
+							? `04/2019-2026 ⚠ ${t`mixed format`}`
+							: "04/2019-2026"}
 				</span>
 				<span className="block truncate">
 					· <AccessibilityBullet />
@@ -96,8 +96,7 @@ function ParsedText({ phase }: { phase: "initial" | "warning" | "fixed" }) {
 			<div>
 				{section(t`Education`, 1)}
 				<br />
-				{t`Information forensics training`} · {t`Windows, Linux and Apple systems, networks and data security`} · 2013 –
-				2014
+				{t`Information forensics training`} · {t`Windows, Linux and Apple systems, networks and data security`} · 2013 - 				2014
 			</div>
 			<div>
 				{section(t`Skills`, 7)}

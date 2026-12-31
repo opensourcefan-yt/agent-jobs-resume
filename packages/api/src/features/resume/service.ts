@@ -298,7 +298,7 @@ async function applyResumePatchTx(
 	});
 	// The version guard is the ms-precision JS check above, under the SELECT ... FOR UPDATE lock.
 	// Never compare expectedUpdatedAt in SQL: rows stamped by Postgres now() (defaultNow() on
-	// insert) carry microseconds, while JS Dates are ms-truncated — SQL equality then matches
+	// insert) carry microseconds, while JS Dates are ms-truncated - SQL equality then matches
 	// zero rows and every guarded patch on a fresh resume reports a version conflict forever.
 	const [resume] = await client
 		.update(schema.resume)

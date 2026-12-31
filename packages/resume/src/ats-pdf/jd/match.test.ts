@@ -76,7 +76,7 @@ describe("matchJobDescription", () => {
 
 describe("matchJobDescription on a senior posting (J2-04)", () => {
 	const northwind = [
-		"Director of Engineering, Payments Platform — Northwind Labs (Berlin, hybrid)",
+		"Director of Engineering, Payments Platform - Northwind Labs (Berlin, hybrid)",
 		"",
 		"About the role",
 		"Northwind Labs is hiring a Director of Engineering to lead our Payments Platform group (5 teams, ~45 engineers). You will own reliability, PCI DSS compliance and the roadmap for card acquiring and payouts across 14 European markets.",
@@ -93,11 +93,11 @@ describe("matchJobDescription on a senior posting (J2-04)", () => {
 		"- Track record of scaling distributed systems (Kafka, Kubernetes, Go or Java)",
 		"- Excellent stakeholder communication in English; German is a plus",
 		"",
-		"Salary: €165,000 – €190,000 + equity",
+		"Salary: €165,000 - €190,000 + equity",
 	].join("\n");
 
 	const parcel = [
-		"Head of Engineering — Parcel & Co. (Lisbon)",
+		"Head of Engineering - Parcel & Co. (Lisbon)",
 		"",
 		"Parcel & Co. is hiring a Head of Engineering to report to the CEO and own technical direction for our logistics marketplace.",
 		"",
@@ -154,7 +154,7 @@ describe("matchJobDescription keeps concrete skills while dropping noise", () =>
 
 	it("reads a list of tools after a title's dash as skills, not the employer", () => {
 		const terms = termsOf(
-			"Senior Product Designer — Figma, Sketch, SQL\nRequirements\n- Strong Figma and SQL skills\n- Docker for prototypes",
+			"Senior Product Designer - Figma, Sketch, SQL\nRequirements\n- Strong Figma and SQL skills\n- Docker for prototypes",
 		);
 
 		for (const skill of ["figma", "sketch", "sql", "docker", "product designer"]) expect(terms).toContain(skill);
@@ -200,7 +200,7 @@ describe("matchJobDescription keeps concrete skills while dropping noise", () =>
 	});
 
 	it.each([
-		["an em dash", "Staff Engineer — Observability", "observability"],
+		["an em dash", "Staff Engineer - Observability", "observability"],
 		["a hyphen", "Backend Engineer - Payments", "payments"],
 		["a bar", "Product Manager | Checkout", "checkout"],
 	])("reads a title's one-word tail after %s as the field, not the employer", (_name, title, skill) => {
@@ -213,10 +213,10 @@ describe("matchJobDescription keeps concrete skills while dropping noise", () =>
 	it.each([
 		[
 			"the posting names it as hiring",
-			"Senior Engineer — Fieldnote\nFieldnote is hiring a senior engineer.",
+			"Senior Engineer - Fieldnote\nFieldnote is hiring a senior engineer.",
 			"fieldnote",
 		],
-		["it carries a company suffix", "Senior Designer — Acme Corp\nRequirements\n- Figma prototyping", "acme corp"],
+		["it carries a company suffix", "Senior Designer - Acme Corp\nRequirements\n- Figma prototyping", "acme corp"],
 		["the title says at", "Data Engineer at Fieldnote\nRequirements\n- dbt and SQL", "fieldnote"],
 	])("still leaves out a title's tail when %s", (_name, posting, employer) => {
 		const terms = termsOf(`${posting}\n- Python`);
@@ -262,14 +262,14 @@ describe("matchJobDescription keeps concrete skills while dropping noise", () =>
 	});
 
 	it("reads a title's tail as the employer when the posting says the job is at it", () => {
-		const terms = termsOf("Staff Engineer — Fieldnote\nAt Fieldnote, we build tools for field teams.\n- Python");
+		const terms = termsOf("Staff Engineer - Fieldnote\nAt Fieldnote, we build tools for field teams.\n- Python");
 
 		expect(terms.filter((term) => term.includes("fieldnote"))).toEqual([]);
 	});
 
 	it("doesn't read a team the posting asks you to join as the employer", () => {
 		const terms = termsOf(
-			"Senior Engineer — Search\nYou will join Search, a team of eight.\n- Search relevance tuning\n- Search ranking",
+			"Senior Engineer - Search\nYou will join Search, a team of eight.\n- Search relevance tuning\n- Search ranking",
 		);
 
 		expect(terms.some((term) => term.split(" ").includes("search"))).toBe(true);

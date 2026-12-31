@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" தொடங்கும் முன் முடிவடைகிறது."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” என்பது மார்ச் 2020 – தற்சமயம் போன்ற அமைப்புகள் அங்கீகரிக்கும் வடிவம் அல்ல."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” என்பது மார்ச் 2020 - தற்சமயம் போன்ற அமைப்புகள் அங்கீகரிக்கும் வடிவம் அல்ல."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {நீங்கள் தேர்ந்தெடுத
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} சேமிக்கப்பட்டது"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · இந்த சர்வரால் மின்னஞ்சல் அனுப்ப முடியாது, எனவே முகவரியை இங்கே மாற்ற முடியாது. அதை இயக்குபவரிடம் கேளுங்கள்."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (நகல்)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1437,7 +1432,7 @@ msgstr "{entry} எப்போது என்று கூறவில்ல�
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "{entry} உள்ளீட்டிற்குத் தேதிகள் இல்லை; அதன் மேலே உள்ள உள்ளீட்டிலிருந்து வெட்டப்பட்ட ஒரு வாக்கியம் போல் தோன்றுகிறது — PDF இறக்குமதி ஒரு புல்லட்டைப் பிளக்கும்போது இது நேர்கிறது. தேதிகளைச் சேர்த்தால் அது தனியான ஒரு வேலையாகத் தோன்றும்."
+msgstr "{entry} உள்ளீட்டிற்குத் தேதிகள் இல்லை; அதன் மேலே உள்ள உள்ளீட்டிலிருந்து வெட்டப்பட்ட ஒரு வாக்கியம் போல் தோன்றுகிறது - PDF இறக்குமதி ஒரு புல்லட்டைப் பிளக்கும்போது இது நேர்கிறது. தேதிகளைச் சேர்த்தால் அது தனியான ஒரு வேலையாகத் தோன்றும்."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} நேர்காணல்"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — கடிதம் ஏற்கனவே அனுப்பப்பட்டது"
+msgid "{label} - Letter already sent"
+msgstr "{label} - கடிதம் ஏற்கனவே அனுப்பப்பட்டது"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHub-இல் Agent4Jobs Resume-க்கு நட்சத்திரம் கொடுங்கள், # நட்சத்திரம்} other {GitHub-இல் Agent4Jobs Resume-க்கு நட்சத்திரம் கொடுங்கள், # நட்சத்திரங்கள்}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} (மொத்தம் {total})"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} (மொத்தம் {total})"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ ஆண்டுக்கு {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 அதை மறைக்கும்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 பாஸ் கீ · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 முதல் 11 வரை சிறப்பாகப் படிக்கலாம்"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 பரிந்துரைக்கப்படுகிறது"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 நிமிடச் சுருக்கக் குறிப்பு"
@@ -2048,10 +2046,6 @@ msgstr "10 நிமிடச் சுருக்கக் குறிப்�
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 நிமிடப் பதிப்பு"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 பரிந்துரைக்கப்படுகிறது"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "2 மணி நேரத்திற்கு முன்"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 வாக்கியங்கள் சிறப்பாகப் படிக்கின்றன"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - தற்போது வரை"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – தற்போது வரை"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - தற்போது"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,7 +2309,7 @@ msgstr "எண் வடிவ தேதி வெவ்வேறு நாட�
 msgid "A page is rotated."
 msgstr "ஒரு பக்கம் சுழற்றப்பட்டுள்ளது."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author} உருவாக்கிய ஒரு ஆர்வத் திட்டம்."
@@ -2523,7 +2514,6 @@ msgstr "அணுகல் வழங்கப்படுகிறது <0>{des
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API மூலம் உங்கள் கணக்கை அணுகுதல், உங்கள் ஆவணங்களையும் விண்ணப்பங்களையும் படித்தல், மாற்றுதல், நீக்குதல் உட்பட."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "அணுகல்தன்மை"
@@ -3057,6 +3047,7 @@ msgstr "உங்கள் தேவைகளுடன் ஒப்பிட்�
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "விருதுகள்"
 msgid "Azerbaijani"
 msgstr "அசர்பைஜானி"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "பி.ஏ., கம்யூனிகேஷன் டிசைன்"
@@ -6560,7 +6550,7 @@ msgstr "உங்கள் மாற்றங்களைச் சேமிக�
 
 #: src/features/resume/builder/draft.ts
 msgid "Couldn't save your latest changes. They're kept on this device: retry, or leave and they'll be back when you open this resume again."
-msgstr "உங்கள் சமீபத்திய மாற்றங்களைச் சேமிக்க முடியவில்லை. அவை இந்தச் சாதனத்தில் பாதுகாக்கப்படுகின்றன: மீண்டும் முயற்சிக்கவும், அல்லது விட்டுவிடுங்கள் — இந்த ரெஸ்யூமை அடுத்த முறை திறக்கும்போது அவை திரும்பி வரும்."
+msgstr "உங்கள் சமீபத்திய மாற்றங்களைச் சேமிக்க முடியவில்லை. அவை இந்தச் சாதனத்தில் பாதுகாக்கப்படுகின்றன: மீண்டும் முயற்சிக்கவும், அல்லது விட்டுவிடுங்கள் - இந்த ரெஸ்யூமை அடுத்த முறை திறக்கும்போது அவை திரும்பி வரும்."
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -7512,7 +7502,6 @@ msgstr "வடிவமைப்பு இயல்புநிலைக்க�
 msgid "Design system trade-offs"
 msgstr "வடிவமைப்பு அமைப்பின் சமரசங்கள்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "வடிவமைப்பு அமைப்புகள்"
@@ -8038,10 +8027,6 @@ msgstr "ஒவ்வொரு பணியும் உங்கள் தரவ
 msgid "Earlier discovery result · last seen {0}"
 msgstr "முந்தைய கண்டறிதல் முடிவு · கடைசியாகப் பார்த்தது {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "நீங்கள் மீண்டும் அனுப்பும்போது, இந்த உரையாடலின் முந்தைய செய்திகளும் இணைப்புகளும் இந்த இலக்கிற்கு அனுப்பப்படும்."
@@ -8390,7 +8375,6 @@ msgstr "பொறியியல்"
 msgid "English"
 msgstr "ஆங்கிலம்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "ஆங்கிலம் (சொந்த)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · தொலைதூரம், EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML மற்றும் CSS"
@@ -9799,6 +9782,7 @@ msgstr "திரும்ப கேட்டது"
 msgid "Hebrew"
 msgstr "ஹீப்ரூ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "உதவி மைய நிபுணர்"
 msgid "Help Desk, first level"
 msgstr "உதவி மையம், முதல் நிலை"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "இந்தோனேஷியன்"
 msgid "Inferred"
 msgstr "ஊகிக்கப்பட்டது"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998 முதல் IT துறை"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT சேவைகள்"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "இது உடனடியாகத் திறக்காது. ஏற்கனவே விடப்பட்ட கருத்துகள் தக்கவைக்கப்படும். எப்போதும் ஒரு புதிய இணைப்பை உருவாக்கலாம்."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT ஆதரவு"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "இந்த வேலை விண்ணப்பத்திலிர�
 msgid "Italian"
 msgstr "இத்தாலியன்"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "இத்தாலியம் (தாய்மொழி)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "நீங்கள் தேர்ந்தெடுக்கும் அணுகல் அனுமதியுடன் விசைகள் உங்கள் சார்பாகச் செயல்படும். புதிய விசைகள் தொடக்கத்தில் படிக்க மட்டுமே அனுமதிக்கும்."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "உரைப் புலங்களுக்கு வெளியே, எடிட்டரின் முறைகளுக்கு <0>?</0> <1>N</1> <2>/</2> மற்றும் <3>1</3>–<4>4</4> போன்ற விசைகள். நீங்கள் பேச்சு உள்ளீட்டைப் பயன்படுத்தினால் முடக்கவும்."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "உரைப் புலங்களுக்கு வெளியே, எடிட்டரின் முறைகளுக்கு <0>?</0> <1>N</1> <2>/</2> மற்றும் <3>1</3>-<4>4</4> போன்ற விசைகள். நீங்கள் பேச்சு உள்ளீட்டைப் பயன்படுத்தினால் முடக்கவும்."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "நீங்கள் ஏற்கனவே பகிர்ந்த இ
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux மற்றும் Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT சேவைகளில் பெரும்பாலான புதிய குழுக்கள் அமைப்பின் போது சிக்கிக்கொண்டு, செயல்படுத்தலை ஒருபோதும் அடையவில்லை."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "பெரும்பாலான தேர்வாளர்கள் 180-320 வார்த்தைகளைப் படிக்கிறார்கள். ஷேடட் பேண்ட் வரம்பைக் காட்டுகிறது."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "சேமிக்கப்படவில்லை"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "சேமிக்கப்படவில்லை — இந்த உண்மை முன்பே மறக்கப்பட்டது."
+msgid "Not saved - this fact was forgotten before."
+msgstr "சேமிக்கப்படவில்லை - இந்த உண்மை முன்பே மறக்கப்பட்டது."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14193,7 +14175,7 @@ msgstr "முதல் பக்கங்கள் மட்டுமே சர
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Only the resume you selected and enabled shared Knowledge you opted into are sent through your server to this AI connection for editable target-role drafts. Application profiles, saved answers and private application facts are excluded."
-msgstr "திருத்தக்கூடிய இலக்குப் பதவி வரைவுகளுக்கு, நீங்கள் தேர்ந்தெடுத்த ரெஸ்யூம் மட்டும் — நீங்கள் விருப்பம் தெரிவித்த பகிர்ந்த அறிவுத் தளத்துடன் — உங்கள் சேவையகம் வழியாக இந்த AI இணைப்புக்கு அனுப்பப்படுகிறது. விண்ணப்ப சுயவிவரங்கள், சேமித்த பதில்கள் மற்றும் தனிப்பட்ட விண்ணப்ப உண்மைகள் சேர்க்கப்படாது."
+msgstr "திருத்தக்கூடிய இலக்குப் பதவி வரைவுகளுக்கு, நீங்கள் தேர்ந்தெடுத்த ரெஸ்யூம் மட்டும் - நீங்கள் விருப்பம் தெரிவித்த பகிர்ந்த அறிவுத் தளத்துடன் - உங்கள் சேவையகம் வழியாக இந்த AI இணைப்புக்கு அனுப்பப்படுகிறது. விண்ணப்ப சுயவிவரங்கள், சேமித்த பதில்கள் மற்றும் தனிப்பட்ட விண்ணப்ப உண்மைகள் சேர்க்கப்படாது."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Only the search query and search countries go to your server's web search service. Resumes, Knowledge, application profiles and saved answers are not sent. The search service may charge. Results wait in Today; no applications are submitted."
@@ -14347,6 +14329,7 @@ msgstr "அனுப்பப்பட்ட பதிப்பைத் தி�
 msgid "Open Share"
 msgstr "பகிர் பயன்முறையைத் திற"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14817,7 +14800,7 @@ msgstr "வேலை இணைப்பை ஒட்டவும். வேல�
 
 #: src/features/homepage/tailor.tsx
 msgid "Paste a job posting once. It feeds a tailored copy of your resume, a fit check against each requirement, a cover letter draft and a place to track the role."
-msgstr "ஒரு வேலை அறிவிப்பை ஒரு முறை ஒட்டவும். அது, உங்கள் ரெஸ்யூமின் வேலைக்கு ஏற்ப மாற்றியமைக்கப்பட்ட நகல், ஒவ்வொரு தேவைக்குமான பொருத்தச் சரிபார்ப்பு, ஒரு கவர் கடித வரைவு மற்றும் அந்தப் பதவியைக் கண்காணிக்க ஒரு இடம் — இவற்றைத் தரும்."
+msgstr "ஒரு வேலை அறிவிப்பை ஒரு முறை ஒட்டவும். அது, உங்கள் ரெஸ்யூமின் வேலைக்கு ஏற்ப மாற்றியமைக்கப்பட்ட நகல், ஒவ்வொரு தேவைக்குமான பொருத்தச் சரிபார்ப்பு, ஒரு கவர் கடித வரைவு மற்றும் அந்தப் பதவியைக் கண்காணிக்க ஒரு இடம் - இவற்றைத் தரும்."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Paste a job posting…"
@@ -14895,7 +14878,7 @@ msgstr "ஊதியக் காலம்"
 
 #: src/features/applications/next-step.ts
 msgid "Pay, deadline and conditions, so you can compare and decide"
-msgstr "சம்பளம், காலக்கெடு மற்றும் நிபந்தனைகள் — ஒப்பிட்டு முடிவெடுக்க"
+msgstr "சம்பளம், காலக்கெடு மற்றும் நிபந்தனைகள் - ஒப்பிட்டு முடிவெடுக்க"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download off"
@@ -15140,7 +15123,6 @@ msgstr "செங்குத்துப் படம்"
 msgid "Portuguese (Brazil)"
 msgstr "போர்ச்சுகீஸ் (பிரேஸில்)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "போர்த்துகீசியம் (பூர்வீகம்)"
@@ -15636,7 +15618,6 @@ msgstr "ஒரு வரைவை முன்மொழியும். நீ�
 msgid "Protect your resume with a password"
 msgstr "உங்கள் ரெஸ்யூமை கடவுச்சொல்லால் பாதுகாக்கவும்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "மாதிரி உருவாக்கம்"
@@ -19194,7 +19175,6 @@ msgstr "ஆதாரங்கள்"
 msgid "Spanish"
 msgstr "ஸ்பானிஷ்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "ஸ்பானிஷ் (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "கணக்கு மாறியுள்ளது. மீண்டும் முயற்சிக்கவும்."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "முகவரியில் லத்தீன் எழுத்துக்கள் a–z மற்றும் எண்கள் மட்டுமே இருக்க வேண்டும், ஒற்றைக் கோடுகளால் பிரிக்கப்பட வேண்டும்."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "முகவரியில் லத்தீன் எழுத்துக்கள் a-z மற்றும் எண்கள் மட்டுமே இருக்க வேண்டும், ஒற்றைக் கோடுகளால் பிரிக்கப்பட வேண்டும்."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word ஆவணத்தின் உரை."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "தீம்"
@@ -21965,7 +21944,6 @@ msgstr "பின்னர் செயல்தவிர்க்கும் �
 msgid "Undo resume change"
 msgstr "ரெஸ்யூம் மாற்றத்தை செயல்தவிர்க்கவும்"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url} ஐப் பயன்படுத்தவும்"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3 முதல் 64 வரையிலான லத்தீன் எழுத்துக்கள் a–z, எண்கள், புள்ளிகள், ஹைபன்கள் மற்றும் அடிக்கோடுகளைப் பயன்படுத்தவும்."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3 முதல் 64 வரையிலான லத்தீன் எழுத்துக்கள் a-z, எண்கள், புள்ளிகள், ஹைபன்கள் மற்றும் அடிக்கோடுகளைப் பயன்படுத்தவும்."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "ஆலோசனையில் பயன்படுத்து: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "லத்தீன் எழுத்துக்கள் a–z, எண்கள் மற்றும் ஒற்றை கோடுகளைப் பயன்படுத்தவும்."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "லத்தீன் எழுத்துக்கள் a-z, எண்கள் மற்றும் ஒற்றை கோடுகளைப் பயன்படுத்தவும்."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "ஒரு நெடுவரிசையைப் பயன்படுத்தவும்"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "லத்தீன் எழுத்துகள் a–z, எண்கள், புள்ளிகள், இணைப்புக்கோடுகள் மற்றும் அடிக்கோடுகளை மட்டும் பயன்படுத்தவும்."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "லத்தீன் எழுத்துகள் a-z, எண்கள், புள்ளிகள், இணைப்புக்கோடுகள் மற்றும் அடிக்கோடுகளை மட்டும் பயன்படுத்தவும்."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider} ஒரு பக்கத்தைப் படி�
 msgid "User assistance"
 msgstr "பயனர் உதவி"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "பயனர் ஆய்வு"
@@ -23266,6 +23243,7 @@ msgstr "இடம்பெயரத் தயார்"
 msgid "Willing to relocate: not answered"
 msgstr "இடம் மாற விருப்பம்: பதிலளிக்கப்படவில்லை"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI அல்லது புதிய ஆய்வு இல்லாம
 msgid "Works without your password, if you added one"
 msgstr "நீங்கள் கடவுச்சொல் சேர்த்திருந்தாலும், அது இல்லாமல் வேலை செய்யும்"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"
@@ -23872,7 +23851,7 @@ msgstr "உங்கள் மின்னஞ்சல் முகவரி வ
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Your email, phone, location and extra header fields, and references' phone numbers, are left out of the web page, its PDF and search results. Your website stays."
-msgstr "உங்கள் மின்னஞ்சல், தொலைபேசி, இடம் மற்றும் கூடுதல் தலைப்புப் புலங்கள், மேலும் பரிந்துரையாளர்களின் தொலைபேசி எண்கள் — இவை வலைப்பக்கத்திலும், அதன் PDF-இலும், தேடல் முடிவுகளிலும் இருந்து விடுபடும். உங்கள் இணையதளம் இப்படியே இருக்கும்."
+msgstr "உங்கள் மின்னஞ்சல், தொலைபேசி, இடம் மற்றும் கூடுதல் தலைப்புப் புலங்கள், மேலும் பரிந்துரையாளர்களின் தொலைபேசி எண்கள் - இவை வலைப்பக்கத்திலும், அதன் PDF-இலும், தேடல் முடிவுகளிலும் இருந்து விடுபடும். உங்கள் இணையதளம் இப்படியே இருக்கும்."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Your experience, laid out on a page."

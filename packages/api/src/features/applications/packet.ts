@@ -142,11 +142,11 @@ async function snapshot(tx: DbOrTx, userId: string, selection: PacketSelection) 
 							item.period,
 							htmlToText(item.description),
 							...item.roles.map((role) =>
-								[role.position, role.period, htmlToText(role.description)].filter(Boolean).join(" — "),
+								[role.position, role.period, htmlToText(role.description)].filter(Boolean).join(" - "),
 							),
 						]
 							.filter(Boolean)
-							.join(" — "),
+							.join(" - "),
 					)
 					.join("\n\n")
 					.slice(0, 30000),
@@ -222,7 +222,7 @@ export const applicationPackets = {
 				data: captured.resume.data,
 				aiOperationIds: captured.resume.aiOperationIds,
 				kind: "named",
-				name: `Autofill packet — ${captured.review.application.company}`,
+				name: `Autofill packet - ${captured.review.application.company}`,
 			});
 			const documents: ApplicationPacket["documents"] = [
 				{
@@ -240,7 +240,7 @@ export const applicationPackets = {
 					userId,
 					letter: captured.letter,
 					kind: "named",
-					name: `Autofill packet — ${captured.review.application.company}`,
+					name: `Autofill packet - ${captured.review.application.company}`,
 				});
 				documents.push({
 					kind: "letter",

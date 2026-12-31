@@ -7,7 +7,7 @@ export function rgbaStringToHex(rgba: string): string {
 	const color = parseColorString(rgba);
 	if (color) return `#${toHexComponent(color.r)}${toHexComponent(color.g)}${toHexComponent(color.b)}`;
 	// Fallback: the local parser is integer-only, so percentage-notation rgb() (e.g. "rgb(100%,0%,0%)")
-	// reaches here — @uiw converts it. Everything @uiw can't parse (named colors, hsl, transparent)
+	// reaches here - @uiw converts it. Everything @uiw can't parse (named colors, hsl, transparent)
 	// yields black, same as it always has. Custom style-rule colors are arbitrary strings, so keep this.
 	return hsvaToHex(rgbaStringToHsva(rgba));
 }
@@ -72,7 +72,7 @@ export function isDarkColor(colorString: string): boolean {
 	return luminance < 128;
 }
 
-// WCAG 2 relative luminance of an sRGB channel (0–255).
+// WCAG 2 relative luminance of an sRGB channel (0-255).
 const linear = (channel: number) => {
 	const value = channel / 255;
 	return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;

@@ -63,7 +63,7 @@ Controalele de partajare aparțin metadatelor CV-ului, în afara obiectului `dat
 | `hideContactDetails`  | Redactează câmpurile dedicate de contact din reprezentările publice. Implicit `false`.                                                                                                    |
 | `isPrimary`           | Selectează CV-ul contului pentru `/<username>` și domeniul său verificat. Numai un CV publicat poate deveni principal.                                                                   |
 
-Valorile `slug` noi sau schimbate trebuie să aibă 1–64 de caractere: litere latine a–z și cifre separate prin cratime unice.
+Valorile `slug` noi sau schimbate trebuie să aibă 1-64 de caractere: litere latine a-z și cifre separate prin cratime unice.
 O valoare invalidă returnează `INVALID_SLUG` (HTTP 400). Citirile și actualizările care păstrează un slug moștenit neschimbat rămân
 acceptate. Redenumirile păstrează o adresă veche timp de 30 de zile.
 
@@ -186,11 +186,11 @@ Exporturile acceptă `pdf`, `docx`, `odt`, `md` sau `json` și returnează un fi
 
 ## Paginare și actualizări parțiale
 
-Endpointurile de colecție acceptă `limit` (1–100) și `offset` (bazat pe zero). Pentru răspunsurile matrice existente, omiterea ambelor păstrează matricea completă pentru compatibilitate. Furnizarea numai a `offset` selectează o dimensiune a paginii de 20. Antetul `X-Total-Count` raportează totalul înainte de tăiere; răspunsurile paginate includ și `X-Limit` și `X-Offset`. Lista scrisorilor de intenție își păstrează răspunsul existent `{ items, total }` și paginarea implicită.
+Endpointurile de colecție acceptă `limit` (1-100) și `offset` (bazat pe zero). Pentru răspunsurile matrice existente, omiterea ambelor păstrează matricea completă pentru compatibilitate. Furnizarea numai a `offset` selectează o dimensiune a paginii de 20. Antetul `X-Total-Count` raportează totalul înainte de tăiere; răspunsurile paginate includ și `X-Limit` și `X-Offset`. Lista scrisorilor de intenție își păstrează răspunsul existent `{ items, total }` și paginarea implicită.
 
 Candidaturile expun și `GET /applications/summary` pentru vederile listă. Acceptă aceiași parametri `status`, `tags`, `limit` și `offset` ca `GET /applications`, dar returnează numai câmpuri ușoare de listă și activitate de etapă/interviu; descrierile locurilor de muncă, notele, cerințele, metadatele AI și câmpurile documentelor încărcate sunt omise. Folosiți `GET /applications/{id}` când aveți nevoie de detaliile complete ale unei candidaturi. Răspunsul inițial `/applications` rămâne neschimbat pentru integrările care au nevoie de obiectul complet al candidaturii.
 
-Setați `includeInitialDetails` (0–6) pentru a atașa obiecte `initialDetail` complete pentru primele câteva candidaturi în ordinea implicită a listelor web și mobilă. O valoare N include uniunea primelor N rânduri ale fiecărui client, astfel încât cel mult 2N rânduri primesc detalii complete; candidaturile închise sunt excluse cu excepția cazului în care sunt selectate explicit cu `status`. Omiteți parametrul pentru a păstra răspunsul complet ușor.
+Setați `includeInitialDetails` (0-6) pentru a atașa obiecte `initialDetail` complete pentru primele câteva candidaturi în ordinea implicită a listelor web și mobilă. O valoare N include uniunea primelor N rânduri ale fiecărui client, astfel încât cel mult 2N rânduri primesc detalii complete; candidaturile închise sunt excluse cu excepția cazului în care sunt selectate explicit cu `status`. Omiteți parametrul pentru a păstra răspunsul complet ușor.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

@@ -19,7 +19,7 @@ const DEFAULT_MAX_TERMS = 35;
 /**
  * Stuffing is rare, and the bar for calling it is deliberately high.
  *
- * A specialist's resume repeats its own field far more often than a posting does — a Unity
+ * A specialist's resume repeats its own field far more often than a posting does - a Unity
  * developer writes "Unity" in every role, and the posting writes it once. Ratio to the posting
  * alone therefore accuses honest resumes, so a term must also account for a real share of
  * everything the document says before it is named here.
@@ -117,7 +117,7 @@ const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&
  * Names a pasted posting gives the employer and the place, without an application to say so: the subject of "X is
  * hiring", a heading's "Role at Company (City)", or a "Company · City · Full-time" line near the top.
  *
- * A title's tail after a dash or bar is as often the team or field ("Staff Engineer — Observability") as the
+ * A title's tail after a dash or bar is as often the team or field ("Staff Engineer - Observability") as the
  * employer, so it counts only with a second sign: a company suffix, or the posting naming it as the employer
  * elsewhere ("X is hiring", "at X"). "Join X" isn't one: "join Search, a team of eight". Only a part that reads as a
  * name counts, so a guess never hides a skill.
@@ -391,7 +391,7 @@ const weigh = (entry: JdTerm) =>
 
 /**
  * Keeps the highest-weighted terms, dropping any phrase already fully represented by one that
- * outranks it — reporting "react", "react hooks" and "react hooks experience" as three separate
+ * outranks it - reporting "react", "react hooks" and "react hooks experience" as three separate
  * gaps would triple-count one missing skill.
  */
 function selectTerms(entries: readonly JdTerm[], maxTerms: number): JdTerm[] {
@@ -419,7 +419,7 @@ function selectTerms(entries: readonly JdTerm[], maxTerms: number): JdTerm[] {
 /**
  * Deterministic keyword coverage between a posting and a resume.
  *
- * This is reported as coverage — "24 of 31 terms" — and never folded into the parse score. The
+ * This is reported as coverage - "24 of 31 terms" - and never folded into the parse score. The
  * two measure different things: one is whether software can read the file, the other is whether
  * this particular posting's vocabulary appears in it.
  */

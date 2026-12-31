@@ -58,7 +58,7 @@ function uppercaseHeavy(text: string): boolean {
 }
 
 /**
- * A role line is the "Senior Engineer — Acme, Berlin" pattern parsers key employment on:
+ * A role line is the "Senior Engineer - Acme, Berlin" pattern parsers key employment on:
  * two or more proper nouns held together by a separator, on a line of its own.
  */
 function isRoleLike(line: TextLine): boolean {

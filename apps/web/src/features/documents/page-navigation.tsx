@@ -26,7 +26,7 @@ export function PageNavigation({ offset, total, busy, onChange }: PageNavigation
 			</Button>
 			<span className="t-mono text-ink-2" aria-live="polite">
 				<Trans>
-					{ph({ start: i18n.number(start) })}–{ph({ end: i18n.number(end) })} of {ph({ total: i18n.number(total) })}
+					{ph({ start: i18n.number(start) })}-{ph({ end: i18n.number(end) })} of {ph({ total: i18n.number(total) })}
 				</Trans>
 			</span>
 			<Button

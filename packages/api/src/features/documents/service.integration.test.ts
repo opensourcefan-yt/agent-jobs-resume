@@ -1221,13 +1221,13 @@ describe.skipIf(!databaseUrl)("Trash batch operations", () => {
 
 		await expect(findFreeResumeName("alice", "Morgan Chen", "Engineering lead")).resolves.toBe("Morgan Chen");
 		await add("first", "alice", "Morgan Chen");
-		await add("bobs", "bob", "Morgan Chen — Engineering lead");
+		await add("bobs", "bob", "Morgan Chen - Engineering lead");
 		await expect(findFreeResumeName("alice", "morgan chen", "Engineering lead")).resolves.toBe(
-			"morgan chen — Engineering lead",
+			"morgan chen - Engineering lead",
 		);
-		await add("second", "alice", "Morgan Chen — Engineering lead");
+		await add("second", "alice", "Morgan Chen - Engineering lead");
 		await expect(findFreeResumeName("alice", "Morgan Chen", "Engineering lead")).resolves.toBe(
-			"Morgan Chen — Engineering lead (2)",
+			"Morgan Chen - Engineering lead (2)",
 		);
 		await expect(findFreeResumeName("alice", "Morgan Chen")).resolves.toBe("Morgan Chen (2)");
 		// A resume in Trash doesn't hold its name.

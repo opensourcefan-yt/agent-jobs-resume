@@ -238,7 +238,7 @@ function parseSplit(parts: [string, string], tokens: Tokens): PeriodReading | nu
 }
 
 /**
- * Reads a period such as "Mar 2020 – Present" and reports how each endpoint was written. `presentWords` adds
+ * Reads a period such as "Mar 2020 - Present" and reports how each endpoint was written. `presentWords` adds
  * words for "Present" beyond the built-in list, such as the label a resume's own locale prints.
  */
 export function readPeriod(value: string, locale = "en-US", presentWords?: readonly string[]): PeriodReading | null {

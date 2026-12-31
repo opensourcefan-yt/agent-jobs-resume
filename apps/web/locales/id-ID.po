@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” berakhir sebelum dimulai."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” bukan format yang dikenali sistem, seperti Mar 2020 – Sekarang."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” bukan format yang dikenali sistem, seperti Mar 2020 - Sekarang."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Font yang Anda pilih tidak dapat menampilkan {list}. Ka
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · disimpan {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Server ini tidak dapat mengirim email, jadi alamat tidak dapat diubah di sini. Tanyakan kepada pengelola server."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (salinan)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "Wawancara {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Surat sudah dikirim"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Surat sudah dikirim"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Beri bintang Agent4Jobs Resume di GitHub, # bintang} other {Beri bintang Agent4Jobs Resume di GitHub, # bintang}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} dari {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} dari {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} per tahun ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 menyembunyikannya"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 kunci sandi · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 sampai 11 paling mudah dibaca"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 direkomendasikan"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "Briefing 10 menit"
@@ -2048,10 +2046,6 @@ msgstr "Briefing 10 menit"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Versi 10 menit"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10–11 direkomendasikan"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 jam sebelumnya"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
-msgstr "2–3 kalimat paling baik dibaca"
+msgid "2-3 sentences reads best"
+msgstr "2-3 kalimat paling baik dibaca"
+
+#: src/features/homepage/sheet.tsx
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2019 - Present"
+msgstr "2019 - Sekarang"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – Sekarang"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – Sekarang"
+msgid "2021 - Present"
+msgstr "2026 - Sekarang"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Tanggal berupa angka dibaca berbeda di setiap negara."
 msgid "A page is rotated."
 msgstr "Sebuah halaman diputar."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Sebuah proyek yang lahir dari kecintaan, oleh {author}."
@@ -2523,7 +2514,6 @@ msgstr "Akses diberikan kepada <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Mengakses akun Anda melalui API, termasuk membaca, mengubah, dan menghapus dokumen serta lamaran Anda."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Aksesibilitas"
@@ -3057,6 +3047,7 @@ msgstr "Dibandingkan dengan persyaratan Anda"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Penghargaan"
 msgid "Azerbaijani"
 msgstr "Azerbaijani"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Desain Komunikasi"
@@ -7512,7 +7502,6 @@ msgstr "Desain disetel ulang ke default"
 msgid "Design system trade-offs"
 msgstr "Kompromi design system"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Desain sistem"
@@ -8038,10 +8027,6 @@ msgstr "Setiap tugas meminta izin sebelum membagikan data Anda."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Hasil penemuan sebelumnya · terakhir terlihat {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Pesan dan lampiran sebelumnya dalam percakapan ini akan dikirim ke tujuan ini saat Anda mengirim lagi."
@@ -8390,7 +8375,6 @@ msgstr "Teknik"
 msgid "English"
 msgstr "Inggris"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Bahasa Inggris (asli)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Jarak jauh, UE"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML dan CSS"
@@ -9799,6 +9782,7 @@ msgstr "terdengar kembali"
 msgid "Hebrew"
 msgstr "Ibrani"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Spesialis Help Desk"
 msgid "Help Desk, first level"
 msgstr "Help Desk, tingkat pertama"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Indonesia"
 msgid "Inferred"
 msgstr "Disimpulkan"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "Sektor TI sejak 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Layanan TI"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Tautan langsung berhenti dibuka. Komentar yang sudah ditinggalkan tetap tersimpan. Anda dapat membuat tautan baru kapan saja."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Dukungan TI"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Wawancara dihapus dari lamaran ini. Setelah itu, unduh pembatalan untuk 
 msgid "Italian"
 msgstr "Italia"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Bahasa Italia (penutur asli)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Kunci bertindak atas nama Anda dengan akses yang Anda pilih. Kunci baru awalnya hanya memiliki akses baca."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Tombol seperti <0>?</0> <1>N</1> <2>/</2> dan <3>1</3>–<4>4</4> untuk mode editor, di luar kolom teks. Nonaktifkan jika Anda menggunakan input suara."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Tombol seperti <0>?</0> <1>N</1> <2>/</2> dan <3>1</3>-<4>4</4> untuk mode editor, di luar kolom teks. Nonaktifkan jika Anda menggunakan input suara."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Tautan yang sudah Anda bagikan tetap berfungsi selama 30 hari, lalu berh
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux dan Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Sebagian besar tim baru di layanan TI terhenti selama penyiapan dan tidak pernah mencapai aktivasi."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Kebanyakan perekrut membaca 180–320 kata. Pita yang diarsir menunjukkan jangkauannya."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Kebanyakan perekrut membaca 180-320 kata. Pita yang diarsir menunjukkan jangkauannya."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Tidak disimpan"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Tidak disimpan — fakta ini sudah pernah dilupakan."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Tidak disimpan - fakta ini sudah pernah dilupakan."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Buka versi terkirim"
 msgid "Open Share"
 msgstr "Buka Bagikan"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Potret"
 msgid "Portuguese (Brazil)"
 msgstr "Portugis (Brasil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Portugis (asli)"
@@ -15636,7 +15618,6 @@ msgstr "Mengusulkan draf. Teks Anda tetap ada sampai Anda menerimanya."
 msgid "Protect your resume with a password"
 msgstr "Lindungi resume Anda dengan kata sandi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipe"
@@ -19194,7 +19175,6 @@ msgstr "Sumber"
 msgid "Spanish"
 msgstr "Spanyol"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Spanyol (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Akunnya berubah. Coba lagi."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Alamat hanya boleh berisi huruf Latin a–z dan angka, dipisahkan oleh tanda hubung tunggal."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Alamat hanya boleh berisi huruf Latin a-z dan angka, dipisahkan oleh tanda hubung tunggal."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Teks dokumen Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -21965,7 +21944,6 @@ msgstr "Urungkan ditawarkan setelahnya."
 msgid "Undo resume change"
 msgstr "Membatalkan perubahan resume"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Gunakan {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Gunakan 3 hingga 64 huruf Latin a–z, angka, titik, tanda hubung, dan garis bawah."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Gunakan 3 hingga 64 huruf Latin a-z, angka, titik, tanda hubung, dan garis bawah."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Gunakan dalam coaching: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Gunakan huruf Latin a–z, angka, dan tanda hubung tunggal."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Gunakan huruf Latin a-z, angka, dan tanda hubung tunggal."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Gunakan satu kolom"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Gunakan hanya huruf Latin a–z, angka, titik, tanda hubung, dan garis bawah."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Gunakan hanya huruf Latin a-z, angka, titik, tanda hubung, dan garis bawah."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Digunakan saat {connectedProvider} tidak dapat membaca halaman · tanpa 
 msgid "User assistance"
 msgstr "Bantuan pengguna"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Riset pengguna"
@@ -23266,6 +23243,7 @@ msgstr "Bersedia direlokasi"
 msgid "Willing to relocate: not answered"
 msgstr "Bersedia pindah lokasi: belum dijawab"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Berfungsi tanpa AI atau riset baru"
 msgid "Works without your password, if you added one"
 msgstr "Berfungsi tanpa kata sandi Anda, jika Anda telah menambahkannya"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

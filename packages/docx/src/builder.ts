@@ -97,7 +97,7 @@ function blendWithWhite(hex: string, opacity: number): string {
 
 // --- Section rendering dispatch ---
 
-/** Resolves a section's (usually empty) stored title from its id — locale-aware, supplied by the caller. */
+/** Resolves a section's (usually empty) stored title from its id - locale-aware, supplied by the caller. */
 export type SectionTitleResolver = (sectionId: string) => string | undefined;
 
 export type DocxRenderOptions = { includeCoverLetterHeader?: boolean };

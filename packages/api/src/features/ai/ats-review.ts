@@ -140,7 +140,7 @@ function buildUserPrompt(input: AtsReviewServiceInput): string {
 	);
 }
 
-/** Qualitative review of the writing. Never returns a score — see {@link atsReviewOutputSchema}. */
+/** Qualitative review of the writing. Never returns a score - see {@link atsReviewOutputSchema}. */
 export async function reviewResumeText(input: AtsReviewServiceInput): Promise<AtsReviewOutput> {
 	const model = await getModel(input);
 

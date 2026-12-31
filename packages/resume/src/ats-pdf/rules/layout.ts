@@ -18,8 +18,8 @@ type LayoutSignals = {
 /**
  * The two layout blockers only fire when *both* signals are strong.
  *
- * Either signal alone has a real false-positive rate — a wide right margin looks like a gutter,
- * and a decorative sidebar can invert a handful of pairs — and a false blocker caps the score at
+ * Either signal alone has a real false-positive rate - a wide right margin looks like a gutter,
+ * and a decorative sidebar can invert a handful of pairs - and a false blocker caps the score at
  * 55, which destroys trust in the whole report. On its own, each signal is a warning instead.
  */
 function layoutSignals(context: PdfCheckContext): LayoutSignals {
@@ -217,7 +217,7 @@ export const layoutChecks: readonly PdfCheck[] = [
 	/**
 	 * Only the leading and top margins are measured. A run's reported width regularly overshoots
 	 * its ink by a few points, so a trailing margin derived from extracted geometry can read as
-	 * 2pt on a page that plainly has sixteen — and the last line of a page says nothing at all
+	 * 2pt on a page that plainly has sixteen - and the last line of a page says nothing at all
 	 * about the bottom margin. What can be measured honestly is measured; the rest is left to
 	 * TEXT_OUTSIDE_PAGE, which does not need a margin to be right.
 	 */

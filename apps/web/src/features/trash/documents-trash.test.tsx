@@ -112,7 +112,7 @@ it("bounds 19.5k documents in Trash to one page and replaces rows on Next", asyn
 	await waitFor(() => expect(screen.getByText("Document 100")).toBeVisible());
 	expect(screen.getAllByRole("listitem")).toHaveLength(100);
 	expect(screen.queryByText("Document 0")).toBeNull();
-	expect(screen.getByText("101–200 of 19,500")).toBeVisible();
+	expect(screen.getByText("101-200 of 19,500")).toBeVisible();
 });
 
 it("blocks retained-row callbacks while another page loads", async () => {

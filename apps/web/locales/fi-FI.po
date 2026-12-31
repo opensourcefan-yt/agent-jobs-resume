@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" päättyy ennen kuin se alkaa."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "”{value}” ei ole muoto, jonka järjestelmät tunnistavat, kuten Maalis 2020 – Nykyhetki."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "”{value}” ei ole muoto, jonka järjestelmät tunnistavat, kuten Maalis 2020 - Nykyhetki."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Valitsemasi fontti ei pysty näyttämään merkkiä {li
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · tallennettu {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Tämä palvelin ei voi lähettää sähköpostia, joten osoitetta ei voi vaihtaa täällä. Kysy palvelimen ylläpitäjältä."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (kopio)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} haastattelu"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — kirje jo lähetetty"
+msgid "{label} - Letter already sent"
+msgstr "{label} - kirje jo lähetetty"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Anna Agent4Jobs Resumelle tähti GitHubissa, # tähti} other {Anna Agent4Jobs Resumelle tähti GitHubissa, # tähteä}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} vuodessa ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 piilottaa sen"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2039,7 +2033,11 @@ msgstr "1 passkey · {first}"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
-msgstr "10–11 on luettavin"
+msgstr "10-11 on luettavin"
+
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 suositellaan"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
@@ -2048,10 +2046,6 @@ msgstr "10 minuutin muistio"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 minuutin versio"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 suositellaan"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 tuntia ennen"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
-msgstr "2–3 lausetta luetaan parhaiten"
+msgid "2-3 sentences reads best"
+msgstr "2-3 lausetta luetaan parhaiten"
+
+#: src/features/homepage/sheet.tsx
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2019 - Present"
+msgstr "2019 - nykyisin"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – nykyisin"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – nykyhetki"
+msgid "2021 - Present"
+msgstr "2026 - nykyhetki"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Numeerinen päivämäärä tulkitaan eri tavoin eri maissa."
 msgid "A page is rotated."
 msgstr "Sivu on käännetty."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Harrastusprojekti, jonka {author} on tehnyt."
@@ -2410,7 +2401,7 @@ msgstr "Ajoitettu suunnitelma, avauksesi, mukaan otettavat tarinat ja esitettäv
 
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
-msgstr "A–Ö"
+msgstr "A-Ö"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2523,7 +2514,6 @@ msgstr "Pääsy on myönnetty <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Pääsy tiliisi API:n kautta, mukaan lukien asiakirjojesi ja hakemustesi lukeminen, muuttaminen ja poistaminen."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Saavutettavuus"
@@ -3057,6 +3047,7 @@ msgstr "Vaatimuksiisi verrattuna"
 msgid "AI"
 msgstr "Tekoäly"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Palkinnot"
 msgid "Azerbaijani"
 msgstr "azeri"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, viestintäsuunnittelu"
@@ -5351,7 +5341,7 @@ msgstr "Sarakkeet voivat sekoittaa järjestyksen tekstin lukemista."
 
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Columns, 1 to 6"
-msgstr "Sarakkeet, 1–6"
+msgstr "Sarakkeet, 1-6"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
@@ -7512,7 +7502,6 @@ msgstr "Suunnittelu palautettu oletusasetuksiin"
 msgid "Design system trade-offs"
 msgstr "Suunnittelujärjestelmän kompromissit"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Suunnittelujärjestelmät"
@@ -8038,10 +8027,6 @@ msgstr "Jokainen tehtävä kysyy ennen kuin jakaa tietojasi."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Aiempi hakutulos · viimeksi nähty {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Tämän keskustelun aiemmat viestit ja liitteet lähetetään tähän kohteeseen, kun lähetät uudelleen."
@@ -8390,7 +8375,6 @@ msgstr "Insinöörityö"
 msgid "English"
 msgstr "englanti"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "englanti (syntyperäinen)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Etätyö, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML ja CSS"
@@ -9799,6 +9782,7 @@ msgstr "kuultu takaisin"
 msgid "Hebrew"
 msgstr "heprea"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Help desk -asiantuntija"
 msgid "Help Desk, first level"
 msgstr "Help desk, ensimmäinen taso"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "indonesia"
 msgid "Inferred"
 msgstr "Päätelty"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "IT-ala vuodesta 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT-palvelut"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Se lakkaa aukeamasta heti. Jätetyt kommentit säilyvät. Voit tehdä uuden linkin milloin tahansa."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT-tuki"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Se poistetaan tästä työhakemuksesta. Lataa sen jälkeen peruutus päi
 msgid "Italian"
 msgstr "italia"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italia (äidinkieli)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Avaimet toimivat puolestasi valitsemillasi käyttöoikeuksilla. Uusilla avaimilla on aluksi vain lukuoikeus."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Näppäimet kuten <0>?</0> <1>N</1> <2>/</2> ja <3>1</3>–<4>4</4> editorin tiloille tekstikenttien ulkopuolella. Poista käytöstä, jos käytät puhesyötettä."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Näppäimet kuten <0>?</0> <1>N</1> <2>/</2> ja <3>1</3>-<4>4</4> editorin tiloille tekstikenttien ulkopuolella. Poista käytöstä, jos käytät puhesyötettä."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Jo jakamasi linkit toimivat vielä 30 päivää ja lakkaavat sitten. Jaa
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux ja Omarchy"
@@ -11966,7 +11948,7 @@ msgstr "Tehty Agent4Jobs Resumella"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Made with Reactive Resume, free and open source"
-msgstr "Tehty Agent4Jobs Resumella – ilmainen ja avoimen lähdekoodin sovellus"
+msgstr "Tehty Agent4Jobs Resumella - ilmainen ja avoimen lähdekoodin sovellus"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12330,7 +12312,7 @@ msgstr "Vähimmäisperuspalkka"
 
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
-msgstr "Puuttuva näyttö tarkoittaa, ettei muistiinpanoistasi vielä näy sitä – ei sitä, että sinulta puuttuisi se."
+msgstr "Puuttuva näyttö tarkoittaa, ettei muistiinpanoistasi vielä näy sitä - ei sitä, että sinulta puuttuisi se."
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Useimmat uudet tiimit IT services -yrityksessä juuttuivat käyttöönottoon eivätkä koskaan päässeet aktivointiin."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Useimmat rekrytoijat lukevat 180–320 sanaa. Varjostettu nauha näyttää alueen."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Useimmat rekrytoijat lukevat 180-320 sanaa. Varjostettu nauha näyttää alueen."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Ei tallennettu"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Ei tallennettu — tämä fakta on unohdettu aiemmin."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Ei tallennettu - tämä fakta on unohdettu aiemmin."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Avaa lähetetty versio"
 msgid "Open Share"
 msgstr "Avaa Jaa-tila"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Pysty"
 msgid "Portuguese (Brazil)"
 msgstr "portugali (Brasilia)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugali (syntyperäinen)"
@@ -15636,7 +15618,6 @@ msgstr "Ehdottaa luonnosta. Tekstisi säilyy, kunnes hyväksyt."
 msgid "Protect your resume with a password"
 msgstr "Suojaa ansioluettelosi salasanalla"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototyyppien tekeminen"
@@ -17972,7 +17953,7 @@ msgstr "Hae asiakirjoja, hakemuksia ja komentoja"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Search engines such as Google may list your web page. It can take weeks to appear, or to disappear after you turn this off."
-msgstr "Hakukoneet, kuten Google, voivat näyttää verkkosivusi hakutuloksissa. Sen ilmestyminen – tai katoaminen, kun poistat tämän käytöstä – voi kestää viikkoja."
+msgstr "Hakukoneet, kuten Google, voivat näyttää verkkosivusi hakutuloksissa. Sen ilmestyminen - tai katoaminen, kun poistat tämän käytöstä - voi kestää viikkoja."
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Search failed"
@@ -19194,7 +19175,6 @@ msgstr "Lähteet"
 msgid "Spanish"
 msgstr "espanja"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "espanja (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Tili muuttui. Yritä uudelleen."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Osoite saa sisältää vain latinalaisia kirjaimia a–z ja numeroita, erotettuna yksittäisillä yhdysviivoilla."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Osoite saa sisältää vain latinalaisia kirjaimia a-z ja numeroita, erotettuna yksittäisillä yhdysviivoilla."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word-asiakirjan teksti."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Teema"
@@ -21965,7 +21944,6 @@ msgstr "Kumoaminen on mahdollista jälkeenpäin."
 msgid "Undo resume change"
 msgstr "Kumoa ansioluettelon muutos"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Käytä {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Käytä 3–64 latinalaista kirjainta a–z, numeroita, pisteitä, tavuviivoja ja alaviivoja."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Käytä 3-64 latinalaista kirjainta a-z, numeroita, pisteitä, tavuviivoja ja alaviivoja."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22243,7 +22221,7 @@ msgstr "Käytä enintään 64 merkkiä."
 
 #: src/features/resume/builder/password-dialog.tsx
 msgid "Use between 6 and 64 characters."
-msgstr "Käytä 6–64 merkkiä."
+msgstr "Käytä 6-64 merkkiä."
 
 #: src/components/input/color-picker.tsx
 msgid "Use color {color}"
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Käytä valmennuksessa: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Käytä latinalaisia kirjaimia a–z, numeroita ja yksittäisiä viivoja."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Käytä latinalaisia kirjaimia a-z, numeroita ja yksittäisiä viivoja."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Käytä yhtä saraketta"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Käytä vain latinalaisia kirjaimia a–z, numeroita, pisteitä, yhdysmerkkejä ja alaviivoja."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Käytä vain latinalaisia kirjaimia a-z, numeroita, pisteitä, yhdysmerkkejä ja alaviivoja."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Käytetään, kun {connectedProvider} ei pysty lukemaan sivua · tiliä 
 msgid "User assistance"
 msgstr "Käyttäjätuki"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Käyttäjätutkimus"
@@ -22605,7 +22582,7 @@ msgstr "katselua viimeisten 30 päivän aikana"
 #. placeholder {0}: i18n.number(summary.peak)
 #: src/features/resume/share/share-panel.tsx
 msgid "Views per day, {firstLabel} to today. The busiest day had {0}."
-msgstr "Katselut päivittäin, {firstLabel} – tänään. Vilkkaimpana päivänä katseluja oli {0}."
+msgstr "Katselut päivittäin, {firstLabel} - tänään. Vilkkaimpana päivänä katseluja oli {0}."
 
 #: src/features/homepage/share.tsx
 msgid "Visibility"
@@ -23266,6 +23243,7 @@ msgstr "Valmis muuttamaan asuinpaikkaa"
 msgid "Willing to relocate: not answered"
 msgstr "Halukkuus muuttaa: ei vastattu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Toimii ilman tekoälyä tai uutta tutkimusta"
 msgid "Works without your password, if you added one"
 msgstr "Toimii ilman salasanaasi, jos lisäsit sellaisen"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

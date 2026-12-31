@@ -100,7 +100,7 @@ export type BottomSheetProps = {
 	step?: string;
 	returnFocusTo?: RefObject<HostInstance | null>;
 	ref?: Ref<BottomSheetHandle>;
-	/** The close icon: 20 dp (B14, D2, D3) or 24 dp (B19, B21, C7, J7–J9, S7). */
+	/** The close icon: 20 dp (B14, D2, D3) or 24 dp (B19, B21, C7, J7-J9, S7). */
 	closeIconSize?: 20 | 24;
 	/**
 	 * Start open, held at this drag translation (dp, 0 = fully open), with no rise: a sheet restored on screen, and

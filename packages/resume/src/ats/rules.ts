@@ -301,7 +301,7 @@ const structureRules: AtsRule = (context) => {
 
 	// A section with no items is not reported: every template's renderer returns null before it
 	// emits a heading, so an empty section produces nothing on the page rather than a bare title.
-	// Only content that can never render — placed on no page at all — is worth a finding.
+	// Only content that can never render - placed on no page at all - is worth a finding.
 	for (const section of context.sections) {
 		if (isCoverLetter(section) || section.hidden) continue;
 

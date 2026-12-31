@@ -6,7 +6,7 @@ Review the resume below and return the JSON object described in your instruction
 {{EXTRACTED_TEXT}}
 <<<RESUME_TEXT_END>>>
 
-## Formatting findings already reported (context only — do not repeat these)
+## Formatting findings already reported (context only - do not repeat these)
 
 {{FINDINGS}}
 {{JOB_DESCRIPTION_SECTION}}

@@ -270,8 +270,7 @@ Redis est facultatif sur un seul serveur. Sans lui, tout fonctionne, avec ces li
 Définissez `REDIS_URL` quand vous exécutez plus d'un processus serveur, ou quand vous voulez que les réponses survivent à un rechargement. Quand Redis est
 configuré, le [point de terminaison de santé](/fr/self-hosting/docker#check-the-health-endpoint) le vérifie aussi.
 
-Pour l'authentification par mot de passe seul (`redis-server --requirepass`), laissez le nom d'utilisateur vide —
-`redis://:<password>@<host>` — ou utilisez l'utilisateur ACL intégré, `redis://default:<password>@<host>`. Un nom d'utilisateur nommé
+Pour l'authentification par mot de passe seul (`redis-server --requirepass`), laissez le nom d'utilisateur vide - `redis://:<password>@<host>` - ou utilisez l'utilisateur ACL intégré, `redis://default:<password>@<host>`. Un nom d'utilisateur nommé
 ne fonctionne que quand le serveur a un utilisateur ACL correspondant ; sinon Redis répond `WRONGPASS invalid username-password
 pair`. Les utilisateurs ACL sans mot de passe (`nopass`) gardent un mot de passe explicitement vide : `redis://<user>:@<host>`.
 

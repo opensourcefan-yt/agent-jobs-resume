@@ -1,8 +1,7 @@
 /**
  * Words that carry no signal in a keyword-coverage comparison.
  *
- * Two groups: ordinary English function words, and the boilerplate every posting shares —
- * "equal opportunity employer", "competitive salary", "fast-paced environment". A resume gains
+ * Two groups: ordinary English function words, and the boilerplate every posting shares -  * "equal opportunity employer", "competitive salary", "fast-paced environment". A resume gains
  * nothing by matching the parts of a posting that are identical across every posting.
  */
 const FUNCTION_WORDS =

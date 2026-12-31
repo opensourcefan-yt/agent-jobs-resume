@@ -288,10 +288,10 @@ describe("contact checks", () => {
 describe("date checks", () => {
 	it.each([false, true])("recognizes Onyx year ranges beside role words (separate runs: %s)", (separateRuns) => {
 		const datedLines = [
-			["Clinical Research Coordinator", "2022 – Present"],
-			["Clinical Research Coordinator", "2019 – 2022"],
-			["Clinical Research", "2013 – 2017"],
-			["Community Skills Network", "2023 – Present"],
+			["Clinical Research Coordinator", "2022 - Present"],
+			["Clinical Research Coordinator", "2019-2022"],
+			["Clinical Research", "2013-2017"],
+			["Community Skills Network", "2023 - Present"],
 		] as const;
 		const raw = makeRawExtraction({
 			lines: datedLines.flatMap(([text, period], index) =>
@@ -377,7 +377,7 @@ describe("date checks", () => {
 		const result = report(
 			withLines(
 				[
-					"Ingenieur Januar 2020 – April 2022",
+					"Ingenieur Januar 2020 - April 2022",
 					"Verantwortlich für die Entwicklung und den Betrieb interner Systeme in Berlin.",
 				],
 				{ metadata: { language: "de" } },

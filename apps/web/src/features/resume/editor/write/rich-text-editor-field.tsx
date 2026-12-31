@@ -187,7 +187,7 @@ export type RichTextEditorProps = {
 			removedAiOperationIds?: string[] | undefined;
 		},
 	) => void;
-	/** Guidance under the text while editing, e.g. "2–3 sentences reads best". */
+	/** Guidance under the text while editing, e.g. "2-3 sentences reads best". */
 	hint?: ReactNode;
 	placeholder?: string;
 	disabled?: boolean;

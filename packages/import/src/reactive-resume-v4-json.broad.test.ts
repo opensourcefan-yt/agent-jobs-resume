@@ -205,7 +205,7 @@ const baseV4 = () => ({
 	},
 });
 
-describe("parseReactiveResumeV4JSON — broad section mapping", () => {
+describe("parseReactiveResumeV4JSON - broad section mapping", () => {
 	const v4 = baseV4();
 	const result = parseReactiveResumeV4JSON(JSON.stringify(v4));
 

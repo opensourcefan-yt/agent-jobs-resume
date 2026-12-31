@@ -199,7 +199,7 @@ describe("date rules", () => {
 		const data = makeResume((resume) => {
 			resume.metadata.page.locale = "ja-JP";
 			resume.sections.experience.items = [
-				experienceItem({ period: "2022年3月 – 現在", dates: { start: "2022-03", end: null, present: true } }),
+				experienceItem({ period: "2022年3月 - 現在", dates: { start: "2022-03", end: null, present: true } }),
 			];
 		});
 		expect(codesOf(data)).not.toContain("UNPARSEABLE_PERIOD");

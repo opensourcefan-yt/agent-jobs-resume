@@ -2,7 +2,7 @@
  * Word segmentation that keeps technical surface forms intact.
  *
  * `Intl.Segmenter` is the right tool for finding word boundaries across scripts, but it splits
- * "C++" into three pieces and "Node.js" into three more — and those are exactly the terms a
+ * "C++" into three pieces and "Node.js" into three more - and those are exactly the terms a
  * candidate is searched on. So segmentation runs first, then a merge pass glues the connector
  * characters that carry meaning back onto their words.
  */
@@ -82,7 +82,7 @@ export function tokenize(text: string): string[] {
 
 /**
  * Splits text into the runs that n-grams may span. A phrase never crosses a sentence, a bullet,
- * or a line — "React. Node" is not the phrase "react node".
+ * or a line - "React. Node" is not the phrase "react node".
  */
 export function splitIntoRuns(text: string): string[] {
 	return text

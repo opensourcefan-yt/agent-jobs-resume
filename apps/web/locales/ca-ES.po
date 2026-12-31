@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" acaba abans de començar."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "«{value}» no té un format que els sistemes reconeguin, com ara març 2020 – Actualitat."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "«{value}» no té un format que els sistemes reconeguin, com ara març 2020 - Actualitat."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {La font seleccionada no pot mostrar {list}. Es mostra c
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · desat {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Aquest servidor no pot enviar correus, així que l'adreça no es pot canviar aquí. Demana-ho a qui l'administra."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (còpia)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "Entrevista {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Carta ja enviada"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Carta ja enviada"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Doneu una estrella a Agent4Jobs Resume a GitHub, # estrella} other {Doneu una estrella a Agent4Jobs Resume a GitHub, # estrelles}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} de {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} de {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} a l’any ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 ho amaga"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 clau d'accés · {first}"
 msgid "10 to 11 reads best"
 msgstr "De 10 a 11 es llegeix millor"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 recomanats"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "Dossier de 10 minuts"
@@ -2048,10 +2046,6 @@ msgstr "Dossier de 10 minuts"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Versió de 10 minuts"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 recomanats"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 hores abans"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 frases es llegeixen millor"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - Actualitat"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – Actualitat"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – present"
+msgid "2021 - Present"
+msgstr "2026 - present"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Una data numèrica es llegeix de manera diferent segons el país."
 msgid "A page is rotated."
 msgstr "Una pàgina està girada."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Un projecte fet amb passió per {author}."
@@ -2523,7 +2514,6 @@ msgstr "Es permet l'accés a <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Accedir al teu compte a través de l'API, inclosa la lectura, modificació i supressió dels teus documents i candidatures."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Accessibilitat"
@@ -3057,6 +3047,7 @@ msgstr "Segons els vostres requisits"
 msgid "AI"
 msgstr "IA"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Premis"
 msgid "Azerbaijani"
 msgstr "Àzeri"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Llicenciatura, Disseny de Comunicació"
@@ -7512,7 +7502,6 @@ msgstr "El disseny es restableix als valors predeterminats"
 msgid "Design system trade-offs"
 msgstr "Compromisos del sistema de disseny"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Sistemes de disseny"
@@ -8038,10 +8027,6 @@ msgstr "Cada tasca demana permís abans de compartir les teves dades."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Resultat de cerca anterior · vist per última vegada {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Els missatges i fitxers adjunts anteriors d'aquesta conversa s'enviaran a aquesta destinació quan tornis a enviar."
@@ -8390,7 +8375,6 @@ msgstr "Enginyeria"
 msgid "English"
 msgstr "Anglès"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Anglès (nadiu)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Remot, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML i CSS"
@@ -9799,6 +9782,7 @@ msgstr "escoltat"
 msgid "Hebrew"
 msgstr "Hebreu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Especialista en servei d'assistència"
 msgid "Help Desk, first level"
 msgstr "Servei d'assistència, primer nivell"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Indonesi"
 msgid "Inferred"
 msgstr "Inferit"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "Sector informàtic des de 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Serveis informàtics"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Deixa d'obrir-se de seguida. Els comentaris ja deixats es conserven. Pots crear un enllaç nou en qualsevol moment."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Suport informàtic"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "S'elimina d'aquesta candidatura. Després, descarrega la cancel·lació 
 msgid "Italian"
 msgstr "Italià"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italià (natiu)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Les claus actuen en nom teu amb l'accés que triïs. Les claus noves comencen amb accés de només lectura."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Tecles com <0>?</0> <1>N</1> <2>/</2> i <3>1</3>–<4>4</4> per als modes de l'editor, fora dels camps de text. Desactiva-ho si fas servir l'entrada de veu."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Tecles com <0>?</0> <1>N</1> <2>/</2> i <3>1</3>-<4>4</4> per als modes de l'editor, fora dels camps de text. Desactiva-ho si fas servir l'entrada de veu."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Els enllaços que ja has compartit continuen funcionant durant 30 dies i
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux i Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "La majoria dels equips nous d'IT services s'encallaven durant la configuració i mai no arribaven a l'activació."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "La majoria dels reclutadors llegeixen entre 180 i 320 paraules. La banda ombrejada mostra el rang."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "No desat"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "No s'ha desat — aquest fet ja s'havia oblidat."
+msgid "Not saved - this fact was forgotten before."
+msgstr "No s'ha desat - aquest fet ja s'havia oblidat."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Obre la versió enviada"
 msgid "Open Share"
 msgstr "Obre Comparteix"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Vertical"
 msgid "Portuguese (Brazil)"
 msgstr "Portuguès (Brasil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portuguès (nadiu)"
@@ -15636,7 +15618,6 @@ msgstr "Proposa un esborrany. El teu text es manté fins que acceptis."
 msgid "Protect your resume with a password"
 msgstr "Protegeix el teu currículum amb una contrasenya"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipatge"
@@ -19194,7 +19175,6 @@ msgstr "Fonts"
 msgid "Spanish"
 msgstr "Espanyol"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Espanyol (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "El compte ha canviat. Torna-ho a provar."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "L'adreça només ha de contenir lletres llatines a–z i números, separats per guions senzills."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "L'adreça només ha de contenir lletres llatines a-z i números, separats per guions senzills."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "El text del document Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -21965,7 +21944,6 @@ msgstr "Després es pot desfer."
 msgid "Undo resume change"
 msgstr "Desfés el canvi de currículum"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Utilitzeu {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Utilitzeu de 3 a 64 lletres llatines a–z, números, punts, guions i guions baixos."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Utilitzeu de 3 a 64 lletres llatines a-z, números, punts, guions i guions baixos."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Utilitza a l'orientació: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Utilitzeu lletres llatines a–z, números i guions senzills."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Utilitzeu lletres llatines a-z, números i guions senzills."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Utilitzeu una columna"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Feu servir només lletres llatines a–z, números, punts, guions i guions baixos."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Feu servir només lletres llatines a-z, números, punts, guions i guions baixos."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Es fa servir quan {connectedProvider} no pot llegir una pàgina · no ca
 msgid "User assistance"
 msgstr "Assistència a l'usuari"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Recerca amb usuaris"
@@ -23266,6 +23243,7 @@ msgstr "Disposat a traslladar-te"
 msgid "Willing to relocate: not answered"
 msgstr "Disposat a traslladar-se: sense resposta"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Funciona sense IA ni recerca nova"
 msgid "Works without your password, if you added one"
 msgstr "Funciona sense la contrasenya, si n'has afegit una"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

@@ -124,7 +124,7 @@ function ShortcutList({ lines, columns = false }: { lines: ShortcutLine[]; colum
 				<div key={line.id} className="flex min-h-[30px] break-inside-avoid items-center justify-between gap-4">
 					<dt className="min-w-0 truncate">{line.name}</dt>
 					<dd className="flex items-center gap-1">
-						{line.keys.map((key, index) => (key === "–" ? <span key={index}>–</span> : <Kbd key={index}>{key}</Kbd>))}
+						{line.keys.map((key, index) => (key === "-" ? <span key={index}>-</span> : <Kbd key={index}>{key}</Kbd>))}
 					</dd>
 				</div>
 			))}

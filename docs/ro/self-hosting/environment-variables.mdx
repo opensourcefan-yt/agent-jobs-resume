@@ -271,8 +271,7 @@ Redis este opțional pe un singur server. Fără el, totul funcționează, cu ac
 Setează `REDIS_URL` când rulezi mai mult de un proces al serverului sau când dorești ca răspunsurile să supraviețuiască unei reîncărcări. Când Redis este
 configurat, [endpointul de sănătate](/ro/self-hosting/docker#verifică-endpointul-de-sănătate) îl verifică și pe el.
 
-Pentru autentificarea doar cu parolă (`redis-server --requirepass`), lasă numele de utilizator gol —
-`redis://:<password>@<host>` — sau folosește utilizatorul ACL încorporat, `redis://default:<password>@<host>`. Un nume de utilizator denumit
+Pentru autentificarea doar cu parolă (`redis-server --requirepass`), lasă numele de utilizator gol - `redis://:<password>@<host>` - sau folosește utilizatorul ACL încorporat, `redis://default:<password>@<host>`. Un nume de utilizator denumit
 funcționează doar când serverul are un utilizator ACL potrivit; altfel Redis răspunde `WRONGPASS invalid username-password
 pair`. Utilizatorii ACL fără parolă (`nopass`) păstrează o parolă explicit goală: `redis://<user>:@<host>`.
 

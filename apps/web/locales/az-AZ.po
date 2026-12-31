@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” başlamazdan əvvəl bitir."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” 2020-ci ilin Mart – İndiki kimi forma sistemləri tərəfindən tanınmır."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” 2020-ci ilin Mart - İndiki kimi forma sistemləri tərəfindən tanınmır."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Seçdiyiniz şrift {list} simvolunu göstərə bilmir. 
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · saxlanılıb: {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Bu server e-poçt göndərə bilmir, ona görə ünvanı burada dəyişmək olmur. Serveri idarə edən şəxsdən soruşun."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (nüsxə)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1437,7 +1432,7 @@ msgstr "{entry} nə vaxt demir. Tarixlər onu taymlaynınıza yerləşdirir."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "{entry} tarixləri yoxdur və yuxarıdakı maddədən kəsilmiş bir cümlə kimi oxunur — bu, PDF idxalı bir siyahı girişini böləndə baş verir. Tarixlər əlavə etmək onu ayrı bir iş kimi göstərər."
+msgstr "{entry} tarixləri yoxdur və yuxarıdakı maddədən kəsilmiş bir cümlə kimi oxunur - bu, PDF idxalı bir siyahı girişini böləndə baş verir. Tarixlər əlavə etmək onu ayrı bir iş kimi göstərər."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} müsahibəsi"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Məktub artıq göndərilib"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Məktub artıq göndərilib"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHub‑da Agent4Jobs Resume-a ulduz verin, # ulduz} other {GitHub‑da Agent4Jobs Resume-a ulduz verin, # ulduz}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} / {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} / {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -1964,7 +1959,7 @@ msgstr "Göstərilən bölmələr: {visible}, gizli: {hidden}"
 
 #: src/features/career/offers.tsx
 msgid "{where}, not one of your places"
-msgstr "{where} — sizin yerlərinizdən biri deyil"
+msgstr "{where} - sizin yerlərinizdən biri deyil"
 
 #: src/features/career/hooks.ts
 msgid "{who} didn't respond. Nothing was changed; try again."
@@ -2024,10 +2019,9 @@ msgstr "≈ ildə {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 onu gizlədir"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2039,7 +2033,11 @@ msgstr "1 keçid açarı · {first}"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
-msgstr "10–11 ən yaxşı oxunur"
+msgstr "10-11 ən yaxşı oxunur"
+
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 tövsiyə olunur"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
@@ -2048,10 +2046,6 @@ msgstr "10 dəqiqəlik brifinq"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 dəqiqəlik versiya"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 tövsiyə olunur"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "2 saat əvvəl"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 cümlə ən yaxşı oxuyur"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - İndiyədək"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – İndiyədək"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - Hal-hazırda"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2308,7 +2299,7 @@ msgstr "Yeni fakt yalnız siz razılaşdıqdan sonra Biliklərdə saxlanılır"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
-msgstr "Bütün məktubun yeni versiyası — qəbul ediləcək redaktələr şəklində"
+msgstr "Bütün məktubun yeni versiyası - qəbul ediləcək redaktələr şəklində"
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -2318,7 +2309,7 @@ msgstr "Rəqəmli tarix müxtəlif ölkələrdə fərqli oxunur."
 msgid "A page is rotated."
 msgstr "Səhifə döndərilib."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "{author} tərəfindən yaradılmış həvəs layihəsidir."
@@ -2523,7 +2514,6 @@ msgstr "Giriş icazəsi verilir <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API vasitəsilə hesabınıza giriş, o cümlədən sənəd və müraciətlərinizi oxumaq, dəyişmək və silmək."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Əlçatanlıq"
@@ -3057,6 +3047,7 @@ msgstr "Tələblərinizlə müqayisədə"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Mükafatlar"
 msgid "Azerbaijani"
 msgstr "Azərbaycan"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Kommunikasiya Dizaynı"
@@ -5634,7 +5624,7 @@ msgstr "Əlaqə məlumatları"
 
 #: src/features/settings/profile.tsx
 msgid "Contact details and standard answers for job application forms, kept apart from your resumes. They're added to an application only when you choose to include them."
-msgstr "İş müraciət formaları üçün əlaqə məlumatları və standart cavablar — CV-lərinizdən ayrı saxlanılır. Bunlar yalnız daxil etməyi seçdiyinizdə müraciətə əlavə olunur."
+msgstr "İş müraciət formaları üçün əlaqə məlumatları və standart cavablar - CV-lərinizdən ayrı saxlanılır. Bunlar yalnız daxil etməyi seçdiyinizdə müraciətə əlavə olunur."
 
 #: src/features/homepage/check.tsx
 msgid "Contact details found"
@@ -6560,7 +6550,7 @@ msgstr "Dəyişikliklərinizi yadda saxlamaq mümkün olmadı. Yenidən cəhd ed
 
 #: src/features/resume/builder/draft.ts
 msgid "Couldn't save your latest changes. They're kept on this device: retry, or leave and they'll be back when you open this resume again."
-msgstr "Son dəyişikliklərinizi yadda saxlamaq mümkün olmadı. Onlar bu cihazda saxlanılır: yenidən cəhd edin və ya buraxın — bu CV-ni yenidən açanda geri qayıdacaqlar."
+msgstr "Son dəyişikliklərinizi yadda saxlamaq mümkün olmadı. Onlar bu cihazda saxlanılır: yenidən cəhd edin və ya buraxın - bu CV-ni yenidən açanda geri qayıdacaqlar."
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -7512,7 +7502,6 @@ msgstr "Dizayn standartlarına sıfırlanır"
 msgid "Design system trade-offs"
 msgstr "Dizayn sistemində kompromislər"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizayn sistemləri"
@@ -8038,10 +8027,6 @@ msgstr "Hər tapşırıq məlumatlarınızı paylaşmazdan əvvəl soruşur."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Əvvəlki axtarış nəticəsi · son dəfə görüldü: {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Bu söhbətdəki əvvəlki mesajlar və əlavələr, yenidən göndərəndə bu təyinata göndəriləcək."
@@ -8390,7 +8375,6 @@ msgstr "Mühəndislik"
 msgid "English"
 msgstr "İngilis"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "İngilis (doğma)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Uzaqdan, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML və CSS"
@@ -9799,6 +9782,7 @@ msgstr "geri eşidildi"
 msgid "Hebrew"
 msgstr "İvrit"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Yardım masası mütəxəssisi"
 msgid "Help Desk, first level"
 msgstr "Yardım masası, birinci səviyyə"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "İndoneziya"
 msgid "Inferred"
 msgstr "Nəticə çıxarılıb"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998-ci ildən İT sektoru"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "İT xidmətləri"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Dərhal açılmağı dayandırır. Qoyulmuş şərhlər saxlanılır. İstənilən vaxt yeni keçid yarada bilərsiniz."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT dəstəyi"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Bu iş müraciətindən silinir. Sonra təqviminizi yeniləmək üçün 
 msgid "Italian"
 msgstr "İtalyan"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "İtalyan dili (ana dili)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Açarlar seçdiyiniz giriş icazələri ilə sizin adınızdan işləyir. Yeni açarlar yalnız oxuma icazəsi ilə başlayır."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Mətn sahələrindən kənarda <0>?</0> <1>N</1> <2>/</2> və redaktor rejimləri üçün <3>1</3>–<4>4</4> kimi düymələr. Səsli daxiletmədən istifadə edirsinizsə, söndürün."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Mətn sahələrindən kənarda <0>?</0> <1>N</1> <2>/</2> və redaktor rejimləri üçün <3>1</3>-<4>4</4> kimi düymələr. Səsli daxiletmədən istifadə edirsinizsə, söndürün."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Artıq paylaşdığınız keçidlər 30 gün işləyir, sonra dayanır. 
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux və Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT services-də yeni komandaların əksəriyyəti quraşdırma zamanı ilişib qaldı və heç vaxt aktivləşdirməyə çatmadı."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "İşə götürənlərin əksəriyyəti 180-320 söz oxuyur. Kölgəli lent diapazonu göstərir."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "Saxlanmadı"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Saxlanılmadı — bu fakt əvvəllər unudulub."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Saxlanılmadı - bu fakt əvvəllər unudulub."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Göndərilmiş versiyanı aç"
 msgid "Open Share"
 msgstr "Paylaş bölməsini aç"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14895,7 +14878,7 @@ msgstr "Ödəniş dövrü"
 
 #: src/features/applications/next-step.ts
 msgid "Pay, deadline and conditions, so you can compare and decide"
-msgstr "Əmək haqqı, son tarix və şərtlər — müqayisə edib qərar vermək üçün"
+msgstr "Əmək haqqı, son tarix və şərtlər - müqayisə edib qərar vermək üçün"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download off"
@@ -15140,7 +15123,6 @@ msgstr "Portret"
 msgid "Portuguese (Brazil)"
 msgstr "Portuqal (Braziliya)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Portuqal (doğma)"
@@ -15636,7 +15618,6 @@ msgstr "Qaralama təklif edir. Mətniniz siz qəbul edənə qədər qalır."
 msgid "Protect your resume with a password"
 msgstr "CV-nizi parolla qoruyun"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototip hazırlama"
@@ -19194,7 +19175,6 @@ msgstr "Mənbələr"
 msgid "Spanish"
 msgstr "İspan"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "İspan (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Hesab dəyişdi. Yenidən cəhd edin."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Ünvan yalnız tək tire ilə ayrılmış latın hərflərindən (a–z) və rəqəmlərdən ibarət olmalıdır."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Ünvan yalnız tək tire ilə ayrılmış latın hərflərindən (a-z) və rəqəmlərdən ibarət olmalıdır."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word sənədinin mətni."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Mövzu"
@@ -21965,7 +21944,6 @@ msgstr "Sonra geri almaq təklif olunur."
 msgid "Undo resume change"
 msgstr "Resume dəyişikliyini ləğv edin"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url} istifadə edin"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3-dən 64-ə qədər latın hərfi (a–z), rəqəm, nöqtə, defis və alt xəttdən istifadə edin."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3-dən 64-ə qədər latın hərfi (a-z), rəqəm, nöqtə, defis və alt xəttdən istifadə edin."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Kouçinqdə istifadə et: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Latın hərflərindən (a–z), rəqəmlərdən və tək tirelərdən istifadə edin."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Latın hərflərindən (a-z), rəqəmlərdən və tək tirelərdən istifadə edin."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Bir sütundan istifadə edin"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Yalnız latın hərfləri (a–z), rəqəmlər, nöqtələr, defislər və alt xətlərdən istifadə edin."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Yalnız latın hərfləri (a-z), rəqəmlər, nöqtələr, defislər və alt xətlərdən istifadə edin."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider} səhifəni oxuya bilmədikdə istifadə olunur · he
 msgid "User assistance"
 msgstr "İstifadəçi dəstəyi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "İstifadəçi tədqiqatı"
@@ -23266,6 +23243,7 @@ msgstr "Köçməyə hazırdır"
 msgid "Willing to relocate: not answered"
 msgstr "Köçməyə hazırlıq: cavablandırılmayıb"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI və ya yeni araşdırma olmadan işləyir"
 msgid "Works without your password, if you added one"
 msgstr "Parol əlavə etmisinizsə, onsuz işləyir"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

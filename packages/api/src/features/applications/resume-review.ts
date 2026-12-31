@@ -38,7 +38,7 @@ export async function reviewApplicationResume(input: ResumeReviewInput) {
 	await aiProvidersService.authorize({ userId: input.userId, id: provider.id }, check);
 	input.signal?.throwIfAborted();
 	const copy = input.alwaysCopy || resume.applicationId !== application.id;
-	const name = copy ? `Tailored — ${application.company} · ${application.role}`.slice(0, 60) : resume.name;
+	const name = copy ? `Tailored - ${application.company} · ${application.role}`.slice(0, 60) : resume.name;
 	const resumeId = copy
 		? await documentsService.copyForJob({
 				userId: input.userId,

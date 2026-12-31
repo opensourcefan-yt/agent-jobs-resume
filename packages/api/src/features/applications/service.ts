@@ -172,7 +172,7 @@ function appliedAtFromTimeline(activity: ApplicationTimelineEntry[], fallback: D
 	return applied ? timelineDate(applied.at) : fallbackEntry ? timelineDate(fallbackEntry.at) : fallback;
 }
 
-// All reads/writes filter on userId — the single ownership guard every route funnels through.
+// All reads/writes filter on userId - the single ownership guard every route funnels through.
 async function requireOwned(id: string, userId: string) {
 	const [row] = await db
 		.select()

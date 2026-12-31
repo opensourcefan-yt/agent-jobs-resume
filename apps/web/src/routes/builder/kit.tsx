@@ -461,7 +461,7 @@ function KitPage() {
 							</Row>
 						</Group>
 
-						<Group title="Segmented" note="Segmented 36 · 2–4 options">
+						<Group title="Segmented" note="Segmented 36 · 2-4 options">
 							<div>
 								<SegmentedControl
 									aria-label="Builder mode"
@@ -555,8 +555,7 @@ function KitPage() {
 										<InputGroupInput aria-label="Start" defaultValue="Mar 2022" />
 									</InputGroup>
 									<span aria-hidden="true" className="text-ink-3">
-										–
-									</span>
+ - 									</span>
 									{/* Present: the quiet field (`.inp.quiet`), sunken with no edge. */}
 									<InputGroup className="border-transparent">
 										<InputGroupAddon>

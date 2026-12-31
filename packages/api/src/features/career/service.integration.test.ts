@@ -353,7 +353,7 @@ describe.skipIf(!databaseUrl)("career knowledge, context and data lifecycle", ()
 				company: "Fictional Tools",
 				position: "Engineer",
 				location: "Berlin",
-				period: "2022–2026",
+				period: "2022-2026",
 				website: { url: "", label: "", inlineLink: false },
 				description: "<p>Tools &amp; people</p>",
 				roles: [{ id: "role", position: "Lead", period: "2025–2026", description: "<p>Accessible onboarding</p>" }],
@@ -416,7 +416,7 @@ describe.skipIf(!databaseUrl)("career knowledge, context and data lifecycle", ()
 		expect(review.contact).toMatchObject({ givenName: "Maya", email: "maya@example.test" });
 		expect(JSON.stringify(review)).not.toContain("90000");
 		expect(review.experience).toContain("Tools & people");
-		expect(review.experience).toContain("Lead — 2025 – 2026 — Accessible onboarding");
+		expect(review.experience).toContain("Lead - 2025-2026 - Accessible onboarding");
 		expect(JSON.stringify(review)).not.toMatch(/HIDDEN_HISTORY|PRIVATE_NOTES_NOT_EXPORTED/);
 		expect(review.answers).toMatchObject([
 			{ id: answer.id, source: "manual", scope: "reusable", answer: "I restored the service." },

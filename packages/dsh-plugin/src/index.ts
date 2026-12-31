@@ -11,7 +11,7 @@ import type {} from "@deepseek-ai/dsh-system-prompt";
 import * as mcpClient from "@deepseek-ai/dsh-mcp-client";
 import { buildPatchGuide } from "./prompt";
 
-// Re-exports the interface AND the schema — `config.ts` exports both under the
+// Re-exports the interface AND the schema - `config.ts` exports both under the
 // name `Config`, and Cordis reads the schema export to validate config before
 // this plugin starts.
 export { Config } from "./config";
@@ -41,7 +41,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
 	// key. Mount nothing rather than failing the profile's boot: `dsh plugin
 	// add` should never leave the harness unbootable.
 	if (config.apiKey === "") {
-		ctx.logger.warn("no apiKey configured — set one at %s/dashboard/settings/api-keys to enable the tools", config.url);
+		ctx.logger.warn("no apiKey configured - set one at %s/dashboard/settings/api-keys to enable the tools", config.url);
 		return;
 	}
 

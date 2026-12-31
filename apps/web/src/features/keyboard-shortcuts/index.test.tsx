@@ -200,7 +200,7 @@ it("names the page, orders lead, page, app-wide and document keys, lists row key
 	const dialog = await screen.findByRole("dialog", { name: "Shortcuts on Applications" });
 	const rows = within(dialog).getByRole("region", { name: "On a row" });
 	expect(Array.from(rows.querySelectorAll("dt"), (element) => element.textContent)).toEqual(["Move to Saved … Offer"]);
-	expect(rows.querySelector("dd")?.textContent).toBe("1–5");
+	expect(rows.querySelector("dd")?.textContent).toBe("1-5");
 	const names = Array.from(dialog.querySelectorAll("dt"), (element) => element.textContent);
 	expect(names.slice(0, 4)).toEqual(["Save a job", "Filter applications", "This list", "Undo"]);
 });

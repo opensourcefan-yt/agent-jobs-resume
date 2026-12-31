@@ -63,7 +63,7 @@ Freigabesteuerelemente gehören zu den Lebenslauf-Metadaten, außerhalb des `dat
 | `hideContactDetails`  | Schwärzt dedizierte Kontaktfelder aus öffentlichen Darstellungen. Standardmäßig `false`.                                                                                                    |
 | `isPrimary`           | Wählt den Lebenslauf des Kontos für `/<username>` und seine verifizierte Domain aus. Nur ein veröffentlichter Lebenslauf kann primär werden.                                                                   |
 
-Neue oder geänderte `slug`-Werte müssen 1–64 Zeichen lang sein: lateinische Buchstaben a–z und Zahlen, getrennt durch einzelne Bindestriche.
+Neue oder geänderte `slug`-Werte müssen 1-64 Zeichen lang sein: lateinische Buchstaben a-z und Zahlen, getrennt durch einzelne Bindestriche.
 Ein ungültiger Wert gibt `INVALID_SLUG` (HTTP 400) zurück. Lese- und Aktualisierungsvorgänge, die einen unveränderten Legacy-Slug behalten, bleiben
 unterstützt. Umbenennungen bewahren eine alte Adresse für 30 Tage.
 
@@ -186,11 +186,11 @@ Exporte akzeptieren `pdf`, `docx`, `odt`, `md` oder `json` und geben eine herunt
 
 ## Paginierung und Teilaktualisierungen
 
-Sammlungsendpunkte unterstützen `limit` (1–100) und `offset` (nullbasiert). Bei vorhandenen Array-Antworten bewahrt das Weglassen beider das vollständige Array zur Kompatibilität. Das Angeben nur von `offset` wählt eine Seitengröße von 20. Der `X-Total-Count`-Header berichtet die Gesamtsumme vor dem Schneiden; paginierte Antworten enthalten auch `X-Limit` und `X-Offset`. Die Anschreibenliste behält ihre vorhandene `{ items, total }`-Antwort und Standardpaginierung.
+Sammlungsendpunkte unterstützen `limit` (1-100) und `offset` (nullbasiert). Bei vorhandenen Array-Antworten bewahrt das Weglassen beider das vollständige Array zur Kompatibilität. Das Angeben nur von `offset` wählt eine Seitengröße von 20. Der `X-Total-Count`-Header berichtet die Gesamtsumme vor dem Schneiden; paginierte Antworten enthalten auch `X-Limit` und `X-Offset`. Die Anschreibenliste behält ihre vorhandene `{ items, total }`-Antwort und Standardpaginierung.
 
 Bewerbungen stellen auch `GET /applications/summary` für Listenansichten bereit. Es akzeptiert dieselben `status`-, `tags`-, `limit`- und `offset`-Parameter wie `GET /applications`, gibt aber nur leichte Listenfelder und Phasen-/Vorstellungsgesprächsaktivität zurück; Stellenbeschreibungen, Notizen, Anforderungen, KI-Metadaten und Felder hochgeladener Dokumente werden weggelassen. Verwende `GET /applications/{id}`, wenn du die vollständigen Details einer Bewerbung brauchst. Die ursprüngliche `/applications`-Antwort bleibt unverändert für Integrationen, die das vollständige Bewerbungsobjekt brauchen.
 
-Setze `includeInitialDetails` (0–6), um vollständige `initialDetail`-Objekte für die ersten wenigen Bewerbungen in den Standard-Listenreihenfolgen von Web und Mobilgeräten anzuhängen. Ein Wert von N enthält die Vereinigung der ersten N Zeilen jedes Clients, sodass höchstens 2N Zeilen vollständige Details erhalten; geschlossene Bewerbungen werden ausgeschlossen, außer sie werden ausdrücklich mit `status` ausgewählt. Lasse den Parameter weg, um die Antwort vollständig leicht zu halten.
+Setze `includeInitialDetails` (0-6), um vollständige `initialDetail`-Objekte für die ersten wenigen Bewerbungen in den Standard-Listenreihenfolgen von Web und Mobilgeräten anzuhängen. Ein Wert von N enthält die Vereinigung der ersten N Zeilen jedes Clients, sodass höchstens 2N Zeilen vollständige Details erhalten; geschlossene Bewerbungen werden ausgeschlossen, außer sie werden ausdrücklich mit `status` ausgewählt. Lasse den Parameter weg, um die Antwort vollständig leicht zu halten.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

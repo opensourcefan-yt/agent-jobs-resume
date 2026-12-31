@@ -53,12 +53,12 @@ describe("parseResumeText", () => {
 			company: "Analytical Engines",
 			position: "Senior Engineer",
 			location: "Berlin",
-			period: "Jan 2020 – Present",
+			period: "Jan 2020 - Present",
 		});
 		expect(data.sections.experience.items[1]).toMatchObject({
 			company: "Babbage Ltd",
 			position: "Engineer",
-			period: "Mar 2016 – Dec 2019",
+			period: "Mar 2016 - Dec 2019",
 		});
 	});
 
@@ -72,7 +72,7 @@ describe("parseResumeText", () => {
 		expect(data.sections.education.items[0]).toMatchObject({
 			school: "University of London",
 			degree: "BSc Mathematics",
-			period: "2012 – 2016",
+			period: "2012-2016",
 		});
 	});
 
@@ -156,7 +156,7 @@ describe("parseResumeText multi-line entry preambles", () => {
 		expect(data.sections.experience.items[0]).toMatchObject({
 			company: "ACME CORPORATION",
 			position: "Senior Engineer",
-			period: "Jan 2020 – Present",
+			period: "Jan 2020 - Present",
 		});
 	});
 
@@ -180,7 +180,7 @@ describe("parseResumeText four-line entry preambles", () => {
 			company: "ACME CORPORATION",
 			position: "Senior Engineer",
 			location: "Berlin, Germany",
-			period: "Jan 2020 – Present",
+			period: "Jan 2020 - Present",
 		});
 	});
 });
@@ -244,7 +244,7 @@ describe("parseResumeText keeps content the layout hides", () => {
 		);
 
 		expect(() => resumeDataSchema.parse(data)).not.toThrow();
-		expect(data.sections.experience.items[0]).toMatchObject({ company: "Acme Corp", period: "Jan 2020 – Present" });
+		expect(data.sections.experience.items[0]).toMatchObject({ company: "Acme Corp", period: "Jan 2020 - Present" });
 		expect(data.sections.education.items[0]).toMatchObject({ school: "University of London" });
 		expect(data.sections.certifications.items).toHaveLength(0);
 	});
@@ -252,9 +252,9 @@ describe("parseResumeText keeps content the layout hides", () => {
 
 describe("plain-text header conservation", () => {
 	it.each(["eBay", "3M", "iRobot", "1Password"])("does not append %s to an unfinished bullet", (company) => {
-		for (const header of [`${company}  Senior Engineer  2018 – 2020`, `${company}  Senior Engineer\n2018 – 2020`]) {
+		for (const header of [`${company}  Senior Engineer  2018-2020`, `${company}  Senior Engineer\n2018-2020`]) {
 			const data = parseResumeText(
-				`EXPERIENCE\nAcme  Engineer\n2020 – 2021\n• Built tools\n${header}\n• Shipped search\n`,
+				`EXPERIENCE\nAcme  Engineer\n2020-2021\n• Built tools\n${header}\n• Shipped search\n`,
 			);
 			expect(data.sections.experience.items).toHaveLength(2);
 			expect(data.sections.experience.items[0]).toMatchObject({
@@ -264,7 +264,7 @@ describe("plain-text header conservation", () => {
 			expect(data.sections.experience.items[1]).toMatchObject({
 				company,
 				position: "Senior Engineer",
-				period: "2018 – 2020",
+				period: "2018-2020",
 				description: "<ul><li>Shipped search</li></ul>",
 			});
 		}
@@ -273,12 +273,12 @@ describe("plain-text header conservation", () => {
 		["Google", "Software Engineer, Cloud", "Mountain View, CA"],
 		["Acme", "Director, Product", "Remote"],
 	])("preserves commas inside conventional %s headers", (company, position, location) => {
-		const data = parseResumeText(`EXPERIENCE\n${company}  ${position}\n${location}  2019 – 2021\n• Built things.\n`);
-		expect(data.sections.experience.items[0]).toMatchObject({ company, position, location, period: "2019 – 2021" });
+		const data = parseResumeText(`EXPERIENCE\n${company}  ${position}\n${location}  2019-2021\n• Built things.\n`);
+		expect(data.sections.experience.items[0]).toMatchObject({ company, position, location, period: "2019-2021" });
 	});
 	it("keeps lower-case prose after a bullet as prose", () => {
 		const data = parseResumeText(
-			"EXPERIENCE\nAcme  Engineer  2020 – 2021\n• Built tools\nreferences available on request\n",
+			"EXPERIENCE\nAcme  Engineer  2020-2021\n• Built tools\nreferences available on request\n",
 		);
 		expect(data.sections.experience.items[0]?.description).toBe(
 			"<ul><li>Built tools</li></ul><p>references available on request</p>",
@@ -286,7 +286,7 @@ describe("plain-text header conservation", () => {
 	});
 });
 
-it.each(["2018", "Jan 2020", "2020 – 2021", "Jan 2020 – Present"])(
+it.each(["2018", "Jan 2020", "2020-2021", "Jan 2020 - Present"])(
 	"uses exact dates as record evidence / %s",
 	(value) => {
 		expect(standaloneDate(value)).toBe(value);

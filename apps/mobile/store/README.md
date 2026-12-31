@@ -4,7 +4,7 @@
 
 Apple uses `zh-Hans`, `ja`, `ko`, `hi`, `ar-SA`, and `id` where Google uses `zh-CN`, `ja-JP`, `ko-KR`, `hi-IN`, `ar`, and `id`. Copy is saved in both stores, not submitted for review or published. Native-language editorial review remains outstanding. Metadata describes the build with AI consent, private safety reporting, and local shared-author blocking; deploy matching backend and policy behavior before review.
 
-## Neutral store artwork — October 19, 2026
+## Neutral store artwork - October 19, 2026
 
 Featured artwork and phone carousels use charcoal, ivory, warm gray, Newsreader, Hanken Grotesk, and the original Rx mark. Neutral paper photography generated with `gpt-image-2.5-flare` through ElevenLabs appears only in feature/header/search artwork. Phone panels reuse each platform's existing store captures without changing app UI. Marketing copy is localized; the captured app UI remains English. This refresh supplies artwork, not new build or device validation.
 

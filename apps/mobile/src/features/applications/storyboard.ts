@@ -1,4 +1,4 @@
-// Storyboard-only view-model for J1–J9 and W1–W5: what the storyboard draws that the fake backend doesn't carry yet
+// Storyboard-only view-model for J1-J9 and W1-W5: what the storyboard draws that the fake backend doesn't carry yet
 // (PLAN.md, "Data model and API mapping"; each entry is a reported fixture gap). `storyboard` is null outside the
 // storyboard build, so the real app never reads any of it.
 import { STORYBOARD } from "@/dev/storyboard/harness";

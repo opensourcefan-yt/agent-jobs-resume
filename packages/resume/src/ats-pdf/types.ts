@@ -2,13 +2,13 @@ import type { PdfRuleCode } from "./catalog";
 import type { CustomSectionType } from "@reactive-resume/schema/resume/data";
 
 // ---------------------------------------------------------------------------
-// Layer 1 — RawExtraction: what a PDF reader hands us, unmassaged.
+// Layer 1 - RawExtraction: what a PDF reader hands us, unmassaged.
 //
 // Everything here is plain serializable JSON so the same payload can be produced
 // by pdf.js in a browser today and by a server-side adapter later.
 // ---------------------------------------------------------------------------
 
-/** [a, b, c, d, e, f] — the PDF text matrix; e/f are the device-space origin. */
+/** [a, b, c, d, e, f] - the PDF text matrix; e/f are the device-space origin. */
 type TextTransform = readonly [number, number, number, number, number, number];
 
 export type RawTextItem = {
@@ -49,14 +49,14 @@ export type RawLinkAnnotation = {
 
 /**
  * Per-page content-stream facts. Null on a page whose operator pass was skipped
- * or timed out — every check that reads it must skip rather than guess.
+ * or timed out - every check that reads it must skip rather than guess.
  */
 export type PageOperatorSummary = {
 	/** Fraction of the page box covered by images and image masks, clamped to [0, 1]. */
 	imageAreaRatio: number;
 	imageCount: number;
 	pathOpCount: number;
-	/** Text drawn with rendering mode 3 (invisible) — the OCR-layer / keyword-stuffing signal. */
+	/** Text drawn with rendering mode 3 (invisible) - the OCR-layer / keyword-stuffing signal. */
 	invisibleTextItems: number;
 	/** Text filled with pure white, which reads as hidden to a human but not to a parser. */
 	whiteFillTextItems: number;
@@ -110,7 +110,7 @@ export type RawPage = {
 };
 
 // ---------------------------------------------------------------------------
-// Layer 2 — ExtractedDocument: geometry derived purely from the raw extraction.
+// Layer 2 - ExtractedDocument: geometry derived purely from the raw extraction.
 // Coordinates are normalized to a top-left origin, in points.
 // ---------------------------------------------------------------------------
 
@@ -134,7 +134,7 @@ export type TextLine = BoundingBox & {
 	fontSize: number;
 	/** Font ref carrying the most characters on this line. */
 	fontRef: string | null;
-	/** Mean stream index of the line's spans — used to score reading-order inversion. */
+	/** Mean stream index of the line's spans - used to score reading-order inversion. */
 	meanStreamIndex: number;
 };
 
@@ -186,7 +186,7 @@ export type ExtractedDocument = {
 };
 
 // ---------------------------------------------------------------------------
-// Layer 3 — ResumeSemantics: resume meaning read off the extracted geometry.
+// Layer 3 - ResumeSemantics: resume meaning read off the extracted geometry.
 // ---------------------------------------------------------------------------
 
 export type DetectedHeading = {
@@ -238,18 +238,18 @@ export type TextQuality = {
 	tokenCount: number;
 	/** U+FFFD share of all characters. */
 	replacementRatio: number;
-	/** Private-use-area (U+E000–U+F8FF) share of all characters. */
+	/** Private-use-area (U+E000-U+F8FF) share of all characters. */
 	puaRatio: number;
 	ligatureCount: number;
-	/** Share of alphabetic tokens with no vowel — only meaningful once English is detected. */
+	/** Share of alphabetic tokens with no vowel - only meaningful once English is detected. */
 	vowellessRatio: number;
 	/** Share of tokens present in the embedded common-word lexicon. */
 	lexiconHitRatio: number;
 	/** The document reads as English, so lexicon-based signals may be trusted. */
 	isEnglish: boolean;
-	/** Share of alphabetic tokens longer than 24 characters — lost word spacing. */
+	/** Share of alphabetic tokens longer than 24 characters - lost word spacing. */
 	runOnTokenRatio: number;
-	/** Share of text items that carry exactly one character — lost character spacing. */
+	/** Share of text items that carry exactly one character - lost character spacing. */
 	singleCharItemRatio: number;
 };
 
@@ -261,7 +261,7 @@ export type ResumeSemantics = {
 	dates: readonly DateToken[];
 	quality: TextQuality;
 	bulletLineCount: number;
-	/** Lines that look like `Company — Location` or `Title, Company`. */
+	/** Lines that look like `Company - Location` or `Title, Company`. */
 	roleLikeLineCount: number;
 	allCapsLineCount: number;
 	quantifiedBulletCount: number;
@@ -350,7 +350,7 @@ export type PdfCheckResult = {
 
 export type PdfCategoryScore = {
 	category: Exclude<PdfCategory, "content">;
-	/** 0–100 integer. */
+	/** 0-100 integer. */
 	score: number;
 	/** Contribution to the overall score, in percent. */
 	weight: number;
@@ -389,7 +389,7 @@ export type JdMatchReport = {
 
 export type PdfAtsReport = {
 	version: 1;
-	/** 0–100 integer. Blockers cap it; nothing rounds up past a cap. */
+	/** 0-100 integer. Blockers cap it; nothing rounds up past a cap. */
 	score: number;
 	/** Rule codes whose caps bound the overall score, most severe first. */
 	cappedBy: readonly PdfRuleCode[];

@@ -131,7 +131,7 @@ it("keeps all wrapped name-font fragments out of an inset contact location", asy
 			company: "eBay",
 			position: "Engineer, Platform",
 			location: "Remote",
-			period: "2020 – 2021",
+			period: "2020-2021",
 			description:
 				"<ul><li>Built &lt;systems&gt; &amp; tools for Global Customers With Careful Accessibility Reviews Across Every Product Surface And Deployment And Better Reliability Across All Supported Devices</li><li>Research</li><li>Delivered Capitalized Continuation Across Each Product Surface Without A Final Full Stop</li></ul>",
 		},
@@ -139,7 +139,7 @@ it("keeps all wrapped name-font fragments out of an inset contact location", asy
 			company: "3M",
 			position: "Director, Product",
 			location: "Berlin, Germany",
-			period: "2019 – 2020",
+			period: "2019-2020",
 			description: "<ul><li>Second role delivery with café, naïve, Straße, €25, £30, ±5% and ≥99% uptime.</li></ul>",
 		},
 	]);

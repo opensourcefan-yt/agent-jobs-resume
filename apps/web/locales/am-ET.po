@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" ከመጀመሩ በፊት ያበቃል።"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” እንደ ማርች 2020 – የአሁን ያሉ የቅጽ ሥርዓቶች እውቅና አይደለም።"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” እንደ ማርች 2020 - የአሁን ያሉ የቅጽ ሥርዓቶች እውቅና አይደለም።"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {የመረጡት ፊደል {list} ማሳየት አይች
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} ተቀምጧል"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · ይህ አገልጋይ ኢሜል መላክ ስለማይችል አድራሻው እዚህ ሊቀየር አይችልም። አገልጋዩን የሚያስተዳድረውን ሰው ይጠይቁ።"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (ቅጂ)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} ቃለ መጠይቅ"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — ደብዳቤ አስቀድሞ ተልኳል"
+msgid "{label} - Letter already sent"
+msgstr "{label} - ደብዳቤ አስቀድሞ ተልኳል"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Agent4Jobs Resumeን በGitHub ላይ ኮከብ ስጡ፣ # ኮከብ} other {Agent4Jobs Resumeን በGitHub ላይ ኮከብ ስጡ፣ # ኮከቦች}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} ከ{total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} ከ{total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} በዓመት ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 ይደብቀዋል"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 ፓስኪ · {first}"
 msgid "10 to 11 reads best"
 msgstr "ከ10 እስከ 11 በደንብ ይነበባል"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 ይመከራል"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "የ10 ደቂቃ አጭር መግለጫ"
@@ -2048,10 +2046,6 @@ msgstr "የ10 ደቂቃ አጭር መግለጫ"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "የ10 ደቂቃ ስሪት"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 ይመከራል"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "ከ2 ሰዓት በፊት"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 አረፍተ ነገሮች በተሻለ ሁኔታ ይነበባሉ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - እስካሁን"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – እስካሁን"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - አሁን"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,7 +2309,7 @@ msgstr "የቁጥር ቀን በተለያዩ ሀገራት በተለያየ መል�
 msgid "A page is rotated."
 msgstr "ገጽ ተሽከርክሯል።"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "በ{author} የተሰራ የፍቅር ፕሮጀክት።"
@@ -2523,7 +2514,6 @@ msgstr "መዳረሻ ተሰጥቷል። <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "በAPI በኩል መለያዎን ማግኘት፣ ሰነዶችዎን እና ማመልከቻዎችዎን ማንበብ፣ መቀየር እና መሰረዝን ጨምሮ።"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "ተደራሽነት"
@@ -3057,6 +3047,7 @@ msgstr "ከመስፈርቶችዎ አንጻር"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "ሽልማቶች"
 msgid "Azerbaijani"
 msgstr "አዘርባይጃንኛ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "ቢኤ, የግንኙነት ንድፍ"
@@ -7512,7 +7502,6 @@ msgstr "የንድፍ ዳግም ማስጀመር ወደ ነባሪዎች"
 msgid "Design system trade-offs"
 msgstr "የዲዛይን ሥርዓት ሚዛናዊ ውሳኔዎች"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "የንድፍ ሥርዓቶች"
@@ -8038,10 +8027,6 @@ msgstr "እያንዳንዱ ተግባር ውሂብዎን ከማጋራቱ በፊ�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "የቀድሞ የፍለጋ ውጤት · ለመጨረሻ ጊዜ {0} የታየ"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "እንደገና ሲልኩ በዚህ ውይይት ውስጥ ያሉ ቀደም ያሉ መልዕክቶች እና አባሪዎች ወደዚህ መድረሻ ይላካሉ።"
@@ -8390,7 +8375,6 @@ msgstr "ምህንድስና"
 msgid "English"
 msgstr "እንግሊዝኛ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "እንግሊዝኛ (ቤተኛ)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · የርቀት ሥራ፣ EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma፣ HTML እና CSS"
@@ -9799,6 +9782,7 @@ msgstr "ተመልሶ ሰምቷል"
 msgid "Hebrew"
 msgstr "ዕብራስጥ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "የሄልፕ ዴስክ ስፔሻሊስት"
 msgid "Help Desk, first level"
 msgstr "ሄልፕ ዴስክ፣ መጀመሪያ ደረጃ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "ኢንዶኔዥኛ"
 msgid "Inferred"
 msgstr "የተገመተ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "የIT ዘርፍ ከ1998 ጀምሮ"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "የIT አገልግሎቶች"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "ወዲያውኑ መከፈት ያቆማል። አስቀድመው የተተዉ አስተያየቶች ይቆያሉ። በማንኛውም ጊዜ አዲስ አገናኝ መፍጠር ይችላሉ።"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "የIT ድጋፍ"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "ከዚህ የሥራ ማመልከቻ ይወገዳል። ከዚያ የቀ�
 msgid "Italian"
 msgstr "ጣሊያንኛ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "ጣሊያንኛ (የአፍ መፍቻ)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "ቁልፎች በመረጡት የመዳረሻ ፈቃድ በእርስዎ ስም ይሰራሉ። አዲስ ቁልፎች ለማንበብ ብቻ በሚያስችል ፈቃድ ይጀምራሉ።"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "እንደ <0>?</0> <1>N</1> <2>/</2> እና <3>1</3>–<4>4</4> ያሉ ቁልፎች ለአርታዒው ሁነታዎች፣ ከጽሑፍ መስኮች ውጪ። የንግግር ግቤት ከተጠቀሙ ያጥፏቸው።"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "እንደ <0>?</0> <1>N</1> <2>/</2> እና <3>1</3>-<4>4</4> ያሉ ቁልፎች ለአርታዒው ሁነታዎች፣ ከጽሑፍ መስኮች ውጪ። የንግግር ግቤት ከተጠቀሙ ያጥፏቸው።"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "አስቀድመው ያጋሯቸው አገናኞች ለ30 ቀናት መ�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux እና Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "በIT services አብዛኛዎቹ አዳዲስ ቡድኖች በማዋቀር ወቅት ቆመው ወደ ማግበር ፈጽሞ አልደረሱም።"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "አብዛኞቹ መልማዮች 180-320 ቃላትን ያነባሉ። የጥላው ባንድ ክልሉን ያሳያል።"
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "አልተቀመጠም።"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "አልተቀመጠም — ይህ እውነታ ከዚህ በፊት ተረስቷል።"
+msgid "Not saved - this fact was forgotten before."
+msgstr "አልተቀመጠም - ይህ እውነታ ከዚህ በፊት ተረስቷል።"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "የተላከውን ስሪት ክፈት"
 msgid "Open Share"
 msgstr "ማጋራትን ክፈት"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "ቀለም ፎቶ"
 msgid "Portuguese (Brazil)"
 msgstr "ፖርቹጋልኛ (ብራዚል)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "ፖርቱጋልኛ (ቤተኛ)"
@@ -15636,7 +15618,6 @@ msgstr "ረቂቅ ያቀርባል። እስኪቀበሉ ድረስ ጽሑፍዎ �
 msgid "Protect your resume with a password"
 msgstr "የስራ ልምድ ማስረጃዎን በይለፍ ቃል ይጠብቁ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "ምሳሌ ሞዴል መሥራት"
@@ -19194,7 +19175,6 @@ msgstr "ምንጮች"
 msgid "Spanish"
 msgstr "ስፓኒሽ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "ስፓኒሽ (ቢ2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "መለያው ተቀይሯል። እንደገና ይሞክሩ።"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "አድራሻው በነጠላ ሰረዞች (-) የተለዩ የላቲን ፊደላትን (a–z) እና ቁጥሮችን ብቻ መያዝ አለበት።"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "አድራሻው በነጠላ ሰረዞች (-) የተለዩ የላቲን ፊደላትን (a-z) እና ቁጥሮችን ብቻ መያዝ አለበት።"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "የWord ሰነዱ ጽሑፍ።"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "ገጽታ"
@@ -21965,7 +21944,6 @@ msgstr "ቀልብስ ከዚያ በኋላ ይቀርባል።"
 msgid "Undo resume change"
 msgstr "የሥራ ልምድ ለውጥ ቀልብስ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url} ይጠቀሙ"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "ከ 3 እስከ 64 የላቲን ፊደላት (a–z)፣ ቁጥሮች፣ ነጥቦች፣ ሰረዞች እና የስር ምልክቶች ተጠቀም።"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "ከ 3 እስከ 64 የላቲን ፊደላት (a-z)፣ ቁጥሮች፣ ነጥቦች፣ ሰረዞች እና የስር ምልክቶች ተጠቀም።"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "በስልጠና ተጠቀም፦ {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "የላቲን ፊደላትን (a–z)፣ ቁጥሮችን እና ነጠላ ሰረዞች (-)ን ተጠቀም።"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "የላቲን ፊደላትን (a-z)፣ ቁጥሮችን እና ነጠላ ሰረዞች (-)ን ተጠቀም።"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "አንድ አምድ ተጠቀም"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "የላቲን ፊደላትን (a–z)፣ ቁጥሮችን፣ ነጥቦችን፣ ሰረዞችን እና የስር ሰረዞችን ብቻ ይጠቀሙ።"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "የላቲን ፊደላትን (a-z)፣ ቁጥሮችን፣ ነጥቦችን፣ ሰረዞችን እና የስር ሰረዞችን ብቻ ይጠቀሙ።"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "{connectedProvider} ገጽን ማንበብ ሲያቅተው ጥቅም ላ
 msgid "User assistance"
 msgstr "የተጠቃሚ እርዳታ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "የተጠቃሚ ምርምር"
@@ -23266,6 +23243,7 @@ msgstr "ለመዛወር ፈቃደኛ"
 msgid "Willing to relocate: not answered"
 msgstr "ለመዛወር ፈቃደኛነት፦ አልተመለሰም"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "ያለ AI ወይም አዲስ ምርምር ይሠራል"
 msgid "Works without your password, if you added one"
 msgstr "የይለፍ ቃል ካከሉ፣ ያለ እሱ ይሠራል"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

@@ -62,7 +62,7 @@ it("keeps explicit word spaces across font runs, without splitting words or brid
 			{ text: "tems", x: 65, y: 70, fontRef: "bold" },
 			{ text: "Company", x: 50, y: 90 },
 			{ text: "                              ", x: 85, y: 90 },
-			{ text: "2020 – 2021", x: 235, y: 90 },
+			{ text: "2020-2021", x: 235, y: 90 },
 			{ text: "Heading", x: 50, y: 110, size: 12 },
 			{ text: "Date", x: 200, y: 112, size: 10 },
 		],
@@ -74,7 +74,7 @@ it("keeps explicit word spaces across font runs, without splitting words or brid
 		expect(doc.lines.map((line) => line.text)).toEqual([
 			"Built Important",
 			"Systems",
-			"Company 2020 – 2021",
+			"Company 2020-2021",
 			"Heading Date",
 		]);
 		const row = doc.lines[2];

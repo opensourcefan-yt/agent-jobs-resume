@@ -111,7 +111,7 @@ export const EuPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNum
 };
 
 const Label = ({ styles, children }: { styles: EuStyles; children: string }) => (
-	<View style={styles.sectionLabel}>
+	<View style={styles.sectionLabel} data-eu-label>
 		<Text bindSemanticNode={false} style={{ color: EU_BLUE, textTransform: "uppercase" }}>
 			{children}
 		</Text>
@@ -155,9 +155,9 @@ const EuSection = ({
 	const label = storedTitle || labels[section] || section;
 	const custom = ["experience", "education", "languages", "skills", "profiles"].includes(section);
 	const row = (
-		<View style={styles.sectionRow}>
+		<View style={styles.sectionRow} data-eu-section-row>
 			<Label styles={styles}>{label}</Label>
-			<View style={styles.sectionContent}>
+			<View style={styles.sectionContent} data-eu-content>
 				{section === "experience" ? (
 					<ExperienceEntries styles={styles} />
 				) : section === "education" ? (
@@ -217,25 +217,25 @@ const Entry = ({
 	description?: string;
 	extraLines?: string[];
 }) => (
-	<View style={styles.entryRow}>
-		<View style={styles.entryDate}>
+	<View style={styles.entryRow} data-eu-entry>
+		<View style={styles.entryDate} data-eu-date>
 			<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
 				{date}
 			</Text>
 		</View>
-		<View style={styles.entryBody}>
+		<View style={styles.entryBody} data-eu-body>
 			{title ? (
-				<Text bindSemanticNode={false} style={styles.entryTitle}>
+				<Text bindSemanticNode={false} style={styles.entryTitle} data-eu-entry-title>
 					{title}
 				</Text>
 			) : null}
 			{meta ? (
-				<Text bindSemanticNode={false} style={styles.entryMeta}>
+				<Text bindSemanticNode={false} style={styles.entryMeta} data-eu-entry-meta>
 					{meta}
 				</Text>
 			) : null}
 			{[...descriptionLines(description), ...extraLines].map((line, index) => (
-				<Text key={index} bindSemanticNode={false}>
+				<Text key={index} bindSemanticNode={false} data-eu-entry-line>
 					{line}
 				</Text>
 			))}
@@ -331,7 +331,7 @@ const LanguageTable = ({ styles }: { styles: EuStyles }) => {
 				</Text>
 			)}
 			{motherTongues.map((item) => (
-				<View key={item.id} style={styles.skillRow}>
+				<View key={item.id} style={styles.skillRow} data-eu-skill-row>
 					<Text bindSemanticNode={false} style={styles.skillName}>
 						{item.language}
 					</Text>
@@ -402,7 +402,7 @@ const Profiles = ({ styles }: { styles: EuStyles }) => {
 			{sections.profiles.items
 				.filter((item) => !item.hidden)
 				.map((item) => (
-					<View key={item.id} style={styles.skillRow}>
+					<View key={item.id} style={styles.skillRow} data-eu-skill-row>
 						<Text bindSemanticNode={false} style={styles.skillName}>
 							{item.network}
 						</Text>
@@ -426,8 +426,8 @@ const Header = ({ styles }: { styles: EuStyles }) => {
 		...basics.customFields.map((field): [string, string] => ["", field.text || field.link]),
 	].filter(([, value]) => value?.trim()) as [string, string][];
 	return (
-		<SemanticHeaderView style={styles.header}>
-			<View style={styles.headerLabel}>
+		<SemanticHeaderView style={styles.header} data-eu-header>
+			<View style={styles.headerLabel} data-eu-label>
 				<Text bindSemanticNode={false} style={styles.kicker}>
 					{messages.curriculumVitae}
 				</Text>
@@ -435,7 +435,7 @@ const Header = ({ styles }: { styles: EuStyles }) => {
 					{messages.personalInformation}
 				</Text>
 			</View>
-			<View style={styles.headerMain}>
+			<View style={styles.headerMain} data-eu-content>
 				<Heading style={styles.headerName}>{basics.name}</Heading>
 				{basics.headline ? (
 					<Text bindSemanticNode={false} style={styles.headline}>
@@ -463,9 +463,9 @@ const Declaration = ({ styles }: { styles: EuStyles }) => {
 	const messages = europassMessages(metadata.page.locale);
 	return (
 		<View style={styles.declaration}>
-			<View style={styles.sectionRow}>
+			<View style={styles.sectionRow} data-eu-section-row>
 				<Label styles={styles}>{messages.declaration}</Label>
-				<View style={styles.sectionContent}>
+				<View style={styles.sectionContent} data-eu-content>
 					<Text bindSemanticNode={false} style={styles.declarationText}>
 						{messages.declarationText}
 					</Text>

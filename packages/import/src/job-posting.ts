@@ -145,12 +145,12 @@ export type PastedPostingHeader = { role: string; company: string; location: str
 const LABELLED = (labels: string) => new RegExp(`^\\s*(?:${labels})\\s*[:：]\\s*(.+?)\\s*$`, "im");
 const SALARY_LINE = LABELLED("salary|compensation|package|pay|base salary|salary range");
 const LOCATION_LINE = LABELLED("location|based in|office");
-// "Role — Company", "Role – Company", "Role - Company", "Role · Company", "Role | Company", "Role at Company".
+// "Role - Company", "Role - Company", "Role - Company", "Role · Company", "Role | Company", "Role at Company".
 const SEPARATORS = [/\s+[—–]\s+/, /\s+[·|]\s+/, /\s+-\s+/, /\s+at\s+/i];
 
 /**
  * A best guess at role, company, location and salary from pasted posting text, without AI: the first line split on a
- * separator ("Director of Engineering — Northwind Labs (Berlin, hybrid)"), with a trailing parenthesis as the location,
+ * separator ("Director of Engineering - Northwind Labs (Berlin, hybrid)"), with a trailing parenthesis as the location,
  * and labelled "Salary:" or "Location:" lines. Fields it can't find are empty; null when the first line isn't a header.
  */
 export function readPastedPostingHeader(text: string): PastedPostingHeader | null {

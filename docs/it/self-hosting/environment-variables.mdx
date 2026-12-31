@@ -274,8 +274,7 @@ Redis è facoltativo su un singolo server. Senza di esso, tutto funziona, con qu
 Imposta `REDIS_URL` quando esegui più di un processo server, o quando vuoi che le risposte sopravvivano a un ricaricamento. Quando Redis è
 configurato, l'[endpoint di integrità](/it/self-hosting/docker#controlla-lendpoint-di-stato) lo controlla anche.
 
-Per l'autenticazione solo con password (`redis-server --requirepass`), lascia il nome utente vuoto —
-`redis://:<password>@<host>` — oppure usa l'utente ACL integrato, `redis://default:<password>@<host>`. Un nome utente con nome
+Per l'autenticazione solo con password (`redis-server --requirepass`), lascia il nome utente vuoto - `redis://:<password>@<host>` - oppure usa l'utente ACL integrato, `redis://default:<password>@<host>`. Un nome utente con nome
 funziona solo quando il server ha un utente ACL corrispondente; altrimenti Redis risponde `WRONGPASS invalid username-password
 pair`. Gli utenti ACL senza password (`nopass`) mantengono una password esplicitamente vuota: `redis://<user>:@<host>`.
 

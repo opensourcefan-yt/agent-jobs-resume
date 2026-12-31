@@ -17,7 +17,7 @@ export function SummaryEditor({ locked }: { locked: boolean }) {
 				label={t`Summary`}
 				value={content}
 				disabled={locked}
-				hint={<Trans>2–3 sentences reads best</Trans>}
+				hint={<Trans>2-3 sentences reads best</Trans>}
 				onChange={(html, options) =>
 					updateResumeData(
 						(draft) => {

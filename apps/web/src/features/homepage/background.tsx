@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-/** A seeded Park–Miller generator, so the motes land in the same places on the server and in the browser. */
+/** A seeded Park-Miller generator, so the motes land in the same places on the server and in the browser. */
 function seeded(seed: number) {
 	let state = seed;
 	return () => {

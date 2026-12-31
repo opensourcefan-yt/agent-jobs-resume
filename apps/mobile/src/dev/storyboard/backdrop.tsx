@@ -59,8 +59,8 @@ const sectionStub = () => (
 		barEnd={<IconButton icon="dots-three" label="Section options" />}
 	>
 		<View style={{ paddingTop: 20 }}>
-			<ListRow top title="Northwind Labs" secondary="Senior product designer · 2022 – now" trailing="caret" />
-			<ListRow last title="Harbour Studio" secondary="Product designer · 2019 – 2022" trailing="caret" />
+			<ListRow top title="Northwind Labs" secondary="Senior product designer · 2022 - now" trailing="caret" />
+			<ListRow last title="Harbour Studio" secondary="Product designer · 2019-2022" trailing="caret" />
 		</View>
 	</PushScreen>
 );
@@ -68,7 +68,7 @@ const sectionStub = () => (
 /** D1's Resumes list without the header, 2 dp lower than D1 draws it (D2, D3). */
 const resumes = [
 	{ title: "Product designer", secondary: "Edited 2 h ago · Public" },
-	{ title: "Product designer — Lumen", secondary: "Edited yesterday · For Lumen" },
+	{ title: "Product designer - Lumen", secondary: "Edited yesterday · For Lumen" },
 	{ title: "Design lead", secondary: "Edited 3 Oct" },
 ];
 const libraryStub = () => (

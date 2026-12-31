@@ -15,7 +15,7 @@ type Sections = ResumeData["sections"];
 
 /**
  * Resolves a section's display title from its id. Section titles are stored empty by default and
- * resolved (locale-aware) by the caller — mirroring the PDF/DOCX path — so pass a resolver to get
+ * resolved (locale-aware) by the caller - mirroring the PDF/DOCX path - so pass a resolver to get
  * localized headings like "Experience". Without one, the stored (usually empty) title is used.
  */
 export type SectionTitleResolver = (sectionId: string) => string | undefined;
@@ -24,7 +24,7 @@ export type SectionTitleResolver = (sectionId: string) => string | undefined;
 const printedSectionIds = (page: LayoutPage) => [...page.main, ...(page.fullWidth ? [] : page.sidebar)];
 
 /**
- * Serializes resume data to Markdown — a compact, readable format well suited for feeding
+ * Serializes resume data to Markdown - a compact, readable format well suited for feeding
  * into AI agents. Scope the input first with `getResumeExportData(data, target)` to emit only
  * the resume or the cover letter.
  */
@@ -161,10 +161,10 @@ const link = (label: string, url: string) => {
 
 const heading = (title: string) => (title ? `## ${title}` : "");
 
-/** `### Primary — Secondary` with an optional right-aligned meta suffix in parentheses. */
+/** `### Primary - Secondary` with an optional right-aligned meta suffix in parentheses. */
 function entryHeading(primary: string, secondary?: string, meta?: string): string {
 	let line = `### ${primary}`;
-	if (secondary) line += ` — ${secondary}`;
+	if (secondary) line += ` - ${secondary}`;
 	if (meta) line += ` (${meta})`;
 	return line;
 }
@@ -280,7 +280,7 @@ function renderDatedEntries(
 	return blocks.filter(Boolean);
 }
 
-/** Compact one-line entries: `- **Label** — detail: keywords`. */
+/** Compact one-line entries: `- **Label** - detail: keywords`. */
 function renderList(
 	section: { hidden: boolean; title: string; items: { hidden: boolean }[] },
 	map: (item: never) => {
@@ -298,7 +298,7 @@ function renderList(
 	for (const item of items) {
 		const entry = map(item as never);
 		let line = `- **${entry.label}**`;
-		if (entry.detail) line += ` — ${entry.detail}`;
+		if (entry.detail) line += ` - ${entry.detail}`;
 		if (entry.keywords && entry.keywords.length > 0) line += `: ${entry.keywords.join(", ")}`;
 		if (entry.website?.url) line += ` (${link(entry.website.label || entry.website.url, entry.website.url)})`;
 		const description = htmlToMarkdown(entry.description ?? "");

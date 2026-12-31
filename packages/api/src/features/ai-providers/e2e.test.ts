@@ -3,8 +3,7 @@
  *
  * Everything from the oRPC procedure down is the real thing: the router (including its auth
  * middleware and error mapping), the service, `testConnection`, the failure classifier, and the
- * AES-GCM credential encryption. Only the database and the outbound HTTP call are substituted —
- * the database with an in-memory row store, the provider with a stubbed `fetch`.
+ * AES-GCM credential encryption. Only the database and the outbound HTTP call are substituted -  * the database with an in-memory row store, the provider with a stubbed `fetch`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createRouterClient } from "@orpc/server";
@@ -138,12 +137,12 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe("POST /ai-providers/{id}/test — end to end", () => {
+describe("POST /ai-providers/{id}/test - end to end", () => {
 	beforeEach(() => {
 		seedProvider();
 	});
 
-	it("resolves — not rejects — when the provider rejects the key, and explains why", async () => {
+	it("resolves - not rejects - when the provider rejects the key, and explains why", async () => {
 		stubProvider(401, { error: { message: "Incorrect API key provided." } });
 
 		// Before this change the procedure threw BAD_GATEWAY, so this call would reject.

@@ -63,7 +63,7 @@ it.each(templateSchema.options)(
 				area: "Data Science",
 				grade: "Distinction",
 				location: "London, UK",
-				period: "2015 – 2016",
+				period: "2015-2016",
 				dates: { start: "2015", end: "2016", present: false },
 			}),
 		];

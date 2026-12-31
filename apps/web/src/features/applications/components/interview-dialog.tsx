@@ -381,7 +381,7 @@ export function InterviewDialog({
 							emptyMessage={t`No active applications.`}
 							options={pickable.map((item) => ({
 								value: item.id,
-								label: `${item.company} — ${item.role}`,
+								label: `${item.company} - ${item.role}`,
 								keywords: [item.company, item.role],
 							}))}
 							onValueChange={(value) => {

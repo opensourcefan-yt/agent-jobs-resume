@@ -43,7 +43,7 @@ type TypeGroupProps = {
 	onCustomFonts?: () => void;
 };
 
-/** Type: five font pairings (or any font, in Advanced), the text size (9–12.5 pt) and density. */
+/** Type: five font pairings (or any font, in Advanced), the text size (9-12.5 pt) and density. */
 export function TypeGroup({ onCustomFonts }: TypeGroupProps) {
 	const { i18n } = useLingui();
 	const { metadata, write } = useDesign();
@@ -112,7 +112,7 @@ export function TypeGroup({ onCustomFonts }: TypeGroupProps) {
 					}
 				/>
 				<span className="text-xs text-ink-3">
-					<Trans>10–11 recommended</Trans>
+					<Trans>10-11 recommended</Trans>
 				</span>
 			</div>
 

@@ -1,4 +1,4 @@
-// Shared typed contracts for the assistant's tools. Zod is the only runtime import — the
+// Shared typed contracts for the assistant's tools. Zod is the only runtime import - the
 // "ai" package is a devDependency used with `import type` only, so this file stays
 // runtime-universal (consumed by both the API tool definitions and the web chat UI).
 import type { UIDataTypes, UIMessage } from "ai";

@@ -38,8 +38,7 @@ const ITEM_HEADER_ROW_SECTION_TYPES = ["awards", "certifications", "projects", "
  * Exposes the split row inside a section item header so a stylesheet can address it.
  *
  * The row carries `flex-wrap: wrap`, so a long title pushes the trailing date onto its own line.
- * Without this part the row is anonymous — `item-header` selects the box around it, not the row —
- * leaving no way to write `flex-wrap: nowrap`. Shared by every template because the row comes from
+ * Without this part the row is anonymous - `item-header` selects the box around it, not the row -  * leaving no way to write `flex-wrap: nowrap`. Shared by every template because the row comes from
  * the shared section components rather than from any one template. The date column has no such row.
  */
 /** Part key chain passed to `SemanticTemplatePartView`; must match `itemHeaderRowPart.key`. */

@@ -83,6 +83,20 @@ describe("renderResumeWebPage", () => {
 		expect(fold).not.toMatch(/\[data-region\][^}]*flex:1/);
 	});
 
+	it("stacks Europass labels and puts entry dates at the right on a phone", async () => {
+		const data = structuredClone(sampleResumeData);
+		data.metadata.template = "eu";
+		const { html, css } = await renderResumeWebPage({ data });
+		const fold = css.slice(css.indexOf("@media (max-width:640px)"));
+
+		expect(html).toContain("data-eu-section-row");
+		expect(html).toContain("data-eu-entry");
+		expect(html).toContain("data-eu-date");
+		expect(fold).toContain("[data-eu-section-row]{flex-direction:column!important");
+		expect(fold).toContain("[data-eu-entry]{display:grid!important;grid-template-columns:minmax(0,1fr) auto");
+		expect(fold).toContain("[data-eu-date]{grid-column:2;grid-row:1");
+		expect(fold).toContain("[data-eu-entry-meta],[data-eu-entry-line]{grid-column:1/-1;font-size:12pt!important");
+	});
 	it("makes the name the page's heading and section titles its subheadings", async () => {
 		const data = structuredClone(sampleResumeData);
 		const { html } = await renderResumeWebPage({ data });

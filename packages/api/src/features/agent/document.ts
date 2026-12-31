@@ -676,7 +676,7 @@ function resolveResumeEdits(
 						id: generateId(),
 						target: { sectionId: "resume", field: "data" },
 						location: "Resume",
-						before: before.join("\n\n") || "—",
+						before: before.join("\n\n") || "-",
 						after: after.join("\n\n"),
 						snapshot: { before: saved, after: proposed },
 						why: reasons.join("\n"),

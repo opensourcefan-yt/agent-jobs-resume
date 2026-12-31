@@ -57,7 +57,7 @@ const fontDisplayNames: Partial<Record<string, string>> = {
 
 // Per-script Noto web font, split by serif/sans category. These match the
 // actual writing system: Hangul lives only in the KR fonts, Kana only in JP,
-// Arabic glyphs only in the Arabic fonts, etc. — so a Latin or Simplified-
+// Arabic glyphs only in the Arabic fonts, etc. - so a Latin or Simplified-
 // Chinese font cannot render them and produces tofu. Where Noto ships no serif
 // variant for a script (Hebrew, Thai, most Indic scripts), the serif slot reuses the sans font so
 // serif resumes still render real glyphs instead of nothing. All entries are
@@ -94,7 +94,7 @@ const scriptFonts: Record<Script, { serif: string; sansSerif: string }> = {
 	symbols: { serif: "Noto Sans Symbols 2", sansSerif: "Noto Sans Symbols 2" },
 };
 
-// Covers General Punctuation (U+2000–U+206F) and other symbols missing from
+// Covers General Punctuation (U+2000-U+206F) and other symbols missing from
 // many Latin body fonts (e.g. U+2022 BULLET in IBM Plex Serif). react-pdf has
 // no browser-style system fallback, so we register Noto as a last-resort
 // glyph source in the PDF font stack (#3190).
@@ -161,7 +161,7 @@ function getPunctuationFallbackFont(category: FontCategory | null) {
 	return getWebFont(family) ? family : null;
 }
 
-// The Noto CJK faces, 10–15 MB per weight file.
+// The Noto CJK faces, 10-15 MB per weight file.
 const cjkFontFamilies = new Set(
 	Object.entries(scriptFonts)
 		.filter(([script]) => isCjkScript(script as Script))
@@ -200,16 +200,15 @@ export function sortFontWeights<T extends string>(fontWeights: T[]): T[] {
  *
  * The last stored body weight is ambiguous: families are commonly stored as
  * `["400", "600"]` (the default pairing from the typography picker), which
- * renders `<strong>` at SemiBold — nearly indistinguishable from Regular for
+ * renders `<strong>` at SemiBold - nearly indistinguishable from Regular for
  * faces like Open Sans (#3310). Bold text should use the family's true Bold
  * face when one exists.
  *
  * Resolution order:
- * 1. A stored weight at or above Bold (700) that the family actually has —
- *    that is a deliberate bold-class choice by the user, so keep it.
+ * 1. A stored weight at or above Bold (700) that the family actually has -  *    that is a deliberate bold-class choice by the user, so keep it.
  * 2. The family's true Bold face ("700").
  * 3. The heaviest available face at or above SemiBold (600).
- * 4. `null` — the family has no bold-class face; callers keep their existing
+ * 4. `null` - the family has no bold-class face; callers keep their existing
  *    `fontWeights.at(-1)` fallback.
  *
  * `family` may be a PDF fallback stack (`string[]`, see #2986); the primary

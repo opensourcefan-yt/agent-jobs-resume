@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" शुरू होने से पहले ही समाप्त हो जाता है।"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” ऐसा प्रारूप नहीं है जिसे सिस्टम पहचानते हैं, जैसे कि मार्च 2020 – वर्तमान।"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” ऐसा प्रारूप नहीं है जिसे सिस्टम पहचानते हैं, जैसे कि मार्च 2020 - वर्तमान।"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {आपका चुना गया फ़ॉन्ट 
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · {saved} को सहेजा गया"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · यह सर्वर ईमेल नहीं भेज सकता, इसलिए पता यहाँ नहीं बदला जा सकता। इसे चलाने वाले व्यक्ति से पूछें।"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (कॉपी)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1437,7 +1432,7 @@ msgstr "{entry} यह नहीं बताता कि कब। तिथ�
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "{entry} में कोई तिथि नहीं है और यह ऊपर की प्रविष्टि से काटी गई एक वाक्य जैसा लगता है — ऐसा PDF इंपोर्ट के समय किसी बुलेट के बँटने पर होता है। तिथि जोड़ने से यह एक अलग नौकरी जैसा दिखेगा।"
+msgstr "{entry} में कोई तिथि नहीं है और यह ऊपर की प्रविष्टि से काटी गई एक वाक्य जैसा लगता है - ऐसा PDF इंपोर्ट के समय किसी बुलेट के बँटने पर होता है। तिथि जोड़ने से यह एक अलग नौकरी जैसा दिखेगा।"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} साक्षात्कार"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — पत्र पहले ही भेजा गया"
+msgid "{label} - Letter already sent"
+msgstr "{label} - पत्र पहले ही भेजा गया"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {GitHub पर Agent4Jobs Resume को स्टार दें, # स्टार} other {GitHub पर Agent4Jobs Resume को स्टार दें, # स्टार}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{total} में से {start}–{end}"
+msgid "{start}-{end} of {total}"
+msgstr "{total} में से {start}-{end}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ सालाना {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 से यह छिप जाता है"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 पासकी · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 से 11 सबसे अच्छा पढ़ा जाता है"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 अनुशंसित"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "10 मिनट की ब्रीफ़िंग"
@@ -2048,10 +2046,6 @@ msgstr "10 मिनट की ब्रीफ़िंग"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "10 मिनट का संस्करण"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 अनुशंसित"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "2 घंटे पहले"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 वाक्य सबसे अच्छे से पढ़े जाते हैं"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - वर्तमान"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – वर्तमान"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - वर्तमान"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,10 +2309,10 @@ msgstr "एक अंकीय तारीख अलग-अलग देशो�
 msgid "A page is rotated."
 msgstr "एक पेज घुमाया हुआ है।"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
-msgstr "एक जुनूनी परियोजना — {author}।"
+msgstr "एक जुनूनी परियोजना - {author}।"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -2523,7 +2514,6 @@ msgstr "पहुँच का प्राप्तकर्ता <0>{destinat
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API के ज़रिए आपके खाते तक पहुँच, जिसमें आपके दस्तावेज़ और आवेदन पढ़ना, बदलना और हटाना शामिल है।"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "सुलभता"
@@ -3057,6 +3047,7 @@ msgstr "आपकी ज़रूरतों के मुक़ाबले"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "पुरस्कार"
 msgid "Azerbaijani"
 msgstr "अज़रबैजानी"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "बीए, संचार डिजाइन"
@@ -6560,7 +6550,7 @@ msgstr "आपके बदलाव सहेजे नहीं जा सक�
 
 #: src/features/resume/builder/draft.ts
 msgid "Couldn't save your latest changes. They're kept on this device: retry, or leave and they'll be back when you open this resume again."
-msgstr "आपके नवीनतम बदलाव सहेजे नहीं जा सके। वे इस डिवाइस पर रखे गए हैं: दोबारा कोशिश करें, या यहाँ से चले जाएँ — जब आप यह रेज़्यूमे दोबारा खोलेंगे तो वे वापस मिल जाएँगे।"
+msgstr "आपके नवीनतम बदलाव सहेजे नहीं जा सके। वे इस डिवाइस पर रखे गए हैं: दोबारा कोशिश करें, या यहाँ से चले जाएँ - जब आप यह रेज़्यूमे दोबारा खोलेंगे तो वे वापस मिल जाएँगे।"
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -7512,7 +7502,6 @@ msgstr "डिज़ाइन को डिफ़ॉल्ट पर रीस�
 msgid "Design system trade-offs"
 msgstr "डिज़ाइन सिस्टम के समझौते"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "डिज़ाइन सिस्टम"
@@ -8038,10 +8027,6 @@ msgstr "हर काम आपका डेटा साझा करने स
 msgid "Earlier discovery result · last seen {0}"
 msgstr "पिछली खोज का परिणाम · आखिरी बार {0} को देखा"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "दोबारा भेजने पर इस बातचीत के पुराने संदेश और अनुलग्नक इस गंतव्य को भेजे जाएँगे।"
@@ -8390,7 +8375,6 @@ msgstr "इंजीनियरिंग"
 msgid "English"
 msgstr "अंग्रेज़ी"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "अंग्रेजी (मूल)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · रिमोट, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML और CSS"
@@ -9799,6 +9782,7 @@ msgstr "वापस सुना"
 msgid "Hebrew"
 msgstr "हीब्रू"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "हेल्प डेस्क विशेषज्ञ"
 msgid "Help Desk, first level"
 msgstr "हेल्प डेस्क, प्रथम स्तर"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "इंडोनेशियाई"
 msgid "Inferred"
 msgstr "अनुमानित"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "1998 से IT क्षेत्र"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT सेवाएँ"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "यह तुरंत खुलना बंद कर देता है। पहले छोड़ी गई टिप्पणियाँ बनी रहती हैं। आप कभी भी नया लिंक बना सकते हैं।"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "आईटी सहायता"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "इसे इस नौकरी के आवेदन से हटा
 msgid "Italian"
 msgstr "इतालवी"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "इतालवी (मातृभाषा)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "कुंजियाँ आपकी चुनी हुई पहुँच के साथ आपकी ओर से काम करती हैं। नई कुंजियाँ शुरुआत में केवल पढ़ने की अनुमति देती हैं।"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "टेक्स्ट फ़ील्ड के बाहर, <0>?</0> <1>N</1> <2>/</2> और एडिटर के मोड के लिए <3>1</3>–<4>4</4> जैसी कुंजियाँ। अगर आप बोलकर लिखते हैं तो बंद करें।"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "टेक्स्ट फ़ील्ड के बाहर, <0>?</0> <1>N</1> <2>/</2> और एडिटर के मोड के लिए <3>1</3>-<4>4</4> जैसी कुंजियाँ। अगर आप बोलकर लिखते हैं तो बंद करें।"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "आपके साझा किए गए लिंक 30 दिन त
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux और Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "IT services की अधिकांश नई टीमें सेटअप के दौरान अटक जाती थीं और कभी सक्रियण तक नहीं पहुँचती थीं।"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "अधिकांश भर्तीकर्ता 180-320 शब्द पढ़ते हैं। छायांकित बैंड रेंज दिखाता है।"
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "सहेजा नहीं गया"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "सहेजा नहीं गया — यह तथ्य पहले भुला दिया गया था।"
+msgid "Not saved - this fact was forgotten before."
+msgstr "सहेजा नहीं गया - यह तथ्य पहले भुला दिया गया था।"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "भेजा गया संस्करण खोलें"
 msgid "Open Share"
 msgstr "शेयर खोलें"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "व्यक्तिचित्र"
 msgid "Portuguese (Brazil)"
 msgstr "पुर्तगाली (ब्राज़ील)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "पुर्तगाली (मूल)"
@@ -15636,7 +15618,6 @@ msgstr "एक मसौदा प्रस्तावित करता ह�
 msgid "Protect your resume with a password"
 msgstr "अपने रेज़्यूमे को पासवर्ड से सुरक्षित करें"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "प्रोटोटाइपिंग"
@@ -19194,7 +19175,6 @@ msgstr "स्रोत"
 msgid "Spanish"
 msgstr "स्पेनिश"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "स्पैनिश (बी2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "खाता बदल गया। फिर से कोशिश करें।"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "पते में केवल लैटिन अक्षर a–z और संख्याएँ होनी चाहिए, जो एक-एक डैश से अलग की गई हों।"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "पते में केवल लैटिन अक्षर a-z और संख्याएँ होनी चाहिए, जो एक-एक डैश से अलग की गई हों।"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Word दस्तावेज़ का पाठ।"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "थीम"
@@ -21965,7 +21944,6 @@ msgstr "बाद में पूर्ववत करने का विक�
 msgid "Undo resume change"
 msgstr "बायोडाटा परिवर्तन पूर्ववत करें"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "{url} का प्रयोग करें"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "3 से 64 लैटिन अक्षरों a–z, संख्याओं, बिंदुओं, हाइफ़न और अंडरस्कोर का उपयोग करें।"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "3 से 64 लैटिन अक्षरों a-z, संख्याओं, बिंदुओं, हाइफ़न और अंडरस्कोर का उपयोग करें।"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "कोचिंग में उपयोग करें: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "लैटिन अक्षरों a–z, संख्याओं और एकल डैश का उपयोग करें।"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "लैटिन अक्षरों a-z, संख्याओं और एकल डैश का उपयोग करें।"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "एक कॉलम का प्रयोग करें"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "केवल लैटिन अक्षर a–z, संख्याएँ, बिंदु, हाइफ़न और अंडरस्कोर इस्तेमाल करें।"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "केवल लैटिन अक्षर a-z, संख्याएँ, बिंदु, हाइफ़न और अंडरस्कोर इस्तेमाल करें।"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "जब {connectedProvider} कोई पेज नहीं पढ़ �
 msgid "User assistance"
 msgstr "उपयोगकर्ता सहायता"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "उपयोगकर्ता शोध"
@@ -23266,6 +23243,7 @@ msgstr "स्थानांतरण के लिए तैयार"
 msgid "Willing to relocate: not answered"
 msgstr "स्थानांतरण के लिए तैयार: जवाब नहीं दिया"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "AI या नई रिसर्च के बिना काम कर
 msgid "Works without your password, if you added one"
 msgstr "आपके पासवर्ड के बिना काम करता है, अगर आपने कोई जोड़ा है"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

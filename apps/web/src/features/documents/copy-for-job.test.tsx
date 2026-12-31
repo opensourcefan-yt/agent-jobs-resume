@@ -80,13 +80,13 @@ function mount(applicationId?: string) {
 
 it("starts a copy from the base resume, not the job copy edited last, and shows each source's job (J2-03)", async () => {
 	api.documents = [
-		resume("northwind", "Morgan Chen — Northwind Labs", "2026-10-30T12:00:00Z", { company: "Northwind Labs" }),
-		resume("master", "Morgan Chen — master", "2026-10-30T09:00:00Z", null),
+		resume("northwind", "Morgan Chen - Northwind Labs", "2026-10-30T12:00:00Z", { company: "Northwind Labs" }),
+		resume("master", "Morgan Chen - master", "2026-10-30T09:00:00Z", null),
 	];
 	api.applications = [];
 	mount();
 
-	const base = await screen.findByRole("radio", { name: /Morgan Chen — master/ });
+	const base = await screen.findByRole("radio", { name: /Morgan Chen - master/ });
 	expect(base).toBeChecked();
 	expect(screen.getByRole("radio", { name: /Northwind Labs/ })).not.toBeChecked();
 	expect(screen.getByText("Copy for Northwind Labs")).toBeVisible();
@@ -95,15 +95,15 @@ it("starts a copy from the base resume, not the job copy edited last, and shows 
 
 it("falls back to the most recent resume when every resume is a job copy", async () => {
 	api.documents = [
-		resume("older", "Copy — Older", "2026-10-01T00:00:00Z", { company: "Older" }),
-		resume("newer", "Copy — Newer", "2026-10-20T00:00:00Z", { company: "Newer" }),
+		resume("older", "Copy - Older", "2026-10-01T00:00:00Z", { company: "Older" }),
+		resume("newer", "Copy - Newer", "2026-10-20T00:00:00Z", { company: "Newer" }),
 	];
 	mount();
-	expect(await screen.findByRole("radio", { name: /Copy — Newer/ })).toBeChecked();
+	expect(await screen.findByRole("radio", { name: /Copy - Newer/ })).toBeChecked();
 });
 
 it("adds the job right here, then copies the base resume for it (J2-23)", async () => {
-	api.documents = [resume("master", "Morgan Chen — master", "2026-10-30T09:00:00Z", null)];
+	api.documents = [resume("master", "Morgan Chen - master", "2026-10-30T09:00:00Z", null)];
 	api.applications = [];
 	api.create.mockResolvedValue("job-new");
 	api.copyForJob.mockResolvedValue("copy-1");
@@ -136,7 +136,7 @@ it("adds the job right here, then copies the base resume for it (J2-23)", async 
 });
 
 it("retries a lost save with the same request, so the job and its copy are saved once", async () => {
-	api.documents = [resume("master", "Morgan Chen — master", "2026-10-30T09:00:00Z", null)];
+	api.documents = [resume("master", "Morgan Chen - master", "2026-10-30T09:00:00Z", null)];
 	api.create.mockReset();
 	// The first response is lost: the server saved both, the browser never heard.
 	api.copyForJob.mockReset().mockRejectedValueOnce(new Error("offline")).mockResolvedValue("copy-2");

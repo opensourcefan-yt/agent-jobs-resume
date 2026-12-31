@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” สิ้นสุดก่อนที่จะเริ่ม"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” ไม่ใช่แบบฟอร์มที่ระบบรู้จัก เช่น มี.ค. 2020 – ปัจจุบัน"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” ไม่ใช่แบบฟอร์มที่ระบบรู้จัก เช่น มี.ค. 2020 - ปัจจุบัน"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {ฟอนต์ที่คุณเลือกแส�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · บันทึกเมื่อ {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · เซิร์ฟเวอร์นี้ส่งอีเมลไม่ได้ จึงเปลี่ยนที่อยู่อีเมลที่นี่ไม่ได้ โปรดติดต่อผู้ดูแลเซิร์ฟเวอร์"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (สำเนา)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "สัมภาษณ์ {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — ส่งจดหมายแล้ว"
+msgid "{label} - Letter already sent"
+msgstr "{label} - ส่งจดหมายแล้ว"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, other {กดดาวให้ Agent4Jobs Resume บน GitHub, # ดาว}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} จาก {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} จาก {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} ต่อปี ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 คือซ่อน"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 พาสคีย์ · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 ถึง 11 อ่านง่ายที่สุด"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "แนะนำ 10-11"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "สรุปย่อ 10 นาที"
@@ -2048,10 +2046,6 @@ msgstr "สรุปย่อ 10 นาที"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "ฉบับ 10 นาที"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "แนะนำ 10–11"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 ชั่วโมงก่อน"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
-msgstr "2–3 ประโยคอ่านได้ดีที่สุด"
+msgid "2-3 sentences reads best"
+msgstr "2-3 ประโยคอ่านได้ดีที่สุด"
+
+#: src/features/homepage/sheet.tsx
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2019 - Present"
+msgstr "2019 - ปัจจุบัน"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – ปัจจุบัน"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2564 – ปัจจุบัน"
+msgid "2021 - Present"
+msgstr "2564 - ปัจจุบัน"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "วันที่แบบตัวเลขอ่านต่างก
 msgid "A page is rotated."
 msgstr "หน้านี้ถูกหมุน"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "โปรเจกต์จากความหลงใหลโดย {author}"
@@ -2523,7 +2514,6 @@ msgstr "อนุญาตให้เข้าถึงได้ <0>{destinatio
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "เข้าถึงบัญชีของคุณผ่าน API รวมถึงการอ่าน เปลี่ยนแปลง และลบเอกสารและใบสมัครของคุณ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "การเข้าถึง"
@@ -3057,6 +3047,7 @@ msgstr "เทียบกับข้อกำหนดของคุณ"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "รางวัล"
 msgid "Azerbaijani"
 msgstr "อาเซอร์ไบจาน"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "ปริญญาตรีสาขาการออกแบบการสื่อสาร"
@@ -7512,7 +7502,6 @@ msgstr "การออกแบบรีเซ็ตเป็นค่าเร
 msgid "Design system trade-offs"
 msgstr "ข้อดีข้อเสียของระบบการออกแบบ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "ระบบการออกแบบ"
@@ -8038,10 +8027,6 @@ msgstr "ทุกงานจะถามก่อนแชร์ข้อมู
 msgid "Earlier discovery result · last seen {0}"
 msgstr "ผลการค้นหาครั้งก่อน · เห็นล่าสุด {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "ข้อความและไฟล์แนบก่อนหน้าในบทสนทนานี้จะถูกส่งไปยังปลายทางนี้เมื่อคุณส่งอีกครั้ง"
@@ -8390,7 +8375,6 @@ msgstr "วิศวกรรม"
 msgid "English"
 msgstr "ภาษาอังกฤษ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "อังกฤษ (เจ้าของภาษา)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · ทำงานระยะไกล, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML และ CSS"
@@ -9799,6 +9782,7 @@ msgstr "ได้ยินกลับมา"
 msgid "Hebrew"
 msgstr "ฮิบรู"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "ผู้เชี่ยวชาญฝ่ายช่วยเหลื
 msgid "Help Desk, first level"
 msgstr "ฝ่ายช่วยเหลือ ระดับแรก"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "อินโดนีเซีย"
 msgid "Inferred"
 msgstr "อนุมาน"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "สายงาน IT ตั้งแต่ปี 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "บริการ IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "ลิงก์จะหยุดทำงานทันที ความคิดเห็นที่เขียนไว้แล้วยังคงอยู่ คุณสร้างลิงก์ใหม่ได้ทุกเมื่อ"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "การสนับสนุนด้าน IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "รายการนี้จะถูกนำออกจากใบ
 msgid "Italian"
 msgstr "อิตาลี"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "อิตาลี (ภาษาแม่)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "คีย์ดำเนินการในนามของคุณตามสิทธิ์การเข้าถึงที่คุณเลือก คีย์ใหม่จะเริ่มต้นด้วยสิทธิ์อ่านอย่างเดียว"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "แป้น เช่น <0>?</0> <1>N</1> <2>/</2> และ <3>1</3>–<4>4</4> สำหรับโหมดของตัวแก้ไข เมื่ออยู่นอกช่องข้อความ ปิดไว้หากคุณใช้การป้อนด้วยเสียง"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "แป้น เช่น <0>?</0> <1>N</1> <2>/</2> และ <3>1</3>-<4>4</4> สำหรับโหมดของตัวแก้ไข เมื่ออยู่นอกช่องข้อความ ปิดไว้หากคุณใช้การป้อนด้วยเสียง"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "ลิงก์ที่คุณแบ่งปันไว้แล้
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux และ Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "ทีมใหม่ส่วนใหญ่ที่ IT services ติดขัดระหว่างการตั้งค่าและไม่เคยไปถึงขั้นตอนการเปิดใช้งาน"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "นายหน้าส่วนใหญ่อ่านได้ 180–320 คำ แถบสีเทาแสดงช่วง"
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "นายหน้าส่วนใหญ่อ่านได้ 180-320 คำ แถบสีเทาแสดงช่วง"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "ไม่ได้บันทึก"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "ไม่ได้บันทึก — ข้อเท็จจริงนี้เคยถูกลืมไปแล้ว"
+msgid "Not saved - this fact was forgotten before."
+msgstr "ไม่ได้บันทึก - ข้อเท็จจริงนี้เคยถูกลืมไปแล้ว"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "เปิดเวอร์ชันที่ส่งแล้ว"
 msgid "Open Share"
 msgstr "เปิดโหมดแบ่งปัน"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "แนวตั้ง"
 msgid "Portuguese (Brazil)"
 msgstr "โปรตุเกส (บราซิล)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "โปรตุเกส (พื้นเมือง)"
@@ -15636,7 +15618,6 @@ msgstr "เสนอฉบับร่าง ข้อความของค�
 msgid "Protect your resume with a password"
 msgstr "ป้องกันเรซูเม่ของคุณด้วยรหัสผ่าน"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "การสร้างต้นแบบ"
@@ -19194,7 +19175,6 @@ msgstr "แหล่งที่มา"
 msgid "Spanish"
 msgstr "สเปน"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "สเปน (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "บัญชีเปลี่ยนแปลง ลองอีกครั้ง"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "ที่อยู่ต้องประกอบด้วยตัวอักษรละติน a–zและตัวเลขเท่านั้น คั่นด้วยขีดกลางเดี่ยว"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "ที่อยู่ต้องประกอบด้วยตัวอักษรละติน a-zและตัวเลขเท่านั้น คั่นด้วยขีดกลางเดี่ยว"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "ข้อความในเอกสาร Word"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "ธีม"
@@ -21965,7 +21944,6 @@ msgstr "จะมีตัวเลือกเลิกทำให้หลั
 msgid "Undo resume change"
 msgstr "เลิกทำการเปลี่ยนแปลงประวัติย่อ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "ใช้ {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "ใช้ตัวอักษรละติน a–z ตัวเลข จุด ขีดกลาง และขีดล่างตั้งแต่ 3 ถึง 64 ตัว"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "ใช้ตัวอักษรละติน a-z ตัวเลข จุด ขีดกลาง และขีดล่างตั้งแต่ 3 ถึง 64 ตัว"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "ใช้ในการโค้ช: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "ใช้ตัวอักษรละติน a–z ตัวเลข และขีดกลางเดี่ยว"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "ใช้ตัวอักษรละติน a-z ตัวเลข และขีดกลางเดี่ยว"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "ใช้หนึ่งคอลัมน์"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "ใช้เฉพาะตัวอักษรละติน a–z ตัวเลข จุด ขีดกลาง และขีดล่าง"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "ใช้เฉพาะตัวอักษรละติน a-z ตัวเลข จุด ขีดกลาง และขีดล่าง"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "ใช้เมื่อ {connectedProvider} อ่านหน้าไ
 msgid "User assistance"
 msgstr "ความช่วยเหลือผู้ใช้"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "การวิจัยผู้ใช้"
@@ -23266,6 +23243,7 @@ msgstr "ยินดีย้ายถิ่นฐาน"
 msgid "Willing to relocate: not answered"
 msgstr "ยินดีย้ายที่อยู่: ยังไม่ได้ตอบ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "ใช้งานได้โดยไม่ต้องใช้ AI �
 msgid "Works without your password, if you added one"
 msgstr "ใช้ได้โดยไม่ต้องใช้รหัสผ่าน หากคุณเพิ่มไว้"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

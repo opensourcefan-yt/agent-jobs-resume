@@ -392,7 +392,7 @@ export const aiRouter = {
 			operationId: "aiApplicationMatchScore",
 			summary: "Score the linked resume against the job",
 			description:
-				"Compares the application's linked resume with its job description using your AI provider and returns the legacy 0–100 assessment with strengths and evidence gaps. This numeric compatibility endpoint is separate from the qualitative in-app Fit review.",
+				"Compares the application's linked resume with its job description using your AI provider and returns the legacy 0-100 assessment with strengths and evidence gaps. This numeric compatibility endpoint is separate from the qualitative in-app Fit review.",
 			...reserved,
 		})
 		.input(z.object({ id: z.string() }))
@@ -497,7 +497,7 @@ export const aiRouter = {
 				const aiUsage = await readAiUsage(context.user.id, aiOperationIds);
 				const letter = await coverLetterService.create({
 					userId: context.user.id,
-					name: `${application.company} — ${application.role}`.slice(0, 100),
+					name: `${application.company} - ${application.role}`.slice(0, 100),
 					content: "",
 					applicationId: input.id,
 					...(resume ? { resumeId: resume.id } : {}),

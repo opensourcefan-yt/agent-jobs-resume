@@ -212,7 +212,7 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 					/>
 					<ListRow
 						title={
-							discoveryLive ? t`Runs with this server's web-search connection` : t`Runs with ${provider?.label ?? "—"}`
+							discoveryLive ? t`Runs with this server's web-search connection` : t`Runs with ${provider?.label ?? "-"}`
 						}
 						secondary={t`Your provider may charge for each run`}
 						last
@@ -226,8 +226,8 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 						{discoveryLive
 							? t`Discovery uses the web-search connection configured by your server administrator.`
 							: schedule.kind === "prepare"
-								? t`Each run sends your interview, application, resume and Knowledge to ${connection ? new URL(connection.host).host : "—"} with your key.`
-								: t`Each run sends your target roles, places and pay to ${connection ? new URL(connection.host).host : "—"} with your key.`}
+								? t`Each run sends your interview, application, resume and Knowledge to ${connection ? new URL(connection.host).host : "-"} with your key.`
+								: t`Each run sends your target roles, places and pay to ${connection ? new URL(connection.host).host : "-"} with your key.`}
 					</Text>
 				</View>
 				{paused ? (

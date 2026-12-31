@@ -63,7 +63,7 @@ I controlli di condivisione appartengono ai metadati del curriculum, fuori dall'
 | `hideContactDetails`  | Oscura i campi di contatto dedicati nelle rappresentazioni pubbliche. Il valore predefinito è `false`.                                                                                                    |
 | `isPrimary`           | Seleziona il curriculum dell'account per `/<username>` e il suo dominio verificato. Solo un curriculum pubblicato può diventare principale.                                                                   |
 
-I valori `slug` nuovi o modificati devono essere di 1–64 caratteri: lettere latine a–z e numeri separati da trattini singoli.
+I valori `slug` nuovi o modificati devono essere di 1-64 caratteri: lettere latine a-z e numeri separati da trattini singoli.
 Un valore non valido restituisce `INVALID_SLUG` (HTTP 400). Letture e aggiornamenti che conservano uno slug legacy invariato restano
 supportati. Le rinomine conservano un vecchio indirizzo per 30 giorni.
 
@@ -187,11 +187,11 @@ Le esportazioni accettano `pdf`, `docx`, `odt`, `md` o `json` e restituiscono un
 
 ## Paginazione e aggiornamenti parziali
 
-Gli endpoint di raccolta supportano `limit` (1–100) e `offset` (a base zero). Per le risposte array esistenti, omettere entrambi conserva l'array completo per compatibilità. Fornire solo `offset` seleziona una dimensione di pagina di 20. L'header `X-Total-Count` riferisce il totale prima del taglio; le risposte paginate includono anche `X-Limit` e `X-Offset`. L'elenco delle lettere di presentazione conserva la sua risposta `{ items, total }` esistente e la paginazione predefinita.
+Gli endpoint di raccolta supportano `limit` (1-100) e `offset` (a base zero). Per le risposte array esistenti, omettere entrambi conserva l'array completo per compatibilità. Fornire solo `offset` seleziona una dimensione di pagina di 20. L'header `X-Total-Count` riferisce il totale prima del taglio; le risposte paginate includono anche `X-Limit` e `X-Offset`. L'elenco delle lettere di presentazione conserva la sua risposta `{ items, total }` esistente e la paginazione predefinita.
 
 Le candidature espongono anche `GET /applications/summary` per le viste elenco. Accetta gli stessi parametri `status`, `tags`, `limit` e `offset` di `GET /applications`, ma restituisce solo campi elenco leggeri e attività di fase/colloquio; descrizioni del lavoro, note, requisiti, metadati AI e campi dei documenti caricati sono omessi. Usa `GET /applications/{id}` quando ti servono i dettagli completi di una candidatura. La risposta originale `/applications` resta invariata per le integrazioni che richiedono l'oggetto candidatura completo.
 
-Imposta `includeInitialDetails` (0–6) per allegare oggetti `initialDetail` completi per le prime candidature negli ordini elenco predefiniti web e mobile. Un valore N include l'unione delle prime N righe di ciascun client, così al massimo 2N righe ricevono dettagli completi; le candidature chiuse sono escluse a meno che non siano selezionate esplicitamente con `status`. Ometti il parametro per mantenere la risposta interamente leggera.
+Imposta `includeInitialDetails` (0-6) per allegare oggetti `initialDetail` completi per le prime candidature negli ordini elenco predefiniti web e mobile. Un valore N include l'unione delle prime N righe di ciascun client, così al massimo 2N righe ricevono dettagli completi; le candidature chiuse sono escluse a meno che non siano selezionate esplicitamente con `status`. Ometti il parametro per mantenere la risposta interamente leggera.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

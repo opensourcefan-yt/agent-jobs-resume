@@ -55,8 +55,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" தொடங்கும் முன் முடிவடைகிறது."
 
 #: src/features/builder/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” என்பது மார்ச் 2020 – தற்சமயம் போன்ற அமைப்புகள் அங்கீகரிக்கும் வடிவம் அல்ல."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” என்பது மார்ச் 2020 - தற்சமயம் போன்ற அமைப்புகள் அங்கீகரிக்கும் வடிவம் அல்ல."
 
 #: src/features/builder/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -74,7 +74,7 @@ msgstr "“{value}” சாதாரண உரையாகப் படிக�
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" இன்றிலிருந்து தொடங்குகிறது. ஆண்டைச் சரிபார்க்கவும் அல்லது தற்போதையதாகக் குறிக்கவும்."
 
-#. placeholder {0}: lowerFirst(profile.data?.priorities ?? "—")
+#. placeholder {0}: lowerFirst(profile.data?.priorities ?? "-")
 #: src/features/career/offers.tsx
 msgid "\"Better for you\" follows your priorities: {0}."
 msgstr "“உங்களுக்கு ஏற்றது” உங்கள் முன்னுரிமைகளைப் பின்பற்றுகிறது: {0}."
@@ -407,7 +407,7 @@ msgstr "{entry} எப்போது என்று கூறவில்ல�
 
 #: src/features/builder/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "{entry} உள்ளீட்டிற்குத் தேதிகள் இல்லை; அதன் மேலே உள்ள உள்ளீட்டிலிருந்து வெட்டப்பட்ட ஒரு வாக்கியம் போல் தோன்றுகிறது — PDF இறக்குமதி ஒரு புல்லட்டைப் பிளக்கும்போது இது நேர்கிறது. தேதிகளைச் சேர்த்தால் அது தனியான ஒரு வேலையாகத் தோன்றும்."
+msgstr "{entry} உள்ளீட்டிற்குத் தேதிகள் இல்லை; அதன் மேலே உள்ள உள்ளீட்டிலிருந்து வெட்டப்பட்ட ஒரு வாக்கியம் போல் தோன்றுகிறது - PDF இறக்குமதி ஒரு புல்லட்டைப் பிளக்கும்போது இது நேர்கிறது. தேதிகளைச் சேர்த்தால் அது தனியான ஒரு வேலையாகத் தோன்றும்."
 
 #: src/features/builder/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -551,7 +551,7 @@ msgid "1 week"
 msgstr "1 வாரம்"
 
 #: src/features/builder/design/TypographyScreen.tsx
-msgid "10–11 recommended"
+msgid "10-11 recommended"
 msgstr "10-11 பரிந்துரைக்கப்படுகிறது"
 
 #: src/features/builder/share/share-screen.tsx
@@ -571,7 +571,7 @@ msgid "2 weeks"
 msgstr "2 வாரங்கள்"
 
 #: src/features/builder/description/DescriptionScreen.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 வாக்கியங்கள் சிறப்பாகப் படிக்கின்றன"
 
 #: src/features/career/coach.tsx
@@ -2883,12 +2883,12 @@ msgstr "ஒவ்வொரு தேவையும் சுயவிவரம�
 msgid "Each role reads as one entry"
 msgstr "ஒவ்வொரு பதவியும் ஒரு பதிவாகப் படிக்கப்படுகிறது"
 
-#. placeholder {0}: connection ? new URL(connection.host).host : "—"
+#. placeholder {0}: connection ? new URL(connection.host).host : "-"
 #: src/features/career/schedules.tsx
 msgid "Each run sends your interview, application, resume and Knowledge to {0} with your key."
 msgstr "ஒவ்வொரு இயக்கமும் நேர்காணல், விண்ணப்பம், சுயவிவரம், அறிவை உங்கள் விசையுடன் {0} க்கு அனுப்பும்."
 
-#. placeholder {0}: connection ? new URL(connection.host).host : "—"
+#. placeholder {0}: connection ? new URL(connection.host).host : "-"
 #: src/features/career/schedules.tsx
 msgid "Each run sends your target roles, places and pay to {0} with your key."
 msgstr "ஒவ்வொரு இயக்கமும் இலக்குப் பதவிகள், இடங்கள், ஊதியத்தை உங்கள் விசையுடன் {0} க்கு அனுப்பும்."
@@ -5199,7 +5199,7 @@ msgstr "முதல் பக்கங்கள் மட்டுமே சர
 
 #: src/api/ai-consent.ts
 msgid "Only the resume you selected and enabled shared Knowledge you opted into are sent through your server to this AI connection for editable target-role drafts. Application profiles, saved answers and private application facts are excluded."
-msgstr "திருத்தக்கூடிய இலக்குப் பதவி வரைவுகளுக்கு, நீங்கள் தேர்ந்தெடுத்த ரெஸ்யூம் மட்டும் — நீங்கள் விருப்பம் தெரிவித்த பகிர்ந்த அறிவுத் தளத்துடன் — உங்கள் சேவையகம் வழியாக இந்த AI இணைப்புக்கு அனுப்பப்படுகிறது. விண்ணப்ப சுயவிவரங்கள், சேமித்த பதில்கள் மற்றும் தனிப்பட்ட விண்ணப்ப உண்மைகள் சேர்க்கப்படாது."
+msgstr "திருத்தக்கூடிய இலக்குப் பதவி வரைவுகளுக்கு, நீங்கள் தேர்ந்தெடுத்த ரெஸ்யூம் மட்டும் - நீங்கள் விருப்பம் தெரிவித்த பகிர்ந்த அறிவுத் தளத்துடன் - உங்கள் சேவையகம் வழியாக இந்த AI இணைப்புக்கு அனுப்பப்படுகிறது. விண்ணப்ப சுயவிவரங்கள், சேமித்த பதில்கள் மற்றும் தனிப்பட்ட விண்ணப்ப உண்மைகள் சேர்க்கப்படாது."
 
 #: src/api/ai-consent.ts
 msgid "Only the search query and search countries go to your server's web search service. Resumes, Knowledge, application profiles and saved answers are not sent. The search service may charge. Results wait in Today; no applications are submitted."
@@ -6349,7 +6349,7 @@ msgstr "சுற்று"
 msgid "Routines"
 msgstr "வழக்கங்கள்"
 
-#. placeholder {0}: provider?.label ?? "—"
+#. placeholder {0}: provider?.label ?? "-"
 #: src/features/career/schedules.tsx
 msgid "Runs with {0}"
 msgstr "{0} உடன் இயங்கும்"
@@ -8141,8 +8141,8 @@ msgstr "நிறத்தைப் பயன்படுத்தவும்"
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "லத்தீன் எழுத்துக்கள் a–z, எண்கள் மற்றும் ஒற்றை கோடுகளைப் பயன்படுத்தவும்."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "லத்தீன் எழுத்துக்கள் a-z, எண்கள் மற்றும் ஒற்றை கோடுகளைப் பயன்படுத்தவும்."
 
 #: src/features/builder/check/issues.ts
 msgid "Use one column"

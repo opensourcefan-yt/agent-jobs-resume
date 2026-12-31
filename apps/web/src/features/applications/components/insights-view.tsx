@@ -295,7 +295,7 @@ function Meters({ rows, nameWidth, label }: MetersProps) {
 }
 
 const FLOW_FONT = "var(--font-ui)";
-// RxR mark ~18px wide in the 256-unit icon viewBox (the mark's glyphs span y ≈ 36–220).
+// RxR mark ~18px wide in the 256-unit icon viewBox (the mark's glyphs span y ≈ 36-220).
 const ICON_SCALE = 18 / 256;
 const FLOW_LABEL_MAX = 18;
 
@@ -322,7 +322,7 @@ async function uiFontFace(): Promise<string | null> {
 		try {
 			rules = sheet.cssRules;
 		} catch {
-			continue; // cross-origin stylesheet — not readable
+			continue; // cross-origin stylesheet - not readable
 		}
 		for (const rule of Array.from(rules ?? [])) {
 			if (!(rule instanceof CSSFontFaceRule)) continue;
@@ -330,7 +330,7 @@ async function uiFontFace(): Promise<string | null> {
 			if (family !== uiFamily) continue;
 			if ((rule.style.getPropertyValue("font-style") || "normal") !== "normal") continue;
 			// Keep only the basic-latin subset (covers the chart's English labels). CSSOM normalizes
-			// its range to "U+0-FF" — i.e. "U+" then all-zero start — so match that, not "U+0000".
+			// its range to "U+0-FF" - i.e. "U+" then all-zero start - so match that, not "U+0000".
 			const range = rule.style.getPropertyValue("unicode-range");
 			if (range && !/U\+0{1,4}-/i.test(range)) continue;
 			const url = rule.style.getPropertyValue("src").match(/url\(["']?([^"')]+\.woff2)["']?\)/)?.[1];
@@ -434,7 +434,7 @@ function PipelineFlow({ ref, funnel, active, closed }: PipelineFlowProps) {
 				</g>
 			)}
 
-			{/* connecting bands — drawn center-to-center so they pass *behind* the bars (rendered next, on top),
+			{/* connecting bands - drawn center-to-center so they pass *behind* the bars (rendered next, on top),
 			    leaving a single continuous flow with no seam at each stage. */}
 			{bars.slice(0, -1).map((bar, i) => {
 				const next = bars[i + 1];

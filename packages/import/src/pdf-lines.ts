@@ -18,7 +18,7 @@ import {
 /**
  * Turns a PDF into the plain lines `parseResumeText` reads.
  *
- * The extraction itself is the ATS checker's — same worker configuration, same size and password
+ * The extraction itself is the ATS checker's - same worker configuration, same size and password
  * guards and font-relative line clustering. Import-specific ordering keeps body columns separate:
  * the ATS text is prose, while the importer splits header rows on runs of two or more spaces, so a
  * tabbed "Company    Role    Location" has to survive as three fields rather than one phrase.

@@ -191,7 +191,7 @@ export function completeBoardSeed(state: Row, empty: boolean) {
 			updatedAt: at,
 		});
 	};
-	// W1–W4's saved work for Lumen, as the boards draw it.
+	// W1-W4's saved work for Lumen, as the boards draw it.
 	const requirement = (text: string, origin: "posting" | "inferred", status: string, evidence = "") => ({
 		text,
 		origin,

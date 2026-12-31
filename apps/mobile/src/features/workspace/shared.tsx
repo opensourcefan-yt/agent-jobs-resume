@@ -1,4 +1,4 @@
-// What every workspace screen (W1–W5, Debrief, Library) reads, and the AI run they share: S7 approval before the
+// What every workspace screen (W1-W5, Debrief, Library) reads, and the AI run they share: S7 approval before the
 // first send of each kind, a Working label with Stop while it runs, `error` and the person's words kept on failure.
 import type { DataKind } from "@/data";
 import { t } from "@lingui/core/macro";

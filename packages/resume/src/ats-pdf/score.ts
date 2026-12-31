@@ -19,7 +19,7 @@ const BLOCKER_CATEGORY_PENALTY = 60;
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 export type ScoreBreakdown = {
-	/** 0–100 integer. Integers only: a parse check has no business reporting 82.4. */
+	/** 0-100 integer. Integers only: a parse check has no business reporting 82.4. */
 	score: number;
 	categories: PdfCategoryScore[];
 	cappedBy: PdfRuleCode[];

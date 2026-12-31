@@ -29,7 +29,7 @@ async function renderResume(data: ResumeData, template: Template = "onyx"): Prom
 
 /** Runs the real browser pipeline in Node: pdf.js -> harvest -> analyze. */
 async function analyze(bytes: Uint8Array, options: { name?: string } = {}) {
-	// PDF.js transfers the buffer it is handed, detaching it — so each run gets its own copy and a
+	// PDF.js transfers the buffer it is handed, detaching it - so each run gets its own copy and a
 	// caller can analyse the same file twice.
 	const loadingTask = getDocument({ data: new Uint8Array(bytes), fontExtraProperties: true });
 
@@ -74,8 +74,8 @@ describe("a resume rendered by this app", () => {
 		const document = buildExtractedDocument(raw);
 		const { dates } = buildResumeSemantics(raw, document, { now: NOW });
 
-		expect(document.lines.map((line) => line.text)).toContain("Clinical Research Coordinator 2022 – Present");
-		expect(dates.map((date) => date.raw)).toEqual(["2022 – Present", "2019 – 2022", "2013 – 2017", "2023 – Present"]);
+		expect(document.lines.map((line) => line.text)).toContain("Clinical Research Coordinator 2022 - Present");
+		expect(dates.map((date) => date.raw)).toEqual(["2022 - Present", "2019-2022", "2013-2017", "2023 - Present"]);
 		expect(dates.every((date) => date.kind === "range" && date.parsed)).toBe(true);
 		expect(failedCodes(report)).not.toContain("NO_DATES_FOUND");
 	});
@@ -124,7 +124,7 @@ describe("adversarial files", () => {
 		const { raw, report } = await analyze(fixture("outlined-text.pdf"), { name: "outlined.pdf" });
 
 		expect(raw.pages[0]?.items).toHaveLength(0);
-		// The page is dense with drawing operations and empty of words — exactly the trap.
+		// The page is dense with drawing operations and empty of words - exactly the trap.
 		expect(raw.pages[0]?.operators?.pathOpCount ?? 0).toBeGreaterThan(0);
 		expect(failedCodes(report)).toContain("NO_TEXT_LAYER");
 	});

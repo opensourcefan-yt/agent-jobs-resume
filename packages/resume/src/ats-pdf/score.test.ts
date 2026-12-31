@@ -33,7 +33,7 @@ describe("scoreChecks", () => {
 		expect(breakdown.cappedBy).toEqual(["NO_TEXT_LAYER", "NO_EMAIL"]);
 	});
 
-	it("always produces an integer inside 0–100", () => {
+	it("always produces an integer inside 0-100", () => {
 		fc.assert(
 			fc.property(resultsArbitrary, (results) => {
 				const { score } = scoreChecks(results);

@@ -98,7 +98,7 @@ describe("resolveBoldFontWeight (#3310)", () => {
 	});
 
 	it("uses the heaviest face at or above SemiBold when the family has no Bold face", () => {
-		// Londrina Solid ships 100/300/400/900 — no 700, so its 900 is the
+		// Londrina Solid ships 100/300/400/900 - no 700, so its 900 is the
 		// only bold-class face available.
 		expect(resolveBoldFontWeight("Londrina Solid", ["300", "400"])).toBe("900");
 	});

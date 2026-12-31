@@ -411,7 +411,7 @@ export function fixtureWrite(operation: string, input: Row, state: FixtureState)
 			...structuredClone(source),
 			id: input.newId ?? id(),
 			copyRequest: JSON.stringify(input),
-			name: input.name ?? `${source.name} — ${application?.company ?? "Copy"}`,
+			name: input.name ?? `${source.name} - ${application?.company ?? "Copy"}`,
 			applicationId: application?.id ?? null,
 			isPublic: false,
 			isPrimary: false,

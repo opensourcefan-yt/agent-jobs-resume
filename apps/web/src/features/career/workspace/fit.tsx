@@ -32,7 +32,7 @@ import { client, orpc } from "@/libs/orpc/client";
 type FitItem = SavedItem & { data: SavedData<"fit"> };
 type Requirement = SavedData<"fit">["requirements"][number];
 
-/** W1–W3: each requirement from the posting against the user's evidence, with gaps closed in place. */
+/** W1-W3: each requirement from the posting against the user's evidence, with gaps closed in place. */
 export function FitTab(props: WorkspaceTabProps) {
 	const { application, version } = props;
 	const saved = useSavedItems(application.id);

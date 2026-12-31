@@ -19,8 +19,7 @@ const TEMPLATE_FROM = [0, 0.05, 0.14, 0.24, 0.34, 0.44, 0.54];
 const TEMPLATE_AT = [0.05, 0.14, 0.24, 0.34, 0.44, 0.54, 0.64];
 
 /**
- * The contact sheet the scene zooms out to: seven per row as in the original, 21 sheets in all —
- * the 20 real templates, Europass and Global included, around Davide's page in the middle cell.
+ * The contact sheet the scene zooms out to: seven per row as in the original, 21 sheets in all -  * the 20 real templates, Europass and Global included, around Davide's page in the middle cell.
  * Alex Morgan is not in this grid.
  */
 const SHEET_COLUMNS = 7;

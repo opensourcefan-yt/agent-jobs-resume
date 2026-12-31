@@ -60,7 +60,7 @@ export type TextProps = Omit<RNTextProps, "style"> & {
 	weight?: 400 | 500 | 600 | 700;
 	align?: TextStyle["textAlign"];
 	style?: RNTextProps["style"];
-	/** A run drawn right after this text on the same line (J3's "9–15 Nov · Berlin time"). */
+	/** A run drawn right after this text on the same line (J3's "9-15 Nov · Berlin time"). */
 	after?: ReactNode;
 	/**
 	 * With `numberOfLines`: a cut text ends at a whole word and "…" (a preview, as B3's description card), measured by

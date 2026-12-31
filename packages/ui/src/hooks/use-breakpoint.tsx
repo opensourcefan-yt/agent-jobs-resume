@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** Design-system breakpoints: mobile < 640, tablet 640–1023, desktop ≥ 1024, wide ≥ 1280. */
+/** Design-system breakpoints: mobile < 640, tablet 640-1023, desktop ≥ 1024, wide ≥ 1280. */
 export type Breakpoint = "mobile" | "tablet" | "desktop" | "wide";
 
 const QUERIES = {

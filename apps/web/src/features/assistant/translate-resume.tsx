@@ -41,7 +41,7 @@ export function TranslateResume({ resumeId, onClose }: TranslateResumeProps) {
 	const fallbackLocale: Locale = sourceLocale === "de-DE" ? "en-US" : "de-DE";
 	const locale = chosenLocale && chosenLocale !== sourceLocale ? chosenLocale : fallbackLocale;
 	const sourceName = useResumeStore((state) => (state.resume?.id === resumeId ? state.resume.name : ""));
-	const copyName = `${sourceName} — ${i18n._(localeMap[locale])}`;
+	const copyName = `${sourceName} - ${i18n._(localeMap[locale])}`;
 	const [busy, setBusy] = useState(false);
 	const active = useRef(false);
 	const create = async () => {
@@ -55,7 +55,7 @@ export function TranslateResume({ resumeId, onClose }: TranslateResumeProps) {
 			const language = i18n._(localeMap[locale]);
 			const copy = await client.resume.duplicate({
 				id: resumeId,
-				name: `${source.name} — ${language}`,
+				name: `${source.name} - ${language}`,
 				pageLocale: locale,
 			});
 			void queryClient.invalidateQueries({ queryKey: orpc.documents.key() });

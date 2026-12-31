@@ -167,7 +167,7 @@ const applicationSummaryWithInitialDetailSchema = applicationSummarySchema.exten
 });
 
 // Fields a client is allowed to set/change. `status`, `activity` and AI-owned fields are
-// excluded here — status changes go through the auto-logging update path, activity through
+// excluded here - status changes go through the auto-logging update path, activity through
 // addNote, and AI fields are written only by the (reserved) AI procedures.
 const editableSchema = applicationSchema.pick({
 	company: true,

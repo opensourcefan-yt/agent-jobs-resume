@@ -277,7 +277,7 @@ it.each([
 	expect(
 		agendaRows.slice(0, 2).map((row) => {
 			const [weekday, day] = Array.from(row.querySelectorAll("span span"), (part) => part.textContent);
-			return `${weekday} ${day} · ${row.textContent?.match(/(\d\d:\d\d)–/)?.[1]}`;
+			return `${weekday} ${day} · ${row.textContent?.match(/(\d\d:\d\d)-/)?.[1]}`;
 		}),
 	).toEqual(when);
 	expect(agendaRows.map((row) => row.getAttribute("href"))).toEqual(

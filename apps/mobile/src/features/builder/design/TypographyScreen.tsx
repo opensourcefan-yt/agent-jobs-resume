@@ -1,4 +1,4 @@
-// Typography (from B6): font pairing as 64 pt rows, the text size stepper (0.5 pt steps, 10–11 recommended) and
+// Typography (from B6): font pairing as 64 pt rows, the text size stepper (0.5 pt steps, 10-11 recommended) and
 // density. Every change applies at once with `selection` and offers Undo in a toast.
 import { t } from "@lingui/core/macro";
 import { View } from "react-native";
@@ -74,7 +74,7 @@ export function TypographyScreen() {
 			<FieldLabel>{t`Text size`}</FieldLabel>
 			<ListRow
 				title={points(size)}
-				secondary={size < ATS_MIN ? t`Body text is very small` : t`10–11 recommended`}
+				secondary={size < ATS_MIN ? t`Body text is very small` : t`10-11 recommended`}
 				top
 				last
 				trailing={

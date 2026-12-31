@@ -94,7 +94,7 @@ function titleAndSubtitle(primary: string, secondary: string, rightText?: string
 	const children: (TextRun | ExternalHyperlink)[] = [new TextRun({ text: primary, bold, ...baseRun })];
 
 	if (secondary) {
-		children.push(new TextRun({ text: ` — ${secondary}`, ...baseRun }));
+		children.push(new TextRun({ text: ` - ${secondary}`, ...baseRun }));
 	}
 
 	if (rightText) {
@@ -188,7 +188,7 @@ const renderExperience = (section: Sections["experience"], colorHex: string) =>
 					spacing: { before: 80 },
 					children: [
 						new TextRun({ text: role.position, bold: true, italics: true, ...baseRun }),
-						...(role.period ? [new TextRun({ text: ` — ${role.period}`, italics: true, ...baseRun })] : []),
+						...(role.period ? [new TextRun({ text: ` - ${role.period}`, italics: true, ...baseRun })] : []),
 					],
 				}),
 				...(role.description ? htmlToParagraphs(role.description, getHtmlStyle()) : []),
@@ -214,7 +214,7 @@ const renderSkills = (section: Sections["skills"], colorHex: string) =>
 	renderEntries(section, colorHex, (item, baseRun) => {
 		const asList = section.keywordLayout === "list";
 		const children: TextRun[] = [new TextRun({ text: item.name, bold: true, ...baseRun })];
-		if (item.proficiency) children.push(new TextRun({ text: ` — ${item.proficiency}`, ...baseRun }));
+		if (item.proficiency) children.push(new TextRun({ text: ` - ${item.proficiency}`, ...baseRun }));
 		if (!asList && item.keywords.length > 0)
 			children.push(new TextRun({ text: `: ${item.keywords.join(", ")}`, ...baseRun }));
 
@@ -238,7 +238,7 @@ const nameLine = (name: string, suffix: string, baseRun: BaseRun) =>
 
 const renderLanguages = (section: Sections["languages"], colorHex: string) =>
 	renderEntries(section, colorHex, (item, baseRun) => [
-		nameLine(item.language, item.fluency ? ` — ${item.fluency}` : "", baseRun),
+		nameLine(item.language, item.fluency ? ` - ${item.fluency}` : "", baseRun),
 	]);
 
 const renderInterests = (section: Sections["interests"], colorHex: string) =>
@@ -277,7 +277,7 @@ const renderReferences = (section: Sections["references"], colorHex: string) =>
 			spacing: { before: 120 },
 			children: [
 				new TextRun({ text: item.name, bold: true, ...baseRun }),
-				...(item.position ? [new TextRun({ text: ` — ${item.position}`, ...baseRun })] : []),
+				...(item.position ? [new TextRun({ text: ` - ${item.position}`, ...baseRun })] : []),
 			],
 		}),
 		...(item.phone ? [new Paragraph({ children: [new TextRun({ text: item.phone, ...baseRun })] })] : []),
@@ -286,7 +286,7 @@ const renderReferences = (section: Sections["references"], colorHex: string) =>
 
 const renderProfiles = (section: Sections["profiles"], colorHex: string) =>
 	renderEntries(section, colorHex, (item, baseRun) => [
-		nameLine(item.network, item.username ? ` — ${item.username}` : "", baseRun),
+		nameLine(item.network, item.username ? ` - ${item.username}` : "", baseRun),
 		...websiteParagraph(item.website.url, item.website.label),
 	]);
 
@@ -339,7 +339,7 @@ export function renderCustomSection(section: CustomSection, colorHex: string): P
 		return paragraphs;
 	}
 
-	// Cover letter type — render recipient + content
+	// Cover letter type - render recipient + content
 	if (sectionType === "cover-letter") {
 		const paragraphs: Paragraph[] = [];
 		for (const item of visibleItems) {

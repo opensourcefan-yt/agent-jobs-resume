@@ -13,17 +13,17 @@ const application = {
 const resume = {
 	id: "resume",
 	type: "resume" as const,
-	name: "CEDAR — Portfolio",
+	name: "CEDAR - Portfolio",
 	isLocked: false,
 	trashedAt: null,
 	application: null,
 };
-const letter = { ...resume, id: "letter", type: "letter" as const, name: "Cedar — Introduction" };
+const letter = { ...resume, id: "letter", type: "letter" as const, name: "Cedar - Introduction" };
 
 describe("company-named document suggestions", () => {
 	it("uses the first eligible match of each kind without stealing another job's document", () => {
 		const candidates = [
-			{ ...resume, id: "unrelated", name: "Orbit — Portfolio" },
+			{ ...resume, id: "unrelated", name: "Orbit - Portfolio" },
 			{ ...resume, id: "locked", isLocked: true },
 			{ ...resume, id: "trashed", trashedAt: new Date() },
 			{ ...resume, id: "other-job", application: { id: "another-job" } },

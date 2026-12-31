@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "„{value}” se termină înainte de a începe."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "„{value}” nu este un format pe care sistemele îl recunosc, de exemplu mar. 2020 – prezent."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "„{value}” nu este un format pe care sistemele îl recunosc, de exemplu mar. 2020 - prezent."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Fontul selectat nu poate afișa {list}. Apare ca “?�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · salvat {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Acest server nu poate trimite e-mailuri, așa că adresa nu poate fi schimbată aici. Întrebați persoana care îl administrează."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (copie)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "{kind} interviu"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Scrisoare deja trimisă"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Scrisoare deja trimisă"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Dă o stea pentru Agent4Jobs Resume pe GitHub, # stea} few {Dă o stea pentru Agent4Jobs Resume pe GitHub, # stele} other {Dă o stea pentru Agent4Jobs Resume pe GitHub, # de stele}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} din {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} din {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} pe an ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 îl ascunde"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2039,7 +2033,11 @@ msgstr "1 cheie de acces · {first}"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
-msgstr "10–11 se citește cel mai bine"
+msgstr "10-11 se citește cel mai bine"
+
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 recomandat"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
@@ -2048,10 +2046,6 @@ msgstr "Briefing de 10 minute"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Versiunea de 10 minute"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 recomandat"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "Cu 2 ore înainte"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 propoziții se citesc cel mai bine"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - Prezent"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – Prezent"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – Prezent"
+msgid "2021 - Present"
+msgstr "2026 - Prezent"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "O dată numerică este citită diferit în funcție de țară."
 msgid "A page is rotated."
 msgstr "O pagină este rotită."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Un proiect din pasiune de {author}."
@@ -2410,7 +2401,7 @@ msgstr "Un plan cronometrat, deschiderea dvs., poveștile de pregătit și într
 
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
-msgstr "A–Z"
+msgstr "A-Z"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2523,7 +2514,6 @@ msgstr "Accesul este acordat <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Accesarea contului prin API, inclusiv citirea, modificarea și ștergerea documentelor și candidaturilor dvs."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Accesibilitate"
@@ -3057,6 +3047,7 @@ msgstr "Față de cerințele dvs."
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Distincții"
 msgid "Azerbaijani"
 msgstr "Azeră"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Design de comunicare"
@@ -7512,7 +7502,6 @@ msgstr "Design resetat la valorile implicite"
 msgid "Design system trade-offs"
 msgstr "Compromisuri în design system"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Sisteme de design"
@@ -8038,10 +8027,6 @@ msgstr "Fiecare sarcină cere permisiunea înainte de a vă partaja datele."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Rezultat anterior al descoperirii · văzut ultima dată {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr "Experiență anterioară"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Mesajele și atașamentele anterioare din această conversație vor fi trimise către această destinație când trimiteți din nou."
@@ -8390,7 +8375,6 @@ msgstr "Inginerie"
 msgid "English"
 msgstr "Engleză"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "engleză (nativ)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · La distanță, UE"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML și CSS"
@@ -9799,6 +9782,7 @@ msgstr "auzit înapoi"
 msgid "Hebrew"
 msgstr "Ebraică"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Specialist Help Desk"
 msgid "Help Desk, first level"
 msgstr "Help Desk, primul nivel"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Indoneziană"
 msgid "Inferred"
 msgstr "Dedus"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr "Formare în informatică criminalistică"
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "Domeniul IT din 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Servicii IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Nu se mai deschide imediat. Comentariile deja lăsate se păstrează. Puteți crea oricând un link nou."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Suport IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Este eliminat din această candidatură. Apoi descarcă anularea pentru 
 msgid "Italian"
 msgstr "Italiană"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italiană (nativ)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Cheile acționează în numele tău cu accesul ales de tine. Cheile noi pornesc cu acces doar pentru citire."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Taste precum <0>?</0> <1>N</1> <2>/</2> și <3>1</3>–<4>4</4> pentru modurile editorului, în afara câmpurilor de text. Dezactivați dacă folosiți dictarea."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Taste precum <0>?</0> <1>N</1> <2>/</2> și <3>1</3>-<4>4</4> pentru modurile editorului, în afara câmpurilor de text. Dezactivați dacă folosiți dictarea."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Linkurile pe care le-ați partajat deja funcționează încă 30 de zile
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux și Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Majoritatea echipelor noi de la Servicii IT se blocau în timpul configurării și nu ajungeau niciodată la activare."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "Majoritatea recrutorilor citesc 180-320 de cuvinte. Banda umbrită arată intervalul."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "Nu a fost salvat"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Nesalvat — acest fapt a fost uitat anterior."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Nesalvat - acest fapt a fost uitat anterior."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Deschideți versiunea trimisă"
 msgid "Open Share"
 msgstr "Deschideți Distribuie"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Portret"
 msgid "Portuguese (Brazil)"
 msgstr "Portugheză (Brazilia)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugheză (nativ)"
@@ -15636,7 +15618,6 @@ msgstr "Propune o ciornă. Textul dvs. rămâne până acceptați."
 msgid "Protect your resume with a password"
 msgstr "Protejați-vă CV-ul cu o parolă"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipare"
@@ -19194,7 +19175,6 @@ msgstr "Surse"
 msgid "Spanish"
 msgstr "Spaniolă"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "spaniolă (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Contul s-a schimbat. Încercați din nou."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Adresa trebuie să conțină doar litere latine a–z și cifre, separate prin liniuțe simple."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Adresa trebuie să conțină doar litere latine a-z și cifre, separate prin liniuțe simple."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Textul documentului Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Temă"
@@ -21965,7 +21944,6 @@ msgstr "Anularea este oferită ulterior."
 msgid "Undo resume change"
 msgstr "Anulați modificarea CV-ului"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Utilizați {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Utilizați 3 până la 64 de litere latine a–z, cifre, puncte, cratime și liniuțe de subliniere."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Utilizați 3 până la 64 de litere latine a-z, cifre, puncte, cratime și liniuțe de subliniere."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Folosiți în coaching: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Folosiți litere latine a–z, cifre și liniuțe simple."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Folosiți litere latine a-z, cifre și liniuțe simple."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Utilizați o coloană"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Folosește doar litere latine a–z, cifre, puncte, cratime și caractere de subliniere."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Folosește doar litere latine a-z, cifre, puncte, cratime și caractere de subliniere."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Folosit când {connectedProvider} nu poate citi o pagină · nu necesit�
 msgid "User assistance"
 msgstr "Asistență utilizatori"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Cercetare cu utilizatorii"
@@ -23266,6 +23243,7 @@ msgstr "Dispus să mă relochez"
 msgid "Willing to relocate: not answered"
 msgstr "Dispus la relocare: fără răspuns"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr "Sisteme Windows, Linux și Apple, rețele și securitatea datelor"
@@ -23375,6 +23353,7 @@ msgstr "Funcționează fără AI sau cercetare nouă"
 msgid "Works without your password, if you added one"
 msgstr "Funcționează fără parolă, dacă ați adăugat una"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

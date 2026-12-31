@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { useEffect } from "react";
 import { create } from "zustand";
 
-/** Each section's `data-scene` index, in page order. Scenes 0–6 are pinned; the rest scroll normally. */
+/** Each section's `data-scene` index, in page order. Scenes 0-6 are pinned; the rest scroll normally. */
 export const SCENE = {
 	hero: 0,
 	write: 1,
@@ -30,7 +30,7 @@ type LandingState = {
 	scrolled: boolean;
 	/** Write: 0 while the line is typed, 1 while the assistant's comment is up, 2 once the suggestion is accepted. */
 	writeStep: 0 | 1 | 2;
-	/** Design: the template on top of the stack (0–4). */
+	/** Design: the template on top of the stack (0-4). */
 	designStep: number;
 	/** Design: zoomed out to the contact sheet, so the template tabs are gone. */
 	designZoomed: boolean;

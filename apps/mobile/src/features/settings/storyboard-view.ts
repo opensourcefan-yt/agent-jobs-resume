@@ -1,4 +1,4 @@
-// What the boards draw on A4 and S1–S4 that the storyboard fixture doesn't carry (reported fixture gaps): the short
+// What the boards draw on A4 and S1-S4 that the storyboard fixture doesn't carry (reported fixture gaps): the short
 // username, the app version, the UK locale name and the notice period. Used only with the fake data backend; a real
 // account shows its own values.
 import { useDataBackend } from "@/data";

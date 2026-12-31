@@ -188,7 +188,7 @@ it("bounds 19.5k documents to one page and replaces rows on Next", async () => {
 	await waitFor(() => expect(screen.getByText("Document 100")).toBeVisible());
 	expect(screen.getAllByRole(role)).toHaveLength(count);
 	expect(screen.queryByText("Document 0")).toBeNull();
-	expect(screen.getByText("101â€“200 of 19,500")).toBeVisible();
+	expect(screen.getByText("101-200 of 19,500")).toBeVisible();
 });
 
 it("search starts at page zero, preserves global filtered counts and clears page selection", async () => {
@@ -348,7 +348,7 @@ it("opens the top match with Enter, even before the typed search returns, then â
 	await waitFor(() => expect(requests.load).toHaveBeenCalledWith(expect.objectContaining({ q: "riot", offset: 0 })));
 	expect(requests.navigate).not.toHaveBeenCalled();
 	await act(async () => {
-		finish({ ...page(0, 1), items: page(0, 1).items.map((row) => ({ ...row, id: "riot", name: "Riot â€” Gameplay" })) });
+		finish({ ...page(0, 1), items: page(0, 1).items.map((row) => ({ ...row, id: "riot", name: "Riot - Gameplay" })) });
 	});
 	await waitFor(() =>
 		expect(requests.navigate).toHaveBeenCalledWith({
@@ -359,7 +359,7 @@ it("opens the top match with Enter, even before the typed search returns, then â
 	expect(requests.navigate).toHaveBeenCalledOnce();
 
 	fireEvent.keyDown(search, { key: "ArrowDown" });
-	expect(screen.getByRole("link", { name: "Riot â€” Gameplay" })).toHaveFocus();
+	expect(screen.getByRole("link", { name: "Riot - Gameplay" })).toHaveFocus();
 	search.focus();
 	fireEvent.keyDown(search, { key: "Escape" });
 	expect(search).toHaveValue("");

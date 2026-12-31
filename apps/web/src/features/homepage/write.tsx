@@ -106,7 +106,7 @@ export function Write() {
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Help Desk, first level`}</b>
 								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">
-									{t`2021 – Present`}
+									{t`2021 - Present`}
 								</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`.replace("IT","ICT")}</span>
@@ -202,7 +202,7 @@ export function Write() {
 												<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Help Desk, second and third level`}</b>
-								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
+								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019-2026"}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT services · Genoa`}</span>
 							<ul className="mt-[.3em]"><li className="relative ps-[1.1em] before:absolute before:start-[.25em] before:content-['•']"><ResearchBullet /></li></ul>
@@ -210,7 +210,7 @@ export function Write() {
 						<div className="col-start-1 mt-[.35em] flex [translate:0_calc(-1*var(--row-off))] flex-col gap-[.25em]">
 							<div className="flex items-baseline justify-between gap-[1em]">
 								<b className="font-display text-[1.55em] leading-[1.1] font-normal">{t`Client workstation technician`}</b>
-								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019 – 2026"}</span>
+								<span className="font-martian text-[.72em] whitespace-nowrap text-[oklch(0.5_0.01_95)]">{"2019-2026"}</span>
 							</div>
 							<span className="text-[oklch(0.45_0.01_95)]">{t`IT support · Genoa`}</span>
 							<ul className="mt-[.3em]">

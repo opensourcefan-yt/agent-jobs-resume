@@ -10,7 +10,7 @@ const cache = new Map<string, Uint8Array>();
 let budget = MAX_CACHE_BYTES;
 let cacheBytes = 0;
 // A download that stops sending fails the render instead of holding the preview on its loader. One that is slow but
-// still sending finishes: CJK faces are 10–15 MB, and a resume can need five at once (#3627).
+// still sending finishes: CJK faces are 10-15 MB, and a resume can need five at once (#3627).
 const STALL_TIMEOUT_MS = 30_000;
 
 // Google serves the same files from fonts.gstatic.cn, which loads where fonts.gstatic.com is blocked or slow

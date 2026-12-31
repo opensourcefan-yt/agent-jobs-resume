@@ -156,7 +156,7 @@ export function ShareScreen() {
 									autoCapitalize="none"
 									autoCorrect={false}
 									onChangeText={setAsking}
-									error={isValidSlug(asking) ? undefined : t`Use Latin letters a–z, numbers and single dashes.`}
+									error={isValidSlug(asking) ? undefined : t`Use Latin letters a-z, numbers and single dashes.`}
 								/>
 								<Button
 									label={t`Publish`}

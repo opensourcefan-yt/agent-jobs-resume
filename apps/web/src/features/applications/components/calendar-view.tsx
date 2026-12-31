@@ -362,7 +362,7 @@ function AgendaRow({ entry, now, clock }: EntryProps & { now: Date }) {
 	let what: string;
 	let detail = "";
 	if (entry.kind === "interview") {
-		what = `${interviewStepTitle(entry.interview.kind)} · ${time}–${stepTime(entry.end, locale, timeZone)}`;
+		what = `${interviewStepTitle(entry.interview.kind)} · ${time}-${stepTime(entry.end, locale, timeZone)}`;
 		const people = entry.interview.participants.map((person) => person.name).filter(Boolean);
 		detail =
 			people.length > 0

@@ -99,7 +99,7 @@ export const account = pg.pgTable(
 			.$defaultFn(() => generateId()),
 		accountId: pg.text("account_id").notNull(),
 		providerId: pg.text("provider_id").notNull().default("credential"),
-		// Better Auth 1.7.0–1.7.2 wrote this identity namespace. Version 1.7.3
+		// Better Auth 1.7.0-1.7.2 wrote this identity namespace. Version 1.7.3
 		// returned to (providerId, accountId), so keep migrated values without
 		// requiring the field on new account inserts.
 		issuer: pg.text("issuer"),

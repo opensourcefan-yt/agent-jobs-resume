@@ -736,7 +736,7 @@ describe.skipIf(!process.env.COVER_LETTER_TEST_DATABASE_URL)("cover-letter owned
 		const [letter] = letters.items;
 		if (!letter) throw new Error("Missing letter.");
 		expect(letter).toMatchObject({
-			name: "Frontend — Embedded Letter",
+			name: "Frontend - Embedded Letter",
 			recipient: "<p>Recipient</p>",
 			content: "<p>Original</p>",
 			layout: "freeform",

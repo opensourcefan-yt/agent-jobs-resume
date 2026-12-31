@@ -130,7 +130,7 @@ it("starts a new letter from the explicitly selected earlier letter", async () =
 	mount({ context: "letters" });
 	fireEvent.click(await screen.findByRole("button", { name: "Choose another" }));
 	const select = screen.getByLabelText("Start from an earlier letter");
-	expect(screen.getByRole("option", { name: "Northwind letter — Northwind Labs" })).toBeInTheDocument();
+	expect(screen.getByRole("option", { name: "Northwind letter - Northwind Labs" })).toBeInTheDocument();
 	fireEvent.change(select, { target: { value: "old-letter" } });
 	expect(select).toHaveValue("old-letter");
 	fireEvent.click(screen.getByRole("button", { name: "Create letter" }));

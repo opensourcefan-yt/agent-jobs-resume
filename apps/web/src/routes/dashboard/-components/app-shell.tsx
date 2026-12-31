@@ -143,7 +143,7 @@ function useNewAction() {
 }
 
 /**
- * The app shell for every dashboard page: a 248px sidebar at ≥1024, a 64px icon rail at 640–1023 and a 64px tab
+ * The app shell for every dashboard page: a 248px sidebar at ≥1024, a 64px icon rail at 640-1023 and a 64px tab
  * bar below 640. An application's workspace is full screen on phones, with its own back link and action bar, so it
  * has no tab bar. N opens New anywhere outside a field.
  */

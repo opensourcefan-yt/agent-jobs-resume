@@ -31,7 +31,7 @@ export type FontSubsetter = (font: Uint8Array, text: string) => Uint8Array;
 
 /**
  * Cuts fonts down to the characters a document draws, with harfbuzz's subsetter. Forme takes every font as base64 in
- * the JSON of each render, so whole CJK faces (10–15 MB each) made every render of a CJK resume take seconds (#3593).
+ * the JSON of each render, so whole CJK faces (10-15 MB each) made every render of a CJK resume take seconds (#3593).
  */
 export async function createFontSubsetter(wasm: BufferSource | WebAssembly.Module): Promise<FontSubsetter> {
 	const instance =

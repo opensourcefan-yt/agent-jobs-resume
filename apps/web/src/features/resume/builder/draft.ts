@@ -170,7 +170,7 @@ const MAX_HISTORY_ENTRIES = 200;
 const UNSAVED_STORAGE_PREFIX = "reactive-resume:unsaved:";
 const runtimes = new Map<string, Runtime>();
 
-// Coalescing bookkeeping. Not reactive — only decides whether the next edit opens a new undo step.
+// Coalescing bookkeeping. Not reactive - only decides whether the next edit opens a new undo step.
 let historyLastEditAt = 0;
 let historyLastKey: string | undefined;
 let historyCanCoalesce = false;
@@ -464,7 +464,7 @@ async function flushResumeSave(id: string) {
 			runtime.pendingResume = undefined;
 			runtime.hasPendingLocalChanges = false;
 			// The local data still equals what we just saved, so the client already holds the canonical
-			// data — only server-owned metadata (updatedAt, etc.) can differ. Merge just that instead of
+			// data - only server-owned metadata (updatedAt, etc.) can differ. Merge just that instead of
 			// replacing the whole resume: a full replace swaps every nested reference (the server strips
 			// `undefined`s, so an equality check on its echo can't even confirm they match), which fires
 			// every `data` selector and remounts the entire builder tree on each save-after-typing.
@@ -993,7 +993,7 @@ function applyHistoryStep(get: StoreGet, set: ImmerSet, direction: "undo" | "red
 }
 
 // Mobile builder keeps the live preview mounted across tabs (to preserve zoom/pan), but pauses its PDF
-// re-render while the Edit/Design overlay covers it — otherwise every keystroke re-renders a hidden PDF.
+// re-render while the Edit/Design overlay covers it - otherwise every keystroke re-renders a hidden PDF.
 // Desktop never pauses. Lives here because it's the SSR-safe module both the shell and preview import.
 type PreviewPausedStore = {
 	paused: boolean;

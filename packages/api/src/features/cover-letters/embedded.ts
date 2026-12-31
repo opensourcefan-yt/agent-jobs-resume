@@ -64,7 +64,7 @@ export async function adoptEmbeddedLetters(
 		// Letters the migration moved are stored as they were written, so both sides are compared cleaned.
 		if (existingContents.get(letter.itemId)?.has(content)) continue;
 
-		const name = `${input.resumeName.trim() || "Resume"} — ${letter.title.trim() || "Cover letter"}`.slice(0, 100);
+		const name = `${input.resumeName.trim() || "Resume"} - ${letter.title.trim() || "Cover letter"}`.slice(0, 100);
 		const [row] = await client
 			.insert(schema.coverLetter)
 			.values({

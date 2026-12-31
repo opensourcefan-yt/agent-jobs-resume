@@ -228,7 +228,7 @@ export function TodayTimezoneNote() {
 
 // ---- Hero: the next interview ----
 
-// calm: request to lead — Button size="lg" sets no line height; the boards draw its label on a 20px line.
+// calm: request to lead - Button size="lg" sets no line height; the boards draw its label on a 20px line.
 const LG = "leading-5";
 
 type Agenda = ReturnType<typeof upcomingApplicationEvents<AgendaApplication>>;
@@ -1117,7 +1117,7 @@ function ComingUp({ agenda }: { agenda: Agenda }) {
 						return (
 							<ListRow
 								key={event.key}
-								// calm: request to lead — DateColumn draws the day over the label; the boards put the weekday on top.
+								// calm: request to lead - DateColumn draws the day over the label; the boards put the weekday on top.
 								leading={
 									<DateColumn
 										day={format(event.at, { day: "numeric" })}

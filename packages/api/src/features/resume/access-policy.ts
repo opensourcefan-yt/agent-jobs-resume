@@ -10,7 +10,7 @@ import { parseStoredResumeData } from "./resume-data-validation";
  * leak to non-owners on the public view path."
  *
  * Owner-only mutation methods (update / patch / delete / setPassword / …)
- * intentionally do **not** call this module — their `WHERE userId = :owner`
+ * intentionally do **not** call this module - their `WHERE userId = :owner`
  * clauses already enforce ownership at the query level. The policy here
  * documents that contract and gates the dual-role read path (`getBySlug`)
  * where a non-owner viewer can legitimately read a public resume.
@@ -45,7 +45,7 @@ export function isOwner(resume: { userId: string }, viewer: Viewer): boolean {
 
 /**
  * Throws `NOT_FOUND` (not `FORBIDDEN`) when the viewer is not allowed to see
- * the resume — same response as a nonexistent resume so the API does not
+ * the resume - same response as a nonexistent resume so the API does not
  * disclose existence of private resumes by id/slug.
  */
 export function assertCanView(resume: Resume, viewer: Viewer): void {
@@ -73,13 +73,13 @@ export function requiresPassword(resume: PasswordProtectedResume, viewer: Viewer
  * Redact owner-only fields before serializing a resume to a non-owner viewer.
  *
  * Stripped on public view:
- *   - `resume.name` — the dashboard title chosen by the owner (often
- *     contains personal context like "Senior Eng @ Foo — final draft").
- *   - `resume.data.metadata.notes` — explicitly documented as "only visible
+ *   - `resume.name` - the dashboard title chosen by the owner (often
+ *     contains personal context like "Senior Eng @ Foo - final draft").
+ *   - `resume.data.metadata.notes` - explicitly documented as "only visible
  *     to the author when editing" in the resume schema.
- *   - `resume.data.metadata.check` — the author's Check choices (ignored
+ *   - `resume.data.metadata.check` - the author's Check choices (ignored
  *     issues, job-posting terms hidden as "not true for me").
- *   - `resume.data.metadata.fileName` — the download name the author chose,
+ *   - `resume.data.metadata.fileName` - the download name the author chose,
  *     which often names the employer it was made for ("Jordan-Acme-final").
  *     Public downloads use the generated name instead.
  *   - Everything the author hid: hidden sections, summary, picture and items
@@ -128,8 +128,7 @@ export const publicResumeData = (resume: { data: unknown; hideContactDetails: bo
 	redactData(parseStoredResumeData(resume.data), resume.hideContactDetails);
 
 /**
- * Owner self-views/downloads do not count toward the public statistics —
- * the dashboard would otherwise inflate metrics every time the author
+ * Owner self-views/downloads do not count toward the public statistics -  * the dashboard would otherwise inflate metrics every time the author
  * previewed their own resume. Call sites that increment `views` /
  * `downloads` should gate on this helper.
  */

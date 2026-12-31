@@ -86,7 +86,7 @@ function ProposalFacts({ applicationId, ids }: { applicationId: string; ids: str
 	return <p className="text-xs text-ink-3">{t`Uses: ${labels.join(" · ")}`}</p>;
 }
 
-/** W4–W5: the written answers for the employer's form, and a checklist before submitting there yourself. */
+/** W4-W5: the written answers for the employer's form, and a checklist before submitting there yourself. */
 export function ApplyTab({ application, version, go }: WorkspaceTabProps) {
 	const queryClient = useQueryClient();
 	const documents = useQuery(orpc.documents.choices.queryOptions());

@@ -798,7 +798,7 @@ const getAuthConfig = () => {
 			userInfoUrl: env.OAUTH_USER_INFO_URL,
 			scopes: env.OAUTH_SCOPES,
 			// Better Auth 1.7 folds generic OAuth providers into `socialProviders`, so the callback
-			// is served by `/callback/:id` — the old `/oauth2/callback/:id` route no longer exists.
+			// is served by `/callback/:id` - the old `/oauth2/callback/:id` route no longer exists.
 			redirectURI: `${authBaseUrl}/api/auth/callback/custom`,
 			mapProfileToUser: createProfileMapper<GenericOAuthUserInfo>({
 				providerName: "OAuth Provider",

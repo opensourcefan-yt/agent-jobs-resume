@@ -64,7 +64,7 @@ function makeState(fixture: Fixture) {
 			area: "",
 			grade: "",
 			location: "Porto",
-			period: "2017 – 2019",
+			period: "2017-2019",
 			website: { url: "", label: "", inlineLink: false },
 			description: "",
 		},
@@ -95,7 +95,7 @@ function makeState(fixture: Fixture) {
 			company: "Northwind Labs",
 			position: "Senior product designer",
 			location: "Lisbon",
-			period: "Mar 2022 – Present",
+			period: "Mar 2022 - Present",
 			website: { url: "", label: "", inlineLink: false },
 			roles: [],
 			description: `<ul>${b1
@@ -109,7 +109,7 @@ function makeState(fixture: Fixture) {
 			company: "Harbour Studio",
 			position: "Product designer",
 			location: "Porto",
-			period: "Jun 2019 – Feb 2022",
+			period: "Jun 2019 - Feb 2022",
 			website: { url: "", label: "", inlineLink: false },
 			roles: [],
 			description: `<ul>${b1
@@ -118,7 +118,7 @@ function makeState(fixture: Fixture) {
 				.join("")}</ul>`,
 		},
 	];
-	const resumes = ["Product designer", "Product designer — Lumen", "Design lead"].map((name, index) => ({
+	const resumes = ["Product designer", "Product designer - Lumen", "Design lead"].map((name, index) => ({
 		id: ["resume-product", "resume-lumen", "resume-lead"][index] ?? "resume-product",
 		name,
 		slug: `product-designer${index || ""}`,
@@ -399,7 +399,7 @@ function makeState(fixture: Fixture) {
 							base: index === 0 ? 72000 : 68000,
 							variable: null,
 							variablePercent: index === 0 ? 10 : null,
-							equity: index === 0 ? "—" : "0.1% · 4 years",
+							equity: index === 0 ? "-" : "0.1% · 4 years",
 							location: index === 0 ? "Hybrid" : "Remote",
 							leave: index === 0 ? "25 days" : "23 days",
 							startDate: index === 0 ? "2026-12-01" : "2027-01-04",

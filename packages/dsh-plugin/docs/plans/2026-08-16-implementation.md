@@ -6,7 +6,7 @@
 
 **Goal:** Ship an npm-distributed DeepSeek Harness plugin that connects a Harness session to a Reactive Resume account through the existing `/mcp` endpoint, curates the tool surface, and teaches the model Reactive Resume's JSON Patch semantics.
 
-**Architecture:** A namespace Cordis plugin exporting `name`, `inject`, `Config`, and `apply(ctx, config)`. `apply` mounts `@deepseek-ai/dsh-mcp-client` over Streamable HTTP with an `x-api-key` header, optionally narrows the bridged tools with `ctx.tools.restrict`, and registers one system-prompt section via `ctx.systemPrompt.section`. The plugin holds no Reactive Resume code — it speaks HTTP to a server that already exists.
+**Architecture:** A namespace Cordis plugin exporting `name`, `inject`, `Config`, and `apply(ctx, config)`. `apply` mounts `@deepseek-ai/dsh-mcp-client` over Streamable HTTP with an `x-api-key` header, optionally narrows the bridged tools with `ctx.tools.restrict`, and registers one system-prompt section via `ctx.systemPrompt.section`. The plugin holds no Reactive Resume code - it speaks HTTP to a server that already exists.
 
 **Tech Stack:** TypeScript, pnpm, `tsdown` (build), Vitest (test), Biome (lint/format), `@deepseek-ai/cordis` + `@deepseek-ai/dsh-mcp-client` + `@deepseek-ai/dsh-tools` + `@deepseek-ai/dsh-system-prompt` + `@deepseek-ai/schemastery` (peer deps).
 
@@ -19,18 +19,18 @@
 - All four `@deepseek-ai/*` runtime packages are `peerDependencies` at `^0.0.1-rc.1`, never `dependencies`. The host supplies them.
 - Public tool names bridged by `dsh-mcp-client` are `mcp__<serverName>__<rawName>`. Default `serverName` is `resume`.
 - `serverName` must match `[A-Za-z0-9_-]{1,32}`.
-- System prompt section `order` must be in the 100–199 tool-guidance band. This plan uses `150`.
+- System prompt section `order` must be in the 100-199 tool-guidance band. This plan uses `150`.
 - Default Reactive Resume origin is `https://rxresu.me` with no trailing slash.
 - Auth header is exactly `x-api-key` (lowercase).
 - Never commit an API key. Tests use the literal string `test-key`.
 
 ---
 
-### Task 1: Spike — does `restrict()` reach a child scope's tools?
+### Task 1: Spike - does `restrict()` reach a child scope's tools?
 
 This task produces a written finding, not shipped code. It gates the `tools` config key in Task 3 and the `ctx.tools.restrict` call in Task 6.
 
-`ToolRegistry.restrict` documents itself as filtering only what a scope **inherits** from ancestors: _"Per-scope filter over the tools a scope INHERITS — the global layer and every ancestor layer on its chain. Restrictions intersect, and do not affect the scope's own registrations."_ But `ctx.plugin(mcpClient, …)` mounts the bridge in a **child** scope of the plugin's context. If a parent-scope restriction cannot reach a child scope's registrations, the `tools` key must not ship in 0.1.0 — removing a public config key later is a breaking change.
+`ToolRegistry.restrict` documents itself as filtering only what a scope **inherits** from ancestors: _"Per-scope filter over the tools a scope INHERITS - the global layer and every ancestor layer on its chain. Restrictions intersect, and do not affect the scope's own registrations."_ But `ctx.plugin(mcpClient, …)` mounts the bridge in a **child** scope of the plugin's context. If a parent-scope restriction cannot reach a child scope's registrations, the `tools` key must not ship in 0.1.0 - removing a public config key later is a breaking change.
 
 The question is purely about Cordis scope semantics. It does not need a live MCP server, a Reactive Resume instance, or an API key: a stub plugin that registers one tool in a child scope reproduces the exact topology. Verify it that way.
 
@@ -86,7 +86,7 @@ dispose();
 console.log("DISPOSED", names());
 ```
 
-The `register` call's exact shape must match `ToolDefinition` in `@deepseek-ai/dsh-tools`. Read `node_modules/@deepseek-ai/dsh-tools/lib/types/index.d.ts` and adjust the object to whatever that interface actually requires — the fields above are a best guess and compile errors here are expected, not a blocker. Same for how `ctx.tools` gets bootstrapped: if `root.plugin(tools)` is not how the registry is installed, read the type definitions and find the right way. Record whatever you had to do.
+The `register` call's exact shape must match `ToolDefinition` in `@deepseek-ai/dsh-tools`. Read `node_modules/@deepseek-ai/dsh-tools/lib/types/index.d.ts` and adjust the object to whatever that interface actually requires - the fields above are a best guess and compile errors here are expected, not a blocker. Same for how `ctx.tools` gets bootstrapped: if `root.plugin(tools)` is not how the registry is installed, read the type definitions and find the right way. Record whatever you had to do.
 
 - [ ] **Step 3: Run the probe**
 
@@ -102,7 +102,7 @@ Three outcomes:
 
 - [ ] **Step 4: Try the sibling topology if the verdict is NO**
 
-Only if Step 3 returned NO. Instead of `root.plugin(stubBridge)`, try restricting from a context that is a descendant of the bridge's scope, or registering the restriction inside the same scope the bridge loads into. If any arrangement reachable from the plugin's own `apply(ctx, config)` succeeds, record it — that changes the verdict to YES with a note on the required arrangement.
+Only if Step 3 returned NO. Instead of `root.plugin(stubBridge)`, try restricting from a context that is a descendant of the bridge's scope, or registering the restriction inside the same scope the bridge loads into. If any arrangement reachable from the plugin's own `apply(ctx, config)` succeeds, record it - that changes the verdict to YES with a note on the required arrangement.
 
 Do not spend more than 30 minutes here. An unresolved NO is a perfectly good outcome; the plugin ships without tool curation and the prompt section still carries 0.1.0.
 
@@ -286,7 +286,7 @@ pnpm install
 pnpm test
 ```
 
-Expected: FAIL — `Failed to resolve import "../src/index.ts"`.
+Expected: FAIL - `Failed to resolve import "../src/index.ts"`.
 
 - [ ] **Step 5: Write the minimal implementation**
 
@@ -333,11 +333,11 @@ git commit -m "chore: scaffold the plugin package with build, test, and lint"
 - Produces:
   - `export interface Config { apiKey: string; url: string; serverName: string; tools: ToolProfile; toolCallTimeoutMs: number }`
   - `export type ToolProfile = 'resume' | 'applications' | 'all'`
-  - `export const Config: z<Config>` — a schemastery schema whose parse result has every field populated.
+  - `export const Config: z<Config>` - a schemastery schema whose parse result has every field populated.
 
-  Task 4 and Task 6 both read the parsed `Config`. Note that the parsed type has NO optional fields — defaults are applied by the schema, so downstream code never handles `undefined`.
+  Task 4 and Task 6 both read the parsed `Config`. Note that the parsed type has NO optional fields - defaults are applied by the schema, so downstream code never handles `undefined`.
 
-**Gated on Task 1.** The `tools` key ships only if the spike verdict was YES. If it was NO or INCONCLUSIVE, omit `tools` from both `ToolProfile`'s use in `Config` and the schema, and drop the two `tools` assertions from the test. `ToolProfile` itself still ships — Task 6 uses it. The dispatch for this task will state the verdict; do not guess it.
+**Gated on Task 1.** The `tools` key ships only if the spike verdict was YES. If it was NO or INCONCLUSIVE, omit `tools` from both `ToolProfile`'s use in `Config` and the schema, and drop the two `tools` assertions from the test. `ToolProfile` itself still ships - Task 6 uses it. The dispatch for this task will state the verdict; do not guess it.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -389,7 +389,7 @@ it("rejects an unknown tools profile", () => {
 pnpm vitest run test/config.test.ts
 ```
 
-Expected: FAIL — cannot resolve `../src/config.ts`.
+Expected: FAIL - cannot resolve `../src/config.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
@@ -441,11 +441,11 @@ pnpm vitest run test/config.test.ts && pnpm typecheck
 
 Expected: 4 tests PASS, no type errors.
 
-If `z.union([...] as const)` does not produce the literal union type, replace it with `z.union([z.const('resume'), z.const('applications'), z.const('all')])` — `const<const T>(value: T): Schema<T>` is available and gives the same runtime behaviour.
+If `z.union([...] as const)` does not produce the literal union type, replace it with `z.union([z.const('resume'), z.const('applications'), z.const('all')])` - `const<const T>(value: T): Schema<T>` is available and gives the same runtime behaviour.
 
 - [ ] **Step 5: Re-export from the entrypoint**
 
-Modify `src/index.ts` — append:
+Modify `src/index.ts` - append:
 
 ```ts
 export { Config, type ToolProfile } from "./config.ts";
@@ -476,7 +476,7 @@ git commit -m "feat: add the plugin config schema with defaults"
 
   Task 5 and Task 6 extend the same `apply` function.
 
-The test does not boot a real Harness. It passes a hand-rolled fake context that records what `apply` calls — enough to pin the bridge config exactly, which is what matters.
+The test does not boot a real Harness. It passes a hand-rolled fake context that records what `apply` calls - enough to pin the bridge config exactly, which is what matters.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -539,7 +539,7 @@ it("rejects a serverName the bridge would refuse", async () => {
 pnpm vitest run test/apply.test.ts
 ```
 
-Expected: FAIL — `apply` and `inject` are not exported from `src/index.ts`.
+Expected: FAIL - `apply` and `inject` are not exported from `src/index.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
@@ -555,7 +555,7 @@ import type { Config } from "./config.ts";
 import type { Context } from "@deepseek-ai/cordis";
 import * as mcpClient from "@deepseek-ai/dsh-mcp-client";
 
-// Re-exports the interface AND the schema — `config.ts` exports both under the
+// Re-exports the interface AND the schema - `config.ts` exports both under the
 // name `Config`, and Cordis reads the schema export to validate config before
 // this plugin starts.
 export { Config, type ToolProfile } from "./config.ts";
@@ -622,7 +622,7 @@ git commit -m "feat: mount the Reactive Resume MCP bridge over streamable http"
 - Consumes: `apply` from Task 4.
 - Produces: `export const PATCH_GUIDE: string`.
 
-This is the plugin's substance — the reason it exists rather than a raw `dsh-mcp-client` row. Its content mirrors the error hints Reactive Resume already emits from `packages/mcp/src/tools.ts` (`errorHint`), which exist because models get exactly these things wrong.
+This is the plugin's substance - the reason it exists rather than a raw `dsh-mcp-client` row. Its content mirrors the error hints Reactive Resume already emits from `packages/mcp/src/tools.ts` (`errorHint`), which exist because models get exactly these things wrong.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -680,7 +680,7 @@ Note the second test: the guide must be namespace-aware, so `PATCH_GUIDE` is a t
 pnpm vitest run test/prompt.test.ts
 ```
 
-Expected: FAIL — cannot resolve `../src/prompt.ts`.
+Expected: FAIL - cannot resolve `../src/prompt.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
@@ -709,7 +709,7 @@ export function buildPatchGuide(serverName: string): string {
     "### Editing",
     "",
     `- ${t("apply_resume_patch")} takes RFC 6902 JSON Patch operations applied to the resume data document.`,
-    `- Read the \`resume://_meta/schema\` resource before constructing paths. Do not infer path shapes from the resume you read — the schema is authoritative about which keys are permitted.`,
+    `- Read the \`resume://_meta/schema\` resource before constructing paths. Do not infer path shapes from the resume you read - the schema is authoritative about which keys are permitted.`,
     "- Section entries are arrays of objects, each with its own UUID `id`. Address an existing entry by locating its index from the document you just read; never treat an `id` as an index.",
     "- Prefer one patch with several operations over several single-operation patches. Operations apply in order and the whole patch fails atomically.",
     `- Use ${t("update_resume")} only for whole-document replacement. For anything smaller, patch.`,
@@ -780,9 +780,9 @@ git commit -m "feat: teach the model Reactive Resume patch semantics"
 - Consumes: `buildPatchGuide` from Task 5.
 - Produces: `export const TOOL_NAMES: readonly string[]` (raw, un-namespaced names) from `src/tool-names.generated.ts`.
 
-**This task was rescoped after Task 1.** As originally written it built `groupOf()` and `deniedToolNames()` to support a `tools` config key. Task 1's spike found `ctx.tools.restrict()` throws from a plugin context, that key was cut, and those two functions now have no consumer in this package — they would ship as dead code for a feature that may never live here at all. They are dropped.
+**This task was rescoped after Task 1.** As originally written it built `groupOf()` and `deniedToolNames()` to support a `tools` config key. Task 1's spike found `ctx.tools.restrict()` throws from a plugin context, that key was cut, and those two functions now have no consumer in this package - they would ship as dead code for a feature that may never live here at all. They are dropped.
 
-What survives, and why it is not dead: `buildPatchGuide` (Task 5) names five specific tools — `list_resumes`, `read_resume`, `apply_resume_patch`, `update_resume`, `unlock_resume`. If Reactive Resume renames or removes one, the prompt section starts instructing the model to call a tool that does not exist, silently. The generated name list plus the two tests below are what catch that. The guide is this release's entire product, so guarding its accuracy is the point.
+What survives, and why it is not dead: `buildPatchGuide` (Task 5) names five specific tools - `list_resumes`, `read_resume`, `apply_resume_patch`, `update_resume`, `unlock_resume`. If Reactive Resume renames or removes one, the prompt section starts instructing the model to call a tool that does not exist, silently. The generated name list plus the two tests below are what catch that. The guide is this release's entire product, so guarding its accuracy is the point.
 
 - [ ] **Step 1: Write the generator**
 
@@ -826,7 +826,7 @@ console.log(`Wrote ${names.length} tool names from ${origin}`);
 pnpm generate:tool-names
 ```
 
-Expected: `Wrote 33 tool names from https://rxresu.me` and a new `src/tool-names.generated.ts`. A different count is fine — Reactive Resume may have shipped tools since this plan was written. Use the real number when reporting.
+Expected: `Wrote 33 tool names from https://rxresu.me` and a new `src/tool-names.generated.ts`. A different count is fine - Reactive Resume may have shipped tools since this plan was written. Use the real number when reporting.
 
 - [ ] **Step 3: Write the failing guide-coverage test**
 
@@ -867,7 +867,7 @@ it("only references tools Reactive Resume actually publishes", () => {
 pnpm vitest run test/tool-names.test.ts
 ```
 
-Expected: FAIL — cannot resolve `../src/tool-names.generated.ts` if Step 2 has not been run yet. If Step 2 already produced the file, temporarily rename it to observe the RED state, then restore it.
+Expected: FAIL - cannot resolve `../src/tool-names.generated.ts` if Step 2 has not been run yet. If Step 2 already produced the file, temporarily rename it to observe the RED state, then restore it.
 
 - [ ] **Step 5: Run it to verify it passes**
 
@@ -877,7 +877,7 @@ pnpm vitest run test/tool-names.test.ts && pnpm typecheck
 
 Expected: 2 tests PASS.
 
-If the second test fails, that is a real finding, not a test bug: the guide names a tool the live server does not publish. Report it — do not edit the guide to match without saying so, because Task 5's guide text was transcribed deliberately.
+If the second test fails, that is a real finding, not a test bug: the guide names a tool the live server does not publish. Report it - do not edit the guide to match without saying so, because Task 5's guide text was transcribed deliberately.
 
 - [ ] **Step 6: Remove the now-dead `ToolProfile` export**
 
@@ -931,7 +931,7 @@ it.runIf(process.env.RXRESUME_CHECK_DRIFT === "1")(
 );
 ```
 
-- [ ] **Step 8: Run the full suite twice — offline, then against the live card**
+- [ ] **Step 8: Run the full suite twice - offline, then against the live card**
 
 ```bash
 pnpm test
@@ -968,7 +968,7 @@ jobs:
           RXRESUME_CHECK_DRIFT: "1"
 ```
 
-Note: `pnpm install` needs no `--config` flags here — `pnpm-workspace.yaml` (added in Task 2) carries `autoInstallPeers: false`, `strictPeerDependencies: false`, and `verifyDepsBeforeRun: false`, which is what makes the unpublished `@deepseek-ai/dsh-type-meta` peer a non-issue on a clean runner.
+Note: `pnpm install` needs no `--config` flags here - `pnpm-workspace.yaml` (added in Task 2) carries `autoInstallPeers: false`, `strictPeerDependencies: false`, and `verifyDepsBeforeRun: false`, which is what makes the unpublished `@deepseek-ai/dsh-type-meta` peer a non-issue on a clean runner.
 
 - [ ] **Step 10: Verify and commit**
 
@@ -990,7 +990,7 @@ git commit -m "feat: guard the prompt guide against tool-name drift"
 
 **Interfaces:**
 
-- Consumes: everything from Tasks 2–6.
+- Consumes: everything from Tasks 2-6.
 - Produces: a published `dsh-plugin-reactive-resume@0.1.0` on npm.
 
 - [ ] **Step 1: Add the CI workflow**
@@ -1072,7 +1072,7 @@ config:
 
 Bridges Reactive Resume's MCP server into `ctx.tools`, and contributes a system-prompt section covering the things models get wrong about resume editing: reading before patching, RFC 6902 path construction against the published schema, UUID-keyed section entries, and locked resumes.
 
-You could wire the bridge yourself with a raw `@deepseek-ai/dsh-mcp-client` row. What you cannot do that way is contribute the prompt section — that is what this package adds.
+You could wire the bridge yourself with a raw `@deepseek-ai/dsh-mcp-client` row. What you cannot do that way is contribute the prompt section - that is what this package adds.
 
 ## License
 

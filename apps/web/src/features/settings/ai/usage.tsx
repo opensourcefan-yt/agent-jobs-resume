@@ -21,7 +21,7 @@ export function AiUsageSection() {
 	for (const group of report?.groups ?? [])
 		byFeature.set(group.action, (byFeature.get(group.action) ?? 0) + group.requests);
 	const top = [...byFeature].sort((a, b) => b[1] - a[1]).slice(0, 3);
-	// "Mon 2 – Sun 8 Nov", in the account's timezone; the end is exclusive.
+	// "Mon 2 - Sun 8 Nov", in the account's timezone; the end is exclusive.
 	const week = report
 		? new Intl.DateTimeFormat(i18n.locale, {
 				weekday: "short",

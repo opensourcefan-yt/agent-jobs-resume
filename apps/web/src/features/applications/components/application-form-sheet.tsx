@@ -39,7 +39,7 @@ import { orpc } from "@/libs/orpc/client";
 const SOURCE_OPTIONS = ["LinkedIn", "Indeed", "Company Website", "Referral", "Recruiter", "Other"];
 // Mirrors the server-side cap on `applications.ai.autofill`.
 const MAX_JOB_DESCRIPTION_CHARS = 20_000;
-// ponytail: a paste shorter than this is a snippet, not a posting — don't burn an AI call on it.
+// ponytail: a paste shorter than this is a snippet, not a posting - don't burn an AI call on it.
 const MIN_AUTOFILL_CHARS = 200;
 
 const emptyForm = (timeZone: string) => ({

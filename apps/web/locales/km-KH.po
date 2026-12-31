@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "“{value}” បញ្ចប់មុនពេលវាចាប់ផ្តើម។"
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "“{value}” មិនមែនជាទម្រង់ដែលប្រព័ន្ធទទួលស្គាល់ ដូចជាខែមីនា ឆ្នាំ 2020 – បច្ចុប្បន្ន។"
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” មិនមែនជាទម្រង់ដែលប្រព័ន្ធទទួលស្គាល់ ដូចជាខែមីនា ឆ្នាំ 2020 - បច្ចុប្បន្ន។"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {ពុម្ពអក្សរដែលអ្នកប�
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · បានរក្សាទុក {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · ម៉ាស៊ីនមេនេះមិនអាចផ្ញើអ៊ីមែលបានទេ ដូច្នេះមិនអាចប្ដូរអាសយដ្ឋាននៅទីនេះបានទេ។ សូមសួរអ្នកដែលគ្រប់គ្រងវា។"
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (ច្បាប់ចម្លង)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "សំភាសន៍ {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — បានផ្ញើលិខិតរួចហើយ"
+msgid "{label} - Letter already sent"
+msgstr "{label} - បានផ្ញើលិខិតរួចហើយ"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {ដាក់ផ្កាយឱ្យ Agent4Jobs Resume នៅលើ GitHub, # ផ្កាយ} other {ដាក់ផ្កាយឱ្យ Agent4Jobs Resume នៅលើ GitHub, # ផ្កាយ}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} នៃ {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} នៃ {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} ក្នុងមួយឆ្នាំ ({months} × {month
 msgid "0 hides it"
 msgstr "0 លាក់វា"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "កូនសោកំណត់អត្តសញ្ញាណ 1 · {first
 msgid "10 to 11 reads best"
 msgstr "10 ដល់ 11 អានស្រួលបំផុត"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 បានណែនាំ"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "ឯកសារសង្ខេប 10 នាទី"
@@ -2048,10 +2046,6 @@ msgstr "ឯកសារសង្ខេប 10 នាទី"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "កំណែ 10 នាទី"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 បានណែនាំ"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "2 ម៉ោងមុន"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 ប្រយោគអានបានល្អបំផុត"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - បច្ចុប្បន្ន"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – បច្ចុប្បន្ន"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - បច្ចុប្បន្ន"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,7 +2309,7 @@ msgstr "កាលបរិច្ឆេទជាលេខអានខុសគ្
 msgid "A page is rotated."
 msgstr "ទំព័រមួយត្រូវបានបង្វិល។"
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "គម្រោងចំណង់ចំណូលចិត្តដោយ {author}។"
@@ -2523,7 +2514,6 @@ msgstr "ការចូលប្រើត្រូវបានផ្តល់ឱ
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "ចូលប្រើគណនីរបស់អ្នកតាម API រួមទាំងការអាន ការផ្លាស់ប្ដូរ និងការលុបឯកសារ និងពាក្យសុំរបស់អ្នក។"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "លទ្ធភាពចូលប្រើ"
@@ -3057,6 +3047,7 @@ msgstr "ធៀបនឹងតម្រូវការរបស់អ្នក"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "រង្វាន់"
 msgid "Azerbaijani"
 msgstr "Azerbaijani"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, រចនាទំនាក់ទំនង"
@@ -7512,7 +7502,6 @@ msgstr "ការរចនាកំណត់ឡើងវិញទៅលំនា
 msgid "Design system trade-offs"
 msgstr "ការថ្លឹងថ្លែងក្នុងប្រព័ន្ធរចនា"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "ប្រព័ន្ធរចនា"
@@ -8038,10 +8027,6 @@ msgstr "កិច្ចការនីមួយៗសួរមុនពេលវ
 msgid "Earlier discovery result · last seen {0}"
 msgstr "លទ្ធផលស្វែងរកមុន · ឃើញចុងក្រោយ {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "សារ និងឯកសារភ្ជាប់មុនៗក្នុងការសន្ទនានេះ នឹងត្រូវបានផ្ញើទៅគោលដៅនេះ នៅពេលអ្នកផ្ញើម្ដងទៀត។"
@@ -8390,7 +8375,6 @@ msgstr "វិស្វកម្ម"
 msgid "English"
 msgstr "ភាសា​អង់គ្លេស"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "ភាសាអង់គ្លេស (ដើមកំណើត)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · ពីចម្ងាយ, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML និង CSS"
@@ -9799,6 +9782,7 @@ msgstr "បានឮមកវិញ"
 msgid "Hebrew"
 msgstr "Hebrew"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "អ្នកជំនាញផ្នែកជំនួយ"
 msgid "Help Desk, first level"
 msgstr "ផ្នែកជំនួយ កម្រិតទីមួយ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Indonesian"
 msgid "Inferred"
 msgstr "សន្និដ្ឋាន"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "វិស័យ IT តាំងពីឆ្នាំ 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "សេវាកម្ម IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "វានឹងឈប់បើកភ្លាមៗ។ មតិយោបល់ដែលបានទុករួចហើយនៅតែរក្សាទុក។ អ្នកអាចបង្កើតតំណថ្មីបានគ្រប់ពេល។"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "ការគាំទ្រ IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "វានឹងត្រូវបានដកចេញពីពាក្
 msgid "Italian"
 msgstr "Italian"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "ភាសាអ៊ីតាលី (ភាសាកំណើត)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "សោធ្វើសកម្មភាពជំនួសអ្នកតាមសិទ្ធិចូលប្រើដែលអ្នកជ្រើសរើស។ សោថ្មីចាប់ផ្តើមដោយមានសិទ្ធិអានតែប៉ុណ្ណោះ។"
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "គ្រាប់ចុចដូចជា <0>?</0> <1>N</1> <2>/</2> និង <3>1</3>–<4>4</4> សម្រាប់របៀបរបស់កម្មវិធីកែសម្រួល នៅក្រៅវាលអត្ថបទ។ បិទវា ប្រសិនបើអ្នកប្រើការបញ្ចូលដោយសំឡេង។"
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "គ្រាប់ចុចដូចជា <0>?</0> <1>N</1> <2>/</2> និង <3>1</3>-<4>4</4> សម្រាប់របៀបរបស់កម្មវិធីកែសម្រួល នៅក្រៅវាលអត្ថបទ។ បិទវា ប្រសិនបើអ្នកប្រើការបញ្ចូលដោយសំឡេង។"
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "តំណដែលអ្នកបានចែករំលែករួច
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux និង Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "ក្រុមថ្មីភាគច្រើននៅសេវាកម្ម IT បានជាប់គាំងក្នុងអំឡុងពេលរៀបចំ ហើយមិនដែលទៅដល់ការធ្វើឱ្យសកម្មឡើយ។"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "អ្នកជ្រើសរើសភាគច្រើនអាន 180-320 ពាក្យ។ ក្រុមតន្រ្តីស្រមោលបង្ហាញពីជួរ។"
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "មិនបានរក្សាទុកទេ។"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "មិនបានរក្សាទុក — ការពិតនេះត្រូវបានបំភ្លេចពីមុនរួចហើយ។"
+msgid "Not saved - this fact was forgotten before."
+msgstr "មិនបានរក្សាទុក - ការពិតនេះត្រូវបានបំភ្លេចពីមុនរួចហើយ។"
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "បើកកំណែដែលបានផ្ញើ"
 msgid "Open Share"
 msgstr "បើក ចែករំលែក"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "រូប​ឈរ"
 msgid "Portuguese (Brazil)"
 msgstr "Portuguese (Brazil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "ព័រទុយហ្គាល់ (ដើម)"
@@ -15636,7 +15618,6 @@ msgstr "ស្នើសេចក្ដីព្រាង។ អត្ថបទ�
 msgid "Protect your resume with a password"
 msgstr "ការពារប្រវត្តិរូបសង្ខេបរបស់អ្នកដោយពាក្យសម្ងាត់"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "ការបង្កើតគំរូសាកល្បង"
@@ -19194,7 +19175,6 @@ msgstr "ប្រភព"
 msgid "Spanish"
 msgstr "Spanish"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "ភាសាអេស្ប៉ាញ (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "គណនីបានផ្លាស់ប្តូរ។ ព្យាយាមម្ដងទៀត។"
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "អាសយដ្ឋានត្រូវតែមានតែអក្សរឡាតាំង a–z និងលេខប៉ុណ្ណោះ ដោយបំបែកដោយសញ្ញាដាច់ៗតែមួយ។"
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "អាសយដ្ឋានត្រូវតែមានតែអក្សរឡាតាំង a-z និងលេខប៉ុណ្ណោះ ដោយបំបែកដោយសញ្ញាដាច់ៗតែមួយ។"
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "អត្ថបទរបស់ឯកសារ Word។"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "ស្បែក"
@@ -21965,7 +21944,6 @@ msgstr "មិនធ្វើវិញ ត្រូវបានផ្ដល់�
 msgid "Undo resume change"
 msgstr "មិនធ្វើការផ្លាស់ប្តូរប្រវត្តិរូបសង្ខេប"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "ប្រើ {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "ប្រើអក្សរឡាតាំង a–z ពី 3 ទៅ 64 លេខ ចំណុច សហសញ្ញា និងសញ្ញាគូសក្រោម។"
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "ប្រើអក្សរឡាតាំង a-z ពី 3 ទៅ 64 លេខ ចំណុច សហសញ្ញា និងសញ្ញាគូសក្រោម។"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "ប្រើក្នុងការបង្វឹក៖ {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "ប្រើអក្សរឡាតាំង a–z លេខ និងសញ្ញាដាច់ៗ។"
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "ប្រើអក្សរឡាតាំង a-z លេខ និងសញ្ញាដាច់ៗ។"
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "ប្រើជួរឈរមួយ។"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "ប្រើតែអក្សរឡាតាំង a–z លេខ ចំណុច សហសញ្ញា និងសញ្ញាគូសក្រោមប៉ុណ្ណោះ។"
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "ប្រើតែអក្សរឡាតាំង a-z លេខ ចំណុច សហសញ្ញា និងសញ្ញាគូសក្រោមប៉ុណ្ណោះ។"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "ប្រើពេល {connectedProvider} មិនអាចអានទ
 msgid "User assistance"
 msgstr "ជំនួយអ្នកប្រើប្រាស់"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "ការស្រាវជ្រាវអ្នកប្រើ"
@@ -23266,6 +23243,7 @@ msgstr "សុខចិត្តផ្លាស់ទីលំនៅ"
 msgid "Willing to relocate: not answered"
 msgstr "ចង់ផ្លាស់ទីលំនៅ៖ មិនបានឆ្លើយ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "ដំណើរការដោយគ្មាន AI ឬការស្�
 msgid "Works without your password, if you added one"
 msgstr "ដំណើរការដោយគ្មានពាក្យសម្ងាត់របស់អ្នក ប្រសិនបើអ្នកបានបន្ថែមវា"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

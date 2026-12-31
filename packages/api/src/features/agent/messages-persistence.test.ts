@@ -84,7 +84,7 @@ type ScriptedDb = {
 };
 
 // Minimal scripted stand-in for the drizzle client: each update() consumes the next scripted
-// returning() result. No vi.mock — the database is an injected value.
+// returning() result. No vi.mock - the database is an injected value.
 function scriptedDatabase(updateResults: Array<Array<{ id: string }>>): ScriptedDb & Record<string, unknown> {
 	const state: ScriptedDb = { updates: [] };
 	let updateCall = 0;

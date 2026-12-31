@@ -208,7 +208,7 @@ export const aiRouter = {
 			operationId: "atsReview",
 			summary: "Review extracted resume text",
 			description:
-				"Reviews the plain text extracted from a resume PDF and returns qualitative feedback: a summary, rewrite suggestions, strengths, and — when a job description is supplied — how the candidate's experience lines up with the role. Deliberately returns no score: the deterministic ATS report owns the only number in this feature. Requires authentication and AI credentials.",
+				"Reviews the plain text extracted from a resume PDF and returns qualitative feedback: a summary, rewrite suggestions, strengths, and - when a job description is supplied - how the candidate's experience lines up with the role. Deliberately returns no score: the deterministic ATS report owns the only number in this feature. Requires authentication and AI credentials.",
 			successDescription: "Qualitative review returned successfully.",
 		})
 		.input(atsReviewInputSchema)

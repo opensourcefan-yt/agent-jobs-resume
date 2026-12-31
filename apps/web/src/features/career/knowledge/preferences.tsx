@@ -228,7 +228,7 @@ function PreferencesForm({ initial, counts }: PreferencesFormProps) {
 							<Trans>Where these are used</Trans>
 						</SectionHeading>
 						<List>
-							{/* calm: request to lead — link this to /dashboard/career/schedules once that route exists. */}
+							{/* calm: request to lead - link this to /dashboard/career/schedules once that route exists. */}
 							<UsedRow
 								to="/dashboard/career"
 								title={<Trans>Role discovery</Trans>}

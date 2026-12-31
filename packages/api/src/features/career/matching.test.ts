@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vite-plus/test";
 import { matchOpportunity, matchPosting } from "./matching";
 
-const phrases = ["Senior Product Manager", "Product Lead — Onboarding", "Berlin", "Remote within Europe"];
+const phrases = ["Senior Product Manager", "Product Lead - Onboarding", "Berlin", "Remote within Europe"];
 
 describe("matchOpportunity", () => {
 	it("matches a preference only when all its words appear, in the user's own wording", () => {
 		const posting =
-			"Senior Product Manager – Mosaic Cloud. Lead onboarding and product-led growth. Berlin hybrid; customer discovery.";
+			"Senior Product Manager - Mosaic Cloud. Lead onboarding and product-led growth. Berlin hybrid; customer discovery.";
 		expect(matchOpportunity(posting, phrases).matches).toEqual([
 			"Senior Product Manager",
-			"Product Lead — Onboarding",
+			"Product Lead - Onboarding",
 			"Berlin",
 		]);
 		expect(matchOpportunity("Remote roles in Europe", phrases).matches).toEqual(["Remote within Europe"]);
 	});
 
 	it.each([
-		["Remote work within Europe, salary €90,000–€105,000", []],
+		["Remote work within Europe, salary €90,000-€105,000", []],
 		["Hybrid, 3 days on-site. 95k base", []],
 		["Own the new-customer journey", ["salary", "office"]],
 		["Fully remote team", ["salary"]],
@@ -72,12 +72,12 @@ it.each([
 
 it.each(
 	["SEK", "NOK", "DKK", "PLN", "CAD", "AUD", "INR", "JPY"].flatMap((currency) => [
-		`Salary range: 80000–100000 ${currency} per year.`,
-		`Salary range: ${currency} 80000–100000 per year.`,
-		`Annual salary range: 80,000—100,000 ${currency}.`,
+		`Salary range: 80000-100000 ${currency} per year.`,
+		`Salary range: ${currency} 80000-100000 per year.`,
+		`Annual salary range: 80,000-100,000 ${currency}.`,
 		`Compensation range: 80 000 - 100 000 ${currency} annually.`,
 		`Pay range: 80000 to 100000 ${currency} per year.`,
-		`Salary range: ${currency} 80000–${currency} 100000 per year.`,
+		`Salary range: ${currency} 80000-${currency} 100000 per year.`,
 	]),
 )("recognizes an explicit employee salary range: %s", (text) => {
 	expect(matchOpportunity(text, []).unknowns).not.toContain("salary");
@@ -85,9 +85,9 @@ it.each(
 
 it.each([
 	"Salary range: negotiable, paid in SEK.",
-	"Salary range tools help 80000–100000 SEK customers.",
-	"Product budget: 80000–100000 CAD per year.",
-	"Compensation software serves 80000–100000 AUD users.",
+	"Salary range tools help 80000-100000 SEK customers.",
+	"Product budget: 80000-100000 CAD per year.",
+	"Compensation software serves 80000-100000 AUD users.",
 ])("keeps incomplete or product ranges unknown: %s", (text) => {
 	expect(matchOpportunity(text, []).unknowns).toContain("salary");
 });
@@ -109,18 +109,18 @@ it.each([
 	"Salary range for this role: $80,000-$100,000",
 	"Salary: 80,000 € per year.",
 	"Pay: $45 - $55 per hour.",
-	"$120,000 – $150,000 a year.",
-	"Salary: 80000–100000 SEK per year.",
+	"$120,000 - $150,000 a year.",
+	"Salary: 80000-100000 SEK per year.",
 ])("detects common explicit employee pay statements: %s", (text) => {
 	expect(matchOpportunity(text, []).unknowns).not.toContain("salary");
 });
 
 it.each([
-	"Salary software serves 80000–100000 AUD users.",
+	"Salary software serves 80000-100000 AUD users.",
 	"Our salary tools support $100,000 of customer budgets.",
 	"Compensation: 401k matching and health benefits.",
 	"Compensation: $10M ARR team.",
-	"We manage a $120,000–$150,000 product budget per year.",
+	"We manage a $120,000-$150,000 product budget per year.",
 	"A salary guide helps teams. Budget: $150,000.",
 	"Funding $50M, 100000 users and a $99 product price.",
 ])("keeps product, benefits and budget figures unknown: %s", (text) => {

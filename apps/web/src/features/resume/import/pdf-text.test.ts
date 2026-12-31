@@ -137,7 +137,7 @@ it("reads a PDF without AI through the web import adapter and shared parser", as
 				{ text: "Example Labs", x: 250, y: 160, fontRef: "bold" },
 				{ text: location, x: 500, y: 160, width: 50 },
 				{ text: "Director, Product", x: 250, y: 180, width: 100 },
-				{ text: "2020 – Present", x: 480, y: 180 },
+				{ text: "2020 - Present", x: 480, y: 180 },
 				{ text: "•", x: 250, y: 200 },
 				{ text: "Built services for", x: 260, y: 200 },
 				{ text: "Global Customers.", x: 260, y: 215 },
@@ -152,7 +152,7 @@ it("reads a PDF without AI through the web import adapter and shared parser", as
 		company: "Example Labs",
 		position: "Director, Product",
 		location,
-		period: "2020 – Present",
+		period: "2020 - Present",
 		description: "<ul><li>Built services for Global Customers.</li></ul>",
 	});
 });
@@ -181,13 +181,13 @@ it("preserves a conventional company/title row followed by place/dates", () => {
 		{ text: "Example Labs", x: 40, y: 80 },
 		{ text: "Engineer", x: 500, y: 80, width: 50 },
 		{ text: "Paris, France", x: 40, y: 100 },
-		{ text: "2020 – Present", x: 480, y: 100, width: 70 },
+		{ text: "2020 - Present", x: 480, y: 100, width: 70 },
 		{ text: "• Built tools.", x: 40, y: 120 },
 	]);
 	expect(parseResumeText(lines.join("\n")).sections.experience.items[0]).toMatchObject({
 		company: "Example Labs",
 		position: "Engineer",
 		location: "Paris, France",
-		period: "2020 – Present",
+		period: "2020 - Present",
 	});
 });

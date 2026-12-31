@@ -1,5 +1,5 @@
 // J6 · one application: company as the title, a hero for the next step (its action is the only accent button),
-// "Work on it" (W1–W5, Debrief, Library) and the details as plain rows. The hero crossfades (d3) when the step changes.
+// "Work on it" (W1-W5, Debrief, Library) and the details as plain rows. The hero crossfades (d3) when the step changes.
 import type { IconName } from "@/ui";
 import { t } from "@lingui/core/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";

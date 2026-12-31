@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "Το \"{value}\" τελειώνει πριν ξεκινήσει."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "Το «{value}» δεν είναι σε μορφή που αναγνωρίζουν τα συστήματα, π.χ. Μαρ 2020 – Σήμερα."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "Το «{value}» δεν είναι σε μορφή που αναγνωρίζουν τα συστήματα, π.χ. Μαρ 2020 - Σήμερα."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {Η γραμματοσειρά που επιλέξατε
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · αποθηκεύτηκε {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · Αυτός ο διακομιστής δεν μπορεί να στείλει email, οπότε η διεύθυνση δεν αλλάζει εδώ. Ρωτήστε τον διαχειριστή του."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (αντίγραφο)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1437,7 +1432,7 @@ msgstr "Το {entry} δεν λέει πότε. Οι ημερομηνίες το 
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} has no dates and reads like a sentence cut off the entry above it, which happens when a PDF import splits a bullet. Adding dates would make it look like a separate job."
-msgstr "Η εγγραφή {entry} δεν έχει ημερομηνίες και διαβάζεται σαν πρόταση κομμένη από την παραπάνω εγγραφή — κάτι που συμβαίνει όταν μια εισαγωγή PDF διασπά ένα σημείο λίστας. Η προσθήκη ημερομηνιών θα το έκανε να μοιάζει με ξεχωριστή εργασία."
+msgstr "Η εγγραφή {entry} δεν έχει ημερομηνίες και διαβάζεται σαν πρόταση κομμένη από την παραπάνω εγγραφή - κάτι που συμβαίνει όταν μια εισαγωγή PDF διασπά ένα σημείο λίστας. Η προσθήκη ημερομηνιών θα το έκανε να μοιάζει με ξεχωριστή εργασία."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} names the role but not what you did, so it adds no keywords."
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "Συνέντευξη {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — Η επιστολή έχει ήδη σταλεί"
+msgid "{label} - Letter already sent"
+msgstr "{label} - Η επιστολή έχει ήδη σταλεί"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {Δώστε αστέρι στο Agent4Jobs Resume στο GitHub, # αστέρι} other {Δώστε αστέρι στο Agent4Jobs Resume στο GitHub, # αστέρια}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} από {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} από {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} τον χρόνο ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "Το 0 το αποκρύπτει"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "1 κλειδί πρόσβασης · {first}"
 msgid "10 to 11 reads best"
 msgstr "Το 10 έως 11 διαβάζεται καλύτερα"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 συνιστάται"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "Ενημερωτικό 10 λεπτών"
@@ -2048,10 +2046,6 @@ msgstr "Ενημερωτικό 10 λεπτών"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "Έκδοση 10 λεπτών"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10–11 συνιστάται"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,29 +2062,26 @@ msgid "2 hours before"
 msgstr "2 ώρες πριν"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 προτάσεις διαβάζονται καλύτερα"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - σήμερα"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – σήμερα"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
-msgstr "2026 – Σήμερα"
+msgid "2021 - Present"
+msgstr "2026 - Σήμερα"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2318,7 +2309,7 @@ msgstr "Μια αριθμητική ημερομηνία διαβάζεται δ
 msgid "A page is rotated."
 msgstr "Μια σελίδα είναι περιστραμμένη."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "Ένα εγχείρημα από αγάπη για τη δημιουργία από τον/την {author}."
@@ -2523,7 +2514,6 @@ msgstr "Η πρόσβαση παρέχεται σε <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Πρόσβαση στον λογαριασμό σας μέσω του API, όπως ανάγνωση, αλλαγή και διαγραφή των εγγράφων και των αιτήσεών σας."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Προσβασιμότητα"
@@ -3057,6 +3047,7 @@ msgstr "Σε σχέση με τις απαιτήσεις σας"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "Βραβεία"
 msgid "Azerbaijani"
 msgstr "Αζερικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Σχεδιασμός Επικοινωνίας"
@@ -7512,7 +7502,6 @@ msgstr "Επαναφορά σχεδίασης στις προεπιλογές"
 msgid "Design system trade-offs"
 msgstr "Συμβιβασμοί στα συστήματα σχεδίασης"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Συστήματα σχεδιασμού"
@@ -8038,10 +8027,6 @@ msgstr "Κάθε εργασία ρωτά πριν μοιραστεί τα δεδ
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Προηγούμενο αποτέλεσμα αναζήτησης · τελευταία εμφάνιση {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Τα προηγούμενα μηνύματα και συνημμένα αυτής της συνομιλίας θα σταλούν σε αυτόν τον προορισμό όταν στείλετε ξανά."
@@ -8390,7 +8375,6 @@ msgstr "Μηχανική"
 msgid "English"
 msgstr "Αγγλικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Αγγλικά (μητρική)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Εξ αποστάσεως, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML και CSS"
@@ -9799,6 +9782,7 @@ msgstr "ακούστηκε πίσω"
 msgid "Hebrew"
 msgstr "Εβραϊκά"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "Ειδικός help desk"
 msgid "Help Desk, first level"
 msgstr "Help desk, πρώτο επίπεδο"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "Ινδονησιακά"
 msgid "Inferred"
 msgstr "Συναγόμενη"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "Κλάδος πληροφορικής από το 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Υπηρεσίες πληροφορικής"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Σταματά να ανοίγει αμέσως. Τα σχόλια που έχουν ήδη μείνει διατηρούνται. Μπορείτε να δημιουργήσετε νέο σύνδεσμο ανά πάσα στιγμή."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Υποστήριξη πληροφορικής"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "Αφαιρείται από αυτή την αίτηση εργασία�
 msgid "Italian"
 msgstr "Ιταλικά"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Ιταλικά (μητρική)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "Τα κλειδιά ενεργούν εκ μέρους σας με την πρόσβαση που επιλέγετε. Τα νέα κλειδιά ξεκινούν με πρόσβαση μόνο για ανάγνωση."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "Πλήκτρα όπως <0>?</0> <1>N</1> <2>/</2> και <3>1</3>–<4>4</4> για τις λειτουργίες του επεξεργαστή, εκτός πεδίων κειμένου. Απενεργοποιήστε τα αν χρησιμοποιείτε φωνητική εισαγωγή."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "Πλήκτρα όπως <0>?</0> <1>N</1> <2>/</2> και <3>1</3>-<4>4</4> για τις λειτουργίες του επεξεργαστή, εκτός πεδίων κειμένου. Απενεργοποιήστε τα αν χρησιμοποιείτε φωνητική εισαγωγή."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "Οι σύνδεσμοι που έχετε κοινοποιήσει ήδ�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux και Omarchy"
@@ -12464,8 +12446,8 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "Οι περισσότερες νέες ομάδες στην IT services κολλούσαν κατά τη ρύθμιση και δεν έφταναν ποτέ στην ενεργοποίηση."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
-msgstr "Οι περισσότεροι υπεύθυνοι προσλήψεων διαβάζουν 180–320 λέξεις. Η σκιασμένη ζώνη δείχνει το εύρος."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
+msgstr "Οι περισσότεροι υπεύθυνοι προσλήψεων διαβάζουν 180-320 λέξεις. Η σκιασμένη ζώνη δείχνει το εύρος."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Most systems file candidates by email address."
@@ -13635,8 +13617,8 @@ msgstr "Δεν αποθηκεύτηκε"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "Δεν αποθηκεύτηκε — αυτό το γεγονός είχε ξεχαστεί στο παρελθόν."
+msgid "Not saved - this fact was forgotten before."
+msgstr "Δεν αποθηκεύτηκε - αυτό το γεγονός είχε ξεχαστεί στο παρελθόν."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "Άνοιγμα σταλμένης έκδοσης"
 msgid "Open Share"
 msgstr "Άνοιγμα Κοινοποίησης"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "Κάθετος προσανατολισμός"
 msgid "Portuguese (Brazil)"
 msgstr "Πορτογαλικά (Βραζιλίας)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Πορτογαλικά (μητρική)"
@@ -15636,7 +15618,6 @@ msgstr "Προτείνει προσχέδιο. Το κείμενό σας μέν
 msgid "Protect your resume with a password"
 msgstr "Προστατέψτε το βιογραφικό σας με κωδικό"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Δημιουργία πρωτοτύπων"
@@ -19194,7 +19175,6 @@ msgstr "Πηγές"
 msgid "Spanish"
 msgstr "Ισπανικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Ισπανικά (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "Ο λογαριασμός άλλαξε. Δοκιμάστε ξανά."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "Η διεύθυνση πρέπει να περιέχει μόνο λατινικά γράμματα a–z και αριθμούς, διαχωρισμένα με μεμονωμένες παύλες."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "Η διεύθυνση πρέπει να περιέχει μόνο λατινικά γράμματα a-z και αριθμούς, διαχωρισμένα με μεμονωμένες παύλες."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "Το κείμενο του εγγράφου Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Θέμα"
@@ -21965,7 +21944,6 @@ msgstr "Η αναίρεση προσφέρεται μετά."
 msgid "Undo resume change"
 msgstr "Αναίρεση αλλαγής βιογραφικού"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "Χρησιμοποιήστε το {url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Χρησιμοποιήστε 3 έως 64 λατινικά γράμματα a–z, αριθμούς, τελείες, παύλες και κάτω παύλες."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Χρησιμοποιήστε 3 έως 64 λατινικά γράμματα a-z, αριθμούς, τελείες, παύλες και κάτω παύλες."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "Χρήση στη συμβουλευτική: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "Χρησιμοποιήστε λατινικά γράμματα a–z, αριθμούς και μεμονωμένες παύλες."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Χρησιμοποιήστε λατινικά γράμματα a-z, αριθμούς και μεμονωμένες παύλες."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "Χρησιμοποιήστε μία στήλη"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "Χρησιμοποιήστε μόνο λατινικά γράμματα a–z, αριθμούς, τελείες, παύλες και κάτω παύλες."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "Χρησιμοποιήστε μόνο λατινικά γράμματα a-z, αριθμούς, τελείες, παύλες και κάτω παύλες."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "Χρησιμοποιείται όταν το {connectedProvider} δεν 
 msgid "User assistance"
 msgstr "Βοήθεια χρηστών"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Έρευνα χρηστών"
@@ -23266,6 +23243,7 @@ msgstr "Διάθεση για μετοικασία"
 msgid "Willing to relocate: not answered"
 msgstr "Διάθεση μετεγκατάστασης: δεν απαντήθηκε"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "Λειτουργεί χωρίς AI ή νέα έρευνα"
 msgid "Works without your password, if you added one"
 msgstr "Λειτουργεί χωρίς τον κωδικό σας, αν έχετε προσθέσει"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

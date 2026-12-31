@@ -11,7 +11,7 @@ function Slider({
 	min = 0,
 	max = 100,
 	// Inside FormControl the generated id belongs to the real control
-	// (input[type=range]) that syncThumbInput applies it to — repeating it here
+	// (input[type=range]) that syncThumbInput applies it to - repeating it here
 	// would duplicate the id on the wrapper div. Standalone usage has no
 	// FormControl context, so an explicit caller id must survive there.
 	id: idProp,
@@ -36,7 +36,7 @@ function Slider({
 	// fixed prop list, generates the input's id internally, and only applies aria-invalid
 	// through its own Field validation context. Bridge FormControl's generated id and error
 	// state onto the input via inputRef. A range slider renders one input per thumb, so only
-	// a single-thumb slider may claim the id — the rule Base UI applies to its own ids too.
+	// a single-thumb slider may claim the id - the rule Base UI applies to its own ids too.
 	const ownsControlId = controlId != null && _values.length === 1;
 	const syncThumbInput = (input: HTMLInputElement | null) => {
 		if (!input) return;

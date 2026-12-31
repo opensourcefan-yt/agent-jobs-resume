@@ -8,7 +8,7 @@ export const paginationShape = {
 		.min(1)
 		.max(100)
 		.optional()
-		.describe("Maximum results (1–100). Omit both pagination fields for the legacy complete list."),
+		.describe("Maximum results (1-100). Omit both pagination fields for the legacy complete list."),
 	offset: z
 		.number()
 		.int()

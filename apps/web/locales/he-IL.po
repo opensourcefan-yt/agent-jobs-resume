@@ -120,8 +120,8 @@ msgid "“{value}” ends before it starts."
 msgstr "\"{value}\" מסתיים לפני שהוא מתחיל."
 
 #: src/features/resume/editor/check/issues.ts
-msgid "“{value}” isn't a form systems recognize, such as Mar 2020 – Present."
-msgstr "\"{value}\" אינו פורמט שמערכות מזהות, כגון מרץ 2020 – הווה."
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "\"{value}\" אינו פורמט שמערכות מזהות, כגון מרץ 2020 - הווה."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "“{value}” isn't a form systems recognize, such as March 2022."
@@ -652,8 +652,8 @@ msgstr "{0, plural, one {הגופן שבחרת לא יכול להציג את {li
 #. placeholder {0}: letter.name
 #. placeholder {1}: letter.application.company
 #: src/features/documents/new-document-dialog.tsx
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
 #. placeholder {0}: application.company
 #. placeholder {0}: getStageLabel(application.status)
@@ -732,11 +732,6 @@ msgstr "{0} · נשמר {saved}"
 #: src/features/settings/account/profile.tsx
 msgid "{0} · This server can't send email, so the address can't be changed here. Ask the person who runs it."
 msgstr "{0} · השרת הזה לא יכול לשלוח דוא״ל, ולכן אי אפשר לשנות כאן את הכתובת. פנו למי שמפעיל אותו."
-
-#. placeholder {0}: copySource.name.split(" — ")[0] ?? ""
-#: src/features/documents/new-document-dialog.tsx
-msgid "{0} (copy)"
-msgstr "{0} (עותק)"
 
 #. placeholder {0}: current.name
 #. placeholder {0}: letter.name
@@ -1532,8 +1527,8 @@ msgid "{kind} interview"
 msgstr "ראיון {kind}"
 
 #: src/features/documents/new-document-dialog.tsx
-msgid "{label} — Letter already sent"
-msgstr "{label} — המכתב כבר נשלח"
+msgid "{label} - Letter already sent"
+msgstr "{label} - המכתב כבר נשלח"
 
 #: src/features/career/coach-thread.tsx
 msgid "{label} connection"
@@ -1828,8 +1823,8 @@ msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star 
 msgstr "{stars, plural, one {תן כוכב ל-Agent4Jobs Resume ב-GitHub, כוכב #} other {תן כוכב ל-Agent4Jobs Resume ב-GitHub, # כוכבים}}"
 
 #: src/features/documents/page-navigation.tsx
-msgid "{start}–{end} of {total}"
-msgstr "{start}–{end} מתוך {total}"
+msgid "{start}-{end} of {total}"
+msgstr "{start}-{end} מתוך {total}"
 
 #: src/features/career/workspace/saved.tsx
 msgid "{stories, plural, one {# story} other {# stories}}"
@@ -2024,10 +2019,9 @@ msgstr "≈ {yearly} בשנה ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 מסתיר אותו"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2019 – 2026"
+msgid "06/2017-2021"
+msgstr "06/2019-2026"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
@@ -2041,6 +2035,10 @@ msgstr "מפתח גישה אחד · {first}"
 msgid "10 to 11 reads best"
 msgstr "10 עד 11 הכי קריא"
 
+#: src/features/resume/editor/design/style-groups.tsx
+msgid "10-11 recommended"
+msgstr "10-11 מומלץ"
+
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute briefing"
 msgstr "תדריך של 10 דקות"
@@ -2048,10 +2046,6 @@ msgstr "תדריך של 10 דקות"
 #: src/features/career/workspace/prepare.tsx
 msgid "10-minute version"
 msgstr "גרסת 10 דקות"
-
-#: src/features/resume/editor/design/style-groups.tsx
-msgid "10–11 recommended"
-msgstr "10-11 מומלץ"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "2 comments, both done"
@@ -2068,28 +2062,25 @@ msgid "2 hours before"
 msgstr "שעתיים לפני"
 
 #: src/features/resume/editor/write/summary-editor.tsx
-msgid "2–3 sentences reads best"
+msgid "2-3 sentences reads best"
 msgstr "2-3 משפטים נקראים הכי טוב"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
+msgid "2013-2017"
+msgstr "2013-2017"
+
+#: src/features/homepage/sheet.tsx
+msgid "2017-2021"
+msgstr "2019-2026"
 
 #: src/features/homepage/check.tsx
+#: src/features/homepage/sheet.tsx
+msgid "2019 - Present"
+msgstr "2019 - היום"
+
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
-msgid "2017 – 2021"
-msgstr "2019 – 2026"
-
-#: src/features/homepage/sheet.tsx
-msgid "2019 – Present"
-msgstr "2019 – היום"
-
-#: src/features/homepage/check.tsx
-#: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
-msgid "2021 – Present"
+msgid "2021 - Present"
 msgstr "2026 - היום"
 
 #: src/features/career/schedule-sheet.tsx
@@ -2318,7 +2309,7 @@ msgstr "תאריך מספרי נקרא באופן שונה במדינות שונ
 msgid "A page is rotated."
 msgstr "עמוד מסובב."
 
-#. Email footer. author: Amruth Pillai, linked
+#. Email footer. author: Davide Savo, linked
 #: src/features/auth/email-text.ts
 msgid "A passion project by {author}."
 msgstr "פרויקט מתוך אהבה מאת {author}."
@@ -2410,7 +2401,7 @@ msgstr "תוכנית מתוזמנת, הפתיחה שלך, הסיפורים שכ�
 
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
-msgstr "א–ת"
+msgstr "א-ת"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2523,7 +2514,6 @@ msgstr "ניתנת גישה ל <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "גישה לחשבון שלכם דרך ה־API, כולל קריאה, שינוי ומחיקה של המסמכים והמועמדויות שלכם."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "נגישות"
@@ -3057,6 +3047,7 @@ msgstr "מול הדרישות שלך"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -4012,7 +4003,6 @@ msgstr "פרסים"
 msgid "Azerbaijani"
 msgstr "אזרית"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, עיצוב תקשורת"
@@ -7512,7 +7502,6 @@ msgstr "איפוס העיצוב לברירות המחדל"
 msgid "Design system trade-offs"
 msgstr "פשרות במערכת העיצוב"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "מערכות עיצוב"
@@ -8038,10 +8027,6 @@ msgstr "כל משימה שואלת לפני שהיא משתפת את הנתונ�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "תוצאת איתור קודמת · נראתה לאחרונה {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "הודעות וקבצים מצורפים קודמים בשיחה הזו יישלחו ליעד הזה כשתשלח שוב."
@@ -8390,7 +8375,6 @@ msgstr "הנדסה"
 msgid "English"
 msgstr "אנגלית"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "אנגלית (שפת אם)"
@@ -8919,7 +8903,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · מרחוק, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML ו-CSS"
@@ -9799,6 +9782,7 @@ msgstr "שמע בחזרה"
 msgid "Hebrew"
 msgstr "עברית"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9802,7 @@ msgstr "מומחה תמיכה טכנית"
 msgid "Help Desk, first level"
 msgstr "תמיכה טכנית, רמה ראשונה"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10408,6 +10393,7 @@ msgstr "אינדונזית"
 msgid "Inferred"
 msgstr "מוסק"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10648,6 @@ msgid "IT sector since 1998"
 msgstr "תחום ה-IT מאז 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "שירותי IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10658,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "הוא מפסיק להיפתח מיד. תגובות שכבר נכתבו נשמרות. אפשר ליצור קישור חדש בכל עת."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "תמיכת IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10683,7 @@ msgstr "הראיון יוסר מהגשת המועמדות הזו. לאחר מכ�
 msgid "Italian"
 msgstr "איטלקית"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "איטלקית (שפת אם)"
@@ -11054,8 +11035,8 @@ msgid "Keys act as you with the access you choose. New keys start read-only."
 msgstr "המפתחות פועלים בשמך עם הרשאות הגישה שבחרת. מפתחות חדשים מתחילים עם הרשאת קריאה בלבד."
 
 #: src/features/settings/preferences.tsx
-msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>–<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
-msgstr "מקשים כמו <0>?</0> <1>N</1> <2>/</2> ו־<3>1</3>–<4>4</4> למצבי העורך, מחוץ לשדות טקסט. כבו אם אתם משתמשים בקלט קולי."
+msgid "Keys such as <0>?</0> <1>N</1> <2>/</2> and <3>1</3>-<4>4</4> for the editor's modes, outside text fields. Turn off if you use speech input."
+msgstr "מקשים כמו <0>?</0> <1>N</1> <2>/</2> ו־<3>1</3>-<4>4</4> למצבי העורך, מחוץ לשדות טקסט. כבו אם אתם משתמשים בקלט קולי."
 
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/resume/editor/write/section-view.tsx
@@ -11695,6 +11676,7 @@ msgstr "קישורים שכבר שיתפת ימשיכו לעבוד 30 ימים, 
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux ו-Omarchy"
@@ -12464,7 +12446,7 @@ msgid "Most new teams at IT services stalled during setup and never reached acti
 msgstr "רוב הצוותים החדשים ב-IT services נתקעו במהלך ההגדרה ומעולם לא הגיעו להפעלה."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
-msgid "Most recruiters read 180–320 words. The shaded band shows the range."
+msgid "Most recruiters read 180-320 words. The shaded band shows the range."
 msgstr "רוב המגייסים קוראים 180-320 מילים. הרצועה המוצללת מציגה את הטווח."
 
 #: src/features/resume/editor/check/issues.ts
@@ -13635,8 +13617,8 @@ msgstr "לא נשמר"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/coach-chat.tsx
-msgid "Not saved — this fact was forgotten before."
-msgstr "לא נשמר — ביקשת לשכוח את העובדה הזו בעבר."
+msgid "Not saved - this fact was forgotten before."
+msgstr "לא נשמר - ביקשת לשכוח את העובדה הזו בעבר."
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -14347,6 +14329,7 @@ msgstr "פתח את הגרסה שנשלחה"
 msgid "Open Share"
 msgstr "פתח את השיתוף"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -15140,7 +15123,6 @@ msgstr "לאורך"
 msgid "Portuguese (Brazil)"
 msgstr "פורטוגזית (ברזיל)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "פורטוגזית (יליד)"
@@ -15636,7 +15618,6 @@ msgstr "מציע טיוטה. הטקסט שלכם נשאר עד שתאשרו."
 msgid "Protect your resume with a password"
 msgstr "הגן על קורות החיים שלך בסיסמה"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "בניית אבות טיפוס"
@@ -19194,7 +19175,6 @@ msgstr "מקורות"
 msgid "Spanish"
 msgstr "ספרדית"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "ספרדית (B2)"
@@ -20200,8 +20180,8 @@ msgid "The account changed. Try again."
 msgstr "החשבון השתנה. נסה שוב."
 
 #: src/libs/error-message.ts
-msgid "The address must contain only Latin letters a–z and numbers, separated by single dashes."
-msgstr "הכתובת חייבת להכיל רק אותיות לטיניות a–z ומספרים, מופרדים במקפים בודדים."
+msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
+msgstr "הכתובת חייבת להכיל רק אותיות לטיניות a-z ומספרים, מופרדים במקפים בודדים."
 
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
@@ -20775,7 +20755,6 @@ msgstr "הטקסט של מסמך ה-Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "ערכת עיצוב"
@@ -21965,7 +21944,6 @@ msgstr "לאחר מכן תוצע אפשרות ביטול."
 msgid "Undo resume change"
 msgstr "בטל את השינוי בקורות החיים"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22152,8 +22130,8 @@ msgid "Use {url}"
 msgstr "השתמש ב-{url}"
 
 #: src/features/settings/account/profile.tsx
-msgid "Use 3 to 64 Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "השתמש ב-3 עד 64 אותיות לטיניות a–z, מספרים, נקודות, מקפים וקווים תחתונים."
+msgid "Use 3 to 64 Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "השתמש ב-3 עד 64 אותיות לטיניות a-z, מספרים, נקודות, מקפים וקווים תחתונים."
 
 #: src/dialogs/auth/change-password.tsx
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -22268,8 +22246,8 @@ msgid "Use in coaching: {excerpt}"
 msgstr "שימוש באימון: {excerpt}"
 
 #: src/features/resume/share/address-field.tsx
-msgid "Use Latin letters a–z, numbers and single dashes."
-msgstr "השתמש באותיות לטיניות a–z, מספרים ומקפים בודדים."
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "השתמש באותיות לטיניות a-z, מספרים ומקפים בודדים."
 
 #: src/features/career/knowledge/search-regions-field.tsx
 msgid "Use my timezone"
@@ -22280,8 +22258,8 @@ msgid "Use one column"
 msgstr "השתמש בעמודה אחת"
 
 #: src/features/auth/pages/register.tsx
-msgid "Use only Latin letters a–z, numbers, dots, hyphens and underscores."
-msgstr "השתמש רק באותיות לטיניות a–z, ספרות, נקודות, מקפים וקווים תחתונים."
+msgid "Use only Latin letters a-z, numbers, dots, hyphens and underscores."
+msgstr "השתמש רק באותיות לטיניות a-z, ספרות, נקודות, מקפים וקווים תחתונים."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
@@ -22393,7 +22371,6 @@ msgstr "משמש כש־{connectedProvider} לא מצליח לקרוא עמוד �
 msgid "User assistance"
 msgstr "סיוע למשתמשים"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "מחקר משתמשים"
@@ -23266,6 +23243,7 @@ msgstr "מוכן/ה לרילוקיישן"
 msgid "Willing to relocate: not answered"
 msgstr "מוכנות לעבור דירה: לא נענה"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23353,7 @@ msgstr "עובד בלי AI ובלי מחקר חדש"
 msgid "Works without your password, if you added one"
 msgstr "עובד בלי הסיסמה שלכם, אם הוספתם אחת"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

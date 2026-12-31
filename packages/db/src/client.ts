@@ -25,7 +25,7 @@ export function getPool() {
 		const logPgError = (error: unknown) => {
 			console.error("[db] postgres connection error:", error);
 		};
-		// A Postgres connection can drop at any time — e.g. a serverless Postgres such as Neon
+		// A Postgres connection can drop at any time - e.g. a serverless Postgres such as Neon
 		// terminating the connection (code 57P01). `pg` surfaces this as an 'error' event, and
 		// without a listener node re-throws it as an unhandled 'error' that crashes the process.
 		// Idle clients emit on the pool; a client that is connecting or checked out emits on the

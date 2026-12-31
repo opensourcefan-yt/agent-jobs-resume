@@ -20,7 +20,7 @@ const single = (text: string, locale = "en-US") => readLegacyDates(text, { local
 describe("readLegacyDates", () => {
 	it.each([
 		["March 2022 - Present", { start: "2022-03", end: null, present: true }],
-		["Mar 2020 – Dec 2021", { start: "2020-03", end: "2021-12", present: false }],
+		["Mar 2020 - Dec 2021", { start: "2020-03", end: "2021-12", present: false }],
 		["2014 - 2018", { start: "2014", end: "2018", present: false }],
 		["03/2020 - 06/2021", { start: "2020-03", end: "2021-06", present: false }],
 		["2020-03 to 2021-06", { start: "2020-03", end: "2021-06", present: false }],
@@ -32,7 +32,7 @@ describe("readLegacyDates", () => {
 
 	it("reads month names and 'Present' in the resume's own locale", () => {
 		expect(range("janvier 2020 - aujourd'hui", "fr-FR")).toEqual({ start: "2020-01", end: null, present: true });
-		expect(range("März 2021 – heute", "de-DE")).toEqual({ start: "2021-03", end: null, present: true });
+		expect(range("März 2021 - heute", "de-DE")).toEqual({ start: "2021-03", end: null, present: true });
 	});
 
 	it.each([
@@ -72,7 +72,7 @@ describe("inferDateFormat", () => {
 	});
 
 	it("counts an expected end date", () => {
-		expect(inferDateFormat(["September 2023 – Expected May 2027"], "en-US")).toBe("long");
+		expect(inferDateFormat(["September 2023 - Expected May 2027"], "en-US")).toBe("long");
 	});
 });
 
@@ -127,7 +127,7 @@ describe("upgradeResumeDates", () => {
 
 		expect(twice.sections.experience.items[0]).toMatchObject({
 			dates: { start: "2019-05", end: null, present: true },
-			period: "May 2019 – Present",
+			period: "May 2019 - Present",
 		});
 		expect(thrice).toEqual(twice);
 	});
@@ -200,8 +200,8 @@ describe("formatResumeDates", () => {
 	const options = { locale: "en-US", format: "short" } as const;
 
 	it("prints ranges, ongoing entries and single dates", () => {
-		expect(formatResumeDates({ start: "2022-03", end: null, present: true }, options)).toBe("Mar 2022 – Present");
-		expect(formatResumeDates({ start: "2014", end: "2018", present: false }, options)).toBe("2014 – 2018");
+		expect(formatResumeDates({ start: "2022-03", end: null, present: true }, options)).toBe("Mar 2022 - Present");
+		expect(formatResumeDates({ start: "2014", end: "2018", present: false }, options)).toBe("2014 - 2018");
 		expect(formatResumeDates({ start: "2021-06", end: null, present: false }, options)).toBe("Jun 2021");
 		expect(formatResumeDates({ start: null, end: null, present: false }, options)).toBe("");
 	});
@@ -245,7 +245,7 @@ describe("syncResumeDates", () => {
 		syncResumeDates(data);
 
 		expect(job(data)?.dates).toEqual({ start: "2022-03", end: null, present: true });
-		expect(job(data)?.period).toBe("Mar 2022 – Present");
+		expect(job(data)?.period).toBe("Mar 2022 - Present");
 		expect(data.sections.awards.items[0]).toMatchObject({ date: "Jun 2021", dates: { start: "2021-06" } });
 	});
 
@@ -259,7 +259,7 @@ describe("syncResumeDates", () => {
 
 		syncResumeDates(next);
 
-		expect(job(next)?.period).toBe("Apr 2019 – Present");
+		expect(job(next)?.period).toBe("Apr 2019 - Present");
 	});
 
 	it("overwrites an edit to the text alone: the dates are the only source", () => {
@@ -273,7 +273,7 @@ describe("syncResumeDates", () => {
 		syncResumeDates(next);
 
 		expect(job(next)?.dates).toEqual({ start: "2020", end: "2022", present: false });
-		expect(job(next)?.period).toBe("2020 – 2022");
+		expect(job(next)?.period).toBe("2020 - 2022");
 	});
 
 	it("reformats every entry when the locale or format changes, without reading the text again", () => {
@@ -287,7 +287,7 @@ describe("syncResumeDates", () => {
 
 		expect(job(next)?.dates).toEqual({ start: "2022-03", end: null, present: true });
 		expect(job(next)?.period).toBe(
-			`2022年3月 – ${formatResumeDates({ start: null, end: null, present: true }, { locale: "ja-JP" })}`,
+			`2022年3月 - ${formatResumeDates({ start: null, end: null, present: true }, { locale: "ja-JP" })}`,
 		);
 	});
 
@@ -326,12 +326,12 @@ describe("expected end dates", () => {
 	it("prints an end date still to come as Expected", () => {
 		expect(
 			formatResumeDates({ start: "2023-09", end: "2027-05", present: false, expected: true }, { locale: "en-US" }),
-		).toBe("Sep 2023 – Expected May 2027");
+		).toBe("Sep 2023 - Expected May 2027");
 	});
 
 	it("leaves Expected out while the entry is ongoing or has no end date", () => {
 		expect(formatResumeDates({ start: "2023", end: null, present: true, expected: true }, { locale: "en-US" })).toBe(
-			"2023 – Present",
+			"2023 - Present",
 		);
 		expect(formatResumeDates({ start: "2023", end: null, present: false, expected: true }, { locale: "en-US" })).toBe(
 			"2023",

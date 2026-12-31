@@ -115,7 +115,7 @@ export function appendMissingActionParts(message: UIMessage, actions: ReapableAc
 							operations: action.operations,
 							appliedUpdatedAt: action.appliedUpdatedAt.toISOString(),
 							// Snapshot boundary: the `resume` key makes context pruning supersede older
-							// full snapshots, and the null value forces a fresh read_resume — the edit
+							// full snapshots, and the null value forces a fresh read_resume - the edit
 							// committed, but the post-patch document was lost with the crashed run.
 							resume: null,
 							note: "This edit was applied, but the run was interrupted before the updated resume could be recorded. Re-read the resume before making further edits.",
@@ -127,14 +127,14 @@ export function appendMissingActionParts(message: UIMessage, actions: ReapableAc
 }
 
 // Reap = conditionally clear the run claim, then flip dead "streaming" drafts to canceled with
-// their committed actions represented. Applied actions stay applied — they are real, individually
+// their committed actions represented. Applied actions stay applied - they are real, individually
 // revertable edits; auto-reverting on reap would be worse than the crash.
 export async function reapStaleAgentRun(
 	input: { threadId: string; userId: string; runId: string; streamId: string | null },
 	database: AgentRunReaperDb = db,
 ) {
 	// Snapshot drafts BEFORE clearing the claim: while the stale claim still holds, no new run can
-	// start, so every "streaming" draft visible here belongs to the dead run — a draft inserted by
+	// start, so every "streaming" draft visible here belongs to the dead run - a draft inserted by
 	// a replacement run claimed after this point is never in the snapshot.
 	const drafts = await database
 		.select()
@@ -148,7 +148,7 @@ export async function reapStaleAgentRun(
 		);
 
 	// Concurrent reapers (another request or replica) race on this conditional clear; the loser
-	// must not touch drafts — the thread has already moved on under a different run.
+	// must not touch drafts - the thread has already moved on under a different run.
 	const cleared = await clearActiveAgentRunIfCurrent(input, database);
 	if (!cleared) return;
 
@@ -181,7 +181,7 @@ export async function reapStaleAgentRun(
 					and(
 						eq(schema.agentMessage.id, draft.id),
 						// A continuation can claim the thread right after our conditional clear and start
-						// writing into this very row. Flip only the exact state we snapshotted — any
+						// writing into this very row. Flip only the exact state we snapshotted - any
 						// concurrent write changes status or uiMessage and makes this a no-op.
 						eq(schema.agentMessage.status, "streaming"),
 						sql`${schema.agentMessage.uiMessage} = ${JSON.stringify(draft.uiMessage)}::jsonb`,

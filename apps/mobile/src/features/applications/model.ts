@@ -294,7 +294,7 @@ export function agendaItems(apps: readonly ApplicationRow[], { zone, offers }: L
 	);
 }
 
-/** The seven days (Mon–Sun) of the week holding `day`, as ISO dates. */
+/** The seven days (Mon-Sun) of the week holding `day`, as ISO dates. */
 export function weekOf(day: string) {
 	const date = new Date(`${day}T12:00:00Z`);
 	const monday = new Date(date.getTime() - ((date.getUTCDay() + 6) % 7) * DAY_MS);
@@ -312,14 +312,14 @@ export function monthGrid(day: string) {
 	for (let d = start; d < next.toISOString().slice(0, 10) || days.length % 7; d = addDays(d, 1)) days.push(d);
 	return days;
 }
-/** "9–15 Nov" (or "30 Nov – 6 Dec"). */
+/** "9-15 Nov" (or "30 Nov - 6 Dec"). */
 export function weekRange(days: readonly string[]) {
 	const [first, last] = [days[0] ?? "", days[days.length - 1] ?? ""];
 	const a = new Date(`${first}T12:00:00Z`);
 	const b = new Date(`${last}T12:00:00Z`);
 	return a.getUTCMonth() === b.getUTCMonth()
-		? `${a.getUTCDate()}–${dayMonth(b, "UTC")}`
-		: `${dayMonth(a, "UTC")} – ${dayMonth(b, "UTC")}`;
+		? `${a.getUTCDate()}-${dayMonth(b, "UTC")}`
+		: `${dayMonth(a, "UTC")} - ${dayMonth(b, "UTC")}`;
 }
 export const dayDate = (day: string) => new Date(`${day}T12:00:00Z`);
 

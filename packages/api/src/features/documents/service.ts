@@ -29,9 +29,9 @@ const locked = (type: DocumentType) =>
 		? new ORPCError("RESUME_LOCKED", { status: 403 })
 		: new ORPCError("DOCUMENT_LOCKED", { status: 400, message: "Unlock the letter first." });
 
-/** "{source} · {company}" for a copy made for a job, "{source} (copy)" without one. Older copies used " — ". */
+/** "{source} · {company}" for a copy made for a job, "{source} (copy)" without one. Older copies used a long dash. */
 function suggestCopyName(sourceName: string, company?: string) {
-	const base = sourceName.split(/ [·—] /)[0]?.trim() || sourceName;
+	const base = sourceName.split(/ [·—-] /)[0]?.trim() || sourceName;
 	return (company ? `${base} · ${company}` : `${base} (copy)`).slice(0, 100);
 }
 

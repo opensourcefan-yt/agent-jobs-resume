@@ -63,7 +63,7 @@ Los controles de uso compartido pertenecen a los metadatos del currículum, fuer
 | `hideContactDetails`  | Oculta campos de contacto dedicados de las representaciones públicas. Predeterminado `false`.                                                                                                    |
 | `isPrimary`           | Selecciona el currículum de la cuenta para `/<username>` y su dominio verificado. Solo un currículum publicado puede convertirse en principal.                                                                   |
 
-Los valores `slug` nuevos o cambiados deben tener 1–64 caracteres: letras latinas a–z y números separados por guiones simples.
+Los valores `slug` nuevos o cambiados deben tener 1-64 caracteres: letras latinas a-z y números separados por guiones simples.
 Un valor no válido devuelve `INVALID_SLUG` (HTTP 400). Las lecturas y actualizaciones que conservan un slug heredado sin cambios siguen
 admitiéndose. Los cambios de nombre conservan una dirección antigua durante 30 días.
 
@@ -187,11 +187,11 @@ Las exportaciones aceptan `pdf`, `docx`, `odt`, `md` o `json` y devuelven un arc
 
 ## Paginación y actualizaciones parciales
 
-Los endpoints de colección admiten `limit` (1–100) y `offset` (basado en cero). Para respuestas de matriz existentes, omitir ambos conserva la matriz completa por compatibilidad. Suministrar solo `offset` selecciona un tamaño de página de 20. El encabezado `X-Total-Count` informa del total antes de segmentar; las respuestas paginadas también incluyen `X-Limit` y `X-Offset`. La lista de cartas de presentación conserva su respuesta existente `{ items, total }` y paginación predeterminada.
+Los endpoints de colección admiten `limit` (1-100) y `offset` (basado en cero). Para respuestas de matriz existentes, omitir ambos conserva la matriz completa por compatibilidad. Suministrar solo `offset` selecciona un tamaño de página de 20. El encabezado `X-Total-Count` informa del total antes de segmentar; las respuestas paginadas también incluyen `X-Limit` y `X-Offset`. La lista de cartas de presentación conserva su respuesta existente `{ items, total }` y paginación predeterminada.
 
 Las candidaturas también exponen `GET /applications/summary` para vistas de lista. Acepta los mismos parámetros `status`, `tags`, `limit` y `offset` que `GET /applications`, pero devuelve solo campos ligeros de lista y actividad de etapa/entrevista; descripciones de empleo, notas, requisitos, metadatos de IA y campos de documentos subidos se omiten. Usa `GET /applications/{id}` cuando necesites los detalles completos de una candidatura. La respuesta original `/applications` permanece sin cambios para integraciones que necesitan el objeto completo de candidatura.
 
-Establece `includeInitialDetails` (0–6) para adjuntar objetos `initialDetail` completos para las primeras candidaturas en los órdenes de lista predeterminados web y móvil. Un valor de N incluye la unión de las primeras N filas de cada cliente, así que como máximo 2N filas reciben detalles completos; las candidaturas cerradas se excluyen a menos que se seleccionen explícitamente con `status`. Omite el parámetro para mantener la respuesta completamente ligera.
+Establece `includeInitialDetails` (0-6) para adjuntar objetos `initialDetail` completos para las primeras candidaturas en los órdenes de lista predeterminados web y móvil. Un valor de N incluye la unión de las primeras N filas de cada cliente, así que como máximo 2N filas reciben detalles completos; las candidaturas cerradas se excluyen a menos que se seleccionen explícitamente con `status`. Omite el parámetro para mantener la respuesta completamente ligera.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

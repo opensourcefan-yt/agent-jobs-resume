@@ -98,7 +98,7 @@ function ModeTabs({ compact, offline }: ModeTabsProps) {
 	return (
 		<TabsList aria-label={t`Editor mode`} data-mode-switch="">
 			{(Object.keys(MODE_ICONS) as EditorMode[]).map((mode, index) => (
-				// Keys 1–4 switch modes (outside text fields): said on hover and to assistive tech.
+				// Keys 1-4 switch modes (outside text fields): said on hover and to assistive tech.
 				<TabsTrigger
 					key={mode}
 					value={mode}

@@ -115,7 +115,7 @@ function writeOfferIds(id: string, offers: string[]) {
 
 type CoachPageProps = { conversationId: string | undefined; offerIds: string[] };
 
-/** C7–C11: conversations about the whole search, with what each message shares chosen in the composer. */
+/** C7-C11: conversations about the whole search, with what each message shares chosen in the composer. */
 export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPageProps) {
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();

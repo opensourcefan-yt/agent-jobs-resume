@@ -3,7 +3,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { cn } from "@reactive-resume/utils/style";
 
 /**
- * A small set of options (2–4) as segments on a sunken track; the chosen one is raised. It's a
+ * A small set of options (2-4) as segments on a sunken track; the chosen one is raised. It's a
  * radio group, so arrow keys move between options. Use `Tabs` instead when segments switch panels. A segment never
  * shrinks below its words: when a width-bound control can't fit them (long translations), segments wrap onto a
  * second row instead of overlapping.

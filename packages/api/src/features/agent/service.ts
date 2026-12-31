@@ -1647,7 +1647,7 @@ export const agentService = {
 			}
 
 			// Whole-run wall clock whose four-minute default leaves the final minute of the five-minute request
-			// budget for persistence and cleanup. Must abort with an AbortError (see abortReason) — never
+			// budget for persistence and cleanup. Must abort with an AbortError (see abortReason) - never
 			// AbortSignal.timeout().
 			activeRunTimeouts.set(
 				runId,
@@ -2118,7 +2118,7 @@ export const agentService = {
 								originalMessages: messages,
 								generateMessageId: () => responseMessageId,
 								sendSources: true,
-								// Round-trips inside the persisted uiMessage jsonb — no migration needed.
+								// Round-trips inside the persisted uiMessage jsonb - no migration needed.
 								messageMetadata: ({ part }) =>
 									part.type === "start"
 										? {

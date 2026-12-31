@@ -63,7 +63,7 @@ Les contrôles de partage appartiennent aux métadonnées du CV, en dehors de l'
 | `hideContactDetails`  | Masque les champs de contact dédiés des représentations publiques. Par défaut `false`.                                                                                                    |
 | `isPrimary`           | Sélectionne le CV du compte pour `/<username>` et son domaine vérifié. Seul un CV publié peut devenir principal.                                                                   |
 
-Les valeurs `slug` nouvelles ou modifiées doivent comporter de 1 à 64 caractères : des lettres latines a–z et des chiffres séparés par des traits d'union simples.
+Les valeurs `slug` nouvelles ou modifiées doivent comporter de 1 à 64 caractères : des lettres latines a-z et des chiffres séparés par des traits d'union simples.
 Une valeur invalide renvoie `INVALID_SLUG` (HTTP 400). Les lectures et mises à jour qui conservent un slug hérité inchangé restent
 prises en charge. Les renommages préservent une ancienne adresse pendant 30 jours.
 
@@ -183,11 +183,11 @@ Les exportations acceptent `pdf`, `docx`, `odt`, `md` ou `json` et renvoient un 
 
 ## Pagination et mises à jour partielles
 
-Les points de terminaison de collection prennent en charge `limit` (1–100) et `offset` (basé sur zéro). Pour les réponses en tableau existantes, omettre les deux préserve le tableau complet pour compatibilité. Fournir uniquement `offset` sélectionne une taille de page de 20. L'en-tête `X-Total-Count` rapporte le total avant découpage ; les réponses paginées incluent aussi `X-Limit` et `X-Offset`. La liste des lettres de motivation conserve sa réponse `{ items, total }` existante et sa pagination par défaut.
+Les points de terminaison de collection prennent en charge `limit` (1-100) et `offset` (basé sur zéro). Pour les réponses en tableau existantes, omettre les deux préserve le tableau complet pour compatibilité. Fournir uniquement `offset` sélectionne une taille de page de 20. L'en-tête `X-Total-Count` rapporte le total avant découpage ; les réponses paginées incluent aussi `X-Limit` et `X-Offset`. La liste des lettres de motivation conserve sa réponse `{ items, total }` existante et sa pagination par défaut.
 
 Les candidatures exposent aussi `GET /applications/summary` pour les vues en liste. Il accepte les mêmes paramètres `status`, `tags`, `limit` et `offset` que `GET /applications`, mais ne renvoie que des champs de liste légers et l'activité d'étape/entretien ; les descriptions d'emploi, notes, exigences, métadonnées IA et champs de documents téléversés sont omis. Utilisez `GET /applications/{id}` lorsque vous avez besoin des détails complets d'une candidature. La réponse `/applications` d'origine reste inchangée pour les intégrations qui ont besoin de l'objet candidature complet.
 
-Définissez `includeInitialDetails` (0–6) pour joindre des objets `initialDetail` complets pour les premières candidatures dans les ordres de liste par défaut web et mobile. Une valeur de N inclut l'union des N premières lignes de chaque client, donc au plus 2N lignes reçoivent des détails complets ; les candidatures fermées sont exclues sauf si elles sont explicitement sélectionnées avec `status`. Omettez le paramètre pour garder la réponse entièrement légère.
+Définissez `includeInitialDetails` (0-6) pour joindre des objets `initialDetail` complets pour les premières candidatures dans les ordres de liste par défaut web et mobile. Une valeur de N inclut l'union des N premières lignes de chaque client, donc au plus 2N lignes reçoivent des détails complets ; les candidatures fermées sont exclues sauf si elles sont explicitement sélectionnées avec `status`. Omettez le paramètre pour garder la réponse entièrement légère.
 
 ```bash
 curl "https://agent4jobs.vercel.app/api/openapi/resumes?limit=20&offset=20" \

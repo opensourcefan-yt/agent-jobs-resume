@@ -55,7 +55,7 @@ Run every command from the repository root unless a step says otherwise.
       | `postgres` | The database | `5432` |
       | `redis` | Optional: shared rate limits, resumable assistant replies, live resume events, and view de-duplication | `6379` |
       | `seaweedfs` | S3-compatible storage for uploads | `8333` |
-      | `seaweedfs_create_bucket` | Creates the `reactive-resume` bucket, then exits | — |
+      | `seaweedfs_create_bucket` | Creates the `reactive-resume` bucket, then exits | - |
 
       Wait until `ps` shows the services as healthy. PDF generation runs on the Forme engine in WebAssembly, so you don't need a Chromium or Browserless container.
     </Step>

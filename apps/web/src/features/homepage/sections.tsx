@@ -69,7 +69,7 @@ export function Numbers() {
 						<dd className="font-anybody text-[clamp(44px,14cqi,80px)] leading-none font-light tracking-[-.03em] text-ink tabular-nums min-[900px]:text-[clamp(40px,calc(15cqi/var(--count)),80px)]">
 							{row.value == null ? (
 								<span className="text-ink-3">
-									<span aria-hidden="true">—</span>
+									<span aria-hidden="true">-</span>
 									<span className="sr-only">{t`Loading the total`}</span>
 								</span>
 							) : (

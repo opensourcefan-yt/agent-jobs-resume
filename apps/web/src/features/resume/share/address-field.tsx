@@ -78,7 +78,7 @@ export function AddressField({ url, username, update, className, actions }: Addr
 				? t`Live at ${url.replace(/^https?:\/\//, "")}`
 				: t`Goes live at ${url.replace(/^https?:\/\//, "")} when you publish.`;
 		if (slug.length > MAX_SLUG_LENGTH) return t`Use at most 64 characters.`;
-		if (!wellFormed) return t`Use Latin letters a–z, numbers and single dashes.`;
+		if (!wellFormed) return t`Use Latin letters a-z, numbers and single dashes.`;
 		if (result?.status === "available")
 			return t`Saving ${new URL(url).host}/${username}/${slug}… Copy is available after saving.`;
 		return t`Checking… Copy is available after saving.`;

@@ -14,7 +14,7 @@ appId: me.rxresu.storyboard
     visible: Lumen · Technical interview
     timeout: 20000
 - waitForAnimationToEnd
-- assertVisible: "9–15 Nov.*"
+- assertVisible: "9-15 Nov.*"
 - assertVisible: ".*Berlin time"
 # Tap a day: the agenda starts there (Friday's deadline first; Tuesday's interview is gone).
 - tapOn: Friday 13 November
@@ -23,11 +23,11 @@ appId: me.rxresu.storyboard
 # › and ‹ move a week.
 - tapOn: Next week
 - extendedWaitUntil:
-    visible: "16–22 Nov.*"
+    visible: "16-22 Nov.*"
     timeout: 5000
 - tapOn: Previous week
 - extendedWaitUntil:
-    visible: "9–15 Nov.*"
+    visible: "9-15 Nov.*"
     timeout: 5000
 # Swiping the strip pages a week too.
 - runFlow:
@@ -47,11 +47,11 @@ appId: me.rxresu.storyboard
           end: "120,816"
           duration: 300
 - extendedWaitUntil:
-    visible: "16–22 Nov.*"
+    visible: "16-22 Nov.*"
     timeout: 5000
 - tapOn: Previous week
 - extendedWaitUntil:
-    visible: "9–15 Nov.*"
+    visible: "9-15 Nov.*"
     timeout: 5000
 # Month expands to the grid; Week folds it.
 - tapOn: Month
@@ -61,7 +61,7 @@ appId: me.rxresu.storyboard
 - assertVisible: Monday 30 November
 - tapOn: Week
 - extendedWaitUntil:
-    visible: "9–15 Nov.*"
+    visible: "9-15 Nov.*"
     timeout: 5000
 - assertNotVisible: Monday 30 November
 # Pulling the strip down expands it as well.

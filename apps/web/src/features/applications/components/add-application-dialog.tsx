@@ -333,7 +333,7 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 				...(clipped ? { completeness: "incomplete" as const } : {}),
 			}
 		: null;
-	// Without AI, a pasted posting's first line usually names the role and company ("Role — Company (City)"): fill what
+	// Without AI, a pasted posting's first line usually names the role and company ("Role - Company (City)"): fill what
 	// it gives, never over what the person typed. AI or a link still reads the rest; a capture brings its own fields.
 	const header = !link && !initialCapture ? readPastedPostingHeader(text) : null;
 	const guess = !hasUsableProvider && !parsed ? header : null;

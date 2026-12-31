@@ -2,8 +2,8 @@
 
 **Verdict up front:** `restrict reaches child-scope tools: NO`
 
-The plugin's own `apply(ctx, config)` — a bare Cordis plugin context that
-never mints a `dsh-scope` scope — cannot call `ctx.tools.restrict()` at all.
+The plugin's own `apply(ctx, config)` - a bare Cordis plugin context that
+never mints a `dsh-scope` scope - cannot call `ctx.tools.restrict()` at all.
 It throws. When the arrangement is fixed so `restrict()` is at least
 callable (a real agent-style scope), it still refuses to touch a tool the
 bridge registered inside that same scope's own layer. Neither path reaches
@@ -23,10 +23,10 @@ mkdir -p /tmp/dsh-spike && cd /tmp/dsh-spike && pnpm init
 with no version pins resolves `dsh-tools` to its `next` dist-tag
 (`0.1.0-rc.6`), whose peer chain requires `@deepseek-ai/dsh-agent` and
 `@deepseek-ai/dsh-session`, both of which peer-depend on
-`@deepseek-ai/dsh-type-meta` — a package that returns a plain 404 from the
+`@deepseek-ai/dsh-type-meta` - a package that returns a plain 404 from the
 public npm registry (confirmed directly: `npm view @deepseek-ai/dsh-type-meta`
 → `404 Not Found`). Pinning `dsh-tools` to `0.0.1-rc.1` (the version this
-plugin actually targets — confirmed via `npm view @deepseek-ai/dsh-tools
+plugin actually targets - confirmed via `npm view @deepseek-ai/dsh-tools
 dist-tags`, where `latest` is `0.0.1-rc.1`) does not by itself fix this: pnpm
 still auto-installs peer dependencies for the lockfile, so the same
 `dsh-type-meta` 404 recurs indirectly through `dsh-agent`'s and
@@ -34,7 +34,7 @@ still auto-installs peer dependencies for the lockfile, so the same
 
 **Fix that worked:** disable pnpm's peer auto-install and add only the
 packages `dsh-tools`'s _compiled_ `lib/index.js` actually imports at
-runtime (checked directly — `import type` lines don't need the package on
+runtime (checked directly - `import type` lines don't need the package on
 disk, real `import` lines do):
 
 ```
@@ -74,7 +74,7 @@ and its constructor calls `ctx.systemPrompt.tools(...)` immediately, so a
 inside `dsh-llm`'s compiled output.
 
 None of the packages actually needed at `0.0.1-rc.1` depend on
-`dsh-type-meta` — only `dsh-agent` and `dsh-session`'s _peer_ list does
+`dsh-type-meta` - only `dsh-agent` and `dsh-session`'s _peer_ list does
 (`dsh-session` doesn't import it at runtime, so it was never installed and
 never missed). Final resolved set: `cordis@4.0.1`, `dsh-tools@0.0.1-rc.1`,
 `schemastery@3.18.1`, `dsh-scope@0.0.1-rc.1`, `dsh-llm@0.0.1-rc.1`,
@@ -85,12 +85,12 @@ never missed). Final resolved set: `cordis@4.0.1`, `dsh-tools@0.0.1-rc.1`,
 fix, I found a fully-resolved install of these packages already on disk at
 `~/.local/share/mise/installs/node/24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/*`
 (the globally-installed `dsh` CLI's own bundled `node_modules`). That
-install is `dsh-tools@0.1.0-rc.6`, not `0.0.1-rc.1` — a different minor
+install is `dsh-tools@0.1.0-rc.6`, not `0.0.1-rc.1` - a different minor
 line with a renamed class (`ToolRuntime`, not `ToolRegistry`) and a
 different `register`/`restrict`/`schemas` signature (`scope?: ScopeKey`
 parameter instead of implicit calling-context resolution). I did **not**
-use this install for the verdict below — it's the wrong pinned version for
-this plugin — but it's why the bootstrapping path above took several
+use this install for the verdict below - it's the wrong pinned version for
+this plugin - but it's why the bootstrapping path above took several
 iterations: I initially assumed the API surface from that install, then had
 to re-derive it from the actually-pinned `0.0.1-rc.1` types.
 
@@ -121,52 +121,50 @@ interface ToolOutputDefinition {
 `execute()` returns the tool's canonical JSON value (validated against
 `output.schema`); `output.render()` is what turns that value into
 `ContentBlock[]`. `register()` throws a `TypeError` if `output` is missing
-or `output.render` isn't a function — confirmed by reading
+or `output.render` isn't a function - confirmed by reading
 `ToolRegistry.register` in the compiled `lib/index.js`.
 
-`ToolRegistry` itself: `export { ToolRegistry, ToolRegistry as default }` —
-it's a Cordis `Service` subclass (`super(ctx, "tools")`), so it's mounted
+`ToolRegistry` itself: `export { ToolRegistry, ToolRegistry as default }` - it's a Cordis `Service` subclass (`super(ctx, "tools")`), so it's mounted
 with `ctx.plugin(ToolRegistry, config)`, not `ctx.plugin(tools)` where
 `tools` is the whole module namespace (the brief's guess).
 
 ## The mechanism (read from the compiled source, then verified by running it)
 
 `declare module '@deepseek-ai/cordis' { interface Context { tools: ToolRegistry } }`
-— `ctx.tools` is one Cordis **service singleton**, shared down the whole
+- `ctx.tools` is one Cordis **service singleton**, shared down the whole
 context tree exactly like every other Cordis service. There is no
 per-Cordis-child-context instance of the registry; nesting a plugin under
 `ctx.plugin(...)` does not give it a private `tools`.
 
 What actually gates `register()`/`restrict()`'s visibility isn't the Cordis
-plugin-context tree at all — it's a **separate, opt-in scoping layer** from
+plugin-context tree at all - it's a **separate, opt-in scoping layer** from
 `@deepseek-ai/dsh-scope`:
 
-- `scopeOf(ctx)` reads "the nearest scope tag inherited by a context" — and
+- `scopeOf(ctx)` reads "the nearest scope tag inherited by a context" - and
   a context only carries a scope tag if something called
   `createScope(ctx, key)` on it (or a Cordis ancestor of it). A plain
   `ctx.plugin(child)` context is **not** scoped by that call alone.
-- `ToolRegistry.register(definition)`: `this.layers.effect(this.ctx, (layer) => layer.tools.insert(name, definition), ...)` —
-  lands in whatever layer `scopeOf(this.ctx)` resolves to (the global layer
+- `ToolRegistry.register(definition)`: `this.layers.effect(this.ctx, (layer) => layer.tools.insert(name, definition), ...)` -   lands in whatever layer `scopeOf(this.ctx)` resolves to (the global layer
   if unscoped). No scope requirement to call it.
 - `ToolRegistry.restrict(filter)`: the **first line** is
   `const scope = scopeOf(this.ctx); if (scope === void 0) throw new Error("tools.restrict() requires a scoped context (agent.ctx): ...")`.
-  It is unconditionally unusable from an unscoped context — this is not a
+  It is unconditionally unusable from an unscoped context - this is not a
   silent no-op, it's a thrown error.
 - Even when `scope !== undefined`, `restrict()` computes
   `known = this.view(scope).restrictableNames` (the scope's _inherited_
-  surface — global + ancestor layers) and rejects any name not in that set:
+  surface - global + ancestor layers) and rejects any name not in that set:
   `"a restriction filters what this scope inherits, never what it registers itself"`.
   A tool registered as a **child** of the exact scope doing the restricting
   is, by construction, in that scope's own layer, not its inherited surface
-  — so it is unconditionally unreachable by that scope's own `restrict()`
+ - so it is unconditionally unreachable by that scope's own `restrict()`
   call, confirmed by the second probe below.
 
 This is a stricter, more mechanical version of what the `ToolRestriction`
 docstring already said in prose (`"do not affect the scope's own
-registrations"`) — the two probes below hit it from two different angles
+registrations"`) - the two probes below hit it from two different angles
 and got two different thrown errors, not one graceful no-op.
 
-## Probe 1 — the literal topology from the task brief
+## Probe 1 - the literal topology from the task brief
 
 `ctx.plugin(mcpClient)` mounts the bridge as a Cordis **child** of the
 plugin's own `apply(ctx, config)`; the plugin then calls
@@ -228,14 +226,14 @@ verbatim:
 
 ```
 BEFORE [ 'mcp__resume__list_applications' ]
-RESTRICT_THREW tools.restrict() requires a scoped context (agent.ctx): a context-global restriction would mask every agent — deny the tool for the intended agent instead
+RESTRICT_THREW tools.restrict() requires a scoped context (agent.ctx): a context-global restriction would mask every agent - deny the tool for the intended agent instead
 ```
 
-`restrict()` never gets a chance to filter anything — it throws before
+`restrict()` never gets a chance to filter anything - it throws before
 touching the tool set, because `root` (and every context under it, absent
 an explicit `createScope()`) is unscoped.
 
-## Probe 2 (Step 4) — the best-case sibling arrangement
+## Probe 2 (Step 4) - the best-case sibling arrangement
 
 Per the brief's Step 4, tried fixing the exception by giving the plugin a
 real `dsh-scope` scope (what `createScope()` provides) and calling
@@ -243,23 +241,22 @@ real `dsh-scope` scope (what `createScope()` provides) and calling
 restriction inside the same scope the bridge loads into."
 
 Where a real agent gets this: `@deepseek-ai/dsh-agent-loop@0.0.1-rc.1`
-`lib/index.js:375` —
-
+`lib/index.js:375` -
 ```js
 this.scope = createScope(loopCtx, this);
 this.ctx = this.scope.ctx.extend({ agent: this });
 ```
 
-— **not** `dsh-agent`, which never calls `createScope` (its compiled
+- **not** `dsh-agent`, which never calls `createScope` (its compiled
 `lib/index.js` only calls `scopeTarget`, for event routing, not for minting
-a scope). This is the exact line that builds `agent.ctx` — the thing
+a scope). This is the exact line that builds `agent.ctx` - the thing
 `ToolRegistry`'s thrown error message names as what `restrict()` requires.
 Confirmed directly: installed both `dsh-agent@0.0.1-rc.1` and
 `dsh-agent-loop@0.0.1-rc.1` with the same
 `--config.auto-install-peers=false --config.strict-peer-dependencies=false`
 workaround used for the rest of the dependency tree (`dsh-type-meta` is only
-a _peer_ dependency of `dsh-agent`, never a runtime import — same situation
-as `dsh-session`/`dsh-scope` above — so it's never actually needed on disk),
+a _peer_ dependency of `dsh-agent`, never a runtime import - same situation
+as `dsh-session`/`dsh-scope` above - so it's never actually needed on disk),
 then grepped the installed `lib/index.js` files for `createScope`.
 
 `/tmp/dsh-spike/probe2.ts`:
@@ -341,13 +338,13 @@ bridge's tool lives in the same scope's own layer (it was mounted as a
 Cordis child of `scope.ctx`, which is what makes it inherit that scope
 tag), and `restrict()`'s error message says outright that it will never
 touch a scope's own registrations, only what it inherits from an ancestor.
-`Restrictable tools: (none)` — there was nothing in this arrangement for
+`Restrictable tools: (none)` - there was nothing in this arrangement for
 the scope to restrict, because nothing was registered in any ancestor of
 it.
 
 I did not chase the remaining permutation (bridge registered as an
 _ancestor_ scope's own layer, restrict called from a _descendant_ scope of
-that ancestor) — the class-level doc comment in `dsh-tools` confirms that
+that ancestor) - the class-level doc comment in `dsh-tools` confirms that
 shape is the one `restrict()` is actually built for (a parent scope curbing
 what a child scope inherits from it), but it doesn't match this plugin's
 topology: the plugin's `apply(ctx, config)` runs once at harness startup,
@@ -359,7 +356,7 @@ on Step 4: about 15 minutes, well under the 30-minute cap.
 
 I did not spin up a full agent loop from `dsh-agent`/`dsh-agent-loop` (the
 stub plugins above stand in for one, per the brief's instruction not to need
-a live agent) — but I did install both packages and grep their compiled
+a live agent) - but I did install both packages and grep their compiled
 output to confirm the `createScope()` attribution above, as noted earlier in
 this section. No residual gap remains on that point.
 
