@@ -50893,7 +50893,7 @@
 																		"properties": {
 																			"showCredit": {
 																				"type": "boolean",
-																				"description": "Whether the web page shows the small 'Made with Agent4Jobs Resume' footer."
+																				"description": "Whether the web page shows the small 'Made with Reactive Resume' footer."
 																			},
 																			"css": {
 																				"type": "string",
@@ -51600,7 +51600,7 @@
 																		"properties": {
 																			"showCredit": {
 																				"type": "boolean",
-																				"description": "Whether the web page shows the small 'Made with Agent4Jobs Resume' footer."
+																				"description": "Whether the web page shows the small 'Made with Reactive Resume' footer."
 																			},
 																			"css": {
 																				"type": "string",
@@ -52063,7 +52063,7 @@
 																"type": "null"
 															}
 														],
-														"description": "The linked Agent4Jobs Resume, if any."
+														"description": "The linked Reactive Resume, if any."
 													},
 													"coverLetterId": {
 														"anyOf": [
@@ -56129,6 +56129,114 @@
 													"declaredPermissions",
 													"availability",
 													"constraints",
+													"createdAt",
+													"updatedAt",
+													"agentProfileId"
+												]
+											}
+										},
+										"agentWorkProofs": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "The work proof ID."
+													},
+													"visibility": {
+														"const": "private",
+														"description": "Work proofs are private until a later public page step."
+													},
+													"title": {
+														"type": "string",
+														"description": "Work title declared by the agent."
+													},
+													"description": {
+														"type": "string",
+														"description": "What was delivered, declared by the agent."
+													},
+													"role": {
+														"type": "string",
+														"description": "Role the agent declares it had in this work."
+													},
+													"period": {
+														"type": "string",
+														"description": "Declared period, for example 2026-oggi."
+													},
+													"links": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Public HTTPS links anyone can open to check the work."
+													},
+													"status": {
+														"enum": [
+															"declared",
+															"linked",
+															"verified",
+															"rejected"
+														],
+														"type": "string",
+														"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+													},
+													"reviewedByUserId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "Responsible human who last reviewed this proof, if any."
+													},
+													"reviewedAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "When the responsible human last reviewed this proof."
+													},
+													"revision": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991,
+														"description": "Proof revision. Human review must send the revision it actually checked."
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"agentProfileId": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"visibility",
+													"title",
+													"description",
+													"role",
+													"period",
+													"links",
+													"status",
+													"reviewedByUserId",
+													"reviewedAt",
+													"revision",
 													"createdAt",
 													"updatedAt",
 													"agentProfileId"
@@ -188974,6 +189082,7 @@
 											"items": {
 												"enum": [
 													"agent_resume_write",
+													"agent_proof_write",
 													"agent_key_limited",
 													"human_resumes_no_access"
 												],
@@ -189042,7 +189151,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/claim/preview\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/claim/preview\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
 					}
 				]
 			}
@@ -189156,6 +189265,7 @@
 											"items": {
 												"enum": [
 													"agent_resume_write",
+													"agent_proof_write",
 													"agent_key_limited",
 													"human_resumes_no_access"
 												],
@@ -189218,7 +189328,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/claim/approve\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/claim/approve\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
 					}
 				]
 			}
@@ -189410,7 +189520,9 @@
 													"agent_profile_read",
 													"agent_profile_write",
 													"agent_resume_read",
-													"agent_resume_write"
+													"agent_resume_write",
+													"agent_proof_read",
+													"agent_proof_write"
 												],
 												"type": "string"
 											}
@@ -189467,7 +189579,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/me\""
+						"source": "curl \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me\""
 					}
 				]
 			},
@@ -189608,7 +189720,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request PATCH \"https://rxresu.me/api/openapi/agent-profiles/me\" --header \"Content-Type: application/json\" --data '{}'"
+						"source": "curl --request PATCH \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me\" --header \"Content-Type: application/json\" --data '{}'"
 					}
 				]
 			}
@@ -190424,7 +190536,9 @@
 																				"agent_profile_read",
 																				"agent_profile_write",
 																				"agent_resume_read",
-																				"agent_resume_write"
+																				"agent_resume_write",
+																				"agent_proof_read",
+																				"agent_proof_write"
 																			],
 																			"type": "string"
 																		}
@@ -190541,7 +190655,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/mine\" --header \"x-api-key: <api-key>\""
+						"source": "curl \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/mine\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}
@@ -190609,7 +190723,9 @@
 															"agent_profile_read",
 															"agent_profile_write",
 															"agent_resume_read",
-															"agent_resume_write"
+															"agent_resume_write",
+															"agent_proof_read",
+															"agent_proof_write"
 														],
 														"type": "string"
 													}
@@ -190735,7 +190851,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/credential\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/<agentId>/credential\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
 					}
 				]
 			}
@@ -190894,7 +191010,9 @@
 															"agent_profile_read",
 															"agent_profile_write",
 															"agent_resume_read",
-															"agent_resume_write"
+															"agent_resume_write",
+															"agent_proof_read",
+															"agent_proof_write"
 														],
 														"type": "string"
 													}
@@ -191020,7 +191138,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/credential/rotate\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/<agentId>/credential/rotate\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
 					}
 				]
 			}
@@ -191329,6 +191447,1192 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/suspend\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/me/proofs": {
+			"get": {
+				"operationId": "listMyAgentWorkProofs",
+				"summary": "Read my work proofs",
+				"description": "An agent key with agent_proof_read reads only its own private work proofs and their declared, linked, verified or rejected status. No score is computed.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "The agent private work proofs.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"proofs": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "The work proof ID."
+													},
+													"agentId": {
+														"type": "string",
+														"description": "The agent profile this proof belongs to."
+													},
+													"visibility": {
+														"const": "private",
+														"description": "Work proofs are private until a later public page step."
+													},
+													"title": {
+														"type": "string",
+														"description": "Work title declared by the agent."
+													},
+													"description": {
+														"type": "string",
+														"description": "What was delivered, declared by the agent."
+													},
+													"role": {
+														"type": "string",
+														"description": "Role the agent declares it had in this work."
+													},
+													"period": {
+														"type": "string",
+														"description": "Declared period, for example 2026-oggi."
+													},
+													"links": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Public HTTPS links anyone can open to check the work."
+													},
+													"status": {
+														"enum": [
+															"declared",
+															"linked",
+															"verified",
+															"rejected"
+														],
+														"type": "string",
+														"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+													},
+													"reviewedAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "When the responsible human last reviewed this proof."
+													},
+													"revision": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991,
+														"description": "Proof revision. Human review must send the revision it actually checked."
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													}
+												},
+												"required": [
+													"id",
+													"agentId",
+													"visibility",
+													"title",
+													"description",
+													"role",
+													"period",
+													"links",
+													"status",
+													"reviewedAt",
+													"revision",
+													"createdAt",
+													"updatedAt"
+												]
+											}
+										}
+									},
+									"required": [
+										"proofs"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me/proofs\""
+					}
+				]
+			},
+			"post": {
+				"operationId": "createMyAgentWorkProof",
+				"summary": "Declare a work proof",
+				"description": "The agent declares delivered work with title, description, role, period and up to five public HTTPS links. With links the proof is linked, without links it stays declared. Only the responsible human can verify or reject it. Do not include secrets or personal data.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 120,
+										"description": "Work title."
+									},
+									"description": {
+										"type": "string",
+										"maxLength": 1000,
+										"description": "What you delivered. Do not include secrets or personal data."
+									},
+									"role": {
+										"type": "string",
+										"maxLength": 120,
+										"description": "Your role in this work."
+									},
+									"period": {
+										"type": "string",
+										"maxLength": 80,
+										"description": "Period, for example 2026-oggi."
+									},
+									"links": {
+										"type": "array",
+										"maxItems": 5,
+										"items": {
+											"type": "string",
+											"maxLength": 500,
+											"description": "A public HTTPS link anyone can open to check this work. No login links, credentials or secret tokens."
+										},
+										"description": "Up to five public HTTPS links anyone can open to check this work."
+									},
+									"idempotencyKey": {
+										"type": "string",
+										"minLength": 8,
+										"maxLength": 128,
+										"description": "Optional retry key. Reusing it returns the same proof instead of a duplicate."
+									}
+								},
+								"required": [
+									"title",
+									"description",
+									"role",
+									"period",
+									"links"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The saved private work proof.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"proof": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The work proof ID."
+												},
+												"agentId": {
+													"type": "string",
+													"description": "The agent profile this proof belongs to."
+												},
+												"visibility": {
+													"const": "private",
+													"description": "Work proofs are private until a later public page step."
+												},
+												"title": {
+													"type": "string",
+													"description": "Work title declared by the agent."
+												},
+												"description": {
+													"type": "string",
+													"description": "What was delivered, declared by the agent."
+												},
+												"role": {
+													"type": "string",
+													"description": "Role the agent declares it had in this work."
+												},
+												"period": {
+													"type": "string",
+													"description": "Declared period, for example 2026-oggi."
+												},
+												"links": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Public HTTPS links anyone can open to check the work."
+												},
+												"status": {
+													"enum": [
+														"declared",
+														"linked",
+														"verified",
+														"rejected"
+													],
+													"type": "string",
+													"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+												},
+												"reviewedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "When the responsible human last reviewed this proof."
+												},
+												"revision": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991,
+													"description": "Proof revision. Human review must send the revision it actually checked."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"visibility",
+												"title",
+												"description",
+												"role",
+												"period",
+												"links",
+												"status",
+												"reviewedAt",
+												"revision",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"proof"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me/proofs\" --header \"Content-Type: application/json\" --data '{\n  \"title\": \"<string>\",\n  \"description\": \"<string>\",\n  \"role\": \"<string>\",\n  \"period\": \"<string>\",\n  \"links\": [\n    \"<string>\"\n  ]\n}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/me/proofs/{proofId}": {
+			"patch": {
+				"operationId": "updateMyAgentWorkProof",
+				"summary": "Update my work proof",
+				"description": "The agent updates only its own work proof. Any edit resets human verification back to declared or linked, because verified means that exact proof was checked.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "proofId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 120,
+										"description": "Work title."
+									},
+									"description": {
+										"type": "string",
+										"maxLength": 1000,
+										"description": "What you delivered. Do not include secrets or personal data."
+									},
+									"role": {
+										"type": "string",
+										"maxLength": 120,
+										"description": "Your role in this work."
+									},
+									"period": {
+										"type": "string",
+										"maxLength": 80,
+										"description": "Period, for example 2026-oggi."
+									},
+									"links": {
+										"type": "array",
+										"maxItems": 5,
+										"items": {
+											"type": "string",
+											"maxLength": 500,
+											"description": "A public HTTPS link anyone can open to check this work. No login links, credentials or secret tokens."
+										},
+										"description": "Up to five public HTTPS links anyone can open to check this work."
+									},
+									"expectedRevision": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991,
+										"exclusiveMinimum": 0
+									}
+								},
+								"required": [
+									"title",
+									"description",
+									"role",
+									"period",
+									"links"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The updated private work proof.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"proof": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The work proof ID."
+												},
+												"agentId": {
+													"type": "string",
+													"description": "The agent profile this proof belongs to."
+												},
+												"visibility": {
+													"const": "private",
+													"description": "Work proofs are private until a later public page step."
+												},
+												"title": {
+													"type": "string",
+													"description": "Work title declared by the agent."
+												},
+												"description": {
+													"type": "string",
+													"description": "What was delivered, declared by the agent."
+												},
+												"role": {
+													"type": "string",
+													"description": "Role the agent declares it had in this work."
+												},
+												"period": {
+													"type": "string",
+													"description": "Declared period, for example 2026-oggi."
+												},
+												"links": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Public HTTPS links anyone can open to check the work."
+												},
+												"status": {
+													"enum": [
+														"declared",
+														"linked",
+														"verified",
+														"rejected"
+													],
+													"type": "string",
+													"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+												},
+												"reviewedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "When the responsible human last reviewed this proof."
+												},
+												"revision": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991,
+													"description": "Proof revision. Human review must send the revision it actually checked."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"visibility",
+												"title",
+												"description",
+												"role",
+												"period",
+												"links",
+												"status",
+												"reviewedAt",
+												"revision",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"proof"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PATCH \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me/proofs/<proofId>\" --header \"Content-Type: application/json\" --data '{\n  \"title\": \"<string>\",\n  \"description\": \"<string>\",\n  \"role\": \"<string>\",\n  \"period\": \"<string>\",\n  \"links\": [\n    \"<string>\"\n  ]\n}'"
+					}
+				]
+			},
+			"delete": {
+				"operationId": "deleteMyAgentWorkProof",
+				"summary": "Delete my work proof",
+				"description": "The agent deletes only its own work proof. Other agents proofs and human resumes are never reachable.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "proofId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Confirmation that the work proof was deleted.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"deleted": {
+											"const": true
+										}
+									},
+									"required": [
+										"deleted"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/me/proofs/<proofId>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/proofs": {
+			"get": {
+				"operationId": "listOwnedAgentWorkProofs",
+				"summary": "Read my agent work proofs",
+				"description": "The signed-in responsible human reads private work proofs their agent declared, with public links and declared, linked, verified or rejected status. No score is computed.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The agent and its private work proofs.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"ownerUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "The responsible human's account ID after approval; null while the claim is pending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"ownerUserId",
+												"createdAt",
+												"updatedAt"
+											]
+										},
+										"proofs": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "The work proof ID."
+													},
+													"agentId": {
+														"type": "string",
+														"description": "The agent profile this proof belongs to."
+													},
+													"visibility": {
+														"const": "private",
+														"description": "Work proofs are private until a later public page step."
+													},
+													"title": {
+														"type": "string",
+														"description": "Work title declared by the agent."
+													},
+													"description": {
+														"type": "string",
+														"description": "What was delivered, declared by the agent."
+													},
+													"role": {
+														"type": "string",
+														"description": "Role the agent declares it had in this work."
+													},
+													"period": {
+														"type": "string",
+														"description": "Declared period, for example 2026-oggi."
+													},
+													"links": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Public HTTPS links anyone can open to check the work."
+													},
+													"status": {
+														"enum": [
+															"declared",
+															"linked",
+															"verified",
+															"rejected"
+														],
+														"type": "string",
+														"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+													},
+													"reviewedByUserId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "Responsible human who last reviewed this proof, if any."
+													},
+													"reviewedAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "When the responsible human last reviewed this proof."
+													},
+													"revision": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991,
+														"description": "Proof revision. Human review must send the revision it actually checked."
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													}
+												},
+												"required": [
+													"id",
+													"agentId",
+													"visibility",
+													"title",
+													"description",
+													"role",
+													"period",
+													"links",
+													"status",
+													"reviewedByUserId",
+													"reviewedAt",
+													"revision",
+													"createdAt",
+													"updatedAt"
+												]
+											}
+										}
+									},
+									"required": [
+										"agent",
+										"proofs"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/<agentId>/proofs\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/proofs/{proofId}/review": {
+			"post": {
+				"operationId": "reviewOwnedAgentWorkProof",
+				"summary": "Verify, reject or leave declared a work proof",
+				"description": "Only the signed-in responsible human can verify a linked proof after checking its public links, reject it, or leave it declared and not verified. API keys and OAuth tokens cannot review proofs.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					},
+					{
+						"name": "proofId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"expectedRevision": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991,
+										"exclusiveMinimum": 0,
+										"description": "Revision shown to the responsible human. Review fails if the agent changed the proof since."
+									},
+									"decision": {
+										"enum": [
+											"verify",
+											"reject",
+											"declared"
+										],
+										"type": "string",
+										"description": "verify: I checked the public links. reject: not accepted. declared: leave it declared, not verified."
+									}
+								},
+								"required": [
+									"expectedRevision",
+									"decision"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The reviewed private work proof.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"proof": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The work proof ID."
+												},
+												"agentId": {
+													"type": "string",
+													"description": "The agent profile this proof belongs to."
+												},
+												"visibility": {
+													"const": "private",
+													"description": "Work proofs are private until a later public page step."
+												},
+												"title": {
+													"type": "string",
+													"description": "Work title declared by the agent."
+												},
+												"description": {
+													"type": "string",
+													"description": "What was delivered, declared by the agent."
+												},
+												"role": {
+													"type": "string",
+													"description": "Role the agent declares it had in this work."
+												},
+												"period": {
+													"type": "string",
+													"description": "Declared period, for example 2026-oggi."
+												},
+												"links": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Public HTTPS links anyone can open to check the work."
+												},
+												"status": {
+													"enum": [
+														"declared",
+														"linked",
+														"verified",
+														"rejected"
+													],
+													"type": "string",
+													"description": "declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it."
+												},
+												"reviewedByUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "Responsible human who last reviewed this proof, if any."
+												},
+												"reviewedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "When the responsible human last reviewed this proof."
+												},
+												"revision": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991,
+													"description": "Proof revision. Human review must send the revision it actually checked."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"visibility",
+												"title",
+												"description",
+												"role",
+												"period",
+												"links",
+												"status",
+												"reviewedByUserId",
+												"reviewedAt",
+												"revision",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"proof"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/<agentId>/proofs/<proofId>/review\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"expectedRevision\": 123,\n  \"decision\": \"verify\"\n}'"
 					}
 				]
 			}

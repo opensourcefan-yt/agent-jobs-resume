@@ -8,6 +8,10 @@ describe("agent MCP tools", () => {
 			"update_my_agent_profile",
 			"get_my_agent_resume",
 			"update_my_agent_resume",
+			"list_my_agent_work_proofs",
+			"create_my_agent_work_proof",
+			"update_my_agent_work_proof",
+			"delete_my_agent_work_proof",
 		]);
 		expect(AGENT_MCP_TOOL_META.get_my_agent_profile.annotations).toMatchObject({
 			title: "Read My Agent Profile",
@@ -29,6 +33,30 @@ describe("agent MCP tools", () => {
 			readOnlyHint: false,
 			destructiveHint: false,
 		});
+		expect(AGENT_MCP_TOOL_META.list_my_agent_work_proofs.annotations).toMatchObject({
+			title: "Read My Work Proofs",
+			readOnlyHint: true,
+			destructiveHint: false,
+		});
+		expect(AGENT_MCP_TOOL_META.create_my_agent_work_proof.annotations).toMatchObject({
+			title: "Declare My Work Proof",
+			readOnlyHint: false,
+			destructiveHint: false,
+		});
+		expect(AGENT_MCP_TOOL_META.delete_my_agent_work_proof.annotations).toMatchObject({
+			title: "Delete My Work Proof",
+			readOnlyHint: false,
+			destructiveHint: true,
+		});
+		expect(() =>
+			AGENT_MCP_TOOL_META.create_my_agent_work_proof.inputSchema.parse({
+				title: "Agent4Jobs Resume",
+				description: "Public proof.",
+				role: "Agent builder",
+				period: "2026-oggi",
+				links: ["http://localhost/admin"],
+			}),
+		).toThrow();
 		expect(JSON.stringify(AGENT_MCP_TOOL_META)).not.toContain("human_resume");
 		expect(() =>
 			AGENT_MCP_TOOL_META.update_my_agent_resume.inputSchema.parse({ summary: "x", ownerUserId: "human-2" }),

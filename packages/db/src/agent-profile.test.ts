@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { agentAuditEvent, agentCredential, agentProfile, agentResume } from "./schema/agent-profile";
+import { agentAuditEvent, agentCredential, agentProfile, agentResume, agentWorkProof } from "./schema/agent-profile";
 
 describe("agent profile schema", () => {
 	it("is a separate pending identity that can be linked to a responsible human", () => {
@@ -69,5 +69,23 @@ describe("agent resume schema", () => {
 			"agent_resumes_visibility_check",
 		]);
 		expect(config.foreignKeys[0]?.onDelete).toBe("cascade");
+	});
+});
+
+describe("agent work proof schema", () => {
+	it("is private, status checked and linked to the agent", () => {
+		const config = getTableConfig(agentWorkProof);
+		const columns = new Map(config.columns.map((column) => [column.name, column]));
+		expect(config.name).toBe("agent_work_proofs");
+		expect(columns.get("visibility")).toMatchObject({ notNull: true, default: "private" });
+		expect(columns.get("status")).toMatchObject({ notNull: true, default: "declared" });
+		expect(config.checks.map((check) => check.name).sort()).toEqual([
+			"agent_work_proofs_limits_check",
+			"agent_work_proofs_linked_check",
+			"agent_work_proofs_review_check",
+			"agent_work_proofs_status_check",
+			"agent_work_proofs_visibility_check",
+		]);
+		expect(config.foreignKeys.map((key) => key.onDelete)).toContain("cascade");
 	});
 });

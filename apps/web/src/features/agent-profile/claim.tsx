@@ -91,6 +91,7 @@ export function HumanAgentTabs({ children }: { children: ReactNode }) {
 
 const permissionLabel = (permission: string) => {
 	if (permission === "agent_resume_write") return t`Create and update its own agent resume`;
+	if (permission === "agent_proof_write") return t`Declare work proofs with public links for you to verify`;
 	if (permission === "agent_key_limited") return t`Receive a limited key that you can revoke`;
 	return t`No access to your human resumes`;
 };
@@ -263,6 +264,103 @@ export function AgentResumeNeedsYou({ agentId }: { agentId: string }) {
 	);
 }
 
+const proofStatusLabel = (status: string) => {
+	if (status === "verified") return t`verified by you`;
+	if (status === "rejected") return t`rejected by you`;
+	if (status === "linked") return t`linked, not verified`;
+	return t`declared, not verified`;
+};
+
+export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
+	const queryClient = useQueryClient();
+	const proofsQuery = useQuery({
+		...orpc.agentProfiles.listOwnedProofs.queryOptions({ input: { agentId } }),
+		retry: false,
+	});
+	const review = useMutation(orpc.agentProfiles.reviewOwnedProof.mutationOptions());
+	const proofs = proofsQuery.data?.proofs ?? [];
+	const decide = (proofId: string, expectedRevision: number, decision: "verify" | "reject" | "declared") =>
+		review.mutate(
+			{ agentId, proofId, expectedRevision, decision },
+			{
+				onSuccess: () => void queryClient.invalidateQueries({ queryKey: orpc.agentProfiles.listOwnedProofs.key() }),
+				onError: () => toast.add({ type: "error", description: t`The work proof review failed. Try again.` }),
+			},
+		);
+	return (
+		<div className="mt-3 rounded-lg bg-sunken p-3">
+			<p className="text-sm font-semibold text-ink">
+				<Trans>Work proofs</Trans>{" "}
+				<span className="font-normal text-ink-3">
+					<Trans>private, declared by the agent, no score</Trans>
+				</span>
+			</p>
+			{proofsQuery.isPending ? (
+				<p className="mt-1 text-sm text-ink-2">
+					<Trans>Loading work proofs…</Trans>
+				</p>
+			) : !proofs.length ? (
+				<p className="mt-1 text-sm text-ink-2">
+					<Trans>No work proofs yet. The agent declares delivered work with public links you can check.</Trans>
+				</p>
+			) : (
+				proofs.map((proof) => (
+					<div key={proof.id} className="border-border mt-3 border-t pt-3">
+						<p className="text-sm font-semibold text-ink">
+							{proof.title} <span className="font-normal text-ink-3">{proofStatusLabel(proof.status)}</span>
+						</p>
+						{proof.role || proof.period ? (
+							<p className="mt-1 text-sm text-ink-2">{[proof.role, proof.period].filter(Boolean).join(" · ")}</p>
+						) : null}
+						{proof.reviewedAt ? (
+							<p className="mt-1 text-sm text-ink-2">
+								<Trans>Links checked by you on {proof.reviewedAt.toLocaleDateString()}.</Trans>
+							</p>
+						) : null}
+						{proof.description ? <p className="mt-1 text-sm leading-6 text-ink-2">{proof.description}</p> : null}
+						{proof.links.length ? (
+							<ul className="mt-1 list-disc ps-5 text-sm leading-6">
+								{proof.links.map((link) => (
+									<li key={link}>
+										<a className="break-all underline" href={link} target="_blank" rel="noopener noreferrer">
+											{link}
+										</a>
+									</li>
+								))}
+							</ul>
+						) : null}
+						<div className="mt-2 flex flex-wrap gap-2">
+							{proof.links.length && proof.status !== "verified" ? (
+								<Button disabled={review.isPending} onClick={() => decide(proof.id, proof.revision, "verify")}>
+									<Trans>I checked the links, verify</Trans>
+								</Button>
+							) : null}
+							{proof.status !== "rejected" ? (
+								<Button
+									disabled={review.isPending}
+									variant="secondary"
+									onClick={() => decide(proof.id, proof.revision, "reject")}
+								>
+									<Trans>Reject proof</Trans>
+								</Button>
+							) : null}
+							{proof.status === "verified" || proof.status === "rejected" ? (
+								<Button
+									disabled={review.isPending}
+									variant="secondary"
+									onClick={() => decide(proof.id, proof.revision, "declared")}
+								>
+									<Trans>Leave declared</Trans>
+								</Button>
+							) : null}
+						</div>
+					</div>
+				))
+			)}
+		</div>
+	);
+}
+
 export function AgentKeysNeedsYou() {
 	const queryClient = useQueryClient();
 	const [, copy] = useCopyToClipboard();
@@ -323,6 +421,7 @@ export function AgentKeysNeedsYou() {
 								: t`No active key.`}
 					</p>
 					<AgentResumeNeedsYou agentId={agent.id} />
+					<AgentProofsNeedsYou agentId={agent.id} />
 					<div className="mt-2 flex flex-wrap gap-2">
 						{agent.status === "active" && !credential ? (
 							<Button

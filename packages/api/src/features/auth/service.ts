@@ -177,6 +177,26 @@ export const authService = {
 				.from(schema.agentResume)
 				.innerJoin(schema.agentProfile, eq(schema.agentResume.agentProfileId, schema.agentProfile.id))
 				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentWorkProofs: await db
+				.select({
+					id: schema.agentWorkProof.id,
+					agentProfileId: schema.agentWorkProof.agentProfileId,
+					visibility: schema.agentWorkProof.visibility,
+					title: schema.agentWorkProof.title,
+					description: schema.agentWorkProof.description,
+					role: schema.agentWorkProof.role,
+					period: schema.agentWorkProof.period,
+					links: schema.agentWorkProof.links,
+					status: schema.agentWorkProof.status,
+					reviewedByUserId: schema.agentWorkProof.reviewedByUserId,
+					reviewedAt: schema.agentWorkProof.reviewedAt,
+					revision: schema.agentWorkProof.revision,
+					createdAt: schema.agentWorkProof.createdAt,
+					updatedAt: schema.agentWorkProof.updatedAt,
+				})
+				.from(schema.agentWorkProof)
+				.innerJoin(schema.agentProfile, eq(schema.agentWorkProof.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
 			agentCredentials: await db
 				.select({
 					id: schema.agentCredential.id,

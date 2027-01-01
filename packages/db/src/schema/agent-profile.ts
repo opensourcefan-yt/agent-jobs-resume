@@ -8,7 +8,10 @@ export type AgentCredentialScope =
 	| "agent_profile_read"
 	| "agent_profile_write"
 	| "agent_resume_read"
-	| "agent_resume_write";
+	| "agent_resume_write"
+	| "agent_proof_read"
+	| "agent_proof_write";
+export type AgentWorkProofStatus = "declared" | "linked" | "verified" | "rejected";
 export type AgentAuditActor = "human" | "agent" | "system";
 
 /**
@@ -81,7 +84,7 @@ export const agentCredential = pg.pgTable(
 		pg.index().on(t.expiresAt),
 		pg.check(
 			"agent_credentials_scopes_check",
-			sql`${t.scopes} <@ ARRAY['agent_profile_read','agent_profile_write','agent_resume_read','agent_resume_write']::text[] AND cardinality(${t.scopes}) > 0`,
+			sql`${t.scopes} <@ ARRAY['agent_profile_read','agent_profile_write','agent_resume_read','agent_resume_write','agent_proof_read','agent_proof_write']::text[] AND cardinality(${t.scopes}) > 0`,
 		),
 	],
 );
@@ -126,6 +129,64 @@ export const agentResume = pg.pgTable(
 		pg.check(
 			"agent_resumes_limits_check",
 			sql`char_length(${t.summary}) <= 2000 AND char_length(${t.availability}) <= 500 AND cardinality(${t.capabilities}) <= 30 AND cardinality(${t.tools}) <= 30 AND cardinality(${t.limitations}) <= 20 AND cardinality(${t.languages}) <= 20 AND cardinality(${t.soughtWork}) <= 20 AND cardinality(${t.declaredPermissions}) <= 20 AND cardinality(${t.constraints}) <= 20`,
+		),
+	],
+);
+
+/**
+ * Work proofs declared by the agent itself. A proof starts declared, becomes linked when it
+ * carries public HTTPS links, and only the responsible human can mark it verified or rejected.
+ * Editing a proof always resets verification. No score is stored or computed.
+ */
+export const agentWorkProof = pg.pgTable(
+	"agent_work_proofs",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		visibility: pg.text("visibility").$type<"private">().notNull().default("private"),
+		title: pg.text("title").notNull(),
+		description: pg.text("description").notNull().default(""),
+		role: pg.text("role").notNull().default(""),
+		period: pg.text("period").notNull().default(""),
+		links: pg.text("links").array().notNull().default([]),
+		status: pg.text("status").$type<AgentWorkProofStatus>().notNull().default("declared"),
+		reviewedByUserId: pg.text("reviewed_by_user_id").references(() => user.id, { onDelete: "set null" }),
+		reviewedAt: pg.timestamp("reviewed_at", { withTimezone: true }),
+		revision: pg.integer("revision").notNull().default(1),
+		idempotencyKey: pg.text("idempotency_key"),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [
+		pg.index().on(t.agentProfileId, t.status, t.createdAt.desc()),
+		pg
+			.uniqueIndex("agent_work_proofs_idempotency_idx")
+			.on(t.agentProfileId, t.idempotencyKey)
+			.where(sql`${t.idempotencyKey} IS NOT NULL`),
+		pg.check("agent_work_proofs_visibility_check", sql`${t.visibility} = 'private'`),
+		pg.check("agent_work_proofs_status_check", sql`${t.status} IN ('declared', 'linked', 'verified', 'rejected')`),
+		pg.check(
+			"agent_work_proofs_limits_check",
+			sql`char_length(${t.title}) BETWEEN 1 AND 120 AND char_length(${t.description}) <= 1000 AND char_length(${t.role}) <= 120 AND char_length(${t.period}) <= 80 AND cardinality(${t.links}) <= 5`,
+		),
+		pg.check(
+			"agent_work_proofs_review_check",
+			sql`${t.revision} > 0 AND ((${t.status} IN ('verified', 'rejected') AND ${t.reviewedAt} IS NOT NULL) OR (${t.status} IN ('declared', 'linked') AND ${t.reviewedAt} IS NULL))`,
+		),
+		pg.check(
+			"agent_work_proofs_linked_check",
+			sql`(${t.status} = 'declared' AND cardinality(${t.links}) = 0) OR (${t.status} IN ('linked', 'verified') AND cardinality(${t.links}) > 0) OR ${t.status} = 'rejected'`,
 		),
 	],
 );

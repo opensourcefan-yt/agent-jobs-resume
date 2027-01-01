@@ -210,3 +210,12 @@ export const agentCredentialRateLimit = createRatelimitMiddleware<ContextWithHea
 			: `agent-credential:${credentialId}`;
 	},
 });
+
+const agentProofReviewLimiter = createRateLimiter("agentProofReviewLimiter", {
+	maxRequests: 60,
+	window: 10 * 60 * 1000,
+});
+export const agentProofReviewRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentProofReviewLimiter),
+	key: ({ context }) => `agent-proof-review:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
+});

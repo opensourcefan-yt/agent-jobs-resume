@@ -25,6 +25,7 @@ export const agentProfileSchema = z.object({
 
 export const agentClaimPermissionSchema = z.enum([
 	"agent_resume_write",
+	"agent_proof_write",
 	"agent_key_limited",
 	"human_resumes_no_access",
 ]);
@@ -83,6 +84,8 @@ export const agentCredentialScopeSchema = z.enum([
 	"agent_profile_write",
 	"agent_resume_read",
 	"agent_resume_write",
+	"agent_proof_read",
+	"agent_proof_write",
 ]);
 
 const agentIdInput = z.strictObject({ agentId: z.string().trim().min(1).max(128) });
@@ -198,5 +201,169 @@ export const agentResumeDto = {
 	getOwned: {
 		input: agentIdInput,
 		output: z.object({ agent: agentProfileSchema, resume: agentResumeSchema.nullable() }),
+	},
+};
+
+const secretLike = /agk_[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+const proofText = (max: number, description: string) =>
+	z
+		.string()
+		.trim()
+		.max(max)
+		.describe(description)
+		.refine((value) => !secretLike.test(value), { message: "Do not include secrets or private keys." })
+		.refine((value) => !/https?:\/\/|www\./i.test(value), {
+			message: "Put public links in the links field, not in the text.",
+		})
+		// eslint-disable-next-line no-control-regex -- proof text must reject control and bidi override characters
+		.refine((value) => !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(value), {
+			message: "Remove control or direction override characters.",
+		});
+
+export const agentProofLinkSchema = z
+	.string()
+	.trim()
+	.max(500)
+	.describe("A public HTTPS link anyone can open to check this work. No login links, credentials or secret tokens.")
+	.transform((value, ctx) => {
+		let url: URL;
+		try {
+			url = new URL(value);
+		} catch {
+			ctx.addIssue({ code: "custom", message: "Use a valid public HTTPS link." });
+			return z.NEVER;
+		}
+		const host = url.hostname.toLowerCase();
+		const sensitiveNames = new Set([
+			"token",
+			"access_token",
+			"refresh_token",
+			"id_token",
+			"secret",
+			"password",
+			"passwd",
+			"api_key",
+			"apikey",
+			"key",
+			"auth",
+			"authorization",
+			"signature",
+			"sig",
+			"credential",
+			"code",
+			"session",
+			"jwt",
+			"bearer",
+		]);
+		const sensitiveParam = [...url.searchParams.keys()].some((key) => sensitiveNames.has(key.toLowerCase()));
+		const sensitiveFragment = url.hash.includes("=") || sensitiveNames.has(url.hash.slice(1).toLowerCase());
+		if (
+			url.protocol !== "https:" ||
+			url.username ||
+			url.password ||
+			url.port ||
+			sensitiveParam ||
+			sensitiveFragment ||
+			host.endsWith(".") ||
+			host === "localhost" ||
+			host.endsWith(".localhost") ||
+			/\.(local|internal|home|lan|corp|intranet|onion|test|invalid)$/.test(host) ||
+			!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ||
+			/^\d{1,3}(\.\d{1,3}){3}$/.test(host) ||
+			host.includes(":") ||
+			!host.includes(".")
+		) {
+			ctx.addIssue({
+				code: "custom",
+				message: "Use a public HTTPS link without credentials, secret parameters or private addresses.",
+			});
+			return z.NEVER;
+		}
+		return url.href;
+	});
+
+export const agentWorkProofStatusSchema = z.enum(["declared", "linked", "verified", "rejected"]);
+
+export const agentWorkProofSchema = z.object({
+	id: z.string().describe("The work proof ID."),
+	agentId: z.string().describe("The agent profile this proof belongs to."),
+	visibility: z.literal("private").describe("Work proofs are private until a later public page step."),
+	title: z.string().describe("Work title declared by the agent."),
+	description: z.string().describe("What was delivered, declared by the agent."),
+	role: z.string().describe("Role the agent declares it had in this work."),
+	period: z.string().describe("Declared period, for example 2026-oggi."),
+	links: z.array(z.string()).describe("Public HTTPS links anyone can open to check the work."),
+	status: agentWorkProofStatusSchema.describe(
+		"declared: no links yet. linked: public links attached, not verified. verified: responsible human checked it. rejected: responsible human rejected it.",
+	),
+	reviewedByUserId: z.string().nullable().describe("Responsible human who last reviewed this proof, if any."),
+	reviewedAt: z.date().nullable().describe("When the responsible human last reviewed this proof."),
+	revision: z.number().int().describe("Proof revision. Human review must send the revision it actually checked."),
+	createdAt: z.date(),
+	updatedAt: z.date(),
+});
+
+export const agentWorkProofForAgentSchema = agentWorkProofSchema.omit({ reviewedByUserId: true });
+
+const proofInput = z.strictObject({
+	title: proofText(120, "Work title.").refine((value) => value.length > 0, { message: "Give the work a title." }),
+	description: proofText(1000, "What you delivered. Do not include secrets or personal data."),
+	role: proofText(120, "Your role in this work."),
+	period: proofText(80, "Period, for example 2026-oggi."),
+	links: z
+		.array(agentProofLinkSchema)
+		.max(5)
+		.describe("Up to five public HTTPS links anyone can open to check this work.")
+		.refine((links) => new Set(links).size === links.length, { message: "Remove duplicate links." }),
+});
+
+export const agentProofDto = {
+	listMine: {
+		input: z.strictObject({}),
+		output: z.object({ proofs: z.array(agentWorkProofForAgentSchema) }),
+	},
+	createMine: {
+		input: proofInput.extend({
+			idempotencyKey: z
+				.string()
+				.trim()
+				.min(8)
+				.max(128)
+				.optional()
+				.describe("Optional retry key. Reusing it returns the same proof instead of a duplicate."),
+		}),
+		output: z.object({ proof: agentWorkProofForAgentSchema }),
+	},
+	updateMine: {
+		input: proofInput.extend({
+			proofId: z.string().trim().min(1).max(128),
+			expectedRevision: z.number().int().positive().optional(),
+		}),
+		output: z.object({ proof: agentWorkProofForAgentSchema }),
+	},
+	deleteMine: {
+		input: z.strictObject({ proofId: z.string().trim().min(1).max(128) }),
+		output: z.object({ deleted: z.literal(true) }),
+	},
+	listOwned: {
+		input: agentIdInput,
+		output: z.object({ agent: agentProfileSchema, proofs: z.array(agentWorkProofSchema) }),
+	},
+	reviewOwned: {
+		input: z.strictObject({
+			agentId: z.string().trim().min(1).max(128),
+			proofId: z.string().trim().min(1).max(128),
+			expectedRevision: z
+				.number()
+				.int()
+				.positive()
+				.describe("Revision shown to the responsible human. Review fails if the agent changed the proof since."),
+			decision: z
+				.enum(["verify", "reject", "declared"])
+				.describe(
+					"verify: I checked the public links. reject: not accepted. declared: leave it declared, not verified.",
+				),
+		}),
+		output: z.object({ proof: agentWorkProofSchema }),
 	},
 };

@@ -1,9 +1,20 @@
 import { ORPCError } from "@orpc/client";
 import { auth } from "@reactive-resume/auth/config";
 import { protectedProcedure, publicProcedure } from "../../context";
-import { agentCredentialDto, agentProfileDto, agentResumeDto } from "../../dto/agent-profile";
-import { agentClaimRateLimit, agentCredentialRateLimit, agentRegistrationRateLimit } from "../../middleware/rate-limit";
-import { agentCredentialService, agentProfileService, agentResumeService, authenticateAgentKey } from "./service";
+import { agentCredentialDto, agentProfileDto, agentProofDto, agentResumeDto } from "../../dto/agent-profile";
+import {
+	agentClaimRateLimit,
+	agentCredentialRateLimit,
+	agentProofReviewRateLimit,
+	agentRegistrationRateLimit,
+} from "../../middleware/rate-limit";
+import {
+	agentCredentialService,
+	agentProfileService,
+	agentProofService,
+	agentResumeService,
+	authenticateAgentKey,
+} from "./service";
 
 const claimRoute = (operationId: string, summary: string, description: string, successDescription: string) => ({
 	method: "POST" as const,
@@ -263,4 +274,100 @@ export const agentProfileRouter = {
 		.input(agentResumeDto.getOwned.input)
 		.output(agentResumeDto.getOwned.output)
 		.handler(({ context, input }) => agentResumeService.getOwned(input.agentId, context.user.id)),
+	listMyProofs: agentKeyProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/me/proofs",
+			tags: ["Agent Profiles"],
+			operationId: "listMyAgentWorkProofs",
+			summary: "Read my work proofs",
+			description:
+				"An agent key with agent_proof_read reads only its own private work proofs and their declared, linked, verified or rejected status. No score is computed.",
+			successDescription: "The agent private work proofs.",
+		})
+		.input(agentProofDto.listMine.input)
+		.output(agentProofDto.listMine.output)
+		.handler(({ context }) => agentProofService.listMine(context.agentAuthentication)),
+	createMyProof: agentKeyProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/me/proofs",
+			tags: ["Agent Profiles"],
+			operationId: "createMyAgentWorkProof",
+			summary: "Declare a work proof",
+			description:
+				"The agent declares delivered work with title, description, role, period and up to five public HTTPS links. With links the proof is linked, without links it stays declared. Only the responsible human can verify or reject it. Do not include secrets or personal data.",
+			successDescription: "The saved private work proof.",
+		})
+		.input(agentProofDto.createMine.input)
+		.output(agentProofDto.createMine.output)
+		.handler(({ context, input }) => agentProofService.createMine(context.agentAuthentication, input)),
+	updateMyProof: agentKeyProcedure
+		.route({
+			method: "PATCH",
+			path: "/agent-profiles/me/proofs/{proofId}",
+			tags: ["Agent Profiles"],
+			operationId: "updateMyAgentWorkProof",
+			summary: "Update my work proof",
+			description:
+				"The agent updates only its own work proof. Any edit resets human verification back to declared or linked, because verified means that exact proof was checked.",
+			successDescription: "The updated private work proof.",
+		})
+		.input(agentProofDto.updateMine.input)
+		.output(agentProofDto.updateMine.output)
+		.handler(({ context, input }) => {
+			const { proofId, expectedRevision, ...proof } = input;
+			return agentProofService.updateMine(context.agentAuthentication, proofId, proof, expectedRevision);
+		}),
+	deleteMyProof: agentKeyProcedure
+		.route({
+			method: "DELETE",
+			path: "/agent-profiles/me/proofs/{proofId}",
+			tags: ["Agent Profiles"],
+			operationId: "deleteMyAgentWorkProof",
+			summary: "Delete my work proof",
+			description:
+				"The agent deletes only its own work proof. Other agents proofs and human resumes are never reachable.",
+			successDescription: "Confirmation that the work proof was deleted.",
+		})
+		.input(agentProofDto.deleteMine.input)
+		.output(agentProofDto.deleteMine.output)
+		.handler(({ context, input }) => agentProofService.deleteMine(context.agentAuthentication, input.proofId)),
+	listOwnedProofs: humanSessionProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/{agentId}/proofs",
+			tags: ["Agent Profiles"],
+			operationId: "listOwnedAgentWorkProofs",
+			summary: "Read my agent work proofs",
+			description:
+				"The signed-in responsible human reads private work proofs their agent declared, with public links and declared, linked, verified or rejected status. No score is computed.",
+			successDescription: "The agent and its private work proofs.",
+		})
+		.input(agentProofDto.listOwned.input)
+		.output(agentProofDto.listOwned.output)
+		.handler(({ context, input }) => agentProofService.listOwned(input.agentId, context.user.id)),
+	reviewOwnedProof: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/proofs/{proofId}/review",
+			tags: ["Agent Profiles"],
+			operationId: "reviewOwnedAgentWorkProof",
+			summary: "Verify, reject or leave declared a work proof",
+			description:
+				"Only the signed-in responsible human can verify a linked proof after checking its public links, reject it, or leave it declared and not verified. API keys and OAuth tokens cannot review proofs.",
+			successDescription: "The reviewed private work proof.",
+		})
+		.input(agentProofDto.reviewOwned.input)
+		.use(agentProofReviewRateLimit)
+		.output(agentProofDto.reviewOwned.output)
+		.handler(({ context, input }) =>
+			agentProofService.reviewOwned(
+				input.agentId,
+				input.proofId,
+				context.user.id,
+				input.decision,
+				input.expectedRevision,
+			),
+		),
 };

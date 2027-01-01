@@ -1,9 +1,16 @@
-import type { agentProfileDto, agentResumeDto } from "../../dto/agent-profile";
+import type { agentProfileDto, agentProofDto, agentResumeDto } from "../../dto/agent-profile";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { ORPCError } from "@orpc/client";
-import { and, desc, eq, exists, gt, isNull, lt, or } from "drizzle-orm";
+import { and, count, desc, eq, exists, gt, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
-import { agentAuditEvent, agentCredential, agentProfile, agentResume, user } from "@reactive-resume/db/schema";
+import {
+	agentAuditEvent,
+	agentCredential,
+	agentProfile,
+	agentResume,
+	agentWorkProof,
+	user,
+} from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 import { generateId } from "@reactive-resume/utils/string";
 
@@ -14,6 +21,7 @@ type ClaimInput = ReturnType<typeof agentProfileDto.previewClaim.input.parse>;
 
 export const AGENT_CLAIM_REQUESTED_PERMISSIONS = [
 	"agent_resume_write",
+	"agent_proof_write",
 	"agent_key_limited",
 	"human_resumes_no_access",
 ] as const;
@@ -171,6 +179,8 @@ export const AGENT_CREDENTIAL_SCOPES = [
 	"agent_profile_write",
 	"agent_resume_read",
 	"agent_resume_write",
+	"agent_proof_read",
+	"agent_proof_write",
 ] as const;
 // Only scopes with a live, approved tool are issued. Keys issued before the agent resume
 // subcode keep their narrower scopes until the responsible human rotates them.
@@ -179,6 +189,8 @@ const ISSUED_AGENT_CREDENTIAL_SCOPES = [
 	"agent_profile_write",
 	"agent_resume_read",
 	"agent_resume_write",
+	"agent_proof_read",
+	"agent_proof_write",
 ] as const;
 export type AgentCredentialScope = (typeof AGENT_CREDENTIAL_SCOPES)[number];
 
@@ -565,5 +577,274 @@ export const agentResumeService = {
 	getOwned: async (agentId: string, ownerUserId: string) => {
 		const agent = await ownedAgent(agentId, ownerUserId);
 		return { agent, resume: await findAgentResume(agentId) };
+	},
+};
+
+type AgentProofInput = ReturnType<typeof agentProofDto.createMine.input.parse>;
+export const AGENT_WORK_PROOF_LIMIT = 50;
+
+const agentProofFields = {
+	id: agentWorkProof.id,
+	agentId: agentWorkProof.agentProfileId,
+	visibility: agentWorkProof.visibility,
+	title: agentWorkProof.title,
+	description: agentWorkProof.description,
+	role: agentWorkProof.role,
+	period: agentWorkProof.period,
+	links: agentWorkProof.links,
+	status: agentWorkProof.status,
+	reviewedByUserId: agentWorkProof.reviewedByUserId,
+	reviewedAt: agentWorkProof.reviewedAt,
+	revision: agentWorkProof.revision,
+	createdAt: agentWorkProof.createdAt,
+	updatedAt: agentWorkProof.updatedAt,
+};
+
+const proofStatusForLinks = (links: string[]) => (links.length ? ("linked" as const) : ("declared" as const));
+
+const proofForAgent = <T extends { reviewedByUserId?: string | null }>(proof: T) => {
+	const { reviewedByUserId: _reviewedByUserId, ...rest } = proof;
+	return rest;
+};
+
+async function assertProofMutationBudget(tx: Pick<typeof db, "select">, agentProfileId: string, creating: boolean) {
+	const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+	const [row] = await tx
+		.select({ value: count() })
+		.from(agentAuditEvent)
+		.where(
+			and(
+				eq(agentAuditEvent.agentProfileId, agentProfileId),
+				gt(agentAuditEvent.createdAt, since),
+				inArray(agentAuditEvent.action, ["proof_created", "proof_updated", "proof_deleted"]),
+			),
+		);
+	if ((row?.value ?? 0) >= 120)
+		throw new ORPCError("TOO_MANY_REQUESTS", { message: "Too many work proof changes today. Try again tomorrow." });
+	if (creating) {
+		const [created] = await tx
+			.select({ value: count() })
+			.from(agentAuditEvent)
+			.where(
+				and(
+					eq(agentAuditEvent.agentProfileId, agentProfileId),
+					gt(agentAuditEvent.createdAt, since),
+					eq(agentAuditEvent.action, "proof_created"),
+				),
+			);
+		if ((created?.value ?? 0) >= 60)
+			throw new ORPCError("TOO_MANY_REQUESTS", { message: "Too many work proofs created today. Try again tomorrow." });
+	}
+}
+
+async function lockActiveAgentCredential(tx: Pick<typeof db, "select">, auth: AgentAuthentication) {
+	const [agent] = await tx
+		.select({ id: agentProfile.id })
+		.from(agentProfile)
+		.where(and(eq(agentProfile.id, auth.agent.id), eq(agentProfile.status, "active")))
+		.limit(1)
+		.for("update");
+	if (!agent) throw new ORPCError("FORBIDDEN", { message: "This agent is not active." });
+	const [credential] = await tx
+		.select({ id: agentCredential.id })
+		.from(agentCredential)
+		.where(
+			and(
+				eq(agentCredential.id, auth.credentialId),
+				eq(agentCredential.agentProfileId, auth.agent.id),
+				isNull(agentCredential.revokedAt),
+				gt(agentCredential.expiresAt, new Date()),
+			),
+		)
+		.limit(1)
+		.for("update");
+	if (!credential) throw new ORPCError("FORBIDDEN", { message: "This agent key is no longer valid." });
+}
+
+function listAgentProofs(agentProfileId: string) {
+	return db
+		.select(agentProofFields)
+		.from(agentWorkProof)
+		.where(eq(agentWorkProof.agentProfileId, agentProfileId))
+		.orderBy(desc(agentWorkProof.createdAt));
+}
+
+export const agentProofService = {
+	listMine: async (auth: AgentAuthentication) => {
+		requireAgentScope(auth, "agent_proof_read");
+		const proofs = await db
+			.select(agentProofFields)
+			.from(agentWorkProof)
+			.innerJoin(agentProfile, eq(agentWorkProof.agentProfileId, agentProfile.id))
+			.innerJoin(agentCredential, eq(agentCredential.agentProfileId, agentProfile.id))
+			.where(
+				and(
+					eq(agentWorkProof.agentProfileId, auth.agent.id),
+					eq(agentProfile.status, "active"),
+					eq(agentCredential.id, auth.credentialId),
+					isNull(agentCredential.revokedAt),
+					gt(agentCredential.expiresAt, new Date()),
+				),
+			)
+			.orderBy(desc(agentWorkProof.createdAt));
+		return { proofs: proofs.map(proofForAgent) };
+	},
+	createMine: async (auth: AgentAuthentication, input: AgentProofInput) => {
+		requireAgentScope(auth, "agent_proof_write");
+		const proof = await db.transaction(async (tx) => {
+			await lockActiveAgentCredential(tx, auth);
+			if (input.idempotencyKey) {
+				const [same] = await tx
+					.select(agentProofFields)
+					.from(agentWorkProof)
+					.where(
+						and(
+							eq(agentWorkProof.agentProfileId, auth.agent.id),
+							eq(agentWorkProof.idempotencyKey, input.idempotencyKey),
+						),
+					)
+					.limit(1);
+				if (same) return same;
+			}
+			await assertProofMutationBudget(tx, auth.agent.id, true);
+			const [existing] = await tx
+				.select({ value: count() })
+				.from(agentWorkProof)
+				.where(eq(agentWorkProof.agentProfileId, auth.agent.id));
+			if ((existing?.value ?? 0) >= AGENT_WORK_PROOF_LIMIT)
+				throw new ORPCError("BAD_REQUEST", {
+					message: `An agent can declare at most ${AGENT_WORK_PROOF_LIMIT} work proofs.`,
+				});
+			const [created] = await tx
+				.insert(agentWorkProof)
+				.values({
+					agentProfileId: auth.agent.id,
+					visibility: "private",
+					title: input.title,
+					description: input.description,
+					role: input.role,
+					period: input.period,
+					links: input.links,
+					status: proofStatusForLinks(input.links),
+					reviewedByUserId: null,
+					reviewedAt: null,
+					idempotencyKey: input.idempotencyKey ?? null,
+				})
+				.returning(agentProofFields);
+			if (!created) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "The work proof could not be saved." });
+			await audit(tx, auth.agent.id, "agent", "proof_created");
+			return created;
+		});
+		return { proof: proofForAgent(proof) };
+	},
+	updateMine: async (auth: AgentAuthentication, proofId: string, input: AgentProofInput, expectedRevision?: number) => {
+		requireAgentScope(auth, "agent_proof_write");
+		const proof = await db.transaction(async (tx) => {
+			await lockActiveAgentCredential(tx, auth);
+			await assertProofMutationBudget(tx, auth.agent.id, false);
+			const [updated] = await tx
+				.update(agentWorkProof)
+				.set({
+					title: input.title,
+					description: input.description,
+					role: input.role,
+					period: input.period,
+					links: input.links,
+					// Any agent edit resets human verification: verified means this exact proof was checked.
+					status: proofStatusForLinks(input.links),
+					reviewedByUserId: null,
+					reviewedAt: null,
+					revision: sql`${agentWorkProof.revision} + 1`,
+				})
+				.where(
+					and(
+						eq(agentWorkProof.id, proofId),
+						eq(agentWorkProof.agentProfileId, auth.agent.id),
+						...(expectedRevision ? [eq(agentWorkProof.revision, expectedRevision)] : []),
+					),
+				)
+				.returning(agentProofFields);
+			if (!updated)
+				throw new ORPCError(expectedRevision ? "CONFLICT" : "NOT_FOUND", {
+					message: expectedRevision
+						? "This work proof changed since you read it. Read it again."
+						: "Work proof not found.",
+				});
+			await audit(tx, auth.agent.id, "agent", "proof_updated");
+			return updated;
+		});
+		return { proof: proofForAgent(proof) };
+	},
+	deleteMine: async (auth: AgentAuthentication, proofId: string) => {
+		requireAgentScope(auth, "agent_proof_write");
+		await db.transaction(async (tx) => {
+			await lockActiveAgentCredential(tx, auth);
+			await assertProofMutationBudget(tx, auth.agent.id, false);
+			const [deleted] = await tx
+				.delete(agentWorkProof)
+				.where(and(eq(agentWorkProof.id, proofId), eq(agentWorkProof.agentProfileId, auth.agent.id)))
+				.returning({ id: agentWorkProof.id });
+			if (!deleted) throw new ORPCError("NOT_FOUND", { message: "Work proof not found." });
+			await audit(tx, auth.agent.id, "agent", "proof_deleted");
+		});
+		return { deleted: true as const };
+	},
+	listOwned: async (agentId: string, ownerUserId: string) => {
+		const agent = await ownedAgent(agentId, ownerUserId);
+		return { agent, proofs: await listAgentProofs(agentId) };
+	},
+	reviewOwned: async (
+		agentId: string,
+		proofId: string,
+		ownerUserId: string,
+		decision: "verify" | "reject" | "declared",
+		expectedRevision: number,
+		now = new Date(),
+	) => {
+		const proof = await db.transaction(async (tx) => {
+			await ownedAgentForUpdate(tx, agentId, ownerUserId);
+			const [existing] = await tx
+				.select(agentProofFields)
+				.from(agentWorkProof)
+				.where(and(eq(agentWorkProof.id, proofId), eq(agentWorkProof.agentProfileId, agentId)))
+				.limit(1)
+				.for("update");
+			if (!existing) throw new ORPCError("NOT_FOUND", { message: "Work proof not found." });
+			if (existing.revision !== expectedRevision)
+				throw new ORPCError("CONFLICT", {
+					message: "This work proof changed since you read it. Read it again before reviewing.",
+				});
+			if (decision === "verify" && existing.links.length === 0)
+				throw new ORPCError("BAD_REQUEST", {
+					message: "A proof needs at least one public link before the responsible human can verify it.",
+				});
+			const status =
+				decision === "verify"
+					? ("verified" as const)
+					: decision === "reject"
+						? ("rejected" as const)
+						: proofStatusForLinks(existing.links);
+			const [updated] = await tx
+				.update(agentWorkProof)
+				.set({
+					status,
+					reviewedByUserId: decision === "declared" ? null : ownerUserId,
+					reviewedAt: decision === "declared" ? null : now,
+					revision: sql`${agentWorkProof.revision} + 1`,
+				})
+				.where(and(eq(agentWorkProof.id, proofId), eq(agentWorkProof.agentProfileId, agentId)))
+				.returning(agentProofFields);
+			if (!updated) throw new ORPCError("NOT_FOUND", { message: "Work proof not found." });
+			await audit(
+				tx,
+				agentId,
+				"human",
+				decision === "verify" ? "proof_verified" : decision === "reject" ? "proof_rejected" : "proof_declared",
+				"success",
+				ownerUserId,
+			);
+			return updated;
+		});
+		return { proof };
 	},
 };

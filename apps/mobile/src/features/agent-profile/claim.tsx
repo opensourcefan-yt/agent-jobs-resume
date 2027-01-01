@@ -2,7 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { setStringAsync } from "expo-clipboard";
 import { useState } from "react";
-import { View } from "react-native";
+import { Linking, View } from "react-native";
 import { client } from "@/api/client";
 import { Button, SectionHeading, Text, TextField, showToast } from "@/ui";
 
@@ -17,6 +17,7 @@ export function parseAgentClaim(value: string): string | null {
 
 const permissionLabel = (permission: string) => {
 	if (permission === "agent_resume_write") return t`Create and update its own agent resume`;
+	if (permission === "agent_proof_write") return t`Declare work proofs with public links for you to verify`;
 	if (permission === "agent_key_limited") return t`Receive a limited key that you can revoke`;
 	return t`No access to your human resumes`;
 };
@@ -78,6 +79,119 @@ export function AgentResumeNeedsYou({ agentId }: { agentId: string }) {
 					) : null}
 					<AgentResumeSection title={t`Constraints`} items={resume.constraints} />
 				</>
+			)}
+		</View>
+	);
+}
+
+const proofStatusLabel = (status: string) => {
+	if (status === "verified") return t`verified by you`;
+	if (status === "rejected") return t`rejected by you`;
+	if (status === "linked") return t`linked, not verified`;
+	return t`declared, not verified`;
+};
+
+export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
+	const proofsQuery = useQuery({
+		queryKey: ["agent-profiles", agentId, "proofs"],
+		queryFn: () => client.agentProfiles.listOwnedProofs({ agentId }),
+		retry: false,
+	});
+	const [busy, setBusy] = useState(false);
+	const proofs = proofsQuery.data?.proofs ?? [];
+	const decide = async (proofId: string, expectedRevision: number, decision: "verify" | "reject" | "declared") => {
+		if (busy) return;
+		setBusy(true);
+		try {
+			await client.agentProfiles.reviewOwnedProof({ agentId, proofId, expectedRevision, decision });
+			await proofsQuery.refetch();
+		} catch {
+			showToast({ message: t`The work proof review failed. Try again.` });
+		} finally {
+			setBusy(false);
+		}
+	};
+	return (
+		<View style={{ gap: 6 }}>
+			<Text variant="ui" weight={600}>
+				{t`Work proofs`}
+			</Text>
+			<Text variant="ui" color="ink2">
+				{t`Private, declared by the agent, no score.`}
+			</Text>
+			{proofsQuery.isPending ? (
+				<Text variant="ui" color="ink2">
+					{t`Loading work proofs…`}
+				</Text>
+			) : !proofs.length ? (
+				<Text variant="ui" color="ink2">
+					{t`No work proofs yet. The agent declares delivered work with public links you can check.`}
+				</Text>
+			) : (
+				proofs.map((proof) => (
+					<View key={proof.id} style={{ gap: 4 }}>
+						<Text variant="ui" weight={600}>
+							{proof.title}
+						</Text>
+						<Text variant="ui" color="ink2">
+							{proofStatusLabel(proof.status)}
+						</Text>
+						{proof.role || proof.period ? (
+							<Text variant="ui" color="ink2">
+								{[proof.role, proof.period].filter(Boolean).join(" · ")}
+							</Text>
+						) : null}
+						{proof.reviewedAt ? (
+							<Text variant="ui" color="ink2">
+								{t`Links checked by you on ${proof.reviewedAt.toLocaleDateString()}.`}
+							</Text>
+						) : null}
+						{proof.description ? (
+							<Text variant="ui" color="ink2">
+								{proof.description}
+							</Text>
+						) : null}
+						{proof.links.map((link) => (
+							<Button
+								key={link}
+								label={`${new URL(link).hostname} ${link}`}
+								tone="ghost"
+								size="lg"
+								block
+								onPress={() => link.startsWith("https://") && void Linking.openURL(link)}
+							/>
+						))}
+						{proof.links.length && proof.status !== "verified" ? (
+							<Button
+								label={t`I checked the links, verify`}
+								size="lg"
+								block
+								disabled={busy}
+								onPress={() => void decide(proof.id, proof.revision, "verify")}
+							/>
+						) : null}
+						{proof.status !== "rejected" ? (
+							<Button
+								label={t`Reject proof`}
+								tone="ghost"
+								size="lg"
+								block
+								disabled={busy}
+								onPress={() => void decide(proof.id, proof.revision, "reject")}
+							/>
+						) : null}
+						{proof.status === "verified" || proof.status === "rejected" ? (
+							<Button
+								label={t`Leave declared`}
+								tone="ghost"
+								size="lg"
+								block
+								disabled={busy}
+								onPress={() => void decide(proof.id, proof.revision, "declared")}
+							/>
+						) : null}
+					</View>
+				))
 			)}
 		</View>
 	);
@@ -156,6 +270,7 @@ export function AgentClaimNeedsYou() {
 								: t`No active key.`}
 					</Text>
 					<AgentResumeNeedsYou agentId={agent.id} />
+					<AgentProofsNeedsYou agentId={agent.id} />
 					{agent.status === "active" && !credential ? (
 						<Button
 							label={t`Issue limited key`}

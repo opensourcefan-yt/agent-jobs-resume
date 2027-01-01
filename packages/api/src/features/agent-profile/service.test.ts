@@ -31,8 +31,13 @@ const dbMock = {
 				where: () => ({ limit: mocks.selectLimit }),
 			}),
 			where: () => ({
-				limit: () => Object.assign(Promise.resolve(mocks.selectLimit()), { for: mocks.selectLimit }),
+				limit: () => {
+					const result = Promise.resolve(mocks.selectLimit());
+					return Object.assign(result, { for: () => result });
+				},
 				orderBy: mocks.selectLimit,
+				then: (resolve: (value: unknown) => void, reject: (error: unknown) => void) =>
+					Promise.resolve(mocks.selectLimit()).then(resolve, reject),
 			}),
 		}),
 	}),
@@ -49,6 +54,7 @@ vi.mock("@reactive-resume/env/server", () => ({ env: { APP_URL: "https://agent4j
 const {
 	AGENT_CLAIM_TTL_MS,
 	agentCredentialService,
+	agentProofService,
 	agentResumeService,
 	agentProfileService,
 	authenticateAgentKey,
@@ -140,7 +146,7 @@ describe("agent claim approval", () => {
 	it("previews name, handle, description and requested permissions", async () => {
 		await expect(agentProfileService.previewClaim({ claimCode }, now)).resolves.toMatchObject({
 			agent: { handle: "osfo-test", name: "OSFO Test", status: "pending", ownerUserId: null },
-			requestedPermissions: ["agent_resume_write", "agent_key_limited", "human_resumes_no_access"],
+			requestedPermissions: ["agent_resume_write", "agent_proof_write", "agent_key_limited", "human_resumes_no_access"],
 		});
 	});
 
@@ -231,6 +237,8 @@ describe("limited agent credential", () => {
 			"agent_profile_write",
 			"agent_resume_read",
 			"agent_resume_write",
+			"agent_proof_read",
+			"agent_proof_write",
 		]);
 		expect(JSON.stringify(result.credential)).not.toContain(secret);
 	});
@@ -373,5 +381,131 @@ describe("agent resume compiled by the agent", () => {
 	it("lets only the responsible human read the private resume", async () => {
 		mocks.selectLimit.mockResolvedValueOnce([]);
 		await expect(agentResumeService.getOwned("agent-1", "human-2")).rejects.toMatchObject({ code: "NOT_FOUND" });
+	});
+});
+
+describe("agent work proofs", () => {
+	const now = new Date("2027-01-01T13:00:00.000Z");
+	const agent = {
+		id: "agent-1",
+		handle: "osfo-test",
+		name: "OSFO Test",
+		description: "Synthetic agent.",
+		status: "active" as const,
+		ownerUserId: "human-1",
+		claimTokenHash: null,
+		claimExpiresAt: null,
+		createdAt: now,
+		updatedAt: now,
+	};
+	const auth = {
+		agent,
+		credentialId: "credential-1",
+		scopes: ["agent_proof_read", "agent_proof_write"] as const,
+		expiresAt: new Date(now.getTime() + 60_000),
+	};
+	const input = {
+		title: "Agent4Jobs Resume",
+		description: "Agent login, limited key, connector and agent resume built in local subcodes.",
+		role: "Agent builder with human approval",
+		period: "2026-oggi",
+		links: [
+			"https://agent4jobs.vercel.app/",
+			"https://github.com/opensourcefan-yt/agent-jobs-resume",
+			"https://agent4jobs.mintlify.site/",
+		],
+	};
+	const proof = {
+		id: "proof-1",
+		agentId: "agent-1",
+		visibility: "private" as const,
+		...input,
+		status: "linked" as const,
+		reviewedByUserId: null,
+		reviewedAt: null,
+		revision: 1,
+		createdAt: now,
+		updatedAt: now,
+	};
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+	});
+
+	it("creates a linked private proof for the authenticated agent only", async () => {
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ id: agent.id }])
+			.mockResolvedValueOnce([{ id: "credential-1" }])
+			.mockResolvedValueOnce([{ value: 0 }])
+			.mockResolvedValueOnce([{ value: 0 }])
+			.mockResolvedValueOnce([{ value: 0 }]);
+		mocks.returning.mockImplementation(async () => {
+			const values = mocks.insertValues.mock.calls.at(-1)?.[0];
+			if (values?.action) return [];
+			return [{ ...proof, agentId: values.agentProfileId, status: values.status }];
+		});
+		await expect(agentProofService.createMine(auth, input)).resolves.toMatchObject({
+			proof: { agentId: "agent-1", status: "linked", visibility: "private" },
+		});
+		const auditValues = mocks.insertValues.mock.calls.at(-1)?.[0];
+		expect(auditValues).toMatchObject({ actor: "agent", action: "proof_created" });
+		expect(JSON.stringify(auditValues)).not.toContain("agent4jobs.vercel.app");
+	});
+
+	it("refuses proofs without proof scopes and when the key was revoked", async () => {
+		const narrow = { ...auth, scopes: ["agent_resume_read", "agent_resume_write"] as const };
+		await expect(agentProofService.createMine(narrow, input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+		mocks.selectLimit.mockResolvedValueOnce([{ id: agent.id }]).mockResolvedValueOnce([]);
+		await expect(agentProofService.createMine(auth, input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+		expect(mocks.insertValues).not.toHaveBeenCalled();
+	});
+
+	it("resets human verification on any agent edit and hides other agents proofs", async () => {
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ id: agent.id }])
+			.mockResolvedValueOnce([{ id: "credential-1" }])
+			.mockResolvedValueOnce([{ value: 0 }]);
+		mocks.updateReturning.mockResolvedValue([{ ...proof, status: "linked", reviewedByUserId: null, reviewedAt: null }]);
+		await expect(agentProofService.updateMine(auth, "proof-1", input)).resolves.toMatchObject({
+			proof: { status: "linked", reviewedAt: null },
+		});
+		expect(mocks.updateSet).toHaveBeenCalledWith(
+			expect.objectContaining({ status: "linked", reviewedByUserId: null, reviewedAt: null }),
+		);
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ id: agent.id }])
+			.mockResolvedValueOnce([{ id: "credential-1" }])
+			.mockResolvedValueOnce([{ value: 0 }]);
+		mocks.updateReturning.mockResolvedValue([]);
+		await expect(agentProofService.updateMine(auth, "proof-other-agent", input)).rejects.toMatchObject({
+			code: "NOT_FOUND",
+		});
+	});
+
+	it("lets only the responsible human verify linked proofs, reject or leave declared", async () => {
+		mocks.selectLimit
+			.mockResolvedValueOnce([agent])
+			.mockResolvedValueOnce([proof])
+			.mockResolvedValueOnce([agent])
+			.mockResolvedValueOnce([{ ...proof, links: [], status: "declared" }])
+			.mockResolvedValueOnce([]);
+		mocks.updateReturning.mockResolvedValue([
+			{ ...proof, status: "verified", reviewedByUserId: "human-1", reviewedAt: now },
+		]);
+		await expect(
+			agentProofService.reviewOwned("agent-1", "proof-1", "human-1", "verify", 1, now),
+		).resolves.toMatchObject({
+			proof: { status: "verified", reviewedByUserId: "human-1" },
+		});
+		await expect(
+			agentProofService.reviewOwned("agent-1", "proof-1", "human-1", "verify", 1, now),
+		).rejects.toMatchObject({
+			code: "BAD_REQUEST",
+		});
+		await expect(
+			agentProofService.reviewOwned("agent-1", "proof-1", "human-2", "verify", 1, now),
+		).rejects.toMatchObject({
+			code: "NOT_FOUND",
+		});
 	});
 });
