@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} om året ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 skjuler den"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 timer før"
 msgid "2–3 sentences reads best"
 msgstr "2-3 sætninger lyder bedst"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – Nu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Der gives adgang til <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Få adgang til din konto via API'et, herunder læsning, ændring og sletning af dine dokumenter og ansøgninger."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Tilgængelighed"
@@ -3050,6 +3045,26 @@ msgstr "Efter din første gennemgang vises en let plan for denne uge her."
 msgid "Against your requirements"
 msgstr "Holdt op mod dine krav"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Holdt op mod dine krav"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Altid lys"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Amharisk"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Godkendelsesfejl"
 msgid "authorization not answered"
 msgstr "arbejdstilladelse ikke besvaret"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Tillad adgang"
@@ -4012,7 +4040,6 @@ msgstr "Priser"
 msgid "Azerbaijani"
 msgstr "Aserbajdsjansk"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Kommunikationsdesign"
@@ -5723,6 +5750,10 @@ msgstr "Fortsæt"
 msgid "Continue as guest"
 msgstr "Fortsæt som gæst"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Opret og ændr dine dokumenter og ansøgninger, se hver enkelt, der ænd
 msgid "Create and open"
 msgstr "Opret og åbn"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Opret nøgle"
@@ -7512,7 +7547,6 @@ msgstr "Design nulstillet til standardindstillinger"
 msgid "Design system trade-offs"
 msgstr "Afvejninger i designsystemer"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Designsystemer"
@@ -7633,6 +7667,7 @@ msgstr "Frakoblet ”{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Afbryder forbindelsen til din {providerName}-konto…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Hver opgave spørger, før den deler dine data."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Tidligere søgeresultat · sidst set {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Tidligere beskeder og vedhæftede filer i denne samtale sendes til denne destination, når du sender igen."
@@ -8390,7 +8421,6 @@ msgstr "Ingeniørfag"
 msgid "English"
 msgstr "Engelsk"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "engelsk (modersmål)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Fjernarbejde, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML og CSS"
@@ -9799,6 +9828,7 @@ msgstr "hørt tilbage"
 msgid "Hebrew"
 msgstr "Hebraisk"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Helpdesk-specialist"
 msgid "Help Desk, first level"
 msgstr "Helpdesk, første linje"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Hvor godt passer jeg denne rolle?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Indonesisk"
 msgid "Inferred"
 msgstr "Udledt"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "IT-branchen siden 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT-tjenester"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Den holder op med at åbne med det samme. Kommentarer, der allerede er afgivet, bevares. Du kan lave et nyt link når som helst."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT-support"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Den fjernes fra denne jobansøgning. Download derefter en aflysning for 
 msgid "Italian"
 msgstr "Italiensk"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italiensk (modersmål)"
@@ -11695,6 +11730,7 @@ msgstr "Links, du allerede har delt, virker i 30 dage og holder derefter op. Del
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux og Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Indlæser gemt version…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Indlæser stylesheet-editor…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Nej"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Ingen accentfarve"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Åbn den sendte version"
 msgid "Open Share"
 msgstr "Åbn Del"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Åbn den fulde plan"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Åbn den version af brevet, der blev sendt"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Stående"
 msgid "Portuguese (Brazil)"
 msgstr "Portugisisk (Brasilien)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugisisk (indfødt)"
@@ -15636,7 +15684,6 @@ msgstr "Foreslår et udkast. Din tekst bliver, indtil du accepterer."
 msgid "Protect your resume with a password"
 msgstr "Beskyt dit CV med en adgangskode"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototypeudvikling"
@@ -16120,6 +16167,10 @@ msgstr "Årsag"
 msgid "Recalled"
 msgstr "Fra interviewet"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Seneste"
@@ -16302,6 +16353,7 @@ msgstr "Øv ét svar højt"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Øv dig på én uenighed med udviklerne, og hvordan den endte."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Rapportér en fejl"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Ønsket beløb"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Kilder"
 msgid "Spanish"
 msgstr "Spansk"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Spansk (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Teksten i Word-dokumentet."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -20863,6 +20917,14 @@ msgstr "Tænker..."
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Denne konto er for stor til ét arkiv. Enkeltvise eksporter udelader andre kontooplysninger."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Fortryd tilbydes bagefter."
 msgid "Undo resume change"
 msgstr "Fortryd ændring af CV"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Bruges, når {connectedProvider} ikke kan læse en side · ingen konto n
 msgid "User assistance"
 msgstr "Brugerhjælp"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Brugerresearch"
@@ -23266,6 +23326,7 @@ msgstr "Villig til at flytte"
 msgid "Willing to relocate: not answered"
 msgstr "Villig til at flytte: ikke besvaret"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Virker uden AI eller ny research"
 msgid "Works without your password, if you added one"
 msgstr "Virker uden din adgangskode, hvis du har tilføjet en"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

@@ -2024,7 +2024,6 @@ msgstr "≈ 每年 {yearly}（{months} × {monthly}）"
 msgid "0 hides it"
 msgstr "设为 0 即隐藏"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "提前 2 小时"
 msgid "2–3 sentences reads best"
 msgstr "2-3 句话阅读效果最佳"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019年 – 至今"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "访问权限授予对象 <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "通过 API 访问您的账户，包括读取、更改和删除您的文档和申请。"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "无障碍设计"
@@ -3050,6 +3045,26 @@ msgstr "完成第一次复盘后，本周的轻量计划会显示在这里。"
 msgid "Against your requirements"
 msgstr "对照您的要求"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "对照您的要求"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "始终浅色"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "阿姆哈拉语"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "身份验证错误"
 msgid "authorization not answered"
 msgstr "未回答工作许可"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "授权访问"
@@ -4012,7 +4040,6 @@ msgstr "奖项"
 msgid "Azerbaijani"
 msgstr "阿塞拜疆语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "传播设计学士"
@@ -5723,6 +5750,10 @@ msgstr "继续"
 msgid "Continue as guest"
 msgstr "以访客身份继续"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "创建和更改您的文档和申请（可查看其更改的每项内容
 msgid "Create and open"
 msgstr "创建并打开"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "创建密钥"
@@ -7512,7 +7547,6 @@ msgstr "设计重置为默认值"
 msgid "Design system trade-offs"
 msgstr "设计系统中的取舍"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "设计系统"
@@ -7633,6 +7667,7 @@ msgstr "已断开与“{name}”的连接。"
 msgid "Disconnecting your {providerName} account…"
 msgstr "正在取消关联你的 {providerName} 账号…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "每项任务在共享您的数据之前都会询问。"
 msgid "Earlier discovery result · last seen {0}"
 msgstr "较早的发现结果 · 最后出现于 {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "再次发送时，此对话中之前的消息和附件将发送到此目标。"
@@ -8390,7 +8421,6 @@ msgstr "工程"
 msgid "English"
 msgstr "英语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "英语（母语）"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · 远程，欧盟"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma、HTML 和 CSS"
@@ -9799,6 +9828,7 @@ msgstr "收到回音"
 msgid "Hebrew"
 msgstr "希伯来语"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "服务台专员"
 msgid "Help Desk, first level"
 msgstr "服务台，一级"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "我有多适合这个角色？"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "人力资源"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "印尼语"
 msgid "Inferred"
 msgstr "推断"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "自1998年起从事IT行业"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT服务"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "它将立即无法打开。已留下的评论会保留。您可以随时创建新链接。"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT 支持"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "面试将从此求职申请中移除。之后请下载取消文件以更
 msgid "Italian"
 msgstr "意大利语"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "意大利语（母语）"
@@ -11695,6 +11730,7 @@ msgstr "您已分享的链接在 30 天内仍然有效，之后将失效。请�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux 和 Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "正在加载已保存的版本…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "正在加载样式表编辑器…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "否"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "无强调"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "打开已发送版本"
 msgid "Open Share"
 msgstr "打开分享"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "打开完整计划"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "打开已发送的求职信版本"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "纵向"
 msgid "Portuguese (Brazil)"
 msgstr "葡萄牙语（巴西）"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "葡萄牙语（母语）"
@@ -15636,7 +15684,6 @@ msgstr "提出草稿。在您接受之前，您的文本保持不变。"
 msgid "Protect your resume with a password"
 msgstr "用密码保护你的简历"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "原型设计"
@@ -16120,6 +16167,10 @@ msgstr "原因"
 msgid "Recalled"
 msgstr "回忆"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "最近"
@@ -16302,6 +16353,7 @@ msgstr "大声排练一个回答"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "大声排练一次与工程团队意见不合的经历，以及最终结果。"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "报告问题"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "期望金额"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "来源"
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "西班牙语（B2）"
@@ -20775,7 +20830,6 @@ msgstr "Word 文档的文本。"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "主题"
@@ -20863,6 +20917,14 @@ msgstr "思维…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "此账户的数据过多，无法打包为一个压缩包。 单独导出文档不会包含其他账户记录。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "之后可以撤销。"
 msgid "Undo resume change"
 msgstr "撤消简历更改"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "在 {connectedProvider} 无法读取页面时使用 · 无需账户"
 msgid "User assistance"
 msgstr "用户支持"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "用户研究"
@@ -23266,6 +23326,7 @@ msgstr "愿意搬迁"
 msgid "Willing to relocate: not answered"
 msgstr "愿意搬迁：未回答"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "无需 AI 或新的调研"
 msgid "Works without your password, if you added one"
 msgstr "无需密码即可使用（如果您设置过密码）"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

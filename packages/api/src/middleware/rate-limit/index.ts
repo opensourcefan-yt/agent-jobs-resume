@@ -187,3 +187,10 @@ export const agentRegistrationRateLimit = createRatelimitMiddleware<ContextWithH
 	limiter: productionLimiter(agentRegistrationLimiter),
 	key: ({ context }) => `agent-registration:${getClientKey(context.trustedClient)}`,
 });
+
+const agentClaimLimiter = createRateLimiter("agentClaimLimiter", rateLimitConfig.orpc.agentClaim);
+
+export const agentClaimRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentClaimLimiter),
+	key: ({ context }) => `agent-claim:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
+});

@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} gadā ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 to paslēpj"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 stundas iepriekš"
 msgid "2–3 sentences reads best"
 msgstr "Vislabāk izlasāmi 2–3 teikumi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – pašlaik"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Piekļuve tiek piešķirta <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Piekļūt jūsu kontam caur API, tostarp lasīt, mainīt un dzēst jūsu dokumentus un pieteikumus."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Piekļūstamība"
@@ -3050,6 +3045,26 @@ msgstr "Pēc pirmā izvērtējuma šeit parādīsies viegls šīs nedēļas plā
 msgid "Against your requirements"
 msgstr "Salīdzinot ar jūsu prasībām"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Salīdzinot ar jūsu prasībām"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Vienmēr gaišs"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Amharu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Autentifikācijas kļūda"
 msgid "authorization not answered"
 msgstr "atļauja nav norādīta"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Atļaut piekļuvi"
@@ -4012,7 +4040,6 @@ msgstr "Apbalvojumi"
 msgid "Azerbaijani"
 msgstr "Azerbaidžāņu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Komunikācijas dizains"
@@ -5723,6 +5750,10 @@ msgstr "Turpināt"
 msgid "Continue as guest"
 msgstr "Turpināt kā viesim"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Veidot un mainīt jūsu dokumentus un pieteikumus, pilnībā redzot katr
 msgid "Create and open"
 msgstr "Izveidojiet un atveriet"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Izveidot atslēgu"
@@ -7512,7 +7547,6 @@ msgstr "Dizains ir atiestatīts uz noklusējuma iestatījumiem"
 msgid "Design system trade-offs"
 msgstr "Dizaina sistēmas kompromisi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizaina sistēmas"
@@ -7633,6 +7667,7 @@ msgstr "Atvienots: “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Notiek {providerName} konta atvienošana…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Katrs uzdevums pajautā, pirms kopīgo jūsu datus."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Iepriekšējs meklēšanas rezultāts · pēdējoreiz redzēts {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Iepriekšējās ziņas un pielikumi šajā sarunā tiks nosūtīti uz šo galamērķi, kad sūtīsiet vēlreiz."
@@ -8390,7 +8421,6 @@ msgstr "Inženierija"
 msgid "English"
 msgstr "Angļu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "angļu (dzimtā)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Attālināti, ES"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML un CSS"
@@ -9799,6 +9828,7 @@ msgstr "dzirdēja atpakaļ"
 msgid "Hebrew"
 msgstr "Ivrits"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Palīdzības dienesta speciālists"
 msgid "Help Desk, first level"
 msgstr "Palīdzības dienests, pirmais līmenis"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Cik labi es atbilstu šai lomai?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "Personāla vadība"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Indonēziešu"
 msgid "Inferred"
 msgstr "Secināts"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "IT nozarē kopš 1998. gada"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT pakalpojumi"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Tas uzreiz pārstās atvērties. Atstātie komentāri tiek saglabāti. Jaunu saiti varat izveidot jebkurā laikā."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT atbalsts"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Tā tiek noņemta no šī darba pieteikuma. Pēc tam lejupielādējiet a
 msgid "Italian"
 msgstr "Itāļu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Itāļu valoda (dzimtā)"
@@ -11695,6 +11730,7 @@ msgstr "Jau kopīgotās saites darbojas vēl 30 dienas, pēc tam apstājas. Līd
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux un Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Ielādē saglabāto versiju…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Ielādē stilu lapas redaktoru…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Nē"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Bez akcenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Atvērt nosūtīto versiju"
 msgid "Open Share"
 msgstr "Atvērt Kopīgošanu"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Atvērt pilno plānu"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Atvērt nosūtīto vēstules versiju"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Portrets"
 msgid "Portuguese (Brazil)"
 msgstr "Portugāļu (Brazīlija)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugāļu (dzimtā)"
@@ -15636,7 +15684,6 @@ msgstr "Piedāvā melnrakstu. Jūsu teksts paliek, līdz to pieņemat."
 msgid "Protect your resume with a password"
 msgstr "Aizsargājiet savu CV ar paroli"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototipēšana"
@@ -16120,6 +16167,10 @@ msgstr "Iemesls"
 msgid "Recalled"
 msgstr "Atcerēts"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Nesenie"
@@ -16302,6 +16353,7 @@ msgstr "Izmēģināt vienu atbildi skaļi"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Izmēģiniet vienu domstarpību ar inženieriem un to, kā tā beidzās."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Ziņot par kļūdu"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Pieprasītā summa"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Avoti"
 msgid "Spanish"
 msgstr "Spāņu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "spāņu (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Word dokumenta teksts."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tēma"
@@ -20863,6 +20917,14 @@ msgstr "Domājot…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Šis konts ir pārāk liels vienam arhīvam. Atsevišķos eksportos nav iekļauti pārējie konta ieraksti."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Pēc tam tiks piedāvāta atsaukšana."
 msgid "Undo resume change"
 msgstr "Atsaukt CV izmaiņas"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Izmanto, kad {connectedProvider} nevar nolasīt lapu · konts nav nepiec
 msgid "User assistance"
 msgstr "Lietotāju palīdzība"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Lietotāju izpēte"
@@ -23266,6 +23326,7 @@ msgstr "Ar mieru pārcelties"
 msgid "Willing to relocate: not answered"
 msgstr "Gatavība pārcelties: nav atbildēts"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Darbojas bez AI vai jaunas izpētes"
 msgid "Works without your password, if you added one"
 msgstr "Darbojas bez paroles, ja tādu pievienojāt"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

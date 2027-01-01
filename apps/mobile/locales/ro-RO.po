@@ -971,6 +971,30 @@ msgstr "Adresă sau linkul întâlnirii"
 msgid "After {0} · say what happened"
 msgstr "După {0} · spune ce s-a întâmplat"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Aprobare agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agent aprobat. Ești omul responsabil pentru el."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Link de conectare agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Cererea agentului a fost respinsă."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agenții nu completează formularul uman."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Ai deja cont?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Deja urmărit: {0} la {1}. Deschideți-l sau actualizați doar detaliile anunțului."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Un agent se prezintă prin API cu identificatorul, numele și descrierea sa. Primește un link de unică folosință pentru omul responsabil."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Atașează PDF-ul anunțului"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Partajarea audio nu a fost aprobată."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizează"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Conținutul este dispus într-o grilă."
 msgid "Continue"
 msgstr "Continuă"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Continuă ca om responsabil"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Creează un cont"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Creează și modifică documente, candidaturi și profilul dvs."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Creează și actualizează propriul CV de agent"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Cum se citește"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Cât de potrivit sunt?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Om"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "De dorit"
 msgid "No"
 msgstr "Nu"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Fără acces la CV-urile tale umane"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Nicio conexiune IA"
@@ -5280,6 +5328,10 @@ msgstr "Deschideți fișierul exportat și confirmați că puteți selecta și c
 msgid "Open the form"
 msgstr "Deschide formularul"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Deschide linkul de unică folosință primit de la agent. Cererea va apărea în Necesită atenția ta."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Deschide pagina web"
@@ -5432,6 +5484,10 @@ msgstr "Lipește un link sau anunțul"
 msgid "Paste link from clipboard"
 msgstr "Lipește linkul din clipboard"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Lipește linkul de unică folosință primit de la agent pentru a-i verifica cererea aici."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Lipește anunțul pentru a citi cerințele"
@@ -5536,6 +5592,10 @@ msgstr "Mov prună"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Poziție"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr ""
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Citește curat"
 msgid "Ready"
 msgstr "Gata"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Primește o cheie limitată pe care o poți revoca"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Căutări recente"
@@ -5985,6 +6049,7 @@ msgstr "Actualizează Coșul înainte de a continua."
 msgid "Refreshing"
 msgstr "Se actualizează"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Respinge"
@@ -6139,6 +6204,10 @@ msgstr "Răspundeți la ofertă"
 msgid "Reply to the offer by {0}"
 msgstr "Răspunde ofertei până la {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Permisiuni solicitate"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Cereri după funcție, ultimele 30 de zile"
@@ -6274,6 +6343,10 @@ msgstr "Verifică 1 modificare"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Verifică 3 modificări"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Verifică cererea agentului"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7548,6 +7621,10 @@ msgstr "Ei caută rubrici precum Experiență, Educație și Abilități."
 #: src/features/career/coach.tsx
 msgid "Thinking"
 msgstr "Se gândește"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Acest link de conectare a agentului este invalid, expirat sau deja folosit."
 
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."

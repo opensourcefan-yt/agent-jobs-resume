@@ -2024,7 +2024,6 @@ msgstr "≈ বছরে {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 দিলে লুকানো হয়"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "২ ঘণ্টা আগে"
 msgid "2–3 sentences reads best"
 msgstr "২-৩ বাক্য সবচেয়ে ভাল পড়া"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – বর্তমান"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "প্রবেশাধিকার দেওয়া হয় <0>{de
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API-এর মাধ্যমে আপনার অ্যাকাউন্ট অ্যাক্সেস, আপনার নথি ও আবেদন পড়া, বদলানো ও মুছে ফেলাসহ।"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "অ্যাক্সেসিবিলিটি"
@@ -3050,6 +3045,26 @@ msgstr "আপনার প্রথম পর্যালোচনার পর
 msgid "Against your requirements"
 msgstr "আপনার প্রয়োজনীয়তার তুলনায়"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "আপনার প্রয়োজনীয়তার তুলন�
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "সবসময় লাইট"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "আমহারিক"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "পরিচয় যাচাইয়ে ত্রুটি"
 msgid "authorization not answered"
 msgstr "কাজের অনুমোদনের উত্তর দেওয়া হয়নি"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "প্রবেশের অনুমতি দিন"
@@ -4012,7 +4040,6 @@ msgstr "পুরস্কার"
 msgid "Azerbaijani"
 msgstr "আজারবাইজানি"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "বিএ, কমিউনিকেশন ডিজাইন"
@@ -5723,6 +5750,10 @@ msgstr "চালিয়ে যান"
 msgid "Continue as guest"
 msgstr "অতিথি হিসেবে চালিয়ে যান"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "আপনার নথি ও আবেদন তৈরি ও বদল
 msgid "Create and open"
 msgstr "তৈরি করুন এবং খুলুন"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "কী তৈরি করুন"
@@ -7512,7 +7547,6 @@ msgstr "ডিফল্টে ডিজাইন রিসেট"
 msgid "Design system trade-offs"
 msgstr "ডিজাইন সিস্টেমের ট্রেড-অফ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "ডিজাইন সিস্টেম"
@@ -7633,6 +7667,7 @@ msgstr "“{name}” ডিসকানেক্ট করা হয়েছে
 msgid "Disconnecting your {providerName} account…"
 msgstr "আপনার {providerName} অ্যাকাউন্টের সংযোগ বিচ্ছিন্ন করা হচ্ছে…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "প্রতিটি কাজ আপনার ডেটা শেয�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "আগের খোঁজার ফলাফল · সর্বশেষ দেখা {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "আবার পাঠালে এই কথোপকথনের আগের বার্তা ও সংযুক্ত ফাইলগুলো এই গন্তব্যে পাঠানো হবে।"
@@ -8390,7 +8421,6 @@ msgstr "ইঞ্জিনিয়ারিং"
 msgid "English"
 msgstr "ইংরেজি"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "ইংরেজি (দেশীয়)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · রিমোট, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML এবং CSS"
@@ -9799,6 +9828,7 @@ msgstr "ফিরে শুনেছি"
 msgid "Hebrew"
 msgstr "হিব্রু"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "হেল্প ডেস্ক বিশেষজ্ঞ"
 msgid "Help Desk, first level"
 msgstr "হেল্প ডেস্ক, প্রথম স্তর"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "আমি এই ভূমিকায় কতটা উপযুক�
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "এইচআর"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "ইন্দোনেশিয়ান"
 msgid "Inferred"
 msgstr "অনুমিত"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "1998 সাল থেকে আইটি খাত"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "আইটি পরিষেবা"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "এটি সঙ্গে সঙ্গে খোলা বন্ধ করবে। আগে রাখা মন্তব্যগুলো থেকে যাবে। যেকোনো সময় নতুন লিঙ্ক বানাতে পারবেন।"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "আইটি সহায়তা"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "এটি এই চাকরির আবেদন থেকে সর�
 msgid "Italian"
 msgstr "ইতালীয়"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "ইতালীয় (মাতৃভাষা)"
@@ -11695,6 +11730,7 @@ msgstr "আপনি আগে শেয়ার করা লিঙ্কগ�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux এবং Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "সংরক্ষিত সংস্করণ লোড হচ্ছে
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "স্টাইলশিট এডিটর লোড হচ্ছে…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "না"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "হাইলাইট নেই"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "পাঠানো সংস্করণ খুলুন"
 msgid "Open Share"
 msgstr "“শেয়ার করুন” খুলুন"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "সম্পূর্ণ পরিকল্পনা খুলুন"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "লেটারের পাঠানো সংস্করণটি খুলুন"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "পোর্ট্রেট"
 msgid "Portuguese (Brazil)"
 msgstr "পর্তুগিজ (ব্রাজিল)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "পর্তুগিজ (দেশীয়)"
@@ -15636,7 +15684,6 @@ msgstr "একটি খসড়া প্রস্তাব করে। আ�
 msgid "Protect your resume with a password"
 msgstr "আপনার জীবনবৃত্তান্ত পাসওয়ার্ড দিয়ে সুরক্ষিত করুন"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "প্রোটোটাইপিং"
@@ -16120,6 +16167,10 @@ msgstr "কারণ"
 msgid "Recalled"
 msgstr "স্মৃতি থেকে"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "সাম্প্রতিক"
@@ -16302,6 +16353,7 @@ msgstr "একটি উত্তর জোরে মহড়া দিন"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "ইঞ্জিনিয়ারিংয়ের সাথে একটি মতবিরোধ এবং তা কীভাবে মিটেছিল, জোরে মহড়া দিন।"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "ত্রুটি রিপোর্ট করুন"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "কাঙ্ক্ষিত পরিমাণ"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "উৎসসমূহ"
 msgid "Spanish"
 msgstr "স্প্যানিশ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "স্প্যানিশ (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Word নথির টেক্সট।"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "থিম"
@@ -20863,6 +20917,14 @@ msgstr "ভাবছেন…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "এই অ্যাকাউন্টের তথ্য একটি আর্কাইভের জন্য খুব বড়। আলাদা রপ্তানিতে অ্যাকাউন্টের অন্য রেকর্ড অন্তর্ভুক্ত হয় না।"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "পরে পূর্বাবস্থায় ফেরানোর 
 msgid "Undo resume change"
 msgstr "সারসংকলন পরিবর্তন পূর্বাবস্থায় ফেরান"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "{connectedProvider} কোনো পৃষ্ঠা পড়তে ন�
 msgid "User assistance"
 msgstr "ব্যবহারকারী সহায়তা"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "ব্যবহারকারী গবেষণা"
@@ -23266,6 +23326,7 @@ msgstr "স্থানান্তরে আগ্রহী"
 msgid "Willing to relocate: not answered"
 msgstr "স্থানান্তরে ইচ্ছুক: উত্তর দেওয়া হয়নি"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "এআই বা নতুন গবেষণা ছাড়াই ক�
 msgid "Works without your password, if you added one"
 msgstr "আপনার পাসওয়ার্ড ছাড়াই কাজ করে, যদি আপনি একটি যোগ করে থাকেন"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

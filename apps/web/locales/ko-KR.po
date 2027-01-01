@@ -2024,7 +2024,6 @@ msgstr "≈ 연 {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0이면 숨김"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2시간 전"
 msgid "2–3 sentences reads best"
 msgstr "2~3개의 문장이 가장 잘 읽힙니다."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – 현재"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "다음에 대한 액세스 권한이 부여됩니다. <0>{destination}</
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API를 통해 계정에 접근합니다. 서류와 지원 내역의 읽기, 변경, 삭제를 포함합니다."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "접근성"
@@ -3050,6 +3045,26 @@ msgstr "첫 검토를 마치면 이번 주를 위한 가벼운 계획이 여기�
 msgid "Against your requirements"
 msgstr "내 요건과 비교"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "내 요건과 비교"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "항상 밝게"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "암하라어"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "인증 오류"
 msgid "authorization not answered"
 msgstr "취업 자격 미응답"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "접근 허용"
@@ -4012,7 +4040,6 @@ msgstr "수상 내역"
 msgid "Azerbaijani"
 msgstr "아제르바이잔어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "학사, 커뮤니케이션 디자인"
@@ -5723,6 +5750,10 @@ msgstr "계속"
 msgid "Continue as guest"
 msgstr "게스트로 계속하기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "서류와 지원 내역을 만들고 변경하며(변경하는 각 항�
 msgid "Create and open"
 msgstr "생성 및 열기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "키 생성"
@@ -7512,7 +7547,6 @@ msgstr "디자인을 기본값으로 재설정"
 msgid "Design system trade-offs"
 msgstr "디자인 시스템의 트레이드오프"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "디자인 시스템"
@@ -7633,6 +7667,7 @@ msgstr "“{name}” 연결을 해제했습니다."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName} 계정 연결을 해제하는 중…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "각 작업은 데이터를 공유하기 전에 묻습니다."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "이전 탐색 결과 · 마지막 확인 {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "다시 보내면 이 대화의 이전 메시지와 첨부 파일이 이 대상으로 전송됩니다."
@@ -8390,7 +8421,6 @@ msgstr "엔지니어링"
 msgid "English"
 msgstr "영어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "영어(원어민)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · 원격, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML 및 CSS"
@@ -9799,6 +9828,7 @@ msgstr "답장을 들었다"
 msgid "Hebrew"
 msgstr "헤브루어"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "헬프데스크 전문가"
 msgid "Help Desk, first level"
 msgstr "헬프데스크, 1차"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "나는 이 역할에 얼마나 잘 맞는가?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "인사"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "인도네시아어"
 msgid "Inferred"
 msgstr "추론됨"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "1998년부터 IT 업계"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT 서비스"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "링크가 즉시 열리지 않게 됩니다. 이미 남겨진 댓글은 유지됩니다. 언제든지 새 링크를 만들 수 있습니다."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT 지원"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "이 지원서에서 삭제됩니다. 그다음 취소 파일을 다운�
 msgid "Italian"
 msgstr "이탈리아어"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "이탈리아어 (모국어)"
@@ -11695,6 +11730,7 @@ msgstr "이미 공유한 링크는 30일 동안 작동한 후 중단됩니다. �
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux 및 Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "저장된 버전 불러오는 중…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "스타일시트 편집기를 불러오는 중…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "아니요"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "강조 없음"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "보낸 버전 열기"
 msgid "Open Share"
 msgstr "공유 열기"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "전체 계획 열기"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "보낸 레터 버전 열기"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "세로"
 msgid "Portuguese (Brazil)"
 msgstr "포르투갈어(브라질)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "포르투갈어(원어민)"
@@ -15636,7 +15684,6 @@ msgstr "초안을 제안합니다. 수락하기 전까지 내 텍스트는 그�
 msgid "Protect your resume with a password"
 msgstr "비밀번호로 이력서 보호하기"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "프로토타이핑"
@@ -16120,6 +16167,10 @@ msgstr "이유"
 msgid "Recalled"
 msgstr "기억한 질문"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "최근"
@@ -16302,6 +16353,7 @@ msgstr "답변 하나를 소리 내어 리허설"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "엔지니어링 팀과 의견이 달랐던 사례 하나와 그 결말을 리허설하세요."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "버그 신고하기"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "희망 금액"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "출처"
 msgid "Spanish"
 msgstr "스페인어"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "스페인어(B2)"
@@ -20775,7 +20830,6 @@ msgstr "Word 문서의 텍스트."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "테마"
@@ -20863,6 +20917,14 @@ msgstr "생각…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "이 계정은 하나의 압축 파일로 내보내기에는 너무 큽니다. 개별 내보내기에는 다른 계정 기록이 포함되지 않습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "이후에 실행 취소할 수 있습니다."
 msgid "Undo resume change"
 msgstr "이력서 변경 취소"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "{connectedProvider}이(가) 페이지를 읽지 못할 때 사용 · 계
 msgid "User assistance"
 msgstr "사용자 지원"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "사용자 리서치"
@@ -23266,6 +23326,7 @@ msgstr "근무지 이전 가능"
 msgid "Willing to relocate: not answered"
 msgstr "이주 의사: 미응답"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "AI나 새 리서치 없이 작동"
 msgid "Works without your password, if you added one"
 msgstr "비밀번호를 추가했더라도 비밀번호 없이 작동합니다"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

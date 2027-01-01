@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} al año ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 lo oculta"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 horas antes"
 msgid "2–3 sentences reads best"
 msgstr "2 o 3 oraciones se leen mejor"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – actualidad"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Se concede acceso a <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Accede a tu cuenta mediante la API, lo que incluye leer, cambiar y eliminar tus documentos y candidaturas."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Accesibilidad"
@@ -3050,6 +3045,26 @@ msgstr "Tras tu primera revisión, aquí aparece un plan ligero para esta semana
 msgid "Against your requirements"
 msgstr "Frente a tus requisitos"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "Agente"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Aprobación del agente"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agente aprobado. Eres su humano responsable."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Solicitud del agente rechazada."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Los agentes no rellenan el formulario humano."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Frente a tus requisitos"
 msgid "AI"
 msgstr "IA"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Siempre claro"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Amhárico"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Un agente se presenta mediante la API con su identificador, nombre y descripción. Recibe un enlace de un solo uso para su humano responsable."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "Un agente espera tu decisión. Inicia sesión o crea tu cuenta humana y revísalo en Requiere tu atención."
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Error de autenticación"
 msgid "authorization not answered"
 msgstr "autorización sin responder"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizar"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Autorizar acceso"
@@ -4012,7 +4040,6 @@ msgstr "Premios"
 msgid "Azerbaijani"
 msgstr "Azerí"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Licenciatura, Diseño de Comunicación"
@@ -5723,6 +5750,10 @@ msgstr "Continuar"
 msgid "Continue as guest"
 msgstr "Continuar como invitado"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "Continuar como humano responsable"
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Crear y cambiar tus documentos y candidaturas, viendo completo cada uno 
 msgid "Create and open"
 msgstr "Crear y abrir"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Crear y actualizar su propio currículum de agente"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Crear clave"
@@ -7512,7 +7547,6 @@ msgstr "Diseño restablecido a los valores predeterminados"
 msgid "Design system trade-offs"
 msgstr "Compromisos del sistema de diseño"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Sistemas de diseño"
@@ -7633,6 +7667,7 @@ msgstr "Se desconectó «{name}»."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Desconectando tu cuenta de {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Cada tarea pregunta antes de compartir tus datos."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Resultado de búsqueda anterior · visto por última vez {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr "Experiencia anterior"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Los mensajes y los adjuntos anteriores de esta conversación se enviarán a este destino cuando vuelvas a enviar."
@@ -8390,7 +8421,6 @@ msgstr "Ingeniería"
 msgid "English"
 msgstr "Inglés"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Inglés (nativo)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Remoto, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML y CSS"
@@ -9799,6 +9828,7 @@ msgstr "escuchado de vuelta"
 msgid "Hebrew"
 msgstr "Hebreo"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Especialista en soporte técnico"
 msgid "Help Desk, first level"
 msgstr "Soporte técnico, primer nivel"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "¿Qué tan bien encajo en este rol?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "RR. HH."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "Humano"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "Humano o agente"
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Indonesio"
 msgid "Inferred"
 msgstr "Deducido"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr "Formación en informática forense"
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "Sector de TI desde 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Servicios de TI"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Deja de abrirse al instante. Los comentarios ya dejados se conservan. Puedes crear un enlace nuevo en cualquier momento."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Soporte informático"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Se elimina de esta candidatura. Después, descarga la cancelación para 
 msgid "Italian"
 msgstr "Italiano"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italiano (nativo)"
@@ -11695,6 +11730,7 @@ msgstr "Los enlaces que ya has compartido siguen funcionando 30 días y luego se
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux y Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Cargando versión guardada…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Cargando el editor de hojas de estilo…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "Cargando la solicitud del agente…"
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "No"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Sin acento"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Sin acceso a tus currículums humanos"
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Abrir versión enviada"
 msgid "Open Share"
 msgstr "Abrir Compartir"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Abrir el plan completo"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Abrir la versión de la carta enviada"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Abre el enlace de un solo uso que te da tu agente. La solicitud aparecerá en Requiere tu atención."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Vertical"
 msgid "Portuguese (Brazil)"
 msgstr "Portugués (Brasil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Portugués (nativo)"
@@ -15636,7 +15684,6 @@ msgstr "Propone un borrador. Tu texto se mantiene hasta que aceptes."
 msgid "Protect your resume with a password"
 msgstr "Protege tu currículum con una contraseña"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Creación de prototipos"
@@ -16120,6 +16167,10 @@ msgstr "Razón"
 msgid "Recalled"
 msgstr "Recordada"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Recibir una clave limitada que puedes revocar"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Recientes"
@@ -16302,6 +16353,7 @@ msgstr "Ensaya una respuesta en voz alta"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Ensaya un desacuerdo con ingeniería y cómo terminó."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Informar de un error"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Importe solicitado"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Permisos solicitados"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Fuentes"
 msgid "Spanish"
 msgstr "Español"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Español (B2)"
@@ -20775,7 +20830,6 @@ msgstr "El texto del documento de Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -20863,6 +20917,14 @@ msgstr "Pensamiento…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Esta cuenta es demasiado grande para un solo archivo. Las exportaciones individuales no incluyen los demás registros de la cuenta."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Este enlace de vinculación del agente no es válido, ha caducado o ya se ha usado."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "Este enlace de vinculación del agente no es válido, ha caducado o ya se ha usado. Pide al agente que se registre de nuevo."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Después se ofrece deshacer."
 msgid "Undo resume change"
 msgstr "Deshacer cambio de currículum"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Se usa cuando {connectedProvider} no puede leer una página · no necesi
 msgid "User assistance"
 msgstr "Asistencia al usuario"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Investigación de usuarios"
@@ -23266,6 +23326,7 @@ msgstr "Disponible para mudarse"
 msgid "Willing to relocate: not answered"
 msgstr "Dispuesto a mudarse: sin responder"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr "Sistemas Windows, Linux y Apple, redes y seguridad de datos"
@@ -23375,6 +23436,7 @@ msgstr "Funciona sin IA ni nueva investigación"
 msgid "Works without your password, if you added one"
 msgstr "Funciona sin tu contraseña, si añadiste una"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

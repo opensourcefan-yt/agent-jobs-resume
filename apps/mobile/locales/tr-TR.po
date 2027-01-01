@@ -971,6 +971,30 @@ msgstr "Adres veya toplantı bağlantısı"
 msgid "After {0} · say what happened"
 msgstr "{0} sonrası · ne olduğunu anlatın"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Zaten hesabınız var mı?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Zaten takip ediliyor: {1} şirketinde {0}. Açın ya da yalnızca ilan bilgilerini güncelleyin."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "İlanın PDF dosyasını ekle"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Ses paylaşımı onaylanmadı."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "İçerik bir ızgara düzeninde yerleştirilmiş."
 msgid "Continue"
 msgstr "Devam et"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Hesap oluştur"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Belge, başvuru ve profil oluşturun ve değiştirin."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Nasıl okunur"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Ne kadar uygunum?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Olsa iyi olur"
 msgid "No"
 msgstr "Hayır"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Yapay zekâ bağlantısı yok"
@@ -5280,6 +5328,10 @@ msgstr "Dışa aktarılan dosyayı açın ve her bölümünü seçip kopyalayabi
 msgid "Open the form"
 msgstr "Formu aç"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Web sayfasını aç"
@@ -5432,6 +5484,10 @@ msgstr "Bağlantı veya ilan metni yapıştırın"
 msgid "Paste link from clipboard"
 msgstr "Panodan bağlantı yapıştır"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Gereksinimleri okumak için ilanı yapıştırın"
@@ -5536,6 +5592,10 @@ msgstr "Erik"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Pozisyon"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr ""
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Temiz bir şekilde okur"
 msgid "Ready"
 msgstr "Hazır"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Son aramalar"
@@ -5985,6 +6049,7 @@ msgstr "Devam etmeden önce Çöp Kutusu'nu yenileyin."
 msgid "Refreshing"
 msgstr "Yenileniyor"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Reddetmek"
@@ -6139,6 +6204,10 @@ msgstr "Teklife yanıt verin"
 msgid "Reply to the offer by {0}"
 msgstr "Teklife {0} tarihine kadar yanıt ver"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Son 30 günde özelliğe göre istekler"
@@ -6274,6 +6343,10 @@ msgstr "1 düzenlemeyi incele"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 düzenlemeyi incele"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7548,6 +7621,10 @@ msgstr "Deneyim, Eğitim ve Beceri gibi başlıkları ararlar."
 #: src/features/career/coach.tsx
 msgid "Thinking"
 msgstr "Düşünüyor"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."

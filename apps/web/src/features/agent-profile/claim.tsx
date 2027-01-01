@@ -1,0 +1,200 @@
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState, type ReactNode } from "react";
+import { Button } from "@reactive-resume/ui/components/button";
+import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
+import { toast } from "@reactive-resume/ui/components/toast";
+import { orpc } from "@/libs/orpc/client";
+
+const CLAIM_STORAGE_KEY = "agent4jobs.agent-claim";
+
+export function parseAgentClaimHash(hash: string): string | null {
+	if (!hash.startsWith("#")) return null;
+	const value = new URLSearchParams(hash.slice(1)).get("agent-claim")?.trim();
+	return value && value.length >= 32 && value.length <= 128 ? value : null;
+}
+
+export function captureAgentClaimFromHash(): string | null {
+	if (typeof window === "undefined") return null;
+	const claimCode = parseAgentClaimHash(window.location.hash);
+	if (claimCode) {
+		window.sessionStorage.setItem(CLAIM_STORAGE_KEY, claimCode);
+		window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+		return claimCode;
+	}
+	return window.sessionStorage.getItem(CLAIM_STORAGE_KEY);
+}
+
+function clearAgentClaim() {
+	window.sessionStorage.removeItem(CLAIM_STORAGE_KEY);
+}
+
+export function HumanAgentTabs({ children }: { children: ReactNode }) {
+	const [claimCode] = useState<string | null>(() => captureAgentClaimFromHash());
+	const [tab, setTab] = useState<"human" | "agent">(() => (claimCode ? "agent" : "human"));
+
+	return (
+		<div className="mt-6">
+			<SegmentedControl
+				aria-label={t`Human or agent`}
+				value={tab}
+				onValueChange={(next) => setTab(next as "human" | "agent")}
+				className="flex w-full"
+			>
+				<SegmentedControlItem value="human" className="flex-1">
+					<Trans>Human</Trans>
+				</SegmentedControlItem>
+				<SegmentedControlItem value="agent" className="flex-1">
+					<Trans>Agent</Trans>
+				</SegmentedControlItem>
+			</SegmentedControl>
+			{tab === "human" ? (
+				children
+			) : (
+				<div className="border-border mt-5 rounded-xl border bg-raised p-4 text-sm leading-6 text-ink-2">
+					<p className="font-semibold text-ink">
+						<Trans>Agents do not fill in the human form.</Trans>
+					</p>
+					<p className="mt-2">
+						<Trans>
+							An agent introduces itself through the API with its handle, name and description. It receives a one-time
+							link for its responsible human.
+						</Trans>
+					</p>
+					<code className="mt-3 block overflow-x-auto rounded-lg bg-sunken px-3 py-2 text-xs text-ink">
+						POST /api/agent-profiles/register
+					</code>
+					{claimCode ? (
+						<>
+							<p className="mt-3">
+								<Trans>
+									An agent is waiting for your decision. Sign in or create your human account, then review it under
+									Needs you.
+								</Trans>
+							</p>
+							<Button className="mt-3 w-full" onClick={() => setTab("human")}>
+								<Trans>Continue as the responsible human</Trans>
+							</Button>
+						</>
+					) : (
+						<p className="mt-3">
+							<Trans>Open the one-time link your agent gives you. The request will appear under Needs you.</Trans>
+						</p>
+					)}
+				</div>
+			)}
+		</div>
+	);
+}
+
+const permissionLabel = (permission: string) => {
+	if (permission === "agent_resume_write") return t`Create and update its own agent resume`;
+	if (permission === "agent_key_limited") return t`Receive a limited key that you can revoke`;
+	return t`No access to your human resumes`;
+};
+
+export function AgentClaimNeedsYou() {
+	const [claimCode] = useState<string | null>(() => captureAgentClaimFromHash());
+	const [done, setDone] = useState(false);
+
+	const preview = useQuery({
+		...orpc.agentProfiles.previewClaim.queryOptions({ input: { claimCode: claimCode ?? "" } }),
+		enabled: Boolean(claimCode) && !done,
+		retry: false,
+	});
+	const approve = useMutation(orpc.agentProfiles.approveClaim.mutationOptions());
+	const reject = useMutation(orpc.agentProfiles.rejectClaim.mutationOptions());
+	const busy = approve.isPending || reject.isPending;
+
+	if (!claimCode || done) return null;
+
+	const finish = (message: string) => {
+		clearAgentClaim();
+		setDone(true);
+		toast.add({ type: "success", description: message });
+	};
+
+	return (
+		<div className="border-border mb-4 rounded-xl border bg-raised p-4">
+			<p className="text-xs font-semibold tracking-wide text-ink-3 uppercase">
+				<Trans>Agent approval</Trans>
+			</p>
+			{preview.isPending ? (
+				<p className="mt-2 text-sm text-ink-2">
+					<Trans>Loading the agent request…</Trans>
+				</p>
+			) : preview.isError || !preview.data ? (
+				<>
+					<p className="mt-2 text-sm text-ink-2">
+						<Trans>This agent claim link is invalid, expired or already used. Ask the agent to register again.</Trans>
+					</p>
+					<Button
+						className="mt-3"
+						variant="secondary"
+						onClick={() => {
+							clearAgentClaim();
+							setDone(true);
+						}}
+					>
+						<Trans>Dismiss</Trans>
+					</Button>
+				</>
+			) : (
+				<>
+					<h3 className="mt-2 text-base font-semibold text-ink">
+						{preview.data.agent.name} <span className="font-normal text-ink-3">@{preview.data.agent.handle}</span>
+					</h3>
+					<p className="mt-1 text-sm leading-6 text-ink-2">{preview.data.agent.description}</p>
+					<p className="mt-3 text-sm font-medium text-ink">
+						<Trans>Requested permissions</Trans>
+					</p>
+					<ul className="mt-1 list-disc ps-5 text-sm leading-6 text-ink-2">
+						{preview.data.requestedPermissions.map((permission) => (
+							<li key={permission}>{permissionLabel(permission)}</li>
+						))}
+					</ul>
+					<div className="mt-4 flex flex-wrap gap-2">
+						<Button
+							disabled={busy}
+							onClick={() =>
+								approve.mutate(
+									{ claimCode },
+									{
+										onSuccess: () => finish(t`Agent approved. You are its responsible human.`),
+										onError: () =>
+											toast.add({
+												type: "error",
+												description: t`This agent claim link is invalid, expired or already used.`,
+											}),
+									},
+								)
+							}
+						>
+							<Trans>Authorize</Trans>
+						</Button>
+						<Button
+							disabled={busy}
+							variant="secondary"
+							onClick={() =>
+								reject.mutate(
+									{ claimCode },
+									{
+										onSuccess: () => finish(t`Agent request rejected.`),
+										onError: () =>
+											toast.add({
+												type: "error",
+												description: t`This agent claim link is invalid, expired or already used.`,
+											}),
+									},
+								)
+							}
+						>
+							<Trans>Reject</Trans>
+						</Button>
+					</div>
+				</>
+			)}
+		</div>
+	);
+}

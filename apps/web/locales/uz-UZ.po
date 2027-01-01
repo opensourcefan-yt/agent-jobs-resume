@@ -2024,7 +2024,6 @@ msgstr "≈ yiliga {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 uni yashiradi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 soat oldin"
 msgid "2–3 sentences reads best"
 msgstr "2-3 jumla eng yaxshi o'qiladi"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – hozirgacha"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Kirish huquqi berilgan <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API orqali hisobingizga kirish, jumladan hujjat va arizalaringizni o'qish, o'zgartirish va o'chirish."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Mavjudlik"
@@ -3050,6 +3045,26 @@ msgstr "Birinchi tahlildan so'ng bu yerda ushbu hafta uchun yengil reja paydo bo
 msgid "Against your requirements"
 msgstr "Talablaringizga nisbatan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Talablaringizga nisbatan"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Doim yorug'"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Amxar tili"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Autentifikatsiya xatosi"
 msgid "authorization not answered"
 msgstr "ishlash ruxsati ko'rsatilmagan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Kirishga ruxsat berish"
@@ -4012,7 +4040,6 @@ msgstr "Mukofotlar"
 msgid "Azerbaijani"
 msgstr "Ozarbayjon tili"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, aloqa dizayni"
@@ -5723,6 +5750,10 @@ msgstr "Davom etish"
 msgid "Continue as guest"
 msgstr "Mehmon sifatida davom etish"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Hujjat va arizalaringizni yaratish va o'zgartirish (har bir o'zgartirilg
 msgid "Create and open"
 msgstr "Yarating va oching"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Kalit yaratish"
@@ -7512,7 +7547,6 @@ msgstr "Dizaynni asl holatiga qaytarish"
 msgid "Design system trade-offs"
 msgstr "Dizayn tizimidagi murosalar"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizayn tizimlari"
@@ -7633,6 +7667,7 @@ msgstr "“{name}” uzildi."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName} hisobingiz uzilmoqda…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Har bir vazifa ma'lumotlaringizni ulashishdan oldin so'raydi."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Oldingi qidiruv natijasi · oxirgi marta ko'rilgan: {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Bu suhbatdagi oldingi xabarlar va ilovalar yana yuborganingizda shu manzilga yuboriladi."
@@ -8390,7 +8421,6 @@ msgstr "Muhandislik"
 msgid "English"
 msgstr "Inglizcha"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Ingliz (mahalliy)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Masofadan, YI"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML va CSS"
@@ -9799,6 +9828,7 @@ msgstr "qaytib eshitildi"
 msgid "Hebrew"
 msgstr "Ibroniy tili"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Yordam xizmati mutaxassisi"
 msgid "Help Desk, first level"
 msgstr "Yordam xizmati, birinchi daraja"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Men bu rolga qanchalik mos kelyapman?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Indonez tili"
 msgid "Inferred"
 msgstr "Taxminiy"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "1998-yildan beri IT sohasi"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT xizmatlari"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "U birdan ochilishdan to'xtaydi. Qoldirilgan izohlar saqlanadi. Yangi havolani istalgan vaqt yaratishingiz mumkin."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT qo‘llab-quvvatlash"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Bu ish arizasidan olib tashlanadi. Keyin taqvimingizni yangilash uchun b
 msgid "Italian"
 msgstr "Italyan tili"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Italyan tili (ona tili)"
@@ -11695,6 +11730,7 @@ msgstr "Allaqachon ulashgan havolalaringiz 30 kun ishlaydi, so'ngra to'xtaydi. U
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux va Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Saqlangan versiya yuklanmoqda…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Uslublar jadvali muharriri yuklanmoqda…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Yo'q"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Urg'usiz"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Yuborilgan versiyani ochish"
 msgid "Open Share"
 msgstr "Ulashishni ochish"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "To'liq rejani ochish"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Yuborilgan xat versiyasini ochish"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Portret"
 msgid "Portuguese (Brazil)"
 msgstr "Portugalcha (Braziliya)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Portugal (mahalliy)"
@@ -15636,7 +15684,6 @@ msgstr "Qoralama taklif qiladi. Qabul qilmaguningizcha matningiz o'zgarmaydi."
 msgid "Protect your resume with a password"
 msgstr "Rezyumengizni parol bilan himoyalang"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototiplash"
@@ -16120,6 +16167,10 @@ msgstr "Sabab"
 msgid "Recalled"
 msgstr "Esga olingan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "So'nggi"
@@ -16302,6 +16353,7 @@ msgstr "Bitta javobni ovoz chiqarib takrorlang"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Muhandislar bilan bo'lgan bitta kelishmovchilikni va u qanday tugaganini ovoz chiqarib takrorlang."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Xato haqida xabar berish"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "So'ralgan summa"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Manbalar"
 msgid "Spanish"
 msgstr "Ispan tili"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Ispan (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Word hujjatining matni."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Mavzu"
@@ -20863,6 +20917,14 @@ msgstr "O‘ylash…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Bu hisob bitta arxiv uchun juda katta. Alohida eksportlar hisobning boshqa yozuvlarini o‘z ichiga olmaydi."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Keyin bekor qilish imkoni beriladi."
 msgid "Undo resume change"
 msgstr "Rezyume o'zgarishini bekor qilish"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "{connectedProvider} sahifani o'qiy olmaganda ishlatiladi · hisob kerak 
 msgid "User assistance"
 msgstr "Foydalanuvchilarga yordam"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Foydalanuvchi tadqiqoti"
@@ -23266,6 +23326,7 @@ msgstr "Ko'chishga tayyorman"
 msgid "Willing to relocate: not answered"
 msgstr "Ko'chishga tayyorlik: ko'rsatilmagan"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "AI yoki yangi tadqiqotsiz ishlaydi"
 msgid "Works without your password, if you added one"
 msgstr "Agar parol qo'shgan bo'lsangiz, parolsiz ishlaydi"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

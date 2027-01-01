@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} በዓመት ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 ይደብቀዋል"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "ከ2 ሰዓት በፊት"
 msgid "2–3 sentences reads best"
 msgstr "2-3 አረፍተ ነገሮች በተሻለ ሁኔታ ይነበባሉ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – እስካሁን"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "መዳረሻ ተሰጥቷል። <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "በAPI በኩል መለያዎን ማግኘት፣ ሰነዶችዎን እና ማመልከቻዎችዎን ማንበብ፣ መቀየር እና መሰረዝን ጨምሮ።"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "ተደራሽነት"
@@ -3050,6 +3045,26 @@ msgstr "ከመጀመሪያው ግምገማዎ በኋላ፣ ለዚህ ሳምን�
 msgid "Against your requirements"
 msgstr "ከመስፈርቶችዎ አንጻር"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "ከመስፈርቶችዎ አንጻር"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "ሁልጊዜ ብሩህ"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "አማርኛ"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "የማረጋገጫ ስህተት"
 msgid "authorization not answered"
 msgstr "ፈቃድ አልተመለሰም"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "መዳረሻ ፍቀድ"
@@ -4012,7 +4040,6 @@ msgstr "ሽልማቶች"
 msgid "Azerbaijani"
 msgstr "አዘርባይጃንኛ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "ቢኤ, የግንኙነት ንድፍ"
@@ -5723,6 +5750,10 @@ msgstr "ቀጥል"
 msgid "Continue as guest"
 msgstr "እንደ እንግዳ ይቀጥሉ"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "ሰነዶችዎን እና ማመልከቻዎችዎን መፍጠር እ�
 msgid "Create and open"
 msgstr "ይፍጠሩ እና ይክፈቱ"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "ቁልፍ ፍጠር"
@@ -7512,7 +7547,6 @@ msgstr "የንድፍ ዳግም ማስጀመር ወደ ነባሪዎች"
 msgid "Design system trade-offs"
 msgstr "የዲዛይን ሥርዓት ሚዛናዊ ውሳኔዎች"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "የንድፍ ሥርዓቶች"
@@ -7633,6 +7667,7 @@ msgstr "“{name}” ተቋርጧል።"
 msgid "Disconnecting your {providerName} account…"
 msgstr "የ{providerName} መለያዎን በማቋረጥ ላይ…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "እያንዳንዱ ተግባር ውሂብዎን ከማጋራቱ በፊ�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "የቀድሞ የፍለጋ ውጤት · ለመጨረሻ ጊዜ {0} የታየ"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "እንደገና ሲልኩ በዚህ ውይይት ውስጥ ያሉ ቀደም ያሉ መልዕክቶች እና አባሪዎች ወደዚህ መድረሻ ይላካሉ።"
@@ -8390,7 +8421,6 @@ msgstr "ምህንድስና"
 msgid "English"
 msgstr "እንግሊዝኛ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "እንግሊዝኛ (ቤተኛ)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · የርቀት ሥራ፣ EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma፣ HTML እና CSS"
@@ -9799,6 +9828,7 @@ msgstr "ተመልሶ ሰምቷል"
 msgid "Hebrew"
 msgstr "ዕብራስጥ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "የሄልፕ ዴስክ ስፔሻሊስት"
 msgid "Help Desk, first level"
 msgstr "ሄልፕ ዴስክ፣ መጀመሪያ ደረጃ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "ለዚህ ሚና ምን ያህል እስማማለሁ?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "የሰው ኃይል"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "ኢንዶኔዥኛ"
 msgid "Inferred"
 msgstr "የተገመተ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "የIT ዘርፍ ከ1998 ጀምሮ"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "የIT አገልግሎቶች"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "ወዲያውኑ መከፈት ያቆማል። አስቀድመው የተተዉ አስተያየቶች ይቆያሉ። በማንኛውም ጊዜ አዲስ አገናኝ መፍጠር ይችላሉ።"
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "የIT ድጋፍ"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "ከዚህ የሥራ ማመልከቻ ይወገዳል። ከዚያ የቀ�
 msgid "Italian"
 msgstr "ጣሊያንኛ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "ጣሊያንኛ (የአፍ መፍቻ)"
@@ -11695,6 +11730,7 @@ msgstr "አስቀድመው ያጋሯቸው አገናኞች ለ30 ቀናት መ�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux እና Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "የተቀመጠውን ስሪት በመጫን ላይ…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "የቅጥ ሉህ አርታዒ በመጫን ላይ…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "አይ"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "ማድመቂያ የለም"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "የተላከውን ስሪት ክፈት"
 msgid "Open Share"
 msgstr "ማጋራትን ክፈት"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "ሙሉውን እቅድ ክፈት"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "የተላከውን የደብዳቤ ስሪት ክፈት"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "ቀለም ፎቶ"
 msgid "Portuguese (Brazil)"
 msgstr "ፖርቹጋልኛ (ብራዚል)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "ፖርቱጋልኛ (ቤተኛ)"
@@ -15636,7 +15684,6 @@ msgstr "ረቂቅ ያቀርባል። እስኪቀበሉ ድረስ ጽሑፍዎ �
 msgid "Protect your resume with a password"
 msgstr "የስራ ልምድ ማስረጃዎን በይለፍ ቃል ይጠብቁ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "ምሳሌ ሞዴል መሥራት"
@@ -16120,6 +16167,10 @@ msgstr "ምክንያት"
 msgid "Recalled"
 msgstr "ከትውስታ"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "የቅርብ ጊዜ"
@@ -16302,6 +16353,7 @@ msgstr "አንድ መልስ ጮክ ብለው ይለማመዱ"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "ከኢንጂነሪንግ ጋር የነበረን አንድ አለመግባባት እና እንዴት እንዳበቃ ጮክ ብለው ይለማመዱ።"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "ስህተት ያሳውቁ"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "የተጠየቀው መጠን"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "ምንጮች"
 msgid "Spanish"
 msgstr "ስፓኒሽ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "ስፓኒሽ (ቢ2)"
@@ -20775,7 +20830,6 @@ msgstr "የWord ሰነዱ ጽሑፍ።"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "ገጽታ"
@@ -20863,6 +20917,14 @@ msgstr "በማሰብ…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "ይህ መለያ ለአንድ ማህደር በጣም ትልቅ ነው። የተናጠል ወደ ውጭ መላኮች ሌሎች የመለያ መዝገቦችን አያካትቱም።"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "ቀልብስ ከዚያ በኋላ ይቀርባል።"
 msgid "Undo resume change"
 msgstr "የሥራ ልምድ ለውጥ ቀልብስ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "{connectedProvider} ገጽን ማንበብ ሲያቅተው ጥቅም ላ
 msgid "User assistance"
 msgstr "የተጠቃሚ እርዳታ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "የተጠቃሚ ምርምር"
@@ -23266,6 +23326,7 @@ msgstr "ለመዛወር ፈቃደኛ"
 msgid "Willing to relocate: not answered"
 msgstr "ለመዛወር ፈቃደኛነት፦ አልተመለሰም"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "ያለ AI ወይም አዲስ ምርምር ይሠራል"
 msgid "Works without your password, if you added one"
 msgstr "የይለፍ ቃል ካከሉ፣ ያለ እሱ ይሠራል"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

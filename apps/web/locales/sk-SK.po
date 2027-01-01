@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} ročne ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 ho skryje"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 hodiny vopred"
 msgid "2–3 sentences reads best"
 msgstr "Najlepšie sa čítajú 2–3 vety"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – súčasnosť"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Prístup je udelený pre <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Prístup k vášmu účtu cez API vrátane čítania, zmeny a mazania vašich dokumentov a žiadostí."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Prístupnosť"
@@ -3050,6 +3045,26 @@ msgstr "Po prvom rozbore sa tu zobrazí ľahký plán na tento týždeň."
 msgid "Against your requirements"
 msgstr "V porovnaní s vašimi požiadavkami"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "V porovnaní s vašimi požiadavkami"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Vždy svetlý"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Amharčina"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Chyba overenia"
 msgid "authorization not answered"
 msgstr "oprávnenie neuvedené"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Povoliť prístup"
@@ -4012,7 +4040,6 @@ msgstr "Ocenenia"
 msgid "Azerbaijani"
 msgstr "Azerbajdžančina"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, komunikačný dizajn"
@@ -5723,6 +5750,10 @@ msgstr "Pokračovať"
 msgid "Continue as guest"
 msgstr "Pokračovať ako hosť"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Vytvárať a meniť vaše dokumenty a žiadosti, pričom vidí celý obs
 msgid "Create and open"
 msgstr "Vytvorte a otvorte"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Vytvoriť kľúč"
@@ -7512,7 +7547,6 @@ msgstr "Dizajn bol resetovaný na predvolené hodnoty"
 msgid "Design system trade-offs"
 msgstr "Kompromisy dizajnového systému"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Dizajnové systémy"
@@ -7633,6 +7667,7 @@ msgstr "„{name}“ bolo odpojené."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Odpája sa váš účet {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Každá úloha sa pred zdieľaním vašich údajov opýta."
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Skorší výsledok hľadania · naposledy videné {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Staršie správy a prílohy v tejto konverzácii sa pri ďalšom odoslaní pošlú do tohto cieľa."
@@ -8390,7 +8421,6 @@ msgstr "Inžinierstvo"
 msgid "English"
 msgstr "Angličtina"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "angličtina (rodná)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Na diaľku, EÚ"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML a CSS"
@@ -9799,6 +9828,7 @@ msgstr "počul späť"
 msgid "Hebrew"
 msgstr "Hebrejčina"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Špecialista help desku"
 msgid "Help Desk, first level"
 msgstr "Help desk, prvá úroveň"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Ako dobre sa hodím k tejto úlohe?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Indonézština"
 msgid "Inferred"
 msgstr "Odvodené"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "IT odbor od roku 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT služby"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Okamžite sa prestane otvárať. Už zanechané komentáre sa zachovajú. Nový odkaz môžete kedykoľvek vytvoriť."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT podpora"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Odstráni sa z tejto žiadosti o prácu. Potom stiahnite súbor so zruš
 msgid "Italian"
 msgstr "Taliančina"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Taliančina (rodný jazyk)"
@@ -11695,6 +11730,7 @@ msgstr "Odkazy, ktoré ste už zdieľali, budú fungovať ešte 30 dní a potom 
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux a Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Načítava sa uložená verzia…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Načítava sa editor štýlov…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Nie"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Bez akcentu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Otvoriť odoslanú verziu"
 msgid "Open Share"
 msgstr "Otvoriť Zdieľanie"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Otvoriť celý plán"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Otvoriť odoslanú verziu listu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Na výšku"
 msgid "Portuguese (Brazil)"
 msgstr "Portugalčina (Brazília)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "portugalčina (rodná)"
@@ -15636,7 +15684,6 @@ msgstr "Navrhne koncept. Váš text zostane, kým ho neprijmete."
 msgid "Protect your resume with a password"
 msgstr "Chráňte svoj životopis heslom"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Prototypovanie"
@@ -16120,6 +16167,10 @@ msgstr "Dôvod"
 msgid "Recalled"
 msgstr "Z pamäti"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Nedávne"
@@ -16302,6 +16353,7 @@ msgstr "Nacvičiť jednu odpoveď nahlas"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Nacvičte jeden nesúhlas s inžiniermi a ako sa skončil."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Nahlásiť chybu"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Požadovaná suma"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Zdroje"
 msgid "Spanish"
 msgstr "Španielčina"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "španielčina (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Text dokumentu Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Téma"
@@ -20863,6 +20917,14 @@ msgstr "Premýšľanie…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Tento účet je na jeden archív príliš veľký. Jednotlivé exporty nezahŕňajú ostatné záznamy účtu."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Potom bude možné akciu vrátiť."
 msgid "Undo resume change"
 msgstr "Vrátiť späť zmenu životopisu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Používa sa, keď {connectedProvider} nedokáže prečítať stránku �
 msgid "User assistance"
 msgstr "Pomoc používateľom"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Výskum používateľov"
@@ -23266,6 +23326,7 @@ msgstr "Ochota presťahovať sa"
 msgid "Willing to relocate: not answered"
 msgstr "Ochota presťahovať sa: nezodpovedané"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Funguje bez AI aj bez nového prieskumu"
 msgid "Works without your password, if you added one"
 msgstr "Funguje bez hesla, ak ste ho pridali"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

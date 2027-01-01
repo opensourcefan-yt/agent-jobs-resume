@@ -971,6 +971,30 @@ msgstr "주소 또는 회의 링크"
 msgid "After {0} · say what happened"
 msgstr "{0} 후 · 결과 기록"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "이미 계정이 있나요?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "이미 추적 중: {1}의 {0}. 열거나 채용 공고 세부 정보만 업데이트하세요."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "채용 공고 PDF 첨부"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "오디오 공유가 승인되지 않았습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "내용이 격자 형태로 배치되어 있습니다."
 msgid "Continue"
 msgstr "계속"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "계정 만들기"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "서류, 지원, 프로필을 만들고 변경합니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "읽는 방법"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "얼마나 적합할까요?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "우대 조건"
 msgid "No"
 msgstr "아니요"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI 연결 없음"
@@ -5280,6 +5328,10 @@ msgstr "내보낸 파일을 열어 모든 부분을 선택하고 복사할 수 �
 msgid "Open the form"
 msgstr "양식 열기"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "웹 페이지 열기"
@@ -5432,6 +5484,10 @@ msgstr "링크 또는 공고 붙여넣기"
 msgid "Paste link from clipboard"
 msgstr "클립보드에서 링크 붙여넣기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "공고를 붙여넣어 요구사항 읽기"
@@ -5536,6 +5592,10 @@ msgstr "자두색"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "직책"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr ""
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "깔끔하게 읽힌다"
 msgid "Ready"
 msgstr "준비가 된"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "최근 검색"
@@ -5985,6 +6049,7 @@ msgstr "계속하기 전에 휴지통을 새로고침하세요."
 msgid "Refreshing"
 msgstr "새로고침 중"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "거부하다"
@@ -6139,6 +6204,10 @@ msgstr "오퍼에 회신하기"
 msgid "Reply to the offer by {0}"
 msgstr "{0}까지 제안에 답변"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "기능별 요청, 최근 30일"
@@ -6274,6 +6343,10 @@ msgstr "수정 1개 검토"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "수정 3개 검토"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7548,6 +7621,10 @@ msgstr "그들은 경험, 교육, 기술과 같은 제목을 찾습니다."
 #: src/features/career/coach.tsx
 msgid "Thinking"
 msgstr "생각하는 중"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."

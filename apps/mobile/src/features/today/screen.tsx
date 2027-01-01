@@ -5,6 +5,7 @@ import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { pendingOpportunities } from "@reactive-resume/schema/career-schedule";
+import { AgentClaimNeedsYou } from "../agent-profile/claim";
 import { AccountAvatar, CollectionState, DocumentPlaceholders, useOpenDocument } from "../documents/shared";
 import { zoneCity } from "../settings/PreferencesScreen";
 import { chooseHero, todaySteps } from "./model";
@@ -374,6 +375,7 @@ export function TodayScreen() {
 								message={t`You're up to date. New roles, reminders and finished briefings appear here.`}
 							/>
 						)}
+						<AgentClaimNeedsYou />
 						{needs.length || notifications.length ? (
 							<>
 								<SectionHeading title={t`Needs you`} />

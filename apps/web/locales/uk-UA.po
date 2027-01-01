@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} на рік ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 приховує"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "За 2 години"
 msgid "2–3 sentences reads best"
 msgstr "2–3 речення читаються найкраще"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – дотепер"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Доступ надано <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Доступ до вашого облікового запису через API, зокрема читання, зміна та видалення ваших документів і заявок."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Доступність"
@@ -3050,6 +3045,26 @@ msgstr "Після першого розбору тут з’явиться ле
 msgid "Against your requirements"
 msgstr "Порівняно з вашими вимогами"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Порівняно з вашими вимогами"
 msgid "AI"
 msgstr "ШІ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Завжди світла"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Амхарська"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Помилка автентифікації"
 msgid "authorization not answered"
 msgstr "дозвіл на роботу не вказано"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Дозволити доступ"
@@ -4012,7 +4040,6 @@ msgstr "Нагороди"
 msgid "Azerbaijani"
 msgstr "Азербайджанська"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Бакалавр, комунікаційний дизайн"
@@ -5723,6 +5750,10 @@ msgstr "Продовжити"
 msgid "Continue as guest"
 msgstr "Продовжити як гість"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Створювати й змінювати ваші документи �
 msgid "Create and open"
 msgstr "Створіть і відкрийте"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Створити ключ"
@@ -7512,7 +7547,6 @@ msgstr "Скидання дизайну до значень за замовчу�
 msgid "Design system trade-offs"
 msgstr "Компроміси дизайн-системи"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Дизайн-системи"
@@ -7633,6 +7667,7 @@ msgstr "«{name}» від’єднано."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Від'єднання облікового запису {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Кожне завдання питає, перш ніж ділитися
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Попередній результат пошуку · востаннє бачили {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Попередні повідомлення та вкладення цієї розмови буде надіслано до цього призначення, коли ви надішлете знову."
@@ -8390,7 +8421,6 @@ msgstr "Інженерія"
 msgid "English"
 msgstr "Англійська"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "англійська (рідна)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Віддалено, ЄС"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML і CSS"
@@ -9799,6 +9828,7 @@ msgstr "почув у відповідь"
 msgid "Hebrew"
 msgstr "Іврит"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Фахівець служби підтримки"
 msgid "Help Desk, first level"
 msgstr "Служба підтримки, перший рівень"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Наскільки я відповідаю цій ролі?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Індонезійська"
 msgid "Inferred"
 msgstr "Виведено"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "IT-галузь з 1998 року"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "IT-послуги"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Воно одразу перестане відкриватися. Уже залишені коментарі збережуться. Нове посилання можна створити будь-коли."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "IT-підтримка"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Співбесіду буде видалено з цього відгу�
 msgid "Italian"
 msgstr "Італійська"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Італійська (рідна)"
@@ -11695,6 +11730,7 @@ msgstr "Посилання, якими ви вже поділилися, пра�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux і Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Завантаження збереженої версії…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Завантаження редактора стилів…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Ні"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Без акценту"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Відкрити надіслану версію"
 msgid "Open Share"
 msgstr "Відкрити «Поділитися»"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Відкрити повний план"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Відкрити надіслану версію листа"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Портрет"
 msgid "Portuguese (Brazil)"
 msgstr "Португальська (Бразилія)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "португальська (рідна)"
@@ -15636,7 +15684,6 @@ msgstr "Пропонує чернетку. Ваш текст лишається,
 msgid "Protect your resume with a password"
 msgstr "Захистіть резюме паролем"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Прототипування"
@@ -16120,6 +16167,10 @@ msgstr "Причина"
 msgid "Recalled"
 msgstr "Пригадане"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Нещодавні"
@@ -16302,6 +16353,7 @@ msgstr "Відрепетируйте одну відповідь уголос"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Відрепетируйте розповідь про одну розбіжність з інженерами й про те, чим вона закінчилася."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Повідомити про помилку"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Бажана сума"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Джерела"
 msgid "Spanish"
 msgstr "Іспанська"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Іспанська (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Текст документа Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Тема"
@@ -20863,6 +20917,14 @@ msgstr "Думаючи…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Цей обліковий запис завеликий для одного архіву. Окремі експорти не містять інших даних облікового запису."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Потім можна буде скасувати."
 msgid "Undo resume change"
 msgstr "Скасувати зміну резюме"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Використовується, коли {connectedProvider} не мо
 msgid "User assistance"
 msgstr "Допомога користувачам"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Дослідження користувачів"
@@ -23266,6 +23326,7 @@ msgstr "Готовий до переїзду"
 msgid "Willing to relocate: not answered"
 msgstr "Готовність до переїзду: немає відповіді"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Працює без AI та нових досліджень"
 msgid "Works without your password, if you added one"
 msgstr "Працює без пароля, якщо ви його додали"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

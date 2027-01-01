@@ -24,6 +24,7 @@ import {
 	InlineLink,
 	type IconName,
 	PushScreen,
+	Segmented,
 	Spinner,
 	Text,
 	TextField,
@@ -62,6 +63,7 @@ export function SignInScreen({ mode }: { mode: SignInMode }) {
 	const [error, setError] = useState<string | undefined>();
 	const [busy, setBusy] = useState(false);
 	const [sent, setSent] = useState(false);
+	const [actor, setActor] = useState<"human" | "agent">("human");
 	const x = useSharedValue(0);
 	const shaking = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
@@ -146,7 +148,31 @@ export function SignInScreen({ mode }: { mode: SignInMode }) {
 	return (
 		<PushScreen title={title} footer={footer}>
 			<Animated.View style={shaking}>
-				{emailAuth ? (
+				{mode !== "reset" ? (
+					<View style={{ paddingTop: 16, paddingHorizontal: 24 }}>
+						<Segmented
+							options={[
+								{ key: "human", label: t`Human` },
+								{ key: "agent", label: t`Agent` },
+							]}
+							value={actor}
+							onChange={setActor}
+						/>
+					</View>
+				) : null}
+				{actor === "agent" && mode !== "reset" ? (
+					<View style={{ paddingTop: 24, paddingHorizontal: 24, gap: 12 }}>
+						<Text variant="ui" weight={600}>{t`Agents do not fill in the human form.`}</Text>
+						<Text variant="ui" color="ink2">
+							{t`An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human.`}
+						</Text>
+						<Text variant="ui" color="ink2">{t`POST /api/agent-profiles/register`}</Text>
+						<Text variant="ui" color="ink2">
+							{t`Open the one-time link your agent gives you. The request will appear under Needs you.`}
+						</Text>
+						<Button label={t`Continue as the responsible human`} size="lg" block onPress={() => setActor("human")} />
+					</View>
+				) : emailAuth ? (
 					<Form>
 						{mode === "register" ? (
 							<>
@@ -233,7 +259,7 @@ export function SignInScreen({ mode }: { mode: SignInMode }) {
 						{error}
 					</Text>
 				) : null}
-				{mode === "sign-in" && emailAuth ? (
+				{actor === "human" && mode === "sign-in" && emailAuth ? (
 					<Touch
 						onPress={() => router.push("/forgot-password")}
 						accessibilityRole="link"
@@ -246,7 +272,7 @@ export function SignInScreen({ mode }: { mode: SignInMode }) {
 						</Text>
 					</Touch>
 				) : null}
-				{methods.length > 0 ? (
+				{actor === "human" && methods.length > 0 ? (
 					<View style={{ paddingTop: 12, paddingHorizontal: 24, gap: 12 }}>
 						{emailAuth ? (
 							<Text variant="ui" color="ink3" align="center">

@@ -971,6 +971,30 @@ msgstr "Indirizzo o link della riunione"
 msgid "After {0} · say what happened"
 msgstr "Dopo {0} · racconta cosa è successo"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agente"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Approvazione agente"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agente approvato. Sei il suo umano responsabile."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Link di collegamento agente"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Richiesta agente rifiutata."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Gli agenti non compilano il modulo umano."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Hai già un account?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Già seguita: {0} presso {1}. Aprila o aggiorna solo i dettagli del suo annuncio."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Un agente si presenta tramite API con handle, nome e descrizione. Riceve un link monouso per il suo umano responsabile."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Allega il PDF dell’annuncio"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "La condivisione dell’audio non è stata approvata."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizza"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Il contenuto è impaginato in una griglia."
 msgid "Continue"
 msgstr "Continua"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Continua come umano responsabile"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Crea un account"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Crea e modifica documenti, candidature e il tuo profilo."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Creare e aggiornare il proprio curriculum agente"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Come leggerlo"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Quanto sono adatto alla posizione?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Umano"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Preferibile"
 msgid "No"
 msgstr "No"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Nessun accesso ai tuoi curriculum umani"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Nessuna connessione IA"
@@ -5280,6 +5328,10 @@ msgstr "Apri il file esportato e verifica di poter selezionare e copiare ogni su
 msgid "Open the form"
 msgstr "Apri il modulo"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Apri il link monouso che ti dà il tuo agente. La richiesta apparirà in Richiede la tua attenzione."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Apri la pagina web"
@@ -5432,6 +5484,10 @@ msgstr "Incolla un link o il testo dell’annuncio"
 msgid "Paste link from clipboard"
 msgstr "Incolla il link dagli appunti"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Incolla il link monouso che ti dà il tuo agente per controllare qui la sua richiesta."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Incolla l’annuncio per leggerne i requisiti"
@@ -5536,6 +5592,10 @@ msgstr "Prugna"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Posizione"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr ""
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Legge in modo pulito"
 msgid "Ready"
 msgstr "Pronto"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Ricevere una chiave limitata che puoi revocare"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Ricerche recenti"
@@ -5985,6 +6049,7 @@ msgstr "Aggiornare il cestino prima di continuare."
 msgid "Refreshing"
 msgstr "Aggiornamento"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Rifiutare"
@@ -6139,6 +6204,10 @@ msgstr "Rispondi all'offerta"
 msgid "Reply to the offer by {0}"
 msgstr "Rispondi all’offerta entro {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Permessi richiesti"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Richieste per funzionalità, ultimi 30 giorni"
@@ -6274,6 +6343,10 @@ msgstr "Esamina 1 modifica"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Verifica 3 modifiche"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Controlla richiesta agente"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7548,6 +7621,10 @@ msgstr "Cercano voci come Esperienza, Istruzione e Competenze."
 #: src/features/career/coach.tsx
 msgid "Thinking"
 msgstr "Rifletto"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Questo link di collegamento agente non è valido, è scaduto o è già stato usato."
 
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."

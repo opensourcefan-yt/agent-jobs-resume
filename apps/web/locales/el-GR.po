@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} τον χρόνο ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "Το 0 το αποκρύπτει"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "2 ώρες πριν"
 msgid "2–3 sentences reads best"
 msgstr "2-3 προτάσεις διαβάζονται καλύτερα"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – σήμερα"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Η πρόσβαση παρέχεται σε <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Πρόσβαση στον λογαριασμό σας μέσω του API, όπως ανάγνωση, αλλαγή και διαγραφή των εγγράφων και των αιτήσεών σας."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Προσβασιμότητα"
@@ -3050,6 +3045,26 @@ msgstr "Μετά τον πρώτο σας έλεγχο, εδώ εμφανίζε�
 msgid "Against your requirements"
 msgstr "Σε σχέση με τις απαιτήσεις σας"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "Σε σχέση με τις απαιτήσεις σας"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Πάντα φωτεινό"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Αμχαρικά"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Σφάλμα ελέγχου ταυτότητας"
 msgid "authorization not answered"
 msgstr "δεν απαντήθηκε η άδεια εργασίας"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Εξουσιοδότηση πρόσβασης"
@@ -4012,7 +4040,6 @@ msgstr "Βραβεία"
 msgid "Azerbaijani"
 msgstr "Αζερικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "BA, Σχεδιασμός Επικοινωνίας"
@@ -5723,6 +5750,10 @@ msgstr "Συνέχεια"
 msgid "Continue as guest"
 msgstr "Συνέχεια ως επισκέπτης"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Δημιουργία και αλλαγή των εγγράφων και 
 msgid "Create and open"
 msgstr "Δημιουργία και άνοιγμα"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Δημιουργία κλειδιού"
@@ -7512,7 +7547,6 @@ msgstr "Επαναφορά σχεδίασης στις προεπιλογές"
 msgid "Design system trade-offs"
 msgstr "Συμβιβασμοί στα συστήματα σχεδίασης"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Συστήματα σχεδιασμού"
@@ -7633,6 +7667,7 @@ msgstr "Αποσυνδέθηκε το «{name}»."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Αποσύνδεση του λογαριασμού σας {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Κάθε εργασία ρωτά πριν μοιραστεί τα δεδ
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Προηγούμενο αποτέλεσμα αναζήτησης · τελευταία εμφάνιση {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Τα προηγούμενα μηνύματα και συνημμένα αυτής της συνομιλίας θα σταλούν σε αυτόν τον προορισμό όταν στείλετε ξανά."
@@ -8390,7 +8421,6 @@ msgstr "Μηχανική"
 msgid "English"
 msgstr "Αγγλικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Αγγλικά (μητρική)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Εξ αποστάσεως, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML και CSS"
@@ -9799,6 +9828,7 @@ msgstr "ακούστηκε πίσω"
 msgid "Hebrew"
 msgstr "Εβραϊκά"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Ειδικός help desk"
 msgid "Help Desk, first level"
 msgstr "Help desk, πρώτο επίπεδο"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Πόσο ταιριάζω σε αυτόν τον ρόλο;"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "Ανθρώπινο δυναμικό"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Ινδονησιακά"
 msgid "Inferred"
 msgstr "Συναγόμενη"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "Κλάδος πληροφορικής από το 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Υπηρεσίες πληροφορικής"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Σταματά να ανοίγει αμέσως. Τα σχόλια που έχουν ήδη μείνει διατηρούνται. Μπορείτε να δημιουργήσετε νέο σύνδεσμο ανά πάσα στιγμή."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Υποστήριξη πληροφορικής"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Αφαιρείται από αυτή την αίτηση εργασία�
 msgid "Italian"
 msgstr "Ιταλικά"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Ιταλικά (μητρική)"
@@ -11695,6 +11730,7 @@ msgstr "Οι σύνδεσμοι που έχετε κοινοποιήσει ήδ�
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux και Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Φόρτωση αποθηκευμένης έκδοσης…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Φόρτωση επεξεργαστή στυλ…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Όχι"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Χωρίς έμφαση"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Άνοιγμα σταλμένης έκδοσης"
 msgid "Open Share"
 msgstr "Άνοιγμα Κοινοποίησης"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Άνοιγμα πλήρους πλάνου"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Άνοιγμα της έκδοσης της επιστολής που στάλθηκε"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Κάθετος προσανατολισμός"
 msgid "Portuguese (Brazil)"
 msgstr "Πορτογαλικά (Βραζιλίας)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Πορτογαλικά (μητρική)"
@@ -15636,7 +15684,6 @@ msgstr "Προτείνει προσχέδιο. Το κείμενό σας μέν
 msgid "Protect your resume with a password"
 msgstr "Προστατέψτε το βιογραφικό σας με κωδικό"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Δημιουργία πρωτοτύπων"
@@ -16120,6 +16167,10 @@ msgstr "Λόγος"
 msgid "Recalled"
 msgstr "Από τη συνέντευξη"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Πρόσφατες"
@@ -16302,6 +16353,7 @@ msgstr "Πρόβα μίας απάντησης φωναχτά"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Κάντε πρόβα μιας διαφωνίας με την ομάδα μηχανικών και του πώς έληξε."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Αναφέρετε ένα σφάλμα"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Ζητούμενο ποσό"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Πηγές"
 msgid "Spanish"
 msgstr "Ισπανικά"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Ισπανικά (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Το κείμενο του εγγράφου Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Θέμα"
@@ -20863,6 +20917,14 @@ msgstr "Σκέψη…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Αυτός ο λογαριασμός είναι πολύ μεγάλος για ένα μόνο αρχείο. Οι μεμονωμένες εξαγωγές δεν περιλαμβάνουν τις άλλες εγγραφές του λογαριασμού."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Η αναίρεση προσφέρεται μετά."
 msgid "Undo resume change"
 msgstr "Αναίρεση αλλαγής βιογραφικού"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Χρησιμοποιείται όταν το {connectedProvider} δεν 
 msgid "User assistance"
 msgstr "Βοήθεια χρηστών"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Έρευνα χρηστών"
@@ -23266,6 +23326,7 @@ msgstr "Διάθεση για μετοικασία"
 msgid "Willing to relocate: not answered"
 msgstr "Διάθεση μετεγκατάστασης: δεν απαντήθηκε"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Λειτουργεί χωρίς AI ή νέα έρευνα"
 msgid "Works without your password, if you added one"
 msgstr "Λειτουργεί χωρίς τον κωδικό σας, αν έχετε προσθέσει"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

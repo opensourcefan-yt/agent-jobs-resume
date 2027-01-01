@@ -19,6 +19,7 @@ import { authErrorMessage } from "../error";
 import { getAuthRedirectOptions, getOAuthPasskeyOptions, getOAuthSignInOptions, isOAuthRedirect } from "../redirect";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PasswordInput } from "@/components/input/password-input";
+import { HumanAgentTabs } from "@/features/agent-profile/claim";
 import { authClient } from "@/libs/auth/client";
 import { orpc } from "@/libs/orpc/client";
 import { sessionQueryKey } from "@/libs/root-context";
@@ -197,134 +198,138 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin, i
 
 			{isGuest && <GuestTransferNote />}
 
-			{!disableEmailAuth && (
-				<form
-					noValidate
-					className="mt-7 flex flex-col gap-5"
-					onSubmit={(event) => {
-						event.preventDefault();
-						event.stopPropagation();
-						void form.handleSubmit();
-					}}
-				>
-					<form.Field name="identifier">
-						{(field) => (
-							<FormItem data-route-focus hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
-								<FormLabel>
-									<Trans comment="Label for login identifier input that accepts email or username">
-										Email or username
-									</Trans>
-								</FormLabel>
-								<FormControl
-									render={
-										<Input
-											autoComplete="section-login username webauthn"
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-										/>
-									}
-								/>
-								<FormMessage errors={field.state.meta.errors} />
-							</FormItem>
-						)}
-					</form.Field>
-
-					<form.Field name="password">
-						{(field) => (
-							<FormItem
-								ref={passwordRef}
-								className="relative"
-								hasError={wrongDetails || (field.state.meta.isTouched && field.state.meta.errors.length > 0)}
-							>
-								<FormLabel>
-									<Trans comment="Label for password input on login form">Password</Trans>
-								</FormLabel>
-								{/* Shares the label's row, so both labels sit the same 6px above their fields. */}
-								<Link
-									to="/auth/forgot-password"
-									search={{ callbackURL, reauthenticate }}
-									className="absolute end-0 top-0 text-[13px] leading-[18px] font-medium text-accent-text underline-offset-4 hover:underline"
-								>
-									<Trans comment="Link label to password reset page from login form">Forgot password?</Trans>
-								</Link>
-								<FormControl
-									render={
-										<PasswordInput
-											minLength={6}
-											maxLength={64}
-											autoComplete="section-login current-password"
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => {
-												setWrongDetails(false);
-												field.handleChange(event.target.value);
-											}}
-										/>
-									}
-								/>
-								{wrongDetails ? (
-									<p role="alert" className="flex items-start gap-1 text-xs leading-4 text-danger-text">
-										<Icon name="warning-circle" size={14} className="mt-px shrink-0" />
-										<span>
-											<Trans>
-												That email, username or password doesn't match. Check them, or{" "}
-												<Link
-													to="/auth/forgot-password"
-													search={{ callbackURL, reauthenticate }}
-													className="underline underline-offset-2"
-												>
-													reset your password
-												</Link>
-												.
-											</Trans>
-										</span>
-									</p>
-								) : (
+			<HumanAgentTabs>
+				{!disableEmailAuth && (
+					<form
+						noValidate
+						className="mt-7 flex flex-col gap-5"
+						onSubmit={(event) => {
+							event.preventDefault();
+							event.stopPropagation();
+							void form.handleSubmit();
+						}}
+					>
+						<form.Field name="identifier">
+							{(field) => (
+								<FormItem data-route-focus hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
+									<FormLabel>
+										<Trans comment="Label for login identifier input that accepts email or username">
+											Email or username
+										</Trans>
+									</FormLabel>
+									<FormControl
+										render={
+											<Input
+												autoComplete="section-login username webauthn"
+												name={field.name}
+												value={field.state.value}
+												onBlur={field.handleBlur}
+												onChange={(event) => field.handleChange(event.target.value)}
+											/>
+										}
+									/>
 									<FormMessage errors={field.state.meta.errors} />
-								)}
-							</FormItem>
-						)}
-					</form.Field>
+								</FormItem>
+							)}
+						</form.Field>
 
-					<Button type="submit" size="lg" className="mt-1 w-full leading-5" disabled={isSubmitting}>
-						<Trans comment="Primary action button label on login form">Sign in</Trans>
-					</Button>
-				</form>
-			)}
+						<form.Field name="password">
+							{(field) => (
+								<FormItem
+									ref={passwordRef}
+									className="relative"
+									hasError={wrongDetails || (field.state.meta.isTouched && field.state.meta.errors.length > 0)}
+								>
+									<FormLabel>
+										<Trans comment="Label for password input on login form">Password</Trans>
+									</FormLabel>
+									{/* Shares the label's row, so both labels sit the same 6px above their fields. */}
+									<Link
+										to="/auth/forgot-password"
+										search={{ callbackURL, reauthenticate }}
+										className="absolute end-0 top-0 text-[13px] leading-[18px] font-medium text-accent-text underline-offset-4 hover:underline"
+									>
+										<Trans comment="Link label to password reset page from login form">Forgot password?</Trans>
+									</Link>
+									<FormControl
+										render={
+											<PasswordInput
+												minLength={6}
+												maxLength={64}
+												autoComplete="section-login current-password"
+												name={field.name}
+												value={field.state.value}
+												onBlur={field.handleBlur}
+												onChange={(event) => {
+													setWrongDetails(false);
+													field.handleChange(event.target.value);
+												}}
+											/>
+										}
+									/>
+									{wrongDetails ? (
+										<p role="alert" className="flex items-start gap-1 text-xs leading-4 text-danger-text">
+											<Icon name="warning-circle" size={14} className="mt-px shrink-0" />
+											<span>
+												<Trans>
+													That email, username or password doesn't match. Check them, or{" "}
+													<Link
+														to="/auth/forgot-password"
+														search={{ callbackURL, reauthenticate }}
+														className="underline underline-offset-2"
+													>
+														reset your password
+													</Link>
+													.
+												</Trans>
+											</span>
+										</p>
+									) : (
+										<FormMessage errors={field.state.meta.errors} />
+									)}
+								</FormItem>
+							)}
+						</form.Field>
 
-			<SocialAuth rule={!disableEmailAuth} />
+						<Button type="submit" size="lg" className="mt-1 w-full leading-5" disabled={isSubmitting}>
+							<Trans comment="Primary action button label on login form">Sign in</Trans>
+						</Button>
+					</form>
+				)}
 
-			{(!disableSignups || guestOffered) && (
-				<>
-					<h2 className="mt-8 pb-1 t-label">
-						<Trans>New here?</Trans>
-					</h2>
-					<List cap>
-						{!disableSignups && (
-							<ListRow
-								caret
-								title={<Trans>Create an account</Trans>}
-								subtitle={<Trans>Free, with no ads and no paywall</Trans>}
-								render={<Link to="/auth/register" search={{ callbackURL, reauthenticate }} />}
-							/>
-						)}
-						{guestOffered && (
-							<ListRow
-								caret
-								wrap
-								className="w-full"
-								aria-busy={guestSignIn.isPending || undefined}
-								render={<button type="button" disabled={guestSignIn.isPending} onClick={() => guestSignIn.mutate()} />}
-								title={<Trans>Continue as guest</Trans>}
-								subtitle={<Trans>Try it now. Work is lost when the session ends unless you create an account.</Trans>}
-							/>
-						)}
-					</List>
-				</>
-			)}
+				<SocialAuth rule={!disableEmailAuth} />
+
+				{(!disableSignups || guestOffered) && (
+					<>
+						<h2 className="mt-8 pb-1 t-label">
+							<Trans>New here?</Trans>
+						</h2>
+						<List cap>
+							{!disableSignups && (
+								<ListRow
+									caret
+									title={<Trans>Create an account</Trans>}
+									subtitle={<Trans>Free, with no ads and no paywall</Trans>}
+									render={<Link to="/auth/register" search={{ callbackURL, reauthenticate }} />}
+								/>
+							)}
+							{guestOffered && (
+								<ListRow
+									caret
+									wrap
+									className="w-full"
+									aria-busy={guestSignIn.isPending || undefined}
+									render={
+										<button type="button" disabled={guestSignIn.isPending} onClick={() => guestSignIn.mutate()} />
+									}
+									title={<Trans>Continue as guest</Trans>}
+									subtitle={<Trans>Try it now. Work is lost when the session ends unless you create an account.</Trans>}
+								/>
+							)}
+						</List>
+					</>
+				)}
+			</HumanAgentTabs>
 		</>
 	);
 }

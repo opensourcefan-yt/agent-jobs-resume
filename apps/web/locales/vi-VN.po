@@ -2024,7 +2024,6 @@ msgstr "≈ {yearly} mỗi năm ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 sẽ ẩn nó"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
 msgstr "06/2019 – 2026"
@@ -2071,22 +2070,19 @@ msgstr "Trước 2 giờ"
 msgid "2–3 sentences reads best"
 msgstr "2–3 câu đọc tốt nhất"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2013 – 2017"
 msgstr "2013 – 2017"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
-#: src/features/homepage/write.tsx
 msgid "2017 – 2021"
 msgstr "2019 – 2026"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "2019 – Present"
 msgstr "2019 – Hiện tại"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "2021 – Present"
@@ -2523,7 +2519,6 @@ msgstr "Quyền truy cập được cấp cho <0>{destination}</0>"
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "Truy cập tài khoản của bạn qua API, bao gồm đọc, thay đổi và xóa tài liệu và hồ sơ ứng tuyển."
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Accessibility"
 msgstr "Khả năng tiếp cận"
@@ -3050,6 +3045,26 @@ msgstr "Sau lần tổng kết đầu tiên, một kế hoạch nhẹ nhàng cho
 msgid "Against your requirements"
 msgstr "So với yêu cầu của bạn"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3057,6 +3072,7 @@ msgstr "So với yêu cầu của bạn"
 msgid "AI"
 msgstr "AI"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "AI agents"
@@ -3293,6 +3309,14 @@ msgstr "Luôn sáng"
 #: src/libs/locale.ts
 msgid "Amharic"
 msgstr "Tiếng Amharic"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
@@ -3962,6 +3986,10 @@ msgstr "Lỗi xác thực"
 msgid "authorization not answered"
 msgstr "chưa trả lời về quyền làm việc"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr ""
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Cho phép truy cập"
@@ -4012,7 +4040,6 @@ msgstr "Giải thưởng"
 msgid "Azerbaijani"
 msgstr "Tiếng Azerbaijan"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "BA, Communication Design"
 msgstr "Cử nhân, Thiết kế Truyền thông"
@@ -5723,6 +5750,10 @@ msgstr "Tiếp tục"
 msgid "Continue as guest"
 msgstr "Tiếp tục với tư cách khách"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr ""
+
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
 msgid "Continue with a passkey"
@@ -6957,6 +6988,10 @@ msgstr "Tạo và thay đổi tài liệu và hồ sơ ứng tuyển của bạn
 msgid "Create and open"
 msgstr "Tạo và mở"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Tạo khóa"
@@ -7512,7 +7547,6 @@ msgstr "Đặt lại thiết kế về mặc định"
 msgid "Design system trade-offs"
 msgstr "Đánh đổi trong hệ thống thiết kế"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Design systems"
 msgstr "Hệ thống thiết kế"
@@ -7633,6 +7667,7 @@ msgstr "Đã ngắt kết nối “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Đang ngắt kết nối tài khoản {providerName} của bạn…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8038,10 +8073,6 @@ msgstr "Mỗi tác vụ đều hỏi trước khi chia sẻ dữ liệu của b�
 msgid "Earlier discovery result · last seen {0}"
 msgstr "Kết quả tìm kiếm trước · thấy lần cuối {0}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Earlier experience"
-msgstr ""
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Các tin nhắn và tệp đính kèm trước đó trong cuộc trò chuyện này sẽ được gửi đến đích này khi bạn gửi lại."
@@ -8390,7 +8421,6 @@ msgstr "Kỹ sư"
 msgid "English"
 msgstr "Tiếng Anh"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "English (native)"
 msgstr "Tiếng Anh (bản ngữ)"
@@ -8919,7 +8949,6 @@ msgstr "Sapia LTD"
 msgid "Fieldnote · Remote, EU"
 msgstr "Sapia LTD · Từ xa, EU"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Figma, HTML and CSS"
 msgstr "Figma, HTML và CSS"
@@ -9799,6 +9828,7 @@ msgstr "nghe lại"
 msgid "Hebrew"
 msgstr "Tiếng Do Thái"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Help desk"
@@ -9818,6 +9848,7 @@ msgstr "Chuyên viên Help Desk"
 msgid "Help Desk, first level"
 msgstr "Help Desk, cấp một"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "Help Desk, second and third level"
@@ -10060,6 +10091,14 @@ msgstr "Tôi phù hợp với vai trò này đến mức nào?"
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "Nhân sự"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10408,6 +10447,7 @@ msgstr "Tiếng Indonesia"
 msgid "Inferred"
 msgstr "Suy ra"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
 msgstr ""
@@ -10662,9 +10702,6 @@ msgid "IT sector since 1998"
 msgstr "Ngành IT từ năm 1998"
 
 #: src/features/homepage/check.tsx
-msgid "IT services"
-msgstr "Dịch vụ IT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT services · Genoa"
@@ -10675,9 +10712,6 @@ msgid "It stops opening at once. Comments already left are kept. You can make a 
 msgstr "Liên kết ngừng mở ngay lập tức. Các bình luận đã để lại vẫn được giữ. Bạn có thể tạo liên kết mới bất cứ lúc nào."
 
 #: src/features/homepage/check.tsx
-msgid "IT support"
-msgstr "Hỗ trợ CNTT"
-
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
 msgid "IT support · Genoa"
@@ -10703,6 +10737,7 @@ msgstr "Cuộc phỏng vấn sẽ bị xóa khỏi hồ sơ ứng tuyển này. 
 msgid "Italian"
 msgstr "Tiếng Ý"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Italian (native)"
 msgstr "Tiếng Ý (bản ngữ)"
@@ -11695,6 +11730,7 @@ msgstr "Các liên kết bạn đã chia sẻ vẫn hoạt động trong 30 ngà
 msgid "Linux"
 msgstr ""
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Linux and Omarchy"
 msgstr "Linux và Omarchy"
@@ -11818,6 +11854,10 @@ msgstr "Đang tải phiên bản đã lưu…"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/custom-styles.tsx
 msgid "Loading stylesheet editor…"
 msgstr "Đang tải trình chỉnh sửa định kiểu…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
@@ -13024,6 +13064,10 @@ msgstr "Không"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "No accent"
 msgstr "Không có màu nhấn"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
@@ -14347,6 +14391,7 @@ msgstr "Mở phiên bản đã gửi"
 msgid "Open Share"
 msgstr "Mở Chia sẻ"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Open source"
@@ -14379,6 +14424,10 @@ msgstr "Mở kế hoạch đầy đủ"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Mở phiên bản thư đã gửi"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -15140,7 +15189,6 @@ msgstr "Chân dung"
 msgid "Portuguese (Brazil)"
 msgstr "Bồ Đào Nha (Brazil)"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Portuguese (native)"
 msgstr "Tiếng Bồ Đào Nha (bản xứ)"
@@ -15636,7 +15684,6 @@ msgstr "Đề xuất bản nháp. Văn bản của bạn được giữ cho đ�
 msgid "Protect your resume with a password"
 msgstr "Bảo vệ sơ yếu lý lịch của bạn bằng mật khẩu"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Prototyping"
 msgstr "Xây dựng bản mẫu"
@@ -16120,6 +16167,10 @@ msgstr "Lý do"
 msgid "Recalled"
 msgstr "Nhớ lại"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Gần đây"
@@ -16302,6 +16353,7 @@ msgstr "Tập nói một câu trả lời thành tiếng"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Tập kể thành tiếng về một lần bất đồng với đội kỹ thuật và kết quả ra sao."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16754,6 +16806,10 @@ msgstr "Báo lỗi"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Số tiền yêu cầu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -19194,7 +19250,6 @@ msgstr "Nguồn"
 msgid "Spanish"
 msgstr "Tây Ban Nha"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Spanish (B2)"
 msgstr "Tiếng Tây Ban Nha (B2)"
@@ -20775,7 +20830,6 @@ msgstr "Văn bản của tài liệu Word."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/settings/preferences.tsx
 msgid "Theme"
 msgstr "Chủ đề"
@@ -20863,6 +20917,14 @@ msgstr "Đang suy nghĩ…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Tài khoản này quá lớn cho một tệp nén. Bản xuất riêng lẻ không bao gồm các dữ liệu tài khoản khác."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21965,7 +22027,6 @@ msgstr "Bạn có thể hoàn tác sau đó."
 msgid "Undo resume change"
 msgstr "Hoàn tác thay đổi sơ yếu lý lịch"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "University of Porto"
 msgstr "University of Porto"
@@ -22393,7 +22454,6 @@ msgstr "Dùng khi {connectedProvider} không đọc được trang · không c�
 msgid "User assistance"
 msgstr "Hỗ trợ người dùng"
 
-#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "User research"
 msgstr "Nghiên cứu người dùng"
@@ -23266,6 +23326,7 @@ msgstr "Sẵn sàng chuyển nơi ở"
 msgid "Willing to relocate: not answered"
 msgstr "Sẵn sàng chuyển nơi ở: chưa trả lời"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
 msgstr ""
@@ -23375,6 +23436,7 @@ msgstr "Hoạt động không cần AI hay nghiên cứu mới"
 msgid "Works without your password, if you added one"
 msgstr "Hoạt động không cần mật khẩu, nếu bạn đã thêm"
 
+#: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Workstations"

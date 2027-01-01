@@ -23,6 +23,29 @@ export const agentProfileSchema = z.object({
 	updatedAt: z.date().describe("When the agent profile last changed."),
 });
 
+export const agentClaimPermissionSchema = z.enum([
+	"agent_resume_write",
+	"agent_key_limited",
+	"human_resumes_no_access",
+]);
+
+const agentClaimInput = z.strictObject({
+	claimCode: z
+		.string()
+		.trim()
+		.min(32)
+		.max(128)
+		.describe(
+			"The one-time claim code from the agent registration link fragment. Send it in the request body, never in a URL.",
+		),
+});
+
+const agentClaimPreviewOutput = z.object({
+	agent: agentProfileSchema,
+	requestedPermissions: z.array(agentClaimPermissionSchema),
+	claimExpiresAt: z.date(),
+});
+
 export const agentProfileDto = {
 	register: {
 		input: z.strictObject({
@@ -43,5 +66,14 @@ export const agentProfileDto = {
 			claimUrl: z.string().describe("Link the responsible human opens to review and approve or reject this agent."),
 			claimExpiresAt: z.date().describe("When the claim code and link stop working."),
 		}),
+	},
+	previewClaim: { input: agentClaimInput, output: agentClaimPreviewOutput },
+	approveClaim: {
+		input: agentClaimInput,
+		output: z.object({ agent: agentProfileSchema, requestedPermissions: z.array(agentClaimPermissionSchema) }),
+	},
+	rejectClaim: {
+		input: agentClaimInput,
+		output: z.object({ rejected: z.literal(true), handle: agentProfileHandleSchema }),
 	},
 };
