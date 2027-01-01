@@ -50,7 +50,7 @@ export const getHeadline = () =>
 	] as const;
 
 /**
- * The eighteen career fragments that converge into the page. Each starts at (x, y), drifts to (tx, ty) and scales
+ * The seventeen career fragments that converge into the page. Each starts at (x, y), drifts to (tx, ty) and scales
  * down as it lands; z is its depth, for the mouse parallax.
  */
 const getFragments = () => [
@@ -68,11 +68,6 @@ const getFragments = () => [
 		text: t`Genoa`,
 		at: ["41vw", "20vh", "6vw", "10vh", "-3deg", 1, 0.5],
 		className: cn(fragmentKind.serif, "text-[2.8vw] text-ink-3"),
-	},
-	{
-		text: t`Since 1998`,
-		at: ["-17vw", "33vh", "-2vw", "12vh", "4deg", 1, 1],
-		className: cn(fragmentKind.display, "text-[2.8vw] font-light text-accent-text font-stretch-[92%]"),
 	},
 	{
 		text: t`Linux`,
