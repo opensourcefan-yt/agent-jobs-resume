@@ -21,6 +21,7 @@ vi.mock("@reactive-resume/db/schema", () => ({
 	coverLetterVersion: { userId: "coverLetterVersion.userId" },
 	aiRequest: { userId: "aiRequest.userId" },
 	resumeWritingReview: { userId: "resumeWritingReview.userId" },
+	agentProfile: { ownerUserId: "agentProfile.ownerUserId" },
 }));
 vi.mock("drizzle-orm", () => ({ eq: (column: unknown, value: unknown) => ({ column, value }) }));
 vi.mock("@reactive-resume/env/server", () => ({ env: {} }));
@@ -114,6 +115,17 @@ describe("account backup", () => {
 				[{ id: "report", userId: "owner", content: "Reported output" }],
 				aiRequests,
 				writingReviews,
+				[
+					{
+						id: "agent-1",
+						handle: "example-agent",
+						name: "Example Agent",
+						description: "Synthetic agent.",
+						status: "active",
+						ownerUserId: "owner",
+						claimExpiresAt: null,
+					},
+				],
 			]) {
 				mocks.select.mockReturnValueOnce({
 					from: () => ({
@@ -149,6 +161,18 @@ describe("account backup", () => {
 			expect(mocks.getPipeline).toHaveBeenCalledExactlyOnceWith("owner");
 			expect(exported.aiContentReports).toEqual([{ id: "report", userId: "owner", content: "Reported output" }]);
 			expect(mocks.predicates).toContainEqual({ column: "aiContentReport.userId", value: "owner" });
+			expect(exported.agentProfiles).toEqual([
+				{
+					id: "agent-1",
+					handle: "example-agent",
+					name: "Example Agent",
+					description: "Synthetic agent.",
+					status: "active",
+					ownerUserId: "owner",
+					claimExpiresAt: null,
+				},
+			]);
+			expect(mocks.predicates).toContainEqual({ column: "agentProfile.ownerUserId", value: "owner" });
 		},
 	);
 });

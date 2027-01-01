@@ -18,6 +18,7 @@ import { accountBackupLimits, accountUploadSkipReasons } from "@reactive-resume/
 import { localeSchema } from "@reactive-resume/utils/locale";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { protectedProcedure, publicProcedure } from "../../context";
+import { agentProfileSchema } from "../../dto/agent-profile";
 import { applicationDto } from "../../dto/application";
 import {
 	savedItemSchema,
@@ -309,7 +310,7 @@ export const authRouter = {
 			operationId: "exportAccountData",
 			summary: "Export user account data",
 			description:
-				"Returns the authenticated user's profile, documents and version histories, applications, Career records and feedback. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
+				"Returns the authenticated user's profile, documents and version histories, applications, Career records, feedback and linked agent profiles. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
 			successDescription: "The user's exported account data.",
 		})
 		.input(z.object({ includeUploads: z.union([z.boolean(), z.literal("")]).optional() }).optional())
@@ -406,6 +407,7 @@ export const authRouter = {
 						}),
 					),
 				}),
+				agentProfiles: z.array(agentProfileSchema.extend({ claimExpiresAt: z.date().nullable() })).optional(),
 				feedback: z
 					.object({
 						links: z.array(

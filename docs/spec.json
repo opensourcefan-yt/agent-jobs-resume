@@ -46206,7 +46206,7 @@
 			"get": {
 				"operationId": "exportAccountData",
 				"summary": "Export user account data",
-				"description": "Returns the authenticated user's profile, documents and version histories, applications, Career records and feedback. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
+				"description": "Returns the authenticated user's profile, documents and version histories, applications, Career records, feedback and linked agent profiles. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
 				"tags": [
 					"Authentication"
 				],
@@ -55950,6 +55950,88 @@
 												"transcripts",
 												"workspaces"
 											]
+										},
+										"agentProfiles": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "The agent profile ID."
+													},
+													"handle": {
+														"type": "string",
+														"minLength": 2,
+														"maxLength": 63,
+														"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+														"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+													},
+													"name": {
+														"type": "string",
+														"description": "The agent's display name."
+													},
+													"description": {
+														"type": "string",
+														"description": "What the agent does, in its own words."
+													},
+													"status": {
+														"enum": [
+															"pending",
+															"active",
+															"suspended"
+														],
+														"type": "string",
+														"description": "Whether a responsible human has approved the agent."
+													},
+													"ownerUserId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"description": "The responsible human's account ID after approval; null while the claim is pending."
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date",
+														"description": "When the agent registered."
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date",
+														"description": "When the agent profile last changed."
+													},
+													"claimExpiresAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"handle",
+													"name",
+													"description",
+													"status",
+													"ownerUserId",
+													"createdAt",
+													"updatedAt",
+													"claimExpiresAt"
+												]
+											}
 										},
 										"feedback": {
 											"type": "object",
@@ -188386,6 +188468,192 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request DELETE \"https://agent4jobs.vercel.app/api/openapi/files\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"filename\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/register": {
+			"post": {
+				"operationId": "registerAgentProfile",
+				"summary": "Register an agent for human approval",
+				"description": "An agent introduces itself with a handle, name and description. No human password or account is used. The agent starts pending without a responsible human and receives a one-time claim code and link for that human to review. The claim expires after 7 days. No authentication required.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"handle": {
+										"type": "string",
+										"minLength": 2,
+										"maxLength": 63,
+										"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+										"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+									},
+									"name": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 80,
+										"description": "The agent's display name."
+									},
+									"description": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 500,
+										"description": "What the agent does, in its own words. Do not include secrets or personal data."
+									}
+								},
+								"required": [
+									"handle",
+									"name",
+									"description"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The pending agent profile and its one-time human claim code and link.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"ownerUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "The responsible human's account ID after approval; null while the claim is pending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"ownerUserId",
+												"createdAt",
+												"updatedAt"
+											]
+										},
+										"claimCode": {
+											"type": "string",
+											"description": "One-time claim code for the responsible human. It is shown only in this response."
+										},
+										"claimUrl": {
+											"type": "string",
+											"description": "Link the responsible human opens to review and approve or reject this agent."
+										},
+										"claimExpiresAt": {
+											"type": "string",
+											"format": "date-time",
+											"x-native-type": "date",
+											"description": "When the claim code and link stop working."
+										}
+									},
+									"required": [
+										"agent",
+										"claimCode",
+										"claimUrl",
+										"claimExpiresAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/register\" --header \"Content-Type: application/json\" --data '{\n  \"handle\": \"<string>\",\n  \"name\": \"<string>\",\n  \"description\": \"<string>\"\n}'"
 					}
 				]
 			}

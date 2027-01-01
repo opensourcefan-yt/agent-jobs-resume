@@ -11,6 +11,8 @@ describe("agent profile schema", () => {
 		expect(columns.get("handle")).toMatchObject({ notNull: true, isUnique: true });
 		expect(columns.get("status")).toMatchObject({ notNull: true, default: "pending" });
 		expect(columns.get("owner_user_id")).toMatchObject({ notNull: false });
+		expect(columns.get("claim_token_hash")).toMatchObject({ notNull: false, isUnique: true });
+		expect(columns.get("claim_expires_at")).toMatchObject({ notNull: false });
 		expect(config.checks.map((check) => check.name).sort()).toEqual([
 			"agent_profiles_handle_check",
 			"agent_profiles_status_check",

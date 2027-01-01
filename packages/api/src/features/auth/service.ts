@@ -143,6 +143,20 @@ export const authService = {
 			},
 			applicationProfile: await applicationProfileService.get(input.userId),
 			feedback: await feedbackService.exportData(input.userId),
+			agentProfiles: await db
+				.select({
+					id: schema.agentProfile.id,
+					handle: schema.agentProfile.handle,
+					name: schema.agentProfile.name,
+					description: schema.agentProfile.description,
+					status: schema.agentProfile.status,
+					ownerUserId: schema.agentProfile.ownerUserId,
+					claimExpiresAt: schema.agentProfile.claimExpiresAt,
+					createdAt: schema.agentProfile.createdAt,
+					updatedAt: schema.agentProfile.updatedAt,
+				})
+				.from(schema.agentProfile)
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
 		};
 		return {
 			...result,

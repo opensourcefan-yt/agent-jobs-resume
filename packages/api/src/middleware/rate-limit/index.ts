@@ -180,3 +180,10 @@ export const feedbackCommentRateLimit = createRatelimitMiddleware<ContextWithHea
 	limiter: productionLimiter(feedbackCommentLimiter),
 	key: ({ context }) => `feedback-comment:${getClientKey(context.trustedClient)}`,
 });
+
+const agentRegistrationLimiter = createRateLimiter("agentRegistrationLimiter", rateLimitConfig.orpc.agentRegistration);
+
+export const agentRegistrationRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentRegistrationLimiter),
+	key: ({ context }) => `agent-registration:${getClientKey(context.trustedClient)}`,
+});

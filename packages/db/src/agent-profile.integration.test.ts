@@ -39,9 +39,14 @@ describe.skipIf(!process.env.COVER_LETTER_TEST_DATABASE_URL)("agent profile iden
 		const inserted = await pool.query(
 			`INSERT INTO agent_profiles (id, handle, name, description)
 			 VALUES ('agent-1', 'example-agent', 'Example Agent', 'Synthetic test agent')
-			 RETURNING status, owner_user_id, created_at, updated_at`,
+			 RETURNING status, owner_user_id, claim_token_hash, claim_expires_at, created_at, updated_at`,
 		);
-		expect(inserted.rows[0]).toMatchObject({ status: "pending", owner_user_id: null });
+		expect(inserted.rows[0]).toMatchObject({
+			status: "pending",
+			owner_user_id: null,
+			claim_token_hash: null,
+			claim_expires_at: null,
+		});
 		expect(inserted.rows[0].created_at).toBeInstanceOf(Date);
 		expect(inserted.rows[0].updated_at).toBeInstanceOf(Date);
 
@@ -79,6 +84,18 @@ describe.skipIf(!process.env.COVER_LETTER_TEST_DATABASE_URL)("agent profile iden
 			pool.query(
 				`INSERT INTO agent_profiles (id, handle, name)
 				 VALUES ('agent-duplicate', 'example-agent', 'Duplicate Agent')`,
+			),
+		).rejects.toMatchObject({ code: "23505" });
+
+		await pool.query(
+			`UPDATE agent_profiles
+			 SET claim_token_hash = 'synthetic-hash', claim_expires_at = now() + interval '7 days'
+			 WHERE id = 'agent-1'`,
+		);
+		await expect(
+			pool.query(
+				`INSERT INTO agent_profiles (id, handle, name, claim_token_hash)
+				 VALUES ('agent-duplicate-claim', 'duplicate-claim-agent', 'Duplicate Claim', 'synthetic-hash')`,
 			),
 		).rejects.toMatchObject({ code: "23505" });
 

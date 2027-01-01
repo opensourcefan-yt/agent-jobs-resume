@@ -48,5 +48,6 @@ export const rateLimitConfig = {
 		resumeMutations: { maxRequests: 300, window: 60 * 1000 },
 		resumeUpdates: { maxRequests: 20, window: 60 * 1000 },
 		resumeUpdatesUser: { maxRequests: 60, window: 60 * 1000 },
+		agentRegistration: { maxRequests: 5, window: 60 * 60 * 1000 },
 	},
 } as const;
