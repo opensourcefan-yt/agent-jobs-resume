@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useIsClient } from "usehooks-ts";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
+import { getHeroCities } from "./hero-cities";
 import { prefersReducedMotion, SCENE } from "./scroll";
 import { Sheet } from "./sheet";
 import { CtaLink, Doodle } from "./ui";
@@ -66,6 +67,7 @@ const getFragments = () => [
 	},
 	{
 		text: t`Genoa`,
+		city: true,
 		at: ["41vw", "20vh", "6vw", "10vh", "-3deg", 1, 0.5],
 		className: cn(fragmentKind.serif, "text-[2.8vw] text-ink-3"),
 	},
@@ -153,6 +155,22 @@ const getFragments = () => [
 export function Hero() {
 	const { i18n } = useLingui();
 	const ref = useRef<HTMLElement>(null);
+	const [cityState, setCityState] = useState({ locale: i18n.locale, index: 0 });
+	const cities = getHeroCities(i18n.locale, t`Genoa`);
+	const cityIndex = cityState.locale === i18n.locale ? cityState.index % cities.length : 0;
+
+	useEffect(() => {
+		if (cities.length < 2 || prefersReducedMotion()) return;
+		const timer = window.setInterval(() => {
+			if (!document.hidden) {
+				setCityState((state) => ({
+					locale: i18n.locale,
+					index: ((state.locale === i18n.locale ? state.index : 0) + 1) % cities.length,
+				}));
+			}
+		}, 3000);
+		return () => window.clearInterval(timer);
+	}, [cities.length, i18n.locale]);
 
 	// The pencil guides draw in once, shortly after load.
 	useEffect(() => {
@@ -225,7 +243,7 @@ export function Hero() {
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0,transparent_120px,#000_200px,#000_calc(100%-250px),transparent_calc(100%-170px))] opacity-78 max-[900px]:[mask-image:linear-gradient(to_bottom,transparent_0,transparent_260px,#000_330px,#000_calc(100%-250px),transparent_calc(100%-170px))]"
 				>
-					{getFragments().map(({ text, at: [x, y, tx, ty, r, s, z], className }) => (
+					{getFragments().map(({ text, city, at: [x, y, tx, ty, r, s, z], className }) => (
 						<span
 							key={text}
 							// Each word sets its own direction, so "Parcel & Co." keeps its full stop at the end in Arabic.
@@ -233,7 +251,24 @@ export function Hero() {
 							className={cn("hero-fragment", className)}
 							style={{ "--x": x, "--y": y, "--tx": tx, "--ty": ty, "--r": r, "--s": s, "--z": z } as CSSProperties}
 						>
-							{text}
+							{city ? (
+								<span className="inline-grid text-center">
+									{cities.map((name, index) => (
+										<span
+											key={name}
+											className="col-start-1 row-start-1 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none"
+											style={{
+												opacity: index === cityIndex ? 1 : 0,
+												transform: index === cityIndex ? "translateY(0)" : "translateY(.18em)",
+											}}
+										>
+											{name}
+										</span>
+									))}
+								</span>
+							) : (
+								text
+							)}
 						</span>
 					))}
 				</div>
