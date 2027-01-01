@@ -47,8 +47,14 @@ async function renderSheet(data: ResumeData) {
 	// The templates and renderer are only needed for a page this visitor can actually read.
 	const { renderResumeWebPage, webPageImageUrl } = await import("@reactive-resume/pdf/web-page");
 	const imageUrl = webPageImageUrl(origin());
-	const key = createHash("sha256").update(JSON.stringify(data)).digest("hex");
-	const page = await rendered(key, () => renderResumeWebPage({ data, imageUrl, fontMirrorUrl: env.FONT_MIRROR_URL }));
+	// The sheet carries the current display date, so yesterday's cached sheet must not survive midnight.
+	const displayDate = new Date().toISOString().slice(0, 10);
+	const key = createHash("sha256")
+		.update(`${displayDate}\n${JSON.stringify(data)}`)
+		.digest("hex");
+	const page = await rendered(key, () =>
+		renderResumeWebPage({ data, imageUrl, fontMirrorUrl: env.FONT_MIRROR_URL, displayDate }),
+	);
 	return { page, image: data.picture.url ? imageUrl(data.picture.url) : undefined };
 }
 

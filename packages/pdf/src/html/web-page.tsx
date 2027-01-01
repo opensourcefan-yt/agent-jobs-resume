@@ -23,6 +23,15 @@ export type RenderResumeWebPageInput = {
 	data: ResumeData;
 	fontMirrorUrl?: string | undefined;
 	imageUrl?: ((source: string) => string | undefined) | undefined;
+	/** Display date (`YYYY-MM-DD`). Defaults to today where this page is rendered; it is not saved. */
+	displayDate?: string | undefined;
+};
+
+const today = () => {
+	const now = new Date();
+	const month = String(now.getMonth() + 1).padStart(2, "0");
+	const day = String(now.getDate()).padStart(2, "0");
+	return `${now.getFullYear()}-${month}-${day}`;
 };
 
 /**
@@ -66,7 +75,12 @@ export const webPageImageUrl =
 export async function renderResumeWebPage(input: RenderResumeWebPageInput): Promise<ResumeWebPage> {
 	const data = toWebLayout(parseResumeData(input.data));
 	const resolvedFonts = resumeFonts(data);
-	const element = createElement(ResumeDocument, { data, template: data.metadata.template, resolvedFonts });
+	const element = createElement(ResumeDocument, {
+		data,
+		template: data.metadata.template,
+		resolvedFonts,
+		renderOptions: { displayDate: input.displayDate ?? today() },
+	});
 	let tree = renderHostTree(element);
 	// Icons load on first use: a tree that asked for new ones is drawn again once they arrive.
 	if (await loadRequestedIcons()) tree = renderHostTree(element);

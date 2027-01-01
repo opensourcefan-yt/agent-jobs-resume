@@ -176,10 +176,10 @@ main.state{justify-content:center;padding:40px 20px;text-align:center}
 `;
 
 /**
- * The page's one script: Share opens the system share sheet (and says "Share") or copies the link. Its text is
- * fixed, so the server's policy can allow it by hash.
+ * The page's one script: it puts the visitor's current date in an Europass declaration, and Share opens the system
+ * share sheet (and says "Share") or copies the link. Its text is fixed, so the server's policy can allow it by hash.
  */
-export const WEB_PAGE_SCRIPT = `(()=>{const d=document,t=d.querySelector(".rr-toast"),b=d.querySelector("[data-share]");const toast=()=>{if(!t)return;t.setAttribute("data-on","");setTimeout(()=>t.removeAttribute("data-on"),1600)};if(b&&navigator.share&&b.lastChild)b.lastChild.textContent=b.dataset.share;b?.addEventListener("click",async()=>{const url=location.href;if(navigator.share){try{await navigator.share({title:d.title,url})}catch{}return}try{await navigator.clipboard.writeText(url);toast()}catch{}})})();`;
+export const WEB_PAGE_SCRIPT = `(()=>{const d=document,t=d.querySelector(".rr-toast"),b=d.querySelector("[data-share]"),e=d.querySelector("[data-eu-declaration-date]");if(e)e.textContent=new Intl.DateTimeFormat(d.documentElement.lang||undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date());const toast=()=>{if(!t)return;t.setAttribute("data-on","");setTimeout(()=>t.removeAttribute("data-on"),1600)};if(b&&navigator.share&&b.lastChild)b.lastChild.textContent=b.dataset.share;b?.addEventListener("click",async()=>{const url=location.href;if(navigator.share){try{await navigator.share({title:d.title,url})}catch{}return}try{await navigator.clipboard.writeText(url);toast()}catch{}})})();`;
 
 /** The password page's one script: the eye that shows what was typed. Without it the button stays hidden. */
 export const PASSWORD_PAGE_SCRIPT = `(()=>{const b=document.querySelector("[data-eye]"),i=document.getElementById("password");if(!b||!i)return;b.hidden=false;b.addEventListener("click",()=>{const shown=i.type==="password";i.type=shown?"text":"password";b.setAttribute("aria-pressed",String(shown));b.setAttribute("aria-label",shown?b.dataset.hide:b.dataset.show)})})();`;

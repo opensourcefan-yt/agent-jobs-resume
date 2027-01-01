@@ -7,6 +7,8 @@ import { isRTL } from "@reactive-resume/utils/locale";
 
 export type ResumeRenderOptions = {
 	includeCoverLetterHeader?: boolean;
+	/** Current calendar date (`YYYY-MM-DD`) for a web preview or public page only. Never saved in resume data. */
+	displayDate?: string;
 };
 
 type RenderContextValue = ResumeData & {

@@ -97,6 +97,17 @@ describe("renderResumeWebPage", () => {
 		expect(fold).toContain("[data-eu-date]{grid-column:2;grid-row:1");
 		expect(fold).toContain("[data-eu-entry-meta],[data-eu-entry-line]{grid-column:1/-1;font-size:12pt!important");
 	});
+	it("shows the current display date in the Europass declaration without changing resume data", async () => {
+		const data = structuredClone(sampleResumeData);
+		data.metadata.template = "eu";
+		data.metadata.page.locale = "it-IT";
+		const before = structuredClone(data);
+		const { html } = await renderResumeWebPage({ data, displayDate: "2027-01-01" });
+
+		expect(html).toContain("data-eu-declaration-date");
+		expect(html).toContain("1 gennaio 2027");
+		expect(data).toEqual(before);
+	});
 	it("makes the name the page's heading and section titles its subheadings", async () => {
 		const data = structuredClone(sampleResumeData);
 		const { html } = await renderResumeWebPage({ data });

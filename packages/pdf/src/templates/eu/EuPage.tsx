@@ -459,8 +459,16 @@ const Header = ({ styles }: { styles: EuStyles }) => {
 };
 
 const Declaration = ({ styles }: { styles: EuStyles }) => {
-	const { basics, metadata } = useRender();
+	const { basics, metadata, renderOptions } = useRender();
 	const messages = europassMessages(metadata.page.locale);
+	const displayDate = renderOptions.displayDate
+		? new Intl.DateTimeFormat(metadata.page.locale, {
+				day: "numeric",
+				month: "long",
+				year: "numeric",
+				timeZone: "UTC",
+			}).format(new Date(`${renderOptions.displayDate}T12:00:00Z`))
+		: "";
 	return (
 		<View style={styles.declaration}>
 			<View style={styles.sectionRow} data-eu-section-row>
@@ -474,6 +482,11 @@ const Declaration = ({ styles }: { styles: EuStyles }) => {
 							<Text bindSemanticNode={false} style={{ color: EU_GREY }}>
 								{messages.date}
 							</Text>
+							{displayDate ? (
+								<Text bindSemanticNode={false} data-eu-declaration-date>
+									{displayDate}
+								</Text>
+							) : null}
 							<View style={styles.signatureLine} />
 						</View>
 						<View style={styles.signatureCell}>
