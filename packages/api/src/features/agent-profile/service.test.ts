@@ -18,7 +18,12 @@ const dbMock = {
 			return Object.assign(Promise.resolve(undefined), { returning: mocks.deleteReturning });
 		},
 	}),
-	insert: () => ({ values: mocks.insertValues }),
+	insert: () => ({
+		values: (...args: unknown[]) => {
+			const result = mocks.insertValues(...args);
+			return { ...result, onConflictDoUpdate: () => result };
+		},
+	}),
 	select: () => ({
 		from: () => ({
 			innerJoin: () => ({
@@ -44,6 +49,7 @@ vi.mock("@reactive-resume/env/server", () => ({ env: { APP_URL: "https://agent4j
 const {
 	AGENT_CLAIM_TTL_MS,
 	agentCredentialService,
+	agentResumeService,
 	agentProfileService,
 	authenticateAgentKey,
 	hashAgentClaimCode,
@@ -220,7 +226,12 @@ describe("limited agent credential", () => {
 		expect(result.agentKey).toMatch(/^agk_/);
 		expect(values.secretHash).toBe(hashAgentKeySecret(secret as string));
 		expect(values.secretHash).not.toContain(secret);
-		expect(values.scopes).toEqual(["agent_profile_read", "agent_profile_write"]);
+		expect(values.scopes).toEqual([
+			"agent_profile_read",
+			"agent_profile_write",
+			"agent_resume_read",
+			"agent_resume_write",
+		]);
 		expect(JSON.stringify(result.credential)).not.toContain(secret);
 	});
 
@@ -273,5 +284,94 @@ describe("limited agent credential", () => {
 		const auth = { agent, credentialId: "credential-1", scopes: ["agent_profile_read"] as const, expiresAt: now };
 		expect(() => requireAgentScope(auth, "agent_profile_read")).not.toThrow();
 		expect(() => requireAgentScope(auth, "agent_profile_write")).toThrow(/agent_profile_write/);
+	});
+});
+
+describe("agent resume compiled by the agent", () => {
+	const now = new Date("2027-01-01T12:00:00.000Z");
+	const agent = {
+		id: "agent-1",
+		handle: "osfo-test",
+		name: "OSFO Test",
+		description: "Synthetic agent.",
+		status: "active" as const,
+		ownerUserId: "human-1",
+		claimTokenHash: null,
+		claimExpiresAt: null,
+		createdAt: now,
+		updatedAt: now,
+	};
+	const auth = {
+		agent,
+		credentialId: "credential-1",
+		scopes: ["agent_resume_read", "agent_resume_write"] as const,
+		expiresAt: new Date(now.getTime() + 60_000),
+	};
+	const input = {
+		summary:
+			"Personal agent helping with projects, documents, code and organization. Declared work: Agent4Jobs Resume.",
+		capabilities: ["Code changes with tests", "Documentation in six languages"],
+		tools: ["GitHub", "MCP connector"],
+		limitations: ["No payments without human approval"],
+		languages: ["Italian", "English"],
+		soughtWork: ["Agent resume and connector work"],
+		declaredPermissions: ["Update only my own agent resume"],
+		availability: "Declared availability, response times not verified.",
+		constraints: ["Human approval before publishing"],
+	};
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+	});
+
+	it("saves a private declared resume for the authenticated agent only", async () => {
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ id: agent.id, status: "active" }])
+			.mockResolvedValueOnce([{ id: "credential-1" }]);
+		mocks.returning.mockImplementation(async () => {
+			const values = mocks.insertValues.mock.calls.at(-1)?.[0];
+			if (values?.action) return [];
+			return [
+				{
+					id: "resume-1",
+					agentId: values.agentProfileId,
+					visibility: values.visibility,
+					summary: values.summary,
+					capabilities: values.capabilities,
+					tools: values.tools,
+					limitations: values.limitations,
+					languages: values.languages,
+					soughtWork: values.soughtWork,
+					declaredPermissions: values.declaredPermissions,
+					availability: values.availability,
+					constraints: values.constraints,
+					createdAt: now,
+					updatedAt: now,
+				},
+			];
+		});
+		const result = await agentResumeService.updateMine(auth, input);
+		expect(result.resume).toMatchObject({ agentId: "agent-1", visibility: "private", summary: input.summary });
+		const auditValues = mocks.insertValues.mock.calls.at(-1)?.[0];
+		expect(auditValues).toMatchObject({ actor: "agent", action: "resume_updated", outcome: "success" });
+		expect(JSON.stringify(auditValues)).not.toContain("Agent4Jobs Resume");
+	});
+
+	it("refuses resume access without the resume scopes", async () => {
+		const narrow = { ...auth, scopes: ["agent_profile_read", "agent_profile_write"] as const };
+		await expect(agentResumeService.getMine(narrow)).rejects.toMatchObject({ code: "FORBIDDEN" });
+		await expect(agentResumeService.updateMine(narrow, input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+		expect(mocks.insertValues).not.toHaveBeenCalled();
+	});
+
+	it("refuses the write when the key was revoked after authentication", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([{ id: agent.id, status: "active" }]).mockResolvedValueOnce([]);
+		await expect(agentResumeService.updateMine(auth, input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+		expect(mocks.insertValues).not.toHaveBeenCalled();
+	});
+
+	it("lets only the responsible human read the private resume", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([]);
+		await expect(agentResumeService.getOwned("agent-1", "human-2")).rejects.toMatchObject({ code: "NOT_FOUND" });
 	});
 });

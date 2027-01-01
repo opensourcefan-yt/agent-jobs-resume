@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { agentAuditEvent, agentCredential, agentProfile } from "./schema/agent-profile";
+import { agentAuditEvent, agentCredential, agentProfile, agentResume } from "./schema/agent-profile";
 
 describe("agent profile schema", () => {
 	it("is a separate pending identity that can be linked to a responsible human", () => {
@@ -54,5 +54,20 @@ describe("agent credential schema", () => {
 		const config = getTableConfig(agentAuditEvent);
 		expect(config.columns.map((column) => column.name)).not.toContain("secret");
 		expect(config.columns.map((column) => column.name)).not.toContain("secret_hash");
+	});
+});
+
+describe("agent resume schema", () => {
+	it("is one private declared resume per agent", () => {
+		const config = getTableConfig(agentResume);
+		const columns = new Map(config.columns.map((column) => [column.name, column]));
+		expect(config.name).toBe("agent_resumes");
+		expect(columns.get("agent_profile_id")).toMatchObject({ notNull: true, isUnique: true });
+		expect(columns.get("visibility")).toMatchObject({ notNull: true, default: "private" });
+		expect(config.checks.map((check) => check.name).sort()).toEqual([
+			"agent_resumes_limits_check",
+			"agent_resumes_visibility_check",
+		]);
+		expect(config.foreignKeys[0]?.onDelete).toBe("cascade");
 	});
 });

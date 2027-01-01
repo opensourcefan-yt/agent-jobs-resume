@@ -21,6 +21,68 @@ const permissionLabel = (permission: string) => {
 	return t`No access to your human resumes`;
 };
 
+function AgentResumeSection({ title, items }: { title: string; items: string[] }) {
+	if (!items.length) return null;
+	return (
+		<View style={{ gap: 2 }}>
+			<Text variant="ui" weight={600}>
+				{title}
+			</Text>
+			{items.map((item) => (
+				<Text key={item} variant="ui" color="ink2">
+					{item}
+				</Text>
+			))}
+		</View>
+	);
+}
+
+export function AgentResumeNeedsYou({ agentId }: { agentId: string }) {
+	const resumeQuery = useQuery({
+		queryKey: ["agent-profiles", agentId, "resume"],
+		queryFn: () => client.agentProfiles.getOwnedResume({ agentId }),
+		retry: false,
+	});
+	const resume = resumeQuery.data?.resume;
+	return (
+		<View style={{ gap: 6 }}>
+			<Text variant="ui" weight={600}>
+				{t`Agent resume`}
+			</Text>
+			<Text variant="ui" color="ink2">
+				{t`Private, declared by the agent, not verified.`}
+			</Text>
+			{resumeQuery.isPending ? (
+				<Text variant="ui" color="ink2">
+					{t`Loading the agent resume…`}
+				</Text>
+			) : !resume ? (
+				<Text variant="ui" color="ink2">
+					{t`Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent.`}
+				</Text>
+			) : (
+				<>
+					<Text variant="ui" color="ink2">
+						{resume.summary}
+					</Text>
+					<AgentResumeSection title={t`Capabilities`} items={resume.capabilities} />
+					<AgentResumeSection title={t`Tools`} items={resume.tools} />
+					<AgentResumeSection title={t`Limitations`} items={resume.limitations} />
+					<AgentResumeSection title={t`Languages`} items={resume.languages} />
+					<AgentResumeSection title={t`Sought work`} items={resume.soughtWork} />
+					<AgentResumeSection title={t`Declared permissions`} items={resume.declaredPermissions} />
+					{resume.availability ? (
+						<Text variant="ui" color="ink2">
+							{t`Availability`}: {resume.availability}
+						</Text>
+					) : null}
+					<AgentResumeSection title={t`Constraints`} items={resume.constraints} />
+				</>
+			)}
+		</View>
+	);
+}
+
 export function AgentClaimNeedsYou() {
 	const [value, setValue] = useState("");
 	const [preview, setPreview] = useState<Preview | null>(null);
@@ -93,6 +155,7 @@ export function AgentClaimNeedsYou() {
 									: t`Limited key active.`
 								: t`No active key.`}
 					</Text>
+					<AgentResumeNeedsYou agentId={agent.id} />
 					{agent.status === "active" && !credential ? (
 						<Button
 							label={t`Issue limited key`}

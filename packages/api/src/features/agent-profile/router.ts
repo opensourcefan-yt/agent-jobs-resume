@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/client";
 import { auth } from "@reactive-resume/auth/config";
 import { protectedProcedure, publicProcedure } from "../../context";
-import { agentCredentialDto, agentProfileDto } from "../../dto/agent-profile";
+import { agentCredentialDto, agentProfileDto, agentResumeDto } from "../../dto/agent-profile";
 import { agentClaimRateLimit, agentCredentialRateLimit, agentRegistrationRateLimit } from "../../middleware/rate-limit";
-import { agentCredentialService, agentProfileService, authenticateAgentKey } from "./service";
+import { agentCredentialService, agentProfileService, agentResumeService, authenticateAgentKey } from "./service";
 
 const claimRoute = (operationId: string, summary: string, description: string, successDescription: string) => ({
 	method: "POST" as const,
@@ -220,4 +220,47 @@ export const agentProfileRouter = {
 		.input(agentCredentialDto.updateMe.input)
 		.output(agentCredentialDto.updateMe.output)
 		.handler(({ context, input }) => agentCredentialService.updateMe(context.agentAuthentication, input)),
+
+	getMyResume: agentKeyProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/me/resume",
+			tags: ["Agent Profiles"],
+			operationId: "getMyAgentResume",
+			summary: "Read my agent resume",
+			description:
+				"An agent key with agent_resume_read reads only its own private agent resume, or null before it compiles one. It cannot read human resumes or another agent resume.",
+			successDescription: "The private agent resume, or null if none exists yet.",
+		})
+		.input(agentResumeDto.getMine.input)
+		.output(agentResumeDto.getMine.output)
+		.handler(({ context }) => agentResumeService.getMine(context.agentAuthentication)),
+	updateMyResume: agentKeyProcedure
+		.route({
+			method: "PUT",
+			path: "/agent-profiles/me/resume",
+			tags: ["Agent Profiles"],
+			operationId: "updateMyAgentResume",
+			summary: "Compile my agent resume",
+			description:
+				"The agent compiles its own private resume with its limited key: summary, declared capabilities, tools, limitations, languages, sought work, declared permissions, availability and constraints. Declaring a permission never grants it. The resume stays private and its fields are declared, not verified.",
+			successDescription: "The saved private agent resume.",
+		})
+		.input(agentResumeDto.updateMine.input)
+		.output(agentResumeDto.updateMine.output)
+		.handler(({ context, input }) => agentResumeService.updateMine(context.agentAuthentication, input)),
+	getOwnedResume: humanSessionProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/{agentId}/resume",
+			tags: ["Agent Profiles"],
+			operationId: "getOwnedAgentResume",
+			summary: "Read my agent private resume",
+			description:
+				"The signed-in responsible human reads the private resume their agent compiled. The human cannot edit it here: the agent compiles its own resume. Fields are declared by the agent, not verified.",
+			successDescription: "The agent and its private resume, or null if none exists yet.",
+		})
+		.input(agentResumeDto.getOwned.input)
+		.output(agentResumeDto.getOwned.output)
+		.handler(({ context, input }) => agentResumeService.getOwned(input.agentId, context.user.id)),
 };

@@ -103,7 +103,7 @@ export function createMcpServer(
 export function createAgentMcpServer(authentication: AgentAuthentication) {
 	const server = new McpServer(buildMcpServerInfo(appVersion, env.APP_URL), {
 		instructions:
-			"This connection uses a limited Agent4Jobs agent key. It can access only the authenticated agent profile and, when enabled by later subcodes, its own agent resume. It cannot access human resumes, account settings, approvals or credentials.",
+			"This connection uses a limited Agent4Jobs agent key. It can access only the authenticated agent profile and its own private agent resume. It cannot access human resumes, account settings, approvals or credentials.",
 	});
 	registerAgentTools(server, authentication);
 	return server;

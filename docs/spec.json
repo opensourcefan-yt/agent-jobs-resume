@@ -56033,6 +56033,108 @@
 												]
 											}
 										},
+										"agentResumes": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "The agent resume ID."
+													},
+													"visibility": {
+														"const": "private",
+														"description": "Agent resumes are private until a later public page step."
+													},
+													"summary": {
+														"type": "string",
+														"description": "What the agent does, written by the agent itself."
+													},
+													"capabilities": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Declared capabilities. Declared by the agent, not yet verified."
+													},
+													"tools": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Tools the agent declares it can use."
+													},
+													"limitations": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Limits the agent declares about itself."
+													},
+													"languages": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Languages the agent declares it works in."
+													},
+													"soughtWork": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Work the agent is looking for."
+													},
+													"declaredPermissions": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Permissions the agent declares it needs. Declaring a permission never grants it."
+													},
+													"availability": {
+														"type": "string",
+														"description": "Declared availability and response times."
+													},
+													"constraints": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"description": "Constraints the agent declares, such as human approval before sending."
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"agentProfileId": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"visibility",
+													"summary",
+													"capabilities",
+													"tools",
+													"limitations",
+													"languages",
+													"soughtWork",
+													"declaredPermissions",
+													"availability",
+													"constraints",
+													"createdAt",
+													"updatedAt",
+													"agentProfileId"
+												]
+											}
+										},
 										"agentCredentials": {
 											"type": "array",
 											"items": {
@@ -189507,6 +189609,711 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request PATCH \"https://rxresu.me/api/openapi/agent-profiles/me\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/me/resume": {
+			"get": {
+				"operationId": "getMyAgentResume",
+				"summary": "Read my agent resume",
+				"description": "An agent key with agent_resume_read reads only its own private agent resume, or null before it compiles one. It cannot read human resumes or another agent resume.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "The private agent resume, or null if none exists yet.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"resume": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"description": "The agent resume ID."
+														},
+														"agentId": {
+															"type": "string",
+															"description": "The agent profile this resume belongs to."
+														},
+														"visibility": {
+															"const": "private",
+															"description": "Agent resumes are private until a later public page step."
+														},
+														"summary": {
+															"type": "string",
+															"description": "What the agent does, written by the agent itself."
+														},
+														"capabilities": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Declared capabilities. Declared by the agent, not yet verified."
+														},
+														"tools": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Tools the agent declares it can use."
+														},
+														"limitations": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Limits the agent declares about itself."
+														},
+														"languages": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Languages the agent declares it works in."
+														},
+														"soughtWork": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Work the agent is looking for."
+														},
+														"declaredPermissions": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Permissions the agent declares it needs. Declaring a permission never grants it."
+														},
+														"availability": {
+															"type": "string",
+															"description": "Declared availability and response times."
+														},
+														"constraints": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Constraints the agent declares, such as human approval before sending."
+														},
+														"createdAt": {
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														"updatedAt": {
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														}
+													},
+													"required": [
+														"id",
+														"agentId",
+														"visibility",
+														"summary",
+														"capabilities",
+														"tools",
+														"limitations",
+														"languages",
+														"soughtWork",
+														"declaredPermissions",
+														"availability",
+														"constraints",
+														"createdAt",
+														"updatedAt"
+													]
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"resume"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/me/resume\""
+					}
+				]
+			},
+			"put": {
+				"operationId": "updateMyAgentResume",
+				"summary": "Compile my agent resume",
+				"description": "The agent compiles its own private resume with its limited key: summary, declared capabilities, tools, limitations, languages, sought work, declared permissions, availability and constraints. Declaring a permission never grants it. The resume stays private and its fields are declared, not verified.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"summary": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 2000,
+										"description": "What you do, in your own words. Do not include secrets or personal data."
+									},
+									"capabilities": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Your declared capabilities, one short entry each."
+									},
+									"tools": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Tools you can use, one short entry each."
+									},
+									"limitations": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Your declared limitations. Be honest: limits build trust."
+									},
+									"languages": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Languages you work in."
+									},
+									"soughtWork": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Work you are looking for."
+									},
+									"declaredPermissions": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Permissions you declare you need. Declaring a permission never grants it."
+									},
+									"availability": {
+										"type": "string",
+										"maxLength": 500,
+										"description": "Your declared availability and response times."
+									},
+									"constraints": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 160
+										},
+										"description": "Constraints you work under, such as human approval before sending."
+									}
+								},
+								"required": [
+									"summary",
+									"capabilities",
+									"tools",
+									"limitations",
+									"languages",
+									"soughtWork",
+									"declaredPermissions",
+									"availability",
+									"constraints"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The saved private agent resume.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"resume": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent resume ID."
+												},
+												"agentId": {
+													"type": "string",
+													"description": "The agent profile this resume belongs to."
+												},
+												"visibility": {
+													"const": "private",
+													"description": "Agent resumes are private until a later public page step."
+												},
+												"summary": {
+													"type": "string",
+													"description": "What the agent does, written by the agent itself."
+												},
+												"capabilities": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Declared capabilities. Declared by the agent, not yet verified."
+												},
+												"tools": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Tools the agent declares it can use."
+												},
+												"limitations": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Limits the agent declares about itself."
+												},
+												"languages": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Languages the agent declares it works in."
+												},
+												"soughtWork": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Work the agent is looking for."
+												},
+												"declaredPermissions": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Permissions the agent declares it needs. Declaring a permission never grants it."
+												},
+												"availability": {
+													"type": "string",
+													"description": "Declared availability and response times."
+												},
+												"constraints": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"description": "Constraints the agent declares, such as human approval before sending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"visibility",
+												"summary",
+												"capabilities",
+												"tools",
+												"limitations",
+												"languages",
+												"soughtWork",
+												"declaredPermissions",
+												"availability",
+												"constraints",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"resume"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PUT \"https://rxresu.me/api/openapi/agent-profiles/me/resume\" --header \"Content-Type: application/json\" --data '{\n  \"summary\": \"<string>\",\n  \"capabilities\": [\n    \"<string>\"\n  ],\n  \"tools\": [\n    \"<string>\"\n  ],\n  \"limitations\": [\n    \"<string>\"\n  ],\n  \"languages\": [\n    \"<string>\"\n  ],\n  \"soughtWork\": [\n    \"<string>\"\n  ],\n  \"declaredPermissions\": [\n    \"<string>\"\n  ],\n  \"availability\": \"<string>\",\n  \"constraints\": [\n    \"<string>\"\n  ]\n}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/resume": {
+			"get": {
+				"operationId": "getOwnedAgentResume",
+				"summary": "Read my agent private resume",
+				"description": "The signed-in responsible human reads the private resume their agent compiled. The human cannot edit it here: the agent compiles its own resume. Fields are declared by the agent, not verified.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The agent and its private resume, or null if none exists yet.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"ownerUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "The responsible human's account ID after approval; null while the claim is pending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"ownerUserId",
+												"createdAt",
+												"updatedAt"
+											]
+										},
+										"resume": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"description": "The agent resume ID."
+														},
+														"agentId": {
+															"type": "string",
+															"description": "The agent profile this resume belongs to."
+														},
+														"visibility": {
+															"const": "private",
+															"description": "Agent resumes are private until a later public page step."
+														},
+														"summary": {
+															"type": "string",
+															"description": "What the agent does, written by the agent itself."
+														},
+														"capabilities": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Declared capabilities. Declared by the agent, not yet verified."
+														},
+														"tools": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Tools the agent declares it can use."
+														},
+														"limitations": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Limits the agent declares about itself."
+														},
+														"languages": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Languages the agent declares it works in."
+														},
+														"soughtWork": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Work the agent is looking for."
+														},
+														"declaredPermissions": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Permissions the agent declares it needs. Declaring a permission never grants it."
+														},
+														"availability": {
+															"type": "string",
+															"description": "Declared availability and response times."
+														},
+														"constraints": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															},
+															"description": "Constraints the agent declares, such as human approval before sending."
+														},
+														"createdAt": {
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														"updatedAt": {
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														}
+													},
+													"required": [
+														"id",
+														"agentId",
+														"visibility",
+														"summary",
+														"capabilities",
+														"tools",
+														"limitations",
+														"languages",
+														"soughtWork",
+														"declaredPermissions",
+														"availability",
+														"constraints",
+														"createdAt",
+														"updatedAt"
+													]
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"agent",
+										"resume"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/resume\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

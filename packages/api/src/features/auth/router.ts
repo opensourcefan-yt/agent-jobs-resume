@@ -18,7 +18,7 @@ import { accountBackupLimits, accountUploadSkipReasons } from "@reactive-resume/
 import { localeSchema } from "@reactive-resume/utils/locale";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { protectedProcedure, publicProcedure } from "../../context";
-import { agentProfileSchema } from "../../dto/agent-profile";
+import { agentProfileSchema, agentResumeSchema } from "../../dto/agent-profile";
 import { applicationDto } from "../../dto/application";
 import {
 	savedItemSchema,
@@ -408,6 +408,9 @@ export const authRouter = {
 					),
 				}),
 				agentProfiles: z.array(agentProfileSchema.extend({ claimExpiresAt: z.date().nullable() })).optional(),
+				agentResumes: z
+					.array(agentResumeSchema.omit({ agentId: true }).extend({ agentProfileId: z.string() }))
+					.optional(),
 				agentCredentials: z
 					.array(
 						z.object({

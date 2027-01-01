@@ -200,6 +200,69 @@ export function AgentClaimNeedsYou() {
 	);
 }
 
+function AgentResumeSection({ title, items }: { title: string; items: string[] }) {
+	if (!items.length) return null;
+	return (
+		<div className="mt-2">
+			<p className="text-sm font-medium text-ink">{title}</p>
+			<ul className="mt-1 list-disc ps-5 text-sm leading-6 text-ink-2">
+				{items.map((item) => (
+					<li key={item}>{item}</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+
+export function AgentResumeNeedsYou({ agentId }: { agentId: string }) {
+	const resumeQuery = useQuery({
+		...orpc.agentProfiles.getOwnedResume.queryOptions({ input: { agentId } }),
+		retry: false,
+	});
+	const resume = resumeQuery.data?.resume;
+	return (
+		<div className="mt-3 rounded-lg bg-sunken p-3">
+			<p className="text-sm font-semibold text-ink">
+				<Trans>Agent resume</Trans>{" "}
+				<span className="font-normal text-ink-3">
+					<Trans>private, declared by the agent, not verified</Trans>
+				</span>
+			</p>
+			{resumeQuery.isPending ? (
+				<p className="mt-1 text-sm text-ink-2">
+					<Trans>Loading the agent resume…</Trans>
+				</p>
+			) : !resume ? (
+				<p className="mt-1 text-sm text-ink-2">
+					<Trans>
+						Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the
+						agent.
+					</Trans>
+				</p>
+			) : (
+				<>
+					<p className="mt-1 text-sm leading-6 text-ink-2">{resume.summary}</p>
+					<AgentResumeSection title={t`Capabilities`} items={resume.capabilities} />
+					<AgentResumeSection title={t`Tools`} items={resume.tools} />
+					<AgentResumeSection title={t`Limitations`} items={resume.limitations} />
+					<AgentResumeSection title={t`Languages`} items={resume.languages} />
+					<AgentResumeSection title={t`Sought work`} items={resume.soughtWork} />
+					<AgentResumeSection title={t`Declared permissions`} items={resume.declaredPermissions} />
+					{resume.availability ? (
+						<p className="mt-2 text-sm text-ink-2">
+							<span className="font-medium text-ink">
+								<Trans>Availability</Trans>:
+							</span>{" "}
+							{resume.availability}
+						</p>
+					) : null}
+					<AgentResumeSection title={t`Constraints`} items={resume.constraints} />
+				</>
+			)}
+		</div>
+	);
+}
+
 export function AgentKeysNeedsYou() {
 	const queryClient = useQueryClient();
 	const [, copy] = useCopyToClipboard();
@@ -259,6 +322,7 @@ export function AgentKeysNeedsYou() {
 									: t`Limited key active until ${credential.expiresAt.toLocaleDateString()}.`
 								: t`No active key.`}
 					</p>
+					<AgentResumeNeedsYou agentId={agent.id} />
 					<div className="mt-2 flex flex-wrap gap-2">
 						{agent.status === "active" && !credential ? (
 							<Button

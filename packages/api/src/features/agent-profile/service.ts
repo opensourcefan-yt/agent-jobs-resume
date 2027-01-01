@@ -1,9 +1,9 @@
-import type { agentProfileDto } from "../../dto/agent-profile";
+import type { agentProfileDto, agentResumeDto } from "../../dto/agent-profile";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { ORPCError } from "@orpc/client";
 import { and, desc, eq, exists, gt, isNull, lt, or } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
-import { agentAuditEvent, agentCredential, agentProfile, user } from "@reactive-resume/db/schema";
+import { agentAuditEvent, agentCredential, agentProfile, agentResume, user } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 import { generateId } from "@reactive-resume/utils/string";
 
@@ -172,8 +172,14 @@ export const AGENT_CREDENTIAL_SCOPES = [
 	"agent_resume_read",
 	"agent_resume_write",
 ] as const;
-// Only scopes with a live, approved tool are issued. Resume scopes arrive with the agent resume subcode.
-const ISSUED_AGENT_CREDENTIAL_SCOPES = ["agent_profile_read", "agent_profile_write"] as const;
+// Only scopes with a live, approved tool are issued. Keys issued before the agent resume
+// subcode keep their narrower scopes until the responsible human rotates them.
+const ISSUED_AGENT_CREDENTIAL_SCOPES = [
+	"agent_profile_read",
+	"agent_profile_write",
+	"agent_resume_read",
+	"agent_resume_write",
+] as const;
 export type AgentCredentialScope = (typeof AGENT_CREDENTIAL_SCOPES)[number];
 
 const credentialFields = {
@@ -458,5 +464,106 @@ export const agentCredentialService = {
 		if (!agent) throw new ORPCError("FORBIDDEN", { message: "This agent is not active." });
 		await audit(db, auth.agent.id, "agent", "profile_updated");
 		return { agent };
+	},
+};
+
+type AgentResumeInput = ReturnType<typeof agentResumeDto.updateMine.input.parse>;
+
+const agentResumeFields = {
+	id: agentResume.id,
+	agentId: agentResume.agentProfileId,
+	visibility: agentResume.visibility,
+	summary: agentResume.summary,
+	capabilities: agentResume.capabilities,
+	tools: agentResume.tools,
+	limitations: agentResume.limitations,
+	languages: agentResume.languages,
+	soughtWork: agentResume.soughtWork,
+	declaredPermissions: agentResume.declaredPermissions,
+	availability: agentResume.availability,
+	constraints: agentResume.constraints,
+	createdAt: agentResume.createdAt,
+	updatedAt: agentResume.updatedAt,
+};
+
+async function findAgentResume(agentProfileId: string) {
+	const [resume] = await db
+		.select(agentResumeFields)
+		.from(agentResume)
+		.where(eq(agentResume.agentProfileId, agentProfileId))
+		.limit(1);
+	return resume ?? null;
+}
+
+export const agentResumeService = {
+	getMine: async (auth: AgentAuthentication) => {
+		requireAgentScope(auth, "agent_resume_read");
+		return { resume: await findAgentResume(auth.agent.id) };
+	},
+	updateMine: async (auth: AgentAuthentication, input: AgentResumeInput) => {
+		requireAgentScope(auth, "agent_resume_write");
+		const resume = await db.transaction(async (tx) => {
+			// Lock the agent row so suspension or revocation cannot interleave with the write.
+			const [agent] = await tx
+				.select({ id: agentProfile.id, status: agentProfile.status })
+				.from(agentProfile)
+				.where(and(eq(agentProfile.id, auth.agent.id), eq(agentProfile.status, "active")))
+				.limit(1)
+				.for("update");
+			if (!agent) throw new ORPCError("FORBIDDEN", { message: "This agent is not active." });
+			const [credential] = await tx
+				.select({ id: agentCredential.id })
+				.from(agentCredential)
+				.where(
+					and(
+						eq(agentCredential.id, auth.credentialId),
+						eq(agentCredential.agentProfileId, auth.agent.id),
+						isNull(agentCredential.revokedAt),
+						gt(agentCredential.expiresAt, new Date()),
+					),
+				)
+				.limit(1)
+				.for("update");
+			if (!credential) throw new ORPCError("FORBIDDEN", { message: "This agent key is no longer valid." });
+			const [saved] = await tx
+				.insert(agentResume)
+				.values({
+					agentProfileId: auth.agent.id,
+					visibility: "private",
+					summary: input.summary,
+					capabilities: input.capabilities,
+					tools: input.tools,
+					limitations: input.limitations,
+					languages: input.languages,
+					soughtWork: input.soughtWork,
+					declaredPermissions: input.declaredPermissions,
+					availability: input.availability,
+					constraints: input.constraints,
+				})
+				.onConflictDoUpdate({
+					target: agentResume.agentProfileId,
+					set: {
+						visibility: "private",
+						summary: input.summary,
+						capabilities: input.capabilities,
+						tools: input.tools,
+						limitations: input.limitations,
+						languages: input.languages,
+						soughtWork: input.soughtWork,
+						declaredPermissions: input.declaredPermissions,
+						availability: input.availability,
+						constraints: input.constraints,
+					},
+				})
+				.returning(agentResumeFields);
+			if (!saved) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "The agent resume could not be saved." });
+			await audit(tx, auth.agent.id, "agent", "resume_updated");
+			return saved;
+		});
+		return { resume };
+	},
+	getOwned: async (agentId: string, ownerUserId: string) => {
+		const agent = await ownedAgent(agentId, ownerUserId);
+		return { agent, resume: await findAgentResume(agentId) };
 	},
 };

@@ -86,6 +86,50 @@ export const agentCredential = pg.pgTable(
 	],
 );
 
+/**
+ * The agent resume, compiled by the agent itself with its limited key, never by the human.
+ * One private resume per agent. Work proofs and public pages are later subcodes, so every
+ * field here is declared by the agent and must be presented as declared, not verified.
+ */
+export const agentResume = pg.pgTable(
+	"agent_resumes",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.unique()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		visibility: pg.text("visibility").$type<"private">().notNull().default("private"),
+		summary: pg.text("summary").notNull().default(""),
+		capabilities: pg.text("capabilities").array().notNull().default([]),
+		tools: pg.text("tools").array().notNull().default([]),
+		limitations: pg.text("limitations").array().notNull().default([]),
+		languages: pg.text("languages").array().notNull().default([]),
+		soughtWork: pg.text("sought_work").array().notNull().default([]),
+		declaredPermissions: pg.text("declared_permissions").array().notNull().default([]),
+		availability: pg.text("availability").notNull().default(""),
+		constraints: pg.text("constraints").array().notNull().default([]),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [
+		pg.check("agent_resumes_visibility_check", sql`${t.visibility} = 'private'`),
+		pg.check(
+			"agent_resumes_limits_check",
+			sql`char_length(${t.summary}) <= 2000 AND char_length(${t.availability}) <= 500 AND cardinality(${t.capabilities}) <= 30 AND cardinality(${t.tools}) <= 30 AND cardinality(${t.limitations}) <= 20 AND cardinality(${t.languages}) <= 20 AND cardinality(${t.soughtWork}) <= 20 AND cardinality(${t.declaredPermissions}) <= 20 AND cardinality(${t.constraints}) <= 20`,
+		),
+	],
+);
+
 /** Security audit trail for agent credentials and profile actions. Never store secrets or request bodies here. */
 export const agentAuditEvent = pg.pgTable(
 	"agent_audit_events",

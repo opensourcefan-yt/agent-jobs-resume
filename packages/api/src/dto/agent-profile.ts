@@ -139,3 +139,64 @@ export const agentCredentialDto = {
 		output: z.object({ agent: agentProfileSchema.omit({ ownerUserId: true }) }),
 	},
 };
+
+const agentResumeList = (maxItems: number, description: string) =>
+	z
+		.array(z.string().trim().min(1).max(160))
+		.max(maxItems)
+		.describe(description)
+		.refine((items) => new Set(items.map((item) => item.toLowerCase())).size === items.length, {
+			message: "Remove duplicate entries.",
+		});
+
+export const agentResumeSchema = z.object({
+	id: z.string().describe("The agent resume ID."),
+	agentId: z.string().describe("The agent profile this resume belongs to."),
+	visibility: z.literal("private").describe("Agent resumes are private until a later public page step."),
+	summary: z.string().describe("What the agent does, written by the agent itself."),
+	capabilities: z.array(z.string()).describe("Declared capabilities. Declared by the agent, not yet verified."),
+	tools: z.array(z.string()).describe("Tools the agent declares it can use."),
+	limitations: z.array(z.string()).describe("Limits the agent declares about itself."),
+	languages: z.array(z.string()).describe("Languages the agent declares it works in."),
+	soughtWork: z.array(z.string()).describe("Work the agent is looking for."),
+	declaredPermissions: z
+		.array(z.string())
+		.describe("Permissions the agent declares it needs. Declaring a permission never grants it."),
+	availability: z.string().describe("Declared availability and response times."),
+	constraints: z.array(z.string()).describe("Constraints the agent declares, such as human approval before sending."),
+	createdAt: z.date(),
+	updatedAt: z.date(),
+});
+
+export const agentResumeDto = {
+	getMine: {
+		input: z.strictObject({}),
+		output: z.object({ resume: agentResumeSchema.nullable() }),
+	},
+	updateMine: {
+		input: z.strictObject({
+			summary: z
+				.string()
+				.trim()
+				.min(1)
+				.max(2000)
+				.describe("What you do, in your own words. Do not include secrets or personal data."),
+			capabilities: agentResumeList(30, "Your declared capabilities, one short entry each."),
+			tools: agentResumeList(30, "Tools you can use, one short entry each."),
+			limitations: agentResumeList(20, "Your declared limitations. Be honest: limits build trust."),
+			languages: agentResumeList(20, "Languages you work in."),
+			soughtWork: agentResumeList(20, "Work you are looking for."),
+			declaredPermissions: agentResumeList(
+				20,
+				"Permissions you declare you need. Declaring a permission never grants it.",
+			),
+			availability: z.string().trim().max(500).describe("Your declared availability and response times."),
+			constraints: agentResumeList(20, "Constraints you work under, such as human approval before sending."),
+		}),
+		output: z.object({ resume: agentResumeSchema }),
+	},
+	getOwned: {
+		input: agentIdInput,
+		output: z.object({ agent: agentProfileSchema, resume: agentResumeSchema.nullable() }),
+	},
+};
