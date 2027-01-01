@@ -13,8 +13,10 @@ import { AuthFoot, AuthTitle } from "../components/auth-page";
 import { ConnectingClient } from "../components/connecting-client";
 import { GuestTransferNote } from "../components/guest-banner";
 import { SocialAuth } from "../components/social-auth";
+import { TurnstileCheck } from "../components/turnstile";
 import { getAuthRedirectOptions, getOAuthSignInOptions, isOAuthRedirect } from "../redirect";
 import { PasswordInput } from "@/components/input/password-input";
+import { HumanAgentTabs } from "@/features/agent-profile/claim";
 import { authClient } from "@/libs/auth/client";
 import { sessionQueryKey } from "@/libs/root-context";
 import { useAppForm } from "@/libs/tanstack-form";
@@ -61,7 +63,10 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 	const router = useRouter();
 	const navigate = useNavigate();
 	// A server without email sends no verification link, so there's nothing to mention.
-	const smtpEnabled = useRouteContext({ strict: false }).flags?.smtpEnabled ?? false;
+	const flags = useRouteContext({ strict: false }).flags;
+	const smtpEnabled = flags?.smtpEnabled ?? false;
+	const turnstileSiteKey = flags?.turnstileSiteKey;
+	const [captchaToken, setCaptchaToken] = useState("");
 	// The username is made from the email address unless they ask to choose one.
 	const [ownUsername, setOwnUsername] = useState(false);
 
@@ -82,6 +87,7 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 				displayUsername: value.username,
 				callbackURL: callbackURL ?? "/dashboard",
 				...(!createPrompt ? oauthOptions : {}),
+				fetchOptions: { headers: captchaToken ? { "x-captcha-response": captchaToken } : {} },
 			});
 
 			if (error) {
@@ -148,93 +154,124 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 
 			{isGuest && <GuestTransferNote signUp />}
 
-			{!disableEmailAuth && (
-				<form
-					noValidate
-					className={isGuest ? "mt-5 flex flex-col gap-5" : "mt-7 flex flex-col gap-5"}
-					onSubmit={(event) => {
-						event.preventDefault();
-						event.stopPropagation();
-						void form.handleSubmit();
-					}}
-				>
-					<form.Field name="name">
-						{(field) => (
-							<FormItem data-route-focus hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
-								<FormLabel>
-									<Trans comment="Label for full name input on registration form">Name</Trans>
-								</FormLabel>
-								<FormControl
-									render={
-										<Input
-											minLength={1}
-											maxLength={64}
-											autoComplete="section-register name"
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-										/>
-									}
-								/>
-								<FormMessage errors={field.state.meta.errors} />
-							</FormItem>
-						)}
-					</form.Field>
-
-					<form.Field name="email">
-						{(field) => (
-							<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
-								<FormLabel>
-									<Trans comment="Label for email input on registration form">Email address</Trans>
-								</FormLabel>
-								<FormControl
-									render={
-										<Input
-											type="email"
-											autoComplete="section-register email"
-											className="lowercase"
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-										/>
-									}
-								/>
-								{!ownUsername && (
-									<FormDescription>
-										<Trans>
-											Your username is made from your email.{" "}
-											<button
-												type="button"
-												className="font-medium text-accent-text underline-offset-4 hover:underline"
-												onClick={() => setOwnUsername(true)}
-											>
-												Choose your own
-											</button>
-										</Trans>
-									</FormDescription>
-								)}
-								<FormMessage errors={field.state.meta.errors} />
-							</FormItem>
-						)}
-					</form.Field>
-
-					{ownUsername && (
-						<form.Field name="username">
+			<HumanAgentTabs>
+				{!disableEmailAuth && (
+					<form
+						noValidate
+						className={isGuest ? "mt-5 flex flex-col gap-5" : "mt-7 flex flex-col gap-5"}
+						onSubmit={(event) => {
+							event.preventDefault();
+							event.stopPropagation();
+							void form.handleSubmit();
+						}}
+					>
+						<form.Field name="name">
 							{(field) => (
-								<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
+								<FormItem data-route-focus hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
 									<FormLabel>
-										<Trans comment="Label for username input on registration form">Username</Trans>
+										<Trans comment="Label for full name input on registration form">Name</Trans>
 									</FormLabel>
 									<FormControl
 										render={
 											<Input
-												minLength={3}
+												minLength={1}
 												maxLength={64}
-												autoComplete="section-register username"
-												autoFocus
-												dir="ltr"
+												autoComplete="section-register name"
+												name={field.name}
+												value={field.state.value}
+												onBlur={field.handleBlur}
+												onChange={(event) => field.handleChange(event.target.value)}
+											/>
+										}
+									/>
+									<FormMessage errors={field.state.meta.errors} />
+								</FormItem>
+							)}
+						</form.Field>
+
+						<form.Field name="email">
+							{(field) => (
+								<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
+									<FormLabel>
+										<Trans comment="Label for email input on registration form">Email address</Trans>
+									</FormLabel>
+									<FormControl
+										render={
+											<Input
+												type="email"
+												autoComplete="section-register email"
+												className="lowercase"
+												name={field.name}
+												value={field.state.value}
+												onBlur={field.handleBlur}
+												onChange={(event) => field.handleChange(event.target.value)}
+											/>
+										}
+									/>
+									{!ownUsername && (
+										<FormDescription>
+											<Trans>
+												Your username is made from your email.{" "}
+												<button
+													type="button"
+													className="font-medium text-accent-text underline-offset-4 hover:underline"
+													onClick={() => setOwnUsername(true)}
+												>
+													Choose your own
+												</button>
+											</Trans>
+										</FormDescription>
+									)}
+									<FormMessage errors={field.state.meta.errors} />
+								</FormItem>
+							)}
+						</form.Field>
+
+						{ownUsername && (
+							<form.Field name="username">
+								{(field) => (
+									<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
+										<FormLabel>
+											<Trans comment="Label for username input on registration form">Username</Trans>
+										</FormLabel>
+										<FormControl
+											render={
+												<Input
+													minLength={3}
+													maxLength={64}
+													autoComplete="section-register username"
+													autoFocus
+													dir="ltr"
+													name={field.name}
+													value={field.state.value}
+													onBlur={field.handleBlur}
+													onChange={(event) => field.handleChange(event.target.value)}
+												/>
+											}
+										/>
+										<FormDescription>
+											<Trans comment="Hint under the optional username field on registration form">
+												Leave it empty to make one from your email. You can change it in Settings.
+											</Trans>
+										</FormDescription>
+										<FormMessage errors={field.state.meta.errors} />
+									</FormItem>
+								)}
+							</form.Field>
+						)}
+
+						<form.Field name="password">
+							{(field) => (
+								<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
+									<FormLabel>
+										<Trans comment="Label for password input on registration form">Password</Trans>
+									</FormLabel>
+									<FormControl
+										render={
+											<PasswordInput
+												minLength={8}
+												maxLength={64}
+												autoComplete="section-register new-password"
 												name={field.name}
 												value={field.state.value}
 												onBlur={field.handleBlur}
@@ -243,61 +280,33 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 										}
 									/>
 									<FormDescription>
-										<Trans comment="Hint under the optional username field on registration form">
-											Leave it empty to make one from your email. You can change it in Settings.
+										<Trans comment="Password rule shown under the password field on registration form">
+											At least 8 characters.
 										</Trans>
 									</FormDescription>
 									<FormMessage errors={field.state.meta.errors} />
 								</FormItem>
 							)}
 						</form.Field>
-					)}
 
-					<form.Field name="password">
-						{(field) => (
-							<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
-								<FormLabel>
-									<Trans comment="Label for password input on registration form">Password</Trans>
-								</FormLabel>
-								<FormControl
-									render={
-										<PasswordInput
-											minLength={8}
-											maxLength={64}
-											autoComplete="section-register new-password"
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-										/>
-									}
-								/>
-								<FormDescription>
-									<Trans comment="Password rule shown under the password field on registration form">
-										At least 8 characters.
-									</Trans>
-								</FormDescription>
-								<FormMessage errors={field.state.meta.errors} />
-							</FormItem>
-						)}
-					</form.Field>
+						{turnstileSiteKey && <TurnstileCheck siteKey={turnstileSiteKey} onToken={setCaptchaToken} />}
+						<Button type="submit" size="lg" className="mt-1 w-full leading-5" disabled={isSubmitting}>
+							<Trans comment="Primary action button label on registration form">Create account</Trans>
+						</Button>
+					</form>
+				)}
 
-					<Button type="submit" size="lg" className="mt-1 w-full leading-5" disabled={isSubmitting}>
-						<Trans comment="Primary action button label on registration form">Create account</Trans>
-					</Button>
-				</form>
-			)}
+				<SocialAuth signUp rule={!disableEmailAuth} />
 
-			<SocialAuth signUp rule={!disableEmailAuth} />
-
-			<AuthFoot>
-				<Trans>
-					Already have an account?{" "}
-					<Link to="/auth/login" search={{ callbackURL, reauthenticate }}>
-						Sign in
-					</Link>
-				</Trans>
-			</AuthFoot>
+				<AuthFoot>
+					<Trans>
+						Already have an account?{" "}
+						<Link to="/auth/login" search={{ callbackURL, reauthenticate }}>
+							Sign in
+						</Link>
+					</Trans>
+				</AuthFoot>
+			</HumanAgentTabs>
 		</>
 	);
 }

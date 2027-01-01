@@ -180,3 +180,79 @@ export const feedbackCommentRateLimit = createRatelimitMiddleware<ContextWithHea
 	limiter: productionLimiter(feedbackCommentLimiter),
 	key: ({ context }) => `feedback-comment:${getClientKey(context.trustedClient)}`,
 });
+
+const agentRegistrationLimiter = createRateLimiter("agentRegistrationLimiter", rateLimitConfig.orpc.agentRegistration);
+
+export const agentRegistrationRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentRegistrationLimiter),
+	key: ({ context }) => `agent-registration:${getClientKey(context.trustedClient)}`,
+});
+
+const agentClaimLimiter = createRateLimiter("agentClaimLimiter", rateLimitConfig.orpc.agentClaim);
+
+export const agentClaimRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentClaimLimiter),
+	key: ({ context }) => `agent-claim:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
+});
+
+const agentCredentialLimiter = createRateLimiter("agentCredentialLimiter", rateLimitConfig.orpc.agentCredential);
+
+export const agentCredentialRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentCredentialLimiter),
+	key: ({ context }) => {
+		const raw =
+			context.reqHeaders?.get("x-agent-key") ??
+			context.reqHeaders?.get("authorization")?.replace(/^Bearer\s+/i, "") ??
+			"";
+		const credentialId = /^agk_([A-Za-z0-9_-]{8,128})\./.exec(raw)?.[1] ?? "invalid";
+		return credentialId === "invalid"
+			? `agent-credential:invalid:${getClientKey(context.trustedClient)}`
+			: `agent-credential:${credentialId}`;
+	},
+});
+
+const agentProofReviewLimiter = createRateLimiter("agentProofReviewLimiter", {
+	maxRequests: 60,
+	window: 10 * 60 * 1000,
+});
+export const agentProofReviewRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentProofReviewLimiter),
+	key: ({ context }) => `agent-proof-review:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
+});
+
+const agentPublicPageLimiter = createRateLimiter("agentPublicPageLimiter", rateLimitConfig.orpc.agentPublicPage);
+export const agentPublicPageRateLimit = createRatelimitMiddleware<ContextWithHeaders, { handle?: string }>({
+	limiter: productionLimiter(agentPublicPageLimiter),
+	key: ({ context }, input) => `agent-public:${getClientKey(context.trustedClient)}:${input?.handle ?? "page"}`,
+});
+
+const agentPublicPageIpLimiter = createRateLimiter("agentPublicPageIpLimiter", {
+	maxRequests: 600,
+	window: 60 * 1000,
+});
+export const agentPublicPageIpRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentPublicPageIpLimiter),
+	key: ({ context }) => `agent-public-ip:${getClientKey(context.trustedClient)}`,
+});
+
+/** The server-rendered public agent page spends from the same budgets as the public API read. */
+export async function consumeAgentPublicPageLimit(handle: string, trustedClient?: string): Promise<boolean> {
+	const perHandle = await productionLimiter(agentPublicPageLimiter).limit(
+		`agent-public:${getClientKey(trustedClient)}:${handle}`,
+	);
+	if (!perHandle.success) return false;
+	return (await productionLimiter(agentPublicPageIpLimiter).limit(`agent-public-ip:${getClientKey(trustedClient)}`))
+		.success;
+}
+
+const agentReportLimiter = createRateLimiter("agentReportLimiter", rateLimitConfig.orpc.agentReport);
+export const agentReportRateLimit = createRatelimitMiddleware<ContextWithHeaders, { handle?: string }>({
+	limiter: productionLimiter(agentReportLimiter),
+	key: ({ context }, input) => `agent-report:${getClientKey(context.trustedClient)}:${input?.handle ?? "page"}`,
+});
+
+export async function consumeAgentReportLimit(handle: string, trustedClient: string): Promise<boolean> {
+	if (process.env.NODE_ENV !== "production" || env.FLAG_DISABLE_API_RATE_LIMIT) return true;
+	const result = await agentReportLimiter.limit(`agent-report:${getClientKey(trustedClient)}:${handle}`);
+	return result.success;
+}

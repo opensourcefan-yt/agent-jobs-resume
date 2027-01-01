@@ -3040,6 +3040,30 @@ msgstr "完成第一次回顧後，本週的輕量計畫會顯示在這裡。"
 msgid "Against your requirements"
 msgstr "對照您的條件"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "智慧體"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "智慧體核准"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "智慧體已核准。您是其負責的人類。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "智慧體請求已拒絕。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "智慧體履歷"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "智慧體不填寫人類表單。"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "永遠淺色"
 msgid "Amharic"
 msgstr "阿姆哈拉語"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "智慧體透過 API 以其識別碼、名稱和描述自我介紹。它會收到一個供其負責人類使用的一次性連結。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "一個智慧體正在等待您的決定。登入或建立您的人類帳戶，然後在需要您處理中查看。"
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "你保留的回答會連同問題儲存至此應徵紀錄的筆記。"
@@ -3430,6 +3462,14 @@ msgstr "API按鍵"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "API 金鑰和 MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "身分驗證錯誤"
 msgid "authorization not answered"
 msgstr "未回答工作許可"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "授權"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "授權存取"
@@ -3982,6 +4026,10 @@ msgstr "自動儲存"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "自動儲存會依工作階段分組並保留 90 天。已命名和已寄出的版本會保留。還原前會先儲存目前狀態，因此不會遺失任何內容。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "可用性"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "無法掃描？請在應用程式中輸入此金鑰："
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "取消"
 msgid "Cancel connection"
 msgstr "取消連線"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "能力"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "高能力模型"
@@ -4603,7 +4656,7 @@ msgstr "加泰隆尼亞語"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "證書"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "檢查功能會像招募軟體一樣讀取您的履歷，並用淺顯的
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "請確認您自己寫的內容都沒有遺失。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "檢查網域是否確實是您預期的網域。社群和通用連結不能驗證工作。不要從證明連結下載或執行軟體。"
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "簡潔"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "簡潔的單欄 ATS 版面，無照片或出生日期，摘要和技能在前，經歷線性呈現，適用於國際申請。"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "將您的履歷與職缺發布進行比較"
 msgid "Complete {0} before saving."
 msgstr "儲存前請先填寫{0}。"
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "壓縮或移除較大的圖片，以保持上傳速度。"
@@ -5607,6 +5668,10 @@ msgstr "連線：{text}"
 msgid "Connections"
 msgstr "連線"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "約束"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "內容以網格形式排列。"
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "繼續"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "以訪客身分繼續"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "以負責人類身分繼續"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "為此職缺複製一份基礎履歷"
 msgid "Copy a resume for a job"
 msgstr "影印一份工作履歷"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "複製智慧體金鑰"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "複製所有問題"
@@ -5883,6 +5957,10 @@ msgstr "從職缺公告複製完整的職務說明並貼到下方。我們會替
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "把匯出檔案中的文字複製出來通讀一遍；修正任何位置錯亂的內容。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "現在複製此智慧體金鑰。它不會再次顯示。"
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "建立和變更你的文件與應徵紀錄（可完整查看每項變更
 msgid "Create and open"
 msgstr "創建並打開"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "建立並更新自己的智慧體履歷"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "建立密鑰"
@@ -7040,7 +7122,7 @@ msgstr "目前密碼"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "日期、標題、電子郵件、電話和連結，依解析器預期的
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "決定是否接受錄取"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "聲明"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "用公開連結聲明工作證明供您驗證"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "已聲明的權限"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "已聲明，未驗證"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "設計師"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "目標網域："
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "第 {position} 位數字，共 {total} 位"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "數位能力"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "已中斷連結「{name}」。"
 msgid "Disconnecting your {providerName} account…"
 msgstr "正在取消連結您的 {providerName} 帳戶…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "學歷"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "教育與培訓"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "預估超出行數變化：{change} 行。"
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "與 Europass 相容"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "與 Europass 相容的單欄版面，帶歐洲藍色條、照片、個人資料、語言級別和最終聲明。不是官方 Europass 文件。"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "歐洲"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "{0} 到期"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "清楚說明衡量方式的一項限制，同時不要低估這項工作。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "在工作區做好準備：可能的問題、你會見到的人和可講
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "在 GitHub Discussions 取得履歷意見"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "名字"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "全球"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "首頁"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "榮譽與獎項"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "人資"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "人類"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "人類或智慧體"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "匈牙利語"
@@ -10068,9 +10179,13 @@ msgstr "我可以看到這份{kind}和 {0} 的職缺公告。建議會以編輯�
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "我可以看到這份{kind}。建議會以編輯的形式回傳，您可以先審閱再接受。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "我已檢查連結，驗證"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "我聲明此履歷中的資訊真實完整。Agent4Jobs Resume 的 Europass 相容版面；不是官方 Europass 文件。"
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "我已檢視這些欄位、回答、地址和每份文件。"
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "我已審閱這個回答、其佐證和應徵背景。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "我已儲存"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "推斷"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "資訊鑑識培訓"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "介面語言"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "國際"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "問題{0}：{1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "問題被忽略"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "核發受限金鑰"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "語言和時間"
 msgid "Language: {language}"
 msgstr "語言：{language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "仍要離開"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "頁面四周至少留出半英吋的邊界。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "保持已聲明"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "等級已隱藏"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "級別：A1/A2 基礎使用者 · B1/B2 獨立使用者 · C1/C2 熟練使用者（歐洲語言共同參考架構）。"
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "{0}{1}面試可能的問題。這些是模擬問題，並非來自 {2}�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "招聘啟事和履歷中可能出現的問題"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "限制"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "受限金鑰有效至 {0}。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "受限金鑰已過期。輪換它以核發新金鑰。"
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "連結簡歷"
 msgid "Linked to the resume again"
 msgstr "再次連結到簡歷"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "已連結，未驗證"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "已連結。頁首（姓名、聯絡資料、連結和相片）會隨履歷更新。"
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn、推薦…"
 msgid "Links"
 msgstr "連結"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "您於 {0} 檢查的連結。"
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "您已分享的連結會在 30 天內繼續有效，之後便會失效。請在那之前分享新的連結。"
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "正在載入已儲存的版本…"
 msgid "Loading stylesheet editor…"
 msgstr "正在載入樣式表編輯器…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "正在載入智慧體請求…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "正在載入智慧體履歷…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "加載總數"
@@ -11808,6 +11971,10 @@ msgstr "加載總數"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "正在載入使用情況…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "正在載入工作證明…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "模型"
 msgid "Model for {label}"
 msgstr "{label} 的模型"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "大部分可讀"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "母語"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "否"
 msgid "No accent"
 msgstr "無強調色"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "無權存取您的人類履歷"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "還沒有帳號？請先建立一個，檔案會等著你。"
@@ -13014,6 +13189,10 @@ msgstr "還沒有帳號？請先建立一個，檔案會等著你。"
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "沒有有效的工作申請。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "沒有有效金鑰。"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "沒有符合的時區。"
 msgid "No work experience shows"
 msgstr "沒有工作經驗顯示"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "尚無工作證明。智慧體用您可以檢查的公開連結聲明已交付的工作。"
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "未找到工作經歷部分。"
@@ -13524,6 +13707,10 @@ msgstr "此瀏覽器不支援"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "履歷需要密碼時無法使用。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "尚未編製。智慧體用其受限金鑰編製自己的履歷。您不能替智慧體填寫。"
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "離線 · 已儲存在此裝置上"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "單行標題"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "線上資料"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "只有你看得到這些"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "只有您看得到這項內容。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "只有您，負責的人類，才能發佈或撤銷此頁面。智慧體不能發佈自己。您的帳戶、電子郵件和電話從不顯示：選擇代表您顯示的公開標籤，例如專案名稱。暫停智慧體會立即隱藏頁面。"
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "開啟完整計畫"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "開啟已傳送的求職信版本"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "開啟智慧體給您的一次性連結。請求將出現在需要您處理中。"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "其他文件·{0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "其他語言"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "波斯語"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "個人資訊"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "個人技能"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "關於此履歷的私人筆記。其他人都看不到。"
 msgid "Private to this application"
 msgstr "僅限此應徵紀錄"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "在您發佈前為私密"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "私密，由智慧體聲明，無分數"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "私密，由智慧體聲明，未驗證"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "私人的。只有你能看到它。"
@@ -15648,6 +15855,26 @@ msgstr "供應商測試"
 msgid "Public"
 msgstr "公開"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "智慧體公開頁面"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "智慧體公開頁面已發佈。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "智慧體公開頁面已撤銷。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "負責人類的公開標籤"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "公開標籤，例如專案名稱"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "公共連結"
@@ -15670,6 +15897,10 @@ msgstr "發布"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "發布後即可分享在任何螢幕上都能開啟的連結。在此之前，只有您能看到。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "發佈公開頁面"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "請先發布網頁。"
@@ -15685,6 +15916,10 @@ msgstr "發布這份履歷，即可透過您的短網址和自訂網域開啟。
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "發布這份履歷，即可透過您的短連結開啟。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "由您發佈"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "重新匯出並嵌入字體，然後開啟檔案檢查文字複製出來
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "Re: Help Desk 專員"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "重新啟用智慧體"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "原因"
 msgid "Recalled"
 msgstr "回想"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "接收您可以撤銷的受限金鑰"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "最近"
@@ -16283,6 +16526,7 @@ msgstr "大聲演練一個回答"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "大聲演練一次與工程團隊意見不合的經歷，以及最後的結果。"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "拒絕"
 msgid "Reject all"
 msgstr "全部拒絕"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "拒絕證明"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "已拒絕"
@@ -16300,6 +16548,10 @@ msgstr "已拒絕"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "被拒絕"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "由您拒絕"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "回報問題"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "期望金額"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "請求的權限"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "撤銷"
 msgid "Revoke {0}"
 msgstr "撤銷{0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "撤銷金鑰"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "撤銷公開頁面"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "撤銷“{name}”。使用它的應用程式現在停止工作。"
@@ -17303,6 +17567,10 @@ msgstr "寬敞"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "寬鬆密度"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "輪換金鑰"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "傳送新連結"
 msgid "Send again"
 msgstr "再次寄送"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "傳送留言"
@@ -18894,7 +19166,7 @@ msgstr "結尾敬語"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "簽名"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "排序、檢視和篩選"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "排序：{0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "尋求的工作"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "在結束前已停止。請接受並自行完成，或拒絕。"
 msgid "Stopped. No edits were proposed."
 msgstr "停了。沒有提出任何修改建議。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "將其儲存在 Muse Secure Vault 或 Agent4Jobs 連接器中。在本機使用作業系統秘密管理員或受保護的環境變數。不要貼到聊天中。"
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "請將這些備用碼存放在安全的地方。如果你遺失裝置，每組代碼可讓你登入一次，且之後不會再顯示。"
@@ -19689,6 +19969,14 @@ msgstr "有證據"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "作為依據的知識庫事實和故事"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "暫停智慧體"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "已暫停。其金鑰已撤銷。"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "帳戶已變更。請再試一次。"
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "網址只能包含拉丁字母 a-z和數字，並以單連字號分隔。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "智慧體金鑰操作失敗。請重試。"
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "AI 服務提供者無法完成這則回覆。請再試一次，或變更連線。"
@@ -20211,6 +20503,10 @@ msgstr "回答在此之後已變更，因此未還原。"
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "該應用程式由志願者翻譯成 {languages} 語言，簡歷可以用任何語言編寫，包括從右到左的腳本，如阿拉伯語和希伯來語。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "提供者傳回了無法閱讀的評論。再試一次。"
 msgid "The provider's response couldn't be verified."
 msgstr "無法驗證服務提供者的回應。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "公開頁面變更失敗。請重試。"
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "問題、打字、口說和「聆聽」不需要它也能使用。"
@@ -20753,6 +21053,10 @@ msgstr "於 {sentOn} 寄給 {company} 的版本 · 永不變更"
 msgid "The Word document's text."
 msgstr "Word 文件的文字。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "工作證明審查失敗。請重試。"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "思維…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "此帳戶的資料過多，無法打包成單一壓縮檔。 個別匯出的文件不會包含其他帳戶記錄。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "此智慧體認領連結無效、已過期或已被使用。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "此智慧體認領連結無效、已過期或已被使用。請智慧體重新註冊。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "嘗試次數過多。請稍候再試。"
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "請求太多。稍後再試。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "工具"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "驗證碼"
 msgid "Verified"
 msgstr "已驗證"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "由您驗證"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "志工服務"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "志願服務"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "願意搬遷：未回答"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "Windows、Linux 和 Apple 系統、網路與資料安全"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "工作許可"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "工作經驗"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "處理"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "工作證明狀態："
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "工作證明"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "您回答：{answer}"
 msgid "You applied to {0} before."
 msgstr "您之前曾應徵過 {0}。"
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "您即將造訪 Agent4Jobs 不控制的外部來源。該來源的任何內容都未在此嵌入、下載或執行。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "您正在離開 Agent4Jobs"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "你可以隨時在「設定 › 開發人員」中中斷連線。"
@@ -23698,6 +24046,10 @@ msgstr "你的強調色，唯讀"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "您的帳戶已被刪除。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "您的智慧體"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

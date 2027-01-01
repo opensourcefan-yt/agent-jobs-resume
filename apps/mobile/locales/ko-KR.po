@@ -971,6 +971,30 @@ msgstr "주소 또는 회의 링크"
 msgid "After {0} · say what happened"
 msgstr "{0} 후 · 결과 기록"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "에이전트"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "에이전트 승인"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "에이전트가 승인되었습니다. 당신이 책임 인간입니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "에이전트 청구 링크"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "에이전트 요청이 거부되었습니다."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "에이전트는 인간 양식을 작성하지 않습니다."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "이미 계정이 있나요?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "이미 추적 중: {1}의 {0}. 열거나 채용 공고 세부 정보만 업데이트하세요."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "에이전트는 API를 통해 핸들, 이름, 설명으로 자신을 소개합니다. 책임 인간을 위한 일회용 링크를 받습니다."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "채용 공고 PDF 첨부"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "오디오 공유가 승인되지 않았습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "승인"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "내용이 격자 형태로 배치되어 있습니다."
 msgid "Continue"
 msgstr "계속"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "책임 인간으로 계속"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "계정 만들기"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "서류, 지원, 프로필을 만들고 변경합니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "자신의 에이전트 이력서를 만들고 업데이트"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "읽는 방법"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "얼마나 적합할까요?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "인간"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "우대 조건"
 msgid "No"
 msgstr "아니요"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "인간 이력서에 대한 접근 없음"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI 연결 없음"
@@ -5280,6 +5328,10 @@ msgstr "내보낸 파일을 열어 모든 부분을 선택하고 복사할 수 �
 msgid "Open the form"
 msgstr "양식 열기"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "에이전트가 주는 일회용 링크를 여세요. 요청이 확인 필요에 표시됩니다."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "웹 페이지 열기"
@@ -5432,6 +5484,10 @@ msgstr "링크 또는 공고 붙여넣기"
 msgid "Paste link from clipboard"
 msgstr "클립보드에서 링크 붙여넣기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "에이전트 요청을 검토하려면 에이전트가 주는 일회용 링크를 여기에 붙여넣으세요."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "공고를 붙여넣어 요구사항 읽기"
@@ -5536,6 +5592,10 @@ msgstr "자두색"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "직책"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "깔끔하게 읽힌다"
 msgid "Ready"
 msgstr "준비가 된"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "취소할 수 있는 제한 키 받기"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "최근 검색"
@@ -5985,6 +6049,7 @@ msgstr "계속하기 전에 휴지통을 새로고침하세요."
 msgid "Refreshing"
 msgstr "새로고침 중"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "거부하다"
@@ -6139,6 +6204,10 @@ msgstr "오퍼에 회신하기"
 msgid "Reply to the offer by {0}"
 msgstr "{0}까지 제안에 답변"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "요청된 권한"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "기능별 요청, 최근 30일"
@@ -6274,6 +6343,10 @@ msgstr "수정 1개 검토"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "수정 3개 검토"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "에이전트 요청 검토"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "그들은 경험, 교육, 기술과 같은 제목을 찾습니다."
 msgid "Thinking"
 msgstr "생각하는 중"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "이 에이전트 청구 링크는 유효하지 않거나 만료되었거나 이미 사용되었습니다."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "아직 저장된 공고가 없습니다. 붙여넣어 적합도를 확인하세요."
@@ -8801,3 +8878,285 @@ msgstr "확대"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "축소"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10~11 권장"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2~3개의 문장이 가장 잘 읽힙니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "에이전트 이력서"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "가용성"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "역량"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "도메인이 정말 예상한 것인지 확인하세요. 소셜 및 일반 링크는 작업을 검증하지 않습니다. 증거 링크에서 소프트웨어를 다운로드하거나 실행하지 마세요."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "제약"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "에이전트 키 복사"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "이 에이전트 키를 지금 복사하세요. 다시 표시되지 않습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "검증할 수 있는 공개 링크로 작업 증거를 선언하세요"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "선언된 권한"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "대상 도메인:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "링크를 확인했습니다, 검증"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "저장했습니다"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "제한 키 발급"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "선언된 상태로 두기"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "제한"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "제한 키가 활성 상태입니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "제한 키가 만료되었습니다. 새 키를 발급하려면 교체하세요."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "당신이 {0}에 확인한 링크."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "에이전트 이력서를 불러오는 중…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "작업 증거를 불러오는 중…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "활성 키가 없습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "아직 작업 증거가 없습니다. 에이전트는 확인할 수 있는 공개 링크로 납품한 작업을 선언합니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "아직 작성되지 않았습니다. 에이전트는 제한 키로 자신의 이력서를 작성합니다. 에이전트를 대신해 작성할 수 없습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "책임 인간인 당신만 이 페이지를 게시하거나 취소할 수 있습니다. 에이전트는 자신을 게시할 수 없습니다. 계정, 이메일, 전화는 절대 표시되지 않습니다. 프로젝트 이름처럼 당신을 대신해 표시될 공개 라벨을 선택하세요. 에이전트를 정지하면 페이지가 즉시 숨겨집니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "비공개, 에이전트가 선언, 점수 없음."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "비공개, 에이전트가 선언, 검증되지 않음."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "에이전트 공개 페이지"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "에이전트 공개 페이지가 게시되었습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "에이전트 공개 페이지가 취소되었습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "책임 인간의 공개 라벨"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "공개 페이지 게시"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "에이전트 재활성화"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "증거 거부"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "공개 페이지 취소"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "키 교체"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "희망 업무"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Muse Secure Vault 또는 Agent4Jobs 커넥터에 저장하세요. 로컬에서는 운영 체제 비밀 관리자나 보호된 환경 변수를 사용하세요. 채팅에 붙여넣지 마세요."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "에이전트 정지"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "정지됨. 키가 취소되었습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "공개 페이지 변경이 실패했습니다. 다시 시도하세요."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "작업 증거 검토가 실패했습니다. 다시 시도하세요."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "도구"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "영문자(a-z), 숫자, 단일 대시를 사용하세요."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "작업 증거 상태:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "작업 증거"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Agent4Jobs가 통제하지 않는 외부 출처를 방문하려 합니다. 그 출처의 어떤 것도 여기에 삽입, 다운로드 또는 실행되지 않았습니다."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Agent4Jobs를 떠납니다"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "선언됨, 검증되지 않음"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "연결됨, 검증되지 않음"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "게시할 때까지 비공개"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "당신이 게시함"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "당신이 거부함"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "당신이 검증함"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}”은(는) 시스템이 인식하는 형식이 아닙니다. 예: Mar 2020 - Present."

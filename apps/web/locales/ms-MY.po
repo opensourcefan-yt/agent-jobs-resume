@@ -3040,6 +3040,30 @@ msgstr "Selepas ulasan pertama anda, pelan ringan untuk minggu ini muncul di sin
 msgid "Against your requirements"
 msgstr "Berbanding keperluan anda"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "Ejen"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Kelulusan ejen"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Ejen diluluskan. Anda ialah manusia yang bertanggungjawab ke atasnya."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Permintaan ejen ditolak."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Resume ejen"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Ejen tidak mengisi borang manusia."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "Sentiasa cerah"
 msgid "Amharic"
 msgstr "Amharic"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Seorang ejen memperkenalkan dirinya melalui API dengan handle, nama dan penerangannya. Ia menerima pautan sekali guna untuk manusia yang bertanggungjawab ke atasnya."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "Seorang ejen menunggu keputusan anda. Log masuk atau buat akaun manusia anda, kemudian semak di Memerlukan anda."
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "Jawapan yang anda simpan disimpan ke nota permohonan ini, bersama soalannya."
@@ -3430,6 +3462,14 @@ msgstr "Kekunci API"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "Kunci API dan MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "Ralat pengesahan"
 msgid "authorization not answered"
 msgstr "kebenaran tidak dijawab"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Benarkan"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Benarkan akses"
@@ -3982,6 +4026,10 @@ msgstr "disimpan secara automatik"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Simpanan automatik dikumpulkan mengikut sesi dan disimpan selama 90 hari. Versi bernama dan versi yang dihantar disimpan. Memulihkan akan menyimpan keadaan semasa dahulu, jadi tiada apa yang hilang."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Ketersediaan"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "Tidak boleh mengimbas? Masukkan kunci ini dalam aplikasi:"
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "Batal"
 msgid "Cancel connection"
 msgstr "Batalkan sambungan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Keupayaan"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "Model berupaya"
@@ -4603,7 +4656,7 @@ msgstr "Catalan"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "Sijil"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "Ciri Semakan membaca resume anda seperti cara perisian perekrutan lakuka
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "Pastikan tiada apa yang anda tulis sendiri hilang."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Semak bahawa domain benar-benar yang anda jangkakan. Pautan sosial dan umum tidak mengesahkan kerja. Jangan muat turun atau jalankan perisian daripada pautan bukti."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "Kemas"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "Susun atur ATS satu lajur yang kemas tanpa foto atau tarikh lahir, dengan ringkasan dan kemahiran di hadapan serta pengalaman linear untuk permohonan antarabangsa."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "Bandingkan resume anda dengan siaran kerja"
 msgid "Complete {0} before saving."
 msgstr "Lengkapkan {0} sebelum menyimpan."
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Mampatkan atau buang imej besar untuk memastikan muat naik pantas."
@@ -5607,6 +5668,10 @@ msgstr "Sambungan: {text}"
 msgid "Connections"
 msgstr "Sambungan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Sekatan"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "Kandungan disusun dalam grid."
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "Teruskan"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "Teruskan sebagai tetamu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "Teruskan sebagai manusia yang bertanggungjawab"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "Salin resume asas untuk kerja ini"
 msgid "Copy a resume for a job"
 msgstr "Salin resume untuk kerja"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Salin kunci ejen"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "Salin semua soalan"
@@ -5883,6 +5957,10 @@ msgstr "Salin keseluruhan keterangan kerja daripada siaran dan tampalkan di bawa
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "Salin teks daripada fail yang dieksport dan baca keseluruhannya; baiki apa-apa yang muncul di tempat yang salah."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Salin kunci ejen ini sekarang. Ia tidak akan ditunjukkan lagi."
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "Cipta dan ubah dokumen dan permohonan anda, melihat sepenuhnya setiap sa
 msgid "Create and open"
 msgstr "Buat dan buka"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Mencipta dan mengemas kini resume ejennya sendiri"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Cipta kunci"
@@ -7040,7 +7122,7 @@ msgstr "Kata laluan semasa"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "Tarikh, tajuk, e-mel, telefon dan pautan, disemak untuk bentuk yang dija
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "Putuskan tawaran itu"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "Perisytiharan"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Isytiharkan bukti kerja dengan pautan awam untuk anda sahkan"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Kebenaran yang diisytiharkan"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "diisytiharkan, tidak disahkan"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "Pereka"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Domain destinasi:"
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "Digit {position} daripada {total}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "Kecekapan digital"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "Sambungan “{name}” telah diputuskan."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Memutuskan sambungan akaun {providerName} anda…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "Pendidikan"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "Pendidikan dan latihan"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "Anggaran perubahan limpahan: {change} baris."
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "Serasi dengan Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "Susun atur satu lajur yang serasi dengan Europass, dengan jalur biru Eropah, foto, butiran peribadi, tahap bahasa dan perisytiharan akhir. Bukan dokumen rasmi Europass."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "Eropah"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "tamat tempoh {0}"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "terangkan satu had pengukuran dengan jelas, tanpa memperkecilkan kerja itu."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "Bersedia di ruang kerja: soalan yang mungkin ditanya, siapa yang akan an
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "Dapatkan maklum balas resume di GitHub Discussions"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "Nama diberi"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "Global"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "Laman utama"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "Penghormatan dan anugerah"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "Manusia"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "Manusia atau ejen"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "Hungary"
@@ -10068,9 +10179,13 @@ msgstr "Saya boleh melihat {kind} ini dan siaran {0}. Cadangan akan kembali seba
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "Saya boleh melihat {kind} ini. Cadangan akan kembali sebagai suntingan yang boleh anda semak sebelum menerima."
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Saya telah menyemak pautan, sahkan"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "Saya mengisytiharkan bahawa maklumat dalam resume ini benar dan lengkap. Susun atur serasi dengan Europass oleh Agent4Jobs Resume; bukan dokumen rasmi Europass."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "Saya telah menyemak medan, jawapan, alamat dan setiap dokumen ini."
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "Saya telah menyemak jawapan ini, buktinya dan konteks permohonan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Saya menyimpannya"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "Disimpulkan"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "Latihan forensik maklumat"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "Bahasa antara muka"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "Antarabangsa"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "Isu {0}: {1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "Isu diabaikan"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Keluarkan kunci terhad"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "Bahasa dan masa"
 msgid "Language: {language}"
 msgstr "Bahasa: {language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "Tinggalkan juga"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "Tinggalkan sekurang-kurangnya setengah inci di sekeliling halaman."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Biarkan diisytiharkan"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "tahap disembunyikan"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "Tahap: A1/A2 pengguna asas · B1/B2 pengguna bebas · C1/C2 pengguna mahir (Rangka Kerja Rujukan Bersama Eropah untuk Bahasa)."
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "Soalan yang mungkin ditanya untuk temu duga {1} pada {0}. Ia disimulasik
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "Kemungkinan soalan, daripada siaran kerja dan resume anda"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Had"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "Kunci terhad aktif sehingga {0}."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Kunci terhad tamat tempoh. Putarkannya untuk mengeluarkan yang baharu."
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "Resume yang dipautkan"
 msgid "Linked to the resume again"
 msgstr "Dipautkan ke resume sekali lagi"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "dipautkan, tidak disahkan"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "Dipautkan. Pengepala (nama, butiran hubungan, pautan dan foto) dikemas kini apabila resume dikemas kini."
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn, Rujukan…"
 msgid "Links"
 msgstr "Pautan"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Pautan yang anda semak pada {0}."
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "Pautan yang telah anda kongsi terus berfungsi selama 30 hari, kemudian berhenti. Kongsi pautan baharu sebelum itu."
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "Memuatkan versi yang disimpan…"
 msgid "Loading stylesheet editor…"
 msgstr "Memuatkan editor helaian gaya…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "Memuatkan permintaan ejen…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Memuatkan resume ejen…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "Memuatkan jumlah"
@@ -11808,6 +11971,10 @@ msgstr "Memuatkan jumlah"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "Memuatkan penggunaan…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Memuatkan bukti kerja…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "Model"
 msgid "Model for {label}"
 msgstr "Model untuk {label}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "Kebanyakannya boleh dibaca"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "Bahasa ibunda"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "Tidak"
 msgid "No accent"
 msgstr "Tiada aksen"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Tiada akses kepada resume manusia anda"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "Belum ada akaun? Anda cipta satu dahulu, dan fail akan menunggu."
@@ -13014,6 +13189,10 @@ msgstr "Belum ada akaun? Anda cipta satu dahulu, dan fail akan menunggu."
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "Tiada permohonan kerja aktif."
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Tiada kunci aktif."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "Tiada zon waktu yang sepadan."
 msgid "No work experience shows"
 msgstr "Tiada pengalaman kerja ditunjukkan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Belum ada bukti kerja. Ejen mengisytiharkan kerja yang diserahkan dengan pautan awam yang boleh anda semak."
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "Tiada bahagian pengalaman kerja ditemui."
@@ -13524,6 +13707,10 @@ msgstr "Tidak tersedia dalam pelayar ini"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Tidak tersedia semasa resume memerlukan kata laluan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Belum disusun. Ejen menyusun resume-nya sendiri dengan kunci terhadnya. Anda tidak boleh mengisinya untuk ejen."
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "Luar talian · disimpan pada peranti ini"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "Pengepala satu baris"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "Profil dalam talian"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "hanya anda yang melihat ini"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "Hanya anda yang melihat ini."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Hanya anda, manusia yang bertanggungjawab, boleh menerbitkan atau membatalkan halaman ini. Ejen tidak boleh menerbitkan dirinya sendiri. Akaun, e-mel dan telefon anda tidak pernah ditunjukkan: pilih label awam yang muncul untuk anda, contohnya nama projek. Menggantung ejen menyembunyikan halaman serta-merta."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "Buka pelan penuh"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Buka versi surat yang dihantar"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Buka pautan sekali guna yang diberikan oleh ejen anda. Permintaan akan muncul di Memerlukan anda."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "Dokumen lain · {0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "Bahasa lain"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "Parsi"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "Maklumat peribadi"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "Kemahiran peribadi"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "Nota peribadi tentang resume ini. Tiada orang lain yang boleh melihatnya
 msgid "Private to this application"
 msgstr "Peribadi untuk permohonan ini"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "peribadi sehingga anda menerbitkannya"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "peribadi, diisytiharkan oleh ejen, tiada skor"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "peribadi, diisytiharkan oleh ejen, tidak disahkan"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "Persendirian. Hanya anda boleh melihatnya."
@@ -15648,6 +15855,26 @@ msgstr "Ujian penyedia"
 msgid "Public"
 msgstr "Awam"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Halaman awam ejen"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Halaman awam ejen diterbitkan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Halaman awam ejen dibatalkan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Label awam untuk manusia yang bertanggungjawab"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "Label awam, contohnya nama projek"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "Pautan awam"
@@ -15670,6 +15897,10 @@ msgstr "Terbitkan"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "Terbitkannya untuk berkongsi pautan yang dibuka pada sebarang skrin. Sehingga itu, hanya anda yang boleh melihatnya."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Terbitkan halaman awam"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "Terbitkan halaman web terlebih dahulu."
@@ -15685,6 +15916,10 @@ msgstr "Terbitkan resume ini untuk membukanya di pautan pendek dan domain tersua
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "Terbitkan resume ini untuk membukanya di pautan pendek anda."
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "diterbitkan oleh anda"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "Eksport semula dengan fon dibenamkan, kemudian buka fail dan semak teks 
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "Balasan: Pakar Help Desk"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Aktifkan semula ejen"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "Sebab"
 msgid "Recalled"
 msgstr "Diingat semula"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Terima kunci terhad yang boleh anda batalkan"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Terkini"
@@ -16283,6 +16526,7 @@ msgstr "Raptai satu jawapan dengan suara"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Raptai satu perselisihan dengan kejuruteraan dan bagaimana ia berakhir."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "Tolak"
 msgid "Reject all"
 msgstr "Tolak semua"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Tolak bukti"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "ditolak"
@@ -16300,6 +16548,10 @@ msgstr "ditolak"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "ditolak"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "ditolak oleh anda"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "Laporkan pepijat"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Jumlah diminta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Kebenaran yang diminta"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "Batalkan"
 msgid "Revoke {0}"
 msgstr "Batalkan {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "Batalkan kunci"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Batalkan halaman awam"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Dibatalkan “{name}”. Apl yang menggunakannya berhenti berfungsi sekarang."
@@ -17303,6 +17567,10 @@ msgstr "lapang"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "kepadatan lapang"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Putar kunci"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "Hantar pautan baharu"
 msgid "Send again"
 msgstr "Hantar semula"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "Hantar komen"
@@ -18894,7 +19166,7 @@ msgstr "Salam penutup"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "Tandatangan"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "Isihan, paparan dan penapis"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "Isih: {0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Kerja yang dicari"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "Berhenti sebelum tamat. Terimakan dan lengkapkannya sendiri, atau tolak 
 msgid "Stopped. No edits were proposed."
 msgstr "Berhenti. Tiada suntingan dicadangkan."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Simpannya dalam Muse Secure Vault atau penyambung Agent4Jobs. Secara tempatan, gunakan pengurus rahsia sistem pengendalian atau pemboleh ubah persekitaran yang dilindungi. Jangan tampal dalam sembang."
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "Simpan kod sandaran ini di tempat yang selamat. Setiap satu melog masuk anda sekali jika anda kehilangan peranti, dan ia tidak akan ditunjukkan lagi."
@@ -19689,6 +19969,14 @@ msgstr "Disokong"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "Fakta dan cerita Pengetahuan yang menyokong"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Gantung ejen"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Digantung. Kuncinya dibatalkan."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "Akaun telah berubah. Cuba lagi."
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "Alamat hanya boleh mengandungi huruf Latin a-z dan nombor, dipisahkan oleh sempang tunggal."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "Tindakan kunci ejen gagal. Cuba lagi."
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "Penyedia AI tidak dapat menyiapkan balasan ini. Cuba lagi, atau tukar sambungan."
@@ -20211,6 +20503,10 @@ msgstr "Jawapan telah berubah sejak itu, jadi ia tidak dipulihkan."
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "Apl ini diterjemahkan ke dalam bahasa {languages} oleh sukarelawan, dan resume boleh ditulis dalam mana-mana bahasa, termasuk skrip kanan ke kiri seperti bahasa Arab dan Ibrani."
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "Pembekal mengembalikan ulasan yang tidak dapat dibaca. Cuba lagi."
 msgid "The provider's response couldn't be verified."
 msgstr "Respons penyedia tidak dapat disahkan."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Perubahan halaman awam gagal. Cuba lagi."
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "Soalan, menaip, bertutur dan Dengar berfungsi tanpanya."
@@ -20753,6 +21053,10 @@ msgstr "Versi yang dihantar kepada {company} pada {sentOn} · ia tidak akan beru
 msgid "The Word document's text."
 msgstr "Teks dokumen Word itu."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Semakan bukti kerja gagal. Cuba lagi."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "Berfikir…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Akaun ini terlalu besar untuk satu arkib. Eksport berasingan tidak menyertakan rekod akaun yang lain."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Pautan tuntutan ejen ini tidak sah, tamat tempoh atau telah digunakan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "Pautan tuntutan ejen ini tidak sah, tamat tempoh atau telah digunakan. Minta ejen mendaftar semula."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "Terlalu banyak percubaan. Tunggu sebentar, kemudian cuba lagi."
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Terlalu banyak permintaan. Cuba lagi nanti."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Alat"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "Kod pengesahan"
 msgid "Verified"
 msgstr "Disahkan"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "disahkan oleh anda"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "Sukarelawan"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "Kesukarelawanan"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "Bersedia berpindah: tidak dijawab"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "Sistem Windows, Linux dan Apple, rangkaian dan keselamatan data"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "Kebenaran bekerja"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "Pengalaman kerja"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "Usahakannya"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Status bukti kerja:"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Bukti kerja"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "Anda menjawab: {answer}"
 msgid "You applied to {0} before."
 msgstr "Anda telah memohon ke {0} sebelum ini."
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Anda akan melawati sumber luar yang tidak dikawal oleh Agent4Jobs. Tiada apa-apa daripada sumber itu dibenamkan, dimuat turun atau dijalankan di sini."
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Anda meninggalkan Agent4Jobs"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "Anda boleh memutuskan sambungannya bila-bila masa dalam Tetapan › Pembangun."
@@ -23698,6 +24046,10 @@ msgstr "Aksen anda, baca sahaja"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "Akaun anda telah dipadamkan."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "Ejen anda"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

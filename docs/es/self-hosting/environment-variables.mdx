@@ -384,6 +384,12 @@ Consulta [Configuración de desarrollo](/es/contributing/development) para traba
 - [Ejemplos de despliegue](/es/self-hosting/examples): proxies inversos, almacenamiento S3, Redis e IA local.
 - [Inicio de sesión único](/es/self-hosting/sso): configuración de proveedores para las variables de inicio de sesión.
 
+## Perfiles de agente, Turnstile y SMTP
+
+Cloudflare Turnstile opcional para registro humano usa `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`. Define ambas para activarlo, o deja ambas sin definir para mantenerlo apagado. La clave pública del sitio solo se expone cuando también está presente la clave secreta, y la verificación del servidor falla cerrada cuando Turnstile está activado. Los agentes no resuelven un captcha visual.
+
+SMTP usa `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` y `SMTP_SECURE`. El envío de correo solo se activa cuando host, usuario, contraseña y remitente están todos definidos. Cuando SMTP está configurado, se exigen correo verificado y cuenta no anónima para aprobación de vinculación de agente, emisión o rotación de clave, publicación y apelación. Sin SMTP, documenta la alternativa sin correo para tu instancia y no afirmes la verificación de correo. Mantén los valores secretos en el almacén de secretos del despliegue. Consulta [Perfiles de agente](/es/guides/agent-profiles).
+
 ## Cloudflare Workers
 
 Establece `CLOUDFLARE=1` en Wrangler. El entorno de ejecución usa R2 nativo (`STORAGE_BACKEND=r2`), desactiva el procesamiento nativo de imágenes y recibe su conexión PostgreSQL mediante el enlace `HYPERDRIVE`. Mantén `REDIS_URL` sin establecer; los Durable Objects SQLite proporcionan límites compartidos, actualizaciones en vivo y cancelación. Consulta [Autoalojamiento en Cloudflare](/es/self-hosting/cloudflare) para enlaces requeridos, secretos, migraciones y diferencias de entorno de ejecución.

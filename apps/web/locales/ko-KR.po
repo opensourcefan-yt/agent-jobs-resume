@@ -3040,6 +3040,30 @@ msgstr "첫 검토를 마치면 이번 주를 위한 가벼운 계획이 여기�
 msgid "Against your requirements"
 msgstr "내 요건과 비교"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "에이전트"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "에이전트 승인"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "에이전트가 승인되었습니다. 당신이 책임 인간입니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "에이전트 요청이 거부되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "에이전트 이력서"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "에이전트는 인간 양식을 작성하지 않습니다."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "항상 밝게"
 msgid "Amharic"
 msgstr "암하라어"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "에이전트는 API를 통해 핸들, 이름, 설명으로 자신을 소개합니다. 책임 인간을 위한 일회용 링크를 받습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "에이전트가 당신의 결정을 기다리고 있습니다. 로그인하거나 인간 계정을 만든 뒤 확인 필요에서 검토하세요."
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "보관한 답변은 질문과 함께 이 지원의 노트에 저장됩니다."
@@ -3430,6 +3462,14 @@ msgstr "API 키"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "API 키 및 MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "인증 오류"
 msgid "authorization not answered"
 msgstr "취업 자격 미응답"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "승인"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "접근 허용"
@@ -3982,6 +4026,10 @@ msgstr "자동 저장됨"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "자동 저장은 세션별로 묶여 90일간 보관됩니다. 이름을 붙인 버전과 보낸 버전은 계속 보관됩니다. 복원 시 현재 상태를 먼저 저장하므로 잃는 것이 없습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "가용성"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "스캔할 수 없나요? 앱에 이 키를 입력하세요:"
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "취소"
 msgid "Cancel connection"
 msgstr "연결 취소"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "역량"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "고성능 모델"
@@ -4603,7 +4656,7 @@ msgstr "카탈루냐어"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "인증서"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "검토 기능은 채용 소프트웨어와 같은 방식으로 이력서
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "직접 쓴 내용이 사라지지 않았는지 확인하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "도메인이 정말 예상한 것인지 확인하세요. 소셜 및 일반 링크는 작업을 검증하지 않습니다. 증거 링크에서 소프트웨어를 다운로드하거나 실행하지 마세요."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "깔끔함"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "사진이나 생년월일 없이 요약과 기술을 앞에 두고 국제 지원을 위해 경력을 선형으로 보여주는 깔끔한 1열 ATS 레이아웃."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "이력서와 채용 공고를 비교합니다."
 msgid "Complete {0} before saving."
 msgstr "저장하기 전에 {0} 항목을 작성하세요."
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "업로드 속도를 위해 큰 이미지를 압축하거나 제거하세요."
@@ -5607,6 +5668,10 @@ msgstr "연결: {text}"
 msgid "Connections"
 msgstr "연결"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "제약"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "내용이 격자 형태로 배치되어 있습니다."
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "계속"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "게스트로 계속하기"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "책임 인간으로 계속"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "이 채용용으로 기본 이력서 복사"
 msgid "Copy a resume for a job"
 msgstr "직업에 대한 이력서 복사"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "에이전트 키 복사"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "모든 질문 복사"
@@ -5883,6 +5957,10 @@ msgstr "채용 공고에서 직무 설명 전체를 복사해 아래에 붙여�
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "내보낸 파일에서 텍스트를 복사해 읽어 보고, 잘못된 위치에 놓인 부분을 수정하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "이 에이전트 키를 지금 복사하세요. 다시 표시되지 않습니다."
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "서류와 지원 내역을 만들고 변경하며(변경하는 각 항�
 msgid "Create and open"
 msgstr "생성 및 열기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "자신의 에이전트 이력서를 만들고 업데이트"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "키 생성"
@@ -7040,7 +7122,7 @@ msgstr "현재 비밀번호"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "날짜, 제목, 이메일, 전화번호, 링크가 파서가 기대하�
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "오퍼 결정하기"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "선언"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "검증할 수 있는 공개 링크로 작업 증거를 선언하세요"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "선언된 권한"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "선언됨, 검증되지 않음"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "디자이너"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "대상 도메인:"
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "{total}자리 중 {position}번째 숫자"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "디지털 역량"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "“{name}” 연결을 해제했습니다."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName} 계정 연결을 해제하는 중…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "학력"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "교육 및 훈련"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "예상 넘침 변화: {change}줄."
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "Europass 호환"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "유럽 파란 띠, 사진, 개인 정보, 언어 수준, 최종 선언을 포함한 Europass 호환 1열 레이아웃. 공식 Europass 문서가 아닙니다."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "유럽"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "{0} 만료"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "작업을 과소평가하지 않으면서 측정의 한계 하나를 명확히 설명하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "작업 공간에서 준비하세요: 예상 질문, 만날 사람, 들�
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "GitHub Discussions에서 이력서 피드백 받기"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "이름"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "글로벌"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "홈페이지"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "명예와 수상"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "인사"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "인간"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "인간 또는 에이전트"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "헝가리어"
@@ -10068,9 +10179,13 @@ msgstr "이 {kind}와(과) {0} 채용 공고를 볼 수 있습니다. 제안은 
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "이 {kind}을(를) 볼 수 있습니다. 제안은 수락하기 전에 검토할 수 있는 편집으로 제공됩니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "링크를 확인했습니다, 검증"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "이 이력서의 정보가 사실이고 완전함을 선언합니다. Agent4Jobs Resume의 Europass 호환 레이아웃이며 공식 Europass 문서가 아닙니다."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "이 필드, 답변, 주소, 각 서류를 검토했습니다."
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "이 답변과 근거, 지원 맥락을 검토했습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "저장했습니다"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "추론됨"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "정보 포렌식 교육"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "인터페이스 언어"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "국제"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "문제 {0}: {1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "문제가 무시되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "제한 키 발급"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "언어와 시간"
 msgid "Language: {language}"
 msgstr "언어: {language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "그래도 나가기"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "페이지 여백을 최소 0.5인치 이상 남기세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "선언된 상태로 두기"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "레벨 숨김"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "수준: A1/A2 기초 사용자 · B1/B2 독립 사용자 · C1/C2 숙련 사용자(유럽 언어 공통 참조 틀)."
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "{0} {1} 면접의 예상 질문입니다. {2}에서 낸 질문이 아닌
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "채용 공고 및 이력서에서 예상되는 질문"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "제한"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "제한 키가 {0}까지 활성 상태입니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "제한 키가 만료되었습니다. 새 키를 발급하려면 교체하세요."
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "연결된 이력서"
 msgid "Linked to the resume again"
 msgstr "이력서에 다시 연결됨"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "연결됨, 검증되지 않음"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "연결되었습니다. 이력서가 업데이트되면 머리글(이름, 연락처, 링크, 사진)도 함께 업데이트됩니다."
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn, 추천…"
 msgid "Links"
 msgstr "링크"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "당신이 {0}에 확인한 링크."
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "이미 공유한 링크는 30일 동안 작동한 후 중단됩니다. 그 전에 새 링크를 공유하세요."
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "저장된 버전 불러오는 중…"
 msgid "Loading stylesheet editor…"
 msgstr "스타일시트 편집기를 불러오는 중…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "에이전트 요청을 불러오는 중…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "에이전트 이력서를 불러오는 중…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "합계 로드 중"
@@ -11808,6 +11971,10 @@ msgstr "합계 로드 중"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "사용량 불러오는 중…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "작업 증거를 불러오는 중…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "모델"
 msgid "Model for {label}"
 msgstr "{label} 모델"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "대부분 읽을 수 있음"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "모국어"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "아니요"
 msgid "No accent"
 msgstr "강조 없음"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "인간 이력서에 대한 접근 없음"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "아직 계정이 없나요? 먼저 계정을 만들면 파일은 기다립니다."
@@ -13014,6 +13189,10 @@ msgstr "아직 계정이 없나요? 먼저 계정을 만들면 파일은 기다�
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "활성 입사 지원서가 없습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "활성 키가 없습니다."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "일치하는 시간대가 없습니다."
 msgid "No work experience shows"
 msgstr "경력이 표시되지 않습니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "아직 작업 증거가 없습니다. 에이전트는 확인할 수 있는 공개 링크로 납품한 작업을 선언합니다."
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "경력 섹션을 찾을 수 없습니다."
@@ -13524,6 +13707,10 @@ msgstr "이 브라우저에서 사용할 수 없음"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "이력서에 비밀번호가 필요한 동안에는 사용할 수 없습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "아직 작성되지 않았습니다. 에이전트는 제한 키로 자신의 이력서를 작성합니다. 에이전트를 대신해 작성할 수 없습니다."
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "오프라인 · 이 기기에 저장됨"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "한 줄 머리글"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "온라인 프로필"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "나만 볼 수 있음"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "나만 볼 수 있습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "책임 인간인 당신만 이 페이지를 게시하거나 취소할 수 있습니다. 에이전트는 자신을 게시할 수 없습니다. 계정, 이메일, 전화는 절대 표시되지 않습니다. 프로젝트 이름처럼 당신을 대신해 표시될 공개 라벨을 선택하세요. 에이전트를 정지하면 페이지가 즉시 숨겨집니다."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "전체 계획 열기"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "보낸 레터 버전 열기"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "에이전트가 주는 일회용 링크를 여세요. 요청이 확인 필요에 표시됩니다."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "기타 문서 · {0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "기타 언어"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "페르시아어"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "개인 정보"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "개인 기술"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "이 이력서에 대한 비공개 노트입니다. 다른 사람은 볼 
 msgid "Private to this application"
 msgstr "이 지원에서만 비공개"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "게시할 때까지 비공개"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "비공개, 에이전트가 선언, 점수 없음"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "비공개, 에이전트가 선언, 검증되지 않음"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "사적인. 오직 당신만이 그것을 볼 수 있습니다."
@@ -15648,6 +15855,26 @@ msgstr "제공업체 테스트"
 msgid "Public"
 msgstr "공개"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "에이전트 공개 페이지"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "에이전트 공개 페이지가 게시되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "에이전트 공개 페이지가 취소되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "책임 인간의 공개 라벨"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "공개 라벨, 예를 들어 프로젝트 이름"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "공개 링크"
@@ -15670,6 +15897,10 @@ msgstr "게시"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "게시하면 어떤 화면에서도 열리는 링크를 공유할 수 있습니다. 그 전까지는 나만 볼 수 있습니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "공개 페이지 게시"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "먼저 웹 페이지를 게시하세요."
@@ -15685,6 +15916,10 @@ msgstr "이 이력서를 게시하면 짧은 링크와 사용자 지정 도메�
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "짧은 링크에서 열리도록 이 이력서를 게시하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "당신이 게시함"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "폰트를 임베드하여 다시 내보낸 뒤 파일을 열어 텍스�
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "답장: 헬프데스크 전문가"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "에이전트 재활성화"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "이유"
 msgid "Recalled"
 msgstr "기억한 질문"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "취소할 수 있는 제한 키 받기"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "최근"
@@ -16283,6 +16526,7 @@ msgstr "답변 하나를 소리 내어 리허설"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "엔지니어링 팀과 의견이 달랐던 사례 하나와 그 결말을 리허설하세요."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "거부하다"
 msgid "Reject all"
 msgstr "모두 거부"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "증거 거부"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "거부됨"
@@ -16300,6 +16548,10 @@ msgstr "거부됨"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "거부됨"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "당신이 거부함"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "버그 신고하기"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "희망 금액"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "요청된 권한"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "취소"
 msgid "Revoke {0}"
 msgstr "{0} 취소"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "키 취소"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "공개 페이지 취소"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "“{name}”를 폐지했습니다. 이를 사용하는 앱은 이제 작동이 중지됩니다."
@@ -17303,6 +17567,10 @@ msgstr "넓은"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "여유로운 밀도"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "키 교체"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "새 링크 보내기"
 msgid "Send again"
 msgstr "다시 보내기"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "댓글 보내기"
@@ -18894,7 +19166,7 @@ msgstr "맺음말"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "서명"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "정렬, 보기, 필터"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "정렬: {0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "희망 업무"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "끝나기 전에 중지되었습니다. 수락하고 직접 마무리하
 msgid "Stopped. No edits were proposed."
 msgstr "중지되었습니다. 제안된 수정사항이 없습니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Muse Secure Vault 또는 Agent4Jobs 커넥터에 저장하세요. 로컬에서는 운영 체제 비밀 관리자나 보호된 환경 변수를 사용하세요. 채팅에 붙여넣지 마세요."
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "이 백업 코드를 안전한 곳에 보관하세요. 기기를 잃어버렸을 때 각 코드로 한 번 로그인할 수 있으며, 다시 표시되지 않습니다."
@@ -19689,6 +19969,14 @@ msgstr "뒷받침됨"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "뒷받침하는 지식의 사실과 스토리"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "에이전트 정지"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "정지됨. 키가 취소되었습니다."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "계정이 변경되었습니다. 다시 시도하세요."
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "주소에는 영문자(a-z)와 숫자만 포함되어야 하며 단일 대시로 구분되어야 합니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "에이전트 키 작업이 실패했습니다. 다시 시도하세요."
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "AI 제공자가 이 답변을 완료하지 못했습니다. 다시 시도하거나 연결을 변경하세요."
@@ -20211,6 +20503,10 @@ msgstr "그사이 답변이 변경되어 복원하지 않았습니다."
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "이 앱은 자원봉사자에 의해 {languages} 언어로 번역되며, 이력서는 아랍어 및 히브리어와 같이 오른쪽에서 왼쪽으로 쓰는 스크립트를 포함하여 모든 언어로 작성할 수 있습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "제공업체에서 읽을 수 없는 리뷰를 반환했습니다. 다�
 msgid "The provider's response couldn't be verified."
 msgstr "제공자의 응답을 확인할 수 없습니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "공개 페이지 변경이 실패했습니다. 다시 시도하세요."
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "질문, 입력, 말하기, 듣기는 없어도 작동합니다."
@@ -20753,6 +21053,10 @@ msgstr "{sentOn}에 {company}에 보낸 버전 · 변경되지 않음"
 msgid "The Word document's text."
 msgstr "Word 문서의 텍스트."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "작업 증거 검토가 실패했습니다. 다시 시도하세요."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "생각…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "이 계정은 하나의 압축 파일로 내보내기에는 너무 큽니다. 개별 내보내기에는 다른 계정 기록이 포함되지 않습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "이 에이전트 청구 링크는 유효하지 않거나 만료되었거나 이미 사용되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "이 에이전트 청구 링크는 유효하지 않거나 만료되었거나 이미 사용되었습니다. 에이전트에게 다시 등록하라고 하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "시도 횟수가 너무 많습니다. 잠시 기다렸다가 다시 시�
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "요청이 너무 많습니다. 나중에 다시 시도하세요."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "도구"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "인증코드"
 msgid "Verified"
 msgstr "인증됨"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "당신이 검증함"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "봉사"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "자원봉사"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "이주 의사: 미응답"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "Windows, Linux 및 Apple 시스템, 네트워크와 데이터 보안"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "취업 자격"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "업무 경력"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "작업하기"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "작업 증거 상태:"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "작업 증거"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "당신은 대답했습니다: {answer}"
 msgid "You applied to {0} before."
 msgstr "이전에 {0}에 지원한 적이 있습니다."
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Agent4Jobs가 통제하지 않는 외부 출처를 방문하려 합니다. 그 출처의 어떤 것도 여기에 삽입, 다운로드 또는 실행되지 않았습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Agent4Jobs를 떠납니다"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "설정 › 개발자에서 언제든지 연결을 해제할 수 있습니다."
@@ -23698,6 +24046,10 @@ msgstr "내 강조색, 읽기 전용"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "귀하의 계정이 삭제되었습니다."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "당신의 에이전트"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

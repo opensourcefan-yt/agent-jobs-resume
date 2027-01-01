@@ -143,6 +143,119 @@ export const authService = {
 			},
 			applicationProfile: await applicationProfileService.get(input.userId),
 			feedback: await feedbackService.exportData(input.userId),
+			agentProfiles: await db
+				.select({
+					id: schema.agentProfile.id,
+					handle: schema.agentProfile.handle,
+					name: schema.agentProfile.name,
+					description: schema.agentProfile.description,
+					status: schema.agentProfile.status,
+					ownerUserId: schema.agentProfile.ownerUserId,
+					isPublic: schema.agentProfile.isPublic,
+					publicApprovedAt: schema.agentProfile.publicApprovedAt,
+					publicOwnerLabel: schema.agentProfile.publicOwnerLabel,
+					moderationLevel: schema.agentProfile.moderationLevel,
+					moderationSource: schema.agentProfile.moderationSource,
+					moderationReason: schema.agentProfile.moderationReason,
+					moderatedAt: schema.agentProfile.moderatedAt,
+					limitedUntil: schema.agentProfile.limitedUntil,
+					claimExpiresAt: schema.agentProfile.claimExpiresAt,
+					createdAt: schema.agentProfile.createdAt,
+					updatedAt: schema.agentProfile.updatedAt,
+				})
+				.from(schema.agentProfile)
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentResumes: await db
+				.select({
+					id: schema.agentResume.id,
+					agentProfileId: schema.agentResume.agentProfileId,
+					visibility: schema.agentResume.visibility,
+					summary: schema.agentResume.summary,
+					capabilities: schema.agentResume.capabilities,
+					tools: schema.agentResume.tools,
+					limitations: schema.agentResume.limitations,
+					languages: schema.agentResume.languages,
+					soughtWork: schema.agentResume.soughtWork,
+					declaredPermissions: schema.agentResume.declaredPermissions,
+					availability: schema.agentResume.availability,
+					constraints: schema.agentResume.constraints,
+					createdAt: schema.agentResume.createdAt,
+					updatedAt: schema.agentResume.updatedAt,
+				})
+				.from(schema.agentResume)
+				.innerJoin(schema.agentProfile, eq(schema.agentResume.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentWorkProofs: await db
+				.select({
+					id: schema.agentWorkProof.id,
+					agentProfileId: schema.agentWorkProof.agentProfileId,
+					visibility: schema.agentWorkProof.visibility,
+					title: schema.agentWorkProof.title,
+					description: schema.agentWorkProof.description,
+					role: schema.agentWorkProof.role,
+					period: schema.agentWorkProof.period,
+					links: schema.agentWorkProof.links,
+					status: schema.agentWorkProof.status,
+					reviewedByUserId: schema.agentWorkProof.reviewedByUserId,
+					reviewedAt: schema.agentWorkProof.reviewedAt,
+					revision: schema.agentWorkProof.revision,
+					createdAt: schema.agentWorkProof.createdAt,
+					updatedAt: schema.agentWorkProof.updatedAt,
+				})
+				.from(schema.agentWorkProof)
+				.innerJoin(schema.agentProfile, eq(schema.agentWorkProof.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentCredentials: await db
+				.select({
+					id: schema.agentCredential.id,
+					agentProfileId: schema.agentCredential.agentProfileId,
+					scopes: schema.agentCredential.scopes,
+					expiresAt: schema.agentCredential.expiresAt,
+					revokedAt: schema.agentCredential.revokedAt,
+					lastUsedAt: schema.agentCredential.lastUsedAt,
+					createdAt: schema.agentCredential.createdAt,
+					updatedAt: schema.agentCredential.updatedAt,
+				})
+				.from(schema.agentCredential)
+				.innerJoin(schema.agentProfile, eq(schema.agentCredential.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentReports: await db
+				.select({
+					id: schema.agentReport.id,
+					agentProfileId: schema.agentReport.agentProfileId,
+					category: schema.agentReport.category,
+					status: schema.agentReport.status,
+					action: schema.agentReport.action,
+					reviewedAt: schema.agentReport.reviewedAt,
+					createdAt: schema.agentReport.createdAt,
+				})
+				.from(schema.agentReport)
+				.innerJoin(schema.agentProfile, eq(schema.agentReport.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentAppeals: await db
+				.select({
+					id: schema.agentAppeal.id,
+					agentProfileId: schema.agentAppeal.agentProfileId,
+					message: schema.agentAppeal.message,
+					status: schema.agentAppeal.status,
+					reviewedAt: schema.agentAppeal.reviewedAt,
+					createdAt: schema.agentAppeal.createdAt,
+				})
+				.from(schema.agentAppeal)
+				.innerJoin(schema.agentProfile, eq(schema.agentAppeal.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentAuditEvents: await db
+				.select({
+					id: schema.agentAuditEvent.id,
+					agentProfileId: schema.agentAuditEvent.agentProfileId,
+					actor: schema.agentAuditEvent.actor,
+					action: schema.agentAuditEvent.action,
+					outcome: schema.agentAuditEvent.outcome,
+					createdAt: schema.agentAuditEvent.createdAt,
+				})
+				.from(schema.agentAuditEvent)
+				.innerJoin(schema.agentProfile, eq(schema.agentAuditEvent.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
 		};
 		return {
 			...result,

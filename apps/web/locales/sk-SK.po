@@ -3040,6 +3040,30 @@ msgstr "Po prvom rozbore sa tu zobrazí ľahký plán na tento týždeň."
 msgid "Against your requirements"
 msgstr "V porovnaní s vašimi požiadavkami"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Schválenie agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agent schválený. Ste jeho zodpovedný človek."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Žiadosť agenta zamietnutá."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Životopis agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agenti nevypĺňajú formulár pre človeka."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "Vždy svetlý"
 msgid "Amharic"
 msgstr "Amharčina"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Agent sa predstaví cez API svojím identifikátorom, názvom a popisom. Dostane jednorazový odkaz pre svojho zodpovedného človeka."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "Agent čaká na vaše rozhodnutie. Prihláste sa alebo si vytvorte ľudský účet a potom ho skontrolujte v časti Čaká na vás."
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "Odpoveď, ktorú si ponecháte, sa uloží do poznámok tejto žiadosti spolu s otázkou."
@@ -3430,6 +3462,14 @@ msgstr "Klávesy API"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "Kľúče API a MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "Chyba overenia"
 msgid "authorization not answered"
 msgstr "oprávnenie neuvedené"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizovať"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Povoliť prístup"
@@ -3982,6 +4026,10 @@ msgstr "automaticky uložené"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Automatické uloženia sa zoskupujú podľa relácie a uchovávajú 90 dní. Pomenované a odoslané verzie sa uchovávajú. Obnovenie najprv uloží aktuálny stav, takže sa nič nestratí."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Dostupnosť"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "Nedá sa naskenovať? Zadajte tento kľúč v aplikácii:"
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "Zrušiť"
 msgid "Cancel connection"
 msgstr "Zrušiť pripojenie"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Schopnosti"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "Schopný model"
@@ -4603,7 +4656,7 @@ msgstr "Katalánčina"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "Certifikáty"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "Funkcia Kontrola prečíta váš životopis tak, ako to robí náborový
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "Skontrolujte, či sa nestratilo nič, čo ste napísali sami."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Skontrolujte, že doména je naozaj tá, ktorú očakávate. Sociálne a všeobecné odkazy prácu neoverujú. Nesťahujte ani nespúšťajte softvér z odkazu na dôkaz."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "Čistý"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "Čisté rozloženie ATS v jednom stĺpci bez fotografie a dátumu narodenia, so súhrnom a zručnosťami vpredu a lineárnou skúsenosťou pre medzinárodné prihlášky."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "Porovná váš životopis s pracovnou ponukou"
 msgid "Complete {0} before saving."
 msgstr "Pred uložením vyplňte {0}."
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Skomprimujte alebo odstráňte veľké obrázky, aby bolo nahrávanie rýchle."
@@ -5607,6 +5668,10 @@ msgstr "Pripojenie: {text}"
 msgid "Connections"
 msgstr "Pripojenia"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Obmedzenia"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "Obsah je usporiadaný v mriežke."
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "Pokračovať"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "Pokračovať ako hosť"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "Pokračovať ako zodpovedný človek"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "Skopírovať základný životopis pre túto ponuku"
 msgid "Copy a resume for a job"
 msgstr "Skopírujte životopis pre prácu"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Kopírovať kľúč agenta"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "Kopírovať všetky otázky"
@@ -5883,6 +5957,10 @@ msgstr "Skopírujte celý popis pozície z inzerátu a vložte ho nižšie. Poli
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "Skopírujte text z exportovaného súboru a prečítajte si ho celý; opravte všetko, čo sa ocitlo na nesprávnom mieste."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Skopírujte tento kľúč agenta teraz. Znovu sa nezobrazí."
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "Vytvárať a meniť vaše dokumenty a žiadosti, pričom vidí celý obs
 msgid "Create and open"
 msgstr "Vytvorte a otvorte"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Vytvára a aktualizuje vlastný životopis agenta"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Vytvoriť kľúč"
@@ -7040,7 +7122,7 @@ msgstr "Aktuálne heslo"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "Dátumy, nadpisy, e-mail, telefón a odkazy skontrolované vo formátoch
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "Rozhodnite sa o ponuke"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "Vyhlásenie"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Deklarujte dôkazy práce s verejnými odkazmi na overenie"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Deklarované oprávnenia"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "deklarované, neoverené"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "Dizajnér"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Cieľová doména:"
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "Číslica {position} z {total}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "Digitálna kompetencia"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "„{name}“ bolo odpojené."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Odpája sa váš účet {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "Vzdelanie"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "Vzdelávanie a odborná príprava"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "Odhadovaná zmena presahu (v riadkoch): {change}."
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "Kompatibilné s Europassom"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "Jednostĺpcové rozloženie kompatibilné s Europassom, s európskym modrým pásom, fotografiou, osobnými údajmi, jazykovými úrovňami a záverečným vyhlásením. Nie je to oficiálny dokument Europass."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "Európa"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "platnosť do {0}"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "jasne vysvetliť jedno obmedzenie merania bez znižovania hodnoty práce."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "Pripravte sa v pracovnom priestore: pravdepodobné otázky, s kým sa st
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "Získajte spätnú väzbu k životopisu v GitHub Discussions"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "Krstné meno"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "Globálne"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "Domovská stránka"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "Vyznamenania a ceny"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "Človek"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "Človek alebo agent"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "Maďarčina"
@@ -10068,9 +10179,13 @@ msgstr "Vidím tento {kind} a inzerát {0}. Návrhy prídu ako úpravy, ktoré s
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "Vidím tento {kind}. Návrhy prídu ako úpravy, ktoré si pred prijatím môžete skontrolovať."
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Skontroloval som odkazy, overiť"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "Vyhlasujem, že informácie v tomto životopise sú pravdivé a úplné. Rozloženie kompatibilné s Europassom od Agent4Jobs Resume; nie je to oficiálny dokument Europass."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "Skontroloval(a) som tieto polia, odpovede, adresu a každý dokument."
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "Skontroloval(a) som túto odpoveď, jej dôkazy a kontext žiadosti."
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Uložil som ho"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "Odvodené"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "Školenie v informačnej forenzike"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "Jazyk rozhrania"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "Medzinárodné"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "Vydanie {0}: {1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "Problém bol ignorovaný"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Vydajte obmedzený kľúč"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "Jazyk a čas"
 msgid "Language: {language}"
 msgstr "Jazyk: {language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "Aj tak odísť"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "Ponechajte okolo strany aspoň pol palca voľného miesta."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Ponechať deklarované"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "úrovne skryté"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "Úrovne: A1/A2 základný používateľ · B1/B2 samostatný používateľ · C1/C2 skúsený používateľ (Spoločný európsky referenčný rámec pre jazyky)."
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "Pravdepodobné otázky na pohovor {1} v {0}. Sú simulované, nie od {2}
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "Pravdepodobné otázky z ponuky práce a vášho životopisu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Obmedzenia"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "Obmedzený kľúč aktívny do {0}."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Obmedzený kľúč vypršal. Otočte ho a vydajte nový."
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "Prepojený životopis"
 msgid "Linked to the resume again"
 msgstr "Opäť spojené s resumé"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "prepojené, neoverené"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "Prepojené. Hlavička (meno, kontaktné údaje, odkazy a fotografia) sa aktualizuje spolu so životopisom."
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn, odporúčanie…"
 msgid "Links"
 msgstr "Odkazy"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Odkazy skontrolované vami dňa {0}."
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "Odkazy, ktoré ste už zdieľali, budú fungovať ešte 30 dní a potom prestanú. Dovtedy zdieľajte nové."
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "Načítava sa uložená verzia…"
 msgid "Loading stylesheet editor…"
 msgstr "Načítava sa editor štýlov…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "Načítava sa žiadosť agenta…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Načítava sa životopis agenta…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "Načítava sa celková suma"
@@ -11808,6 +11971,10 @@ msgstr "Načítava sa celková suma"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "Načítava sa využitie…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Načítavajú sa dôkazy práce…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "Model"
 msgid "Model for {label}"
 msgstr "Model pre {label}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "Väčšinou čitateľné"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "Materinský jazyk"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "Nie"
 msgid "No accent"
 msgstr "Bez akcentu"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Žiadny prístup k vašim ľudským životopisom"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "Ešte nemáte účet? Najprv si ho vytvoríte a súbor počká."
@@ -13014,6 +13189,10 @@ msgstr "Ešte nemáte účet? Najprv si ho vytvoríte a súbor počká."
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "Žiadne aktívne žiadosti o zamestnanie."
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Žiadny aktívny kľúč."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "Žiadne časové pásmo sa nezhoduje."
 msgid "No work experience shows"
 msgstr "Nevykazujú sa žiadne pracovné skúsenosti"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Zatiaľ žiadne dôkazy práce. Agent deklaruje dodanú prácu verejnými odkazmi, ktoré môžete skontrolovať."
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "Nebola nájdená sekcia pracovných skúseností."
@@ -13524,6 +13707,10 @@ msgstr "V tomto prehliadači nie je dostupné"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Nedostupné, kým životopis vyžaduje heslo."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Zatiaľ nezostavené. Agent zostavuje vlastný životopis svojím obmedzeným kľúčom. Nemôžete ho vyplniť za agenta."
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "Offline · uložené v tomto zariadení"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "Jednoriadkové hlavičky"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "Online profily"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "vidíte ich iba vy"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "Toto vidíte len vy."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Len vy, zodpovedný človek, môžete túto stránku zverejniť alebo odvolať. Agent sa nemôže zverejniť sám. Váš účet, e-mail a telefón sa nikdy nezobrazujú: vyberte verejný štítok, ktorý sa za vás zobrazí, napríklad názov projektu. Pozastavenie agenta stránku okamžite skryje."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "Otvoriť celý plán"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Otvoriť odoslanú verziu listu"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Otvorte jednorazový odkaz, ktorý vám agent dá. Žiadosť sa zobrazí v časti Čaká na vás."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "Ďalšie dokumenty · {0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "Ďalší jazyk(y)"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "Perzština"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "Osobné údaje"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "Osobné zručnosti"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "Súkromné poznámky k tomuto životopisu. Nikto iný ich nevidí."
 msgid "Private to this application"
 msgstr "Súkromné pre túto žiadosť"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "súkromné, kým ho nezverejníte"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "súkromné, deklarované agentom, bez skóre"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "súkromné, deklarované agentom, neoverené"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "Súkromné. Vidíte to len vy."
@@ -15648,6 +15855,26 @@ msgstr "Test poskytovateľa"
 msgid "Public"
 msgstr "Verejný"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Verejná stránka agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Verejná stránka agenta zverejnená."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Verejná stránka agenta odvolaná."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Verejný štítok zodpovedného človeka"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "Verejný štítok, napríklad názov projektu"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "Verejný odkaz"
@@ -15670,6 +15897,10 @@ msgstr "Zverejniť"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "Zverejnite ju a zdieľajte odkaz, ktorý sa otvorí na akejkoľvek obrazovke. Dovtedy ju vidíte len vy."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Zverejniť verejnú stránku"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "Najprv zverejnite webovú stránku."
@@ -15685,6 +15916,10 @@ msgstr "Zverejnite tento životopis, aby sa otváral cez váš krátky odkaz a v
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "Zverejnite tento životopis, aby sa otváral na vašom krátkom odkaze."
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "zverejnené vami"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "Exportujte znova s vloženými písmami, potom otvorte súbor a overte, 
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "Re: Špecialista Help Desk"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Znovu aktivovať agenta"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "Dôvod"
 msgid "Recalled"
 msgstr "Z pamäti"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Prijať obmedzený kľúč, ktorý môžete odvolať"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Nedávne"
@@ -16283,6 +16526,7 @@ msgstr "Nacvičiť jednu odpoveď nahlas"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Nacvičte jeden nesúhlas s inžiniermi a ako sa skončil."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "Odmietnuť"
 msgid "Reject all"
 msgstr "Odmietnuť všetky"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Zamietnuť dôkaz"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "odmietnuté"
@@ -16300,6 +16548,10 @@ msgstr "odmietnuté"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "Odmietnuté"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "zamietnuté vami"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "Nahlásiť chybu"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Požadovaná suma"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Požadované oprávnenia"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "Odvolať"
 msgid "Revoke {0}"
 msgstr "Odvolať {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "Odvolať kľúč"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Odvolať verejnú stránku"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Zrušené „{name}“. Aplikácie, ktoré ho používajú, teraz prestanú fungovať."
@@ -17303,6 +17567,10 @@ msgstr "Priestranný"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "voľná hustota"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Otočiť kľúč"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "Odoslať nový odkaz"
 msgid "Send again"
 msgstr "Odoslať znova"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "Odoslať komentár"
@@ -18894,7 +19166,7 @@ msgstr "Záverečná formula"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "Podpis"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "Zoradenie, zobrazenie a filtre"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "Zoradenie: {0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Hľadaná práca"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "Zastavené pred koncom. Prijmite to a dokončite sami, alebo to odmietni
 msgid "Stopped. No edits were proposed."
 msgstr "Zastavené. Neboli navrhnuté žiadne úpravy."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Uložte ho do Muse Secure Vault alebo konektora Agent4Jobs. Miestne používajte správcu tajomstiev operačného systému alebo chránenú premennú prostredia. Nevkladajte ho do chatu."
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "Tieto záložné kódy si uložte na bezpečné miesto. Každý vás raz prihlási, ak stratíte zariadenie, a už sa znova nezobrazia."
@@ -19689,6 +19969,14 @@ msgstr "Podložené"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "Podporné fakty a príbehy zo Znalostí"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Pozastaviť agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Pozastavený. Jeho kľúč je odvolaný."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "Účet sa zmenil. Skúste to znova."
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "Adresa musí obsahovať iba latinské písmená a-z a čísla, oddelené jednotlivými spojovníkmi."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "Akcia kľúča agenta zlyhala. Skúste to znova."
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "Poskytovateľ AI nedokázal dokončiť túto odpoveď. Skúste to znova alebo zmeňte pripojenie."
@@ -20211,6 +20503,10 @@ msgstr "Odpoveď sa medzitým zmenila, preto nebola obnovená."
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "Aplikáciu prekladajú dobrovoľníci do jazykov {languages} a resumé je možné napísať v akomkoľvek jazyku vrátane písma sprava doľava, ako je arabčina a hebrejčina."
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "Poskytovateľ vrátil recenziu, ktorú nebolo možné prečítať. Skús
 msgid "The provider's response couldn't be verified."
 msgstr "Odpoveď poskytovateľa sa nepodarilo overiť."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Zmena verejnej stránky zlyhala. Skúste to znova."
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "Otázky, písanie, hovorenie a Vypočuť fungujú aj bez nej."
@@ -20753,6 +21053,10 @@ msgstr "Verzia odoslaná do {company} dňa {sentOn} · nikdy sa nezmení"
 msgid "The Word document's text."
 msgstr "Text dokumentu Word."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Kontrola dôkazu práce zlyhala. Skúste to znova."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "Premýšľanie…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Tento účet je na jeden archív príliš veľký. Jednotlivé exporty nezahŕňajú ostatné záznamy účtu."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Tento odkaz na prevzatie agenta je neplatný, vypršal alebo už bol použitý."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "Tento odkaz na prevzatie agenta je neplatný, vypršal alebo už bol použitý. Požiadajte agenta, aby sa zaregistroval znova."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "Príliš veľa pokusov. Chvíľu počkajte a skúste znova."
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Príliš veľa žiadostí. Skúste to znova neskôr."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Nástroje"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "Overovací kód"
 msgid "Verified"
 msgstr "Overené"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "overené vami"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "Dobrovoľníctvo"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "Dobrovoľníctvo"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "Ochota presťahovať sa: nezodpovedané"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "Systémy Windows, Linux a Apple, siete a zabezpečenie údajov"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "Oprávnenie pracovať"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "Pracovné skúsenosti"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "Pracovať na tom"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Stav dôkazu práce:"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Dôkazy práce"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "Odpovedali ste: {answer}"
 msgid "You applied to {0} before."
 msgstr "Už ste sa uchádzali o prácu v {0}."
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Chystáte sa navštíviť externý zdroj, ktorý Agent4Jobs neovláda. Nič z tohto zdroja tu nebolo vložené, stiahnuté ani spustené."
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Opúšťate Agent4Jobs"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "Kedykoľvek ju môžete odpojiť v Nastavenia › Vývojár."
@@ -23698,6 +24046,10 @@ msgstr "Váš akcent, iba na čítanie"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "Váš účet bol odstránený."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "Vaši agenti"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

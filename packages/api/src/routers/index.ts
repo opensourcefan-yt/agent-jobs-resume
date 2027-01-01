@@ -1,3 +1,4 @@
+import { agentProfileRouter } from "../features/agent-profile/router";
 import { agentRouter } from "../features/agent/router";
 import { aiProvidersRouter } from "../features/ai-providers/router";
 import { aiRouter } from "../features/ai/router";
@@ -20,6 +21,7 @@ export default {
 	ai: aiRouter,
 	aiProviders: aiProvidersRouter,
 	agent: agentRouter,
+	agentProfiles: agentProfileRouter,
 	applications: applicationsRouter,
 	auth: authRouter,
 	career: careerRouter,

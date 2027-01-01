@@ -1,4 +1,5 @@
 export * from "./agent";
+export * from "./agent-profile";
 export * from "./ai-usage";
 export * from "./applications";
 export * from "./career";

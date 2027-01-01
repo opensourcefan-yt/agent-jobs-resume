@@ -1,0 +1,148 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9c57c5ea-c478-4b4b-b161-f2e864a228c7",
+  "prevIds": [
+    "3d7a41cf-f257-49b8-8965-2bebb0e3e908"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "is_public"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.is_public",
+        "n|col|public.agent_profiles.is_public",
+        "e|col|public.agent_profiles.is_public"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "public_approved_at"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.public_approved_at",
+        "n|col|public.agent_profiles.public_approved_at",
+        "e|col|public.agent_profiles.public_approved_at"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "public_owner_label"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.public_owner_label",
+        "n|col|public.agent_profiles.public_owner_label",
+        "e|col|public.agent_profiles.public_owner_label"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_profiles"
+      ],
+      "writes": [
+        "s|ck|public.agent_profiles.agent_profiles_public_check",
+        "n|ck|public.agent_profiles.agent_profiles_public_check",
+        "e|ck|public.agent_profiles.agent_profiles_public_check",
+        "n|con|public.agent_profiles.agent_profiles_public_check"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public",
+        "n|col|public.agent_profiles.is_public",
+        "n|col|public.agent_profiles.status",
+        "n|col|public.agent_profiles.owner_user_id",
+        "n|col|public.agent_profiles.public_approved_at",
+        "n|col|public.agent_profiles.public_owner_label"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "is_public",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "public_approved_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "public_owner_label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "agent_profiles_public_check",
+        "value": "(\"is_public\" = false) OR (\"status\" = 'active' AND \"owner_user_id\" IS NOT NULL AND \"public_approved_at\" IS NOT NULL AND char_length(trim(\"public_owner_label\")) BETWEEN 1 AND 80)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

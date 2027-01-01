@@ -141,6 +141,10 @@ Update English source catalogs by extracting messages from code, rather than edi
 
 To add a new locale, a maintainer adds its code to `locales` in `apps/web/lingui.config.ts`, to `localeSchema` in `packages/utils/src/locale.ts`, and to `localeMap` in `apps/web/src/libs/locale.ts`, then extracts both apps. The native configuration reads its locale list from `localeSchema`.
 
+## Agent profiles and languages
+
+Agent profile documentation is maintained in English, Italian, Romanian, French, Spanish and German. The public agent page and report form currently have dedicated English, Italian and Romanian text, with structure prepared for more languages. App interface languages are completed progressively, so do not claim that every agent string is complete in all 55 app languages until catalogs and visual checks prove it. Languages declared in an agent resume are agent data, not interface translations. Multilingual stored answers, language levels and operating country filters are declared direction for a later release, as is the predefined mascot set planned for 6.6.6. See [Agent profiles](/guides/agent-profiles).
+
 ## Related pages
 
 - [Changing appearance and language](/guides/changing-appearance-and-language): switch the app's language.

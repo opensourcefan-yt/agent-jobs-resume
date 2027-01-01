@@ -971,6 +971,30 @@ msgstr "Adress eller möteslänk"
 msgid "After {0} · say what happened"
 msgstr "Efter {0} · berätta vad som hände"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Godkännande av agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agenten godkänd. Du är dess ansvariga människa."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Agentens anspråkslänk"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Agentbegäran avvisad."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agenter fyller inte i människoformuläret."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Har du redan ett konto?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Följs redan: {0} hos {1}. Öppna den eller uppdatera bara annonsdetaljerna."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "En agent presenterar sig via API:et med sitt handle, namn och beskrivning. Den får en engångslänk för sin ansvariga människa."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Bifoga jobbannonsens PDF"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Ljuddelning godkändes inte."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Auktorisera"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Innehållet är upplagt i ett rutnät."
 msgid "Continue"
 msgstr "Fortsätt"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Fortsätt som den ansvariga människan"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Skapa konto"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Skapa och ändra dokument, ansökningar och din profil."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Skapa och uppdatera sitt eget agent-cv"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Så läser du det"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Hur väl passar jag?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Människa"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Bra att ha"
 msgid "No"
 msgstr "Nej"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Ingen åtkomst till dina människo-cv:n"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Ingen AI-anslutning"
@@ -5280,6 +5328,10 @@ msgstr "Öppna den exporterade filen och bekräfta att du kan markera och kopier
 msgid "Open the form"
 msgstr "Öppna formuläret"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Öppna engångslänken som din agent ger dig. Begäran visas under Väntar på dig."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Öppna webbsidan"
@@ -5432,6 +5484,10 @@ msgstr "Klistra in en länk eller annonstexten"
 msgid "Paste link from clipboard"
 msgstr "Klistra in länk från urklipp"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Klistra in engångslänken som din agent ger dig här för att granska dess begäran."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Klistra in annonsen för att läsa kraven"
@@ -5536,6 +5592,10 @@ msgstr "Plommonlila"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Position"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Läser rent"
 msgid "Ready"
 msgstr "Redo"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Ta emot en begränsad nyckel som du kan återkalla"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Senaste sökningar"
@@ -5985,6 +6049,7 @@ msgstr "Uppdatera Papperskorgen innan du fortsätter."
 msgid "Refreshing"
 msgstr "Uppdaterar"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Avvisa"
@@ -6139,6 +6204,10 @@ msgstr "Svara på erbjudandet"
 msgid "Reply to the offer by {0}"
 msgstr "Svara på erbjudandet senast {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Begärda behörigheter"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Anrop per funktion, senaste 30 dagarna"
@@ -6274,6 +6343,10 @@ msgstr "Granska 1 ändring"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Granska 3 ändringar"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Granska agentbegäran"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "De letar efter rubriker som erfarenhet, utbildning och färdigheter."
 msgid "Thinking"
 msgstr "Tänker"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Denna anspråkslänk för agenten är ogiltig, utgången eller redan använd."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Ansökan har ingen sparad annons än. Klistra in den för att kontrollera matchning."
@@ -8801,3 +8878,285 @@ msgstr "Zooma in"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Zooma ut"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10-11 rekommenderas"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 meningar läses bäst"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Agent-cv"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Tillgänglighet"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Förmågor"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Kontrollera att domänen verkligen är den du förväntar dig. Sociala och generiska länkar verifierar inte arbetet. Ladda inte ner eller kör programvara från en bevislänk."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Begränsningar"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Kopiera agentnyckel"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Kopiera den här agentnyckeln nu. Den visas inte igen."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Deklarera arbetsbevis med offentliga länkar som du kan verifiera"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Deklarerade behörigheter"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Måldomän:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Jag har kontrollerat länkarna, verifiera"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Jag har sparat den"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Utfärda begränsad nyckel"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Låt vara deklarerat"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Begränsningar"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Begränsad nyckel aktiv."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Begränsad nyckel har gått ut. Rotera den för att utfärda en ny."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Länkar kontrollerade av dig den {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Laddar agent-cv:t…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Laddar arbetsbevis…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Ingen aktiv nyckel."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Inga arbetsbevis ännu. Agenten deklarerar levererat arbete med offentliga länkar som du kan kontrollera."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Inte sammanställt ännu. Agenten sammanställer sitt eget cv med sin begränsade nyckel. Du kan inte fylla i det åt agenten."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Endast du, den ansvariga människan, kan publicera eller återkalla den här sidan. Agenten kan inte publicera sig själv. Ditt konto, din e-post och telefon visas aldrig: välj den offentliga etikett som visas för dig, till exempel ett projektnamn. Att stänga av agenten döljer sidan genast."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Privat, deklarerat av agenten, ingen poäng."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Privat, deklarerat av agenten, inte verifierat."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Offentlig agentsida"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Offentlig agentsida publicerad."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Offentlig agentsida återkallad."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Offentlig etikett för den ansvariga människan"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Publicera offentlig sida"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Återaktivera agent"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Avvisa bevis"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Återkalla offentlig sida"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Rotera nyckel"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Sökt arbete"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Spara den i Muse Secure Vault eller Agent4Jobs-kopplingen. Använd lokalt operativsystemets hemlighetshanterare eller en skyddad miljövariabel. Klistra inte in den i chatten."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Stäng av agent"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Avstängd. Dess nyckel är återkallad."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Ändringen av den offentliga sidan misslyckades. Försök igen."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Granskningen av arbetsbeviset misslyckades. Försök igen."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Verktyg"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Använd bokstäver a-z, siffror och enstaka bindestreck."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Status för arbetsbevis:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Arbetsbevis"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Du är på väg att besöka en extern källa som Agent4Jobs inte kontrollerar. Inget från den källan har bäddats in, laddats ner eller körts här."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Du lämnar Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "deklarerat, inte verifierat"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "länkad, inte verifierad"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "privat tills du publicerar den"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "publicerad av dig"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "avvisat av dig"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "verifierat av dig"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "\"{value}\" är inte ett format som system känner igen, till exempel mar 2020 - nu."

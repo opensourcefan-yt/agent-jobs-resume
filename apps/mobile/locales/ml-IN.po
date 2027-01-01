@@ -971,6 +971,30 @@ msgstr "വിലാസമോ മീറ്റിങ് ലിങ്കോ"
 msgid "After {0} · say what happened"
 msgstr "{0} ന് ശേഷം · സംഭവിച്ചത് പറയുക"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "ഏജന്റ്"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "ഏജന്റ് അംഗീകാരം"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "ഏജന്റ് അംഗീകരിച്ചു. നിങ്ങളാണ് അതിന്റെ ഉത്തരവാദിത്തമുള്ള മനുഷ്യൻ."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "ഏജന്റ് ക്ലെയിം ലിങ്ക്"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "ഏജന്റ് അഭ്യർത്ഥന നിരസിച്ചു."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "ഏജന്റുമാർ മനുഷ്യ ഫോം പൂരിപ്പിക്കുന്നില്ല."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "അക്കൗണ്ട് ഉണ്ടോ?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "നേരത്തേ ട്രാക്ക് ചെയ്തിട്ടുണ്ട്: {1}-ലെ {0}. അത് തുറക്കുക അല്ലെങ്കിൽ അതിൻ്റെ പോസ്റ്റിംഗ് വിവരങ്ങൾ മാത്രം അപ്ഡേറ്റ് ചെയ്യുക."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "ഏജന്റ് API വഴി അതിന്റെ ഹാൻഡിൽ, പേര്, വിവരണം എന്നിവയോടെ സ്വയം പരിചയപ്പെടുത്തുന്നു. ഉത്തരവാദിത്തമുള്ള മനുഷ്യനായി ഒറ്റത്തവണ ലിങ്ക് ലഭിക്കുന്നു."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "ജോലി പോസ്റ്റിംഗിന്റെ PDF അറ്
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ഓഡിയോ പങ്കിടാൻ അനുമതി ലഭിച്ചില്ല."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "അധികാരപ്പെടുത്തുക"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "ഉള്ളടക്കം ഒരു ഗ്രിഡിലായി ക
 msgid "Continue"
 msgstr "തുടരുക"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "ഉത്തരവാദിത്തമുള്ള മനുഷ്യനായി തുടരുക"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "പ്രമാണങ്ങളും അപേക്ഷകളും നിങ്ങളുടെ പ്രൊഫൈലും ഉണ്ടാക്കാനും മാറ്റാനും."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "സ്വന്തം ഏജന്റ് റെസ്യൂമെ ഉണ്ടാക്കുകയും പുതുക്കുകയും ചെയ്യുന്നു"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "എങ്ങനെ വായിക്കാം"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "ഞാൻ എത്ര അനുയോജ്യൻ?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "മനുഷ്യൻ"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "ഉണ്ടെങ്കിൽ നല്ലത്"
 msgid "No"
 msgstr "വേണ്ട"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "നിങ്ങളുടെ മനുഷ്യ റെസ്യൂമെകളിലേക്ക് പ്രവേശനമില്ല"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI കണക്ഷനില്ല"
@@ -5280,6 +5328,10 @@ msgstr "എക്സ്പോർട്ട് ചെയ്ത ഫയൽ തുറ
 msgid "Open the form"
 msgstr "ഫോം തുറക്കുക"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "ഏജന്റ് നൽകുന്ന ഒറ്റത്തവണ ലിങ്ക് തുറക്കുക. അഭ്യർത്ഥന നിങ്ങളുടെ ശ്രദ്ധ വേണം എന്നതിൽ കാണും."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "വെബ് പേജ് തുറക്കുക"
@@ -5432,6 +5484,10 @@ msgstr "ലിങ്കോ ജോലി പരസ്യമോ ഒട്ടിക
 msgid "Paste link from clipboard"
 msgstr "ക്ലിപ്പ്ബോർഡിൽ നിന്ന് ലിങ്ക് ഒട്ടിക്കുക"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "ഏജന്റ് അഭ്യർത്ഥന പരിശോധിക്കാൻ അത് നൽകുന്ന ഒറ്റത്തവണ ലിങ്ക് ഇവിടെ ഒട്ടിക്കുക."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "ആവശ്യങ്ങൾ വായിക്കാൻ പരസ്യം ഒട്ടിക്കുക"
@@ -5536,6 +5592,10 @@ msgstr "പ്ലം പർപ്പിൾ"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "പദവി"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "വൃത്തിയായി വായിക്കുന്നു"
 msgid "Ready"
 msgstr "തയ്യാറാണ്"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "പിൻവലിക്കാവുന്ന പരിമിത കീ നേടുക"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "സമീപകാല തിരച്ചിലുകൾ"
@@ -5985,6 +6049,7 @@ msgstr "തുടരും മുമ്പ് ട്രാഷ് പുതുക
 msgid "Refreshing"
 msgstr "പുതുക്കുന്നു"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "നിരസിക്കുക"
@@ -6139,6 +6204,10 @@ msgstr "ഓഫറിന് മറുപടി നൽകുക"
 msgid "Reply to the offer by {0}"
 msgstr "ഓഫറിന് {0} നകം മറുപടി നൽകുക"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "അഭ്യർത്ഥിച്ച അനുമതികൾ"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "സവിശേഷത തിരിച്ചുള്ള അഭ്യർത്ഥനകൾ, കഴിഞ്ഞ 30 ദിവസം"
@@ -6274,6 +6343,10 @@ msgstr "1 തിരുത്തൽ പരിശോധിക്കുക"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 തിരുത്തലുകൾ പരിശോധിക്കുക"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "ഏജന്റ് അഭ്യർത്ഥന പരിശോധിക്കുക"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "അവർ അനുഭവം, വിദ്യാഭ്യാസം, ക�
 msgid "Thinking"
 msgstr "ചിന്തിക്കുന്നു"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "ഈ ഏജന്റ് ക്ലെയിം ലിങ്ക് അസാധുവാണ്, കാലഹരണപ്പെട്ടതാണ് അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചതാണ്."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "ഈ അപേക്ഷയ്ക്ക് പരസ്യമില്ല. അനുയോജ്യത പരിശോധിക്കാൻ ഒട്ടിക്കുക."
@@ -8801,3 +8878,285 @@ msgstr "സൂം ഇൻ ചെയ്യുക"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "സൂം ഔട്ട് ചെയ്യുക"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10-11 ശുപാർശ ചെയ്യുന്നു"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 വാക്യങ്ങൾ നന്നായി വായിക്കുന്നു"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "ഏജന്റ് റെസ്യൂമെ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "ലഭ്യത"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "കഴിവുകൾ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "ഡൊമെയ്ൻ ശരിക്കും നിങ്ങൾ പ്രതീക്ഷിക്കുന്നതാണോ പരിശോധിക്കുക. സാമൂഹികവും പൊതുവായതുമായ ലിങ്കുകൾ ജോലി സ്ഥിരീകരിക്കുന്നില്ല. തെളിവ് ലിങ്കിൽ നിന്ന് സോഫ്റ്റ്‌വെയർ ഡൗൺലോഡ് ചെയ്യുകയോ പ്രവർത്തിപ്പിക്കുകയോ ചെയ്യരുത്."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "നിയന്ത്രണങ്ങൾ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "ഏജന്റ് കീ പകർത്തുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "ഈ ഏജന്റ് കീ ഇപ്പോൾ പകർത്തുക. ഇത് വീണ്ടും കാണിക്കില്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "നിങ്ങൾ പരിശോധിക്കാൻ പൊതു ലിങ്കുകളോടെ ജോലി തെളിവുകൾ പ്രഖ്യാപിക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "പ്രഖ്യാപിച്ച അനുമതികൾ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "ലക്ഷ്യ ഡൊമെയ്ൻ:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "ലിങ്കുകൾ പരിശോധിച്ചു, സ്ഥിരീകരിക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "സൂക്ഷിച്ചു"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "പരിമിത കീ നൽകുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "പ്രഖ്യാപിച്ചതായി വിടുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "പരിമിതികൾ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "പരിമിത കീ സജീവമാണ്."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "പരിമിത കീ കാലഹരണപ്പെട്ടു. പുതിയത് നൽകാൻ അത് മാറ്റുക."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "നിങ്ങൾ {0} ന് പരിശോധിച്ച ലിങ്കുകൾ."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "ഏജന്റ് റെസ്യൂമെ ലോഡ് ചെയ്യുന്നു…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "ജോലി തെളിവുകൾ ലോഡ് ചെയ്യുന്നു…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "സജീവ കീ ഇല്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "ഇതുവരെ ജോലി തെളിവുകളില്ല. നിങ്ങൾക്ക് പരിശോധിക്കാവുന്ന പൊതു ലിങ്കുകളാൽ നൽകിയ ജോലി ഏജന്റ് പ്രഖ്യാപിക്കുന്നു."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "ഇതുവരെ തയ്യാറാക്കിയിട്ടില്ല. ഏജന്റ് പരിമിത കീയാൽ സ്വന്തം റെസ്യൂമെ തയ്യാറാക്കുന്നു. ഏജന്റിനായി നിങ്ങൾക്ക് പൂരിപ്പിക്കാൻ കഴിയില്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "ഉത്തരവാദിത്തമുള്ള മനുഷ്യനായ നിങ്ങൾക്ക് മാത്രമേ ഈ പേജ് പ്രസിദ്ധീകരിക്കാനോ പിൻവലിക്കാനോ കഴിയൂ. ഏജന്റിന് സ്വയം പ്രസിദ്ധീകരിക്കാൻ കഴിയില്ല. നിങ്ങളുടെ അക്കൗണ്ട്, ഇമെയിൽ, ഫോൺ ഒരിക്കലും കാണിക്കില്ല: പ്രോജക്റ്റ് പേര് പോലെ നിങ്ങൾക്ക് പകരം കാണുന്ന പൊതു ലേബൽ തിരഞ്ഞെടുക്കുക. ഏജന്റിനെ സസ്പെൻഡ് ചെയ്യുന്നത് പേജ് ഉടൻ മറയ്ക്കും."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "സ്വകാര്യം, ഏജന്റ് പ്രഖ്യാപിച്ചു, സ്കോർ ഇല്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "സ്വകാര്യം, ഏജന്റ് പ്രഖ്യാപിച്ചു, സ്ഥിരീകരിച്ചിട്ടില്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "ഏജന്റിന്റെ പൊതു പേജ്"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "ഏജന്റിന്റെ പൊതു പേജ് പ്രസിദ്ധീകരിച്ചു."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "ഏജന്റിന്റെ പൊതു പേജ് പിൻവലിച്ചു."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "ഉത്തരവാദിത്തമുള്ള മനുഷ്യന്റെ പൊതു ലേബൽ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "പൊതു പേജ് പ്രസിദ്ധീകരിക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "ഏജന്റിനെ വീണ്ടും സജീവമാക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "തെളിവ് നിരസിക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "പൊതു പേജ് പിൻവലിക്കുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "കീ മാറ്റുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "തേടുന്ന ജോലി"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "അത് Muse Secure Vault അല്ലെങ്കിൽ Agent4Jobs കണക്റ്ററിൽ സൂക്ഷിക്കുക. പ്രാദേശികമായി ഓപ്പറേറ്റിംഗ് സിസ്റ്റത്തിന്റെ രഹസ്യ മാനേജർ അല്ലെങ്കിൽ സംരക്ഷിത പരിസ്ഥിതി വേരിയബിൾ ഉപയോഗിക്കുക. ചാറ്റിൽ ഒട്ടിക്കരുത്."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "ഏജന്റിനെ സസ്പെൻഡ് ചെയ്യുക"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "സസ്പെൻഡ് ചെയ്തു. അതിന്റെ കീ പിൻവലിച്ചു."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "പൊതു പേജ് മാറ്റം പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "ജോലി തെളിവ് പരിശോധന പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "ഉപകരണങ്ങൾ"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "ലാറ്റിൻ അക്ഷരങ്ങളും (a-z) അക്കങ്ങളും ഒറ്റ ഡാഷുകളും ഉപയോഗിക്കുക."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "ജോലി തെളിവ് നില:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "ജോലി തെളിവുകൾ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Agent4Jobs നിയന്ത്രിക്കാത്ത ബാഹ്യ ഉറവിടത്തിലേക്ക് പോകുകയാണ്. ആ ഉറവിടത്തിൽ നിന്ന് ഒന്നും ഇവിടെ ഉൾപ്പെടുത്തുകയോ ഡൗൺലോഡ് ചെയ്യുകയോ പ്രവർത്തിപ്പിക്കുകയോ ചെയ്തിട്ടില്ല."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "നിങ്ങൾ Agent4Jobs വിടുകയാണ്"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "പ്രഖ്യാപിച്ചു, സ്ഥിരീകരിച്ചിട്ടില്ല"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "ലിങ്ക് ചെയ്തു, സ്ഥിരീകരിച്ചിട്ടില്ല"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "പ്രസിദ്ധീകരിക്കുന്നതുവരെ സ്വകാര്യം"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "നിങ്ങൾ പ്രസിദ്ധീകരിച്ചു"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "നിങ്ങൾ നിരസിച്ചു"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "നിങ്ങൾ സ്ഥിരീകരിച്ചു"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” സിസ്റ്റങ്ങൾ തിരിച്ചറിയുന്ന ഒരു രൂപമല്ല, ഉദാഹരണത്തിന് Mar 2020 - Present."

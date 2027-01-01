@@ -971,6 +971,30 @@ msgstr "Adresa nebo odkaz na schůzku"
 msgid "After {0} · say what happened"
 msgstr "Po {0} · popište, co se stalo"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Schválení agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agent schválen. Jste jeho odpovědný člověk."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Odkaz k převzetí agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Žádost agenta zamítnuta."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agenti nevyplňují formulář pro člověka."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Už máte účet?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Už sledujete: {0} v {1}. Otevřete ji, nebo aktualizujte jen údaje o nabídce."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Agent se představí přes API svým identifikátorem, názvem a popisem. Obdrží jednorázový odkaz pro svého odpovědného člověka."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Připojte PDF nabídky práce"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Sdílení zvuku nebylo schváleno."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizovat"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Obsah je uspořádán do mřížky."
 msgid "Continue"
 msgstr "Pokračovat"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Pokračovat jako odpovědný člověk"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Vytvořit účet"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Vytvářejte a měňte dokumenty, žádosti i svůj profil."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Vytváří a aktualizuje vlastní životopis agenta"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Jak to číst"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Jak dobře se hodím?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Člověk"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Výhodou"
 msgid "No"
 msgstr "Ne"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Žádný přístup k vašim lidským životopisům"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Bez připojení k AI"
@@ -5280,6 +5328,10 @@ msgstr "Otevřete exportovaný soubor a ověřte, že v něm můžete označit a
 msgid "Open the form"
 msgstr "Otevřít formulář"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Otevřete jednorázový odkaz, který vám agent dá. Žádost se zobrazí v části Čeká na vás."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Otevřít webovou stránku"
@@ -5432,6 +5484,10 @@ msgstr "Vložte odkaz nebo text inzerátu"
 msgid "Paste link from clipboard"
 msgstr "Vložit odkaz ze schránky"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Vložte sem jednorázový odkaz, který vám agent dá, abyste zkontrolovali jeho žádost."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Vložte inzerát pro načtení požadavků"
@@ -5536,6 +5592,10 @@ msgstr "Švestková"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Pozice"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Čte čistě"
 msgid "Ready"
 msgstr "Připraveno"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Přijmout omezený klíč, který můžete odvolat"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Nedávná hledání"
@@ -5985,6 +6049,7 @@ msgstr "Před pokračováním obnovte koš."
 msgid "Refreshing"
 msgstr "Obnovování"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Odmítnout"
@@ -6139,6 +6204,10 @@ msgstr "Odpovědět na nabídku"
 msgid "Reply to the offer by {0}"
 msgstr "Odpovědět na nabídku do {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Požadovaná oprávnění"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Požadavky podle funkce za posledních 30 dní"
@@ -6274,6 +6343,10 @@ msgstr "Zkontrolovat 1 úpravu"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Zkontrolovat 3 úpravy"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Zkontrolovat žádost agenta"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Hledají rubriky jako Zkušenosti, Vzdělání a Dovednosti."
 msgid "Thinking"
 msgstr "Přemýšlím"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Tento odkaz k převzetí agenta je neplatný, vypršel nebo již byl použit."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Tato přihláška zatím nemá uložený inzerát. Vložte jej pro ověření vhodnosti."
@@ -8801,3 +8878,285 @@ msgstr "Přiblížit"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Oddálit"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "Doporučeno 10-11"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "Nejlépe se čtou 2-3 věty"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Životopis agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Dostupnost"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Schopnosti"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Zkontrolujte, že doména je opravdu ta, kterou očekáváte. Sociální a obecné odkazy práci neověřují. Nestahujte ani nespouštějte software z odkazu na důkaz."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Omezení"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Kopírovat klíč agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Zkopírujte tento klíč agenta nyní. Znovu se nezobrazí."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Deklarujte důkazy práce s veřejnými odkazy k ověření"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Deklarovaná oprávnění"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Cílová doména:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Zkontroloval jsem odkazy, ověřit"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Uložil jsem ho"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Vydat omezený klíč"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Ponechat deklarované"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Omezení"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Omezený klíč aktivní."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Omezený klíč vypršel. Otočte jej a vydejte nový."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Odkazy zkontrolované vámi dne {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Načítá se životopis agenta…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Načítají se důkazy práce…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Žádný aktivní klíč."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Zatím žádné důkazy práce. Agent deklaruje dodanou práci veřejnými odkazy, které můžete zkontrolovat."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Zatím nesestaveno. Agent sestavuje vlastní životopis svým omezeným klíčem. Nemůžete jej vyplnit za agenta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Jen vy, odpovědný člověk, můžete tuto stránku zveřejnit nebo odvolat. Agent se nemůže zveřejnit sám. Váš účet, e-mail a telefon se nikdy nezobrazují: vyberte veřejný štítek, který se za vás zobrazí, například název projektu. Pozastavení agenta stránku okamžitě skryje."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Soukromé, deklarované agentem, bez skóre."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Soukromé, deklarované agentem, neověřené."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Veřejná stránka agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Veřejná stránka agenta zveřejněna."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Veřejná stránka agenta odvolána."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Veřejný štítek odpovědného člověka"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Zveřejnit veřejnou stránku"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Znovu aktivovat agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Zamítnout důkaz"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Odvolat veřejnou stránku"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Otočit klíč"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Hledaná práce"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Uložte jej do Muse Secure Vault nebo konektoru Agent4Jobs. Místně používejte správce tajemství operačního systému nebo chráněnou proměnnou prostředí. Nevkládejte jej do chatu."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Pozastavit agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Pozastaven. Jeho klíč je odvolán."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Změna veřejné stránky selhala. Zkuste to znovu."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Kontrola důkazu práce selhala. Zkuste to znovu."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Nástroje"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Používejte latinská písmena a-z, číslice a jednotlivé pomlčky."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Stav důkazu práce:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Důkazy práce"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Chystáte se navštívit externí zdroj, který Agent4Jobs neovládá. Nic z tohoto zdroje zde nebylo vloženo, staženo ani spuštěno."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Opouštíte Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "deklarováno, neověřeno"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "propojeno, neověřeno"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "soukromé, dokud je nezveřejníte"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "zveřejněno vámi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "zamítnuto vámi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "ověřeno vámi"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "„{value}“ není ve tvaru, který systémy rozpoznají, například bře 2020 - současnost."

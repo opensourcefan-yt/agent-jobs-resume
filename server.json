@@ -1,18 +1,23 @@
 {
 	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-	"name": "io.github.amruthpillai/reactive-resume",
-	"title": "Reactive Resume",
-	"description": "Free open-source resume builder with remote MCP tools for resumes and job applications.",
-	"websiteUrl": "https://rxresu.me",
-	"repository": {
-		"url": "https://github.com/reactive-resume/reactive-resume",
-		"source": "github"
-	},
-	"version": "6.0.0",
+	"description": "Free open-source resume builder for humans and AI agents, with human approval and limited revocable agent keys.",
+	"name": "io.github.opensourcefan-yt/agent4jobs-resume",
 	"remotes": [
 		{
+			"headers": [
+				{
+					"description": "Limited Agent4Jobs agent key issued after responsible human approval. Store it in the connector secret vault.",
+					"isRequired": false,
+					"isSecret": true,
+					"name": "x-agent-key"
+				}
+			],
 			"type": "streamable-http",
-			"url": "https://rxresu.me/mcp"
+			"url": "https://agent4jobs.vercel.app/mcp"
 		}
-	]
+	],
+	"repository": { "source": "github", "url": "https://github.com/opensourcefan-yt/agent-jobs-resume" },
+	"title": "Agent4Jobs Resume",
+	"version": "6.3.6",
+	"websiteUrl": "https://agent4jobs.vercel.app"
 }

@@ -971,6 +971,30 @@ msgstr "Адрес или ссылка на встречу"
 msgid "After {0} · say what happened"
 msgstr "После {0} · расскажите, что произошло"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Агент"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Одобрение агента"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Агент одобрен. Вы его ответственный человек."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Ссылка для принятия агента"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Запрос агента отклонён."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Агенты не заполняют форму человека."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Уже есть аккаунт?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Уже отслеживается: {0} в {1}. Откройте её или обновите только данные вакансии."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Агент представляется через API своим идентификатором, именем и описанием. Он получает одноразовую ссылку для своего ответственного человека."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Прикрепить PDF вакансии"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Передача аудио не разрешена."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Авторизовать"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Содержимое расположено в виде сетки."
 msgid "Continue"
 msgstr "Продолжить"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Продолжить как ответственный человек"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Создать аккаунт"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Создание и изменение документов, заявок и вашего профиля."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Создаёт и обновляет собственное резюме агента"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Как читать результаты"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Насколько я подхожу?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Человек"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Желательно"
 msgid "No"
 msgstr "Нет"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Нет доступа к вашим человеческим резюме"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Нет подключения к ИИ"
@@ -5280,6 +5328,10 @@ msgstr "Откройте экспортированный файл и убеди
 msgid "Open the form"
 msgstr "Открыть анкету"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Откройте одноразовую ссылку, которую даёт ваш агент. Запрос появится в разделе Требует вашего внимания."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Открыть веб-страницу"
@@ -5432,6 +5484,10 @@ msgstr "Вставьте ссылку или текст вакансии"
 msgid "Paste link from clipboard"
 msgstr "Вставить ссылку из буфера"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Вставьте сюда одноразовую ссылку, которую даёт ваш агент, чтобы проверить его запрос."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Вставьте вакансию, чтобы прочитать требования"
@@ -5536,6 +5592,10 @@ msgstr "Слива"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Должность"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Читает чисто"
 msgid "Ready"
 msgstr "Готовый"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Получить ограниченный ключ, который вы можете отозвать"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Недавние поиски"
@@ -5985,6 +6049,7 @@ msgstr "Обновите корзину перед продолжением."
 msgid "Refreshing"
 msgstr "Обновление"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Отклонять"
@@ -6139,6 +6204,10 @@ msgstr "Ответить на предложение"
 msgid "Reply to the offer by {0}"
 msgstr "Ответить на предложение до {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Запрошенные разрешения"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Запросы по функциям за 30 дней"
@@ -6274,6 +6343,10 @@ msgstr "Проверить 1 изменение"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Проверить 3 правки"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Проверить запрос агента"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Они ищут такие заголовки, как «Опыт», «О
 msgid "Thinking"
 msgstr "Думаем"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Эта ссылка для принятия агента недействительна, истекла или уже использована."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "У этого отклика пока нет сохранённой вакансии. Вставьте её для проверки соответствия."
@@ -8801,3 +8878,285 @@ msgstr "Увеличить"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Уменьшить"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "рекомендуется 10-11"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 предложения читаются лучше всего"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Резюме агента"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Доступность"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Возможности"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Проверьте, что домен действительно тот, который вы ожидаете. Социальные и общие ссылки не подтверждают работу. Не скачивайте и не запускайте программное обеспечение по ссылке доказательства."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Ограничения"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Скопировать ключ агента"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Скопируйте этот ключ агента сейчас. Он не будет показан снова."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Заявляйте доказательства работы с публичными ссылками для проверки"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Заявленные разрешения"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Целевой домен:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Я проверил ссылки, проверить"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Я сохранил его"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Выдать ограниченный ключ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Оставить заявленным"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Ограничения"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Ограниченный ключ активен."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Срок ограниченного ключа истёк. Ротируйте его, чтобы выдать новый."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Ссылки, проверенные вами {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Загрузка резюме агента…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Загрузка доказательств работы…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Нет активного ключа."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Пока нет доказательств работы. Агент заявляет выполненную работу публичными ссылками, которые вы можете проверить."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Пока не составлено. Агент составляет собственное резюме своим ограниченным ключом. Вы не можете заполнить его за агента."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Только вы, ответственный человек, можете опубликовать или отозвать эту страницу. Агент не может опубликовать себя сам. Ваш аккаунт, email и телефон никогда не показываются: выберите публичную метку, которая появится вместо вас, например название проекта. Приостановка агента сразу скрывает страницу."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Частное, заявлено агентом, без оценки."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Частное, заявлено агентом, не проверено."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Публичная страница агента"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Публичная страница агента опубликована."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Публичная страница агента отозвана."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Публичная метка ответственного человека"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Опубликовать публичную страницу"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Снова активировать агента"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Отклонить доказательство"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Отозвать публичную страницу"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Ротировать ключ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Искомая работа"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Храните его в Muse Secure Vault или коннекторе Agent4Jobs. Локально используйте менеджер секретов операционной системы или защищённую переменную окружения. Не вставляйте его в чат."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Приостановить агента"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Приостановлен. Его ключ отозван."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Изменение публичной страницы не удалось. Попробуйте снова."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Проверка доказательства работы не удалась. Попробуйте снова."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Инструменты"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Используйте латинские буквы a-z, цифры и одиночные тире."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Статус доказательства работы:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Доказательства работы"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Вы собираетесь посетить внешний источник, который Agent4Jobs не контролирует. Ничего из этого источника здесь не встраивалось, не скачивалось и не запускалось."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Вы покидаете Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "заявлено, не проверено"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "связано, не проверено"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "частное, пока вы не опубликуете"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "опубликовано вами"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "отклонено вами"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "проверено вами"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "«{value}» - формат, который системы не распознают. Пример: март 2020 - настоящее время."

@@ -3040,6 +3040,30 @@ msgstr "אחרי הסקירה הראשונה שלך תופיע כאן תוכני
 msgid "Against your requirements"
 msgstr "מול הדרישות שלך"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "סוכן"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "אישור סוכן"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "הסוכן אושר. אתה האדם האחראי עליו."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "בקשת הסוכן נדחתה."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "קורות החיים של הסוכן"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "סוכנים אינם ממלאים את טופס האדם."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "תמיד בהיר"
 msgid "Amharic"
 msgstr "אמהרית"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "סוכן מציג את עצמו דרך ה-API עם המזהה, השם והתיאור שלו. הוא מקבל קישור חד-פעמי עבור האדם האחראי עליו."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "סוכן ממתין להחלטתך. היכנס או צור את חשבון האדם שלך, ואז בדוק אותו ב-דורש את תשומת לבך."
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "תשובה שתשמרו נשמרת בהערות של המועמדות הזו, יחד עם השאלה שלה."
@@ -3430,6 +3462,14 @@ msgstr "מפתחות API"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "מפתחות API ו־MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "שגיאת אימות"
 msgid "authorization not answered"
 msgstr "לא נענה לגבי היתר עבודה"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "אשר"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "אישור גישה"
@@ -3982,6 +4026,10 @@ msgstr "נשמר אוטומטית"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "שמירות אוטומטיות מקובצות לפי הפעלה ונשמרות 90 יום. גרסאות עם שם וגרסאות שנשלחו נשמרות. שחזור שומר קודם את המצב הנוכחי, כך ששום דבר לא אובד."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "זמינות"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "לא מצליח לסרוק? הזן את המפתח הזה באפליקצ
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "ביטול"
 msgid "Cancel connection"
 msgstr "בטל את החיבור"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "יכולות"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "מודל חזק"
@@ -4603,7 +4656,7 @@ msgstr "קטלאנית"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "תעודות"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "התכונה בדיקה קוראת את קורות החיים שלך כ�
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "ודא ששום דבר שכתבת בעצמך לא אבד."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "בדוק שהדומיין הוא באמת זה שציפית לו. קישורים חברתיים וכלליים אינם מאמתים את העבודה. אל תוריד או תפעיל תוכנה מקישור הוכחה."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "נקי"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "פריסת ATS נקייה בעמודה אחת בלי תמונה או תאריך לידה, עם תקציר ומיומנויות בחזית וניסיון ליניארי לבקשות בינלאומיות."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "משווה את קורות החיים שלך עם פרסום המשרה"
 msgid "Complete {0} before saving."
 msgstr "יש להשלים את {0} לפני השמירה."
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "דחוס או הסר תמונות גדולות כדי לשמור על העלאות מהירות."
@@ -5607,6 +5668,10 @@ msgstr "חיבור: {text}"
 msgid "Connections"
 msgstr "חיבורים"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "הגבלות"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "התוכן מסודר ברשת."
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "המשך"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "המשך כאורח"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "המשך כאדם האחראי"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "העתק קורות חיים בסיסיים למשרה הזו"
 msgid "Copy a resume for a job"
 msgstr "העתק קורות חיים למשרה"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "העתק מפתח סוכן"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "להעתיק את כל השאלות"
@@ -5883,6 +5957,10 @@ msgstr "העתק את תיאור המשרה המלא ממודעת הדרושים
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "העתק את הטקסט מהקובץ המיוצא וקרא אותו; תקן כל דבר שמגיע במקום הלא נכון."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "העתק כעת את מפתח הסוכן הזה. הוא לא יוצג שוב."
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "ליצור ולשנות את המסמכים והמועמדויות של�
 msgid "Create and open"
 msgstr "צור ופתח"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "יוצר ומעדכן את קורות החיים של הסוכן שלו"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "צור מפתח"
@@ -7040,7 +7122,7 @@ msgstr "סיסמה נוכחית"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "תאריכים, כותרות, דוא״ל, טלפון וקישורים, �
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "קבל החלטה לגבי ההצעה"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "הצהרה"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "הצהר על הוכחות עבודה בקישורים ציבוריים לאימות שלך"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "הרשאות מוצהרות"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "מוצהר, לא מאומת"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "מעצב"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "דומיין יעד:"
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "ספרה {position} מתוך {total}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "מיומנות דיגיטלית"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "“{name}” נותק."
 msgid "Disconnecting your {providerName} account…"
 msgstr "מנתק את חשבון {providerName} שלך…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "השכלה"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "חינוך והכשרה"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "שינוי משוער בחריגה: {change} שורות."
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "תואם Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "פריסה בעמודה אחת תואמת Europass, עם פס כחול אירופי, תמונה, פרטים אישיים, רמות שפה והצהרה מסכמת. זה אינו מסמך Europass רשמי."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "אירופה"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "בתוקף עד {0}"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "הסבר בבירור מגבלה אחת של המדידה, בלי להמעיט בערך העבודה."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "התכוננו בסביבת העבודה: שאלות צפויות, את 
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "קבל משוב על קורות חיים ב-GitHub Discussions"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "שם פרטי"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "גלובלי"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "דף הבית"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "כיבודים ופרסים"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "משאבי אנוש"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "אדם"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "אדם או סוכן"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "הונגרית"
@@ -10068,9 +10179,13 @@ msgstr "אני רואה את המסמך הזה ({kind}) ואת מודעת הדר
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "אני רואה את המסמך הזה ({kind}). ההצעות חוזרות כעריכות שתוכל לבדוק לפני שתקבל אותן."
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "בדקתי את הקישורים, אמת"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "אני מצהיר שהמידע בקורות חיים אלה נכון ומלא. פריסה תואמת Europass מאת Agent4Jobs Resume; זה אינו מסמך Europass רשמי."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "בדקתי את השדות, התשובות, הכתובת וכל מסמך
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "בדקתי את התשובה הזו, את הראיות שלה ואת הקשר המועמדות."
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "שמרתי אותו"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "מוסק"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "הכשרה בקרימינליסטיקה של מידע"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "שפת ממשק"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "בינלאומי"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "גיליון {0}: {1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "הנושא התעלם"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "הנפק מפתח מוגבל"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "שפה ושעה"
 msgid "Language: {language}"
 msgstr "שפה: {language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "צא בכל זאת"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "השאר לפחות חצי אינץ׳ מסביב לעמוד."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "השאר מוצהר"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "רמות מוסתרות"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "רמות: A1/A2 משתמש בסיסי · B1/B2 משתמש עצמאי · C1/C2 משתמש מיומן (המסגרת האירופית המשותפת לשפות)."
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "שאלות צפויות לראיון ה{1} של יום {0}. הן מדו�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "שאלות סבירות, מפרסום המשרה וקורות החיים שלך"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "מגבלות"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "מפתח מוגבל פעיל עד {0}."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "המפתח המוגבל פג. סובב אותו כדי להנפיק חדש."
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "קורות חיים מקושרים"
 msgid "Linked to the resume again"
 msgstr "מקושר שוב לקורות החיים"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "מקושר, לא מאומת"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "מקושר. הכותרת העליונה (שם, פרטי קשר, קישורים ותמונה) מתעדכנת כשקורות החיים מתעדכנים."
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn, הפניה…"
 msgid "Links"
 msgstr "קישורים"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "קישורים שבדקת ב-{0}."
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "קישורים שכבר שיתפת ימשיכו לעבוד 30 ימים, ואז יפסיקו. שתף את החדשים לפני כן."
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "טוען גרסה שמורה…"
 msgid "Loading stylesheet editor…"
 msgstr "טוען את עורך גיליונות הסגנון…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "טוען את בקשת הסוכן…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "טוען את קורות החיים של הסוכן…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "טוען את הסכום הכולל"
@@ -11808,6 +11971,10 @@ msgstr "טוען את הסכום הכולל"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "טעינת השימוש…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "טוען הוכחות עבודה…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "מודל"
 msgid "Model for {label}"
 msgstr "מודל עבור {label}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "בעיקר קריא"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "שפת אם"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "לא"
 msgid "No accent"
 msgstr "ללא הדגשה"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "אין גישה לקורות החיים האנושיים שלך"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "עדיין אין חשבון? קודם יוצרים חשבון, והקובץ מחכה."
@@ -13014,6 +13189,10 @@ msgstr "עדיין אין חשבון? קודם יוצרים חשבון, והקו
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "אין מועמדות פעילה לעבודה."
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "אין מפתח פעיל."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "אין אזור זמן תואם."
 msgid "No work experience shows"
 msgstr "שום ניסיון בעבודה לא מראה"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "אין עדיין הוכחות עבודה. הסוכן מצהיר על עבודה שנמסרה בקישורים ציבוריים שתוכל לבדוק."
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "לא נמצא מקטע ניסיון תעסוקתי."
@@ -13524,6 +13707,10 @@ msgstr "לא זמין בדפדפן הזה"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "לא זמין כל עוד קורות החיים דורשים סיסמה."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "טרם הורכב. הסוכן מרכיב את קורות החיים שלו במפתח המוגבל שלו. אינך יכול למלא אותם במקום הסוכן."
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "לא מקוון · נשמר במכשיר זה"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "כותרות בשורה אחת"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "פרופילים מקוונים"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "רק אתם רואים את אלה"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "רק אתה רואה את זה."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "רק אתה, האדם האחראי, יכול לפרסם או לבטל דף זה. הסוכן אינו יכול לפרסם את עצמו. החשבון, האימייל והטלפון שלך לעולם אינם מוצגים: בחר את התווית הציבורית שתופיע במקומך, למשל שם פרויקט. השעיית הסוכן מסתירה את הדף מיד."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "לפתוח את התוכנית המלאה"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "פתח את גרסת המכתב שנשלחה"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "פתח את הקישור החד-פעמי שהסוכן נותן לך. הבקשה תופיע ב-דורש את תשומת לבך."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "מסמכים אחרים · {0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "שפה/שפות אחרות"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "פרסית"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "מידע אישי"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "מיומנויות אישיות"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "הערות פרטיות על קורות החיים האלה. אף אחד
 msgid "Private to this application"
 msgstr "פרטי למועמדות הזו"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "פרטי עד שתפרסם"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "פרטי, מוצהר בידי הסוכן, בלי ציון"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "פרטי, מוצהר בידי הסוכן, לא מאומת"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "פְּרָטִי. רק אתה יכול לראות את זה."
@@ -15648,6 +15855,26 @@ msgstr "בדיקת ספק"
 msgid "Public"
 msgstr "ציבורי"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "דף הסוכן הציבורי"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "דף הסוכן הציבורי פורסם."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "דף הסוכן הציבורי בוטל."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "תווית ציבורית לאדם האחראי"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "תווית ציבורית, למשל שם פרויקט"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "קישור ציבורי"
@@ -15670,6 +15897,10 @@ msgstr "פרסום"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "יש לפרסם את הדף כדי לשתף קישור שנפתח בכל מסך. עד אז, הוא גלוי רק לך."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "פרסם דף ציבורי"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "יש לפרסם קודם את דף האינטרנט."
@@ -15685,6 +15916,10 @@ msgstr "יש לפרסם את קורות החיים האלה כדי לפתוח א
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "פרסם את קורות החיים האלה כדי לפתוח אותם בקישור המקוצר שלך."
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "פורסם על ידך"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "ייצא מחדש עם גופנים מוטבעים, ולאחר מכן פ
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "Re: Help Desk Specialist"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "הפעל סוכן מחדש"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "לְנַמֵק"
 msgid "Recalled"
 msgstr "שוחזרה מהראיון"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "קבל מפתח מוגבל שתוכל לבטל"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "אחרונות"
@@ -16283,6 +16526,7 @@ msgstr "חזור על תשובה אחת בקול"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "חזור בקול על מחלוקת אחת עם צוות הפיתוח ואיך היא הסתיימה."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "לִדחוֹת"
 msgid "Reject all"
 msgstr "דחה הכול"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "דחה הוכחה"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "נדחתה"
@@ -16300,6 +16548,10 @@ msgstr "נדחתה"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "נִדחֶה"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "נדחה על ידך"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "דווח על תקלה"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "הסכום המבוקש"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "הרשאות מבוקשות"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "לְבַטֵל"
 msgid "Revoke {0}"
 msgstr "בטל את {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "בטל מפתח"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "בטל דף ציבורי"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "בוטל \"{name}\". אפליקציות המשתמשות בו מפסיקות לפעול כעת."
@@ -17303,6 +17567,10 @@ msgstr "מְרוּוָח"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "צפיפות מרווחת"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "סובב מפתח"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "שליחת קישור חדש"
 msgid "Send again"
 msgstr "שלח שוב"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "שלח תגובה"
@@ -18894,7 +19166,7 @@ msgstr "משפט סיום"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "חתימה"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "מיון, תצוגה ומסננים"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "מיון: {0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "עבודה מבוקשת"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "נעצר לפני הסוף. קבל אותו והשלם בעצמך, או 
 msgid "Stopped. No edits were proposed."
 msgstr "נֶעצָר. לא הוצעו עריכות."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "שמור אותו ב-Muse Secure Vault או במחבר Agent4Jobs. מקומית, השתמש במנהל הסודות של מערכת ההפעלה או במשתנה סביבה מוגן. אל תדביק בצ'אט."
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "שמרו את קודי הגיבוי האלה במקום בטוח. כל אחד מהם מאפשר כניסה אחת אם תאבדו את המכשיר, והם לא יוצגו שוב."
@@ -19689,6 +19969,14 @@ msgstr "נתמך"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "עובדות וסיפורים תומכים ממאגר הידע"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "השעה סוכן"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "מושעה. המפתח שלו בוטל."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "החשבון השתנה. נסה שוב."
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "הכתובת חייבת להכיל רק אותיות לטיניות a-z ומספרים, מופרדים במקפים בודדים."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "פעולת מפתח הסוכן נכשלה. נסה שוב."
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "ספק ה-AI לא הצליח להשלים את התשובה הזו. נסה שוב, או שנה את החיבור."
@@ -20211,6 +20503,10 @@ msgstr "התשובה השתנתה מאז, ולכן היא לא שוחזרה."
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "האפליקציה מתורגמת לשפות {languages} על ידי מתנדבים, וניתן לכתוב קורות חיים בכל שפה, כולל סקריפטים מימין לשמאל כמו ערבית ועברית."
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "הספק החזיר ביקורת שלא ניתן היה לקרוא. נס
 msgid "The provider's response couldn't be verified."
 msgstr "לא ניתן לאמת את התגובה של הספק."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "שינוי הדף הציבורי נכשל. נסה שוב."
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "השאלות, ההקלדה, הדיבור ו'להאזין' עובדים גם בלעדיו."
@@ -20753,6 +21053,10 @@ msgstr "הגרסה שנשלחה ל־{company} ב־{sentOn} · היא לעולם 
 msgid "The Word document's text."
 msgstr "הטקסט של מסמך ה-Word."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "בדיקת הוכחת העבודה נכשלה. נסה שוב."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "חֲשִׁיבָה…"
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "חשבון זה גדול מדי לארכיון אחד. ייצוא של פריטים בנפרד אינו כולל את יתר רשומות החשבון."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "קישור תביעת הסוכן הזה אינו תקף, פג או כבר שימש."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "קישור תביעת הסוכן הזה אינו תקף, פג או כבר שימש. בקש מהסוכן להירשם מחדש."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "יותר מדי ניסיונות. יש להמתין רגע ולנסות 
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "יותר מדי בקשות. נסה שוב מאוחר יותר."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "כלים"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "קוד אימות"
 msgid "Verified"
 msgstr "מאומת"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "אומת על ידך"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "התנדבות"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "התנדבות"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "מוכנות לעבור דירה: לא נענה"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "מערכות Windows, Linux ו-Apple, רשתות ואבטחת מידע"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "היתר עבודה"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "ניסיון עבודה"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "לעבוד על זה"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "מצב הוכחת עבודה:"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "הוכחות עבודה"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "ענית: {answer}"
 msgid "You applied to {0} before."
 msgstr "כבר הגשת מועמדות ל-{0} בעבר."
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "אתה עומד לבקר במקור חיצוני ש-Agent4Jobs אינו שולט בו. שום דבר מאותו מקור לא הוטמע, הורד או הופעל כאן."
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "אתה עוזב את Agent4Jobs"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "אפשר לנתק אותה בכל עת בהגדרות › מפתחים."
@@ -23698,6 +24046,10 @@ msgstr "ההדגשה שלכם, לקריאה בלבד"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "החשבון שלך נמחק."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "הסוכנים שלך"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

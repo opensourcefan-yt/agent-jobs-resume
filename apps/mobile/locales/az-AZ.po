@@ -971,6 +971,30 @@ msgstr "Ünvan və ya görüş keçidi"
 msgid "After {0} · say what happened"
 msgstr "{0} sonra · nə baş verdiyini deyin"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Agentin təsdiqi"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agent təsdiqləndi. Siz onun məsul insanısınız."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Agenti qəbul etmə keçidi"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Agent sorğusu rədd edildi."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agentlər insan formasını doldurmur."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Artıq hesabınız var?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Artıq izlənir: {1} şirkətində {0}. Onu açın və ya yalnız iş elanı təfərrüatlarını yeniləyin."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Agent API vasitəsilə identifikatoru, adı və təsviri ilə özünü təqdim edir. Məsul insanı üçün birdəfəlik keçid alır."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "İş elanının PDF faylını əlavə edin"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Səsin paylaşılması təsdiqlənmədi."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Avtorizasiya et"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Məzmun cədvəl (grid) şəklində düzülüb."
 msgid "Continue"
 msgstr "Davam et"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Məsul insan kimi davam et"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Hesab yarat"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Sənədlər, müraciətlər və profiliniz yaradın və dəyişdirin."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Öz agent CV-sini yaradır və yeniləyir"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Necə oxumalı"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Nə qədər uyğunam?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "İnsan"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Olsa yaxşıdır"
 msgid "No"
 msgstr "Xeyr"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "İnsan CV-lərinizə giriş yoxdur"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Süni intellekt bağlantısı yoxdur"
@@ -5280,6 +5328,10 @@ msgstr "İxrac edilmiş faylı açın və onun hər hissəsini seçib kopyalaya 
 msgid "Open the form"
 msgstr "Formanı aç"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Agentinizin verdiyi birdəfəlik keçidi açın. Sorğu Sizi gözləyir bölməsində görünəcək."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Veb səhifəni aç"
@@ -5432,6 +5484,10 @@ msgstr "Keçid və ya elanı yapışdırın"
 msgid "Paste link from clipboard"
 msgstr "Keçidi mübadilə buferindən yapışdır"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Agentinizin sorğusunu yoxlamaq üçün verdiyi birdəfəlik keçidi bura yapışdırın."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Tələbləri oxumaq üçün elanı yapışdırın"
@@ -5536,6 +5592,10 @@ msgstr "Gavalı bənövşəyi"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Vəzifə"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Təmiz oxuyur"
 msgid "Ready"
 msgstr "Hazır"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Geri ala biləcəyiniz məhdud açar alın"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Son axtarışlar"
@@ -5985,6 +6049,7 @@ msgstr "Davam etməzdən əvvəl səbəti yeniləyin."
 msgid "Refreshing"
 msgstr "Yenilənir"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Rədd edin"
@@ -6139,6 +6204,10 @@ msgstr "Təklifə cavab ver"
 msgid "Reply to the offer by {0}"
 msgstr "Təklifə {0} tarixinədək cavab ver"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "İstənilən icazələr"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Funksiya üzrə sorğular, son 30 gün"
@@ -6274,6 +6343,10 @@ msgstr "1 düzəlişi nəzərdən keçir"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 düzəlişi nəzərdən keçir"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Agent sorğusunu yoxla"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Təcrübə, Təhsil və Bacarıqlar kimi başlıqları axtarırlar."
 msgid "Thinking"
 msgstr "Düşünülür"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Bu agenti qəbul etmə keçidi etibarsızdır, müddəti bitib və ya artıq istifadə edilib."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Bu müraciətdə hələ saxlanmış elan yoxdur. Uyğunluğu yoxlamaq üçün yapışdırın."
@@ -8801,3 +8878,285 @@ msgstr "Yaxınlaşdır"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Uzaqlaşdır"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10-11 tövsiyə olunur"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 cümlə ən yaxşı oxuyur"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Agent CV-si"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Əlçatanlıq"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "İmkanlar"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Domenin həqiqətən gözlədiyiniz domen olduğunu yoxlayın. Sosial və ümumi keçidlər işi təsdiqləmir. Sübut keçidindən proqram yükləməyin və işə salmayın."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Məhdudiyyətlər"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Agent açarını kopyala"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Bu agent açarını indi kopyalayın. Yenidən göstərilməyəcək."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Yoxlamaq üçün ictimai keçidlərlə iş sübutlarını bəyan edin"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Bəyan edilmiş icazələr"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Təyinat domeni:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Keçidləri yoxladım, təsdiqlə"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Saxladım"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Məhdud açar ver"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Bəyan edilmiş saxla"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Məhdudiyyətlər"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Məhdud açar aktivdir."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Məhdud açarın müddəti bitdi. Yenisini vermək üçün onu dəyişdirin."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Sizin yoxladığınız keçidlər: {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Agent CV-si yüklənir…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "İş sübutları yüklənir…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Aktiv açar yoxdur."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Hələ iş sübutu yoxdur. Agent görülmüş işi yoxlaya biləcəyiniz ictimai keçidlərlə bəyan edir."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Hələ tərtib edilməyib. Agent öz CV-sini məhdud açarı ilə tərtib edir. Siz onu agentin yerinə doldura bilməzsiniz."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Yalnız siz, məsul insan, bu səhifəni dərc edə və ya geri ala bilərsiniz. Agent özünü dərc edə bilməz. Hesabınız, e-poçtunuz və telefonunuz heç vaxt göstərilmir: sizin yerinizə görünəcək ictimai etiketi seçin, məsələn layihə adı. Agenti dayandırmaq səhifəni dərhal gizlədir."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Şəxsi, agent tərəfindən bəyan edilib, bal yoxdur."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Şəxsi, agent tərəfindən bəyan edilib, təsdiqlənməyib."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Agentin ictimai səhifəsi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Agentin ictimai səhifəsi dərc edildi."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Agentin ictimai səhifəsi geri alındı."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Məsul insan üçün ictimai etiket"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "İctimai səhifəni dərc et"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Agenti yenidən aktivləşdir"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Sübutu rədd et"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "İctimai səhifəni geri al"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Açarı dəyişdir"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Axtarılan iş"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Onu Muse Secure Vault və ya Agent4Jobs qoşucusunda saxlayın. Lokal olaraq əməliyyat sisteminin sirr idarəçisindən və ya qorunan mühit dəyişənindən istifadə edin. Söhbətə yapışdırmayın."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Agenti dayandır"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Dayandırıldı. Açarı geri alındı."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "İctimai səhifə dəyişikliyi uğursuz oldu. Yenidən cəhd edin."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "İş sübutunun yoxlanılması uğursuz oldu. Yenidən cəhd edin."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Alətlər"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Latın hərflərindən (a-z), rəqəmlərdən və tək tirelərdən istifadə edin."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "İş sübutunun statusu:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "İş sübutları"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Agent4Jobs-un nəzarət etmədiyi xarici mənbəyə keçmək üzrəsiniz. Həmin mənbədən heç nə burada yerləşdirilməyib, yüklənməyib və işə salınmayıb."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Agent4Jobs-dan çıxırsınız"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "bəyan edilib, təsdiqlənməyib"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "əlaqələndirilib, təsdiqlənməyib"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "dərc edənədək şəxsi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "sizin tərəfindən dərc edilib"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "sizin tərəfindən rədd edilib"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "sizin tərəfindən təsdiqlənib"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” 2020-ci ilin Mart - İndiki kimi forma sistemləri tərəfindən tanınmır."

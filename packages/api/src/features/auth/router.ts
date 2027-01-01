@@ -18,6 +18,7 @@ import { accountBackupLimits, accountUploadSkipReasons } from "@reactive-resume/
 import { localeSchema } from "@reactive-resume/utils/locale";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { protectedProcedure, publicProcedure } from "../../context";
+import { agentProfileSchema, agentResumeSchema, agentWorkProofSchema } from "../../dto/agent-profile";
 import { applicationDto } from "../../dto/application";
 import {
 	savedItemSchema,
@@ -309,7 +310,7 @@ export const authRouter = {
 			operationId: "exportAccountData",
 			summary: "Export user account data",
 			description:
-				"Returns the authenticated user's profile, documents and version histories, applications, Career records and feedback. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
+				"Returns the authenticated user's profile, documents and version histories, applications, Career records, feedback and linked agent profiles. Set includeUploads to include bounded base64 bytes for files referenced by exported records, with explicit omissions; external URLs are not fetched. Secrets such as password hashes, tokens and API keys are never included.",
 			successDescription: "The user's exported account data.",
 		})
 		.input(z.object({ includeUploads: z.union([z.boolean(), z.literal("")]).optional() }).optional())
@@ -406,6 +407,39 @@ export const authRouter = {
 						}),
 					),
 				}),
+				agentProfiles: z.array(agentProfileSchema.extend({ claimExpiresAt: z.date().nullable() })).optional(),
+				agentResumes: z
+					.array(agentResumeSchema.omit({ agentId: true }).extend({ agentProfileId: z.string() }))
+					.optional(),
+				agentWorkProofs: z
+					.array(agentWorkProofSchema.omit({ agentId: true }).extend({ agentProfileId: z.string() }))
+					.optional(),
+				agentCredentials: z
+					.array(
+						z.object({
+							id: z.string(),
+							agentProfileId: z.string(),
+							scopes: z.array(z.string()),
+							expiresAt: z.date(),
+							revokedAt: z.date().nullable(),
+							lastUsedAt: z.date().nullable(),
+							createdAt: z.date(),
+							updatedAt: z.date(),
+						}),
+					)
+					.optional(),
+				agentAuditEvents: z
+					.array(
+						z.object({
+							id: z.string(),
+							agentProfileId: z.string(),
+							actor: z.string(),
+							action: z.string(),
+							outcome: z.string(),
+							createdAt: z.date(),
+						}),
+					)
+					.optional(),
 				feedback: z
 					.object({
 						links: z.array(

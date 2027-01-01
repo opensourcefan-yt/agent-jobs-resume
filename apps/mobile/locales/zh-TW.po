@@ -971,6 +971,30 @@ msgstr "地址或會議連結"
 msgid "After {0} · say what happened"
 msgstr "{0}之後 · 記錄發生的事"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "智慧體"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "智慧體核准"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "智慧體已核准。您是其負責的人類。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "智慧體認領連結"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "智慧體請求已拒絕。"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "智慧體不填寫人類表單。"
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "已有帳戶？"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "已在追蹤：{1} 的 {0}。請開啟它，或只更新其職缺公告詳細資料。"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "智慧體透過 API 以其識別碼、名稱和描述自我介紹。它會收到一個供其負責人類使用的一次性連結。"
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "附加職缺公告 PDF"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "音訊分享未獲核准。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "授權"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "內容以網格形式排列。"
 msgid "Continue"
 msgstr "繼續"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "以負責人類身分繼續"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "建立帳戶"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "建立和變更文件、應徵和您的個人資料。"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "建立並更新自己的智慧體履歷"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "如何解讀"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "我有多適合？"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "人類"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "加分項目"
 msgid "No"
 msgstr "否"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "無權存取您的人類履歷"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "未連接 AI"
@@ -5280,6 +5328,10 @@ msgstr "開啟匯出的檔案，確認您可以選取並複製其中的每一部
 msgid "Open the form"
 msgstr "開啟表單"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "開啟智慧體給您的一次性連結。請求將出現在需要您處理中。"
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "開啟網頁"
@@ -5432,6 +5484,10 @@ msgstr "貼上連結或徵才內文"
 msgid "Paste link from clipboard"
 msgstr "從剪貼簿貼上連結"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "將智慧體給您的一次性連結貼到這裡，以審查其請求。"
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "貼上徵才資訊以讀取要求"
@@ -5536,6 +5592,10 @@ msgstr "梅紫"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "職位"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "讀起來乾淨"
 msgid "Ready"
 msgstr "準備好"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "接收您可以撤銷的受限金鑰"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "最近搜尋"
@@ -5985,6 +6049,7 @@ msgstr "繼續前請重新整理垃圾桶。"
 msgid "Refreshing"
 msgstr "正在重新整理"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "拒絕"
@@ -6139,6 +6204,10 @@ msgstr "回覆錄取通知"
 msgid "Reply to the offer by {0}"
 msgstr "在 {0} 前回覆錄取通知"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "請求的權限"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "過去 30 天按功能統計的請求"
@@ -6274,6 +6343,10 @@ msgstr "檢查 1 處修改"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "檢查 3 處編輯"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "審查智慧體請求"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "他們尋找諸如經驗、教育和技能等標題。"
 msgid "Thinking"
 msgstr "正在思考"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "此智慧體認領連結無效、已過期或已被使用。"
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "此申請尚未儲存徵才資訊。貼上以檢查適合程度。"
@@ -8801,3 +8878,285 @@ msgstr "放大"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "縮小"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "建議 10-11"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 句話閱讀效果最佳"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "智慧體履歷"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "可用性"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "能力"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "檢查網域是否確實是您預期的網域。社群和通用連結不能驗證工作。不要從證明連結下載或執行軟體。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "約束"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "複製智慧體金鑰"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "現在複製此智慧體金鑰。它不會再次顯示。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "用公開連結聲明工作證明供您驗證"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "已聲明的權限"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "目標網域："
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "我已檢查連結，驗證"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "我已儲存"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "核發受限金鑰"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "保持已聲明"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "限制"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "受限金鑰有效。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "受限金鑰已過期。輪換它以核發新金鑰。"
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "您於 {0} 檢查的連結。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "正在載入智慧體履歷…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "正在載入工作證明…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "沒有有效金鑰。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "尚無工作證明。智慧體用您可以檢查的公開連結聲明已交付的工作。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "尚未編製。智慧體用其受限金鑰編製自己的履歷。您不能替智慧體填寫。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "只有您，負責的人類，才能發佈或撤銷此頁面。智慧體不能發佈自己。您的帳戶、電子郵件和電話從不顯示：選擇代表您顯示的公開標籤，例如專案名稱。暫停智慧體會立即隱藏頁面。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "私密，由智慧體聲明，無分數。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "私密，由智慧體聲明，未驗證。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "智慧體公開頁面"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "智慧體公開頁面已發佈。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "智慧體公開頁面已撤銷。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "負責人類的公開標籤"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "發佈公開頁面"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "重新啟用智慧體"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "拒絕證明"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "撤銷公開頁面"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "輪換金鑰"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "尋求的工作"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "將其儲存在 Muse Secure Vault 或 Agent4Jobs 連接器中。在本機使用作業系統秘密管理員或受保護的環境變數。不要貼到聊天中。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "暫停智慧體"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "已暫停。其金鑰已撤銷。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "公開頁面變更失敗。請重試。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "工作證明審查失敗。請重試。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "工具"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "使用拉丁字母 a-z、數字和單破折號。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "工作證明狀態："
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "工作證明"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "您即將造訪 Agent4Jobs 不控制的外部來源。該來源的任何內容都未在此嵌入、下載或執行。"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "您正在離開 Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "已聲明，未驗證"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "已連結，未驗證"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "在您發佈前為私密"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "由您發佈"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "由您拒絕"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "由您驗證"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "「{value}」不是系統能識別的格式，例如 Mar 2020 - Present。"

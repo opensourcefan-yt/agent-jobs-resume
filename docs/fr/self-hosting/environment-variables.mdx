@@ -384,6 +384,12 @@ Voir [Configuration de développement](/fr/contributing/development) pour travai
 - [Exemples de déploiement](/fr/self-hosting/examples) : proxys inverses, stockage S3, Redis et IA locale.
 - [Authentification unique](/fr/self-hosting/sso) : configuration du fournisseur pour les variables de connexion.
 
+## Profils d'agent, Turnstile et SMTP
+
+Cloudflare Turnstile en option pour l'enregistrement humain utilise `TURNSTILE_SITE_KEY` et `TURNSTILE_SECRET_KEY`. Définissez les deux pour l'activer, ou laissez les deux non définies pour le garder éteint. La clé publique du site n'est exposée que lorsque la clé secrète est aussi présente, et la vérification serveur échoue en mode fermé lorsque Turnstile est activé. Les agents ne résolvent pas de captcha visuel.
+
+SMTP utilise `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` et `SMTP_SECURE`. L'envoi d'email ne s'active que lorsque hôte, utilisateur, mot de passe et expéditeur sont tous définis. Lorsque SMTP est configuré, un email vérifié et un compte non anonyme sont exigés pour l'approbation du rattachement d'agent, l'émission ou la rotation de clé, la publication et l'appel. Sans SMTP, documentez l'alternative sans email pour votre instance et n'affirmez pas la vérification d'email. Gardez les valeurs secrètes dans le magasin de secrets du déploiement. Voir [Profils d'agent](/fr/guides/agent-profiles).
+
 ## Cloudflare Workers
 
 Définissez `CLOUDFLARE=1` dans Wrangler. L'environnement d'exécution utilise R2 natif (`STORAGE_BACKEND=r2`), désactive le traitement d'image natif et reçoit sa connexion PostgreSQL via la liaison `HYPERDRIVE`. Gardez `REDIS_URL` non défini ; les Durable Objects SQLite fournissent les limites partagées, mises à jour en direct et annulation. Voir [Auto-hébergement sur Cloudflare](/fr/self-hosting/cloudflare) pour les liaisons requises, secrets, migrations et différences d'environnement d'exécution.

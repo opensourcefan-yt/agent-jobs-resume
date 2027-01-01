@@ -38,6 +38,7 @@ import { DateColumn, IconTile, List, ListRow, rowLinkClassName } from "@/compone
 import { Columns } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
+import { AgentClaimNeedsYou } from "@/features/agent-profile/claim";
 import { interviewCalendarAction } from "@/features/applications/calendar";
 import { interviewStepTitle } from "@/features/applications/next-step";
 import { useApplicationAgenda } from "@/features/applications/queries";
@@ -362,6 +363,7 @@ function NeedsYou({ owed, compact = false, first = false, readCount = 0, onShowR
 			>
 				<Trans>Needs you</Trans>
 			</SectionHeading>
+			<AgentClaimNeedsYou />
 			{attention.length === 0 ? (
 				compact || !onShowRead ? (
 					<EmptyState variant="compact" title={<Trans>You're up to date</Trans>} />

@@ -971,6 +971,30 @@ msgstr "Cím vagy megbeszélés hivatkozása"
 msgid "After {0} · say what happened"
 msgstr "{0} után · írd le, mi történt"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Ügynök"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Ügynök jóváhagyása"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Az ügynök jóváhagyva. Ön a felelős embere."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Ügynök átvételi linkje"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Az ügynök kérése elutasítva."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Az ügynökök nem töltik ki az emberi űrlapot."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Már van fiókod?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Már követed: {0} - {1}. Nyisd meg, vagy csak a hirdetés adatait frissítsd."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Az ügynök az API-n keresztül bemutatkozik azonosítójával, nevével és leírásával. Egyszer használatos linket kap a felelős embere számára."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Az álláshirdetés PDF-jének csatolása"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "A hang megosztása nem lett jóváhagyva."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Engedélyezés"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "A tartalom rácsszerkezetben van elrendezve."
 msgid "Continue"
 msgstr "Tovább"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Folytatás felelős emberként"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Fiók létrehozása"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Dokumentumok, jelentkezések és a saját profilod létrehozása és módosítása."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Létrehozza és frissíti saját ügynök-önéletrajzát"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Így értelmezd"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Mennyire vagyok alkalmas?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Ember"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Előnyös"
 msgid "No"
 msgstr "Nem"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Nincs hozzáférés emberi önéletrajzaihoz"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Nincs MI-kapcsolat"
@@ -5280,6 +5328,10 @@ msgstr "Nyisd meg az exportált fájlt, és győződj meg róla, hogy minden ré
 msgid "Open the form"
 msgstr "Űrlap megnyitása"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Nyissa meg az egyszer használatos linket, amelyet ügynöke ad. A kérés a Rád vár részben jelenik meg."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Weboldal megnyitása"
@@ -5432,6 +5484,10 @@ msgstr "Hivatkozás vagy a hirdetés beillesztése"
 msgid "Paste link from clipboard"
 msgstr "Hivatkozás beillesztése a vágólapról"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Illessze be ide az egyszer használatos linket, amelyet ügynöke ad, kérése áttekintéséhez."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Illeszd be a hirdetést a követelmények beolvasásához"
@@ -5536,6 +5592,10 @@ msgstr "Szilvalila"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Pozíció"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Tisztán olvas"
 msgid "Ready"
 msgstr "Kész"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Kapjon korlátozott kulcsot, amelyet visszavonhat"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Legutóbbi keresések"
@@ -5985,6 +6049,7 @@ msgstr "Folytatás előtt frissítsd a kukát."
 msgid "Refreshing"
 msgstr "Frissítés folyamatban"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Elutasít"
@@ -6139,6 +6204,10 @@ msgstr "Válasz az ajánlatra"
 msgid "Reply to the offer by {0}"
 msgstr "Válasz az ajánlatra eddig: {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Kért engedélyek"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Kérések funkciónként az elmúlt 30 napban"
@@ -6274,6 +6343,10 @@ msgstr "1 módosítás áttekintése"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 módosítás áttekintése"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Ügynökkérés áttekintése"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Olyan rovatokat keresnek, mint Tapasztalat, Oktatás és Készségek."
 msgid "Thinking"
 msgstr "Gondolkodás"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Ez az ügynök-átvételi link érvénytelen, lejárt vagy már használták."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Ehhez a jelentkezéshez még nincs mentett hirdetés. Illeszd be az alkalmasság ellenőrzéséhez."
@@ -8801,3 +8878,285 @@ msgstr "Nagyítás"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Kicsinyítés"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10-11 ajánlott"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 mondat olvasható a legjobban"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Ügynök önéletrajza"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Elérhetőség"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Képességek"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Ellenőrizze, hogy a domain valóban az, amire számít. A közösségi és általános linkek nem igazolják a munkát. Ne töltsön le és ne futtasson szoftvert bizonyítéklinkről."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Korlátozások"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Ügynökkulcs másolása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Másolja le most ezt az ügynökkulcsot. Nem jelenik meg újra."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Nyilatkozzon munkabizonyítékokról nyilvános linkekkel ellenőrzésre"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Nyilatkozott engedélyek"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Céldomain:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Ellenőriztem a linkeket, ellenőrizd"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Eltároltam"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Korlátozott kulcs kiadása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Hagyd nyilatkozottnak"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Korlátozások"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Korlátozott kulcs aktív."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "A korlátozott kulcs lejárt. Forgassa el új kiadásához."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Ön által ellenőrzött linkek: {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Ügynök önéletrajzának betöltése…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Munkabizonyítékok betöltése…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Nincs aktív kulcs."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Még nincsenek munkabizonyítékok. Az ügynök nyilvános linkekkel nyilatkozik az elvégzett munkáról, amelyeket ellenőrizhet."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Még nincs összeállítva. Az ügynök korlátozott kulcsával állítja össze saját önéletrajzát. Ön nem töltheti ki az ügynök helyett."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Csak Ön, a felelős ember teheti közzé vagy vonhatja vissza ezt az oldalt. Az ügynök nem teheti közzé önmagát. Fiókja, e-mailje és telefonszáma soha nem jelenik meg: válassza ki az Ön helyett megjelenő nyilvános címkét, például egy projektnevet. Az ügynök felfüggesztése azonnal elrejti az oldalt."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Privát, ügynök által nyilatkozott, pontszám nélkül."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Privát, ügynök által nyilatkozott, nem ellenőrzött."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Ügynök nyilvános oldala"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Az ügynök nyilvános oldala közzétéve."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Az ügynök nyilvános oldala visszavonva."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Nyilvános címke a felelős ember számára"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Nyilvános oldal közzététele"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Ügynök újraaktiválása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Bizonyíték elutasítása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Nyilvános oldal visszavonása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Kulcs forgatása"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Keresett munka"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Tárolja a Muse Secure Vaultban vagy az Agent4Jobs-összekötőben. Helyben használja az operációs rendszer titokkezelőjét vagy védett környezeti változót. Ne illessze be csevegésbe."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Ügynök felfüggesztése"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Felfüggesztve. Kulcsa visszavonva."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "A nyilvános oldal módosítása sikertelen. Próbálja újra."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "A munkabizonyíték felülvizsgálata sikertelen. Próbálja újra."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Eszközök"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Használjon latin betűket (a-z), számokat és kötőjeleket."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Munkabizonyíték állapota:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Munkabizonyítékok"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Külső forrást készül meglátogatni, amelyet az Agent4Jobs nem ellenőriz. Semmi abból a forrásból nem lett itt beágyazva, letöltve vagy futtatva."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Elhagyja az Agent4Jobs felületét"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "nyilatkozott, nem ellenőrzött"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "linkelve, nem ellenőrzött"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "privát, amíg közzé nem teszi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "Ön tette közzé"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "Ön utasította el"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "Ön ellenőrizte"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "A(z) „{value}” formátumot a rendszerek nem ismerik fel. Példa: 2020. márc. - jelen."

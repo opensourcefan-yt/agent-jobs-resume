@@ -971,6 +971,30 @@ msgstr "ठेगाना वा बैठक लिङ्क"
 msgid "After {0} · say what happened"
 msgstr "{0} पछि · के भयो बताउनुहोस्"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "एजेन्ट"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "एजेन्ट स्वीकृति"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "एजेन्ट स्वीकृत भयो। तपाईं यसको जिम्मेवार मानव हुनुहुन्छ।"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "एजेन्ट दाबी लिङ्क"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "एजेन्ट अनुरोध अस्वीकार गरियो।"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "एजेन्टहरूले मानव फारम भर्दैनन्।"
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "खाता छ?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "पहिले नै ट्रैक भइसकेको: {1} मा {0}। यसलाई खोल्नुहोस् वा केवल यसका पोस्टिङ विवरणहरू अद्यावधिक गर्नुहोस्।"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "एजेन्टले API मार्फत आफ्नो ह्यान्डल, नाम र विवरणसहित परिचय दिन्छ। यसले जिम्मेवार मानवका लागि एकपटकको लिङ्क पाउँछ।"
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "जागिर पोस्टिङको PDF संलग्न ग�
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "अडियो साझा गर्न अनुमति मिलेन।"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "अधिकार दिनुहोस्"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "सामग्री ग्रिडमा सजाइएको छ।
 msgid "Continue"
 msgstr "जारी राख्नुहोस्"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "जिम्मेवार मानवका रूपमा जारी राख्नुहोस्"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "खाता बनाउनुहोस्"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "कागजातहरू, आवेदनहरू र तपाईंको प्रोफाइल बनाउन र परिवर्तन गर्न सक्छ।"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "आफ्नो एजेन्ट रिजुमे बनाउँछ र अद्यावधिक गर्छ"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "कसरी पढ्ने"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "म कति उपयुक्त छु?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "मानव"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "भए राम्रो"
 msgid "No"
 msgstr "होइन"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "तपाईंका मानव रिजुमेमा पहुँच छैन"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI जडान छैन"
@@ -5280,6 +5328,10 @@ msgstr "निर्यात गरिएको फाइल खोल्नु
 msgid "Open the form"
 msgstr "फाराम खोल्नुहोस्"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "एजेन्टले दिएको एकपटकको लिङ्क खोल्नुहोस्। अनुरोध तपाईंको ध्यान चाहिन्छ मा देखिनेछ।"
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "वेब पृष्ठ खोल्नुहोस्"
@@ -5432,6 +5484,10 @@ msgstr "लिङ्क वा जागिर विज्ञापन टा�
 msgid "Paste link from clipboard"
 msgstr "क्लिपबोर्डको लिङ्क टाँस्नुहोस्"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "एजेन्टको अनुरोध समीक्षा गर्न उसले दिएको एकपटकको लिङ्क यहाँ टाँस्नुहोस्।"
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "आवश्यकता पढ्न विज्ञापन टाँस्नुहोस्"
@@ -5536,6 +5592,10 @@ msgstr "प्लम"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "पद"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "सफासँग पढ्छन्"
 msgid "Ready"
 msgstr "तयार"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "फिर्ता लिन सकिने सीमित कुञ्जी पाउनुहोस्"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "हालका खोज"
@@ -5985,6 +6049,7 @@ msgstr "जारी राख्नुअघि रद्दीटोकरी 
 msgid "Refreshing"
 msgstr "ताजा हुँदैछ"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "अस्वीकार गर्नुहोस्"
@@ -6139,6 +6204,10 @@ msgstr "प्रस्तावको जवाफ दिनुहोस्"
 msgid "Reply to the offer by {0}"
 msgstr "प्रस्तावलाई {0} सम्म जवाफ दिनुहोस्"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "मागिएका अनुमति"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "सुविधाअनुसार अनुरोध, पछिल्ला 30 दिन"
@@ -6274,6 +6343,10 @@ msgstr "१ सम्पादन समीक्षा गर्नुहोस
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 सम्पादन जाँच्नुहोस्"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "एजेन्ट अनुरोध समीक्षा गर्नुहोस्"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "तिनीहरू अनुभव, शिक्षा र कौश�
 msgid "Thinking"
 msgstr "सोच्दै"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "यो एजेन्ट दाबी लिङ्क अवैध, सकिएको वा पहिले नै प्रयोग भएको छ।"
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "यो आवेदनमा विज्ञापन छैन। उपयुक्तता जाँच्न टाँस्नुहोस्।"
@@ -8801,3 +8878,285 @@ msgstr "जूम इन"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "जूम आउट"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "१०-११ सिफारिस गर्नुभयो"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "२-३ वाक्यहरू राम्रोसँग पढ्छन्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "एजेन्ट रिजुमे"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "उपलब्धता"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "क्षमता"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "डोमेन साँच्चै अपेक्षित हो कि जाँच्नुहोस्। सामाजिक र सामान्य लिङ्कले काम प्रमाणित गर्दैनन्। प्रमाण लिङ्कबाट सफ्टवेयर डाउनलोड वा चलाउनु हुँदैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "प्रतिबन्ध"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "एजेन्ट कुञ्जी प्रतिलिपि गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "यो एजेन्ट कुञ्जी अहिले प्रतिलिपि गर्नुहोस्। यो फेरि देखाइने छैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "तपाईंको प्रमाणीकरणका लागि सार्वजनिक लिङ्कसहित कामका प्रमाण घोषणा गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "घोषित अनुमति"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "गन्तव्य डोमेन:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "मैले लिङ्क जाँचें, प्रमाणित गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "मैले राखें"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "सीमित कुञ्जी दिनुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "घोषित रहन दिनुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "सीमा"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "सीमित कुञ्जी सक्रिय छ।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "सीमित कुञ्जी सकियो। नयाँ दिन यसलाई बदल्नुहोस्।"
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "तपाईंले {0} मा जाँचेका लिङ्क।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "एजेन्ट रिजुमे लोड हुँदैछ…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "कामका प्रमाण लोड हुँदैछन्…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "सक्रिय कुञ्जी छैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "अहिलेसम्म कामका प्रमाण छैनन्। एजेन्टले तपाईंले जाँच्न सक्ने सार्वजनिक लिङ्कले बुझाएको काम घोषणा गर्छ।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "अहिलेसम्म तयार छैन। एजेन्टले सीमित कुञ्जीले आफ्नो रिजुमे तयार गर्छ। तपाईं एजेन्टका लागि भर्न सक्नुहुन्न।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "केवल तपाईं, जिम्मेवार मानवले, यो पृष्ठ प्रकाशित वा फिर्ता लिन सक्नुहुन्छ। एजेन्टले आफूलाई प्रकाशित गर्न सक्दैन। तपाईंको खाता, इमेल र फोन कहिल्यै देखाइँदैन: तपाईंको सट्टा देखिने सार्वजनिक लेबल छान्नुहोस्, उदाहरणका लागि परियोजनाको नाम। एजेन्ट निलम्बन गर्दा पृष्ठ तुरुन्त लुक्छ।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "निजी, एजेन्टले घोषणा गरेको, अंक छैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "निजी, एजेन्टले घोषणा गरेको, प्रमाणित छैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "एजेन्टको सार्वजनिक पृष्ठ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "एजेन्टको सार्वजनिक पृष्ठ प्रकाशित भयो।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "एजेन्टको सार्वजनिक पृष्ठ फिर्ता लिइयो।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "जिम्मेवार मानवका लागि सार्वजनिक लेबल"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "सार्वजनिक पृष्ठ प्रकाशित गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "एजेन्ट फेरि सक्रिय गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "प्रमाण अस्वीकार गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "सार्वजनिक पृष्ठ फिर्ता लिनुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "कुञ्जी बदल्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "खोजिएको काम"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "यसलाई Muse Secure Vault वा Agent4Jobs कनेक्टरमा राख्नुहोस्। स्थानीय रूपमा अपरेटिङ सिस्टमको गोप्य प्रबन्धक वा सुरक्षित वातावरण चर प्रयोग गर्नुहोस्। च्याटमा नटाँस्नुहोस्।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "एजेन्ट निलम्बन गर्नुहोस्"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "निलम्बित। यसको कुञ्जी फिर्ता लिइएको छ।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "सार्वजनिक पृष्ठ परिवर्तन असफल भयो। फेरि प्रयास गर्नुहोस्।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "काम प्रमाण समीक्षा असफल भयो। फेरि प्रयास गर्नुहोस्।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "उपकरण"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "ल्याटिन अक्षर a-z, संख्या र एकल ड्यास प्रयोग गर्नुहोस्।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "काम प्रमाण स्थिति:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "कामका प्रमाण"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "तपाईं Agent4Jobs ले नियन्त्रण नगर्ने बाह्य स्रोतमा जाँदै हुनुहुन्छ। त्यस स्रोतबाट केही यहाँ एम्बेड, डाउनलोड वा चलाइएको छैन।"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "तपाईं Agent4Jobs छोड्दै हुनुहुन्छ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "घोषित, प्रमाणित छैन"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "जोडिएको, प्रमाणित छैन"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "प्रकाशित नगरेसम्म निजी"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "तपाईंले प्रकाशित गर्नुभयो"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "तपाईंले अस्वीकार गर्नुभयो"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "तपाईंले प्रमाणित गर्नुभयो"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "\"{value}\" एक फारम प्रणाली पहिचान होइन, जस्तै मार्च २०२० - वर्तमान।"

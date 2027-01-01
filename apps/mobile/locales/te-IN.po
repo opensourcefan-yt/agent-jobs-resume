@@ -971,6 +971,30 @@ msgstr "చిరునామా లేదా సమావేశ లింక్
 msgid "After {0} · say what happened"
 msgstr "{0} తర్వాత · ఏం జరిగిందో చెప్పండి"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "ఏజెంట్"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "ఏజెంట్ ఆమోదం"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "ఏజెంట్ ఆమోదించబడింది. మీరు దాని బాధ్యతగల మానవుడు."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "ఏజెంట్ క్లెయిమ్ లింక్"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "ఏజెంట్ అభ్యర్థన తిరస్కరించబడింది."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "ఏజెంట్లు మానవ ఫారమ్ నింపరు."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "ఇప్పటికే ఖాతా ఉందా?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "ఇప్పటికే ట్రాక్‌లో ఉంది: {1}లో {0}. దాన్ని తెరవండి లేదా దాని పోస్టింగ్ వివరాలను మాత్రమే నవీకరించండి."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "ఏజెంట్ API ద్వారా తన హ్యాండిల్, పేరు మరియు వివరణతో పరిచయం చేసుకుంటుంది. బాధ్యతగల మానవుని కోసం ఒకసారి లింక్ పొందుతుంది."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "ఉద్యోగ ప్రకటన PDFను జోడించండ
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ఆడియో పంచుకోవడం ఆమోదించబడలేదు."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "అధికారం ఇవ్వండి"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "కంటెంట్ గ్రిడ్‌లో అమర్చబడ�
 msgid "Continue"
 msgstr "కొనసాగించు"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "బాధ్యతగల మానవుడిగా కొనసాగించండి"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "ఖాతా సృష్టించండి"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "పత్రాలు, దరఖాస్తులు, మీ ప్రొఫైల్ - ఇవి సృష్టించడం, మార్చడం."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "తన ఏజెంట్ రెజ్యూమేను సృష్టించి నవీకరిస్తుంది"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "దీన్ని చదివే విధానం"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "నేను ఎంతవరకు సరిపోతాను?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "మానవుడు"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "ఉంటే మంచిది"
 msgid "No"
 msgstr "కాదు"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "మీ మానవ రెజ్యూమేలకు ప్రవేశం లేదు"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI కనెక్షన్ లేదు"
@@ -5280,6 +5328,10 @@ msgstr "ఎగుమతి చేసిన ఫైల్‌ను తెరిచ
 msgid "Open the form"
 msgstr "ఫారమ్ తెరవండి"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "ఏజెంట్ ఇచ్చే ఒకసారి లింక్‌ను తెరవండి. అభ్యర్థన మీ దృష్టి అవసరం లో కనిపిస్తుంది."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "వెబ్ పేజీ తెరవండి"
@@ -5432,6 +5484,10 @@ msgstr "లింక్ లేదా ప్రకటన వచనం అతి�
 msgid "Paste link from clipboard"
 msgstr "క్లిప్‌బోర్డ్ నుంచి లింక్ అతికించండి"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "ఏజెంట్ అభ్యర్థనను సమీక్షించడానికి అది ఇచ్చే ఒకసారి లింక్‌ను ఇక్కడ అతికించండి."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "అవసరాలు చదవడానికి ప్రకటన అతికించండి"
@@ -5536,6 +5592,10 @@ msgstr "ప్లం పర్పుల్"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "పాజిషన్"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "శుభ్రంగా చదువుతాడు"
 msgid "Ready"
 msgstr "సిద్ధంగా ఉంది"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "ఉపసంహరించగల పరిమిత కీని పొందండి"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "ఇటీవలి శోధనలు"
@@ -5985,6 +6049,7 @@ msgstr "కొనసాగించే ముందు చెత్తబుట�
 msgid "Refreshing"
 msgstr "తాజాకరిస్తోంది"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "తిరస్కరించు"
@@ -6139,6 +6204,10 @@ msgstr "ఆఫర్‌కు ప్రత్యుత్తరం ఇవ్వ�
 msgid "Reply to the offer by {0}"
 msgstr "ఆఫర్‌కు {0} లోపు స్పందించండి"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "కోరిన అనుమతులు"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "ఫీచర్ వారీ అభ్యర్థనలు, గత 30 రోజులు"
@@ -6274,6 +6343,10 @@ msgstr "1 సవరణను సమీక్షించు"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "3 సవరణలు సమీక్షించండి"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "ఏజెంట్ అభ్యర్థనను సమీక్షించండి"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "వారు అనుభవం, విద్య మరియు నై�
 msgid "Thinking"
 msgstr "ఆలోచిస్తోంది"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "ఈ ఏజెంట్ క్లెయిమ్ లింక్ చెల్లదు, గడువు ముగిసింది లేదా ఇప్పటికే వాడబడింది."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "ఈ దరఖాస్తులో ఇంకా ప్రకటన లేదు. సరిపోలిక తనిఖీకి అతికించండి."
@@ -8801,3 +8878,285 @@ msgstr "జూమ్ ఇన్ చేయండి"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "జూమ్ అవుట్ చేయండి"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "10-11 సిఫార్సు చేయబడింది"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 వాక్యాలు ఉత్తమంగా చదవబడతాయి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "ఏజెంట్ రెజ్యూమే"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "అందుబాటు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "సామర్థ్యాలు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "డొమైన్ నిజంగా మీరు ఆశించేదేనా తనిఖీ చేయండి. సామాజిక మరియు సాధారణ లింక్‌లు పనిని ధృవీకరించవు. రుజువు లింక్ నుండి సాఫ్ట్‌వేర్ డౌన్‌లోడ్ చేయవద్దు లేదా నడపవద్దు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "నిర్బంధాలు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "ఏజెంట్ కీని కాపీ చేయండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "ఈ ఏజెంట్ కీని ఇప్పుడు కాపీ చేయండి. ఇది మళ్లీ చూపబడదు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "మీరు ధృవీకరించడానికి బహిరంగ లింక్‌లతో పని రుజువులను ప్రకటించండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "ప్రకటించిన అనుమతులు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "గమ్య డొమైన్:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "లింక్‌లను తనిఖీ చేశాను, ధృవీకరించండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "దాచాను"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "పరిమిత కీని ఇవ్వండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "ప్రకటించినట్లు ఉంచండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "పరిమితులు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "పరిమిత కీ చురుకుగా ఉంది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "పరిమిత కీ గడువు ముగిసింది. కొత్తది ఇవ్వడానికి దాన్ని మార్చండి."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "మీరు {0} న తనిఖీ చేసిన లింక్‌లు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "ఏజెంట్ రెజ్యూమే లోడ్ అవుతోంది…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "పని రుజువులు లోడ్ అవుతున్నాయి…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "చురుకైన కీ లేదు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "ఇంకా పని రుజువులు లేవు. ఏజెంట్ మీరు తనిఖీ చేయగల బహిరంగ లింక్‌లతో అప్పగించిన పనిని ప్రకటిస్తుంది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "ఇంకా సంకలనం కాలేదు. ఏజెంట్ పరిమిత కీతో తన రెజ్యూమేను సంకలనం చేస్తుంది. మీరు ఏజెంట్ కోసం నింపలేరు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "బాధ్యతగల మానవుడైన మీరు మాత్రమే ఈ పేజీని ప్రచురించగలరు లేదా ఉపసంహరించగలరు. ఏజెంట్ తనను తాను ప్రచురించలేదు. మీ ఖాతా, ఇమెయిల్ మరియు ఫోన్ ఎప్పుడూ చూపబడవు: ప్రాజెక్ట్ పేరు వంటి మీ బదులు కనిపించే బహిరంగ లేబుల్‌ను ఎంచుకోండి. ఏజెంట్‌ను నిలిపివేయడం పేజీని వెంటనే దాచుతుంది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "ప్రైవేట్, ఏజెంట్ ప్రకటించింది, స్కోరు లేదు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "ప్రైవేట్, ఏజెంట్ ప్రకటించింది, ధృవీకరించబడలేదు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "ఏజెంట్ బహిరంగ పేజీ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "ఏజెంట్ బహిరంగ పేజీ ప్రచురించబడింది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "ఏజెంట్ బహిరంగ పేజీ ఉపసంహరించబడింది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "బాధ్యతగల మానవుని బహిరంగ లేబుల్"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "బహిరంగ పేజీని ప్రచురించండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "ఏజెంట్‌ను మళ్లీ చురుకు చేయండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "రుజువును తిరస్కరించండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "బహిరంగ పేజీని ఉపసంహరించండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "కీని మార్చండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "కోరిన పని"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "దాన్ని Muse Secure Vault లేదా Agent4Jobs కనెక్టర్‌లో ఉంచండి. స్థానికంగా ఆపరేటింగ్ సిస్టమ్ రహస్య నిర్వాహకుడిని లేదా రక్షిత పర్యావరణ చరరాశిని వాడండి. చాట్‌లో అతికించవద్దు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "ఏజెంట్‌ను నిలిపివేయండి"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "నిలిపివేయబడింది. దాని కీ ఉపసంహరించబడింది."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "బహిరంగ పేజీ మార్పు విఫలమైంది. మళ్లీ ప్రయత్నించండి."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "పని రుజువు సమీక్ష విఫలమైంది. మళ్లీ ప్రయత్నించండి."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "సాధనాలు"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "లాటిన్ అక్షరాలు a-z, సంఖ్యలు మరియు సింగిల్ డాష్‌లను ఉపయోగించండి."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "పని రుజువు స్థితి:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "పని రుజువులు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "మీరు Agent4Jobs నియంత్రించని బాహ్య మూలానికి వెళ్తున్నారు. ఆ మూలం నుండి ఏదీ ఇక్కడ పొందుపరచబడలేదు, డౌన్‌లోడ్ చేయబడలేదు లేదా నడపబడలేదు."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "మీరు Agent4Jobs ను వదిలి వెళ్తున్నారు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "ప్రకటించబడింది, ధృవీకరించబడలేదు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "అనుసంధానించబడింది, ధృవీకరించబడలేదు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "ప్రచురించే వరకు ప్రైవేట్"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "మీరు ప్రచురించారు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "మీరు తిరస్కరించారు"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "మీరు ధృవీకరించారు"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” అనేది మార్చి 2020 - ప్రస్తుతం వంటి సిస్టమ్‌లు గుర్తించే ఫారమ్ కాదు."

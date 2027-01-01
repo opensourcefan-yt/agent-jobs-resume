@@ -971,6 +971,30 @@ msgstr "Naslov ali povezava do sestanka"
 msgid "After {0} · say what happened"
 msgstr "Po {0} · povejte, kaj se je zgodilo"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Agent"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Odobritev agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Agent odobren. Vi ste njegov odgovorni človek."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Povezava za prevzem agenta"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Zahteva agenta zavrnjena."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Agenti ne izpolnjujejo človeškega obrazca."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Že imate račun?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Že sledite: {0} pri {1}. Odprite jo ali posodobite samo podatke oglasa."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Agent se predstavi prek API-ja s svojim identifikatorjem, imenom in opisom. Prejme enkratno povezavo za svojega odgovornega človeka."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Priloži PDF oglasa"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Deljenje zvoka ni bilo odobreno."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Odobri"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Vsebina je razporejena v mreži."
 msgid "Continue"
 msgstr "Nadaljuj"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Nadaljujte kot odgovorni človek"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Ustvari račun"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Ustvarjanje in spreminjanje dokumentov, prijav in vašega profila."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Ustvari in posodablja svoj življenjepis agenta"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Kako brati rezultate"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Kako dobro ustrezam?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Človek"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Zaželeno"
 msgid "No"
 msgstr "Ne"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Ni dostopa do vaših človeških življenjepisov"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Ni povezave z UI"
@@ -5280,6 +5328,10 @@ msgstr "Odprite izvoženo datoteko in preverite, ali lahko označite in kopirate
 msgid "Open the form"
 msgstr "Odpri obrazec"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Odprite enkratno povezavo, ki vam jo da agent. Zahteva se prikaže v razdelku Čaka na vas."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Odpri spletno stran"
@@ -5432,6 +5484,10 @@ msgstr "Prilepite povezavo ali besedilo oglasa"
 msgid "Paste link from clipboard"
 msgstr "Prilepi povezavo iz odložišča"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Tukaj prilepite enkratno povezavo, ki vam jo da agent, da pregledate njegovo zahtevo."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Prilepite oglas za branje zahtev"
@@ -5536,6 +5592,10 @@ msgstr "Sliva"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Položaj"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Čisto se bere"
 msgid "Ready"
 msgstr "pripravljena"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Prejmite omejeni ključ, ki ga lahko prekličete"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Nedavna iskanja"
@@ -5985,6 +6049,7 @@ msgstr "Pred nadaljevanjem osvežite Koš."
 msgid "Refreshing"
 msgstr "Osveževanje"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Zavrni"
@@ -6139,6 +6204,10 @@ msgstr "Odgovori na ponudbo"
 msgid "Reply to the offer by {0}"
 msgstr "Odgovori na ponudbo do {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Zahtevana dovoljenja"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Zahteve po funkcijah, zadnjih 30 dni"
@@ -6274,6 +6343,10 @@ msgstr "Preglej 1 spremembo"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Preglej 3 popravke"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Preglej zahtevo agenta"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Iščejo naslove, kot so izkušnje, izobrazba in spretnosti."
 msgid "Thinking"
 msgstr "Razmišljanje"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Ta povezava za prevzem agenta je neveljavna, potekla ali že uporabljena."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Ta prijava še nima shranjenega oglasa. Prilepite ga za preverjanje ustreznosti."
@@ -8801,3 +8878,285 @@ msgstr "Približaj"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Oddalji"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "Priporočeno 10-11"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "2-3 stavki se najbolje berejo"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Življenjepis agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Razpoložljivost"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Zmožnosti"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Preverite, da je domena res tista, ki jo pričakujete. Družbene in splošne povezave dela ne preverijo. Ne prenašajte in ne zaganjajte programske opreme s povezave za dokaz."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Omejitve"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Kopiraj ključ agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Kopirajte ta ključ agenta zdaj. Ne bo prikazan znova."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Prijavite dokaze o delu z javnimi povezavami za preverjanje"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Prijavljena dovoljenja"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Ciljna domena:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Preveril sem povezave, preveri"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Shranjil sem ga"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Izdaj omejeni ključ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Pusti prijavljeno"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Omejitve"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Omejeni ključ aktiven."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Omejeni ključ je potekel. Zavrtite ga in izdajte novega."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Povezave, ki ste jih preverili {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Nalaganje življenjepisa agenta…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Nalaganje dokazov o delu…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Ni aktivnega ključa."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Še ni dokazov o delu. Agent prijavi opravljeno delo z javnimi povezavami, ki jih lahko preverite."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Še ni sestavljeno. Agent sestavi svoj življenjepis z omejenim ključem. Ne morete ga izpolniti namesto agenta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Samo vi, odgovorni človek, lahko objavite ali prekličete to stran. Agent se ne more objaviti sam. Vaš račun, e-pošta in telefon niso nikoli prikazani: izberite javno oznako, ki se prikaže za vas, na primer ime projekta. Zaustavitev agenta stran takoj skrije."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Zasebno, prijavljeno od agenta, brez ocene."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Zasebno, prijavljeno od agenta, nepreverjeno."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Javna stran agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Javna stran agenta objavljena."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Javna stran agenta preklicana."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Javna oznaka odgovornega človeka"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Objavi javno stran"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Znova aktiviraj agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Zavrni dokaz"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Prekliči javno stran"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Zavrti ključ"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Iskano delo"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Shranjite ga v Muse Secure Vault ali priključek Agent4Jobs. Lokalno uporabite upravitelja skrivnosti operacijskega sistema ali zaščiteno okoljsko spremenljivko. Ne lepite ga v klepet."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Zaustavi agenta"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Zaustavljen. Njegov ključ je preklican."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Sprememba javne strani ni uspela. Poskusite znova."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Pregled dokaza o delu ni uspel. Poskusite znova."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Orodja"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Uporabljajte latinične črke a-z, številke in posamezne pomišljaje."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Stanje dokaza o delu:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Dokazi o delu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Obiskali boste zunanji vir, ki ga Agent4Jobs ne nadzoruje. Nič iz tega vira ni bilo tukaj vdelano, preneseno ali zagnano."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Zapuščate Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "prijavljeno, nepreverjeno"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "povezano, nepreverjeno"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "zasebno, dokler ne objavite"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "objavili vi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "zavrnili vi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "preverili vi"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "»{value}« ni oblika, ki jo sistemi prepoznajo, na primer mar. 2020 - danes."

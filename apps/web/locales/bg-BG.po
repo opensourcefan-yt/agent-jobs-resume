@@ -3040,6 +3040,30 @@ msgstr "След първия ви преглед тук ще се появи л
 msgid "Against your requirements"
 msgstr "Спрямо вашите изисквания"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Agent"
+msgstr "Агент"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Одобрение на агент"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Агентът е одобрен. Вие сте неговият отговорен човек."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Заявката на агента е отхвърлена."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Автобиография на агента"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Агентите не попълват човешкия формуляр."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/ai.tsx
@@ -3285,6 +3309,14 @@ msgstr "Винаги светло"
 msgid "Amharic"
 msgstr "Амхарски"
 
+#: src/features/agent-profile/claim.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Агент се представя чрез API с идентификатора, името и описанието си. Получава еднократен линк за своя отговорен човек."
+
+#: src/features/agent-profile/claim.tsx
+msgid "An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you."
+msgstr "Агент чака вашето решение. Влезте или създайте човешкия си акаунт, след което го прегледайте в Изисква внимание."
+
 #: src/features/career/workspace/practise.tsx
 msgid "An answer you keep is saved to this application's notes, with its question."
 msgstr "Отговор, който запазите, се записва в бележките на тази кандидатура заедно с въпроса."
@@ -3430,6 +3462,14 @@ msgstr "API ключове"
 #: src/features/settings/root.tsx
 msgid "API keys and MCP"
 msgstr "API ключове и MCP"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal message"
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "Appeal sent for review."
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
@@ -3953,6 +3993,10 @@ msgstr "Грешка при удостоверяване"
 msgid "authorization not answered"
 msgstr "без отговор за разрешение за работа"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Оторизирай"
+
 #: src/routes/auth/consent.tsx
 msgid "Authorize access"
 msgstr "Разрешаване на достъп"
@@ -3982,6 +4026,10 @@ msgstr "автоматично запазени"
 #: src/features/resume/share/history-tab.tsx
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Автоматичните запазвания се групират по сесия и се пазят 90 дни. Именуваните и изпратените версии се пазят. Възстановяването първо запазва текущото състояние, така че нищо не се губи."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Наличност"
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
@@ -4513,6 +4561,7 @@ msgstr "Не можете да сканирате? Въведете този к�
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/dialogs/auth/set-password.tsx
 #: src/dialogs/resume/index.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/ai/set-up-ai-dialog.tsx
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -4563,6 +4612,10 @@ msgstr "Отказ"
 msgid "Cancel connection"
 msgstr "Откажете връзката"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Възможности"
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Capable model"
 msgstr "Способен модел"
@@ -4603,7 +4656,7 @@ msgstr "Каталонски"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Certificates"
-msgstr ""
+msgstr "Сертификати"
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4806,6 +4859,10 @@ msgstr "Функцията Проверка чете автобиография�
 #: src/features/career/workspace/apply.tsx
 msgid "Check that nothing you wrote yourself is lost."
 msgstr "Проверете, че нищо, което сами сте написали, не е загубено."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Проверете дали домейнът наистина е очакваният. Социалните и общите линкове не потвърждават работата. Не изтегляйте и не изпълнявайте софтуер от линк за доказателство."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Check that these facts support what the story claims before saving."
@@ -5105,7 +5162,7 @@ msgstr "Изчистен"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Clean one-column ATS layout with no photo or date of birth, summary and skills up front, and linear experience for international applications."
-msgstr ""
+msgstr "Чисто ATS оформление в една колона, без снимка или дата на раждане, с обобщение и умения отпред и линейно представен опит за международни кандидатури."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5475,6 +5532,10 @@ msgstr "Сравнява вашето резюме с обявата за раб
 msgid "Complete {0} before saving."
 msgstr "Попълнете {0}, преди да запазите."
 
+#: src/features/auth/components/turnstile.tsx
+msgid "Complete this quick human check to create your account."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Компресирайте или премахнете големи изображения, за да останат качванията бързи."
@@ -5607,6 +5668,10 @@ msgstr "Връзка: {text}"
 msgid "Connections"
 msgstr "Връзки"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Ограничения"
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Consulting"
@@ -5703,6 +5768,7 @@ msgstr "Съдържанието е оформено в мрежа."
 
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/agent-profile/claim.tsx
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -5712,6 +5778,10 @@ msgstr "Продължи"
 #: src/features/auth/pages/login.tsx
 msgid "Continue as guest"
 msgstr "Продължи като гост"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Continue as the responsible human"
+msgstr "Продължете като отговорния човек"
 
 #. Label for passkey sign-in button
 #: src/features/auth/components/social-auth.tsx
@@ -5803,6 +5873,10 @@ msgstr "Копирайте автобиография-основа за тази
 msgid "Copy a resume for a job"
 msgstr "Копирайте автобиография за работа"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Копирай ключа на агента"
+
 #: src/features/career/offers.tsx
 msgid "Copy all questions"
 msgstr "Копиране на всички въпроси"
@@ -5883,6 +5957,10 @@ msgstr "Копирайте цялата длъжностна характери�
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "Копирайте текста от експортирания файл и го прочетете внимателно; поправете всичко, което се озовава на грешно място."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Копирайте този ключ на агента сега. Няма да бъде показан отново."
 
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
@@ -6947,6 +7025,10 @@ msgstr "Създаване и промяна на документите и ка
 msgid "Create and open"
 msgstr "Създайте и отворете"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Създава и актуализира собствената си автобиография на агент"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Създаване на ключ"
@@ -7040,7 +7122,7 @@ msgstr "Текуща парола"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Curriculum Vitae"
-msgstr ""
+msgstr "Curriculum Vitae"
 
 #: src/components/input/color-picker.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -7215,7 +7297,7 @@ msgstr "Дати, заглавия, имейл, телефон и връзки, 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Davide Savo"
-msgstr ""
+msgstr "Davide Savo"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
@@ -7252,7 +7334,19 @@ msgstr "Решете за офертата"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Declaration"
-msgstr ""
+msgstr "Декларация"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Декларирайте доказателства за работа с публични линкове за проверка"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Декларирани разрешения"
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "декларирано, непроверено"
 
 #: src/features/homepage/prepare.tsx
 msgid "Deep breath."
@@ -7511,6 +7605,10 @@ msgctxt "Template style tag"
 msgid "Designer"
 msgstr "Дизайнер"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Домейн на местоназначение:"
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -7582,7 +7680,7 @@ msgstr "Цифра {position} от {total}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Digital competence"
-msgstr ""
+msgstr "Дигитална компетентност"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -7622,6 +7720,7 @@ msgstr "„{name}“ е разкачено."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Прекъсване на връзката с профила ви в {providerName}…"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
 #: src/features/resume/editor/write/write-panel.tsx
@@ -8278,7 +8377,7 @@ msgstr "Образование"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Education and training"
-msgstr ""
+msgstr "Образование и обучение"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Education swaps school and field of study the same way."
@@ -8568,21 +8667,21 @@ msgstr "Прогнозна промяна на препълването: {change
 
 #: src/features/homepage/sheet.tsx
 msgid "Europass"
-msgstr ""
+msgstr "Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europass-compatible"
-msgstr ""
+msgstr "Съвместимо с Europass"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Europass-compatible one-column layout with a European blue band, photo, personal details, language levels and a final declaration. Not an official Europass document."
-msgstr ""
+msgstr "Оформление в една колона, съвместимо с Europass, с европейска синя лента, снимка, лични данни, езикови нива и заключителна декларация. Не е официален документ Europass."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Europe"
-msgstr ""
+msgstr "Европа"
 
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
@@ -8700,6 +8799,10 @@ msgstr "изтича {0}"
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "обяснете ясно едно ограничение на измерването, без да подценявате работата."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Explain why this decision should be reviewed"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
@@ -9577,7 +9680,7 @@ msgstr "Подгответе се в работното пространство
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Get resume feedback on GitHub Discussions"
-msgstr ""
+msgstr "Получете обратна връзка за автобиографията в GitHub Discussions"
 
 #: src/features/homepage/footer.tsx
 msgid "Get started"
@@ -9616,7 +9719,7 @@ msgstr "Лично име"
 
 #: src/features/homepage/sheet.tsx
 msgid "Global"
-msgstr ""
+msgstr "Глобално"
 
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
@@ -9966,7 +10069,7 @@ msgstr "Начална страница"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Honours and awards"
-msgstr ""
+msgstr "Отличия и награди"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
@@ -10046,6 +10149,14 @@ msgctxt "Template style tag"
 msgid "HR"
 msgstr "ЧР"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Human"
+msgstr "Човек"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Human or agent"
+msgstr "Човек или агент"
+
 #: src/libs/locale.ts
 msgid "Hungarian"
 msgstr "Унгарски"
@@ -10068,9 +10179,13 @@ msgstr "Виждам {kind} и обявата за {0}. Предложеният
 msgid "I can see this {kind}. Suggestions come back as edits you can review before accepting."
 msgstr "Виждам {kind}. Предложенията се връщат като редакции, които можете да прегледате, преди да ги приемете."
 
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Проверих линковете, провери"
+
 #: src/features/resume/editor/design/europass-text.ts
 msgid "I declare that the information in this resume is true and complete. Europass-compatible layout by Agent4Jobs Resume; not an official Europass document."
-msgstr ""
+msgstr "Декларирам, че информацията в тази автобиография е вярна и пълна. Оформление, съвместимо с Europass, от Agent4Jobs Resume; не е официален документ Europass."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "I don't have one yet"
@@ -10096,6 +10211,10 @@ msgstr "Прегледах тези полета, отговорите, адре
 #: src/features/career/workspace/answer-library.tsx
 msgid "I reviewed this answer, its evidence and the application context."
 msgstr "Прегледах този отговор, доказателствата му и контекста на кандидатурата."
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Запазих го"
 
 #: src/features/applications/stages.ts
 msgid "I withdrew"
@@ -10396,7 +10515,7 @@ msgstr "Изведено"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Information forensics training"
-msgstr ""
+msgstr "Обучение по информационна криминалистика"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
@@ -10426,7 +10545,7 @@ msgstr "Език на интерфейса"
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "International"
-msgstr ""
+msgstr "Международно"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10587,6 +10706,10 @@ msgstr "Издаване {0}: {1}"
 #: src/features/resume/editor/check/actions.ts
 msgid "Issue ignored"
 msgstr "Проблемът е игнориран"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Издай ограничен ключ"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Issuer"
@@ -11141,6 +11264,7 @@ msgstr "Език и час"
 msgid "Language: {language}"
 msgstr "Език: {language}"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -11268,6 +11392,10 @@ msgstr "Излезте въпреки това"
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
 msgstr "Оставете поне половин инч свободно пространство около страницата."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Остави декларирано"
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Leave either field empty to use the model above. Fast handles resume import, Improve and reading job postings; capable handles the assistant and letter drafts."
@@ -11452,7 +11580,7 @@ msgstr "скрити нива"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Levels: A1/A2 basic user · B1/B2 independent user · C1/C2 proficient user (Common European Framework of Reference for Languages)."
-msgstr ""
+msgstr "Нива: A1/A2 основен потребител · B1/B2 самостоятелен потребител · C1/C2 опитен потребител (Обща европейска езикова рамка)."
 
 #: src/features/career/workspace/saved.tsx
 msgid "Library"
@@ -11494,6 +11622,24 @@ msgstr "Вероятни въпроси за интервюто ({1}, {0}). Те
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
 msgstr "Вероятни въпроси от обявата за работа и автобиографията ви"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Ограничения"
+
+#. placeholder {0}: credential.expiresAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active until {0}."
+msgstr "Ограниченият ключ е активен до {0}."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Ограниченият ключ е изтекъл. Завъртете го, за да издадете нов."
+
+#. placeholder {0}: agent.limitedUntil.toLocaleString()
+#: src/features/agent-profile/claim.tsx
+msgid "Limited until {0}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Line height"
@@ -11644,6 +11790,10 @@ msgstr "Свързано резюме"
 msgid "Linked to the resume again"
 msgstr "Отново свързан с резюмето"
 
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "свързано, непроверено"
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Linked. The header (name, contact details, links and photo) updates when the resume does."
 msgstr "Свързано. Заглавната част (име, контактни данни, връзки и снимка) се обновява, когато автобиографията се обнови."
@@ -11668,13 +11818,18 @@ msgstr "LinkedIn, Препоръка…"
 msgid "Links"
 msgstr "Връзки"
 
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Линкове, проверени от вас на {0}."
+
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "Връзките, които вече сте споделили, работят още 30 дни и спират. Споделете новите преди това."
 
 #: src/features/homepage/hero.tsx
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -11801,6 +11956,14 @@ msgstr "Зареждане на запазената версия…"
 msgid "Loading stylesheet editor…"
 msgstr "Зареждане на редактора на стилове…"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent request…"
+msgstr "Зареждане на заявката на агента…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Зареждане на автобиографията на агента…"
+
 #: src/features/homepage/sections.tsx
 msgid "Loading the total"
 msgstr "Зареждане на общата сума"
@@ -11808,6 +11971,10 @@ msgstr "Зареждане на общата сума"
 #: src/features/settings/ai/usage.tsx
 msgid "Loading usage…"
 msgstr "Зареждане на използването…"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Зареждане на доказателствата за работа…"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Loading workspace…"
@@ -12335,6 +12502,10 @@ msgstr "Модел"
 msgid "Model for {label}"
 msgstr "Модел за {label}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Moderation"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Modern"
@@ -12459,7 +12630,7 @@ msgstr "Предимно четиво"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Mother tongue"
-msgstr ""
+msgstr "Майчин език"
 
 #. Command palette key hint: arrow keys move the selection
 #: src/features/command-palette/content.tsx
@@ -13007,6 +13178,10 @@ msgstr "Не"
 msgid "No accent"
 msgstr "Без акцент"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Без достъп до човешките ви автобиографии"
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr "Още нямате акаунт? Първо създавате такъв, а файлът изчаква."
@@ -13014,6 +13189,10 @@ msgstr "Още нямате акаунт? Първо създавате такъ
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "Няма активни кандидатури за работа."
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Няма активен ключ."
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13422,6 +13601,10 @@ msgstr "Няма съвпадащи часови зони."
 msgid "No work experience shows"
 msgstr "Не показва трудов стаж"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Все още няма доказателства за работа. Агентът декларира извършена работа с публични линкове, които можете да проверите."
+
 #: src/features/ats-checker/messages.ts
 msgid "No work-experience section was found."
 msgstr "Не бе открит раздел „Work Experience“."
@@ -13524,6 +13707,10 @@ msgstr "Не е налично в този браузър"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Не е налично, докато автобиографията изисква парола."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Все още не е съставено. Агентът съставя собствената си автобиография с ограничения си ключ. Не можете да я попълните вместо агента."
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -13992,7 +14179,7 @@ msgstr "Офлайн · запазено на това устройство"
 
 #: src/features/homepage/hero.tsx
 msgid "Omarchy"
-msgstr ""
+msgstr "Omarchy"
 
 #: src/features/settings/account/security.tsx
 msgid "On · a code from your authenticator app at sign-in"
@@ -14113,7 +14300,7 @@ msgstr "Заглавия на един ред"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Online profiles"
-msgstr ""
+msgstr "Онлайн профили"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
@@ -14204,6 +14391,10 @@ msgstr "само вие ги виждате"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Only you see this."
 msgstr "Само вие виждате това."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Само вие, отговорният човек, можете да публикувате или оттеглите тази страница. Агентът не може да се публикува сам. Акаунтът, имейлът и телефонът ви никога не се показват: изберете публичния етикет, който се показва за вас, например име на проект. Спирането на агента скрива страницата веднага."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
@@ -14362,6 +14553,10 @@ msgstr "Отваряне на пълния план"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "Отворете изпратената версия на писмото"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Отворете еднократния линк, който агентът ви дава. Заявката ще се появи в Изисква внимание."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Open the posting"
@@ -14531,7 +14726,7 @@ msgstr "Други документи · {0}"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Other language(s)"
-msgstr ""
+msgstr "Друг(и) език(ци)"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Other ways back in"
@@ -14958,11 +15153,11 @@ msgstr "Персийски"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal information"
-msgstr ""
+msgstr "Лична информация"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Personal skills"
-msgstr ""
+msgstr "Лични умения"
 
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/design/europass-text.ts
@@ -15523,6 +15718,18 @@ msgstr "Лични бележки за тази автобиография. Ни
 msgid "Private to this application"
 msgstr "Лично за тази кандидатура"
 
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "частно, докато не го публикувате"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, no score"
+msgstr "частно, декларирано от агента, без оценка"
+
+#: src/features/agent-profile/claim.tsx
+msgid "private, declared by the agent, not verified"
+msgstr "частно, декларирано от агента, непроверено"
+
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "Частно. Само вие можете да го видите."
@@ -15648,6 +15855,26 @@ msgstr "Тест на доставчика"
 msgid "Public"
 msgstr "Публична"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Публична страница на агента"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Публичната страница на агента е публикувана."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Публичната страница на агента е оттеглена."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Публичен етикет за отговорния човек"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label, for example a project name"
+msgstr "Публичен етикет, например име на проект"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Public link"
 msgstr "Публична връзка"
@@ -15670,6 +15897,10 @@ msgstr "Публикуване"
 msgid "Publish it to share a link that opens on any screen. Only you can see it until then."
 msgstr "Публикувайте я, за да споделите връзка, която се отваря на всеки екран. Дотогава само вие можете да я виждате."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Публикувай публичната страница"
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish the web page first."
 msgstr "Първо публикувайте уеб страницата."
@@ -15685,6 +15916,10 @@ msgstr "Публикувайте тази автобиография, за да 
 #: src/features/resume/share/share-panel.tsx
 msgid "Publish this resume to open it at your short link."
 msgstr "Публикувайте тази автобиография, за да се отваря на кратката ви връзка."
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "публикувано от вас"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -15838,6 +16073,10 @@ msgstr "Експортирайте отново с вградени шрифто
 #: src/features/homepage/prepare.tsx
 msgid "Re: Help Desk Specialist"
 msgstr "Re: Help Desk Specialist"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Активирай агента отново"
 
 #: src/libs/brand-name.ts
 msgid "Reactive Resume"
@@ -16101,6 +16340,10 @@ msgstr "Причина"
 msgid "Recalled"
 msgstr "По памет"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Получете ограничен ключ, който можете да оттеглите"
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Последни"
@@ -16283,6 +16526,7 @@ msgstr "Репетирайте един отговор на глас"
 msgid "Rehearse one disagreement with engineering and how it ended."
 msgstr "Репетирайте едно несъгласие с инженерите и как е приключило."
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -16293,6 +16537,10 @@ msgstr "Отхвърляне"
 msgid "Reject all"
 msgstr "Отхвърлете всички"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Отхвърли доказателството"
+
 #: src/features/assistant/chat.ts
 msgid "rejected"
 msgstr "отхвърлен"
@@ -16300,6 +16548,10 @@ msgstr "отхвърлен"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "Отхвърлено"
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "отхвърлено от вас"
 
 #: src/features/settings/profile.tsx
 msgid "Relationship"
@@ -16735,6 +16987,10 @@ msgstr "Съобщете за проблем"
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Желана сума"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Поискани разрешения"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/profile.tsx
@@ -17218,6 +17474,14 @@ msgstr "Отмени"
 msgid "Revoke {0}"
 msgstr "Отмени {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke key"
+msgstr "Оттегли ключа"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Оттегли публичната страница"
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Отменено „{name}“. Приложенията, които го използват, спират да работят сега."
@@ -17303,6 +17567,10 @@ msgstr "Просторно"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "roomy density"
 msgstr "просторна плътност"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Завърти ключа"
 
 #. placeholder {0}: fieldLabel(field)
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -18263,6 +18531,10 @@ msgstr "Изпращане на нова връзка"
 msgid "Send again"
 msgstr "Изпратете отново"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Send appeal"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "Изпратете коментара"
@@ -18894,7 +19166,7 @@ msgstr "Заключителна фраза"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Signature"
-msgstr ""
+msgstr "Подпис"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
@@ -19141,6 +19413,10 @@ msgstr "Сортиране, изглед и филтри"
 #: src/features/documents/documents-page.tsx
 msgid "Sort: {0}"
 msgstr "Сортиране: {0}"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Търсена работа"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19517,6 +19793,10 @@ msgstr "Спря преди края. Приемете го и го довърш
 msgid "Stopped. No edits were proposed."
 msgstr "Спряно. Не бяха предложени редакции."
 
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Съхранявайте го в Muse Secure Vault или конектора на Agent4Jobs. Локално използвайте мениджъра на тайни на операционната система или защитена променлива на средата. Не го поставяйте в чата."
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "Съхранете тези резервни кодове на сигурно място. С всеки от тях можете да влезете веднъж, ако изгубите устройството си, и те няма да бъдат показани отново."
@@ -19689,6 +19969,14 @@ msgstr "Подкрепено"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "Подкрепящи факти и истории от Знанията"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Спри агента"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Спрян. Ключът му е оттеглен."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -20183,6 +20471,10 @@ msgstr "Акаунтът е променен. Опитайте отново."
 msgid "The address must contain only Latin letters a-z and numbers, separated by single dashes."
 msgstr "Адресът трябва да съдържа само латински букви a-z и цифри, разделени с единични тирета."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The agent key action failed. Try again."
+msgstr "Действието с ключа на агента не успя. Опитайте отново."
+
 #: src/libs/error-message.ts
 msgid "The AI provider couldn't finish this reply. Try again, or change the connection."
 msgstr "AI доставчикът не можа да завърши този отговор. Опитайте отново или сменете връзката."
@@ -20211,6 +20503,10 @@ msgstr "Отговорът се е променил оттогава, затов
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "Приложението се превежда на {languages} езици от доброволци, а резюмето може да бъде написано на всеки език, включително скриптове отдясно наляво, като арабски и иврит."
+
+#: src/features/agent-profile/claim.tsx
+msgid "The appeal could not be sent. One appeal may already be open."
+msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -20600,6 +20896,10 @@ msgstr "Доставчикът върна рецензия, която не мо
 msgid "The provider's response couldn't be verified."
 msgstr "Отговорът на доставчика не можа да бъде потвърден."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Промяната на публичната страница не успя. Опитайте отново."
+
 #: src/features/career/workspace/practise.tsx
 msgid "The questions, typing, speaking and Hear it work without it."
 msgstr "Въпросите, писането, говоренето и Изслушване работят и без него."
@@ -20753,6 +21053,10 @@ msgstr "Версията, изпратена до {company} на {sentOn} · н�
 msgid "The Word document's text."
 msgstr "Текстът на Word документа."
 
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Прегледът на доказателството за работа не успя. Опитайте отново."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20842,6 +21146,26 @@ msgstr "мислене..."
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "Данните в този акаунт са твърде големи за един архив. Индивидуалните експорти не включват останалите записи в акаунта."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Този линк за поемане на агента е невалиден, изтекъл или вече използван."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used. Ask the agent to register again."
+msgstr "Този линк за поемане на агента е невалиден, изтекъл или вече използван. Помолете агента да се регистрира отново."
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is suspended by moderation. Its page is hidden and its key is revoked."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent is temporarily limited. Its page is hidden and writes are paused."
+msgstr ""
+
+#: src/features/agent-profile/claim.tsx
+msgid "This agent received a moderation warning and its page is hidden until you review it."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "This allows recurring processing until you turn the schedule off."
@@ -21475,6 +21799,10 @@ msgstr "Твърде много опити. Изчакайте малко и о�
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Твърде много заявки. Опитайте отново по-късно."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Инструменти"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
 msgid "Top and bottom"
@@ -22472,6 +22800,10 @@ msgstr "Код за потвърждение"
 msgid "Verified"
 msgstr "Потвърден"
 
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "проверено от вас"
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -22631,7 +22963,7 @@ msgstr "Доброволчество"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Volunteering"
-msgstr ""
+msgstr "Доброволчество"
 
 #: src/features/applications/next-step.ts
 msgid "Waiting for interview feedback"
@@ -23246,7 +23578,7 @@ msgstr "Готовност за преместване: без отговор"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "Windows, Linux and Apple systems, networks and data security"
-msgstr ""
+msgstr "Системи Windows, Linux и Apple, мрежи и сигурност на данните"
 
 #. placeholder {0}: new Intl.ListFormat(locale, { type: "conjunction" }).format(people)
 #: src/features/applications/components/calendar-view.tsx
@@ -23310,11 +23642,19 @@ msgstr "Разрешение за работа"
 
 #: src/features/resume/editor/design/europass-text.ts
 msgid "Work experience"
-msgstr ""
+msgstr "Трудов опит"
 
 #: src/features/career/workspace/overview.tsx
 msgid "Work on it"
 msgstr "Работа по нея"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Статус на доказателството за работа:"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Доказателства за работа"
 
 #: src/features/career/schedules.tsx
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
@@ -23599,6 +23939,14 @@ msgstr "Вие отговорихте: {answer}"
 msgid "You applied to {0} before."
 msgstr "Вече сте кандидатствали в {0}."
 
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Предстои да посетите външен източник, който Agent4Jobs не контролира. Нищо от този източник не е вградено, изтеглено или изпълнено тук."
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Напускате Agent4Jobs"
+
 #: src/features/auth/pages/consent.tsx
 msgid "You can disconnect it anytime in Settings › Developer."
 msgstr "Можете да прекъснете връзката по всяко време в Настройки › Разработчици."
@@ -23698,6 +24046,10 @@ msgstr "Вашият акцент, само за четене"
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
 msgstr "Вашият акаунт беше изтрит."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Your agents"
+msgstr "Вашите агенти"
 
 #: src/features/career/career-page.tsx
 #: src/features/career/coach.tsx

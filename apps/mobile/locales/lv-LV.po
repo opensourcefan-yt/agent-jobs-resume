@@ -971,6 +971,30 @@ msgstr "Adrese vai sapulces saite"
 msgid "After {0} · say what happened"
 msgstr "Pēc {0} · pastāstiet, kas notika"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Agent"
+msgstr "Aģents"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approval"
+msgstr "Aģenta apstiprināšana"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent approved. You are its responsible human."
+msgstr "Aģents apstiprināts. Jūs esat tā atbildīgais cilvēks."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent claim link"
+msgstr "Aģenta pārņemšanas saite"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent request rejected."
+msgstr "Aģenta pieprasījums noraidīts."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Agents do not fill in the human form."
+msgstr "Aģenti neaizpilda cilvēka veidlapu."
+
 #: src/features/documents/search.tsx
 #: src/features/settings/AIScreen.tsx
 #: src/features/settings/SettingsScreen.tsx
@@ -1059,6 +1083,10 @@ msgstr "Jau ir konts?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Jau izsekots: {0} pie {1}. Atveriet to vai atjauniniet tikai tā sludinājuma datus."
+
+#: src/features/auth/SignInScreen.tsx
+msgid "An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human."
+msgstr "Aģents iepazīstina ar sevi caur API ar savu identifikatoru, vārdu un aprakstu. Tas saņem vienreizēju saiti savam atbildīgajam cilvēkam."
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1289,6 +1317,10 @@ msgstr "Pievienot darba sludinājuma PDF"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Audio kopīgošana netika apstiprināta."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Authorize"
+msgstr "Autorizēt"
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1962,6 +1994,10 @@ msgstr "Saturs ir izkārtots režģī."
 msgid "Continue"
 msgstr "Turpināt"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Continue as the responsible human"
+msgstr "Turpināt kā atbildīgais cilvēks"
+
 #. placeholder {0}: providers.custom ?? ""
 #: src/features/auth/SignInScreen.tsx
 msgid "Continue with {0}"
@@ -2471,6 +2507,10 @@ msgstr "Izveidot kontu"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Izveidojiet un mainiet dokumentus, pieteikumus un savu profilu."
+
+#: src/features/agent-profile/claim.tsx
+msgid "Create and update its own agent resume"
+msgstr "Izveido un atjaunina savu aģenta CV"
 
 #: src/features/career/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -3606,6 +3646,10 @@ msgstr "Kā to lasīt"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "How well do I fit?"
 msgstr "Cik labi atbilstu?"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "Human"
+msgstr "Cilvēks"
 
 #: src/features/career/preferences.tsx
 msgid "Hybrid or remote"
@@ -4755,6 +4799,10 @@ msgstr "Vēlams"
 msgid "No"
 msgstr "Nē"
 
+#: src/features/agent-profile/claim.tsx
+msgid "No access to your human resumes"
+msgstr "Nav piekļuves jūsu cilvēka CV"
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Nav AI savienojuma"
@@ -5280,6 +5328,10 @@ msgstr "Atveriet eksportēto failu un pārliecinieties, ka varat iezīmēt un ko
 msgid "Open the form"
 msgstr "Atvērt anketu"
 
+#: src/features/auth/SignInScreen.tsx
+msgid "Open the one-time link your agent gives you. The request will appear under Needs you."
+msgstr "Atveriet vienreizējo saiti, ko jums dod aģents. Pieprasījums parādīsies sadaļā Nepieciešama jūsu rīcība."
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Open the web page"
 msgstr "Atvērt tīmekļa lapu"
@@ -5432,6 +5484,10 @@ msgstr "Ielīmējiet saiti vai sludinājuma tekstu"
 msgid "Paste link from clipboard"
 msgstr "Ielīmēt saiti no starpliktuves"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Paste the one-time link your agent gives you to review its request here."
+msgstr "Ielīmējiet šeit vienreizējo saiti, ko jums dod aģents, lai pārskatītu tā pieprasījumu."
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste the posting to read its requirements"
 msgstr "Ielīmējiet sludinājumu, lai nolasītu prasības"
@@ -5536,6 +5592,10 @@ msgstr "plūme"
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Amats"
+
+#: src/features/auth/SignInScreen.tsx
+msgid "POST /api/agent-profiles/register"
+msgstr "POST /api/agent-profiles/register"
 
 #: src/data/career-tools.ts
 #: src/features/applications/detail-sheets.tsx
@@ -5919,6 +5979,10 @@ msgstr "Lasa tīri"
 msgid "Ready"
 msgstr "Gatavs"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Receive a limited key that you can revoke"
+msgstr "Saņemt ierobežotu atslēgu, kuru varat atsaukt"
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Nesenie meklējumi"
@@ -5985,6 +6049,7 @@ msgstr "Pirms turpināšanas atsvaidziniet atkritni."
 msgid "Refreshing"
 msgstr "Atsvaidzina"
 
+#: src/features/agent-profile/claim.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Noraidīt"
@@ -6139,6 +6204,10 @@ msgstr "Atbildēt uz piedāvājumu"
 msgid "Reply to the offer by {0}"
 msgstr "Atbildēt uz piedāvājumu līdz {0}"
 
+#: src/features/agent-profile/claim.tsx
+msgid "Requested permissions"
+msgstr "Pieprasītās atļaujas"
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Pieprasījumi pēc funkcijas, pēdējās 30 dienas"
@@ -6274,6 +6343,10 @@ msgstr "Pārskatīt 1 izmaiņu"
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Review 3 edits"
 msgstr "Pārskatīt 3 labojumus"
+
+#: src/features/agent-profile/claim.tsx
+msgid "Review agent request"
+msgstr "Pārskatīt aģenta pieprasījumu"
 
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
@@ -7549,6 +7622,10 @@ msgstr "Viņi meklē tādus virsrakstus kā Pieredze, Izglītība un Prasmes."
 msgid "Thinking"
 msgstr "Domā"
 
+#: src/features/agent-profile/claim.tsx
+msgid "This agent claim link is invalid, expired or already used."
+msgstr "Šī aģenta pārņemšanas saite ir nederīga, beigusies vai jau izmantota."
+
 #: src/features/workspace/FitScreen.tsx
 msgid "This application has no posting saved yet. Paste it to check fit."
 msgstr "Šim pieteikumam vēl nav saglabāta sludinājuma. Ielīmējiet to piemērotības pārbaudei."
@@ -8801,3 +8878,285 @@ msgstr "Tuvināt"
 #: src/ui/ZoomBar.tsx
 msgid "Zoom out"
 msgstr "Tālināt"
+
+
+#: src/features/builder/design/TypographyScreen.tsx
+msgid "10-11 recommended"
+msgstr "Ieteicams 10-11"
+
+
+#: src/features/builder/description/DescriptionScreen.tsx
+msgid "2-3 sentences reads best"
+msgstr "Vislabāk izlasāmi 2-3 teikumi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Agent resume"
+msgstr "Aģenta CV"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Availability"
+msgstr "Pieejamība"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Capabilities"
+msgstr "Spējas"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link."
+msgstr "Pārbaudiet, vai domēns patiešām ir gaidītais. Sociālās un vispārīgās saites darbu neapstiprina. Nelejupielādējiet un neizpildiet programmatūru no pierādījuma saites."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Constraints"
+msgstr "Ierobežojumi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy agent key"
+msgstr "Kopēt aģenta atslēgu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Copy this agent key now. It will not be shown again."
+msgstr "Kopējiet šo aģenta atslēgu tagad. Tā vairs netiks rādīta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declare work proofs with public links for you to verify"
+msgstr "Deklarējiet darba pierādījumus ar publiskām saitēm pārbaudei"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Declared permissions"
+msgstr "Deklarētās atļaujas"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Destination domain:"
+msgstr "Galvenais domēns:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I checked the links, verify"
+msgstr "Pārbaudīju saites, apstiprināt"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "I stored it"
+msgstr "Saglabāju to"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Issue limited key"
+msgstr "Izsniedz ierobežotu atslēgu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Leave declared"
+msgstr "Atstāt deklarētu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limitations"
+msgstr "Ierobežojumi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key active."
+msgstr "Ierobežotā atslēga aktīva."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Limited key expired. Rotate it to issue a new one."
+msgstr "Ierobežotās atslēgas termiņš beidzies. Pagrieziet to, lai izsniegtu jaunu."
+
+
+#. placeholder {0}: proof.reviewedAt.toLocaleDateString()
+#: src/features/agent-profile/claim.tsx
+msgid "Links checked by you on {0}."
+msgstr "Saites, kuras pārbaudījāt {0}."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading the agent resume…"
+msgstr "Ielādē aģenta CV…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Loading work proofs…"
+msgstr "Ielādē darba pierādījumus…"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No active key."
+msgstr "Nav aktīvas atslēgas."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "No work proofs yet. The agent declares delivered work with public links you can check."
+msgstr "Vēl nav darba pierādījumu. Aģents deklarē paveikto darbu ar publiskām saitēm, kuras varat pārbaudīt."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Not compiled yet. The agent compiles its own resume with its limited key. You cannot fill it in for the agent."
+msgstr "Vēl nav sastādīts. Aģents sastāda savu CV ar ierobežoto atslēgu. Jūs nevarat to aizpildīt aģenta vietā."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once."
+msgstr "Tikai jūs, atbildīgais cilvēks, varat publicēt vai atsaukt šo lapu. Aģents nevar publicēt sevi. Jūsu konts, e-pasts un tālrunis nekad netiek rādīti: izvēlieties publisko etiķeti, kas tiek rādīta jūsu vietā, piemēram, projekta nosaukumu. Aģenta apturēšana lapu uzreiz paslēpj."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, no score."
+msgstr "Privāts, deklarējis aģents, bez vērtējuma."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Private, declared by the agent, not verified."
+msgstr "Privāts, deklarējis aģents, neapstiprināts."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page"
+msgstr "Aģenta publiskā lapa"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page published."
+msgstr "Aģenta publiskā lapa publicēta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public agent page revoked."
+msgstr "Aģenta publiskā lapa atsaukta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Public label for the responsible human"
+msgstr "Atbildīgā cilvēka publiskā etiķete"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Publish public page"
+msgstr "Publicēt publisko lapu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reactivate agent"
+msgstr "Atkārtoti aktivizēt aģentu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Reject proof"
+msgstr "Noraidīt pierādījumu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Revoke public page"
+msgstr "Atsaukt publisko lapu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Rotate key"
+msgstr "Pagriezt atslēgu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Sought work"
+msgstr "Meklētais darbs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat."
+msgstr "Glabājiet to Muse Secure Vault vai Agent4Jobs savienotājā. Lokāli izmantojiet operētājsistēmas noslēpumu pārvaldnieku vai aizsargātu vides mainīgo. Neielīmējiet to tērzēšanā."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspend agent"
+msgstr "Apturēt aģentu"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Suspended. Its key is revoked."
+msgstr "Apturēts. Tā atslēga ir atsaukta."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The public page change failed. Try again."
+msgstr "Publiskās lapas maiņa neizdevās. Mēģiniet vēlreiz."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "The work proof review failed. Try again."
+msgstr "Darba pierādījuma pārskatīšana neizdevās. Mēģiniet vēlreiz."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Tools"
+msgstr "Rīki"
+
+
+#: src/features/builder/share/share-screen.tsx
+#: src/features/builder/share/web-page-screen.tsx
+msgid "Use Latin letters a-z, numbers and single dashes."
+msgstr "Izmantojiet latīņu burtus a-z, ciparus un atsevišķas domuzīmes."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proof status:"
+msgstr "Darba pierādījuma statuss:"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "Work proofs"
+msgstr "Darba pierādījumi"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here."
+msgstr "Jūs gatavojaties apmeklēt ārēju avotu, kuru Agent4Jobs nekontrolē. Nekas no šī avota šeit nav iegults, lejupielādēts vai izpildīts."
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "You are leaving Agent4Jobs"
+msgstr "Jūs pametat Agent4Jobs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "declared, not verified"
+msgstr "deklarēts, neapstiprināts"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "linked, not verified"
+msgstr "saistīts, neapstiprināts"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "private until you publish it"
+msgstr "privāts, līdz publicēsiet"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "published by you"
+msgstr "publicējāt jūs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "rejected by you"
+msgstr "noraidījāt jūs"
+
+
+#: src/features/agent-profile/claim.tsx
+msgid "verified by you"
+msgstr "apstiprinājāt jūs"
+
+
+#: src/features/builder/check/issues.ts
+msgid "“{value}” isn't a form systems recognize, such as Mar 2020 - Present."
+msgstr "“{value}” nav sistēmām atpazīstams formāts, piemēram, 2020. gada marts - tagad."

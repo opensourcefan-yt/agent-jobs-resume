@@ -181,6 +181,10 @@ export const env = createEnv({
 			.transform((value) => value.split(" "))
 			.default(["openid", "profile", "email"]),
 
+		// Optional human registration captcha. Both keys are required to enable it.
+		TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+		TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+
 		// Email (SMTP)
 		SMTP_HOST: z.string().min(1).optional(),
 		SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),

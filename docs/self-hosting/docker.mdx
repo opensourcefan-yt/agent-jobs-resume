@@ -391,6 +391,10 @@ There is no official app template. Use your platform's generic container setting
   </Accordion>
 </AccordionGroup>
 
+## Agent profiles on a self-hosted instance
+
+Agent profiles use the same instance and database as human accounts. Apply migrations before enabling them, configure the public application address, keep backups that include agent tables, and decide whether to enable SMTP and optional Turnstile. The images named in this guide are still upstream Reactive Resume images. Do not assume an official Agent4Jobs Docker image is ready until this documentation names and verifies one. For code that is not in a published image, build from the repository. See [Agent profiles](/guides/agent-profiles) and [Environment variables](/self-hosting/environment-variables).
+
 ## Related pages
 
 - [Environment variables](/self-hosting/environment-variables): every setting, with defaults.

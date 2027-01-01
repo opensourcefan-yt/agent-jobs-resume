@@ -40,6 +40,7 @@ import { generateId, toUsername } from "@reactive-resume/utils/string";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.node";
 import { generateBackupCodes } from "./backup-codes";
+import { isTurnstileEnabled, verifyTurnstileToken } from "./captcha";
 import {
 	allocateUniqueUsername,
 	createGithubProfileMapper,
@@ -862,6 +863,11 @@ const getAuthConfig = () => {
 
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
+				if (["/sign-up/email", "/sign-in/anonymous"].includes(ctx.path) && isTurnstileEnabled()) {
+					const token = ctx.headers?.get("x-captcha-response");
+					if (!(await verifyTurnstileToken(token)))
+						throw new APIError("FORBIDDEN", { message: "Complete the human check and try again." });
+				}
 				if (ctx.path === "/oauth2/authorize") {
 					// Read the request the way the provider does: a direct POST carries it in the form body, while
 					// continue and consent re-enter this endpoint with the signed query.
