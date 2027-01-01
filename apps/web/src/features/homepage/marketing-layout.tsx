@@ -1,15 +1,13 @@
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
-import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
+import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { getLanguageName } from "@reactive-resume/utils/locale";
-import { cn } from "@reactive-resume/utils/style";
 import { LandingFooter } from "./footer";
 import { LocaleCombobox } from "@/features/locale/combobox";
+import { LanguagePicker } from "@/features/locale/picker";
 import { getBrandName } from "@/libs/brand-name";
 
 type MarketingLayoutProps = { children: ReactNode };
@@ -42,10 +40,8 @@ const navLink =
 
 /** Calm public header (`.pubh`): the brand, the two tool pages, then language, sign in and one quiet way to start. */
 function PublicHeader() {
-	const { i18n } = useLingui();
 	// Build-time prerender has no route matches; live routes carry the root session.
 	const signedIn = useRouterState({ select: (state) => Boolean(state.matches.at(-1)?.context.session) });
-	const language = getLanguageName(i18n.locale, i18n.locale, false);
 
 	return (
 		<header
@@ -71,20 +67,8 @@ function PublicHeader() {
 			</nav>
 
 			<div className="ms-auto flex items-center gap-1">
-				<LocaleCombobox
-					render={(props) => (
-						<button
-							{...props}
-							type="button"
-							aria-label={t`Language: ${language}`}
-							className={cn(buttonVariants({ variant: "ghost" }), "max-sm:hidden")}
-						>
-							<Icon name="translate" />
-							{language}
-						</button>
-					)}
-				/>
-				{/* Phones keep the two pages and one way in; language is also in the footer. */}
+				<LanguagePicker />
+				{/* Phones keep the two pages, the language icon and one way in; language is also in the footer. */}
 				{signedIn ? (
 					<Button variant="secondary" nativeButton={false} render={<Link to="/dashboard" />} className="ms-1">
 						<Icon name="house-simple" className="sm:hidden" />

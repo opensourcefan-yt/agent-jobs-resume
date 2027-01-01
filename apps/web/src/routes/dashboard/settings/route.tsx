@@ -9,6 +9,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionRail, SectionRailItem } from "@/components/calm/section-rail";
 import { PageHeader } from "@/components/layout/page-header";
+import { LanguagePicker } from "@/features/locale/picker";
 import { getProjectLinks } from "@/features/settings/project-links";
 import { popTransition } from "@/features/settings/root";
 import { useSignOut } from "@/features/user/sign-out";
@@ -53,6 +54,9 @@ function RouteComponent() {
 			<PageBody className="sm:pb-0">
 				{/* Phones open the root list, which has its own title, and each section has a Back link. */}
 				<RootHeader title={<Trans>Settings</Trans>} className="max-sm:hidden" />
+				<div className="flex justify-end sm:hidden">
+					<LanguagePicker />
+				</div>
 				<div className="grid gap-x-12 gap-y-4 sm:mt-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-start">
 					<div className="flex flex-col [view-transition-name:settings-nav] max-sm:hidden lg:sticky lg:top-7">
 						<SectionRail aria-label={t`Settings sections`}>

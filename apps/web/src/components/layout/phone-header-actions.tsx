@@ -6,6 +6,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { useCommandPaletteStore } from "@/features/command-palette/store";
+import { LanguagePicker } from "@/features/locale/picker";
 
 type PhoneHeaderActionsProps = {
 	className?: string;
@@ -38,6 +39,7 @@ export function PhoneHeaderActions({ className, fallback = false, children }: Ph
 			>
 				<Icon name="magnifying-glass" size={24} />
 			</button>
+			<LanguagePicker variant="icon" className="size-11" />
 			{children}
 			<Link
 				to="/dashboard/settings"

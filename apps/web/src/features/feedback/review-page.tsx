@@ -18,6 +18,7 @@ import { List, ListRow } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
 import { getClosedReasonLabel, getStageLabel } from "@/features/applications/stages";
+import { LanguagePicker } from "@/features/locale/picker";
 import { ResumePreview } from "@/features/resume/preview/preview";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -65,7 +66,10 @@ type FeedbackUnavailableProps = { reason: "revoked" | "expired" | "missing" };
 
 function FeedbackUnavailable({ reason }: FeedbackUnavailableProps) {
 	return (
-		<main id="main-content" className="grid min-h-svh place-items-center px-5 py-10">
+		<main id="main-content" className="relative grid min-h-svh place-items-center px-5 py-10">
+			<div className="absolute end-5 top-4">
+				<LanguagePicker />
+			</div>
 			<div className="flex max-w-[400px] flex-col items-center gap-2 text-center">
 				<Icon
 					name={reason === "revoked" ? "link-break" : reason === "expired" ? "clock" : "question"}
@@ -117,7 +121,10 @@ function FeedbackReview({ token, view }: FeedbackReviewProps) {
 						</Trans>
 					</span>
 				</div>
-				<Link to="/" className="ms-auto flex shrink-0 items-center gap-2 rounded-xs t-caption text-ink-3">
+				<div className="ms-auto">
+					<LanguagePicker />
+				</div>
+				<Link to="/" className="flex shrink-0 items-center gap-2 rounded-xs t-caption text-ink-3">
 					<BrandIcon variant="icon" alt="" className="size-[18px]" />
 					<span className="max-sm:sr-only">Reactive Resume</span>
 				</Link>

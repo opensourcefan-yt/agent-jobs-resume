@@ -12,6 +12,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { AssistantPanel } from "@/features/assistant/lazy-panel";
 import { useAssistantShortcutEnabled } from "@/features/assistant/shortcut";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
+import { LanguagePicker } from "@/features/locale/picker";
 import { useBuilderResumeSelector, useResumeStore } from "@/features/resume/builder/draft";
 import { BackLink, DrawerControls } from "@/features/resume/editor/chrome";
 import { pendingProposals } from "@/features/resume/editor/proposals/proposals";
@@ -81,6 +82,7 @@ export function EditorBarFrame({
 						onClick={(event) => showKeyboardShortcuts(event.currentTarget)}
 					/>
 				)}
+				<LanguagePicker variant="icon" />
 				<span className="ms-1 flex">{children}</span>
 			</div>
 		</header>

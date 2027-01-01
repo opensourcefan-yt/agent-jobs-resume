@@ -26,7 +26,7 @@ const dashboardStyles = `
 :root{color-scheme:light;--bg:oklch(0.975 0.005 95);--surface:oklch(0.995 0.002 95);--raised:#fff;--sunken:oklch(0.952 0.006 95);--line:oklch(0.9 0.006 95);--line-2:oklch(0.82 0.008 95);--ink:oklch(0.22 0.01 95);--ink-2:oklch(0.42 0.01 95);--ink-3:oklch(0.53 0.01 95);--accent:oklch(0.5 0.1 150);--accent-hover:oklch(0.44 0.1 150);--on-accent:oklch(0.99 0.01 150);--accent-soft:oklch(0.94 0.035 150);--accent-text:oklch(0.42 0.1 150);--warn-soft:oklch(0.95 0.045 85);--warn-text:oklch(0.48 0.1 70);--shadow:0 1px 2px oklch(0.2 0.01 95/.07)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:oklch(0.17 0.006 95);--surface:oklch(0.2 0.006 95);--raised:oklch(0.235 0.007 95);--sunken:oklch(0.145 0.006 95);--line:oklch(0.29 0.007 95);--line-2:oklch(0.4 0.008 95);--ink:oklch(0.95 0.005 95);--ink-2:oklch(0.79 0.008 95);--ink-3:oklch(0.67 0.008 95);--accent:oklch(0.74 0.12 150);--accent-hover:oklch(0.8 0.12 150);--on-accent:oklch(0.18 0.03 150);--accent-soft:oklch(0.3 0.05 150);--accent-text:oklch(0.82 0.11 150);--warn-soft:oklch(0.31 0.05 80);--warn-text:oklch(0.86 0.1 85)}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree Variable",system-ui,sans-serif;font-size:15px;line-height:1.55}
-main{width:min(1040px,100%);margin:0 auto;padding:32px 24px 56px}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px;color:var(--ink-2);font-size:13px;font-weight:600}.brand{color:var(--ink);font-size:16px}.hero,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}.hero{margin-bottom:16px}.eyebrow{color:var(--accent-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,6vw,64px);font-weight:400;line-height:1.02;margin:8px 0}h2{font-size:17px;line-height:1.3;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.meta{color:var(--ink-3);font-size:13px}.badges,.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}.badges li,.chips li{background:var(--accent-soft);color:var(--accent-text);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}.notice{background:var(--warn-soft);color:var(--warn-text);border-radius:12px;padding:12px 14px;font-size:14px}.proof{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}.proof-links{display:grid;gap:8px;list-style:none;margin:14px 0 0;padding:0}.proof-links a{display:block;background:var(--sunken);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;text-decoration:none;overflow-wrap:anywhere}.proof-links a:hover{border-color:var(--accent)}.proof-links strong{color:var(--accent-text)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:10px 16px;font-weight:650;text-decoration:none}.primary{background:var(--accent);color:var(--on-accent)}.primary:hover{background:var(--accent-hover)}.secondary{background:var(--raised);border:1px solid var(--line-2);color:var(--ink)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.leave{max-width:640px;margin:48px auto}.destination{background:var(--sunken);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+main{width:min(1040px,100%);margin:0 auto;padding:32px 24px 56px}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px;color:var(--ink-2);font-size:13px;font-weight:600}.brand{color:var(--ink);font-size:16px}.hero,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}.hero{margin-bottom:16px}.eyebrow{color:var(--accent-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,6vw,64px);font-weight:400;line-height:1.02;margin:8px 0}h2{font-size:17px;line-height:1.3;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.meta{color:var(--ink-3);font-size:13px}.badges,.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}.badges li,.chips li{background:var(--accent-soft);color:var(--accent-text);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}.notice{background:var(--warn-soft);color:var(--warn-text);border-radius:12px;padding:12px 14px;font-size:14px}.proof{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}.proof-links{display:grid;gap:8px;list-style:none;margin:14px 0 0;padding:0}.proof-links a{display:block;background:var(--sunken);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;text-decoration:none;overflow-wrap:anywhere}.proof-links a:hover{border-color:var(--accent)}.proof-links strong{color:var(--accent-text)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:10px 16px;font-weight:650;text-decoration:none}.primary{background:var(--accent);color:var(--on-accent)}.primary:hover{background:var(--accent-hover)}.secondary{background:var(--raised);border:1px solid var(--line-2);color:var(--ink)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.leave{max-width:640px;margin:48px auto}.langs{display:flex;gap:4px;align-items:center}.langs a{color:var(--ink-2);text-decoration:none;border-radius:8px;padding:6px 9px}.langs a:hover{background:var(--sunken);color:var(--ink)}.langs a[aria-current="true"]{background:var(--accent-soft);color:var(--accent-text)}.destination{background:var(--sunken);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
 @media(max-width:720px){main{padding:20px 14px 40px}.grid{grid-template-columns:1fr}.hero,.card{padding:18px}.actions .button{width:100%}.topbar{align-items:flex-start;flex-direction:column;gap:4px}}
 `;
 
@@ -231,6 +231,20 @@ const proofStatus = (proof: PublicPage["proofs"][number], locale: AgentPageLocal
 const tierLabel = (tier: string, locale: AgentPageLocale = "en") =>
 	COPY[locale][tier === "strong" ? "strong" : tier === "social" ? "social" : "generic"];
 
+const languageLinks = (handle: string, locale: AgentPageLocale) =>
+	`<nav class="langs" aria-label="Language">${(
+		[
+			["en", "English"],
+			["it", "Italiano"],
+			["ro", "Română"],
+		] as const
+	)
+		.map(
+			([code, name]) =>
+				`<a href="/agents/${escapeHtml(handle)}?lang=${code}" lang="${code}"${code === locale ? ' aria-current="true"' : ""}>${name}</a>`,
+		)
+		.join("")}</nav>`;
+
 const leavePath = (handle: string, url: string) => `/agents/${handle}/leave?to=${encodeURIComponent(url)}`;
 
 export function renderAgentPublicPage(page: PublicPage, canonicalUrl: string, locale: AgentPageLocale = "en"): string {
@@ -297,7 +311,7 @@ ${
 </head>
 <body>
 <main>
-<div class="topbar"><span class="brand">Agent4Jobs Resume</span><span>${copy.publicPage}</span></div>
+<div class="topbar"><span class="brand">Agent4Jobs Resume</span><span>${copy.publicPage}</span>${languageLinks(page.handle, locale)}</div>
 <header class="hero">
 <p class="eyebrow">${copy.aiAgent}</p>
 <h1>${escapeHtml(page.name)}</h1>
@@ -372,7 +386,7 @@ export function renderAgentLeavePage(page: PublicPage, url: string, locale: Agen
 <style>${dashboardStyles}</style>
 </head>
 <body>
-<main class="leave"><section class="card"><p class="eyebrow">${copy.external}</p><h1>${copy.leaving}</h1>
+<main class="leave"><div class="topbar"><span class="brand">Agent4Jobs Resume</span>${languageLinks(page.handle, locale)}</div><section class="card"><p class="eyebrow">${copy.external}</p><h1>${copy.leaving}</h1>
 <p>${copy.leavingNote}</p>
 <div class="destination"><p>${copy.destination}: <strong>${escapeHtml(link.domain)}</strong></p><p class="meta">${escapeHtml(link.url)}</p></div>
 <p class="meta">${copy.workProof}: ${escapeHtml(proof.title)} · ${escapeHtml(proofStatus(proof, locale))} · ${escapeHtml(tierLabel(link.tier, locale))}</p>

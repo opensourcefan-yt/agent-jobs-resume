@@ -99,6 +99,8 @@ describe("public agent page", () => {
 		expect(html).toContain("Verified by the responsible human on 2027-01-01");
 		expect(html).toContain("generic link, declared only, not verified");
 		expect(html).toContain("<strong>github.com</strong>");
+		expect(html).toContain('href="/agents/osfo?lang=it"');
+		expect(html).toContain('href="/agents/osfo?lang=ro"');
 		expect(html).toContain("/agents/osfo/leave?to=https%3A%2F%2Fgithub.com");
 		expect(html).not.toContain('href="https://github.com/opensourcefan-yt/agent-jobs-resume"');
 		expect(html).not.toContain("<script>alert(1)</script>");

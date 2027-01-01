@@ -28,6 +28,7 @@ import { shortcutOverlayOpen } from "@/features/keyboard-shortcuts/blocking";
 import { LEAD_GROUP } from "@/features/keyboard-shortcuts/groups";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
+import { LanguagePicker } from "@/features/locale/picker";
 import { getBrandName } from "@/libs/brand-name";
 import { isEditableElementFocused } from "@/libs/input-modality";
 import { orpc } from "@/libs/orpc/client";
@@ -312,6 +313,7 @@ function Sidebar() {
 
 			{archive && <NavLink item={archive} current={isCurrent(archive.to)} />}
 			<NavLink item={trash} current={isCurrent(trash.to)} />
+			<LanguagePicker variant="row" />
 			<button
 				type="button"
 				id="keyboard-shortcuts-trigger"
@@ -431,6 +433,7 @@ function Rail() {
 			<div className="flex-1" />
 			{archive && place(archive)}
 			{place(trash)}
+			<LanguagePicker variant="icon" />
 			<RailTip label={t`Shortcuts`} icon="keyboard">
 				<button
 					type="button"
