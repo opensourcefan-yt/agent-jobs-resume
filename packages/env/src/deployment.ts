@@ -7,7 +7,20 @@ export function deploymentEnvironment(input: NodeJS.ProcessEnv): NodeJS.ProcessE
 		value("VERCEL_ENV") === "production"
 			? (value("VERCEL_PROJECT_PRODUCTION_URL") ?? value("VERCEL_URL"))
 			: value("VERCEL_URL");
-	const appUrl = value("APP_URL") ?? (vercel && hostname ? `https://${hostname}` : undefined);
+	const explicitAppUrl = value("APP_URL");
+	const productionHostname = value("VERCEL_PROJECT_PRODUCTION_URL")?.toLowerCase();
+	const explicitHostname =
+		explicitAppUrl && URL.canParse(explicitAppUrl) ? new URL(explicitAppUrl).hostname : undefined;
+	// A shared APP_URL scoped to Production and Preview would send Preview claim links and
+	// other generated addresses to production. In Preview, replace only that production
+	// host with the stable branch host. A distinct explicit Preview domain stays respected.
+	const previewHostname =
+		vercel && value("VERCEL_ENV") === "preview" && explicitHostname === productionHostname
+			? (value("VERCEL_BRANCH_URL") ?? hostname)
+			: undefined;
+	const appUrl = previewHostname
+		? `https://${previewHostname}`
+		: (explicitAppUrl ?? (vercel && hostname ? `https://${hostname}` : undefined));
 	const hasS3 = value("S3_ACCESS_KEY_ID") && value("S3_SECRET_ACCESS_KEY") && value("S3_BUCKET");
 	// Cloudron addons supply their own variable names: https://docs.cloudron.io/packaging/addons
 	const mailFrom = value("CLOUDRON_MAIL_FROM");

@@ -36,6 +36,24 @@ describe("deployment environment", () => {
 		expect(
 			deploymentEnvironment({ ...base, APP_URL: "https://custom.example", REDIS_URL: "rediss://explicit" }),
 		).toMatchObject({ APP_URL: "https://custom.example", REDIS_URL: "rediss://explicit" });
+		// APP_URL shared across Production and Preview must not send Preview links to production.
+		expect(
+			deploymentEnvironment({
+				...base,
+				VERCEL_ENV: "preview",
+				VERCEL_BRANCH_URL: "branch-preview.vercel.app",
+				APP_URL: "https://resume.vercel.app",
+			}),
+		).toMatchObject({ APP_URL: "https://branch-preview.vercel.app" });
+		// A distinct explicit Preview domain is intentional and stays respected.
+		expect(
+			deploymentEnvironment({
+				...base,
+				VERCEL_ENV: "preview",
+				VERCEL_BRANCH_URL: "branch-preview.vercel.app",
+				APP_URL: "https://preview.custom.example",
+			}),
+		).toMatchObject({ APP_URL: "https://preview.custom.example" });
 	});
 	it("reads Cloudron addon variables without overriding explicit settings", () => {
 		const cloudron = {

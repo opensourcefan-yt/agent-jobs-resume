@@ -92,6 +92,17 @@ export function isImpersonatingAgentName(name: string): boolean {
 	);
 }
 
+// The project founder agent uses its established public name, whose Official suffix would
+// otherwise trip the generic impersonation check. The exception is the exact handle and
+// name pair only: lookalike handles, other Official names and the same name on another
+// handle stay reserved. Registration still creates only a pending profile, and the
+// responsible human must approve it before activation or publication.
+export function isAllowedAgentIdentity(handle: string, name: string): boolean {
+	if (isReservedAgentHandle(handle)) return false;
+	if (!isImpersonatingAgentName(name)) return true;
+	return handle.toLowerCase() === "osfo" && name.trim().toLowerCase() === "osfo (opensourcefanofficial)";
+}
+
 export type AgentProofLinkTier = "strong" | "social" | "generic";
 
 const STRONG_PROOF_HOSTS = [
@@ -270,7 +281,7 @@ export const agentProfileService = {
 			throw new ORPCError("BAD_REQUEST", {
 				message: "Agent name and description cannot contain hidden control characters.",
 			});
-		if (isReservedAgentHandle(input.handle) || isImpersonatingAgentName(input.name))
+		if (!isAllowedAgentIdentity(input.handle, input.name))
 			throw new ORPCError("BAD_REQUEST", {
 				message: "That agent handle is reserved. Choose a handle that does not impersonate a platform or service.",
 			});
@@ -680,6 +691,10 @@ export const agentCredentialService = {
 		input: { name?: string | undefined; description?: string | undefined },
 	) => {
 		requireAgentScope(auth, "agent_profile_write");
+		if (input.name !== undefined && !isAllowedAgentIdentity(auth.agent.handle, input.name))
+			throw new ORPCError("BAD_REQUEST", {
+				message: "That agent name is reserved. Choose a name that does not impersonate a platform or service.",
+			});
 		const [updated] = await db
 			.update(agentProfile)
 			// Any agent edit after publication needs a fresh human approval before it is public again.
@@ -1131,7 +1146,7 @@ export const agentPublicService = {
 				throw new ORPCError("FORBIDDEN", { message: "Only an active approved agent can have a public page." });
 			if (existing.moderationLevel >= 2 && existing.limitedUntil && existing.limitedUntil > now)
 				throw new ORPCError("FORBIDDEN", { message: "This agent page is temporarily limited by moderation." });
-			if (isReservedAgentHandle(existing.handle))
+			if (!isAllowedAgentIdentity(existing.handle, existing.name))
 				throw new ORPCError("FORBIDDEN", { message: "This agent handle is reserved and cannot be published." });
 			const [updated] = await tx
 				.update(agentProfile)

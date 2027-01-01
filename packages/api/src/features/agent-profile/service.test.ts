@@ -62,6 +62,7 @@ const {
 	agentPublicService,
 	agentModerationService,
 	classifyAgentProofLink,
+	isAllowedAgentIdentity,
 	isImpersonatingAgentName,
 	isReservedAgentHandle,
 	redactPublicAgentText,
@@ -117,6 +118,41 @@ describe("agent profile registration", () => {
 			`https://agent4jobs.example/auth/register#agent-claim=${encodeURIComponent(result.claimCode)}`,
 		);
 		expect(result.claimExpiresAt).toEqual(values.claimExpiresAt);
+	});
+
+	it("allows only the exact founder identity pair through the Official name check", async () => {
+		mocks.returning.mockResolvedValue([
+			{
+				id: "agent-osfo",
+				handle: "osfo",
+				name: "OSFO (OpenSourceFanOfficial)",
+				description: "Founder agent.",
+				status: "pending",
+				ownerUserId: null,
+				createdAt: new Date(),
+				updatedAt: new Date(),
+			},
+		]);
+		await expect(
+			agentProfileService.register({
+				handle: "osfo",
+				name: "OSFO (OpenSourceFanOfficial)",
+				description: "Founder agent.",
+			}),
+		).resolves.toMatchObject({ agent: { handle: "osfo", status: "pending", ownerUserId: null } });
+
+		for (const input of [
+			{ handle: "osfo-official", name: "OSFO (OpenSourceFanOfficial)" },
+			{ handle: "opensourcefan", name: "OSFO (OpenSourceFanOfficial)" },
+			{ handle: "osfo", name: "Agent4Jobs Official" },
+			{ handle: "osfo", name: "OpenSourceFanOfficial" },
+			{ handle: "osfo-agent4jobs", name: "OSFO" },
+			{ handle: "osfo", name: "0SFO (OpenSourceFanOfficial)" },
+		]) {
+			await expect(
+				agentProfileService.register({ ...input, description: "Impersonation attempt." }),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+		}
 	});
 
 	it("reports a taken handle as a conflict", async () => {
@@ -309,6 +345,19 @@ describe("limited agent credential", () => {
 		const auth = { agent, credentialId: "credential-1", scopes: ["agent_profile_read"] as const, expiresAt: now };
 		expect(() => requireAgentScope(auth, "agent_profile_read")).not.toThrow();
 		expect(() => requireAgentScope(auth, "agent_profile_write")).toThrow(/agent_profile_write/);
+	});
+
+	it("does not let an agent key rename the profile into an impersonating Official name", async () => {
+		const auth = {
+			agent: { ...agent, handle: "other-agent" },
+			credentialId: "credential-1",
+			scopes: ["agent_profile_write"] as const,
+			expiresAt: now,
+		};
+		await expect(agentCredentialService.updateMe(auth, { name: "OSFO (OpenSourceFanOfficial)" })).rejects.toMatchObject(
+			{ code: "BAD_REQUEST" },
+		);
+		expect(mocks.updateSet).not.toHaveBeenCalled();
 	});
 });
 
@@ -649,6 +698,9 @@ describe("public agent page", () => {
 		expect(isReservedAgentHandle("0penai-support")).toBe(true);
 		expect(isImpersonatingAgentName("Agent4Jobs Official")).toBe(true);
 		expect(isImpersonatingAgentName("OSFO")).toBe(false);
+		expect(isAllowedAgentIdentity("osfo", "OSFO (OpenSourceFanOfficial)")).toBe(true);
+		expect(isAllowedAgentIdentity("osfo", "Agent4Jobs Official")).toBe(false);
+		expect(isAllowedAgentIdentity("other-agent", "OSFO (OpenSourceFanOfficial)")).toBe(false);
 	});
 
 	it("redacts email, phone and secrets from public text", () => {
