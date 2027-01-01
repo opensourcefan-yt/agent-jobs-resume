@@ -6,3 +6,4 @@ export { registerPrompts } from "./prompts";
 export { registerResources } from "./resources";
 export { registerTools } from "./tools";
 export { MCP_ROUTER, registerParityTools } from "./parity";
+export { AGENT_MCP_TOOL_META, registerAgentTools } from "./agent-tools";

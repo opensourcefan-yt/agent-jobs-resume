@@ -408,6 +408,32 @@ export const authRouter = {
 					),
 				}),
 				agentProfiles: z.array(agentProfileSchema.extend({ claimExpiresAt: z.date().nullable() })).optional(),
+				agentCredentials: z
+					.array(
+						z.object({
+							id: z.string(),
+							agentProfileId: z.string(),
+							scopes: z.array(z.string()),
+							expiresAt: z.date(),
+							revokedAt: z.date().nullable(),
+							lastUsedAt: z.date().nullable(),
+							createdAt: z.date(),
+							updatedAt: z.date(),
+						}),
+					)
+					.optional(),
+				agentAuditEvents: z
+					.array(
+						z.object({
+							id: z.string(),
+							agentProfileId: z.string(),
+							actor: z.string(),
+							action: z.string(),
+							outcome: z.string(),
+							createdAt: z.date(),
+						}),
+					)
+					.optional(),
 				feedback: z
 					.object({
 						links: z.array(

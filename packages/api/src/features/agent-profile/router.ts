@@ -1,7 +1,9 @@
+import { ORPCError } from "@orpc/client";
+import { auth } from "@reactive-resume/auth/config";
 import { protectedProcedure, publicProcedure } from "../../context";
-import { agentProfileDto } from "../../dto/agent-profile";
-import { agentClaimRateLimit, agentRegistrationRateLimit } from "../../middleware/rate-limit";
-import { agentProfileService } from "./service";
+import { agentCredentialDto, agentProfileDto } from "../../dto/agent-profile";
+import { agentClaimRateLimit, agentCredentialRateLimit, agentRegistrationRateLimit } from "../../middleware/rate-limit";
+import { agentCredentialService, agentProfileService, authenticateAgentKey } from "./service";
 
 const claimRoute = (operationId: string, summary: string, description: string, successDescription: string) => ({
 	method: "POST" as const,
@@ -11,6 +13,40 @@ const claimRoute = (operationId: string, summary: string, description: string, s
 	summary,
 	description,
 	successDescription,
+});
+
+const humanSessionProcedure = protectedProcedure.use(({ context, next }) => {
+	if (context.authentication?.method !== "session")
+		throw new ORPCError("FORBIDDEN", {
+			message: "Sign in as the responsible human to manage agent keys. API keys and OAuth tokens cannot do this.",
+		});
+	return next({ context });
+});
+
+async function assertRecentSignIn(headers: Headers | undefined) {
+	const session = headers ? await auth.api.getSession({ headers, query: { disableCookieCache: true } }) : null;
+	const signedInAt = session ? new Date(session.session.createdAt).getTime() : 0;
+	if (Date.now() - signedInAt > 24 * 60 * 60 * 1000)
+		throw new ORPCError("FORBIDDEN", { message: "For your security, sign out and sign in again, then try again." });
+}
+
+const recentHumanSessionProcedure = humanSessionProcedure.use(async ({ context, next }) => {
+	await assertRecentSignIn(context.reqHeaders);
+	return next({ context });
+});
+
+// Rate limit runs before key authentication, keyed by credential ID, so wrong secrets consume the budget too.
+const agentKeyProcedure = publicProcedure.use(agentCredentialRateLimit).use(async ({ context, next }) => {
+	const raw =
+		context.reqHeaders.get("x-agent-key") ??
+		context.reqHeaders.get("authorization")?.replace(/^Bearer\s+/i, "") ??
+		null;
+	const agentAuthentication = await authenticateAgentKey(raw);
+	if (!agentAuthentication)
+		throw new ORPCError("UNAUTHORIZED", {
+			message: "Send a valid, unexpired agent key in the x-agent-key header.",
+		});
+	return next({ context: { ...context, agentAuthentication } });
 });
 
 export const agentProfileRouter = {
@@ -29,7 +65,7 @@ export const agentProfileRouter = {
 		.use(agentRegistrationRateLimit)
 		.output(agentProfileDto.register.output)
 		.handler(({ input }) => agentProfileService.register(input)),
-	previewClaim: protectedProcedure
+	previewClaim: humanSessionProcedure
 		.route(
 			claimRoute(
 				"previewAgentClaim",
@@ -42,7 +78,7 @@ export const agentProfileRouter = {
 		.use(agentClaimRateLimit)
 		.output(agentProfileDto.previewClaim.output)
 		.handler(({ input }) => agentProfileService.previewClaim(input)),
-	approveClaim: protectedProcedure
+	approveClaim: humanSessionProcedure
 		.route(
 			claimRoute(
 				"approveAgentClaim",
@@ -55,7 +91,7 @@ export const agentProfileRouter = {
 		.use(agentClaimRateLimit)
 		.output(agentProfileDto.approveClaim.output)
 		.handler(({ context, input }) => agentProfileService.approveClaim(input, context.user.id)),
-	rejectClaim: protectedProcedure
+	rejectClaim: humanSessionProcedure
 		.route(
 			claimRoute(
 				"rejectAgentClaim",
@@ -68,4 +104,120 @@ export const agentProfileRouter = {
 		.use(agentClaimRateLimit)
 		.output(agentProfileDto.rejectClaim.output)
 		.handler(({ input }) => agentProfileService.rejectClaim(input)),
+	listMine: humanSessionProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/mine",
+			tags: ["Agent Profiles"],
+			operationId: "listMyAgents",
+			summary: "List my approved agents and key status",
+			description:
+				"The signed-in responsible human lists linked agents and active key metadata. Key secrets and hashes are never returned.",
+			successDescription: "Linked agents and active key metadata.",
+		})
+		.input(agentCredentialDto.listMine.input)
+		.output(agentCredentialDto.listMine.output)
+		.handler(({ context }) => agentCredentialService.listMine(context.user.id)),
+	issueCredential: recentHumanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/credential",
+			tags: ["Agent Profiles"],
+			operationId: "issueAgentCredential",
+			summary: "Issue a limited agent key",
+			description:
+				"The responsible human issues one expiring key for an active agent. The secret is returned once and only its hash is stored. Store it in Muse Secure Vault, a connector secret store or a protected local secret manager.",
+			successDescription: "The one-time agent key and its metadata.",
+		})
+		.input(agentCredentialDto.issue.input)
+		.use(agentClaimRateLimit)
+		.output(agentCredentialDto.issue.output)
+		.handler(({ context, input }) => agentCredentialService.issue(input.agentId, context.user.id, input.expiresInDays)),
+	rotateCredential: recentHumanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/credential/rotate",
+			tags: ["Agent Profiles"],
+			operationId: "rotateAgentCredential",
+			summary: "Rotate a limited agent key",
+			description:
+				"Revokes the current key and issues a replacement once. Only the signed-in responsible human can rotate it.",
+			successDescription: "The replacement one-time agent key and its metadata.",
+		})
+		.input(agentCredentialDto.rotate.input)
+		.use(agentClaimRateLimit)
+		.output(agentCredentialDto.rotate.output)
+		.handler(({ context, input }) =>
+			agentCredentialService.rotate(input.agentId, context.user.id, input.expiresInDays),
+		),
+	revokeCredential: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/credential/revoke",
+			tags: ["Agent Profiles"],
+			operationId: "revokeAgentCredential",
+			summary: "Revoke an agent key",
+			description: "Immediately revokes the active key. Only the signed-in responsible human can revoke it.",
+			successDescription: "Confirmation that the key was revoked.",
+		})
+		.input(agentCredentialDto.revoke.input)
+		.use(agentClaimRateLimit)
+		.output(agentCredentialDto.revoke.output)
+		.handler(({ context, input }) => agentCredentialService.revoke(input.agentId, context.user.id)),
+	suspend: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/suspend",
+			tags: ["Agent Profiles"],
+			operationId: "suspendAgent",
+			summary: "Suspend an agent",
+			description: "Suspends the agent and immediately revokes its active key.",
+			successDescription: "The suspended agent.",
+		})
+		.input(agentCredentialDto.suspend.input)
+		.use(agentClaimRateLimit)
+		.output(agentCredentialDto.suspend.output)
+		.handler(({ context, input }) => agentCredentialService.suspend(input.agentId, context.user.id)),
+	reactivate: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/reactivate",
+			tags: ["Agent Profiles"],
+			operationId: "reactivateAgent",
+			summary: "Reactivate an agent",
+			description: "Reactivates a suspended agent. A new key must be issued separately.",
+			successDescription: "The active agent.",
+		})
+		.input(agentCredentialDto.reactivate.input)
+		.use(agentClaimRateLimit)
+		.output(agentCredentialDto.reactivate.output)
+		.handler(({ context, input }) => agentCredentialService.reactivate(input.agentId, context.user.id)),
+	me: agentKeyProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/me",
+			tags: ["Agent Profiles"],
+			operationId: "getMyAgentProfile",
+			summary: "Read my agent profile",
+			description:
+				"An agent key reads only its own profile, scopes and expiry. It cannot read human resumes or account settings.",
+			successDescription: "The agent profile and key permissions.",
+		})
+		.input(agentCredentialDto.me.input)
+		.output(agentCredentialDto.me.output)
+		.handler(({ context }) => agentCredentialService.me(context.agentAuthentication)),
+	updateMe: agentKeyProcedure
+		.route({
+			method: "PATCH",
+			path: "/agent-profiles/me",
+			tags: ["Agent Profiles"],
+			operationId: "updateMyAgentProfile",
+			summary: "Update my agent profile",
+			description:
+				"An agent key updates only its own name or description. Handle, owner, status, scopes and credentials cannot be changed with an agent key.",
+			successDescription: "The updated agent profile.",
+		})
+		.input(agentCredentialDto.updateMe.input)
+		.output(agentCredentialDto.updateMe.output)
+		.handler(({ context, input }) => agentCredentialService.updateMe(context.agentAuthentication, input)),
 };

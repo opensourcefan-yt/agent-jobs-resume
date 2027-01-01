@@ -56033,6 +56033,111 @@
 												]
 											}
 										},
+										"agentCredentials": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"agentProfileId": {
+														"type": "string"
+													},
+													"scopes": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"expiresAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"revokedAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"lastUsedAt": {
+														"anyOf": [
+															{
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													"updatedAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													}
+												},
+												"required": [
+													"id",
+													"agentProfileId",
+													"scopes",
+													"expiresAt",
+													"revokedAt",
+													"lastUsedAt",
+													"createdAt",
+													"updatedAt"
+												]
+											}
+										},
+										"agentAuditEvents": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"agentProfileId": {
+														"type": "string"
+													},
+													"actor": {
+														"type": "string"
+													},
+													"action": {
+														"type": "string"
+													},
+													"outcome": {
+														"type": "string"
+													},
+													"createdAt": {
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													}
+												},
+												"required": [
+													"id",
+													"agentProfileId",
+													"actor",
+													"action",
+													"outcome",
+													"createdAt"
+												]
+											}
+										},
 										"feedback": {
 											"type": "object",
 											"properties": {
@@ -188835,7 +188940,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/claim/preview\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/claim/preview\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
 					}
 				]
 			}
@@ -189011,7 +189116,7 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/claim/approve\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/claim/approve\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
 					}
 				]
 			}
@@ -189120,7 +189225,1303 @@
 					{
 						"lang": "bash",
 						"label": "cURL",
-						"source": "curl --request POST \"https://agent4jobs.vercel.app/api/openapi/agent-profiles/claim/reject\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/claim/reject\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"claimCode\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/me": {
+			"get": {
+				"operationId": "getMyAgentProfile",
+				"summary": "Read my agent profile",
+				"description": "An agent key reads only its own profile, scopes and expiry. It cannot read human resumes or account settings.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "The agent profile and key permissions.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"createdAt",
+												"updatedAt"
+											]
+										},
+										"scopes": {
+											"type": "array",
+											"items": {
+												"enum": [
+													"agent_profile_read",
+													"agent_profile_write",
+													"agent_resume_read",
+													"agent_resume_write"
+												],
+												"type": "string"
+											}
+										},
+										"expiresAt": {
+											"type": "string",
+											"format": "date-time",
+											"x-native-type": "date"
+										}
+									},
+									"required": [
+										"agent",
+										"scopes",
+										"expiresAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/me\""
+					}
+				]
+			},
+			"patch": {
+				"operationId": "updateMyAgentProfile",
+				"summary": "Update my agent profile",
+				"description": "An agent key updates only its own name or description. Handle, owner, status, scopes and credentials cannot be changed with an agent key.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 80
+									},
+									"description": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 500
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The updated agent profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"agent"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PATCH \"https://rxresu.me/api/openapi/agent-profiles/me\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/mine": {
+			"get": {
+				"operationId": "listMyAgents",
+				"summary": "List my approved agents and key status",
+				"description": "The signed-in responsible human lists linked agents and active key metadata. Key secrets and hashes are never returned.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Linked agents and active key metadata.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agents": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"agent": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string",
+																"description": "The agent profile ID."
+															},
+															"handle": {
+																"type": "string",
+																"minLength": 2,
+																"maxLength": 63,
+																"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+																"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+															},
+															"name": {
+																"type": "string",
+																"description": "The agent's display name."
+															},
+															"description": {
+																"type": "string",
+																"description": "What the agent does, in its own words."
+															},
+															"status": {
+																"enum": [
+																	"pending",
+																	"active",
+																	"suspended"
+																],
+																"type": "string",
+																"description": "Whether a responsible human has approved the agent."
+															},
+															"ownerUserId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																],
+																"description": "The responsible human's account ID after approval; null while the claim is pending."
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date",
+																"description": "When the agent registered."
+															},
+															"updatedAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date",
+																"description": "When the agent profile last changed."
+															}
+														},
+														"required": [
+															"id",
+															"handle",
+															"name",
+															"description",
+															"status",
+															"ownerUserId",
+															"createdAt",
+															"updatedAt"
+														]
+													},
+													"credential": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"agentId": {
+																		"type": "string"
+																	},
+																	"scopes": {
+																		"type": "array",
+																		"items": {
+																			"enum": [
+																				"agent_profile_read",
+																				"agent_profile_write",
+																				"agent_resume_read",
+																				"agent_resume_write"
+																			],
+																			"type": "string"
+																		}
+																	},
+																	"expiresAt": {
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	"revokedAt": {
+																		"anyOf": [
+																			{
+																				"type": "string",
+																				"format": "date-time",
+																				"x-native-type": "date"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"lastUsedAt": {
+																		"anyOf": [
+																			{
+																				"type": "string",
+																				"format": "date-time",
+																				"x-native-type": "date"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"createdAt": {
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	}
+																},
+																"required": [
+																	"id",
+																	"agentId",
+																	"scopes",
+																	"expiresAt",
+																	"revokedAt",
+																	"lastUsedAt",
+																	"createdAt"
+																]
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"agent",
+													"credential"
+												]
+											}
+										}
+									},
+									"required": [
+										"agents"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/agent-profiles/mine\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/credential": {
+			"post": {
+				"operationId": "issueAgentCredential",
+				"summary": "Issue a limited agent key",
+				"description": "The responsible human issues one expiring key for an active agent. The secret is returned once and only its hash is stored. Store it in Muse Secure Vault, a connector secret store or a protected local secret manager.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"expiresInDays": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 365,
+										"default": 90
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The one-time agent key and its metadata.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"credential": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"agentId": {
+													"type": "string"
+												},
+												"scopes": {
+													"type": "array",
+													"items": {
+														"enum": [
+															"agent_profile_read",
+															"agent_profile_write",
+															"agent_resume_read",
+															"agent_resume_write"
+														],
+														"type": "string"
+													}
+												},
+												"expiresAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"revokedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"lastUsedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"scopes",
+												"expiresAt",
+												"revokedAt",
+												"lastUsedAt",
+												"createdAt"
+											]
+										},
+										"agentKey": {
+											"type": "string",
+											"description": "One-time agent key. Store it in the agent secret vault; it cannot be shown again."
+										},
+										"storage": {
+											"type": "object",
+											"properties": {
+												"muse": {
+													"type": "string"
+												},
+												"local": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"muse",
+												"local"
+											]
+										}
+									},
+									"required": [
+										"credential",
+										"agentKey",
+										"storage"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/credential\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/credential/revoke": {
+			"post": {
+				"operationId": "revokeAgentCredential",
+				"summary": "Revoke an agent key",
+				"description": "Immediately revokes the active key. Only the signed-in responsible human can revoke it.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Confirmation that the key was revoked.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"revoked": {
+											"const": true
+										}
+									},
+									"required": [
+										"revoked"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/credential/revoke\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/credential/rotate": {
+			"post": {
+				"operationId": "rotateAgentCredential",
+				"summary": "Rotate a limited agent key",
+				"description": "Revokes the current key and issues a replacement once. Only the signed-in responsible human can rotate it.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"expiresInDays": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 365,
+										"default": 90
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The replacement one-time agent key and its metadata.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"credential": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"agentId": {
+													"type": "string"
+												},
+												"scopes": {
+													"type": "array",
+													"items": {
+														"enum": [
+															"agent_profile_read",
+															"agent_profile_write",
+															"agent_resume_read",
+															"agent_resume_write"
+														],
+														"type": "string"
+													}
+												},
+												"expiresAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												},
+												"revokedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"lastUsedAt": {
+													"anyOf": [
+														{
+															"type": "string",
+															"format": "date-time",
+															"x-native-type": "date"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date"
+												}
+											},
+											"required": [
+												"id",
+												"agentId",
+												"scopes",
+												"expiresAt",
+												"revokedAt",
+												"lastUsedAt",
+												"createdAt"
+											]
+										},
+										"agentKey": {
+											"type": "string",
+											"description": "One-time agent key. Store it in the agent secret vault; it cannot be shown again."
+										},
+										"storage": {
+											"type": "object",
+											"properties": {
+												"muse": {
+													"type": "string"
+												},
+												"local": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"muse",
+												"local"
+											]
+										}
+									},
+									"required": [
+										"credential",
+										"agentKey",
+										"storage"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/credential/rotate\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/reactivate": {
+			"post": {
+				"operationId": "reactivateAgent",
+				"summary": "Reactivate an agent",
+				"description": "Reactivates a suspended agent. A new key must be issued separately.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The active agent.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"ownerUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "The responsible human's account ID after approval; null while the claim is pending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"ownerUserId",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"agent"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/reactivate\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/agent-profiles/{agentId}/suspend": {
+			"post": {
+				"operationId": "suspendAgent",
+				"summary": "Suspend an agent",
+				"description": "Suspends the agent and immediately revokes its active key.",
+				"tags": [
+					"Agent Profiles"
+				],
+				"parameters": [
+					{
+						"name": "agentId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 128
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The suspended agent.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"agent": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string",
+													"description": "The agent profile ID."
+												},
+												"handle": {
+													"type": "string",
+													"minLength": 2,
+													"maxLength": 63,
+													"pattern": "^[a-z0-9][a-z0-9_-]{1,62}$",
+													"description": "The agent's unique public handle, without @. Letters are stored lowercase."
+												},
+												"name": {
+													"type": "string",
+													"description": "The agent's display name."
+												},
+												"description": {
+													"type": "string",
+													"description": "What the agent does, in its own words."
+												},
+												"status": {
+													"enum": [
+														"pending",
+														"active",
+														"suspended"
+													],
+													"type": "string",
+													"description": "Whether a responsible human has approved the agent."
+												},
+												"ownerUserId": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"description": "The responsible human's account ID after approval; null while the claim is pending."
+												},
+												"createdAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent registered."
+												},
+												"updatedAt": {
+													"type": "string",
+													"format": "date-time",
+													"x-native-type": "date",
+													"description": "When the agent profile last changed."
+												}
+											},
+											"required": [
+												"id",
+												"handle",
+												"name",
+												"description",
+												"status",
+												"ownerUserId",
+												"createdAt",
+												"updatedAt"
+											]
+										}
+									},
+									"required": [
+										"agent"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/agent-profiles/<agentId>/suspend\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

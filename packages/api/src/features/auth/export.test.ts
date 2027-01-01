@@ -21,7 +21,9 @@ vi.mock("@reactive-resume/db/schema", () => ({
 	coverLetterVersion: { userId: "coverLetterVersion.userId" },
 	aiRequest: { userId: "aiRequest.userId" },
 	resumeWritingReview: { userId: "resumeWritingReview.userId" },
-	agentProfile: { ownerUserId: "agentProfile.ownerUserId" },
+	agentProfile: { id: "agentProfile.id", ownerUserId: "agentProfile.ownerUserId" },
+	agentCredential: { agentProfileId: "agentCredential.agentProfileId" },
+	agentAuditEvent: { agentProfileId: "agentAuditEvent.agentProfileId" },
 }));
 vi.mock("drizzle-orm", () => ({ eq: (column: unknown, value: unknown) => ({ column, value }) }));
 vi.mock("@reactive-resume/env/server", () => ({ env: {} }));
@@ -126,9 +128,25 @@ describe("account backup", () => {
 						claimExpiresAt: null,
 					},
 				],
+				[{ id: "credential-1", agentProfileId: "agent-1", scopes: ["agent_profile_read"] }],
+				[
+					{
+						id: "audit-1",
+						agentProfileId: "agent-1",
+						actor: "human",
+						action: "credential_issued",
+						outcome: "success",
+					},
+				],
 			]) {
 				mocks.select.mockReturnValueOnce({
 					from: () => ({
+						innerJoin: () => ({
+							where: (predicate: unknown) => {
+								mocks.predicates.push(predicate);
+								return Promise.resolve(rows);
+							},
+						}),
 						where: (predicate: unknown) => {
 							mocks.predicates.push(predicate);
 							return Promise.resolve(rows);
@@ -173,6 +191,13 @@ describe("account backup", () => {
 				},
 			]);
 			expect(mocks.predicates).toContainEqual({ column: "agentProfile.ownerUserId", value: "owner" });
+			expect(exported.agentCredentials).toEqual([
+				{ id: "credential-1", agentProfileId: "agent-1", scopes: ["agent_profile_read"] },
+			]);
+			expect(exported.agentAuditEvents).toEqual([
+				{ id: "audit-1", agentProfileId: "agent-1", actor: "human", action: "credential_issued", outcome: "success" },
+			]);
+			expect(JSON.stringify(exported)).not.toContain("secretHash");
 		},
 	);
 });

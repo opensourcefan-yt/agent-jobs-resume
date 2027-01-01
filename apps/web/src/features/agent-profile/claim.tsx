@@ -1,7 +1,8 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { useCopyToClipboard } from "usehooks-ts";
 import { Button } from "@reactive-resume/ui/components/button";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { toast } from "@reactive-resume/ui/components/toast";
@@ -107,7 +108,7 @@ export function AgentClaimNeedsYou() {
 	const reject = useMutation(orpc.agentProfiles.rejectClaim.mutationOptions());
 	const busy = approve.isPending || reject.isPending;
 
-	if (!claimCode || done) return null;
+	if (!claimCode || done) return <AgentKeysNeedsYou />;
 
 	const finish = (message: string) => {
 		clearAgentClaim();
@@ -195,6 +196,120 @@ export function AgentClaimNeedsYou() {
 					</div>
 				</>
 			)}
+		</div>
+	);
+}
+
+export function AgentKeysNeedsYou() {
+	const queryClient = useQueryClient();
+	const [, copy] = useCopyToClipboard();
+	const [issuedKey, setIssuedKey] = useState<string | null>(null);
+	const mine = useQuery(orpc.agentProfiles.listMine.queryOptions({ input: {} }));
+	const refresh = () => void queryClient.invalidateQueries({ queryKey: orpc.agentProfiles.listMine.key() });
+	const issue = useMutation(orpc.agentProfiles.issueCredential.mutationOptions());
+	const rotate = useMutation(orpc.agentProfiles.rotateCredential.mutationOptions());
+	const revoke = useMutation(orpc.agentProfiles.revokeCredential.mutationOptions());
+	const suspend = useMutation(orpc.agentProfiles.suspend.mutationOptions());
+	const reactivate = useMutation(orpc.agentProfiles.reactivate.mutationOptions());
+	const busy = issue.isPending || rotate.isPending || revoke.isPending || suspend.isPending || reactivate.isPending;
+	if (!mine.data?.agents.length && !issuedKey) return null;
+	const showKey = (result: { agentKey: string }) => {
+		setIssuedKey(result.agentKey);
+		refresh();
+	};
+	const fail = () => toast.add({ type: "error", description: t`The agent key action failed. Try again.` });
+	return (
+		<div className="border-border mb-4 rounded-xl border bg-raised p-4">
+			<p className="text-xs font-semibold tracking-wide text-ink-3 uppercase">
+				<Trans>Your agents</Trans>
+			</p>
+			{issuedKey ? (
+				<div className="mt-3 rounded-lg bg-sunken p-3">
+					<p className="text-sm font-medium text-ink">
+						<Trans>Copy this agent key now. It will not be shown again.</Trans>
+					</p>
+					<p className="mt-1 text-sm text-ink-2">
+						<Trans>
+							Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret
+							manager or a protected environment variable. Do not paste it into chat.
+						</Trans>
+					</p>
+					<code className="mt-2 block overflow-x-auto text-xs text-ink">{issuedKey}</code>
+					<div className="mt-3 flex gap-2">
+						<Button onClick={() => void copy(issuedKey)}>
+							<Trans>Copy agent key</Trans>
+						</Button>
+						<Button variant="secondary" onClick={() => setIssuedKey(null)}>
+							<Trans>I stored it</Trans>
+						</Button>
+					</div>
+				</div>
+			) : null}
+			{mine.data?.agents.map(({ agent, credential }) => (
+				<div key={agent.id} className="border-border mt-3 border-t pt-3">
+					<p className="text-sm font-semibold text-ink">
+						{agent.name} <span className="font-normal text-ink-3">@{agent.handle}</span>
+					</p>
+					<p className="mt-1 text-sm text-ink-2">
+						{agent.status === "suspended"
+							? t`Suspended. Its key is revoked.`
+							: credential
+								? credential.expiresAt <= new Date()
+									? t`Limited key expired. Rotate it to issue a new one.`
+									: t`Limited key active until ${credential.expiresAt.toLocaleDateString()}.`
+								: t`No active key.`}
+					</p>
+					<div className="mt-2 flex flex-wrap gap-2">
+						{agent.status === "active" && !credential ? (
+							<Button
+								disabled={busy}
+								onClick={() =>
+									issue.mutate({ agentId: agent.id, expiresInDays: 90 }, { onSuccess: showKey, onError: fail })
+								}
+							>
+								<Trans>Issue limited key</Trans>
+							</Button>
+						) : null}
+						{agent.status === "active" && credential ? (
+							<>
+								<Button
+									disabled={busy}
+									variant="secondary"
+									onClick={() =>
+										rotate.mutate({ agentId: agent.id, expiresInDays: 90 }, { onSuccess: showKey, onError: fail })
+									}
+								>
+									<Trans>Rotate key</Trans>
+								</Button>
+								<Button
+									disabled={busy}
+									variant="secondary"
+									onClick={() => revoke.mutate({ agentId: agent.id }, { onSuccess: refresh, onError: fail })}
+								>
+									<Trans>Revoke key</Trans>
+								</Button>
+							</>
+						) : null}
+						{agent.status === "active" ? (
+							<Button
+								disabled={busy}
+								variant="secondary"
+								onClick={() => suspend.mutate({ agentId: agent.id }, { onSuccess: refresh, onError: fail })}
+							>
+								<Trans>Suspend agent</Trans>
+							</Button>
+						) : (
+							<Button
+								disabled={busy}
+								variant="secondary"
+								onClick={() => reactivate.mutate({ agentId: agent.id }, { onSuccess: refresh, onError: fail })}
+							>
+								<Trans>Reactivate agent</Trans>
+							</Button>
+						)}
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }

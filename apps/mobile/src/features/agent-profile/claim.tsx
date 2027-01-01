@@ -1,4 +1,6 @@
 import { t } from "@lingui/core/macro";
+import { useQuery } from "@tanstack/react-query";
+import { setStringAsync } from "expo-clipboard";
 import { useState } from "react";
 import { View } from "react-native";
 import { client } from "@/api/client";
@@ -23,6 +25,15 @@ export function AgentClaimNeedsYou() {
 	const [value, setValue] = useState("");
 	const [preview, setPreview] = useState<Preview | null>(null);
 	const [busy, setBusy] = useState(false);
+	const [issuedKey, setIssuedKey] = useState<string | null>(null);
+	const mineQuery = useQuery({
+		queryKey: ["agent-profiles", "mine"],
+		queryFn: () => client.agentProfiles.listMine({}),
+	});
+	const mine = mineQuery.data;
+	const refresh = async () => {
+		await mineQuery.refetch();
+	};
 	const claimCode = parseAgentClaim(value);
 
 	const run = async (action: () => Promise<void>) => {
@@ -54,6 +65,96 @@ export function AgentClaimNeedsYou() {
 				autoCorrect={false}
 				secureTextEntry
 			/>
+			{issuedKey ? (
+				<View style={{ gap: 8 }}>
+					<Text variant="ui" weight={600}>{t`Copy this agent key now. It will not be shown again.`}</Text>
+					<Text
+						variant="ui"
+						color="ink2"
+					>{t`Store it in the Muse Secure Vault or Agent4Jobs connector. Locally, use the operating system secret manager or a protected environment variable. Do not paste it into chat.`}</Text>
+					<Text variant="ui" selectable>
+						{issuedKey}
+					</Text>
+					<Button label={t`Copy agent key`} size="lg" block onPress={() => void setStringAsync(issuedKey)} />
+					<Button label={t`I stored it`} tone="ghost" size="lg" block onPress={() => setIssuedKey(null)} />
+				</View>
+			) : null}
+			{mine?.agents.map(({ agent, credential }) => (
+				<View key={agent.id} style={{ gap: 8 }}>
+					<Text variant="ui" weight={600}>
+						{agent.name} @{agent.handle}
+					</Text>
+					<Text variant="ui" color="ink2">
+						{agent.status === "suspended"
+							? t`Suspended. Its key is revoked.`
+							: credential
+								? credential.expiresAt <= new Date()
+									? t`Limited key expired. Rotate it to issue a new one.`
+									: t`Limited key active.`
+								: t`No active key.`}
+					</Text>
+					{agent.status === "active" && !credential ? (
+						<Button
+							label={t`Issue limited key`}
+							size="lg"
+							block
+							disabled={busy}
+							onPress={() =>
+								void client.agentProfiles.issueCredential({ agentId: agent.id, expiresInDays: 90 }).then(async (r) => {
+									setIssuedKey(r.agentKey);
+									await refresh();
+								})
+							}
+						/>
+					) : null}
+					{agent.status === "active" && credential ? (
+						<>
+							<Button
+								label={t`Rotate key`}
+								tone="ghost"
+								size="lg"
+								block
+								disabled={busy}
+								onPress={() =>
+									void client.agentProfiles
+										.rotateCredential({ agentId: agent.id, expiresInDays: 90 })
+										.then(async (r) => {
+											setIssuedKey(r.agentKey);
+											await refresh();
+										})
+								}
+							/>
+							<Button
+								label={t`Revoke key`}
+								tone="ghost"
+								size="lg"
+								block
+								disabled={busy}
+								onPress={() => void client.agentProfiles.revokeCredential({ agentId: agent.id }).then(refresh)}
+							/>
+						</>
+					) : null}
+					{agent.status === "active" ? (
+						<Button
+							label={t`Suspend agent`}
+							tone="ghost"
+							size="lg"
+							block
+							disabled={busy}
+							onPress={() => void client.agentProfiles.suspend({ agentId: agent.id }).then(refresh)}
+						/>
+					) : (
+						<Button
+							label={t`Reactivate agent`}
+							tone="ghost"
+							size="lg"
+							block
+							disabled={busy}
+							onPress={() => void client.agentProfiles.reactivate({ agentId: agent.id }).then(refresh)}
+						/>
+					)}
+				</View>
+			))}
 			{preview ? (
 				<View style={{ gap: 8 }}>
 					<Text variant="ui" weight={600}>
@@ -78,6 +179,7 @@ export function AgentClaimNeedsYou() {
 						onPress={() =>
 							void run(async () => {
 								await client.agentProfiles.approveClaim({ claimCode: claimCode as string });
+								await refresh();
 								setValue("");
 								setPreview(null);
 								showToast({ message: t`Agent approved. You are its responsible human.` });

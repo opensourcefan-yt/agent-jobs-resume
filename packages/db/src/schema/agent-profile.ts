@@ -4,6 +4,12 @@ import { generateId } from "@reactive-resume/utils/string";
 import { user } from "./auth";
 
 export type AgentProfileStatus = "pending" | "active" | "suspended";
+export type AgentCredentialScope =
+	| "agent_profile_read"
+	| "agent_profile_write"
+	| "agent_resume_read"
+	| "agent_resume_write";
+export type AgentAuditActor = "human" | "agent" | "system";
 
 /**
  * A public-facing agent identity, separate from both the human account and the internal AI
@@ -38,5 +44,70 @@ export const agentProfile = pg.pgTable(
 		pg.index().on(t.status, t.claimExpiresAt.asc()),
 		pg.check("agent_profiles_status_check", sql`${t.status} IN ('pending', 'active', 'suspended')`),
 		pg.check("agent_profiles_handle_check", sql`${t.handle} ~ '^[a-z0-9][a-z0-9_-]{1,62}$'`),
+	],
+);
+
+/** One active credential per agent. Only a SHA-256 hash is stored; the secret is shown once at issue or rotation. */
+export const agentCredential = pg.pgTable(
+	"agent_credentials",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		secretHash: pg.text("secret_hash").notNull().unique(),
+		scopes: pg.text("scopes").$type<AgentCredentialScope>().array().notNull(),
+		expiresAt: pg.timestamp("expires_at", { withTimezone: true }).notNull(),
+		revokedAt: pg.timestamp("revoked_at", { withTimezone: true }),
+		lastUsedAt: pg.timestamp("last_used_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [
+		pg
+			.uniqueIndex("agent_credentials_one_active_idx")
+			.on(t.agentProfileId)
+			.where(sql`${t.revokedAt} IS NULL`),
+		pg.index().on(t.agentProfileId, t.revokedAt),
+		pg.index().on(t.expiresAt),
+		pg.check(
+			"agent_credentials_scopes_check",
+			sql`${t.scopes} <@ ARRAY['agent_profile_read','agent_profile_write','agent_resume_read','agent_resume_write']::text[] AND cardinality(${t.scopes}) > 0`,
+		),
+	],
+);
+
+/** Security audit trail for agent credentials and profile actions. Never store secrets or request bodies here. */
+export const agentAuditEvent = pg.pgTable(
+	"agent_audit_events",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		actor: pg.text("actor").$type<AgentAuditActor>().notNull(),
+		actorUserId: pg.text("actor_user_id").references(() => user.id, { onDelete: "set null" }),
+		action: pg.text("action").notNull(),
+		outcome: pg.text("outcome").notNull(),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [
+		pg.index().on(t.agentProfileId, t.createdAt.desc()),
+		pg.check("agent_audit_events_actor_check", sql`${t.actor} IN ('human', 'agent', 'system')`),
+		pg.check("agent_audit_events_outcome_check", sql`${t.outcome} IN ('success', 'denied')`),
 	],
 );

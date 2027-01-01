@@ -157,6 +157,32 @@ export const authService = {
 				})
 				.from(schema.agentProfile)
 				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentCredentials: await db
+				.select({
+					id: schema.agentCredential.id,
+					agentProfileId: schema.agentCredential.agentProfileId,
+					scopes: schema.agentCredential.scopes,
+					expiresAt: schema.agentCredential.expiresAt,
+					revokedAt: schema.agentCredential.revokedAt,
+					lastUsedAt: schema.agentCredential.lastUsedAt,
+					createdAt: schema.agentCredential.createdAt,
+					updatedAt: schema.agentCredential.updatedAt,
+				})
+				.from(schema.agentCredential)
+				.innerJoin(schema.agentProfile, eq(schema.agentCredential.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentAuditEvents: await db
+				.select({
+					id: schema.agentAuditEvent.id,
+					agentProfileId: schema.agentAuditEvent.agentProfileId,
+					actor: schema.agentAuditEvent.actor,
+					action: schema.agentAuditEvent.action,
+					outcome: schema.agentAuditEvent.outcome,
+					createdAt: schema.agentAuditEvent.createdAt,
+				})
+				.from(schema.agentAuditEvent)
+				.innerJoin(schema.agentProfile, eq(schema.agentAuditEvent.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
 		};
 		return {
 			...result,

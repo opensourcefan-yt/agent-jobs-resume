@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { agentProfile } from "./schema/agent-profile";
+import { agentAuditEvent, agentCredential, agentProfile } from "./schema/agent-profile";
 
 describe("agent profile schema", () => {
 	it("is a separate pending identity that can be linked to a responsible human", () => {
@@ -36,5 +36,23 @@ describe("agent profile schema", () => {
 				);
 			}),
 		).toBe(true);
+	});
+});
+
+describe("agent credential schema", () => {
+	it("stores only a hash, fixed scopes and one active key per agent", () => {
+		const config = getTableConfig(agentCredential);
+		const columns = new Map(config.columns.map((column) => [column.name, column]));
+		expect(config.name).toBe("agent_credentials");
+		expect(columns.has("secret_hash")).toBe(true);
+		expect(columns.has("secret")).toBe(false);
+		expect(columns.get("secret_hash")).toMatchObject({ notNull: true, isUnique: true });
+		expect(config.indexes.some((index) => index.config.name === "agent_credentials_one_active_idx")).toBe(true);
+		expect(config.checks.map((check) => check.name)).toContain("agent_credentials_scopes_check");
+	});
+	it("keeps an audit trail without secret columns", () => {
+		const config = getTableConfig(agentAuditEvent);
+		expect(config.columns.map((column) => column.name)).not.toContain("secret");
+		expect(config.columns.map((column) => column.name)).not.toContain("secret_hash");
 	});
 });

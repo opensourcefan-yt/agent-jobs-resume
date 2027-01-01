@@ -6,7 +6,7 @@ import { consumeMcpRequestLimit, consumeMcpUserLimit } from "@reactive-resume/ap
 import { getTrustedOrigins } from "@reactive-resume/auth/trusted-origins";
 import { env } from "@reactive-resume/env/server";
 import { AuthError, authenticateRequest } from "./auth";
-import { createMcpServer } from "./server";
+import { createAgentMcpServer, createMcpServer } from "./server";
 
 const TRUSTED_ORIGINS = getTrustedOrigins(env.APP_URL);
 const responseHeaders = {
@@ -33,10 +33,15 @@ export async function handleMcp(request: Request, trustedClient = "unknown") {
 			return errorResponse(405, "This stateless MCP endpoint accepts POST requests.", { Allow: "POST" });
 		}
 		await consumeMcpRequestLimit(trustedClient);
-		const authentication = await authenticateRequest(request);
-		await consumeMcpUserLimit(authentication.user.id);
+		const resolved = await authenticateRequest(request);
+		await consumeMcpUserLimit(
+			resolved.kind === "human" ? resolved.authentication.user.id : `agent:${resolved.agentAuthentication.agent.id}`,
+		);
 		const resHeaders = new Headers(responseHeaders);
-		server = createMcpServer(request, authentication, trustedClient, resHeaders);
+		server =
+			resolved.kind === "human"
+				? createMcpServer(request, resolved.authentication, trustedClient, resHeaders)
+				: createAgentMcpServer(resolved.agentAuthentication);
 		transport = new WebStandardStreamableHTTPServerTransport({
 			enableJsonResponse: true,
 			// Larger files use authenticated upload references rather than base64 in JSON-RPC.
@@ -51,7 +56,7 @@ export async function handleMcp(request: Request, trustedClient = "unknown") {
 		if (error instanceof AuthError) {
 			return errorResponse(
 				401,
-				"Sign-in required. Connect with OAuth or send a valid API key in the x-api-key header.",
+				"Sign-in required. Connect with OAuth, send a human API key in x-api-key, or send a limited agent key in x-agent-key.",
 				{
 					"WWW-Authenticate": `Bearer resource_metadata="${env.APP_URL}/.well-known/oauth-protected-resource"`,
 				},

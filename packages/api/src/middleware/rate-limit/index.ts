@@ -194,3 +194,19 @@ export const agentClaimRateLimit = createRatelimitMiddleware<ContextWithHeaders,
 	limiter: productionLimiter(agentClaimLimiter),
 	key: ({ context }) => `agent-claim:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
 });
+
+const agentCredentialLimiter = createRateLimiter("agentCredentialLimiter", rateLimitConfig.orpc.agentCredential);
+
+export const agentCredentialRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentCredentialLimiter),
+	key: ({ context }) => {
+		const raw =
+			context.reqHeaders?.get("x-agent-key") ??
+			context.reqHeaders?.get("authorization")?.replace(/^Bearer\s+/i, "") ??
+			"";
+		const credentialId = /^agk_([A-Za-z0-9_-]{8,128})\./.exec(raw)?.[1] ?? "invalid";
+		return credentialId === "invalid"
+			? `agent-credential:invalid:${getClientKey(context.trustedClient)}`
+			: `agent-credential:${credentialId}`;
+	},
+});
