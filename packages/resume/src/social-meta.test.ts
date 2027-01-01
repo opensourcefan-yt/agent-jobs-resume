@@ -9,10 +9,10 @@ const buildData = (overrides: { name?: string; headline?: string; summary?: stri
 	}) as ResumeData;
 
 describe("getResumeSocialMeta", () => {
-	it("puts name and headline on separate lines in the page title", () => {
+	it("separates name and headline with a short dash in the page title", () => {
 		const meta = getResumeSocialMeta(buildData({ name: "Davide Savo", headline: "Help Desk Specialist" }));
 
-		expect(meta.title).toBe(`Davide Savo${"\u00a0".repeat(16)}Help Desk Specialist`);
+		expect(meta.title).toBe("Davide Savo - Help Desk Specialist");
 	});
 
 	it("strips markup and collapses whitespace out of the summary", () => {
