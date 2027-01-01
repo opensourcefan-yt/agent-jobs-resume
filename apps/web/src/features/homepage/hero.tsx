@@ -9,7 +9,7 @@ import { useIsClient } from "usehooks-ts";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { getHeroCities } from "./hero-cities";
-import { heroPlatforms } from "./hero-platforms";
+import { heroPlatforms, heroSystems } from "./hero-platforms";
 import { prefersReducedMotion, SCENE } from "./scroll";
 import { Sheet } from "./sheet";
 import { CtaLink, Doodle } from "./ui";
@@ -86,7 +86,9 @@ const getFragments = () => [
 		className: cn(fragmentKind.pill, "bg-raised text-ink shadow-e2"),
 	},
 	{
-		text: t`Omarchy`,
+		// Internal key only: the visible system rotates through heroSystems in Hero.
+		text: "hero-system",
+		system: true,
 		at: ["-44vw", "-12vh", "-7vw", "-4vh", "0deg", 1, 0.3],
 		className: cn(fragmentKind.mono, "text-ink-3"),
 	},
@@ -161,6 +163,7 @@ export function Hero() {
 	const ref = useRef<HTMLElement>(null);
 	const [cityState, setCityState] = useState({ locale: i18n.locale, index: 0 });
 	const [platformIndex, setPlatformIndex] = useState(0);
+	const [systemIndex, setSystemIndex] = useState(0);
 	const cities = getHeroCities(i18n.locale);
 	const cityIndex = cityState.locale === i18n.locale ? cityState.index % cities.length : 0;
 
@@ -175,6 +178,7 @@ export function Hero() {
 					}));
 				}
 				setPlatformIndex((index) => (index + 1) % heroPlatforms.length);
+				setSystemIndex((index) => (index + 1) % heroSystems.length);
 			}
 		}, 3000);
 		return () => window.clearInterval(timer);
@@ -251,9 +255,9 @@ export function Hero() {
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0,transparent_120px,#000_200px,#000_calc(100%-250px),transparent_calc(100%-170px))] opacity-78 max-[900px]:[mask-image:linear-gradient(to_bottom,transparent_0,transparent_260px,#000_330px,#000_calc(100%-250px),transparent_calc(100%-170px))]"
 				>
-					{getFragments().map(({ text, city, platform, at: [x, y, tx, ty, r, s, z], className }) => {
-						const rotating = city ? cities : platform ? heroPlatforms : null;
-						const rotatingIndex = city ? cityIndex : platformIndex;
+					{getFragments().map(({ text, city, platform, system, at: [x, y, tx, ty, r, s, z], className }) => {
+						const rotating = city ? cities : platform ? heroPlatforms : system ? heroSystems : null;
+						const rotatingIndex = city ? cityIndex : platform ? platformIndex : systemIndex;
 						return (
 							<span
 								key={text}
