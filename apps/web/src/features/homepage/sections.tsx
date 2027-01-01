@@ -469,6 +469,7 @@ export function Support() {
 									Buy Me a Coffee
 									<Icon name="arrow-up-right" size={19} />
 								</a>
+								{/* Temporarily hidden support buttons. Restore by removing this comment wrapper.
 								<a
 									href="https://github.com/sponsors/AmruthPillai"
 									className={cn(
@@ -489,6 +490,7 @@ export function Support() {
 									Open Collective
 									<Icon name="arrow-up-right" size={19} />
 								</a>
+								*/}
 							</div>
 							<div aria-hidden="true" className="receipt-barcode mx-auto mt-[18px] mb-1.5 h-11 w-[78%]" />
 							<p className="text-center text-[oklch(0.5_0.01_95)]">{t`Thank you for keeping it free.`}</p>
