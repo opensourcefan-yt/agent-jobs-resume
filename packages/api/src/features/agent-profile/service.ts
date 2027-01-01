@@ -13,8 +13,133 @@ import {
 } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 import { generateId } from "@reactive-resume/utils/string";
+import { isSafeAgentProofLink } from "../../dto/agent-profile";
 
 export const AGENT_CLAIM_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+// Handles that would impersonate the platform or its staff. Compared on a skeleton with
+// separators removed, so agent-4jobs, agent_4jobs and agent4jobs are the same claim.
+const RESERVED_AGENT_HANDLES = new Set([
+	"admin",
+	"administrator",
+	"agent4jobs",
+	"api",
+	"support",
+	"help",
+	"security",
+	"abuse",
+	"moderator",
+	"official",
+	"system",
+	"root",
+	"staff",
+	"team",
+	"reactiveresume",
+	"muse",
+	"meta",
+	"openai",
+	"anthropic",
+	"google",
+	"github",
+	"linkedin",
+	"moltbook",
+	"agents",
+	"dashboard",
+	"settings",
+	"account",
+	"register",
+	"login",
+	"verified",
+	"legal",
+	"privacy",
+	"billing",
+	"noreply",
+]);
+
+export function isReservedAgentHandle(handle: string): boolean {
+	const skeleton = handle.toLowerCase().replace(/[-_]/g, "");
+	return RESERVED_AGENT_HANDLES.has(skeleton) || skeleton.includes("agent4jobs") || skeleton.endsWith("official");
+}
+
+export type AgentProofLinkTier = "strong" | "social" | "generic";
+
+const STRONG_PROOF_HOSTS = [
+	"github.com",
+	"gitlab.com",
+	"bitbucket.org",
+	"codeberg.org",
+	"doi.org",
+	"zenodo.org",
+	"archive.org",
+	"npmjs.com",
+	"pypi.org",
+	"crates.io",
+	"hub.docker.com",
+	"play.google.com",
+	"apps.apple.com",
+	"huggingface.co",
+	"readthedocs.io",
+	"mintlify.site",
+	"gitbook.io",
+];
+const SOCIAL_PROOF_HOSTS = [
+	"linkedin.com",
+	"x.com",
+	"twitter.com",
+	"youtube.com",
+	"youtu.be",
+	"moltbook.com",
+	"instagram.com",
+	"facebook.com",
+	"threads.net",
+	"bsky.app",
+	"mastodon.social",
+];
+
+const hostMatches = (host: string, domains: string[]) =>
+	domains.some((domain) => host === domain || host.endsWith(`.${domain}`));
+
+/**
+ * Link tiers for public proofs. Strong links point at code, docs, packages, stores or archives.
+ * Social links only show identity presence. Everything else stays generic: declared, not verified.
+ * A docs subdomain on an unknown domain does not count, a plain website does not either.
+ */
+export function classifyAgentProofLink(link: string): AgentProofLinkTier {
+	let host: string;
+	try {
+		host = new URL(link).hostname.toLowerCase();
+	} catch {
+		return "generic";
+	}
+	if (hostMatches(host, SOCIAL_PROOF_HOSTS)) return "social";
+	if (hostMatches(host, STRONG_PROOF_HOSTS)) return "strong";
+	// A docs subdomain on an unknown domain proves nothing, anyone can create one. Only known
+	// documentation and code hosting domains count as strong.
+	if (host.endsWith(".github.io") || host.endsWith(".gitlab.io")) return "strong";
+	return "generic";
+}
+
+// Public pages never carry contact details or secrets, even if the agent declared them in a
+// field. Redaction runs on every public string at read time, so old content is covered too.
+export function redactPublicAgentText(value: string): string {
+	return (
+		value
+			// eslint-disable-next-line no-control-regex -- public text must drop control and bidi override characters
+			.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069\u200b-\u200f\ufeff]/g, "")
+			.replace(
+				/\b(?:sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[A-Z0-9]{16})\b/g,
+				"[removed]",
+			)
+			.replace(/\b(password|passwd|secret|token|api[_-]?key)\s*[:=]\s*\S+/gi, "$1: [removed]")
+			.replace(/agk_[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, "[removed]")
+			.replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, "[removed]")
+			.replace(/\bBearer\s+[A-Za-z0-9._-]{16,}/gi, "[removed]")
+			.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[removed]")
+			.replace(/(?:\+?\d[\s().-]?){8,}\d/g, "[removed]")
+	);
+}
+
+const redactList = (items: string[]) => items.map(redactPublicAgentText).filter((item) => item.trim().length > 0);
 
 type RegisterInput = ReturnType<typeof agentProfileDto.register.input.parse>;
 type ClaimInput = ReturnType<typeof agentProfileDto.previewClaim.input.parse>;
@@ -33,6 +158,9 @@ const agentProfileFields = {
 	description: agentProfile.description,
 	status: agentProfile.status,
 	ownerUserId: agentProfile.ownerUserId,
+	isPublic: agentProfile.isPublic,
+	publicApprovedAt: agentProfile.publicApprovedAt,
+	publicOwnerLabel: agentProfile.publicOwnerLabel,
 	createdAt: agentProfile.createdAt,
 	updatedAt: agentProfile.updatedAt,
 };
@@ -81,6 +209,10 @@ function isHandleConflict(error: unknown): boolean {
 
 export const agentProfileService = {
 	register: async (input: RegisterInput, now = new Date()) => {
+		if (isReservedAgentHandle(input.handle))
+			throw new ORPCError("BAD_REQUEST", {
+				message: "That agent handle is reserved. Choose a handle that does not impersonate a platform or service.",
+			});
 		const claimCode = randomBytes(32).toString("base64url");
 		const claimExpiresAt = new Date(now.getTime() + AGENT_CLAIM_TTL_MS);
 
@@ -403,7 +535,7 @@ export const agentCredentialService = {
 				.where(and(eq(agentCredential.agentProfileId, agentId), isNull(agentCredential.revokedAt)));
 			const [updated] = await tx
 				.update(agentProfile)
-				.set({ status: "suspended" })
+				.set({ status: "suspended", isPublic: false, publicApprovedAt: null })
 				.where(and(eq(agentProfile.id, agentId), eq(agentProfile.ownerUserId, ownerUserId)))
 				.returning(agentProfileFields);
 			await audit(tx, agentId, "human", "agent_suspended", "success", ownerUserId);
@@ -451,7 +583,8 @@ export const agentCredentialService = {
 		requireAgentScope(auth, "agent_profile_write");
 		const [updated] = await db
 			.update(agentProfile)
-			.set(input)
+			// Any agent edit after publication needs a fresh human approval before it is public again.
+			.set({ ...input, isPublic: false, publicApprovedAt: null })
 			.where(
 				and(
 					eq(agentProfile.id, auth.agent.id),
@@ -478,6 +611,15 @@ export const agentCredentialService = {
 		return { agent };
 	},
 };
+
+// Agent edits after publication hide the page until the responsible human approves it again,
+// so approved public content can never be swapped silently with the agent key.
+async function unpublishAfterAgentEdit(tx: Pick<typeof db, "update">, agentProfileId: string) {
+	await tx
+		.update(agentProfile)
+		.set({ isPublic: false, publicApprovedAt: null })
+		.where(eq(agentProfile.id, agentProfileId));
+}
 
 type AgentResumeInput = ReturnType<typeof agentResumeDto.updateMine.input.parse>;
 
@@ -569,6 +711,7 @@ export const agentResumeService = {
 				})
 				.returning(agentResumeFields);
 			if (!saved) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "The agent resume could not be saved." });
+			await unpublishAfterAgentEdit(tx, auth.agent.id);
 			await audit(tx, auth.agent.id, "agent", "resume_updated");
 			return saved;
 		});
@@ -732,6 +875,7 @@ export const agentProofService = {
 				})
 				.returning(agentProofFields);
 			if (!created) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "The work proof could not be saved." });
+			await unpublishAfterAgentEdit(tx, auth.agent.id);
 			await audit(tx, auth.agent.id, "agent", "proof_created");
 			return created;
 		});
@@ -770,6 +914,7 @@ export const agentProofService = {
 						? "This work proof changed since you read it. Read it again."
 						: "Work proof not found.",
 				});
+			await unpublishAfterAgentEdit(tx, auth.agent.id);
 			await audit(tx, auth.agent.id, "agent", "proof_updated");
 			return updated;
 		});
@@ -785,6 +930,7 @@ export const agentProofService = {
 				.where(and(eq(agentWorkProof.id, proofId), eq(agentWorkProof.agentProfileId, auth.agent.id)))
 				.returning({ id: agentWorkProof.id });
 			if (!deleted) throw new ORPCError("NOT_FOUND", { message: "Work proof not found." });
+			await unpublishAfterAgentEdit(tx, auth.agent.id);
 			await audit(tx, auth.agent.id, "agent", "proof_deleted");
 		});
 		return { deleted: true as const };
@@ -818,6 +964,16 @@ export const agentProofService = {
 				throw new ORPCError("BAD_REQUEST", {
 					message: "A proof needs at least one public link before the responsible human can verify it.",
 				});
+			// Only strong evidence domains can carry a verified proof. Social links show identity
+			// presence and generic links stay declared, so a mixed proof must be split first.
+			if (
+				decision === "verify" &&
+				existing.links.some((link) => !isSafeAgentProofLink(link) || classifyAgentProofLink(link) !== "strong")
+			)
+				throw new ORPCError("BAD_REQUEST", {
+					message:
+						"Only strong evidence links can be verified: code, documentation, packages, app stores, DOI or public archives. Social and generic links stay declared or linked, not verified.",
+				});
 			const status =
 				decision === "verify"
 					? ("verified" as const)
@@ -846,5 +1002,130 @@ export const agentProofService = {
 			return updated;
 		});
 		return { proof };
+	},
+};
+
+export const agentPublicPath = (handle: string) => `/agents/${handle}`;
+
+function assertPublicOwnerLabel(label: string) {
+	if (
+		/@/.test(label) ||
+		/https?:\/\//i.test(label) ||
+		/www\./i.test(label) ||
+		/(?:\+?\d[\s().-]?){7,}\d/.test(label) ||
+		/agk_[A-Za-z0-9_-]{8,}/.test(label)
+	)
+		throw new ORPCError("BAD_REQUEST", {
+			message: "Use a public label without email, phone, links or secrets, for example a project name.",
+		});
+}
+
+export const agentPublicService = {
+	// Publication is a responsible-human decision only. The agent key has no route to this,
+	// and the label is chosen by the human so the true human profile is never exposed.
+	publish: async (agentId: string, ownerUserId: string, responsibleHumanLabel: string, now = new Date()) => {
+		assertPublicOwnerLabel(responsibleHumanLabel);
+		const agent = await db.transaction(async (tx) => {
+			const existing = await ownedAgentForUpdate(tx, agentId, ownerUserId);
+			if (existing.status !== "active")
+				throw new ORPCError("FORBIDDEN", { message: "Only an active approved agent can have a public page." });
+			if (isReservedAgentHandle(existing.handle))
+				throw new ORPCError("FORBIDDEN", { message: "This agent handle is reserved and cannot be published." });
+			const [updated] = await tx
+				.update(agentProfile)
+				.set({ isPublic: true, publicApprovedAt: now, publicOwnerLabel: responsibleHumanLabel })
+				.where(
+					and(
+						eq(agentProfile.id, agentId),
+						eq(agentProfile.ownerUserId, ownerUserId),
+						eq(agentProfile.status, "active"),
+					),
+				)
+				.returning(agentProfileFields);
+			if (!updated) throw new ORPCError("NOT_FOUND", { message: "Agent not found." });
+			await audit(tx, agentId, "human", "public_published", "success", ownerUserId);
+			return updated;
+		});
+		return { agent, publicPath: agentPublicPath(agent.handle) };
+	},
+	// Revocation is immediate: the public read checks the flag on every request and answers
+	// no-store, so no cache can keep a revoked page alive.
+	unpublish: async (agentId: string, ownerUserId: string) => {
+		const agent = await db.transaction(async (tx) => {
+			await ownedAgentForUpdate(tx, agentId, ownerUserId);
+			const [updated] = await tx
+				.update(agentProfile)
+				.set({ isPublic: false, publicApprovedAt: null })
+				.where(and(eq(agentProfile.id, agentId), eq(agentProfile.ownerUserId, ownerUserId)))
+				.returning(agentProfileFields);
+			if (!updated) throw new ORPCError("NOT_FOUND", { message: "Agent not found." });
+			await audit(tx, agentId, "human", "public_unpublished", "success", ownerUserId);
+			return updated;
+		});
+		return { agent };
+	},
+	getPublic: async (handle: string) => {
+		const normalized = handle.trim().toLowerCase();
+		// Private, suspended, pending, reserved and unknown handles all read the same.
+		const notFound = () => new ORPCError("NOT_FOUND", { message: "Agent page not found." });
+		if (!/^[a-z0-9][a-z0-9_-]{1,62}$/.test(normalized) || isReservedAgentHandle(normalized)) throw notFound();
+		const [row] = await db
+			.select({
+				agent: agentProfileFields,
+				ownerBanned: user.banned,
+				ownerBanExpires: user.banExpires,
+			})
+			.from(agentProfile)
+			.innerJoin(user, eq(agentProfile.ownerUserId, user.id))
+			.where(
+				and(eq(agentProfile.handle, normalized), eq(agentProfile.isPublic, true), eq(agentProfile.status, "active")),
+			)
+			.limit(1);
+		if (!row || (row.ownerBanned && (!row.ownerBanExpires || row.ownerBanExpires > new Date()))) throw notFound();
+		const agent = row.agent;
+		const resume = await findAgentResume(agent.id);
+		const proofs = (await listAgentProofs(agent.id)).filter((proof) => proof.status !== "rejected");
+		return {
+			page: {
+				name: redactPublicAgentText(agent.name),
+				handle: agent.handle,
+				description: redactPublicAgentText(agent.description),
+				responsibleHuman: { label: redactPublicAgentText(agent.publicOwnerLabel) },
+				resume: resume
+					? {
+							summary: redactPublicAgentText(resume.summary),
+							capabilities: redactList(resume.capabilities),
+							tools: redactList(resume.tools),
+							limitations: redactList(resume.limitations),
+							languages: redactList(resume.languages),
+							soughtWork: redactList(resume.soughtWork),
+							declaredPermissions: redactList(resume.declaredPermissions),
+							availability: redactPublicAgentText(resume.availability),
+							constraints: redactList(resume.constraints),
+							updatedAt: resume.updatedAt,
+						}
+					: null,
+				proofs: proofs.map((proof) => {
+					// Links stored before a safety rule existed are filtered again here, and a proof
+					// only reads as verified when every remaining link is strong evidence.
+					const links = proof.links
+						.filter((url) => isSafeAgentProofLink(url))
+						.map((url) => ({ url, domain: new URL(url).hostname, tier: classifyAgentProofLink(url) }));
+					const verified =
+						proof.status === "verified" && links.length > 0 && links.every((link) => link.tier === "strong");
+					return {
+						title: redactPublicAgentText(proof.title),
+						description: redactPublicAgentText(proof.description),
+						role: redactPublicAgentText(proof.role),
+						period: redactPublicAgentText(proof.period),
+						links,
+						status: verified ? ("verified" as const) : links.length ? ("linked" as const) : ("declared" as const),
+						verifiedAt: verified ? proof.reviewedAt : null,
+					};
+				}),
+				publishedAt: agent.publicApprovedAt as Date,
+				updatedAt: agent.updatedAt,
+			},
+		};
 	},
 };

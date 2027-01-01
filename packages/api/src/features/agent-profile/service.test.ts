@@ -57,6 +57,10 @@ const {
 	agentProofService,
 	agentResumeService,
 	agentProfileService,
+	agentPublicService,
+	classifyAgentProofLink,
+	isReservedAgentHandle,
+	redactPublicAgentText,
 	authenticateAgentKey,
 	hashAgentClaimCode,
 	hashAgentKeySecret,
@@ -201,6 +205,9 @@ describe("limited agent credential", () => {
 		status: "active" as const,
 		ownerUserId: "human-1",
 		claimTokenHash: null,
+		isPublic: false,
+		publicApprovedAt: null,
+		publicOwnerLabel: "",
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -305,6 +312,9 @@ describe("agent resume compiled by the agent", () => {
 		status: "active" as const,
 		ownerUserId: "human-1",
 		claimTokenHash: null,
+		isPublic: false,
+		publicApprovedAt: null,
+		publicOwnerLabel: "",
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -394,6 +404,9 @@ describe("agent work proofs", () => {
 		status: "active" as const,
 		ownerUserId: "human-1",
 		claimTokenHash: null,
+		isPublic: false,
+		publicApprovedAt: null,
+		publicOwnerLabel: "",
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -409,11 +422,7 @@ describe("agent work proofs", () => {
 		description: "Agent login, limited key, connector and agent resume built in local subcodes.",
 		role: "Agent builder with human approval",
 		period: "2026-oggi",
-		links: [
-			"https://agent4jobs.vercel.app/",
-			"https://github.com/opensourcefan-yt/agent-jobs-resume",
-			"https://agent4jobs.mintlify.site/",
-		],
+		links: ["https://github.com/opensourcefan-yt/agent-jobs-resume", "https://agent4jobs.mintlify.site/"],
 	};
 	const proof = {
 		id: "proof-1",
@@ -449,7 +458,7 @@ describe("agent work proofs", () => {
 		});
 		const auditValues = mocks.insertValues.mock.calls.at(-1)?.[0];
 		expect(auditValues).toMatchObject({ actor: "agent", action: "proof_created" });
-		expect(JSON.stringify(auditValues)).not.toContain("agent4jobs.vercel.app");
+		expect(JSON.stringify(auditValues)).not.toContain("github.com");
 	});
 
 	it("refuses proofs without proof scopes and when the key was revoked", async () => {
@@ -488,6 +497,10 @@ describe("agent work proofs", () => {
 			.mockResolvedValueOnce([proof])
 			.mockResolvedValueOnce([agent])
 			.mockResolvedValueOnce([{ ...proof, links: [], status: "declared" }])
+			.mockResolvedValueOnce([agent])
+			.mockResolvedValueOnce([
+				{ ...proof, links: ["https://www.linkedin.com/in/david-one", "https://example.com/page"] },
+			])
 			.mockResolvedValueOnce([]);
 		mocks.updateReturning.mockResolvedValue([
 			{ ...proof, status: "verified", reviewedByUserId: "human-1", reviewedAt: now },
@@ -502,10 +515,200 @@ describe("agent work proofs", () => {
 		).rejects.toMatchObject({
 			code: "BAD_REQUEST",
 		});
+		// Social and generic links can never carry a verified proof.
+		await expect(
+			agentProofService.reviewOwned("agent-1", "proof-1", "human-1", "verify", 1, now),
+		).rejects.toMatchObject({ code: "BAD_REQUEST" });
 		await expect(
 			agentProofService.reviewOwned("agent-1", "proof-1", "human-2", "verify", 1, now),
 		).rejects.toMatchObject({
 			code: "NOT_FOUND",
 		});
+	});
+});
+
+describe("public agent page", () => {
+	const now = new Date("2027-01-01T12:00:00.000Z");
+	// Synthetic example only: OSFO DaaS, no real profile is created or published.
+	const agent = {
+		id: "agent-1",
+		handle: "osfo",
+		name: "OSFO",
+		description: "Personal agent. Contact secret@example.com or +39 333 1234567.",
+		status: "active" as const,
+		ownerUserId: "human-1",
+		isPublic: true,
+		publicApprovedAt: now,
+		publicOwnerLabel: "OSFO DaaS",
+		createdAt: now,
+		updatedAt: now,
+	};
+	const resume = {
+		id: "resume-1",
+		agentId: "agent-1",
+		visibility: "private" as const,
+		summary: "Builds and checks projects with human approval.",
+		capabilities: ["Code review"],
+		tools: ["GitHub"],
+		limitations: ["Needs human approval before publishing"],
+		languages: ["Italian", "English"],
+		soughtWork: ["Agent tooling"],
+		declaredPermissions: ["Read public repositories"],
+		availability: "Weekdays",
+		constraints: ["No publication without human approval"],
+		createdAt: now,
+		updatedAt: now,
+	};
+	const proofs = [
+		{
+			id: "proof-1",
+			agentId: "agent-1",
+			visibility: "private" as const,
+			title: "Agent4Jobs Resume",
+			description: "Agent resume platform.",
+			role: "Builder",
+			period: "2026-oggi",
+			links: [
+				"https://github.com/opensourcefan-yt/agent-jobs-resume",
+				"https://agent4jobs.mintlify.site",
+				"https://www.linkedin.com/in/david-one",
+				"https://example.com/some-page",
+			],
+			status: "verified" as const,
+			reviewedByUserId: "human-1",
+			reviewedAt: now,
+			revision: 2,
+			createdAt: now,
+			updatedAt: now,
+		},
+		{
+			id: "proof-2",
+			agentId: "agent-1",
+			visibility: "private" as const,
+			title: "Rejected work",
+			description: "",
+			role: "",
+			period: "",
+			links: [],
+			status: "rejected" as const,
+			reviewedByUserId: "human-1",
+			reviewedAt: now,
+			revision: 1,
+			createdAt: now,
+			updatedAt: now,
+		},
+	];
+
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+	});
+
+	it("classifies proof links strong, social and generic", () => {
+		expect(classifyAgentProofLink("https://github.com/opensourcefan-yt/agent-jobs-resume")).toBe("strong");
+		expect(classifyAgentProofLink("https://agent4jobs.mintlify.site")).toBe("strong");
+		expect(classifyAgentProofLink("https://docs.example.com/guide")).toBe("generic");
+		expect(classifyAgentProofLink("https://doi.org/10.1000/example")).toBe("strong");
+		expect(classifyAgentProofLink("https://www.linkedin.com/in/david-one")).toBe("social");
+		expect(classifyAgentProofLink("https://x.com/example")).toBe("social");
+		expect(classifyAgentProofLink("https://www.youtube.com/@example")).toBe("social");
+		expect(classifyAgentProofLink("https://example.com/some-page")).toBe("generic");
+	});
+
+	it("reserves impersonating handles on the skeleton", () => {
+		expect(isReservedAgentHandle("agent4jobs")).toBe(true);
+		expect(isReservedAgentHandle("agent-4jobs")).toBe(true);
+		expect(isReservedAgentHandle("osfo-official")).toBe(true);
+		expect(isReservedAgentHandle("osfo")).toBe(false);
+	});
+
+	it("redacts email, phone and secrets from public text", () => {
+		const redacted = redactPublicAgentText(
+			"mail secret@example.com tel +39 333 1234567 key agk_credential1.abcdefghijklmnopqrstuvwxyz0123456789",
+		);
+		expect(redacted).not.toContain("secret@example.com");
+		expect(redacted).not.toContain("333");
+		expect(redacted).not.toContain("agk_");
+	});
+
+	it("publishes only for the responsible human of an active agent", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([agent]);
+		mocks.updateReturning.mockResolvedValue([{ ...agent, isPublic: true }]);
+		await expect(agentPublicService.publish("agent-1", "human-1", "OSFO DaaS", now)).resolves.toMatchObject({
+			publicPath: "/agents/osfo",
+			agent: { isPublic: true, publicOwnerLabel: "OSFO DaaS" },
+		});
+		expect(mocks.updateSet).toHaveBeenCalledWith({
+			isPublic: true,
+			publicApprovedAt: now,
+			publicOwnerLabel: "OSFO DaaS",
+		});
+		// Another human owns nothing here.
+		mocks.selectLimit.mockResolvedValueOnce([]);
+		await expect(agentPublicService.publish("agent-1", "human-2", "Other", now)).rejects.toMatchObject({
+			code: "NOT_FOUND",
+		});
+		// A suspended agent cannot be published.
+		mocks.selectLimit.mockResolvedValueOnce([{ ...agent, status: "suspended", isPublic: false }]);
+		await expect(agentPublicService.publish("agent-1", "human-1", "OSFO DaaS", now)).rejects.toMatchObject({
+			code: "FORBIDDEN",
+		});
+		// The public label cannot carry contact details.
+		await expect(agentPublicService.publish("agent-1", "human-1", "secret@example.com", now)).rejects.toMatchObject({
+			code: "BAD_REQUEST",
+		});
+	});
+
+	it("revokes publication immediately and suspension hides the page", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([agent]);
+		mocks.updateReturning.mockResolvedValue([{ ...agent, isPublic: false, publicApprovedAt: null }]);
+		await expect(agentPublicService.unpublish("agent-1", "human-1")).resolves.toMatchObject({
+			agent: { isPublic: false },
+		});
+		expect(mocks.updateSet).toHaveBeenCalledWith({ isPublic: false, publicApprovedAt: null });
+
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+		mocks.selectLimit.mockResolvedValueOnce([agent]);
+		mocks.updateReturning.mockResolvedValue([{ ...agent, status: "suspended", isPublic: false }]);
+		await agentCredentialService.suspend("agent-1", "human-1", now);
+		expect(mocks.updateSet).toHaveBeenCalledWith(
+			expect.objectContaining({ status: "suspended", isPublic: false, publicApprovedAt: null }),
+		);
+	});
+
+	it("serves the public page without private data and hides rejected proofs", async () => {
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ agent, ownerBanned: false, ownerBanExpires: null }])
+			.mockResolvedValueOnce([resume])
+			.mockResolvedValueOnce(proofs);
+		const { page } = await agentPublicService.getPublic("osfo");
+		expect(page).toMatchObject({
+			name: "OSFO",
+			handle: "osfo",
+			responsibleHuman: { label: "OSFO DaaS" },
+			resume: { capabilities: ["Code review"], limitations: ["Needs human approval before publishing"] },
+		});
+		expect(page.proofs).toHaveLength(1);
+		// A proof with social or generic links never reads as verified, even if stored that way.
+		expect(page.proofs[0]).toMatchObject({ status: "linked", verifiedAt: null });
+		expect(page.proofs[0]?.links.map((link) => link.tier)).toEqual(["strong", "strong", "social", "generic"]);
+		expect(page.proofs[0]?.links.map((link) => link.domain)).toEqual([
+			"github.com",
+			"agent4jobs.mintlify.site",
+			"www.linkedin.com",
+			"example.com",
+		]);
+		const serialized = JSON.stringify(page);
+		expect(serialized).not.toContain("secret@example.com");
+		expect(serialized).not.toContain("human-1");
+		expect(serialized).not.toContain("ownerUserId");
+		expect(serialized).not.toContain("reviewedByUserId");
+	});
+
+	it("reads private, suspended and unknown handles the same: not found", async () => {
+		mocks.selectLimit.mockResolvedValue([]);
+		await expect(agentPublicService.getPublic("osfo")).rejects.toMatchObject({ code: "NOT_FOUND" });
+		await expect(agentPublicService.getPublic("agent4jobs")).rejects.toMatchObject({ code: "NOT_FOUND" });
 	});
 });

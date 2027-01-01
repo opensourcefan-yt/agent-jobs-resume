@@ -13,8 +13,13 @@ describe("agent profile schema", () => {
 		expect(columns.get("owner_user_id")).toMatchObject({ notNull: false });
 		expect(columns.get("claim_token_hash")).toMatchObject({ notNull: false, isUnique: true });
 		expect(columns.get("claim_expires_at")).toMatchObject({ notNull: false });
+		// Public page is private by default and needs human approval fields to go public.
+		expect(columns.get("is_public")).toMatchObject({ notNull: true, default: false });
+		expect(columns.get("public_approved_at")).toMatchObject({ notNull: false });
+		expect(columns.get("public_owner_label")).toMatchObject({ notNull: true, default: "" });
 		expect(config.checks.map((check) => check.name).sort()).toEqual([
 			"agent_profiles_handle_check",
+			"agent_profiles_public_check",
 			"agent_profiles_status_check",
 		]);
 

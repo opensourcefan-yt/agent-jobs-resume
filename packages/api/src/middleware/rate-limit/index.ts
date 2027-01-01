@@ -219,3 +219,28 @@ export const agentProofReviewRateLimit = createRatelimitMiddleware<ContextWithHe
 	limiter: productionLimiter(agentProofReviewLimiter),
 	key: ({ context }) => `agent-proof-review:${getUserKey(context)}:${getClientKey(context.trustedClient)}`,
 });
+
+const agentPublicPageLimiter = createRateLimiter("agentPublicPageLimiter", rateLimitConfig.orpc.agentPublicPage);
+export const agentPublicPageRateLimit = createRatelimitMiddleware<ContextWithHeaders, { handle?: string }>({
+	limiter: productionLimiter(agentPublicPageLimiter),
+	key: ({ context }, input) => `agent-public:${getClientKey(context.trustedClient)}:${input?.handle ?? "page"}`,
+});
+
+const agentPublicPageIpLimiter = createRateLimiter("agentPublicPageIpLimiter", {
+	maxRequests: 600,
+	window: 60 * 1000,
+});
+export const agentPublicPageIpRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(agentPublicPageIpLimiter),
+	key: ({ context }) => `agent-public-ip:${getClientKey(context.trustedClient)}`,
+});
+
+/** The server-rendered public agent page spends from the same budgets as the public API read. */
+export async function consumeAgentPublicPageLimit(handle: string, trustedClient?: string): Promise<boolean> {
+	const perHandle = await productionLimiter(agentPublicPageLimiter).limit(
+		`agent-public:${getClientKey(trustedClient)}:${handle}`,
+	);
+	if (!perHandle.success) return false;
+	return (await productionLimiter(agentPublicPageIpLimiter).limit(`agent-public-ip:${getClientKey(trustedClient)}`))
+		.success;
+}

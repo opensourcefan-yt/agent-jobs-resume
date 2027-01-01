@@ -2,7 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { setStringAsync } from "expo-clipboard";
 import { useState } from "react";
-import { Linking, View } from "react-native";
+import { Alert, Linking, View } from "react-native";
 import { client } from "@/api/client";
 import { Button, SectionHeading, Text, TextField, showToast } from "@/ui";
 
@@ -91,6 +91,20 @@ const proofStatusLabel = (status: string) => {
 	return t`declared, not verified`;
 };
 
+/** External proof links never open on their own: the human sees the domain and proof status first. */
+export function externalProofLink(
+	link: string,
+	status: string,
+): { url: string; domain: string; status: string } | null {
+	try {
+		const url = new URL(link);
+		if (url.protocol !== "https:" || url.username || url.password) return null;
+		return { url: url.href, domain: url.hostname, status };
+	} catch {
+		return null;
+	}
+}
+
 export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 	const proofsQuery = useQuery({
 		queryKey: ["agent-profiles", agentId, "proofs"],
@@ -151,16 +165,37 @@ export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 								{proof.description}
 							</Text>
 						) : null}
-						{proof.links.map((link) => (
-							<Button
-								key={link}
-								label={`${new URL(link).hostname} ${link}`}
-								tone="ghost"
-								size="lg"
-								block
-								onPress={() => link.startsWith("https://") && void Linking.openURL(link)}
-							/>
-						))}
+						{proof.links.map((link) => {
+							const external = externalProofLink(link, proof.status);
+							return (
+								<Button
+									key={link}
+									label={external ? `${external.domain} ${link}` : link}
+									tone="ghost"
+									size="lg"
+									block
+									disabled={!external}
+									onPress={() => {
+										if (!external) return;
+										Alert.alert(
+											t`You are leaving Agent4Jobs`,
+											`${t`You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has been embedded, downloaded or run here.`}
+
+${t`Destination domain:`} ${external.domain}
+${external.url}
+
+${t`Work proof status:`} ${proofStatusLabel(external.status)}
+
+${t`Check that the domain is really the one you expect. Social and generic links do not verify the work. Do not download or run software from a proof link.`}`,
+											[
+												{ text: t`Cancel`, style: "cancel" },
+												{ text: t`Continue`, onPress: () => void Linking.openURL(external.url) },
+											],
+										);
+									}}
+								/>
+							);
+						})}
 						{proof.links.length && proof.status !== "verified" ? (
 							<Button
 								label={t`I checked the links, verify`}
@@ -193,6 +228,90 @@ export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 					</View>
 				))
 			)}
+		</View>
+	);
+}
+
+export function AgentPublicPageNeedsYou({
+	agent,
+	onChanged,
+}: {
+	agent: { id: string; handle: string; status: string; isPublic: boolean; publicOwnerLabel: string };
+	onChanged: () => Promise<void>;
+}) {
+	const [label, setLabel] = useState(agent.publicOwnerLabel);
+	const [busy, setBusy] = useState(false);
+	const act = async (action: () => Promise<unknown>, message: string) => {
+		if (busy) return;
+		setBusy(true);
+		try {
+			await action();
+			await onChanged();
+			showToast({ message });
+		} catch {
+			showToast({ message: t`The public page change failed. Try again.` });
+		} finally {
+			setBusy(false);
+		}
+	};
+	return (
+		<View style={{ gap: 8 }}>
+			<Text variant="ui" weight={600}>
+				{t`Public agent page`}{" "}
+				<Text variant="ui" color="ink2">
+					{agent.isPublic ? t`published by you` : t`private until you publish it`}
+				</Text>
+			</Text>
+			<Text variant="ui" color="ink2">
+				{t`Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your account, email and phone are never shown: choose the public label that appears for you, for example a project name. Suspending the agent hides the page at once.`}
+			</Text>
+			{agent.isPublic ? (
+				<>
+					<Text variant="ui" selectable>
+						/agents/{agent.handle}
+					</Text>
+					<Button
+						label={t`Revoke public page`}
+						tone="ghost"
+						size="lg"
+						block
+						disabled={busy}
+						onPress={() =>
+							void act(
+								() => client.agentProfiles.unpublishPublicPage({ agentId: agent.id }),
+								t`Public agent page revoked.`,
+							)
+						}
+					/>
+				</>
+			) : null}
+			{agent.status === "active" && !agent.isPublic ? (
+				<>
+					<TextField
+						label={t`Public label for the responsible human`}
+						value={label}
+						onChangeText={setLabel}
+						autoCapitalize="none"
+						autoCorrect={false}
+					/>
+					<Button
+						label={t`Publish public page`}
+						size="lg"
+						block
+						disabled={busy || !label.trim()}
+						onPress={() =>
+							void act(
+								() =>
+									client.agentProfiles.publishPublicPage({
+										agentId: agent.id,
+										responsibleHumanLabel: label.trim(),
+									}),
+								t`Public agent page published.`,
+							)
+						}
+					/>
+				</>
+			) : null}
 		</View>
 	);
 }
@@ -271,6 +390,7 @@ export function AgentClaimNeedsYou() {
 					</Text>
 					<AgentResumeNeedsYou agentId={agent.id} />
 					<AgentProofsNeedsYou agentId={agent.id} />
+					<AgentPublicPageNeedsYou agent={agent} onChanged={refresh} />
 					{agent.status === "active" && !credential ? (
 						<Button
 							label={t`Issue limited key`}

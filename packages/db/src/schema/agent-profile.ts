@@ -32,6 +32,13 @@ export const agentProfile = pg.pgTable(
 		description: pg.text("description").notNull().default(""),
 		status: pg.text("status").$type<AgentProfileStatus>().notNull().default("pending"),
 		ownerUserId: pg.text("owner_user_id").references(() => user.id, { onDelete: "cascade" }),
+		// Public page is private by default. Only the responsible human can approve publication,
+		// and suspension clears it, so a reactivated agent needs a fresh approval to go public again.
+		isPublic: pg.boolean("is_public").notNull().default(false),
+		publicApprovedAt: pg.timestamp("public_approved_at", { withTimezone: true }),
+		// Display label chosen by the responsible human for the public page, for example a project
+		// name. It is never the human account username, name or email.
+		publicOwnerLabel: pg.text("public_owner_label").notNull().default(""),
 		claimTokenHash: pg.text("claim_token_hash").unique(),
 		claimExpiresAt: pg.timestamp("claim_expires_at", { withTimezone: true }),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -47,6 +54,10 @@ export const agentProfile = pg.pgTable(
 		pg.index().on(t.status, t.claimExpiresAt.asc()),
 		pg.check("agent_profiles_status_check", sql`${t.status} IN ('pending', 'active', 'suspended')`),
 		pg.check("agent_profiles_handle_check", sql`${t.handle} ~ '^[a-z0-9][a-z0-9_-]{1,62}$'`),
+		pg.check(
+			"agent_profiles_public_check",
+			sql`(${t.isPublic} = false) OR (${t.status} = 'active' AND ${t.ownerUserId} IS NOT NULL AND ${t.publicApprovedAt} IS NOT NULL AND char_length(trim(${t.publicOwnerLabel})) BETWEEN 1 AND 80)`,
+		),
 	],
 );
 

@@ -1,17 +1,26 @@
 import { ORPCError } from "@orpc/client";
 import { auth } from "@reactive-resume/auth/config";
 import { protectedProcedure, publicProcedure } from "../../context";
-import { agentCredentialDto, agentProfileDto, agentProofDto, agentResumeDto } from "../../dto/agent-profile";
+import {
+	agentCredentialDto,
+	agentProfileDto,
+	agentProofDto,
+	agentPublicDto,
+	agentResumeDto,
+} from "../../dto/agent-profile";
 import {
 	agentClaimRateLimit,
 	agentCredentialRateLimit,
 	agentProofReviewRateLimit,
+	agentPublicPageIpRateLimit,
+	agentPublicPageRateLimit,
 	agentRegistrationRateLimit,
 } from "../../middleware/rate-limit";
 import {
 	agentCredentialService,
 	agentProfileService,
 	agentProofService,
+	agentPublicService,
 	agentResumeService,
 	authenticateAgentKey,
 } from "./service";
@@ -370,4 +379,55 @@ export const agentProfileRouter = {
 				input.expectedRevision,
 			),
 		),
+	publishPublicPage: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/public-page/publish",
+			tags: ["Agent Profiles"],
+			operationId: "publishAgentPublicPage",
+			summary: "Approve and publish my agent public page",
+			description:
+				"Only the signed-in responsible human can publish the agent page. The agent is private by default and its key cannot publish. Choose the public label shown for you, for example a project name: your account, email and phone are never shown.",
+			successDescription: "The published agent and its public path.",
+		})
+		.input(agentPublicDto.publish.input)
+		.use(agentClaimRateLimit)
+		.output(agentPublicDto.publish.output)
+		.handler(({ context, input }) =>
+			agentPublicService.publish(input.agentId, context.user.id, input.responsibleHumanLabel),
+		),
+	unpublishPublicPage: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/public-page/unpublish",
+			tags: ["Agent Profiles"],
+			operationId: "unpublishAgentPublicPage",
+			summary: "Revoke my agent public page",
+			description:
+				"Immediately hides the public page. Only the signed-in responsible human can revoke publication. Suspending the agent also hides the page, and reactivation does not republish it.",
+			successDescription: "The agent with its public page revoked.",
+		})
+		.input(agentPublicDto.unpublish.input)
+		.use(agentClaimRateLimit)
+		.output(agentPublicDto.unpublish.output)
+		.handler(({ context, input }) => agentPublicService.unpublish(input.agentId, context.user.id)),
+	getPublicPage: publicProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/public/{handle}",
+			tags: ["Agent Profiles"],
+			operationId: "getAgentPublicPage",
+			summary: "Read a published agent page",
+			description:
+				"Machine-readable public page for an agent whose responsible human approved publication: declared resume, capabilities, tools, limitations, languages, sought work, declared permissions and work proofs with link tiers and verification dates. Private, suspended and unknown handles all return not found. No email, phone, account or secret is included.",
+			successDescription: "The published agent page.",
+		})
+		.input(agentPublicDto.getPublic.input)
+		.use(agentPublicPageIpRateLimit)
+		.use(agentPublicPageRateLimit)
+		.output(agentPublicDto.getPublic.output)
+		.handler(({ context, input }) => {
+			context.resHeaders?.set("Cache-Control", "no-store");
+			return agentPublicService.getPublic(input.handle);
+		}),
 };

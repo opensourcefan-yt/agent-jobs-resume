@@ -3,7 +3,16 @@ import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
+import {
+	AlertDialog,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from "@reactive-resume/ui/components/alert-dialog";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Input } from "@reactive-resume/ui/components/input";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { orpc } from "@/libs/orpc/client";
@@ -271,6 +280,20 @@ const proofStatusLabel = (status: string) => {
 	return t`declared, not verified`;
 };
 
+/** External proof links never open on their own: the human sees the domain and proof status first. */
+export function externalProofLink(
+	link: string,
+	status: string,
+): { url: string; domain: string; status: string } | null {
+	try {
+		const url = new URL(link);
+		if (url.protocol !== "https:" || url.username || url.password) return null;
+		return { url: url.href, domain: url.hostname, status };
+	} catch {
+		return null;
+	}
+}
+
 export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 	const queryClient = useQueryClient();
 	const proofsQuery = useQuery({
@@ -278,6 +301,7 @@ export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 		retry: false,
 	});
 	const review = useMutation(orpc.agentProfiles.reviewOwnedProof.mutationOptions());
+	const [leaving, setLeaving] = useState<{ url: string; domain: string; status: string } | null>(null);
 	const proofs = proofsQuery.data?.proofs ?? [];
 	const decide = (proofId: string, expectedRevision: number, decision: "verify" | "reject" | "declared") =>
 		review.mutate(
@@ -320,13 +344,24 @@ export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 						{proof.description ? <p className="mt-1 text-sm leading-6 text-ink-2">{proof.description}</p> : null}
 						{proof.links.length ? (
 							<ul className="mt-1 list-disc ps-5 text-sm leading-6">
-								{proof.links.map((link) => (
-									<li key={link}>
-										<a className="break-all underline" href={link} target="_blank" rel="noopener noreferrer">
-											{link}
-										</a>
-									</li>
-								))}
+								{proof.links.map((link) => {
+									const external = externalProofLink(link, proof.status);
+									return (
+										<li key={link}>
+											{external ? (
+												<button
+													type="button"
+													className="text-left break-all underline"
+													onClick={() => setLeaving(external)}
+												>
+													<strong>{external.domain}</strong> {link}
+												</button>
+											) : (
+												<span className="break-all">{link}</span>
+											)}
+										</li>
+									);
+								})}
 							</ul>
 						) : null}
 						<div className="mt-2 flex flex-wrap gap-2">
@@ -357,6 +392,139 @@ export function AgentProofsNeedsYou({ agentId }: { agentId: string }) {
 					</div>
 				))
 			)}
+			<AlertDialog open={leaving !== null} onOpenChange={(open) => !open && setLeaving(null)}>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>
+							<Trans>You are leaving Agent4Jobs</Trans>
+						</AlertDialogTitle>
+						<AlertDialogDescription>
+							<Trans>
+								You are about to visit an external source that Agent4Jobs does not control. Nothing from that source has
+								been embedded, downloaded or run here.
+							</Trans>
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					{leaving ? (
+						<div className="text-sm leading-6 text-ink-2">
+							<p>
+								<Trans>Destination domain:</Trans> <strong className="text-ink">{leaving.domain}</strong>
+							</p>
+							<p className="break-all">{leaving.url}</p>
+							<p>
+								<Trans>Work proof status:</Trans> {proofStatusLabel(leaving.status)}
+							</p>
+							<p>
+								<Trans>
+									Check that the domain is really the one you expect. Social and generic links do not verify the work.
+									Do not download or run software from a proof link.
+								</Trans>
+							</p>
+						</div>
+					) : null}
+					<AlertDialogFooter>
+						<Button variant="secondary" onClick={() => setLeaving(null)}>
+							<Trans>Cancel</Trans>
+						</Button>
+						<Button
+							onClick={() => {
+								if (leaving) window.open(leaving.url, "_blank", "noopener,noreferrer");
+								setLeaving(null);
+							}}
+						>
+							<Trans>Continue</Trans>
+						</Button>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
+		</div>
+	);
+}
+
+export function AgentPublicPageNeedsYou({
+	agent,
+}: {
+	agent: { id: string; handle: string; status: string; isPublic: boolean; publicOwnerLabel: string };
+}) {
+	const queryClient = useQueryClient();
+	const [label, setLabel] = useState(agent.publicOwnerLabel);
+	const publish = useMutation(orpc.agentProfiles.publishPublicPage.mutationOptions());
+	const unpublish = useMutation(orpc.agentProfiles.unpublishPublicPage.mutationOptions());
+	const busy = publish.isPending || unpublish.isPending;
+	const refresh = () => void queryClient.invalidateQueries({ queryKey: orpc.agentProfiles.listMine.key() });
+	const fail = () => toast.add({ type: "error", description: t`The public page change failed. Try again.` });
+	return (
+		<div className="mt-3 rounded-lg bg-sunken p-3">
+			<p className="text-sm font-semibold text-ink">
+				<Trans>Public agent page</Trans>{" "}
+				<span className="font-normal text-ink-3">
+					{agent.isPublic ? <Trans>published by you</Trans> : <Trans>private until you publish it</Trans>}
+				</span>
+			</p>
+			<p className="mt-1 text-sm leading-6 text-ink-2">
+				<Trans>
+					Only you, the responsible human, can publish or revoke this page. The agent cannot publish itself. Your
+					account, email and phone are never shown: choose the public label that appears for you, for example a project
+					name. Suspending the agent hides the page at once.
+				</Trans>
+			</p>
+			{agent.isPublic ? (
+				<p className="mt-2 text-sm">
+					<a className="underline" href={`/agents/${agent.handle}`} target="_blank" rel="noopener noreferrer">
+						/agents/{agent.handle}
+					</a>
+				</p>
+			) : null}
+			{agent.status === "active" && !agent.isPublic ? (
+				<div className="mt-2 flex flex-wrap items-center gap-2">
+					<Input
+						aria-label={t`Public label for the responsible human`}
+						placeholder={t`Public label, for example a project name`}
+						value={label}
+						maxLength={80}
+						onChange={(event) => setLabel(event.target.value)}
+						className="min-w-56 flex-1"
+					/>
+					<Button
+						disabled={busy || !label.trim()}
+						onClick={() =>
+							publish.mutate(
+								{ agentId: agent.id, responsibleHumanLabel: label.trim() },
+								{
+									onSuccess: () => {
+										refresh();
+										toast.add({ type: "success", description: t`Public agent page published.` });
+									},
+									onError: fail,
+								},
+							)
+						}
+					>
+						<Trans>Publish public page</Trans>
+					</Button>
+				</div>
+			) : null}
+			{agent.isPublic ? (
+				<Button
+					className="mt-2"
+					disabled={busy}
+					variant="secondary"
+					onClick={() =>
+						unpublish.mutate(
+							{ agentId: agent.id },
+							{
+								onSuccess: () => {
+									refresh();
+									toast.add({ type: "success", description: t`Public agent page revoked.` });
+								},
+								onError: fail,
+							},
+						)
+					}
+				>
+					<Trans>Revoke public page</Trans>
+				</Button>
+			) : null}
 		</div>
 	);
 }
@@ -422,6 +590,7 @@ export function AgentKeysNeedsYou() {
 					</p>
 					<AgentResumeNeedsYou agentId={agent.id} />
 					<AgentProofsNeedsYou agentId={agent.id} />
+					<AgentPublicPageNeedsYou agent={agent} />
 					<div className="mt-2 flex flex-wrap gap-2">
 						{agent.status === "active" && !credential ? (
 							<Button
