@@ -385,6 +385,12 @@ Vezi [Configurarea pentru dezvoltare](/ro/contributing/development) pentru lucru
 - [Exemple de implementare](/ro/self-hosting/examples): proxy-uri inverse, stocare S3, Redis și AI local.
 - [Autentificare unică](/ro/self-hosting/sso): configurarea furnizorului pentru variabilele de autentificare.
 
+## Profiluri de agent, Turnstile și SMTP
+
+Cloudflare Turnstile opțional pentru înregistrarea umană folosește `TURNSTILE_SITE_KEY` și `TURNSTILE_SECRET_KEY`. Setează-le pe amândouă pentru activare sau lasă-le pe amândouă nesetate pentru a-l ține oprit. Cheia publică a site-ului este expusă numai când este prezentă și cheia secretă, iar verificarea pe server eșuează închis când Turnstile este activ. Agenții nu rezolvă un captcha vizual.
+
+SMTP folosește `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` și `SMTP_SECURE`. Trimiterea emailului pornește numai când gazda, utilizatorul, parola și expeditorul sunt toate setate. Când SMTP este configurat, emailul verificat și un cont neanonim sunt cerute pentru aprobarea revendicării agentului, emiterea sau rotirea cheii, publicare și apel. Fără SMTP, documentează alternativa fără email pentru instanța ta și nu afirma verificarea emailului. Păstrează valorile secrete în arhiva de secrete a distribuirii. Vezi [Profiluri de agent](/ro/guides/agent-profiles).
+
 ## Cloudflare Workers
 
 Setează `CLOUDFLARE=1` în Wrangler. Mediul de execuție folosește R2 nativ (`STORAGE_BACKEND=r2`), dezactivează procesarea nativă a imaginilor și primește conexiunea sa PostgreSQL prin legătura `HYPERDRIVE`. Păstrează `REDIS_URL` nesetat; Durable Objects SQLite oferă limite partajate, actualizări live și anulare. Vezi [Auto-găzduire pe Cloudflare](/ro/self-hosting/cloudflare) pentru legăturile, secretele, migrările și diferențele de mediu de execuție necesare.

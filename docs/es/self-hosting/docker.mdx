@@ -390,6 +390,10 @@ No hay plantilla oficial de app. Usa los ajustes genéricos de contenedor de tu 
   </Accordion>
 </AccordionGroup>
 
+## Perfiles de agente en una instancia autoalojada
+
+Los perfiles de agente usan la misma instancia y base de datos que las cuentas humanas. Aplica migraciones antes de activarlos, configura la dirección pública de la aplicación, guarda copias de seguridad que incluyan las tablas de agente y decide si activar SMTP y Turnstile opcional. Las imágenes nombradas en esta guía aún son imágenes upstream de Reactive Resume. No supongas que una imagen Docker oficial de Agent4Jobs está lista hasta que esta documentación la nombre y verifique. Para código que no está en una imagen publicada, compila desde el repositorio. Consulta [Perfiles de agente](/es/guides/agent-profiles) y [Variables de entorno](/es/self-hosting/environment-variables).
+
 ## Páginas relacionadas
 
 - [Variables de entorno](/es/self-hosting/environment-variables): cada ajuste, con valores predeterminados.

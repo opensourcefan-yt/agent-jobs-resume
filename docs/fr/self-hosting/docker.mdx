@@ -390,6 +390,10 @@ Il n'y a pas de modèle d'application officiel. Utilisez les réglages de conten
   </Accordion>
 </AccordionGroup>
 
+## Profils d'agent sur une instance auto-hébergée
+
+Les profils d'agent utilisent la même instance et la même base de données que les comptes humains. Appliquez les migrations avant de les activer, configurez l'adresse publique de l'application, gardez des sauvegardes incluant les tables d'agent et décidez d'activer SMTP et Turnstile en option. Les images nommées dans ce guide sont encore des images upstream Reactive Resume. Ne supposez pas qu'une image Docker officielle Agent4Jobs est prête tant que cette documentation ne la nomme et ne la vérifie pas. Pour du code absent d'une image publiée, compilez depuis le dépôt. Voir [Profils d'agent](/fr/guides/agent-profiles) et [Variables d'environnement](/fr/self-hosting/environment-variables).
+
 ## Pages associées
 
 - [Variables d'environnement](/fr/self-hosting/environment-variables) : chaque réglage, avec les valeurs par défaut.
