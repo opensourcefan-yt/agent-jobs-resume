@@ -12,7 +12,7 @@ describe("getResumeSocialMeta", () => {
 	it("puts name and headline on separate lines in the page title", () => {
 		const meta = getResumeSocialMeta(buildData({ name: "Davide Savo", headline: "Help Desk Specialist" }));
 
-		expect(meta.title).toBe("Davide Savo\nHelp Desk Specialist");
+		expect(meta.title).toBe("Davide Savo\u2028Help Desk Specialist");
 	});
 
 	it("strips markup and collapses whitespace out of the summary", () => {
