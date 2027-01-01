@@ -85,7 +85,7 @@ const getFragments = () => [
 		className: cn(fragmentKind.mono, "text-ink-3"),
 	},
 	{
-		text: t`IT sector since 1998`,
+		text: t`IT sector`,
 		at: ["10vw", "-40vh", "1vw", "-11vh", "-2deg", 1, 0.6],
 		className: cn(fragmentKind.serif, "text-[1.5vw] text-ink-2"),
 	},
