@@ -224,6 +224,7 @@ export function DownloadActions({ state, label, onDownload, onDownloadPdf }: Dow
 					<Icon name="hand-heart" size={18} className="shrink-0 text-ink-3" />
 					<span>
 						<Trans>Good luck out there. Reactive Resume stays free because people chip in.</Trans>{" "}
+						{/* Temporarily hidden Open Collective donation link. Restore by removing this comment wrapper.
 						<a
 							href="https://opencollective.com/reactive-resume/donate"
 							target="_blank"
@@ -232,6 +233,7 @@ export function DownloadActions({ state, label, onDownload, onDownloadPdf }: Dow
 						>
 							<Trans>Donate</Trans>
 						</a>
+						*/}
 					</span>
 				</p>
 			)}

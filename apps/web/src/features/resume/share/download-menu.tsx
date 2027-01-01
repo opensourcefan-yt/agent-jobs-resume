@@ -237,6 +237,7 @@ export function DownloadMenu<Id extends string>({
 					<span className="min-w-0 flex-1">
 						<Trans>Good luck out there. Reactive Resume stays free because people chip in.</Trans>
 					</span>
+					{/* Temporarily hidden Open Collective donation link. Restore by removing this comment wrapper.
 					<a
 						href="https://opencollective.com/reactive-resume/donate"
 						target="_blank"
@@ -245,6 +246,7 @@ export function DownloadMenu<Id extends string>({
 					>
 						<Trans>Donate</Trans>
 					</a>
+					*/}
 				</p>
 			) : issues && issues.count > 0 ? (
 				<p className="flex items-center gap-2 border-t border-line pt-3 t-small text-ink-2">

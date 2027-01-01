@@ -53,7 +53,7 @@ it("offers peer feedback only after a successful export and clears it for a new 
 		"https://github.com/opensourcefan-yt/agent-jobs-resume/discussions/categories/q-a",
 	);
 	expect(mocks.download).toHaveBeenCalledWith(file, "resume.pdf");
-	expect(screen.getByRole("link", { name: "Donate" })).toBeTruthy();
+	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
 
 	fireEvent.click(screen.getByRole("radio", { name: /Word/ }));
 	expect(invite()).toBeNull();
