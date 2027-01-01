@@ -461,36 +461,36 @@ export function Support() {
 							<div className="mt-2.5 flex flex-col gap-1.5">
 								<a
 									href="https://buymeacoffee.com/davidone"
-									className={cn(
-										receiptButtonClass,
-										"bg-[#ffdd00] text-[oklch(0.22_0.01_95)] hover:bg-[#f5d300]",
-									)}
+									className={cn(receiptButtonClass, "bg-[#ffdd00] text-[oklch(0.22_0.01_95)] hover:bg-[#f5d300]")}
 								>
 									Buy Me a Coffee
 									<Icon name="arrow-up-right" size={19} />
 								</a>
-								{/* Temporarily hidden support buttons. Restore by removing this comment wrapper.
-								<a
-									href="https://github.com/sponsors/AmruthPillai"
+								{/* Registration pending: keep both visible but disabled without links. Restore the Agent4Jobs hrefs when ready. */}
+								<button
+									type="button"
+									disabled
+									aria-disabled="true"
 									className={cn(
 										receiptButtonClass,
-										"bg-[oklch(0.22_0.01_95)] text-white hover:bg-[oklch(0.32_0.01_95)]",
+										"cursor-not-allowed bg-[oklch(0.22_0.01_95)] text-white opacity-55",
 									)}
 								>
 									GitHub Sponsors
-									<Icon name="arrow-up-right" size={19} />
-								</a>
-								<a
-									href="https://opencollective.com/reactive-resume/donate"
+									<Icon name="lock-simple" size={19} />
+								</button>
+								<button
+									type="button"
+									disabled
+									aria-disabled="true"
 									className={cn(
 										receiptButtonClass,
-										"border border-[oklch(0.82_0.008_95)] text-[oklch(0.22_0.01_95)] hover:bg-[oklch(0.96_0.005_95)]",
+										"cursor-not-allowed border border-[oklch(0.82_0.008_95)] text-[oklch(0.22_0.01_95)] opacity-55",
 									)}
 								>
 									Open Collective
-									<Icon name="arrow-up-right" size={19} />
-								</a>
-								*/}
+									<Icon name="lock-simple" size={19} />
+								</button>
 							</div>
 							<div aria-hidden="true" className="receipt-barcode mx-auto mt-[18px] mb-1.5 h-11 w-[78%]" />
 							<p className="text-center text-[oklch(0.5_0.01_95)]">{t`Thank you for keeping it free.`}</p>

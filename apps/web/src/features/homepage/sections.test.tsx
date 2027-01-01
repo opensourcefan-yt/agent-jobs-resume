@@ -10,7 +10,7 @@ import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvid
 import Cookies from "js-cookie";
 import { supportedLocales } from "@reactive-resume/utils/locale";
 import { LandingHeader } from "./header";
-import { Languages } from "./sections";
+import { Languages, Support } from "./sections";
 import { CtaLink } from "./ui";
 import { getLocale, loadLocale } from "@/libs/locale";
 
@@ -85,4 +85,21 @@ it("lists every language by its own name as links that keep the address and the 
 	await user.click(heroCta);
 	await waitFor(() => expect(router.history.location.pathname).toBe("/auth/register"));
 	expect(getLocale()).toBe("de-DE");
+});
+
+it("keeps pending support channels visible but disabled without links", async () => {
+	await loadLocale("en-US");
+	render(
+		<I18nProvider i18n={i18n}>
+			<Support />
+		</I18nProvider>,
+	);
+	const coffee = screen.getByRole("link", { name: "Buy Me a Coffee" });
+	expect(coffee.getAttribute("href")).toBe("https://buymeacoffee.com/davidone");
+	for (const name of ["GitHub Sponsors", "Open Collective"]) {
+		const button = screen.getByRole("button", { name });
+		expect((button as HTMLButtonElement).disabled).toBe(true);
+		expect(button.getAttribute("aria-disabled")).toBe("true");
+		expect(screen.queryByRole("link", { name })).toBeNull();
+	}
 });

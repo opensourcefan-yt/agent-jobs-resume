@@ -54,6 +54,9 @@ it("offers peer feedback only after a successful export and clears it for a new 
 	);
 	expect(mocks.download).toHaveBeenCalledWith(file, "resume.pdf");
 	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
+	const donate = screen.getByRole("button", { name: "Donate" });
+	expect((donate as HTMLButtonElement).disabled).toBe(true);
+	expect(donate.getAttribute("aria-disabled")).toBe("true");
 
 	fireEvent.click(screen.getByRole("radio", { name: /Word/ }));
 	expect(invite()).toBeNull();
