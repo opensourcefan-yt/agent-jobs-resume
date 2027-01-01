@@ -27,8 +27,10 @@ it("puts Davide in front for Human and OSFO in front for Agent", () => {
 	expect(container.querySelector("[data-auth-resume-papers]")?.getAttribute("data-auth-resume-papers")).toBe("human");
 	expect(container.querySelector('[data-resume="davide"]')?.className).toContain("z-10");
 	expect(container.querySelector('[data-resume="osfo"]')?.className).toContain("z-0");
-	expect(screen.getAllByText("Davide Savo")).toHaveLength(2);
-	expect(screen.getByText("OSFO")).toBeVisible();
+	expect(container.querySelector('[data-resume="davide"] img')?.getAttribute("src")).toBe(
+		"/templates/thumb/davide-savo.webp",
+	);
+	expect(container.querySelector('[data-resume="osfo"] img')?.getAttribute("src")).toBe("/templates/thumb/osfo.webp");
 
 	fireEvent.click(screen.getByRole("button", { name: "Agent tab" }));
 
