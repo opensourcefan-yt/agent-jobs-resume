@@ -21,7 +21,7 @@ const dbMock = {
 	insert: () => ({
 		values: (...args: unknown[]) => {
 			const result = mocks.insertValues(...args);
-			return { ...result, onConflictDoUpdate: () => result };
+			return { ...result, onConflictDoUpdate: () => result, onConflictDoNothing: () => result };
 		},
 	}),
 	select: () => ({
@@ -49,7 +49,9 @@ const dbMock = {
 	}),
 };
 vi.mock("@reactive-resume/db/client", () => ({ db: dbMock }));
-vi.mock("@reactive-resume/env/server", () => ({ env: { APP_URL: "https://agent4jobs.example/" } }));
+vi.mock("@reactive-resume/env/server", () => ({
+	env: { APP_URL: "https://agent4jobs.example/", AUTH_SECRET: "synthetic-test-secret" },
+}));
 
 const {
 	AGENT_CLAIM_TTL_MS,
@@ -58,6 +60,7 @@ const {
 	agentResumeService,
 	agentProfileService,
 	agentPublicService,
+	agentModerationService,
 	classifyAgentProofLink,
 	isImpersonatingAgentName,
 	isReservedAgentHandle,
@@ -557,11 +560,11 @@ describe("public agent page", () => {
 		isPublic: true,
 		publicApprovedAt: now,
 		publicOwnerLabel: "OSFO DaaS",
-	moderationLevel: 0,
-	moderationSource: null,
-	moderationReason: "",
-	moderatedAt: null,
-	limitedUntil: null,
+		moderationLevel: 0,
+		moderationSource: null,
+		moderationReason: "",
+		moderatedAt: null,
+		limitedUntil: null,
 		createdAt: now,
 		updatedAt: now,
 	};
@@ -736,5 +739,92 @@ describe("public agent page", () => {
 		mocks.selectLimit.mockResolvedValue([]);
 		await expect(agentPublicService.getPublic("osfo")).rejects.toMatchObject({ code: "NOT_FOUND" });
 		await expect(agentPublicService.getPublic("agent4jobs")).rejects.toMatchObject({ code: "NOT_FOUND" });
+	});
+});
+
+describe("agent moderation and appeal (0.10 verification)", () => {
+	const now = new Date("2027-01-01T16:00:00.000Z");
+	const agent = {
+		id: "agent-1",
+		handle: "osfo",
+		name: "OSFO",
+		description: "Synthetic verification agent.",
+		status: "active",
+		ownerUserId: "human-1",
+		isPublic: true,
+		publicOwnerLabel: "OSFO DaaS",
+		publicApprovedAt: now,
+		moderationLevel: 0,
+		moderationSource: null,
+		moderationReason: "",
+		moderatedAt: null,
+		limitedUntil: null,
+		createdAt: now,
+		updatedAt: now,
+	};
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+		mocks.returning.mockResolvedValue([{ id: "report-1" }]);
+		mocks.updateReturning.mockResolvedValue([agent]);
+	});
+
+	it("stores an anonymous report without letting it suspend the page", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([agent]).mockResolvedValueOnce([{ value: 0 }]);
+		await expect(
+			agentModerationService.reportPublic(
+				{ handle: "osfo", category: "spam", details: "Synthetic report." },
+				"anon-key",
+				undefined,
+				now,
+			),
+		).resolves.toEqual({ accepted: true });
+		expect(mocks.insertValues).toHaveBeenCalledWith(
+			expect.objectContaining({ agentProfileId: "agent-1", reporterVerified: false, reporterUserId: null }),
+		);
+		// No graduated action: profile is never updated by anonymous reports alone.
+		expect(mocks.updateSet).not.toHaveBeenCalled();
+	});
+
+	it("hides the page at three distinct verified reports", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([agent]).mockResolvedValueOnce([{ value: 3 }]);
+		await agentModerationService.reportPublic(
+			{ handle: "osfo", category: "abuse", details: "Synthetic verified report." },
+			"ignored",
+			{ userId: "reporter-3", emailVerified: true },
+			now,
+		);
+		expect(mocks.updateSet).toHaveBeenCalledWith(
+			expect.objectContaining({ moderationLevel: 1, moderationSource: "system", isPublic: false }),
+		);
+	});
+
+	it("lets the responsible human appeal and acceptance reactivates without republishing", async () => {
+		const suspended = {
+			...agent,
+			status: "suspended",
+			isPublic: false,
+			moderationLevel: 3,
+			moderationSource: "system",
+		};
+		mocks.selectLimit.mockResolvedValueOnce([suspended]);
+		mocks.returning.mockResolvedValueOnce([{ id: "appeal-1" }]);
+		await expect(agentModerationService.appeal("agent-1", "human-1", "Synthetic appeal.")).resolves.toEqual({
+			appealId: "appeal-1",
+			status: "open",
+		});
+
+		vi.clearAllMocks();
+		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+		mocks.selectLimit
+			.mockResolvedValueOnce([{ id: "appeal-1", agentProfileId: "agent-1", status: "open" }])
+			.mockResolvedValueOnce([suspended]);
+		await expect(agentModerationService.reviewAppeal("appeal-1", "accepted", "admin-1", now)).resolves.toEqual({
+			reviewed: true,
+			decision: "accepted",
+		});
+		const profileUpdate = mocks.updateSet.mock.calls.map((call) => call[0]).find((set) => set.moderationLevel === 0);
+		expect(profileUpdate).toMatchObject({ status: "active", moderationSource: null, limitedUntil: null });
+		expect(profileUpdate).not.toHaveProperty("isPublic");
 	});
 });

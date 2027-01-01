@@ -19,6 +19,7 @@ describe("agent profile schema", () => {
 		expect(columns.get("public_owner_label")).toMatchObject({ notNull: true, default: "" });
 		expect(config.checks.map((check) => check.name).sort()).toEqual([
 			"agent_profiles_handle_check",
+			"agent_profiles_moderation_check",
 			"agent_profiles_public_check",
 			"agent_profiles_status_check",
 		]);
