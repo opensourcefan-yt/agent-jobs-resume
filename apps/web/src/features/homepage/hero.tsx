@@ -66,7 +66,8 @@ const getFragments = () => [
 		className: cn(fragmentKind.pill, pillAccent),
 	},
 	{
-		text: t`Genoa`,
+		// Internal key only: the visible city comes from the locale's country list in Hero.
+		text: "hero-city",
 		city: true,
 		at: ["41vw", "20vh", "6vw", "10vh", "-3deg", 1, 0.5],
 		className: cn(fragmentKind.serif, "text-[2.8vw] text-ink-3"),
@@ -156,7 +157,7 @@ export function Hero() {
 	const { i18n } = useLingui();
 	const ref = useRef<HTMLElement>(null);
 	const [cityState, setCityState] = useState({ locale: i18n.locale, index: 0 });
-	const cities = getHeroCities(i18n.locale, t`Genoa`);
+	const cities = getHeroCities(i18n.locale);
 	const cityIndex = cityState.locale === i18n.locale ? cityState.index % cities.length : 0;
 
 	useEffect(() => {

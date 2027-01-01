@@ -118,12 +118,13 @@ const languageFallbacks: Record<string, HeroCityLocale> = {
 	zh: "zh-CN",
 };
 
-export function getHeroCities(locale: string | undefined, fallbackCity: string): readonly string[] {
+export function getHeroCities(locale: string | undefined): readonly string[] {
 	if (!locale) return heroCityLists["en-US"];
-	const normalized = locale.replaceAll("_", "-");
+	const normalized = locale.trim().replaceAll("_", "-");
 	const exact = Object.keys(heroCityLists).find((key) => key.toLowerCase() === normalized.toLowerCase());
 	if (exact) return heroCityLists[exact as HeroCityLocale];
 	const language = normalized.split("-")[0]?.toLowerCase();
 	const fallbackLocale = language ? languageFallbacks[language] : undefined;
-	return fallbackLocale ? heroCityLists[fallbackLocale] : [fallbackCity];
+	// Never fall back to a translated fragment city: every supported language has its own country list above.
+	return fallbackLocale ? heroCityLists[fallbackLocale] : heroCityLists["en-US"];
 }
