@@ -9,6 +9,7 @@ const ENGLISH = {
 	// Shown where the browser can only copy the link; where it can share, the button says `share`.
 	copyLink: "Copy link",
 	share: "Share",
+	changeLanguage: "Change language",
 	linkCopied: "Link copied",
 	credit: "Made with Reactive Resume",
 	buildResume: "Build your resume",

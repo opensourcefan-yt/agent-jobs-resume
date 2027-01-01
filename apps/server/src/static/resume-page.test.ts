@@ -181,3 +181,32 @@ it.each([
 		expect(response.headers.get("Cache-Control")).toBe("private, no-store");
 	},
 );
+
+it("offers all site languages on a shared resume and remembers an explicit choice", async () => {
+	const { loadPublicWebPage } = await import("@reactive-resume/api/features/resume/web-page");
+	vi.mocked(loadPublicWebPage).mockResolvedValue({
+		status: "ready",
+		data: structuredClone(defaultResumeData),
+		username: "davide-savo",
+		slug: "resume",
+		updatedAt: new Date(),
+		indexable: false,
+		hasPassword: false,
+		showDownloadButtons: false,
+		allowWordDownload: false,
+		customDomain: null,
+	} as never);
+	const { serveResumePage } = await import("./resume-page");
+	const response = await serveResumePage(
+		new Request("https://resume.example/davide-savo?locale=ro-RO"),
+		{ username: "davide-savo", primary: true },
+		"test",
+	);
+	const html = await response.text();
+	expect(response.status).toBe(200);
+	expect(html.match(/hreflang=/g)).toHaveLength(55);
+	expect(html).toContain('href="/davide-savo?locale=it-IT" hreflang="it-IT"');
+	expect(html).toContain('href="/davide-savo?locale=ro-RO" hreflang="ro-RO"');
+	expect(html).toContain('aria-current="page"');
+	expect(response.headers.get("set-cookie")).toContain("locale=ro-RO");
+});

@@ -108,6 +108,16 @@ describe("renderResumeWebPage", () => {
 		expect(html).toContain("1 gennaio 2027");
 		expect(data).toEqual(before);
 	});
+	it("uses the viewing language for fixed Europass labels without changing resume data", async () => {
+		const data = structuredClone(sampleResumeData);
+		data.metadata.template = "eu";
+		data.metadata.page.locale = "it-IT";
+		const before = structuredClone(data);
+		const { html, lang } = await renderResumeWebPage({ data, displayLocale: "ro-RO", displayDate: "2027-01-01" });
+		expect(lang).toBe("ro-RO");
+		expect(html).toContain("1 ianuarie 2027");
+		expect(data).toEqual(before);
+	});
 	it("makes the name the page's heading and section titles its subheadings", async () => {
 		const data = structuredClone(sampleResumeData);
 		const { html } = await renderResumeWebPage({ data });

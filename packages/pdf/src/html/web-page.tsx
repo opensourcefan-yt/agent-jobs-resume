@@ -1,5 +1,6 @@
 import type { PdfFontRequest } from "../hooks/use-register-fonts";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
+import type { Locale } from "@reactive-resume/utils/locale";
 import { createElement } from "react";
 import { resolveFontSource } from "@reactive-resume/fonts/sources";
 import { parseResumeData } from "@reactive-resume/schema/resume/data";
@@ -25,6 +26,8 @@ export type RenderResumeWebPageInput = {
 	imageUrl?: ((source: string) => string | undefined) | undefined;
 	/** Display date (`YYYY-MM-DD`). Defaults to today where this page is rendered; it is not saved. */
 	displayDate?: string | undefined;
+	/** Interface and fixed template labels for this viewing; resume content and saved data stay unchanged. */
+	displayLocale?: Locale | undefined;
 };
 
 const today = () => {
@@ -73,7 +76,12 @@ export const webPageImageUrl =
 
 /** Renders a resume as the markup of its web page. Runs on the server and in the browser (the Share preview). */
 export async function renderResumeWebPage(input: RenderResumeWebPageInput): Promise<ResumeWebPage> {
-	const data = toWebLayout(parseResumeData(input.data));
+	const parsed = parseResumeData(input.data);
+	const data = toWebLayout(
+		input.displayLocale
+			? { ...parsed, metadata: { ...parsed.metadata, page: { ...parsed.metadata.page, locale: input.displayLocale } } }
+			: parsed,
+	);
 	const resolvedFonts = resumeFonts(data);
 	const element = createElement(ResumeDocument, {
 		data,

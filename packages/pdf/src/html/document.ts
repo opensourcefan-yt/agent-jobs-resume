@@ -1,7 +1,7 @@
 import type { WebPageMessages } from "./messages";
 import type { ResumeWebPage } from "./web-page";
 import { resolveFontSource } from "@reactive-resume/fonts/sources";
-import { isRTL } from "@reactive-resume/utils/locale";
+import { getLanguageName, isRTL } from "@reactive-resume/utils/locale";
 import { escapeHtml, getInitials } from "@reactive-resume/utils/string";
 
 export { localeFromAcceptLanguage, webPageMessages } from "./messages";
@@ -34,6 +34,8 @@ export type WebPageDocumentOptions = {
 	fontMirrorUrl?: string | undefined;
 	/** The owner's own stylesheet, applied after the page's styles so it can override them. */
 	css?: string | undefined;
+	/** Every site language for this page, with the visitor's current viewing language. */
+	language?: { current: string; options: readonly { locale: string; href: string }[] } | undefined;
 };
 
 /** The owner's stylesheet, kept inside its `<style>` element: no `</style>` can close it early. */
@@ -99,13 +101,16 @@ body{margin:0;background:var(--desk);font-family:var(--font-ui)}
 .rr-who strong{font:600 15px/20px var(--font-ui)}
 .rr-who span{font:400 12px/16px var(--font-ui);color:var(--ink-3)}
 .rr-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
-.rr-download{position:relative}
-.rr-download summary{list-style:none}
-.rr-download summary::-webkit-details-marker{display:none}
-.rr-download summary svg:last-child{width:16px;height:16px}
-.rr-download-options{position:absolute;top:calc(100% + 6px);inset-inline-end:0;display:grid;min-width:180px;padding:4px;background:var(--raised);border-radius:12px;box-shadow:var(--shadow-2),0 0 0 1px var(--line)}
-.rr-download-options a{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font:400 14px/20px var(--font-ui);color:var(--ink);white-space:nowrap}
-.rr-download-options a:hover{background:var(--hover)}
+.rr-download,.rr-language{position:relative}
+.rr-download summary,.rr-language summary{list-style:none}
+.rr-download summary::-webkit-details-marker,.rr-language summary::-webkit-details-marker{display:none}
+.rr-download summary svg:last-child,.rr-language summary svg:last-child{width:16px;height:16px}
+.rr-download-options,.rr-language-options{position:absolute;top:calc(100% + 6px);inset-inline-end:0;display:grid;min-width:180px;padding:4px;background:var(--raised);border-radius:12px;box-shadow:var(--shadow-2),0 0 0 1px var(--line)}
+.rr-language-options{width:240px;max-height:min(60vh,440px);overflow:auto;overscroll-behavior:contain}
+.rr-language-name{overflow:hidden;text-overflow:ellipsis}
+.rr-download-options a,.rr-language-options a{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font:400 14px/20px var(--font-ui);color:var(--ink);white-space:nowrap}
+.rr-download-options a:hover,.rr-language-options a:hover{background:var(--hover)}
+.rr-language-options a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
 .rr.rr-desk{box-sizing:border-box;min-height:calc(100vh - 64px);padding:40px 16px 64px;background:var(--desk);color:#111}
 .rr-page{border-radius:2px;box-shadow:var(--shadow-page)}
 .rr-credit{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px 40px}
@@ -121,12 +126,16 @@ body{margin:0;background:var(--desk);font-family:var(--font-ui)}
 .rr.rr-desk{min-height:0;padding:0}
 .rr-page{border-radius:0;box-shadow:none}
 .rr-credit{padding:24px 16px 96px}
-.rr-actions{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.rr-actions>.rr-btn,.rr-download,.rr-download summary{flex:1}
-.rr-actions .rr-btn{height:48px;font-size:16px}
+.rr-actions{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);gap:6px}
+.rr-language{flex:none!important}
+.rr-language summary{width:auto;padding:0 10px}
+.rr-language-name{display:none}
+.rr-actions>.rr-btn,.rr-download,.rr-download summary,.rr-language,.rr-language summary{flex:1;min-width:0}
+.rr-actions .rr-btn{height:48px;font-size:15px;padding:0 10px}
 .rr-actions>.rr-btn:not(.rr-primary){background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
-.rr-download summary{width:100%}
+.rr-download summary,.rr-language summary{width:100%}
 .rr-download-options{top:auto;bottom:calc(100% + 8px);inset-inline:0;min-width:0}
+.rr-language-options{top:auto;bottom:calc(100% + 8px);inset-inline-start:0;inset-inline-end:auto;width:min(280px,calc(100vw - 32px));max-height:min(55vh,420px)}
 .rr-toast{bottom:88px}
 }
 @media print{body{background:#fff}.rr.rr-desk{min-height:0;padding:0;background:none}.rr-page{box-shadow:none}.rr-bar,.rr-credit,.rr-toast{display:none}}
@@ -200,6 +209,8 @@ const ICON = {
 		"M 128 24 A 104 104 0 1 0 232 128 104.11 104.11 0 0 0 128 24 Z m 0 192 a 88 88 0 1 1 88 -88 A 88.1 88.1 0 0 1 128 216 Z m -8 -80 V 80 a 8 8 0 0 1 16 0 v 56 a 8 8 0 0 1 -16 0 Z m 20 36 a 12 12 0 1 1 -12 -12 A 12 12 0 0 1 140 172 Z",
 	caretDown:
 		"M 213.66 101.66 l -80 80 a 8 8 0 0 1 -11.32 0 l -80 -80 A 8 8 0 0 1 53.66 90.34 L 128 164.69 l 74.34 -74.35 a 8 8 0 0 1 11.32 11.32 Z",
+	translate:
+		"M 247.15 212.42 l -56 -112 a 8 8 0 0 0 -14.31 0 l -21.71 43.43 A 88 88 0 0 1 108 126.93 A 103.65 103.65 0 0 0 135.69 64 H 160 a 8 8 0 0 0 0 -16 H 104 V 32 a 8 8 0 0 0 -16 0 V 48 H 32 a 8 8 0 0 0 0 16 h 87.63 A 87.76 87.76 0 0 1 96 116.35 a 87.74 87.74 0 0 1 -19 -31 a 8 8 0 1 0 -15.08 5.34 A 103.63 103.63 0 0 0 84 127 a 87.55 87.55 0 0 1 -52 17 a 8 8 0 0 0 0 16 a 103.46 103.46 0 0 0 64 -22.08 a 104.18 104.18 0 0 0 51.44 21.31 l -26.6 53.19 a 8 8 0 1 0 14.31 7.16 L 148.94 192 h 70.11 l 13.79 27.58 a 8 8 0 0 0 14.31 -7.16 Z M 156.94 176 L 184 121.89 L 211.05 176 Z",
 };
 
 const icon = (path: string) =>
@@ -272,6 +283,7 @@ export function renderWebPageDocument({
 	creditUrl,
 	fontMirrorUrl,
 	css,
+	language,
 }: WebPageDocumentOptions): string {
 	const pdf = downloadUrl
 		? `<a href="${escapeHtml(downloadUrl)}" download>${escapeHtml(messages.downloadPdf)}</a>`
@@ -281,13 +293,21 @@ export function renderWebPageDocument({
 		: downloadUrl
 			? `<a class="rr-btn rr-primary" href="${escapeHtml(downloadUrl)}" download>${icon(ICON.downloadSimple)}${escapeHtml(messages.downloadPdf)}</a>`
 			: "";
+	const languagePicker = language
+		? `<details class="rr-language"><summary class="rr-btn" aria-label="${escapeHtml(messages.changeLanguage)}" title="${escapeHtml(messages.changeLanguage)}">${icon(ICON.translate)}<span class="rr-language-name" lang="${escapeHtml(language.current)}">${escapeHtml(getLanguageName(language.current, language.current, false))}</span>${icon(ICON.caretDown)}</summary><nav class="rr-language-options" aria-label="${escapeHtml(messages.changeLanguage)}">${language.options
+				.map(
+					(option) =>
+						`<a href="${escapeHtml(option.href)}" hreflang="${escapeHtml(option.locale)}" lang="${escapeHtml(option.locale)}" dir="${isRTL(option.locale) ? "rtl" : "ltr"}"${option.locale === language.current ? ' aria-current="page"' : ""}>${escapeHtml(getLanguageName(option.locale))}</a>`,
+				)
+				.join("")}</nav></details>`
+		: "";
 	const about = [owner?.headline, owner?.location].filter(Boolean).join(" · ");
 	// The sheet's name is the page's heading, so the bar repeats it as plain text.
 	const who = owner?.name
 		? `<span class="rr-av" aria-hidden="true">${escapeHtml(getInitials(owner.name))}</span><div class="rr-who"><strong>${escapeHtml(owner.name)}</strong>${about ? `<span>${escapeHtml(about)}</span>` : ""}</div>`
 		: "";
 	const body = [
-		`<header class="rr-bar" data-design="ebar">${who}<div class="rr-actions"><button type="button" class="rr-btn" data-share="${escapeHtml(messages.share)}">${icon(ICON.link)}${escapeHtml(messages.copyLink)}</button>${download}</div></header>`,
+		`<header class="rr-bar" data-design="ebar">${who}<div class="rr-actions">${languagePicker}<button type="button" class="rr-btn" data-share="${escapeHtml(messages.share)}">${icon(ICON.link)}${escapeHtml(messages.copyLink)}</button>${download}</div></header>`,
 		`<main id="main-content" class="rr rr-desk" data-design="canvas">${page.html}</main>`,
 		creditUrl
 			? `<footer class="rr-credit"><a href="${escapeHtml(creditUrl)}">${LOGO}${escapeHtml(messages.credit)}</a><a class="rr-btn rr-secondary rr-sm" href="${escapeHtml(new URL("/auth/register", creditUrl).href)}">${escapeHtml(messages.buildResume)}</a></footer>`

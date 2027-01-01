@@ -20,6 +20,23 @@ describe("renderWebPageDocument", () => {
 		expect(stylesheet(document)).toContain(".rr{color:blue}<\\/style><script>alert(1)<\\/script>");
 	});
 
+	it("shows every supplied site language in the same picker for desktop and mobile", () => {
+		const options = [
+			{ locale: "it-IT", href: "/davide-savo?locale=it-IT" },
+			{ locale: "ro-RO", href: "/davide-savo?locale=ro-RO" },
+			{ locale: "en-US", href: "/davide-savo?locale=en-US" },
+		];
+		const document = renderWebPageDocument({
+			page: { ...page, lang: "it-IT" },
+			messages: webPageMessages("it-IT"),
+			language: { current: "it-IT", options },
+		});
+		expect(document).toContain('class="rr-language"');
+		expect(document).toContain('aria-current="page"');
+		for (const option of options) expect(document).toContain(`href="${option.href}" hreflang="${option.locale}"`);
+		expect(document).toContain(".rr-language-options{top:auto;bottom:calc(100% + 8px)");
+	});
+
 	it("leaves the stylesheet as it was without owner CSS", () => {
 		expect(stylesheet(render(""))).toBe(stylesheet(render(undefined)));
 		expect(stylesheet(render(undefined)).endsWith(".rr{color:red}")).toBe(true);

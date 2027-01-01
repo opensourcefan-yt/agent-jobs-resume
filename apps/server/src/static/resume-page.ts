@@ -16,6 +16,7 @@ import {
 import { publicResumePath } from "@reactive-resume/resume/sharing";
 import { getResumeSocialMeta } from "@reactive-resume/resume/social-meta";
 import { mistypedAppPath } from "@reactive-resume/utils/app-paths";
+import { defaultLocale, isLocale, supportedLocales } from "@reactive-resume/utils/locale";
 import { getPageLocale } from "./locale";
 import { createRenderCache } from "./render-cache";
 import { BASE_SECURITY_HEADERS, contentSecurityPolicy } from "./web";
@@ -43,17 +44,17 @@ const rendered = createRenderCache<ResumeWebPage>({
 	size: (page) => (page.html.length + page.css.length + page.lang.length) * 2,
 });
 
-async function renderSheet(data: ResumeData) {
+async function renderSheet(data: ResumeData, displayLocale: (typeof supportedLocales)[number]) {
 	// The templates and renderer are only needed for a page this visitor can actually read.
 	const { renderResumeWebPage, webPageImageUrl } = await import("@reactive-resume/pdf/web-page");
 	const imageUrl = webPageImageUrl(origin());
 	// The sheet carries the current display date, so yesterday's cached sheet must not survive midnight.
 	const displayDate = new Date().toISOString().slice(0, 10);
 	const key = createHash("sha256")
-		.update(`${displayDate}\n${JSON.stringify(data)}`)
+		.update(`${displayDate}\n${displayLocale}\n${JSON.stringify(data)}`)
 		.digest("hex");
 	const page = await rendered(key, () =>
-		renderResumeWebPage({ data, imageUrl, fontMirrorUrl: env.FONT_MIRROR_URL, displayDate }),
+		renderResumeWebPage({ data, imageUrl, fontMirrorUrl: env.FONT_MIRROR_URL, displayDate, displayLocale }),
 	);
 	return { page, image: data.picture.url ? imageUrl(data.picture.url) : undefined };
 }
@@ -180,7 +181,21 @@ async function showPage(request: Request, match: ResumeMatch, trustedClient: str
 	}
 
 	const { data } = result;
-	const { page, image } = await renderSheet(data);
+	const pageLocale = getPageLocale(request);
+	const resumeLocale = data.metadata.page.locale;
+	const displayLocale =
+		pageLocale?.locale ??
+		(isLocale(resumeLocale) && supportedLocales.includes(resumeLocale) ? resumeLocale : defaultLocale);
+	const { page, image } = await renderSheet(data, displayLocale);
+	const languageUrl = new URL(request.url);
+	const language = {
+		current: displayLocale,
+		options: supportedLocales.map((locale) => {
+			const url = new URL(languageUrl);
+			url.searchParams.set("locale", locale);
+			return { locale, href: `${url.pathname}${url.search}` };
+		}),
+	};
 	const own = publicResumePath({ username: result.username, slug: result.slug });
 	// One address for search engines, whichever domain or path served it: the custom domain, the root, the primary
 	// resume's `/<username>`, or its own address, always on APP_URL.
@@ -194,7 +209,7 @@ async function showPage(request: Request, match: ResumeMatch, trustedClient: str
 
 	const body = renderWebPageDocument({
 		page,
-		messages: webPageMessages(data.metadata.page.locale),
+		messages: webPageMessages(displayLocale),
 		owner: { name: data.basics.name, headline: data.basics.headline, location: data.basics.location },
 		fontMirrorUrl: env.FONT_MIRROR_URL,
 		head: {
@@ -210,12 +225,14 @@ async function showPage(request: Request, match: ResumeMatch, trustedClient: str
 		wordDownloadUrl: result.allowWordDownload ? `/api/resumes${own}/docx` : undefined,
 		creditUrl: data.metadata.web?.showCredit === false ? undefined : origin(),
 		css: data.metadata.web?.css,
+		language,
 	});
-	return html(
-		body,
-		200,
-		result.indexable ? {} : { "X-Robots-Tag": previewToken ? "noindex, nofollow" : "noindex, follow" },
-	);
+	return html(body, 200, {
+		...(result.indexable ? {} : { "X-Robots-Tag": previewToken ? "noindex, nofollow" : "noindex, follow" }),
+		...(pageLocale?.requested
+			? { "Set-Cookie": `locale=${displayLocale}; Path=/; Max-Age=31536000; SameSite=Lax` }
+			: {}),
+	});
 }
 
 // The password form is one short field. Checked here, not by the route, because a custom domain's page is served by
