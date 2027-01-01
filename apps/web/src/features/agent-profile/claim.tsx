@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 import {
 	AlertDialog,
@@ -15,6 +15,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Input } from "@reactive-resume/ui/components/input";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { useHumanAgentTab, type HumanAgentTab } from "./human-agent-tab";
 import { orpc } from "@/libs/orpc/client";
 
 const CLAIM_STORAGE_KEY = "agent4jobs.agent-claim";
@@ -42,14 +43,21 @@ function clearAgentClaim() {
 
 export function HumanAgentTabs({ children }: { children: ReactNode }) {
 	const [claimCode] = useState<string | null>(() => captureAgentClaimFromHash());
-	const [tab, setTab] = useState<"human" | "agent">(() => (claimCode ? "agent" : "human"));
+	const sharedTab = useHumanAgentTab();
+	const [localTab, setLocalTab] = useState<HumanAgentTab>(() => (claimCode ? "agent" : "human"));
+	const tab = sharedTab?.tab ?? localTab;
+	const setTab = sharedTab?.setTab ?? setLocalTab;
+
+	useEffect(() => {
+		if (claimCode) setTab("agent");
+	}, [claimCode, setTab]);
 
 	return (
 		<div className="mt-6">
 			<SegmentedControl
 				aria-label={t`Human or agent`}
 				value={tab}
-				onValueChange={(next) => setTab(next as "human" | "agent")}
+				onValueChange={(next) => setTab(next as HumanAgentTab)}
 				className="flex w-full"
 			>
 				<SegmentedControlItem value="human" className="flex-1">
