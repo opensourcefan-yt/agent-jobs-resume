@@ -9,7 +9,7 @@ import { useIsClient } from "usehooks-ts";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { getHeroCities } from "./hero-cities";
-import { heroPlatforms, heroSystems } from "./hero-platforms";
+import { heroPlatforms, heroRotationMs, heroSystems } from "./hero-platforms";
 import { prefersReducedMotion, SCENE } from "./scroll";
 import { Sheet } from "./sheet";
 import { CtaLink, Doodle } from "./ui";
@@ -169,19 +169,25 @@ export function Hero() {
 
 	useEffect(() => {
 		if (prefersReducedMotion()) return;
-		const timer = window.setInterval(() => {
-			if (!document.hidden) {
-				if (cities.length > 1) {
-					setCityState((state) => ({
-						locale: i18n.locale,
-						index: ((state.locale === i18n.locale ? state.index : 0) + 1) % cities.length,
-					}));
-				}
-				setPlatformIndex((index) => (index + 1) % heroPlatforms.length);
-				setSystemIndex((index) => (index + 1) % heroSystems.length);
+		const cityTimer = window.setInterval(() => {
+			if (!document.hidden && cities.length > 1) {
+				setCityState((state) => ({
+					locale: i18n.locale,
+					index: ((state.locale === i18n.locale ? state.index : 0) + 1) % cities.length,
+				}));
 			}
-		}, 3000);
-		return () => window.clearInterval(timer);
+		}, heroRotationMs.cities);
+		const platformTimer = window.setInterval(() => {
+			if (!document.hidden) setPlatformIndex((index) => (index + 1) % heroPlatforms.length);
+		}, heroRotationMs.platforms);
+		const systemTimer = window.setInterval(() => {
+			if (!document.hidden) setSystemIndex((index) => (index + 1) % heroSystems.length);
+		}, heroRotationMs.systems);
+		return () => {
+			window.clearInterval(cityTimer);
+			window.clearInterval(platformTimer);
+			window.clearInterval(systemTimer);
+		};
 	}, [cities.length, i18n.locale]);
 
 	// The pencil guides draw in once, shortly after load.
