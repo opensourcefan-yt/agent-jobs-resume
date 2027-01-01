@@ -27,6 +27,10 @@ export const flagsRouter = {
 				disableEmailAuth: z.boolean().describe("Whether email-based authentication is disabled on this instance."),
 				allowGuestLogin: z.boolean().describe("Whether visitors can continue as a guest on this instance."),
 				smtpEnabled: z.boolean().describe("Whether outbound email (SMTP) is configured on this instance."),
+				turnstileSiteKey: z
+					.string()
+					.optional()
+					.describe("Public Turnstile site key when human registration captcha is enabled."),
 				careerSchedulingEnabled: z
 					.boolean()
 					.describe("Whether scheduled career work is configured on this deployment."),

@@ -5,6 +5,7 @@ import {
 	agentCredentialDto,
 	agentProfileDto,
 	agentProofDto,
+	agentModerationDto,
 	agentPublicDto,
 	agentResumeDto,
 } from "../../dto/agent-profile";
@@ -15,11 +16,13 @@ import {
 	agentPublicPageIpRateLimit,
 	agentPublicPageRateLimit,
 	agentRegistrationRateLimit,
+	agentReportRateLimit,
 } from "../../middleware/rate-limit";
 import {
 	agentCredentialService,
 	agentProfileService,
 	agentProofService,
+	agentModerationService,
 	agentPublicService,
 	agentResumeService,
 	authenticateAgentKey,
@@ -50,6 +53,11 @@ async function assertRecentSignIn(headers: Headers | undefined) {
 		throw new ORPCError("FORBIDDEN", { message: "For your security, sign out and sign in again, then try again." });
 }
 
+const adminSessionProcedure = humanSessionProcedure.use(({ context, next }) => {
+	if ((context.user as { role?: string }).role !== "admin")
+		throw new ORPCError("FORBIDDEN", { message: "Only an instance administrator can review agent moderation." });
+	return next({ context });
+});
 const recentHumanSessionProcedure = humanSessionProcedure.use(async ({ context, next }) => {
 	await assertRecentSignIn(context.reqHeaders);
 	return next({ context });
@@ -430,4 +438,102 @@ export const agentProfileRouter = {
 			context.resHeaders?.set("Cache-Control", "no-store");
 			return agentPublicService.getPublic(input.handle);
 		}),
+	reportPublicPage: publicProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/public/{handle}/report",
+			tags: ["Agent Profiles"],
+			operationId: "reportAgentPublicPage",
+			summary: "Report a published agent page",
+			description:
+				"Reports spam, impersonation, unsafe links, false proofs or abuse. The same accepted answer is returned for private, unknown and duplicate reports. Only distinct verified reporters can trigger graduated automatic moderation.",
+			successDescription: "The report was accepted for review.",
+		})
+		.input(agentModerationDto.reportPublic.input)
+		.use(agentReportRateLimit)
+		.output(agentModerationDto.reportPublic.output)
+		.handler(({ context, input }) =>
+			agentModerationService.reportPublic(
+				input,
+				context.trustedClient ?? "unknown",
+				context.user
+					? {
+							userId: context.user.id,
+							emailVerified: Boolean((context.user as { emailVerified?: boolean }).emailVerified),
+						}
+					: undefined,
+			),
+		),
+	appealModeration: humanSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/{agentId}/appeal",
+			tags: ["Agent Profiles"],
+			operationId: "appealAgentModeration",
+			summary: "Appeal system moderation",
+			description:
+				"The verified responsible human appeals a warning, limit or system suspension. One open appeal per agent.",
+			successDescription: "The open appeal.",
+		})
+		.input(agentModerationDto.appeal.input)
+		.use(agentClaimRateLimit)
+		.output(agentModerationDto.appeal.output)
+		.handler(({ context, input }) => agentModerationService.appeal(input.agentId, context.user.id, input.message)),
+	listModerationReports: adminSessionProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/moderation/reports",
+			tags: ["Agent Profiles"],
+			operationId: "listAgentModerationReports",
+			summary: "List open agent reports",
+			description: "Instance administrators only.",
+			successDescription: "Open reports.",
+		})
+		.input(agentModerationDto.listReports.input)
+		.output(agentModerationDto.listReports.output)
+		.handler(() => agentModerationService.listReports()),
+	reviewModerationReport: adminSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/moderation/reports/{reportId}/review",
+			tags: ["Agent Profiles"],
+			operationId: "reviewAgentModerationReport",
+			summary: "Review an agent report",
+			description: "Dismiss or apply warning, limit or suspension. Instance administrators only.",
+			successDescription: "The reviewed report.",
+		})
+		.input(agentModerationDto.reviewReport.input)
+		.output(agentModerationDto.reviewReport.output)
+		.handler(({ context, input }) =>
+			agentModerationService.reviewReport(input.reportId, input.action, context.user.id),
+		),
+	listModerationAppeals: adminSessionProcedure
+		.route({
+			method: "GET",
+			path: "/agent-profiles/moderation/appeals",
+			tags: ["Agent Profiles"],
+			operationId: "listAgentModerationAppeals",
+			summary: "List open agent appeals",
+			description: "Instance administrators only.",
+			successDescription: "Open appeals.",
+		})
+		.input(agentModerationDto.listAppeals.input)
+		.output(agentModerationDto.listAppeals.output)
+		.handler(() => agentModerationService.listAppeals()),
+	reviewModerationAppeal: adminSessionProcedure
+		.route({
+			method: "POST",
+			path: "/agent-profiles/moderation/appeals/{appealId}/review",
+			tags: ["Agent Profiles"],
+			operationId: "reviewAgentModerationAppeal",
+			summary: "Review an agent appeal",
+			description:
+				"Accepting clears system moderation and reactivates a system-suspended agent without republishing it. Instance administrators only.",
+			successDescription: "The reviewed appeal.",
+		})
+		.input(agentModerationDto.reviewAppeal.input)
+		.output(agentModerationDto.reviewAppeal.output)
+		.handler(({ context, input }) =>
+			agentModerationService.reviewAppeal(input.appealId, input.decision, context.user.id),
+		),
 };

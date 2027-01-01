@@ -7,6 +7,7 @@ export type FeatureFlags = {
 	disableEmailAuth: boolean;
 	allowGuestLogin: boolean;
 	smtpEnabled: boolean;
+	turnstileSiteKey?: string | undefined;
 	careerSchedulingEnabled?: boolean;
 	appUrl?: string;
 	aliasUrl?: string | undefined;
@@ -26,6 +27,7 @@ export const getFeatureFlags = () =>
 		disableEmailAuth: env.FLAG_DISABLE_EMAIL_AUTH,
 		allowGuestLogin: env.FLAG_ENABLE_GUEST_LOGIN && !env.FLAG_DISABLE_SIGNUPS,
 		smtpEnabled: isSmtpEnabled(),
+		...(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY ? { turnstileSiteKey: env.TURNSTILE_SITE_KEY } : {}),
 		careerSchedulingEnabled: isCareerSchedulingEnabled(),
 		appUrl: new URL(env.APP_URL).origin,
 		...(env.APP_ALIAS_URL ? { aliasUrl: new URL(env.APP_ALIAS_URL).origin } : {}),

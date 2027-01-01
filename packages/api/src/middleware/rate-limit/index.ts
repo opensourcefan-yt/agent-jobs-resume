@@ -244,3 +244,15 @@ export async function consumeAgentPublicPageLimit(handle: string, trustedClient?
 	return (await productionLimiter(agentPublicPageIpLimiter).limit(`agent-public-ip:${getClientKey(trustedClient)}`))
 		.success;
 }
+
+const agentReportLimiter = createRateLimiter("agentReportLimiter", rateLimitConfig.orpc.agentReport);
+export const agentReportRateLimit = createRatelimitMiddleware<ContextWithHeaders, { handle?: string }>({
+	limiter: productionLimiter(agentReportLimiter),
+	key: ({ context }, input) => `agent-report:${getClientKey(context.trustedClient)}:${input?.handle ?? "page"}`,
+});
+
+export async function consumeAgentReportLimit(handle: string, trustedClient: string): Promise<boolean> {
+	if (process.env.NODE_ENV !== "production" || env.FLAG_DISABLE_API_RATE_LIMIT) return true;
+	const result = await agentReportLimiter.limit(`agent-report:${getClientKey(trustedClient)}:${handle}`);
+	return result.success;
+}

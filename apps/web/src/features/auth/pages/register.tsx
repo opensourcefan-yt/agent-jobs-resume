@@ -13,6 +13,7 @@ import { AuthFoot, AuthTitle } from "../components/auth-page";
 import { ConnectingClient } from "../components/connecting-client";
 import { GuestTransferNote } from "../components/guest-banner";
 import { SocialAuth } from "../components/social-auth";
+import { TurnstileCheck } from "../components/turnstile";
 import { getAuthRedirectOptions, getOAuthSignInOptions, isOAuthRedirect } from "../redirect";
 import { PasswordInput } from "@/components/input/password-input";
 import { HumanAgentTabs } from "@/features/agent-profile/claim";
@@ -39,7 +40,7 @@ const formSchema = z.object({
 					.min(3, { error: () => t`Use at least 3 characters.` })
 					.max(64, { error: () => t`Use 64 characters or fewer.` })
 					.regex(/^[a-z0-9._-]+$/, {
-						error: () => t`Use only Latin letters a–z, numbers, dots, hyphens and underscores.`,
+						error: () => t`Use only Latin letters a-z, numbers, dots, hyphens and underscores.`,
 					}),
 			]),
 		),
@@ -62,7 +63,10 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 	const router = useRouter();
 	const navigate = useNavigate();
 	// A server without email sends no verification link, so there's nothing to mention.
-	const smtpEnabled = useRouteContext({ strict: false }).flags?.smtpEnabled ?? false;
+	const flags = useRouteContext({ strict: false }).flags;
+	const smtpEnabled = flags?.smtpEnabled ?? false;
+	const turnstileSiteKey = flags?.turnstileSiteKey;
+	const [captchaToken, setCaptchaToken] = useState("");
 	// The username is made from the email address unless they ask to choose one.
 	const [ownUsername, setOwnUsername] = useState(false);
 
@@ -83,6 +87,7 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 				displayUsername: value.username,
 				callbackURL: callbackURL ?? "/dashboard",
 				...(!createPrompt ? oauthOptions : {}),
+				fetchOptions: { headers: captchaToken ? { "x-captcha-response": captchaToken } : {} },
 			});
 
 			if (error) {
@@ -284,6 +289,7 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 							)}
 						</form.Field>
 
+						{turnstileSiteKey && <TurnstileCheck siteKey={turnstileSiteKey} onToken={setCaptchaToken} />}
 						<Button type="submit" size="lg" className="mt-1 w-full leading-5" disabled={isSubmitting}>
 							<Trans comment="Primary action button label on registration form">Create account</Trans>
 						</Button>

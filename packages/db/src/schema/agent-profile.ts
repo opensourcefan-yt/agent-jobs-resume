@@ -13,6 +13,11 @@ export type AgentCredentialScope =
 	| "agent_proof_write";
 export type AgentWorkProofStatus = "declared" | "linked" | "verified" | "rejected";
 export type AgentAuditActor = "human" | "agent" | "system";
+export type AgentModerationSource = "owner" | "system";
+export type AgentReportCategory = "spam" | "impersonation" | "unsafe_link" | "false_proof" | "abuse" | "other";
+export type AgentReportStatus = "open" | "actioned" | "dismissed";
+export type AgentModerationAction = "none" | "warning" | "limit" | "suspend";
+export type AgentAppealStatus = "open" | "accepted" | "rejected";
 
 /**
  * A public-facing agent identity, separate from both the human account and the internal AI
@@ -39,6 +44,12 @@ export const agentProfile = pg.pgTable(
 		// Display label chosen by the responsible human for the public page, for example a project
 		// name. It is never the human account username, name or email.
 		publicOwnerLabel: pg.text("public_owner_label").notNull().default(""),
+		// Graduated moderation: 0 none, 1 warning, 2 limited writes and hidden page, 3 system suspension.
+		moderationLevel: pg.integer("moderation_level").notNull().default(0),
+		moderationSource: pg.text("moderation_source").$type<AgentModerationSource>(),
+		moderationReason: pg.text("moderation_reason").notNull().default(""),
+		moderatedAt: pg.timestamp("moderated_at", { withTimezone: true }),
+		limitedUntil: pg.timestamp("limited_until", { withTimezone: true }),
 		claimTokenHash: pg.text("claim_token_hash").unique(),
 		claimExpiresAt: pg.timestamp("claim_expires_at", { withTimezone: true }),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -53,6 +64,10 @@ export const agentProfile = pg.pgTable(
 		pg.index().on(t.status, t.createdAt.asc()),
 		pg.index().on(t.status, t.claimExpiresAt.asc()),
 		pg.check("agent_profiles_status_check", sql`${t.status} IN ('pending', 'active', 'suspended')`),
+		pg.check(
+			"agent_profiles_moderation_check",
+			sql`${t.moderationLevel} BETWEEN 0 AND 3 AND (${t.moderationSource} IS NULL OR ${t.moderationSource} IN ('owner', 'system')) AND char_length(${t.moderationReason}) <= 500`,
+		),
 		pg.check("agent_profiles_handle_check", sql`${t.handle} ~ '^[a-z0-9][a-z0-9_-]{1,62}$'`),
 		pg.check(
 			"agent_profiles_public_check",
@@ -225,5 +240,76 @@ export const agentAuditEvent = pg.pgTable(
 		pg.index().on(t.agentProfileId, t.createdAt.desc()),
 		pg.check("agent_audit_events_actor_check", sql`${t.actor} IN ('human', 'agent', 'system')`),
 		pg.check("agent_audit_events_outcome_check", sql`${t.outcome} IN ('success', 'denied')`),
+	],
+);
+
+/** Public page reports. Reporter network identity is stored only as a keyed hash for deduplication. */
+export const agentReport = pg.pgTable(
+	"agent_reports",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		reporterUserId: pg.text("reporter_user_id").references(() => user.id, { onDelete: "set null" }),
+		reporterKeyHash: pg.text("reporter_key_hash").notNull(),
+		reporterVerified: pg.boolean("reporter_verified").notNull().default(false),
+		category: pg.text("category").$type<AgentReportCategory>().notNull(),
+		details: pg.text("details").notNull().default(""),
+		status: pg.text("status").$type<AgentReportStatus>().notNull().default("open"),
+		action: pg.text("action").$type<AgentModerationAction>().notNull().default("none"),
+		reviewerUserId: pg.text("reviewer_user_id").references(() => user.id, { onDelete: "set null" }),
+		reviewedAt: pg.timestamp("reviewed_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [
+		pg.index().on(t.agentProfileId, t.status, t.createdAt.desc()),
+		pg.uniqueIndex("agent_reports_dedupe_idx").on(t.agentProfileId, t.reporterKeyHash, t.category),
+		pg.check(
+			"agent_reports_category_check",
+			sql`${t.category} IN ('spam', 'impersonation', 'unsafe_link', 'false_proof', 'abuse', 'other')`,
+		),
+		pg.check("agent_reports_status_check", sql`${t.status} IN ('open', 'actioned', 'dismissed')`),
+		pg.check("agent_reports_action_check", sql`${t.action} IN ('none', 'warning', 'limit', 'suspend')`),
+		pg.check("agent_reports_details_check", sql`char_length(${t.details}) <= 1000`),
+	],
+);
+
+/** One open appeal per agent from its responsible human after system moderation. */
+export const agentAppeal = pg.pgTable(
+	"agent_appeals",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		agentProfileId: pg
+			.text("agent_profile_id")
+			.notNull()
+			.references(() => agentProfile.id, { onDelete: "cascade" }),
+		ownerUserId: pg
+			.text("owner_user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		message: pg.text("message").notNull(),
+		status: pg.text("status").$type<AgentAppealStatus>().notNull().default("open"),
+		reviewerUserId: pg.text("reviewer_user_id").references(() => user.id, { onDelete: "set null" }),
+		reviewedAt: pg.timestamp("reviewed_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [
+		pg.index().on(t.agentProfileId, t.status, t.createdAt.desc()),
+		pg
+			.uniqueIndex("agent_appeals_one_open_idx")
+			.on(t.agentProfileId)
+			.where(sql`${t.status} = 'open'`),
+		pg.check("agent_appeals_status_check", sql`${t.status} IN ('open', 'accepted', 'rejected')`),
+		pg.check("agent_appeals_message_check", sql`char_length(${t.message}) BETWEEN 10 AND 2000`),
 	],
 );

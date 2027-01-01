@@ -1,12 +1,14 @@
 import type { agentProfileDto, agentProofDto, agentResumeDto } from "../../dto/agent-profile";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { ORPCError } from "@orpc/client";
 import { and, count, desc, eq, exists, gt, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import {
+	agentAppeal,
 	agentAuditEvent,
 	agentCredential,
 	agentProfile,
+	agentReport,
 	agentResume,
 	agentWorkProof,
 	user,
@@ -56,9 +58,38 @@ const RESERVED_AGENT_HANDLES = new Set([
 	"noreply",
 ]);
 
+export function agentHandleSkeleton(handle: string): string {
+	return handle
+		.toLowerCase()
+		.replace(/[-_]/g, "")
+		.replaceAll("0", "o")
+		.replaceAll("1", "l")
+		.replaceAll("3", "e")
+		.replaceAll("4", "a")
+		.replaceAll("5", "s")
+		.replaceAll("7", "t");
+}
 export function isReservedAgentHandle(handle: string): boolean {
-	const skeleton = handle.toLowerCase().replace(/[-_]/g, "");
-	return RESERVED_AGENT_HANDLES.has(skeleton) || skeleton.includes("agent4jobs") || skeleton.endsWith("official");
+	const skeleton = agentHandleSkeleton(handle);
+	return (
+		RESERVED_AGENT_HANDLES.has(skeleton) ||
+		skeleton.includes("agent4jobs") ||
+		skeleton.includes("agentajobs") ||
+		skeleton.endsWith("official") ||
+		skeleton.startsWith("official") ||
+		skeleton.includes("support") ||
+		skeleton.includes("security") ||
+		skeleton.includes("moderator")
+	);
+}
+export function isImpersonatingAgentName(name: string): boolean {
+	const skeleton = agentHandleSkeleton(name.replace(/[^a-z0-9]/gi, ""));
+	return (
+		skeleton.includes("agent4jobs") ||
+		skeleton.includes("agentajobs") ||
+		skeleton.endsWith("official") ||
+		RESERVED_AGENT_HANDLES.has(skeleton)
+	);
 }
 
 export type AgentProofLinkTier = "strong" | "social" | "generic";
@@ -161,6 +192,11 @@ const agentProfileFields = {
 	isPublic: agentProfile.isPublic,
 	publicApprovedAt: agentProfile.publicApprovedAt,
 	publicOwnerLabel: agentProfile.publicOwnerLabel,
+	moderationLevel: agentProfile.moderationLevel,
+	moderationSource: agentProfile.moderationSource,
+	moderationReason: agentProfile.moderationReason,
+	moderatedAt: agentProfile.moderatedAt,
+	limitedUntil: agentProfile.limitedUntil,
 	createdAt: agentProfile.createdAt,
 	updatedAt: agentProfile.updatedAt,
 };
@@ -207,9 +243,34 @@ function isHandleConflict(error: unknown): boolean {
 	return false;
 }
 
+const smtpConfigured = () => Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS && env.SMTP_FROM);
+export async function assertVerifiedResponsibleHuman(userId: string) {
+	if (!smtpConfigured()) return;
+	const [row] = await db
+		.select({
+			emailVerified: user.emailVerified,
+			isAnonymous: user.isAnonymous,
+			banned: user.banned,
+			banExpires: user.banExpires,
+		})
+		.from(user)
+		.where(eq(user.id, userId))
+		.limit(1);
+	if (!row || row.isAnonymous || (row.banned && (!row.banExpires || row.banExpires > new Date())))
+		throw new ORPCError("FORBIDDEN", { message: "This account cannot manage agents." });
+	if (!row.emailVerified)
+		throw new ORPCError("FORBIDDEN", {
+			message: "Verify your email address before approving, publishing or issuing keys for an agent.",
+		});
+}
 export const agentProfileService = {
 	register: async (input: RegisterInput, now = new Date()) => {
-		if (isReservedAgentHandle(input.handle))
+		// eslint-disable-next-line no-control-regex -- rejecting hidden control and bidi characters is the point
+		if (/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(`${input.name} ${input.description}`))
+			throw new ORPCError("BAD_REQUEST", {
+				message: "Agent name and description cannot contain hidden control characters.",
+			});
+		if (isReservedAgentHandle(input.handle) || isImpersonatingAgentName(input.name))
 			throw new ORPCError("BAD_REQUEST", {
 				message: "That agent handle is reserved. Choose a handle that does not impersonate a platform or service.",
 			});
@@ -228,6 +289,20 @@ export const agentProfileService = {
 					),
 				);
 
+			const [pending] = await db
+				.select({ value: count() })
+				.from(agentProfile)
+				.where(
+					and(
+						eq(agentProfile.status, "pending"),
+						isNull(agentProfile.ownerUserId),
+						gt(agentProfile.claimExpiresAt, now),
+					),
+				);
+			if ((pending?.value ?? 0) >= 1000)
+				throw new ORPCError("TOO_MANY_REQUESTS", {
+					message: "Too many agent registrations are waiting for human approval. Try again later.",
+				});
 			const [agent] = await db
 				.insert(agentProfile)
 				.values({
@@ -269,6 +344,7 @@ export const agentProfileService = {
 	},
 
 	approveClaim: async (input: ClaimInput, ownerUserId: string, now = new Date()) => {
+		await assertVerifiedResponsibleHuman(ownerUserId);
 		assertClaimUsable(await findClaim(input.claimCode), now);
 		const [agent] = await db
 			.update(agentProfile)
@@ -390,9 +466,14 @@ async function issueCredential(
 	const agentKey = newAgentKey(credentialId);
 	const secret = agentKey.split(".")[1] as string;
 	const expiresAt = new Date(now.getTime() + expiresInDays * 24 * 60 * 60 * 1000);
+	await assertVerifiedResponsibleHuman(ownerUserId);
 	try {
 		const credential = await db.transaction(async (tx) => {
 			const agent = await ownedAgentForUpdate(tx, agentId, ownerUserId);
+			if (agent.moderationLevel >= 3)
+				throw new ORPCError("FORBIDDEN", {
+					message: "This agent is suspended by moderation. Appeal before issuing a new key.",
+				});
 			if (agent.status !== "active")
 				throw new ORPCError("FORBIDDEN", { message: "Only an active approved agent can receive a key." });
 			if (rotate) {
@@ -491,7 +572,16 @@ export async function authenticateAgentKey(
 	};
 }
 
-export function requireAgentScope(auth: AgentAuthentication, scope: AgentCredentialScope) {
+export function requireAgentScope(auth: AgentAuthentication, scope: AgentCredentialScope, now = new Date()) {
+	if (
+		scope.endsWith("_write") &&
+		auth.agent.moderationLevel >= 2 &&
+		auth.agent.limitedUntil &&
+		auth.agent.limitedUntil > now
+	)
+		throw new ORPCError("FORBIDDEN", {
+			message: "This agent is temporarily limited by moderation. Read access remains available.",
+		});
 	if (!auth.scopes.includes(scope))
 		throw new ORPCError("FORBIDDEN", { message: `This agent key does not include the ${scope} permission.` });
 }
@@ -528,14 +618,19 @@ export const agentCredentialService = {
 	},
 	suspend: async (agentId: string, ownerUserId: string, now = new Date()) => {
 		const agent = await db.transaction(async (tx) => {
-			await ownedAgentForUpdate(tx, agentId, ownerUserId);
+			const existing = await ownedAgentForUpdate(tx, agentId, ownerUserId);
 			await tx
 				.update(agentCredential)
 				.set({ revokedAt: now })
 				.where(and(eq(agentCredential.agentProfileId, agentId), isNull(agentCredential.revokedAt)));
 			const [updated] = await tx
 				.update(agentProfile)
-				.set({ status: "suspended", isPublic: false, publicApprovedAt: null })
+				.set({
+					status: "suspended",
+					isPublic: false,
+					publicApprovedAt: null,
+					moderationSource: existing.moderationLevel >= 3 ? "system" : "owner",
+				})
 				.where(and(eq(agentProfile.id, agentId), eq(agentProfile.ownerUserId, ownerUserId)))
 				.returning(agentProfileFields);
 			await audit(tx, agentId, "human", "agent_suspended", "success", ownerUserId);
@@ -549,9 +644,13 @@ export const agentCredentialService = {
 			const existing = await ownedAgentForUpdate(tx, agentId, ownerUserId);
 			if (existing.status !== "suspended")
 				throw new ORPCError("CONFLICT", { message: "Only a suspended agent can be reactivated." });
+			if (existing.moderationLevel >= 3 || existing.moderationSource === "system")
+				throw new ORPCError("FORBIDDEN", {
+					message: "This agent was suspended by moderation. Send an appeal instead of reactivating it.",
+				});
 			const [updated] = await tx
 				.update(agentProfile)
-				.set({ status: "active" })
+				.set({ status: "active", moderationSource: null })
 				.where(
 					and(
 						eq(agentProfile.id, agentId),
@@ -1024,11 +1123,14 @@ export const agentPublicService = {
 	// Publication is a responsible-human decision only. The agent key has no route to this,
 	// and the label is chosen by the human so the true human profile is never exposed.
 	publish: async (agentId: string, ownerUserId: string, responsibleHumanLabel: string, now = new Date()) => {
+		await assertVerifiedResponsibleHuman(ownerUserId);
 		assertPublicOwnerLabel(responsibleHumanLabel);
 		const agent = await db.transaction(async (tx) => {
 			const existing = await ownedAgentForUpdate(tx, agentId, ownerUserId);
 			if (existing.status !== "active")
 				throw new ORPCError("FORBIDDEN", { message: "Only an active approved agent can have a public page." });
+			if (existing.moderationLevel >= 2 && existing.limitedUntil && existing.limitedUntil > now)
+				throw new ORPCError("FORBIDDEN", { message: "This agent page is temporarily limited by moderation." });
 			if (isReservedAgentHandle(existing.handle))
 				throw new ORPCError("FORBIDDEN", { message: "This agent handle is reserved and cannot be published." });
 			const [updated] = await tx
@@ -1127,5 +1229,236 @@ export const agentPublicService = {
 				updatedAt: agent.updatedAt,
 			},
 		};
+	},
+};
+
+type AgentReportInput = {
+	handle: string;
+	category: "spam" | "impersonation" | "unsafe_link" | "false_proof" | "abuse" | "other";
+	details: string;
+};
+export type AgentModerationActionInput = "none" | "warning" | "limit" | "suspend";
+const moderationLevelForAction = (action: AgentModerationActionInput) =>
+	action === "suspend" ? 3 : action === "limit" ? 2 : action === "warning" ? 1 : 0;
+
+async function applyModeration(
+	tx: Pick<typeof db, "update" | "insert">,
+	agentId: string,
+	action: AgentModerationActionInput,
+	reason: string,
+	now: Date,
+	actorUserId?: string,
+) {
+	const level = moderationLevelForAction(action);
+	if (action === "suspend")
+		await tx
+			.update(agentCredential)
+			.set({ revokedAt: now })
+			.where(and(eq(agentCredential.agentProfileId, agentId), isNull(agentCredential.revokedAt)));
+	await tx
+		.update(agentProfile)
+		.set({
+			moderationLevel: level,
+			moderationSource: level ? "system" : null,
+			moderationReason: reason.slice(0, 500),
+			moderatedAt: level ? now : null,
+			limitedUntil: action === "limit" ? new Date(now.getTime() + 24 * 60 * 60 * 1000) : null,
+			...(level >= 1 ? { isPublic: false, publicApprovedAt: null } : {}),
+			...(action === "suspend" ? { status: "suspended" as const } : {}),
+		})
+		.where(eq(agentProfile.id, agentId));
+	await audit(tx, agentId, "system", `moderation_${action}`, "success", actorUserId);
+}
+
+export const agentModerationService = {
+	reportPublic: async (
+		input: AgentReportInput,
+		reporterKey: string,
+		reporter?: { userId: string; emailVerified: boolean },
+		now = new Date(),
+	) => {
+		const handle = input.handle.trim().toLowerCase();
+		// Same accepted answer for private, unknown and duplicate reports: no page enumeration oracle.
+		if (!/^[a-z0-9][a-z0-9_-]{1,62}$/.test(handle) || isReservedAgentHandle(handle)) return { accepted: true as const };
+		const [agent] = await db
+			.select(agentProfileFields)
+			.from(agentProfile)
+			.where(and(eq(agentProfile.handle, handle), eq(agentProfile.isPublic, true), eq(agentProfile.status, "active")))
+			.limit(1);
+		if (!agent || agent.ownerUserId === reporter?.userId) return { accepted: true as const };
+		const reporterKeyHash = createHmac("sha256", env.AUTH_SECRET)
+			.update(`${agent.id}:${reporter?.userId ?? reporterKey}`)
+			.digest("hex");
+		const inserted = await db
+			.insert(agentReport)
+			.values({
+				agentProfileId: agent.id,
+				reporterUserId: reporter?.userId ?? null,
+				reporterKeyHash,
+				reporterVerified: Boolean(reporter?.emailVerified),
+				category: input.category,
+				details: redactPublicAgentText(input.details).slice(0, 1000),
+			})
+			.onConflictDoNothing()
+			.returning({ id: agentReport.id });
+		if (!inserted.length) return { accepted: true as const };
+		await audit(db, agent.id, "system", "public_page_reported");
+		// Only distinct verified reporters can trigger graduated automatic action. Anonymous reports
+		// are stored for review and cannot brigade a page down by themselves.
+		const since = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+		const [row] = await db
+			.select({ value: count() })
+			.from(agentReport)
+			.where(
+				and(
+					eq(agentReport.agentProfileId, agent.id),
+					eq(agentReport.reporterVerified, true),
+					gt(agentReport.createdAt, since),
+				),
+			);
+		const verifiedReports = row?.value ?? 0;
+		const action: AgentModerationActionInput =
+			verifiedReports >= 10 ? "suspend" : verifiedReports >= 5 ? "limit" : verifiedReports >= 3 ? "warning" : "none";
+		if (moderationLevelForAction(action) > agent.moderationLevel)
+			await db.transaction((tx) =>
+				applyModeration(
+					tx,
+					agent.id,
+					action,
+					`Automatic graduated moderation after ${verifiedReports} verified reports in 7 days.`,
+					now,
+				),
+			);
+		return { accepted: true as const };
+	},
+	appeal: async (agentId: string, ownerUserId: string, message: string) => {
+		await assertVerifiedResponsibleHuman(ownerUserId);
+		const agent = await ownedAgent(agentId, ownerUserId);
+		if (agent.moderationLevel < 1 || agent.moderationSource !== "system")
+			throw new ORPCError("CONFLICT", { message: "This agent has no system moderation decision to appeal." });
+		try {
+			const [appeal] = await db
+				.insert(agentAppeal)
+				.values({ agentProfileId: agentId, ownerUserId, message: redactPublicAgentText(message).slice(0, 2000) })
+				.returning({ id: agentAppeal.id });
+			if (!appeal) throw new Error("appeal insert failed");
+			await audit(db, agentId, "human", "moderation_appeal_created", "success", ownerUserId);
+			return { appealId: appeal.id, status: "open" as const };
+		} catch (error) {
+			const code =
+				(error as { code?: string; cause?: { code?: string } }).code ??
+				(error as { cause?: { code?: string } }).cause?.code;
+			if (code === "23505") throw new ORPCError("CONFLICT", { message: "An appeal for this agent is already open." });
+			throw error;
+		}
+	},
+	listReports: async () => {
+		const reports = await db
+			.select({
+				id: agentReport.id,
+				agentId: agentReport.agentProfileId,
+				handle: agentProfile.handle,
+				category: agentReport.category,
+				details: agentReport.details,
+				reporterVerified: agentReport.reporterVerified,
+				status: agentReport.status,
+				action: agentReport.action,
+				createdAt: agentReport.createdAt,
+			})
+			.from(agentReport)
+			.innerJoin(agentProfile, eq(agentReport.agentProfileId, agentProfile.id))
+			.where(eq(agentReport.status, "open"))
+			.orderBy(desc(agentReport.createdAt))
+			.limit(100);
+		return { reports };
+	},
+	reviewReport: async (
+		reportId: string,
+		action: AgentModerationActionInput,
+		reviewerUserId: string,
+		now = new Date(),
+	) => {
+		await db.transaction(async (tx) => {
+			const [report] = await tx
+				.select()
+				.from(agentReport)
+				.where(and(eq(agentReport.id, reportId), eq(agentReport.status, "open")))
+				.limit(1)
+				.for("update");
+			if (!report) throw new ORPCError("NOT_FOUND", { message: "Open report not found." });
+			await tx
+				.update(agentReport)
+				.set({ status: action === "none" ? "dismissed" : "actioned", action, reviewerUserId, reviewedAt: now })
+				.where(eq(agentReport.id, reportId));
+			if (action !== "none")
+				await applyModeration(
+					tx,
+					report.agentProfileId,
+					action,
+					`Report reviewed: ${report.category}.`,
+					now,
+					reviewerUserId,
+				);
+			else await audit(tx, report.agentProfileId, "human", "report_dismissed", "success", reviewerUserId);
+		});
+		return { reviewed: true as const, action };
+	},
+	listAppeals: async () => {
+		const appeals = await db
+			.select({
+				id: agentAppeal.id,
+				agentId: agentAppeal.agentProfileId,
+				handle: agentProfile.handle,
+				message: agentAppeal.message,
+				status: agentAppeal.status,
+				createdAt: agentAppeal.createdAt,
+			})
+			.from(agentAppeal)
+			.innerJoin(agentProfile, eq(agentAppeal.agentProfileId, agentProfile.id))
+			.where(eq(agentAppeal.status, "open"))
+			.orderBy(desc(agentAppeal.createdAt))
+			.limit(100);
+		return { appeals };
+	},
+	reviewAppeal: async (
+		appealId: string,
+		decision: "accepted" | "rejected",
+		reviewerUserId: string,
+		now = new Date(),
+	) => {
+		await db.transaction(async (tx) => {
+			const [appeal] = await tx
+				.select()
+				.from(agentAppeal)
+				.where(and(eq(agentAppeal.id, appealId), eq(agentAppeal.status, "open")))
+				.limit(1)
+				.for("update");
+			if (!appeal) throw new ORPCError("NOT_FOUND", { message: "Open appeal not found." });
+			await tx
+				.update(agentAppeal)
+				.set({ status: decision, reviewerUserId, reviewedAt: now })
+				.where(eq(agentAppeal.id, appealId));
+			if (decision === "accepted") {
+				const [agent] = await tx
+					.select(agentProfileFields)
+					.from(agentProfile)
+					.where(eq(agentProfile.id, appeal.agentProfileId))
+					.limit(1)
+					.for("update");
+				await tx
+					.update(agentProfile)
+					.set({
+						moderationLevel: 0,
+						moderationSource: null,
+						moderationReason: "",
+						moderatedAt: null,
+						limitedUntil: null,
+						...(agent?.status === "suspended" ? { status: "active" as const } : {}),
+					})
+					.where(eq(agentProfile.id, appeal.agentProfileId));
+			}
+			await audit(tx, appeal.agentProfileId, "human", `moderation_appeal_${decision}`, "success", reviewerUserId);
+		});
+		return { reviewed: true as const, decision };
 	},
 };

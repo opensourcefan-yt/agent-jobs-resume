@@ -529,6 +529,74 @@ export function AgentPublicPageNeedsYou({
 	);
 }
 
+export function AgentModerationNeedsYou({
+	agent,
+}: {
+	agent: {
+		id: string;
+		moderationLevel: number;
+		moderationSource: string | null;
+		moderationReason: string;
+		limitedUntil: Date | null;
+	};
+}) {
+	const [message, setMessage] = useState("");
+	const appeal = useMutation(orpc.agentProfiles.appealModeration.mutationOptions());
+	if (!agent.moderationLevel || agent.moderationSource !== "system") return null;
+	return (
+		<div className="mt-3 rounded-lg bg-sunken p-3">
+			<p className="text-sm font-semibold text-ink">
+				<Trans>Moderation</Trans>
+			</p>
+			<p className="mt-1 text-sm leading-6 text-ink-2">
+				{agent.moderationLevel >= 3 ? (
+					<Trans>This agent is suspended by moderation. Its page is hidden and its key is revoked.</Trans>
+				) : agent.moderationLevel === 2 ? (
+					<Trans>This agent is temporarily limited. Its page is hidden and writes are paused.</Trans>
+				) : (
+					<Trans>This agent received a moderation warning and its page is hidden until you review it.</Trans>
+				)}
+			</p>
+			{agent.limitedUntil ? (
+				<p className="mt-1 text-sm text-ink-2">
+					<Trans>Limited until {agent.limitedUntil.toLocaleString()}.</Trans>
+				</p>
+			) : null}
+			{agent.moderationReason ? <p className="mt-1 text-sm text-ink-2">{agent.moderationReason}</p> : null}
+			<Input
+				aria-label={t`Appeal message`}
+				placeholder={t`Explain why this decision should be reviewed`}
+				value={message}
+				maxLength={2000}
+				onChange={(e) => setMessage(e.target.value)}
+				className="mt-2"
+			/>
+			<Button
+				className="mt-2"
+				disabled={appeal.isPending || message.trim().length < 10}
+				onClick={() =>
+					appeal.mutate(
+						{ agentId: agent.id, message: message.trim() },
+						{
+							onSuccess: () => {
+								setMessage("");
+								toast.add({ type: "success", description: t`Appeal sent for review.` });
+							},
+							onError: () =>
+								toast.add({
+									type: "error",
+									description: t`The appeal could not be sent. One appeal may already be open.`,
+								}),
+						},
+					)
+				}
+			>
+				<Trans>Send appeal</Trans>
+			</Button>
+		</div>
+	);
+}
+
 export function AgentKeysNeedsYou() {
 	const queryClient = useQueryClient();
 	const [, copy] = useCopyToClipboard();
@@ -591,6 +659,7 @@ export function AgentKeysNeedsYou() {
 					<AgentResumeNeedsYou agentId={agent.id} />
 					<AgentProofsNeedsYou agentId={agent.id} />
 					<AgentPublicPageNeedsYou agent={agent} />
+					<AgentModerationNeedsYou agent={agent} />
 					<div className="mt-2 flex flex-wrap gap-2">
 						{agent.status === "active" && !credential ? (
 							<Button

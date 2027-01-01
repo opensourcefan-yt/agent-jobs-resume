@@ -154,6 +154,11 @@ export const authService = {
 					isPublic: schema.agentProfile.isPublic,
 					publicApprovedAt: schema.agentProfile.publicApprovedAt,
 					publicOwnerLabel: schema.agentProfile.publicOwnerLabel,
+					moderationLevel: schema.agentProfile.moderationLevel,
+					moderationSource: schema.agentProfile.moderationSource,
+					moderationReason: schema.agentProfile.moderationReason,
+					moderatedAt: schema.agentProfile.moderatedAt,
+					limitedUntil: schema.agentProfile.limitedUntil,
 					claimExpiresAt: schema.agentProfile.claimExpiresAt,
 					createdAt: schema.agentProfile.createdAt,
 					updatedAt: schema.agentProfile.updatedAt,
@@ -213,6 +218,31 @@ export const authService = {
 				})
 				.from(schema.agentCredential)
 				.innerJoin(schema.agentProfile, eq(schema.agentCredential.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentReports: await db
+				.select({
+					id: schema.agentReport.id,
+					agentProfileId: schema.agentReport.agentProfileId,
+					category: schema.agentReport.category,
+					status: schema.agentReport.status,
+					action: schema.agentReport.action,
+					reviewedAt: schema.agentReport.reviewedAt,
+					createdAt: schema.agentReport.createdAt,
+				})
+				.from(schema.agentReport)
+				.innerJoin(schema.agentProfile, eq(schema.agentReport.agentProfileId, schema.agentProfile.id))
+				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
+			agentAppeals: await db
+				.select({
+					id: schema.agentAppeal.id,
+					agentProfileId: schema.agentAppeal.agentProfileId,
+					message: schema.agentAppeal.message,
+					status: schema.agentAppeal.status,
+					reviewedAt: schema.agentAppeal.reviewedAt,
+					createdAt: schema.agentAppeal.createdAt,
+				})
+				.from(schema.agentAppeal)
+				.innerJoin(schema.agentProfile, eq(schema.agentAppeal.agentProfileId, schema.agentProfile.id))
 				.where(eq(schema.agentProfile.ownerUserId, input.userId)),
 			agentAuditEvents: await db
 				.select({

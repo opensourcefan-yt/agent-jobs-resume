@@ -316,6 +316,60 @@ export function AgentPublicPageNeedsYou({
 	);
 }
 
+export function AgentModerationNeedsYou({
+	agent,
+}: {
+	agent: {
+		id: string;
+		moderationLevel: number;
+		moderationSource: string | null;
+		moderationReason: string;
+		limitedUntil: Date | null;
+	};
+}) {
+	const [message, setMessage] = useState("");
+	const [busy, setBusy] = useState(false);
+	if (!agent.moderationLevel || agent.moderationSource !== "system") return null;
+	return (
+		<View style={{ gap: 8 }}>
+			<Text variant="ui" weight={600}>{t`Moderation`}</Text>
+			<Text variant="ui" color="ink2">
+				{agent.moderationLevel >= 3
+					? t`This agent is suspended by moderation. Its page is hidden and its key is revoked.`
+					: agent.moderationLevel === 2
+						? t`This agent is temporarily limited. Its page is hidden and writes are paused.`
+						: t`This agent received a moderation warning and its page is hidden until you review it.`}
+			</Text>
+			{agent.limitedUntil ? (
+				<Text variant="ui" color="ink2">{t`Limited until ${agent.limitedUntil.toLocaleString()}.`}</Text>
+			) : null}
+			{agent.moderationReason ? (
+				<Text variant="ui" color="ink2">
+					{agent.moderationReason}
+				</Text>
+			) : null}
+			<TextField label={t`Appeal message`} value={message} onChangeText={setMessage} />
+			<Button
+				label={t`Send appeal`}
+				size="lg"
+				block
+				disabled={busy || message.trim().length < 10}
+				onPress={() => {
+					setBusy(true);
+					void client.agentProfiles
+						.appealModeration({ agentId: agent.id, message: message.trim() })
+						.then(() => {
+							setMessage("");
+							showToast({ message: t`Appeal sent for review.` });
+						})
+						.catch(() => showToast({ message: t`The appeal could not be sent. One appeal may already be open.` }))
+						.finally(() => setBusy(false));
+				}}
+			/>
+		</View>
+	);
+}
+
 export function AgentClaimNeedsYou() {
 	const [value, setValue] = useState("");
 	const [preview, setPreview] = useState<Preview | null>(null);
@@ -391,6 +445,7 @@ export function AgentClaimNeedsYou() {
 					<AgentResumeNeedsYou agentId={agent.id} />
 					<AgentProofsNeedsYou agentId={agent.id} />
 					<AgentPublicPageNeedsYou agent={agent} onChanged={refresh} />
+					<AgentModerationNeedsYou agent={agent} />
 					{agent.status === "active" && !credential ? (
 						<Button
 							label={t`Issue limited key`}
@@ -441,7 +496,7 @@ export function AgentClaimNeedsYou() {
 							disabled={busy}
 							onPress={() => void client.agentProfiles.suspend({ agentId: agent.id }).then(refresh)}
 						/>
-					) : (
+					) : agent.moderationLevel >= 3 ? null : (
 						<Button
 							label={t`Reactivate agent`}
 							tone="ghost"

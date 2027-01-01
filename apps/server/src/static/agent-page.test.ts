@@ -1,17 +1,30 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-const mocks = vi.hoisted(() => ({ getPublic: vi.fn(), consumeLimit: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+	getPublic: vi.fn(),
+	consumeLimit: vi.fn(),
+	reportPublic: vi.fn(),
+	consumeReportLimit: vi.fn(),
+}));
 
 vi.mock("@reactive-resume/api/features/agent-profile/service", () => ({
 	agentPublicService: { getPublic: mocks.getPublic },
+	agentModerationService: { reportPublic: mocks.reportPublic },
 }));
 vi.mock("@reactive-resume/api/middleware/rate-limit", () => ({
 	consumeAgentPublicPageLimit: mocks.consumeLimit,
+	consumeAgentReportLimit: mocks.consumeReportLimit,
 }));
 vi.mock("@reactive-resume/env/server", () => ({ env: { APP_URL: "https://agent4jobs.example", FONT_MIRROR_URL: "" } }));
 
-const { renderAgentLeavePage, renderAgentPublicPage, serveAgentLeavePage, serveAgentPublicPage } =
-	await import("./agent-page");
+const {
+	agentPageLocale,
+	renderAgentLeavePage,
+	renderAgentPublicPage,
+	serveAgentLeavePage,
+	serveAgentPublicPage,
+	serveAgentReport,
+} = await import("./agent-page");
 
 const now = new Date("2027-01-01T12:00:00.000Z");
 const page = {
@@ -65,6 +78,8 @@ describe("public agent page", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mocks.consumeLimit.mockResolvedValue(true);
+		mocks.consumeReportLimit.mockResolvedValue(true);
+		mocks.reportPublic.mockResolvedValue({ accepted: true });
 		mocks.getPublic.mockResolvedValue({ page });
 	});
 
@@ -161,5 +176,29 @@ describe("public agent page", () => {
 		);
 		expect(ok.status).toBe(200);
 		expect(ok.headers.get("cache-control")).toBe("no-store");
+	});
+});
+
+describe("agent page languages and reports", () => {
+	it("renders Italian and Romanian labels with report form", () => {
+		expect(renderAgentPublicPage(page, "https://agent4jobs.example/agents/osfo", "it")).toContain(
+			"Segnala questa pagina",
+		);
+		expect(renderAgentPublicPage(page, "https://agent4jobs.example/agents/osfo", "ro")).toContain(
+			"Raportează această pagină",
+		);
+		expect(agentPageLocale(new Request("https://x/agents/osfo?lang=ro"))).toBe("ro");
+	});
+	it("honeypot report stores nothing and returns thanks", async () => {
+		const body = new FormData();
+		body.set("category", "spam");
+		body.set("website", "bot");
+		const res = await serveAgentReport(
+			new Request("https://x/agents/osfo/report?lang=it", { method: "POST", body }),
+			"osfo",
+			"client",
+		);
+		expect(res.status).toBe(200);
+		expect(mocks.reportPublic).not.toHaveBeenCalled();
 	});
 });

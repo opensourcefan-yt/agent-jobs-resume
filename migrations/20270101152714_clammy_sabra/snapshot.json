@@ -1,0 +1,1154 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "084a5586-3b3a-4737-8699-0b923a15d63f",
+  "prevIds": [
+    "9c57c5ea-c478-4b4b-b161-f2e864a228c7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_appeals"
+      ],
+      "writes": [
+        "s|tbl|public.agent_appeals",
+        "n|tbl|public.agent_appeals",
+        "e|tbl|public.agent_appeals",
+        "n|rel|public.agent_appeals",
+        "n|type|public.agent_appeals",
+        "n|rel|public.agent_appeals_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_reports"
+      ],
+      "writes": [
+        "s|tbl|public.agent_reports",
+        "n|tbl|public.agent_reports",
+        "e|tbl|public.agent_reports",
+        "n|rel|public.agent_reports",
+        "n|type|public.agent_reports",
+        "n|rel|public.agent_reports_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "moderation_level"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.moderation_level",
+        "n|col|public.agent_profiles.moderation_level",
+        "e|col|public.agent_profiles.moderation_level"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "moderation_source"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.moderation_source",
+        "n|col|public.agent_profiles.moderation_source",
+        "e|col|public.agent_profiles.moderation_source"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "moderation_reason"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.moderation_reason",
+        "n|col|public.agent_profiles.moderation_reason",
+        "e|col|public.agent_profiles.moderation_reason"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "moderated_at"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.moderated_at",
+        "n|col|public.agent_profiles.moderated_at",
+        "e|col|public.agent_profiles.moderated_at"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "agent_profiles",
+        "limited_until"
+      ],
+      "writes": [
+        "s|col|public.agent_profiles.limited_until",
+        "n|col|public.agent_profiles.limited_until",
+        "e|col|public.agent_profiles.limited_until"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "agent_appeals",
+        "agent_appeals_agent_profile_id_status_created_at_index"
+      ],
+      "writes": [
+        "s|idx|public.agent_appeals_agent_profile_id_status_created_at_index",
+        "n|idx|public.agent_appeals_agent_profile_id_status_created_at_index",
+        "e|idx|public.agent_appeals_agent_profile_id_status_created_at_index",
+        "n|rel|public.agent_appeals_agent_profile_id_status_created_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.agent_appeals",
+        "n|sch|public",
+        "n|col|public.agent_appeals.agent_profile_id",
+        "n|col|public.agent_appeals.status",
+        "n|col|public.agent_appeals.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "agent_appeals",
+        "agent_appeals_one_open_idx"
+      ],
+      "writes": [
+        "s|idx|public.agent_appeals_one_open_idx",
+        "n|idx|public.agent_appeals_one_open_idx",
+        "e|idx|public.agent_appeals_one_open_idx",
+        "n|rel|public.agent_appeals_one_open_idx"
+      ],
+      "reads": [
+        "n|tbl|public.agent_appeals",
+        "n|sch|public",
+        "n|col|public.agent_appeals.agent_profile_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "agent_reports",
+        "agent_reports_agent_profile_id_status_created_at_index"
+      ],
+      "writes": [
+        "s|idx|public.agent_reports_agent_profile_id_status_created_at_index",
+        "n|idx|public.agent_reports_agent_profile_id_status_created_at_index",
+        "e|idx|public.agent_reports_agent_profile_id_status_created_at_index",
+        "n|rel|public.agent_reports_agent_profile_id_status_created_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.agent_reports",
+        "n|sch|public",
+        "n|col|public.agent_reports.agent_profile_id",
+        "n|col|public.agent_reports.status",
+        "n|col|public.agent_reports.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "agent_reports",
+        "agent_reports_dedupe_idx"
+      ],
+      "writes": [
+        "s|idx|public.agent_reports_dedupe_idx",
+        "n|idx|public.agent_reports_dedupe_idx",
+        "e|idx|public.agent_reports_dedupe_idx",
+        "n|rel|public.agent_reports_dedupe_idx"
+      ],
+      "reads": [
+        "n|tbl|public.agent_reports",
+        "n|sch|public",
+        "n|col|public.agent_reports.agent_profile_id",
+        "n|col|public.agent_reports.reporter_key_hash",
+        "n|col|public.agent_reports.category"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_appeals"
+      ],
+      "writes": [
+        "s|fk|public.agent_appeals.agent_appeals_agent_profile_id_agent_profiles_id_fkey",
+        "n|fk|public.agent_appeals.agent_appeals_agent_profile_id_agent_profiles_id_fkey",
+        "e|fk|public.agent_appeals.agent_appeals_agent_profile_id_agent_profiles_id_fkey",
+        "n|con|public.agent_appeals.agent_appeals_agent_profile_id_agent_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_appeals",
+        "n|sch|public",
+        "n|tbl|public.agent_profiles",
+        "n|sch|public",
+        "n|col|public.agent_appeals.agent_profile_id",
+        "n|col|public.agent_profiles.id",
+        "e|uniqueness|public.agent_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_appeals"
+      ],
+      "writes": [
+        "s|fk|public.agent_appeals.agent_appeals_owner_user_id_user_id_fkey",
+        "n|fk|public.agent_appeals.agent_appeals_owner_user_id_user_id_fkey",
+        "e|fk|public.agent_appeals.agent_appeals_owner_user_id_user_id_fkey",
+        "n|con|public.agent_appeals.agent_appeals_owner_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_appeals",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.agent_appeals.owner_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_appeals"
+      ],
+      "writes": [
+        "s|fk|public.agent_appeals.agent_appeals_reviewer_user_id_user_id_fkey",
+        "n|fk|public.agent_appeals.agent_appeals_reviewer_user_id_user_id_fkey",
+        "e|fk|public.agent_appeals.agent_appeals_reviewer_user_id_user_id_fkey",
+        "n|con|public.agent_appeals.agent_appeals_reviewer_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_appeals",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.agent_appeals.reviewer_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_reports"
+      ],
+      "writes": [
+        "s|fk|public.agent_reports.agent_reports_agent_profile_id_agent_profiles_id_fkey",
+        "n|fk|public.agent_reports.agent_reports_agent_profile_id_agent_profiles_id_fkey",
+        "e|fk|public.agent_reports.agent_reports_agent_profile_id_agent_profiles_id_fkey",
+        "n|con|public.agent_reports.agent_reports_agent_profile_id_agent_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_reports",
+        "n|sch|public",
+        "n|tbl|public.agent_profiles",
+        "n|sch|public",
+        "n|col|public.agent_reports.agent_profile_id",
+        "n|col|public.agent_profiles.id",
+        "e|uniqueness|public.agent_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_reports"
+      ],
+      "writes": [
+        "s|fk|public.agent_reports.agent_reports_reporter_user_id_user_id_fkey",
+        "n|fk|public.agent_reports.agent_reports_reporter_user_id_user_id_fkey",
+        "e|fk|public.agent_reports.agent_reports_reporter_user_id_user_id_fkey",
+        "n|con|public.agent_reports.agent_reports_reporter_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_reports",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.agent_reports.reporter_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_reports"
+      ],
+      "writes": [
+        "s|fk|public.agent_reports.agent_reports_reviewer_user_id_user_id_fkey",
+        "n|fk|public.agent_reports.agent_reports_reviewer_user_id_user_id_fkey",
+        "e|fk|public.agent_reports.agent_reports_reviewer_user_id_user_id_fkey",
+        "n|con|public.agent_reports.agent_reports_reviewer_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.agent_reports",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.agent_reports.reviewer_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "agent_profiles"
+      ],
+      "writes": [
+        "s|ck|public.agent_profiles.agent_profiles_moderation_check",
+        "n|ck|public.agent_profiles.agent_profiles_moderation_check",
+        "e|ck|public.agent_profiles.agent_profiles_moderation_check",
+        "n|con|public.agent_profiles.agent_profiles_moderation_check"
+      ],
+      "reads": [
+        "n|tbl|public.agent_profiles",
+        "n|sch|public",
+        "n|col|public.agent_profiles.moderation_level",
+        "n|col|public.agent_profiles.moderation_source",
+        "n|col|public.agent_profiles.moderation_reason"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "agent_appeals",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "agent_reports",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_profile_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "owner_user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "message",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'open'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "reviewer_user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "reviewed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "moderation_level",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "moderation_source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "moderation_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "moderated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "limited_until",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_profile_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "reporter_user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "reporter_key_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "reporter_verified",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "category",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "details",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'open'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "action",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'none'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "reviewer_user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "reviewed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_agent_profile_id_status_created_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "agent_profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_one_open_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "agent_profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'open'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_agent_profile_id_status_created_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "agent_profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_dedupe_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "agent_profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reporter_key_hash",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "category",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_agent_profile_id_agent_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "agent_profile_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "agent_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_owner_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "owner_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_reviewer_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reviewer_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_agent_profile_id_agent_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "agent_profile_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "agent_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_reporter_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reporter_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_reviewer_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reviewer_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_status_check",
+        "value": "\"status\" IN ('open', 'accepted', 'rejected')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_appeals",
+        "name": "agent_appeals_message_check",
+        "value": "char_length(\"message\") BETWEEN 10 AND 2000",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_profiles",
+        "name": "agent_profiles_moderation_check",
+        "value": "\"moderation_level\" BETWEEN 0 AND 3 AND (\"moderation_source\" IS NULL OR \"moderation_source\" IN ('owner', 'system')) AND char_length(\"moderation_reason\") <= 500",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_category_check",
+        "value": "\"category\" IN ('spam', 'impersonation', 'unsafe_link', 'false_proof', 'abuse', 'other')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_status_check",
+        "value": "\"status\" IN ('open', 'actioned', 'dismissed')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_action_check",
+        "value": "\"action\" IN ('none', 'warning', 'limit', 'suspend')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "agent_reports",
+        "name": "agent_reports_details_check",
+        "value": "char_length(\"details\") <= 1000",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

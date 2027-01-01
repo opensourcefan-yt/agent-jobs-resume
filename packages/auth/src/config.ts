@@ -40,6 +40,7 @@ import { generateId, toUsername } from "@reactive-resume/utils/string";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.node";
 import { generateBackupCodes } from "./backup-codes";
+import { isTurnstileEnabled, verifyTurnstileToken } from "./captcha";
 import {
 	allocateUniqueUsername,
 	createGithubProfileMapper,
@@ -798,7 +799,7 @@ const getAuthConfig = () => {
 			userInfoUrl: env.OAUTH_USER_INFO_URL,
 			scopes: env.OAUTH_SCOPES,
 			// Better Auth 1.7 folds generic OAuth providers into `socialProviders`, so the callback
-			// is served by `/callback/:id` — the old `/oauth2/callback/:id` route no longer exists.
+			// is served by `/callback/:id` - the old `/oauth2/callback/:id` route no longer exists.
 			redirectURI: `${authBaseUrl}/api/auth/callback/custom`,
 			mapProfileToUser: createProfileMapper<GenericOAuthUserInfo>({
 				providerName: "OAuth Provider",
@@ -862,6 +863,11 @@ const getAuthConfig = () => {
 
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
+				if (["/sign-up/email", "/sign-in/anonymous"].includes(ctx.path) && isTurnstileEnabled()) {
+					const token = ctx.headers?.get("x-captcha-response");
+					if (!(await verifyTurnstileToken(token)))
+						throw new APIError("FORBIDDEN", { message: "Complete the human check and try again." });
+				}
 				if (ctx.path === "/oauth2/authorize") {
 					// Read the request the way the provider does: a direct POST carries it in the form body, while
 					// continue and consent re-enter this endpoint with the signed query.

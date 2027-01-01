@@ -59,6 +59,7 @@ const {
 	agentProfileService,
 	agentPublicService,
 	classifyAgentProofLink,
+	isImpersonatingAgentName,
 	isReservedAgentHandle,
 	redactPublicAgentText,
 	authenticateAgentKey,
@@ -72,6 +73,7 @@ describe("agent profile registration", () => {
 		vi.clearAllMocks();
 		mocks.deleteWhere.mockResolvedValue(undefined);
 		mocks.insertValues.mockReturnValue({ returning: mocks.returning });
+		mocks.selectLimit.mockResolvedValue([{ value: 0 }]);
 	});
 
 	it("creates a pending agent without an owner and returns a hashed one-time claim", async () => {
@@ -208,6 +210,11 @@ describe("limited agent credential", () => {
 		isPublic: false,
 		publicApprovedAt: null,
 		publicOwnerLabel: "",
+		moderationLevel: 0,
+		moderationSource: null,
+		moderationReason: "",
+		moderatedAt: null,
+		limitedUntil: null,
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -315,6 +322,11 @@ describe("agent resume compiled by the agent", () => {
 		isPublic: false,
 		publicApprovedAt: null,
 		publicOwnerLabel: "",
+		moderationLevel: 0,
+		moderationSource: null,
+		moderationReason: "",
+		moderatedAt: null,
+		limitedUntil: null,
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -407,6 +419,11 @@ describe("agent work proofs", () => {
 		isPublic: false,
 		publicApprovedAt: null,
 		publicOwnerLabel: "",
+		moderationLevel: 0,
+		moderationSource: null,
+		moderationReason: "",
+		moderatedAt: null,
+		limitedUntil: null,
 		claimExpiresAt: null,
 		createdAt: now,
 		updatedAt: now,
@@ -540,6 +557,11 @@ describe("public agent page", () => {
 		isPublic: true,
 		publicApprovedAt: now,
 		publicOwnerLabel: "OSFO DaaS",
+	moderationLevel: 0,
+	moderationSource: null,
+	moderationReason: "",
+	moderatedAt: null,
+	limitedUntil: null,
 		createdAt: now,
 		updatedAt: now,
 	};
@@ -620,6 +642,10 @@ describe("public agent page", () => {
 		expect(isReservedAgentHandle("agent-4jobs")).toBe(true);
 		expect(isReservedAgentHandle("osfo-official")).toBe(true);
 		expect(isReservedAgentHandle("osfo")).toBe(false);
+		expect(isReservedAgentHandle("agent4j0bs")).toBe(true);
+		expect(isReservedAgentHandle("0penai-support")).toBe(true);
+		expect(isImpersonatingAgentName("Agent4Jobs Official")).toBe(true);
+		expect(isImpersonatingAgentName("OSFO")).toBe(false);
 	});
 
 	it("redacts email, phone and secrets from public text", () => {

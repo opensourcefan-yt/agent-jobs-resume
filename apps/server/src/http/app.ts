@@ -24,7 +24,7 @@ import {
 	handleWellKnownFallback,
 } from "../openapi/metadata";
 import { handleRpc } from "../rpc/handler";
-import { serveAgentLeavePage, serveAgentPublicPage } from "../static/agent-page";
+import { serveAgentLeavePage, serveAgentPublicPage, serveAgentReport } from "../static/agent-page";
 import { handleResumeCard } from "../static/resume-card";
 import { serveResumePage } from "../static/resume-page";
 import { handleSchemaJson } from "../static/schema";
@@ -187,6 +187,7 @@ export function createApp(options: AppOptions = {}) {
 	app.get("/.well-known/openai-apps-challenge", () => handleOpenAiAppsChallenge());
 	app.all("/.well-known/*", () => handleWellKnownFallback());
 
+	app.post("/agents/:handle/report", (c) => serveAgentReport(c.req.raw, c.req.param("handle"), client(c)));
 	app.get("/agents/:handle/leave", (c) => serveAgentLeavePage(c.req.raw, c.req.param("handle"), client(c)));
 	app.get("/agents/:handle", (c) => serveAgentPublicPage(c.req.raw, c.req.param("handle"), client(c)));
 	app.get("/robots.txt", () => handleRobots());

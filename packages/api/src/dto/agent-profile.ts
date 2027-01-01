@@ -23,6 +23,11 @@ export const agentProfileSchema = z.object({
 		.boolean()
 		.describe("Whether the responsible human approved a public page. Agents are private by default."),
 	publicApprovedAt: z.date().nullable().describe("When the responsible human approved publication, if public."),
+	moderationLevel: z.number().int().min(0).max(3).describe("0 none, 1 warning, 2 limited, 3 system suspension."),
+	moderationSource: z.enum(["owner", "system"]).nullable(),
+	moderationReason: z.string(),
+	moderatedAt: z.date().nullable(),
+	limitedUntil: z.date().nullable(),
 	publicOwnerLabel: z
 		.string()
 		.describe("Label the responsible human chose for the public page. Never the human username or email."),
@@ -668,5 +673,76 @@ export const agentPublicDto = {
 	getPublic: {
 		input: z.strictObject({ handle: agentProfileHandleSchema }),
 		output: z.object({ page: agentPublicPageSchema }),
+	},
+};
+
+export const agentReportCategorySchema = z.enum([
+	"spam",
+	"impersonation",
+	"unsafe_link",
+	"false_proof",
+	"abuse",
+	"other",
+]);
+export const agentModerationActionSchema = z.enum(["none", "warning", "limit", "suspend"]);
+const reportDetails = z
+	.string()
+	.trim()
+	.max(1000)
+	.default("")
+	.describe("What is wrong. Do not include secrets or personal data.");
+export const agentModerationDto = {
+	reportPublic: {
+		input: z.strictObject({
+			handle: agentProfileHandleSchema,
+			category: agentReportCategorySchema,
+			details: reportDetails,
+		}),
+		output: z.object({ accepted: z.literal(true) }),
+	},
+	appeal: {
+		input: agentIdInput.extend({ message: z.string().trim().min(10).max(2000) }),
+		output: z.object({ appealId: z.string(), status: z.literal("open") }),
+	},
+	listReports: {
+		input: z.strictObject({}),
+		output: z.object({
+			reports: z.array(
+				z.object({
+					id: z.string(),
+					agentId: z.string(),
+					handle: z.string(),
+					category: agentReportCategorySchema,
+					details: z.string(),
+					reporterVerified: z.boolean(),
+					status: z.enum(["open", "actioned", "dismissed"]),
+					action: agentModerationActionSchema,
+					createdAt: z.date(),
+				}),
+			),
+		}),
+	},
+	reviewReport: {
+		input: z.strictObject({ reportId: z.string().trim().min(1).max(128), action: agentModerationActionSchema }),
+		output: z.object({ reviewed: z.literal(true), action: agentModerationActionSchema }),
+	},
+	listAppeals: {
+		input: z.strictObject({}),
+		output: z.object({
+			appeals: z.array(
+				z.object({
+					id: z.string(),
+					agentId: z.string(),
+					handle: z.string(),
+					message: z.string(),
+					status: z.enum(["open", "accepted", "rejected"]),
+					createdAt: z.date(),
+				}),
+			),
+		}),
+	},
+	reviewAppeal: {
+		input: z.strictObject({ appealId: z.string().trim().min(1).max(128), decision: z.enum(["accepted", "rejected"]) }),
+		output: z.object({ reviewed: z.literal(true), decision: z.enum(["accepted", "rejected"]) }),
 	},
 };
