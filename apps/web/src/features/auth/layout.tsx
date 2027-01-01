@@ -2,7 +2,6 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link, Outlet } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
-import { LanguagePicker } from "@/features/locale/picker";
 import { getBrandName } from "@/libs/brand-name";
 
 const paper = "absolute h-[614px] w-[434px] overflow-hidden rounded-paper bg-paper shadow-page";
@@ -22,9 +21,6 @@ export function AuthLayout() {
 					<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
 					{getBrandName()}
 				</Link>
-				<div className="absolute end-5 top-4">
-					<LanguagePicker />
-				</div>
 
 				<div className="flex w-full max-w-[412px] flex-col px-4">
 					<Outlet />
