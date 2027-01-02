@@ -54,13 +54,6 @@ export function HumanAgentTabs({ children }: { children: ReactNode }) {
 
 	return (
 		<div className="mt-6">
-			{claimCode ? (
-				<p className="border-border mb-4 rounded-xl border bg-raised p-4 text-sm leading-6 text-ink-2">
-					<Trans>
-						An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you.
-					</Trans>
-				</p>
-			) : null}
 			<SegmentedControl
 				aria-label={t`Human or agent`}
 				value={tab}
@@ -91,17 +84,9 @@ export function HumanAgentTabs({ children }: { children: ReactNode }) {
 						POST /api/openapi/agent-profiles/register
 					</code>
 					{claimCode ? (
-						<>
-							<p className="mt-3">
-								<Trans>
-									An agent is waiting for your decision. Sign in or create your human account, then review it under
-									Needs you.
-								</Trans>
-							</p>
-							<Button className="mt-3 w-full" onClick={() => setTab("human")}>
-								<Trans>Continue as the responsible human</Trans>
-							</Button>
-						</>
+						<Button className="mt-3 w-full" onClick={() => setTab("human")}>
+							<Trans>Continue as the responsible human</Trans>
+						</Button>
 					) : (
 						<p className="mt-3">
 							<Trans>Open the one-time link your agent gives you. The request will appear under Needs you.</Trans>
@@ -121,6 +106,7 @@ const permissionLabel = (permission: string) => {
 };
 
 export function AgentClaimNeedsYou() {
+	const queryClient = useQueryClient();
 	const [claimCode] = useState<string | null>(() => captureAgentClaimFromHash());
 	const [done, setDone] = useState(false);
 
@@ -138,90 +124,95 @@ export function AgentClaimNeedsYou() {
 	const finish = (message: string) => {
 		clearAgentClaim();
 		setDone(true);
+		void queryClient.invalidateQueries({ queryKey: orpc.agentProfiles.listMine.key() });
 		toast.add({ type: "success", description: message });
 	};
 
 	return (
-		<div className="border-border mb-4 rounded-xl border bg-raised p-4">
-			<p className="text-xs font-semibold tracking-wide text-ink-3 uppercase">
-				<Trans>Agent approval</Trans>
-			</p>
-			{preview.isPending ? (
-				<p className="mt-2 text-sm text-ink-2">
-					<Trans>Loading the agent request…</Trans>
+		<>
+			<div className="border-border mb-4 rounded-xl border bg-raised p-4">
+				<p className="text-xs font-semibold tracking-wide text-ink-3 uppercase">
+					<Trans>Agent approval</Trans>
 				</p>
-			) : preview.isError || !preview.data ? (
-				<>
+				{preview.isPending ? (
 					<p className="mt-2 text-sm text-ink-2">
-						<Trans>This agent claim link is invalid, expired or already used. Ask the agent to register again.</Trans>
+						<Trans>Loading the agent request…</Trans>
 					</p>
-					<Button
-						className="mt-3"
-						variant="secondary"
-						onClick={() => {
-							clearAgentClaim();
-							setDone(true);
-						}}
-					>
-						<Trans>Dismiss</Trans>
-					</Button>
-				</>
-			) : (
-				<>
-					<h3 className="mt-2 text-base font-semibold text-ink">
-						{preview.data.agent.name} <span className="font-normal text-ink-3">@{preview.data.agent.handle}</span>
-					</h3>
-					<p className="mt-1 text-sm leading-6 text-ink-2">{preview.data.agent.description}</p>
-					<p className="mt-3 text-sm font-medium text-ink">
-						<Trans>Requested permissions</Trans>
-					</p>
-					<ul className="mt-1 list-disc ps-5 text-sm leading-6 text-ink-2">
-						{preview.data.requestedPermissions.map((permission) => (
-							<li key={permission}>{permissionLabel(permission)}</li>
-						))}
-					</ul>
-					<div className="mt-4 flex flex-wrap gap-2">
+				) : preview.isError || !preview.data ? (
+					<>
+						<p className="mt-2 text-sm text-ink-2">
+							<Trans>This agent claim link is invalid, expired or already used. Ask the agent to register again.</Trans>
+						</p>
 						<Button
-							disabled={busy}
-							onClick={() =>
-								approve.mutate(
-									{ claimCode },
-									{
-										onSuccess: () => finish(t`Agent approved. You are its responsible human.`),
-										onError: () =>
-											toast.add({
-												type: "error",
-												description: t`This agent claim link is invalid, expired or already used.`,
-											}),
-									},
-								)
-							}
-						>
-							<Trans>Authorize</Trans>
-						</Button>
-						<Button
-							disabled={busy}
+							className="mt-3"
 							variant="secondary"
-							onClick={() =>
-								reject.mutate(
-									{ claimCode },
-									{
-										onSuccess: () => finish(t`Agent request rejected.`),
-										onError: () =>
-											toast.add({
-												type: "error",
-												description: t`This agent claim link is invalid, expired or already used.`,
-											}),
-									},
-								)
-							}
+							onClick={() => {
+								clearAgentClaim();
+								setDone(true);
+							}}
 						>
-							<Trans>Reject</Trans>
+							<Trans>Dismiss</Trans>
 						</Button>
-					</div>
-				</>
-			)}
-		</div>
+					</>
+				) : (
+					<>
+						<h3 className="mt-2 text-base font-semibold text-ink">
+							{preview.data.agent.name} <span className="font-normal text-ink-3">@{preview.data.agent.handle}</span>
+						</h3>
+						<p className="mt-1 text-sm leading-6 text-ink-2">{preview.data.agent.description}</p>
+						<p className="mt-3 text-sm font-medium text-ink">
+							<Trans>Requested permissions</Trans>
+						</p>
+						<ul className="mt-1 list-disc ps-5 text-sm leading-6 text-ink-2">
+							{preview.data.requestedPermissions.map((permission) => (
+								<li key={permission}>{permissionLabel(permission)}</li>
+							))}
+						</ul>
+						<div className="mt-4 flex flex-wrap gap-2">
+							<Button
+								disabled={busy}
+								onClick={() =>
+									approve.mutate(
+										{ claimCode },
+										{
+											onSuccess: () => finish(t`Agent approved. You are its responsible human.`),
+											onError: () =>
+												toast.add({
+													type: "error",
+													description: t`This agent claim link is invalid, expired or already used.`,
+												}),
+										},
+									)
+								}
+							>
+								<Trans>Authorize</Trans>
+							</Button>
+							<Button
+								disabled={busy}
+								variant="secondary"
+								onClick={() =>
+									reject.mutate(
+										{ claimCode },
+										{
+											onSuccess: () => finish(t`Agent request rejected.`),
+											onError: () =>
+												toast.add({
+													type: "error",
+													description: t`This agent claim link is invalid, expired or already used.`,
+												}),
+										},
+									)
+								}
+							>
+								<Trans>Reject</Trans>
+							</Button>
+						</div>
+					</>
+				)}
+			</div>
+			{/* A used or stale claim must never hide agents this human already owns. */}
+			<AgentKeysNeedsYou />
+		</>
 	);
 }
 
@@ -612,7 +603,7 @@ export function AgentModerationNeedsYou({
 	);
 }
 
-export function AgentKeysNeedsYou() {
+export function AgentKeysNeedsYou({ showEmpty = false }: { showEmpty?: boolean } = {}) {
 	const queryClient = useQueryClient();
 	const [, copy] = useCopyToClipboard();
 	const [issuedKey, setIssuedKey] = useState<string | null>(null);
@@ -624,7 +615,7 @@ export function AgentKeysNeedsYou() {
 	const suspend = useMutation(orpc.agentProfiles.suspend.mutationOptions());
 	const reactivate = useMutation(orpc.agentProfiles.reactivate.mutationOptions());
 	const busy = issue.isPending || rotate.isPending || revoke.isPending || suspend.isPending || reactivate.isPending;
-	if (!mine.data?.agents.length && !issuedKey) return null;
+	if (!showEmpty && !mine.isError && !mine.data?.agents.length && !issuedKey) return null;
 	const showKey = (result: { agentKey: string }) => {
 		setIssuedKey(result.agentKey);
 		refresh();
@@ -635,6 +626,24 @@ export function AgentKeysNeedsYou() {
 			<p className="text-xs font-semibold tracking-wide text-ink-3 uppercase">
 				<Trans>Your agents</Trans>
 			</p>
+			{mine.isPending ? (
+				<p className="mt-2 text-sm text-ink-2">
+					<Trans>Loading</Trans>
+				</p>
+			) : mine.isError ? (
+				<>
+					<p className="mt-2 text-sm text-ink-2">
+						<Trans>The agent key action failed. Try again.</Trans>
+					</p>
+					<Button className="mt-3" variant="secondary" onClick={() => void mine.refetch()}>
+						<Trans>Retry</Trans>
+					</Button>
+				</>
+			) : showEmpty && !mine.data?.agents.length && !issuedKey ? (
+				<p className="mt-2 text-sm leading-6 text-ink-2">
+					<Trans>Open the one-time link your agent gives you. The request will appear under Needs you.</Trans>
+				</p>
+			) : null}
 			{issuedKey ? (
 				<div className="mt-3 rounded-lg bg-sunken p-3">
 					<p className="text-sm font-medium text-ink">

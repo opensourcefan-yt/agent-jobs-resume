@@ -24,11 +24,14 @@ const dbMock = {
 			return { ...result, onConflictDoUpdate: () => result, onConflictDoNothing: () => result };
 		},
 	}),
-	select: () => ({
+	select: (fields?: Record<string, unknown>) => ({
 		from: () => ({
 			innerJoin: () => ({
 				innerJoin: () => ({ where: () => ({ limit: mocks.selectLimit }) }),
-				where: () => ({ limit: mocks.selectLimit }),
+				where: () =>
+					fields && "agentId" in fields && "scopes" in fields
+						? Promise.resolve(mocks.selectLimit())
+						: { limit: mocks.selectLimit },
 			}),
 			where: () => ({
 				limit: () => {
@@ -275,6 +278,13 @@ describe("limited agent credential", () => {
 					createdAt: now,
 				},
 			];
+		});
+	});
+
+	it("lists approved agents for their responsible human, with no key before issue", async () => {
+		mocks.selectLimit.mockResolvedValueOnce([agent]).mockResolvedValueOnce([]);
+		await expect(agentCredentialService.listMine("human-1")).resolves.toEqual({
+			agents: [{ agent, credential: null }],
 		});
 	});
 

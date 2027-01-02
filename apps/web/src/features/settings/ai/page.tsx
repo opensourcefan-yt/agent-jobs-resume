@@ -18,6 +18,7 @@ import { McpSection } from "./mcp";
 import { ProvidersSection } from "./providers";
 import { AiUsageSection } from "./usage";
 import { WebAccessSection } from "./web-access";
+import { AgentKeysNeedsYou } from "@/features/agent-profile/claim";
 import { useProfile } from "@/features/career/knowledge/preferences";
 
 /** What the app's own AI features run on: connections, this week's use, web access, and what AI may use. */
@@ -76,6 +77,7 @@ export function DeveloperSettings() {
 	const { newKey } = useSearch({ from: "/dashboard/settings/developer" });
 	return (
 		<>
+			<AgentKeysNeedsYou showEmpty />
 			<ApiKeysSection openNewKey={newKey ?? false} />
 			<ConnectedAppsSection />
 			<McpSection />

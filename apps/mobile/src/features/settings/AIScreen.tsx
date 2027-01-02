@@ -143,6 +143,12 @@ export function AIScreen() {
 			/>
 			<SectionHeading title={t`Developer`} />
 			<ListRow
+				title={t`Agent approval`}
+				secondary={t`Issue limited key`}
+				trailing="caret"
+				onPress={() => router.push("/settings/ai/agents")}
+			/>
+			<ListRow
 				title={t`MCP server`}
 				secondary={t`Sign in from your AI client, or use an API key`}
 				trailing="caret"

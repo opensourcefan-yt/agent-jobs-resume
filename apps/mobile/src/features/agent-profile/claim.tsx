@@ -4,7 +4,7 @@ import { setStringAsync } from "expo-clipboard";
 import { useState } from "react";
 import { Alert, Linking, View } from "react-native";
 import { client } from "@/api/client";
-import { Button, SectionHeading, Text, TextField, showToast } from "@/ui";
+import { Button, PushScreen, SectionHeading, Text, TextField, showToast } from "@/ui";
 
 type Preview = Awaited<ReturnType<typeof client.agentProfiles.previewClaim>>;
 
@@ -370,7 +370,7 @@ export function AgentModerationNeedsYou({
 	);
 }
 
-export function AgentClaimNeedsYou() {
+export function AgentClaimNeedsYou({ showHeading = true }: { showHeading?: boolean } = {}) {
 	const [value, setValue] = useState("");
 	const [preview, setPreview] = useState<Preview | null>(null);
 	const [busy, setBusy] = useState(false);
@@ -399,7 +399,7 @@ export function AgentClaimNeedsYou() {
 
 	return (
 		<View style={{ gap: 12 }}>
-			<SectionHeading title={t`Agent approval`} />
+			{showHeading ? <SectionHeading title={t`Agent approval`} /> : null}
 			<Text variant="ui" color="ink2">
 				{t`Paste the one-time link your agent gives you to review its request here.`}
 			</Text>
@@ -427,6 +427,22 @@ export function AgentClaimNeedsYou() {
 					<Button label={t`Copy agent key`} size="lg" block onPress={() => void setStringAsync(issuedKey)} />
 					<Button label={t`I stored it`} tone="ghost" size="lg" block onPress={() => setIssuedKey(null)} />
 				</View>
+			) : null}
+			{mineQuery.isPending ? (
+				<Text variant="ui" color="ink2">
+					{t`Loading the agent request…`}
+				</Text>
+			) : mineQuery.isError ? (
+				<>
+					<Text variant="ui" color="dangerText">
+						{t`The agent key action failed. Try again.`}
+					</Text>
+					<Button label={t`Retry`} tone="ghost" size="lg" block onPress={() => void mineQuery.refetch()} />
+				</>
+			) : mine && mine.agents.length === 0 && !issuedKey ? (
+				<Text variant="ui" color="ink2">
+					{t`Paste the one-time link your agent gives you to review its request here.`}
+				</Text>
 			) : null}
 			{mine?.agents.map(({ agent, credential }) => (
 				<View key={agent.id} style={{ gap: 8 }}>
@@ -569,5 +585,15 @@ export function AgentClaimNeedsYou() {
 				/>
 			)}
 		</View>
+	);
+}
+
+export function AgentsSettingsScreen() {
+	return (
+		<PushScreen title={t`Agent approval`}>
+			<View style={{ paddingHorizontal: 24, paddingBottom: 24 }}>
+				<AgentClaimNeedsYou showHeading={false} />
+			</View>
+		</PushScreen>
 	);
 }

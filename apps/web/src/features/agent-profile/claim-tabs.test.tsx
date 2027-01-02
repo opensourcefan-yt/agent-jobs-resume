@@ -30,7 +30,7 @@ it("keeps human credentials visible when an agent claim is waiting", () => {
 	);
 
 	expect(screen.getByLabelText("Email or username")).toBeTruthy();
-	expect(screen.getByText(/An agent is waiting for your decision/)).toBeTruthy();
+	expect(screen.queryByText(/waiting for your decision/)).toBeNull();
 	expect(window.sessionStorage.getItem("agent4jobs.agent-claim")).toBe("synthetic-claim-code-for-tests-only-123456");
 	expect(window.location.hash).toBe("");
 });
