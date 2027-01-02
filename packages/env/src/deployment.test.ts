@@ -22,11 +22,13 @@ describe("deployment environment", () => {
 			VERCEL_PROJECT_PRODUCTION_URL: "resume.vercel.app",
 			VERCEL_URL: "preview.vercel.app",
 			KV_URL: "rediss://redis",
+			NEXT_PUBLIC_TURNSTILE_SITE_KEY: "site-key",
 		};
 		expect(deploymentEnvironment({ ...base, VERCEL_ENV: "production" })).toMatchObject({
 			APP_URL: "https://resume.vercel.app",
 			STORAGE_BACKEND: "blob",
 			REDIS_URL: "rediss://redis",
+			TURNSTILE_SITE_KEY: "site-key",
 			DEPLOYMENT_NAMESPACE: "production",
 		});
 		expect(deploymentEnvironment({ ...base, VERCEL_ENV: "preview" })).toMatchObject({

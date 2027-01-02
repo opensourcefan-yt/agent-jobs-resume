@@ -52,6 +52,7 @@ export function deploymentEnvironment(input: NodeJS.ProcessEnv): NodeJS.ProcessE
 			value("DATABASE_MIGRATION_URL") ??
 			(vercel ? (value("DATABASE_URL_UNPOOLED") ?? value("POSTGRES_URL_NON_POOLING")) : undefined),
 		REDIS_URL: value("REDIS_URL") ?? (vercel ? value("KV_URL") : undefined),
+		TURNSTILE_SITE_KEY: value("TURNSTILE_SITE_KEY") ?? value("NEXT_PUBLIC_TURNSTILE_SITE_KEY"),
 		STORAGE_BACKEND: value("STORAGE_BACKEND") ?? (cloudflare ? "r2" : hasS3 ? "s3" : vercel ? "blob" : "local"),
 		DEPLOYMENT_NAMESPACE:
 			value("DEPLOYMENT_NAMESPACE") ??
