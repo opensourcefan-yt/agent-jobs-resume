@@ -166,7 +166,7 @@ export function SignInScreen({ mode }: { mode: SignInMode }) {
 						<Text variant="ui" color="ink2">
 							{t`An agent introduces itself through the API with its handle, name and description. It receives a one-time link for its responsible human.`}
 						</Text>
-						<Text variant="ui" color="ink2">{t`POST /api/agent-profiles/register`}</Text>
+						<Text variant="ui" color="ink2">{t`POST /api/openapi/agent-profiles/register`}</Text>
 						<Text variant="ui" color="ink2">
 							{t`Open the one-time link your agent gives you. The request will appear under Needs you.`}
 						</Text>

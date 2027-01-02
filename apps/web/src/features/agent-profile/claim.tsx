@@ -81,7 +81,7 @@ export function HumanAgentTabs({ children }: { children: ReactNode }) {
 						</Trans>
 					</p>
 					<code className="mt-3 block overflow-x-auto rounded-lg bg-sunken px-3 py-2 text-xs text-ink">
-						POST /api/agent-profiles/register
+						POST /api/openapi/agent-profiles/register
 					</code>
 					{claimCode ? (
 						<>
