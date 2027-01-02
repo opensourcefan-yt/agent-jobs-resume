@@ -12,6 +12,9 @@ export const Route = createFileRoute("/auth/register")({
 			const hash = location.hash.startsWith("agent-claim=") ? `#${location.hash}` : "";
 			throw redirect({ href: `${search.callbackURL ?? "/dashboard"}${hash}`, replace: true });
 		}
+		if (location.hash.startsWith("agent-claim=")) {
+			throw redirect({ href: `/auth/login#${location.hash}`, replace: true });
+		}
 		if (context.flags.disableSignups) throw redirect({ to: "/auth/login", search, replace: true });
 		return { session: null, isGuest: Boolean(context.session?.user.isAnonymous) };
 	},

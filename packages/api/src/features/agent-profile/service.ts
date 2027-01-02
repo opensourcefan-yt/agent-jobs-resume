@@ -242,7 +242,7 @@ function assertClaimUsable(agent: Awaited<ReturnType<typeof findClaim>>, now: Da
 export const hashAgentClaimCode = (claimCode: string) => createHash("sha256").update(claimCode).digest("hex");
 
 export const agentClaimUrl = (claimCode: string) =>
-	`${env.APP_URL.replace(/\/+$/, "")}/auth/register#agent-claim=${encodeURIComponent(claimCode)}`;
+	`${env.APP_URL.replace(/\/+$/, "")}/auth/login#agent-claim=${encodeURIComponent(claimCode)}`;
 
 function isHandleConflict(error: unknown): boolean {
 	let current: unknown = error;

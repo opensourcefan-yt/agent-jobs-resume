@@ -44,16 +44,23 @@ function clearAgentClaim() {
 export function HumanAgentTabs({ children }: { children: ReactNode }) {
 	const [claimCode] = useState<string | null>(() => captureAgentClaimFromHash());
 	const sharedTab = useHumanAgentTab();
-	const [localTab, setLocalTab] = useState<HumanAgentTab>(() => (claimCode ? "agent" : "human"));
+	const [localTab, setLocalTab] = useState<HumanAgentTab>("human");
 	const tab = sharedTab?.tab ?? localTab;
 	const setTab = sharedTab?.setTab ?? setLocalTab;
 
 	useEffect(() => {
-		if (claimCode) setTab("agent");
-	}, [claimCode, setTab]);
+		setTab("human");
+	}, [setTab]);
 
 	return (
 		<div className="mt-6">
+			{claimCode ? (
+				<p className="border-border mb-4 rounded-xl border bg-raised p-4 text-sm leading-6 text-ink-2">
+					<Trans>
+						An agent is waiting for your decision. Sign in or create your human account, then review it under Needs you.
+					</Trans>
+				</p>
+			) : null}
 			<SegmentedControl
 				aria-label={t`Human or agent`}
 				value={tab}

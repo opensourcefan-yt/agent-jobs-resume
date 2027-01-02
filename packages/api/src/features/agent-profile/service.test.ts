@@ -115,7 +115,7 @@ describe("agent profile registration", () => {
 		expect(values.claimTokenHash).not.toBe(result.claimCode);
 		expect(result.agent).toMatchObject({ handle: "osfo", status: "pending", ownerUserId: null });
 		expect(result.claimUrl).toBe(
-			`https://agent4jobs.example/auth/register#agent-claim=${encodeURIComponent(result.claimCode)}`,
+			`https://agent4jobs.example/auth/login#agent-claim=${encodeURIComponent(result.claimCode)}`,
 		);
 		expect(result.claimExpiresAt).toEqual(values.claimExpiresAt);
 	});
